@@ -2329,25 +2329,35 @@ body{background:#eceef2}
 .sy-enter{margin-top:22px;width:100%;max-width:300px;padding:13px 20px;border:1px solid rgba(255,255,255,.9);border-radius:4px;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#fff;font-size:17px;letter-spacing:.28em;text-indent:.28em;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 4px 18px rgba(90,70,140,.3);transition:background .2s ease,transform .15s ease}
 .sy-enter:active{background:rgba(255,255,255,.32);transform:scale(.98)}
 .sy-foot{position:relative;z-index:2;padding-bottom:calc(18px + env(safe-area-inset-bottom));font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.9);text-shadow:0 1px 6px rgba(90,70,140,.4)}
-/* ===== 进站公告 ===== */
-.sy-notice{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(46,37,71,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.sy-notice-card{width:100%;max-width:420px;max-height:min(82vh,640px);display:flex;flex-direction:column;background:#faf8ff;border:1px solid #e4dcf3;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(46,37,71,.35)}
+/* ===== 进站公告 V1.1（独立组件，只改公告，不碰开屏与原有功能）===== */
+.sy-notice{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(46,37,71,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overscroll-behavior:contain}
+.sy-notice-card{width:100%;max-width:420px;max-height:min(88vh,88dvh,720px);display:flex;flex-direction:column;background:#faf8ff;border:1px solid #e4dcf3;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(46,37,71,.35)}
 .sy-notice-head{flex:none;padding:18px 20px 12px;text-align:center;border-bottom:1px solid #ece6f6;background:linear-gradient(180deg,#f3eff9,#faf8ff)}
-.sy-notice-head h2{margin:0;font-size:18px;font-weight:600;letter-spacing:.06em;color:#3d3358}
-.sy-notice-en{margin-top:5px;font-size:10px;letter-spacing:.3em;color:#9a8cc2}
-.sy-notice-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 20px 8px;color:#4a4457;font-size:14px;line-height:1.75}
-.sy-notice-body section{margin-bottom:16px}
-.sy-notice-body h3{margin:0 0 4px;font-size:14px;font-weight:600;color:#5b4a7d;letter-spacing:.04em}
-.sy-notice-body p{margin:4px 0}
-.sy-notice-author{border:1px dashed #c9b8ec;border-radius:14px;padding:12px 14px;background:#f3eff9}
-.sy-notice-author .sy-acc{display:flex;align-items:center;gap:8px;margin:6px 0;color:#3d3358}
-.sy-notice-author .sy-acc svg{flex:none;width:20px;height:20px}
+.sy-notice-title{margin:0;font-size:22px;font-weight:700;letter-spacing:.12em;color:#3d3358}
+.sy-notice-sub{margin-top:4px;font-size:13px;letter-spacing:.5em;text-indent:.5em;color:#5b4a7d}
+.sy-notice-en{margin-top:6px;font-size:10px;letter-spacing:.3em;color:#9a8cc2}
+.sy-notice-author{flex:none;display:flex;justify-content:center;gap:18px;padding:10px 16px;border-bottom:1px solid #ece6f6;background:#f8f5fd}
+.sy-notice-author .sy-acc{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;color:#3d3358}
+.sy-notice-author .sy-acc svg{flex:none;width:18px;height:18px}
 .sy-notice-author .sy-acc b{font-weight:600}
+.sy-notice-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:16px 20px 12px;color:#4a4457;font-size:14px;line-height:1.8}
+.sy-notice-body section{margin-bottom:18px}
+.sy-notice-body h3{margin:0 0 6px;font-size:15px;font-weight:700;color:#5b4a7d;letter-spacing:.04em}
+.sy-notice-body h4{margin:12px 0 4px;font-size:14px;font-weight:600;color:#3d3358}
+.sy-notice-body p{margin:6px 0}
+.sy-notice-body ul{margin:6px 0;padding-left:20px}
+.sy-notice-body li{margin:5px 0}
+.sy-notice-author-box{border:1px dashed #c9b8ec;border-radius:14px;padding:12px 14px;background:#f3eff9}
+.sy-notice-author-box .sy-acc{display:flex;align-items:center;gap:8px;margin:6px 0;color:#3d3358}
+.sy-notice-author-box .sy-acc svg{flex:none;width:20px;height:20px}
+.sy-notice-author-box .sy-acc b{font-weight:600}
 .sy-notice-sign{margin-top:14px;text-align:center;font-size:12px;letter-spacing:.14em;color:#8a7fb5}
-.sy-notice-note{text-align:center;font-size:12px;color:#8a8496}
+.sy-notice-note{text-align:center;font-size:13px;color:#4a4457}
 .sy-notice-foot{flex:none;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #ece6f6;background:#fff}
-.sy-notice-foot button{display:block;width:100%;padding:13px;border:0;border-radius:99px;background:linear-gradient(90deg,#8f7cc0,#b9a8d9);color:#fff;font-size:16px;letter-spacing:.08em;cursor:pointer;box-shadow:0 4px 14px rgba(143,124,192,.4)}
+.sy-notice-foot button{display:block;width:100%;padding:13px;border:0;border-radius:99px;background:linear-gradient(90deg,#8f7cc0,#b9a8d9);color:#fff;font-size:16px;letter-spacing:.06em;cursor:pointer;box-shadow:0 4px 14px rgba(143,124,192,.4)}
 .sy-notice-foot button:active{transform:scale(.98)}
+.sy-notice-ver{margin:8px 0 0;text-align:center;font-size:11px;color:#a39db3}
+html.sy-locked,html.sy-locked body{overflow:hidden!important;overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -2379,36 +2389,88 @@ body{background:#eceef2}
   </div>
   <div class="sy-foot">私屿 · Designed by SIISLAND ♡</div>
 </div>
-<!-- ===== 私屿 · 进站公告（v5 独立组件）===== -->
+<!-- ===== 私屿 · 进站公告 V1.1（独立组件）===== -->
 <div id="syNotice" class="sy-notice hidden" role="dialog" aria-modal="true" aria-labelledby="syNoticeTitle">
   <div class="sy-notice-card">
     <header class="sy-notice-head">
-      <h2 id="syNoticeTitle">进站公告 / 使用须知</h2>
+      <h2 class="sy-notice-title" id="syNoticeTitle">进站公告</h2>
+      <div class="sy-notice-sub">使用须知</div>
       <div class="sy-notice-en">WELCOME TO MY LITTLE SPACE</div>
     </header>
-    <div class="sy-notice-body">
-      <section><h3>01｜关于本站</h3><p>私屿是一个个人非商业项目，用来整理和管理自己的梦向资料与梦角空间。本站为纯代码运行，不接入任何 AI 服务。</p></section>
-      <section><h3>02｜关于转载与二次创作</h3><p>本站的设计与原创内容，未经允许请勿搬运、复制或盗用；二次创作请先征得同意。</p></section>
-      <section><h3>03｜关于违规处理</h3><p>禁止恶意评论、恶意攻击、骚扰、盗用等影响正常使用的行为。请尊重不同使用者的喜好与创作。</p></section>
-      <section><h3>04｜关于使用与体验</h3><p>个人项目，功能会随开发进度持续调整。如果你不认同本站的设计理念或使用方式，感到不适请停止使用并离开；不相信相关玄梦链接或网站使用方式者，请勿继续使用；对基本使用方式不熟悉的，请先自行查阅相关基础知识，基础问题不提供重复的一对一教学。</p></section>
-      <section><h3>05｜关于原创与尊重</h3><p>请尊重原作者、原创设定及相关作品的版权。本站为个人非商业项目，所有权及相关权益归原作者及相应权利人所有。请勿擅自盗用、冒充或将他人的原创内容据为己有。</p></section>
-      <section class="sy-notice-author"><h3>原作者指路</h3>
+    <div class="sy-notice-author">
+      <p class="sy-acc"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 3v10.8a3.7 3.7 0 1 1-2.6-3.54" stroke="#3d3358" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 3c.6 2.6 2.3 4.3 4.9 4.7" stroke="#3d3358" stroke-width="1.8" stroke-linecap="round"/></svg><span>抖音：<b>0823xiangli</b></span></p>
+      <p class="sy-acc"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4" stroke="#e6432a" stroke-width="1.8"/><path d="M8 9.5c.8-.9 2.2-.9 3 0l1 1.1 1-1.1c.8-.9 2.2-.9 3 0 .7.8.7 2 0 2.8L12 16.5 8 12.3c-.7-.8-.7-2 0-2.8Z" fill="#e6432a"/></svg><span>小红书：<b>63654956770</b></span></p>
+    </div>
+    <div class="sy-notice-body" id="syNoticeBody">
+      <section><h3>01. 关于本站</h3>
+      <p>欢迎来到我的个人网站。</p>
+      <p>本网站由我独立构思、规划，并借助 AI 辅助开发完成。从最初的功能构想到页面设计、交互逻辑，再到各项功能的反复测试与调整，前后花费了大量时间与精力。</p>
+      <p>整个网站是我花费约两周时间，通过大量长篇提示词与 AI 一点一点沟通、修改、搭建出来的个人作品。</p>
+      <p>网站目前以无偿开放的形式提供使用，不收取任何费用，也没有商业盈利目的。</p></section>
+      <section><h3>02. 关于转载与二次创作</h3>
+      <p>严禁未经许可进行以下行为：</p>
+      <ul>
+      <li>二改：未经许可修改本站代码、界面、功能后，以自己的作品名义发布。</li>
+      <li>二转：将本站整体或部分内容转移、重新部署至其他平台。</li>
+      <li>二传：将本站网址、源码、压缩包或相关资源擅自传播给他人，尤其是以个人作品名义进行分享。</li>
+      <li>冒名：删除原作者信息、冒用作者身份，或声称本站为自己独立制作的作品。</li>
+      <li>商用：未经许可将本站内容用于收费、盈利或其他商业用途。</li>
+      </ul>
+      <p>如果喜欢本站，欢迎正常体验和使用，但请尊重原创者的劳动成果。</p>
+      <p>可以喜欢、可以使用，但请不要擅自搬运或据为己有。</p></section>
+      <section><h3>03. 关于违规处理</h3>
+      <p>如发现未经许可的二改、二转、二传等行为，将按照以下规则处理：</p>
+      <ul>
+      <li>第一次发现：网站暂停开放 3 天，并启用入站密码机制。</li>
+      <li>第二次发现：直接收回网站公开使用权限，停止对外开放。</li>
+      </ul>
+      <p>请不要因为网站目前可以免费访问，就认为可以随意复制、传播或重新发布。</p></section>
+      <section><h3>04. 关于使用与体验</h3>
+      <ul>
+      <li>本站为个人制作的体验型网站，部分功能可能仍在持续完善。</li>
+      <li>网站内的部分互动、消息、概率事件及模拟功能均属于虚拟体验，不代表真实交易、通讯或现实服务。</li>
+      <li>请勿利用本站进行违法违规活动，或尝试破坏网站正常运行。</li>
+      <li>请勿恶意刷取、篡改或干扰网站数据。</li>
+      <li>使用过程中如果遇到问题，可以通过原作者主页反馈。</li>
+      </ul></section>
+      <section><h3>05. 关于原创与尊重</h3>
+      <p>我愿意将这个网站免费开放给大家使用，是因为希望更多人能够体验到我花费时间制作的东西。</p>
+      <p>但免费分享不代表可以忽视创作者的付出，也不代表放弃对作品的管理权。</p>
+      <p>我没有义务公开全部制作过程、提示词、开发资料或源代码，也不接受未经允许的复制与再发布。</p>
+      <p>希望每一位来到这里的人，都能带着尊重与善意使用本站。</p>
+      <p>感谢理解，也感谢你愿意尊重这份花费了许多时间与心力完成的作品。</p></section>
+      <section><h3>06. 关于网站性质与使用者须知</h3>
+      <h4>1. 关于网站运行机制</h4>
+      <p>本站为纯代码运行的字卡网站，字卡抽取、组合及结果生成机制不接入任何 AI 模型，也不存在 AI 自动判断、解读或生成字卡结果的机制。</p>
+      <p>网站内的各项功能均依据预先编写的代码逻辑运行。请不要将网站的正常运行、随机结果或功能表现与玄学、灵异现象及其他超自然因素联系起来。</p>
+      <p>如果你对本站的运行机制、所谓的「玄梦链接」或相关概念抱有疑虑，甚至因此感到不安、不适，请直接停止使用并离开本站。</p>
+      <p>是否使用完全取决于个人意愿，我尊重每个人的选择，但也请尊重本站的实际运行原理。</p>
+      <h4>2. 关于使用体验与评价</h4>
+      <p>如果你在使用过程中感到不舒服、不适应，或无法接受本站的运行机制，请停止使用。</p>
+      <p>不喜欢可以离开，不认同也可以选择不使用，但请不要在不了解实际情况的前提下，对本站进行恶意揣测、造谣、抹黑或发表不实评价。</p>
+      <p>个人感受可以不同，但请以基本事实为依据，也请尊重制作者的劳动成果。</p>
+      <h4>3. 关于基础知识与使用教学</h4>
+      <p>本站并非字卡入门教学网站，也不提供从零开始的字卡基础知识科普。</p>
+      <p>如果你尚未接触过字卡网站，或不了解相关基本概念、常见术语及基础使用方式，请先自行通过网络搜索相关资料，了解基本知识后再使用本站。</p>
+      <p>对于字卡网站的基础概念、入门知识及通用操作问题，本站不提供一对一教学或重复性基础答疑，请自行查阅网络资料。</p>
+      <p>感谢理解与配合。</p></section>
+      <section class="sy-notice-author-box"><h3>原作者指路</h3>
         <p class="sy-acc"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 3v10.8a3.7 3.7 0 1 1-2.6-3.54" stroke="#3d3358" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 3c.6 2.6 2.3 4.3 4.9 4.7" stroke="#3d3358" stroke-width="1.8" stroke-linecap="round"/></svg><span>抖音：<b>0823xiangli</b></span></p>
         <p class="sy-acc"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4" stroke="#e6432a" stroke-width="1.8"/><path d="M8 9.5c.8-.9 2.2-.9 3 0l1 1.1 1-1.1c.8-.9 2.2-.9 3 0 .7.8.7 2 0 2.8L12 16.5 8 12.3c-.7-.8-.7-2 0-2.8Z" fill="#e6432a"/></svg><span>小红书：<b>63654956770</b></span></p>
       </section>
-      <p class="sy-notice-sign">DESIGNED &amp; CREATED BY 葙</p>
       <p class="sy-notice-note">本站为个人非商业项目，所有权及相关权益归原作者及相应权利人所有。</p>
-      <p class="sy-notice-note">感谢理解与尊重。</p>
+      <p class="sy-notice-note">感谢你的理解与尊重。</p>
+      <p class="sy-notice-note">希望你在这里度过愉快的时光。</p>
     </div>
-    <footer class="sy-notice-foot"><button type="button" id="syNoticeBtn">我已阅读，进入岛屿</button></footer>
+    <footer class="sy-notice-foot"><button type="button" id="syNoticeBtn">我已阅读，进入网站</button><p class="sy-notice-ver">公告版本：V1.1　最后更新：2026.12</p></footer>
   </div>
 </div>
 <script>
-/* 私屿 · 开屏与进站公告（v5 独立组件）。只读写自己的元素与自己的 localStorage key，不碰原有功能与数据。 */
+/* 私屿 · 开屏（v5）与进站公告 V1.1（v6 独立组件）。只读写自己的元素与自己的 localStorage key，不碰原有功能与数据。 */
 (function(){
 try{
-var SY_NOTICE_VERSION='v1';
-var SY_NOTICE_KEY='siyu_notice_read_v1';
+var SY_NOTICE_VERSION='1.1';
+var SY_NOTICE_KEY='announcement_read_version';
 var splash=document.getElementById('sySplash');
 var enterBtn=document.getElementById('syEnterBtn');
 var fill=document.getElementById('syBarFill');
@@ -2417,7 +2479,7 @@ var hint=document.getElementById('syLoadHint');
 var notice=document.getElementById('syNotice');
 var noticeBtn=document.getElementById('syNoticeBtn');
 if(!splash||!enterBtn)return;
-window.syNoticeVersion=SY_NOTICE_VERSION;
+window.syAnnouncementVersion=SY_NOTICE_VERSION;
 var dismissed=false;
 function setProgress(p){
   p=Math.min(100,Math.max(0,p));
@@ -2442,14 +2504,37 @@ function enterIsland(){
   splash.classList.add('sy-fade');
   setTimeout(function(){
     splash.style.display='none';
-    if(notice&&!noticeRead())notice.classList.remove('hidden');
+    if(notice&&!noticeRead()){notice.classList.remove('hidden');lockNoticeScroll();}
   },520);
 }
 enterBtn.addEventListener('click',enterIsland);
 if(noticeBtn)noticeBtn.addEventListener('click',function(){
   try{window.localStorage.setItem(SY_NOTICE_KEY,SY_NOTICE_VERSION);}catch(e){}
   if(notice)notice.classList.add('hidden');
+  unlockNoticeScroll();
 });
+/* 公告 V1.1 防绕过：遮罩点击、ESC、滚动穿透一律不关闭，只能点确认按钮。 */
+function lockNoticeScroll(){
+  try{document.documentElement.classList.add('sy-locked');}catch(e){}
+  try{document.body.style.overflow='hidden';}catch(e){}
+}
+function unlockNoticeScroll(){
+  try{document.documentElement.classList.remove('sy-locked');}catch(e){}
+  try{document.body.style.overflow='';}catch(e){}
+}
+if(notice){
+  notice.addEventListener('click',function(ev){if(ev.target===notice){ev.preventDefault();ev.stopPropagation();}},true);
+  notice.addEventListener('touchmove',function(ev){if(ev.target===notice){ev.preventDefault();}},{passive:false});
+}
+document.addEventListener('keydown',function(ev){
+  if(ev.key==='Escape'&&notice&&!notice.classList.contains('hidden')){ev.preventDefault();ev.stopPropagation();}
+},true);
+document.addEventListener('touchmove',function(ev){
+  if(notice&&!notice.classList.contains('hidden')){
+    var t=ev.target;
+    if(!t||!t.closest||!t.closest('.sy-notice-body')){ev.preventDefault();}
+  }
+},{passive:false});
 }catch(e){
   try{var s=document.getElementById('sySplash');if(s)s.style.display='none';}catch(_){}
 }
