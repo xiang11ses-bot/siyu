@@ -26,10 +26,10 @@ button{cursor:pointer}
 .home-top{display:flex;justify-content:space-between;align-items:center;min-height:30px;flex:none}
 .home-title{font-size:14px;letter-spacing:.08em;text-shadow:0 1px 6px #0005}
 .edit-bar{display:flex;gap:8px}
-.edit-bar button{border:0;border-radius:14px;padding:6px 12px;background:#ffffff40;color:#fff;font-size:12px;backdrop-filter:blur(10px)}
+.edit-bar button{border:0;border-radius:14px;padding:6px 12px;background:#ffffffe0;color:#4b4c52;font-size:12px;backdrop-filter:blur(10px)}
 .edit-bar #doneEdit{background:#fff;color:#6a7592;font-weight:600}
 .home-widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;flex:none}
-.widget{border:1px solid #ffffff40;background:#ffffff25;backdrop-filter:blur(18px);border-radius:22px;padding:11px 14px;min-height:72px}
+.widget{border:1px solid #ffffff80;background:#ffffffb3;backdrop-filter:blur(18px);border-radius:22px;padding:11px 14px;min-height:72px;color:#4b4c52}
 .widget small{opacity:.82}
 .widget strong{display:block;font-size:17px;margin-top:8px}
 .pet-stage{flex:1;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;overflow:hidden}
@@ -1988,7 +1988,7 @@ button{cursor:pointer}
 .wg-cal .g i.sun{color:#c4585a}
 .wg-cal .g i.today{background:#c98f86;color:#fff;border-radius:50%;width:19px;height:19px;margin:0 auto;font-weight:600}
 .wg-pola{padding:9px 9px 8px;background:#fffdfb;transform:rotate(-1.6deg)}
-.wg-pola .ph{flex:1;min-height:86px;border-radius:6px;background:linear-gradient(145deg,#eff0f3,#e5e6ea) center/cover no-repeat;display:grid;place-items:center;color:#fff;font-size:22px}
+.wg-pola .ph{flex:1;min-height:86px;border-radius:6px;background:linear-gradient(145deg,#eff0f3,#e5e6ea) center/cover no-repeat;display:grid;place-items:center;color:#c98f86;font-size:22px}
 .wg-pola .cp{font-style:italic;font-size:12.5px;text-align:center;margin-top:7px;color:#777980;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wg-todo .ti{font-style:italic;font-size:14px;margin-bottom:4px;letter-spacing:.06em}
 .wg-todo .it{display:flex;align-items:center;gap:7px;font-size:12px;padding:5px 0;border-bottom:1px dashed #ebecef;min-height:27px}
@@ -1998,7 +1998,7 @@ button{cursor:pointer}
 .wg-todo .it.d .wtx{text-decoration:line-through;opacity:.5}
 .wg-todo .wtx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wg-todo .wtx.ph{opacity:.35}
-.wg-empty{grid-column:1/-1;text-align:center;color:#fff;background:#ffffff25;border:1px dashed #ffffff80;border-radius:22px;padding:28px 16px;font-size:13px;line-height:1.8;white-space:pre-line;cursor:pointer}
+.wg-empty{grid-column:1/-1;text-align:center;color:#5b5f6d;background:#ffffffcc;border:1px dashed #b3b8c4;border-radius:22px;padding:28px 16px;font-size:13px;line-height:1.8;white-space:pre-line;cursor:pointer}
 /* ===== 微信输入栏：表情包 / 加号在右侧，有字变发送 ===== */
 #chatScreen .chat-compose input{border-radius:8px}
 #chatScreen .chat-compose button.emo{background:none;border:0;color:#333;width:38px;height:38px}
@@ -3714,6 +3714,7 @@ let pager;try{pager=$('pager')
 }catch(__e){__rep(__e,350)}
 function renderPager(){
 const pages=loadLayout();
+const keepPage=curPage();
 pager.replaceChildren();
 pages.forEach(ids=>{
 const pg=document.createElement('div');pg.className='page';
@@ -3730,15 +3731,43 @@ pg.append(grid);pager.append(pg);
 });
 renderDots();
 badges();
+goPage(keepPage,false);
 }
 function saveLayout(){
 const l=[...pager.querySelectorAll('.page')].map(p=>[...p.querySelectorAll('.app-icon')].map(i=>i.dataset.app));
 lsSet('l_layout',JSON.stringify(l));
 }
-function curPage(){return Math.round(pager.scrollLeft/Math.max(1,pager.clientWidth))}
+/* ===== 主屏幕翻页：吸附兜底（v7 修复：滑到第二页卡在半路） =====
+ * 根因有两个：① updateDots 在 scroll 事件里一过中线就给 homeScreen 加 .p2，
+ * 而 .p2 会 display:none 掉 home-widgets/pet-stage、显示 widget-page——滚动
+ * 进行中突然重排，iOS Safari 会直接取消这次滚动，吸附来不及完成，翻页器
+ * 就永远停在半页（圆点却已显示第 2 页）。② 长按 480ms 的编辑计时器若在
+ * 慢速滑动中触发，会 preventDefault 掉后续 touchmove，同样把翻页器冻住，
+ * 而旧代码没有任何滚动结束后拉回整页的逻辑。
+ * 修复：滚动中只更新圆点（不改布局）；停稳后自动吸附到最近的整页，再切
+ * 换 .p2；滚动开始就取消长按计时器；goPage 按页面的实际宽度定位。 */
+let pagerTouching=false,pagerSettleT=null;
+function pageOffset(i){const pg=pager.children[0];return pg?i*pg.offsetWidth:i*Math.max(1,pager.clientWidth)}
+function nearestPage(){let best=0,bd=Infinity;for(let i=0;i<pager.children.length;i++){const d=Math.abs(pager.scrollLeft-pageOffset(i));if(d<bd){bd=d;best=i}}return best}
+function curPage(){return nearestPage()}
+function applyHomePageClass(){const hs=$('homeScreen');if(hs)hs.classList.toggle('p2',curPage()===1)}
+function pagerScrollTo(left,smooth){
+try{
+if(pager.scrollTo)pager.scrollTo({left:left,behavior:smooth?'smooth':'auto'});
+else pager.scrollLeft=left;
+}catch(e){try{pager.scrollLeft=left}catch(_){}}
+}
 function goPage(i,smooth=true){
-i=Math.max(0,Math.min(1,i));
-pager.scrollTo({left:i*pager.clientWidth,behavior:smooth?'smooth':'auto'});
+i=Math.max(0,Math.min(Math.max(0,pager.children.length-1),i));
+pagerScrollTo(pageOffset(i),smooth);
+settlePagerSoon();
+}
+function settlePagerSoon(){try{clearTimeout(pagerSettleT)}catch(e){}pagerSettleT=setTimeout(settlePager,120)}
+function settlePager(){
+if(pagerTouching){settlePagerSoon();return}
+const i=nearestPage(),target=pageOffset(i);
+if(!editing&&Math.abs(pager.scrollLeft-target)>2){pagerScrollTo(target,true);settlePagerSoon();return}
+applyHomePageClass();
 }
 function renderDots(){
 const d=$('dots');d.replaceChildren();
@@ -3751,8 +3780,15 @@ d.append(b);
 }
 updateDots();
 }
-function updateDots(){[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===curPage()));const hs=$('homeScreen');if(hs)hs.classList.toggle('p2',curPage()===1)}
-try{pager.addEventListener('scroll',updateDots,{passive:true});
+function updateDots(){[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===curPage()))}
+function onPagerScroll(){
+updateDots();
+try{if(press){clearTimeout(press.timer);press=null}}catch(e){}
+settlePagerSoon();
+}
+try{pager.addEventListener('scroll',onPagerScroll,{passive:true});
+}catch(__e){__rep(__e,391)}
+try{pager.addEventListener('scrollend',()=>{settlePager()});
 }catch(__e){__rep(__e,391)}
 try{window.addEventListener('resize',()=>{goPage(curPage(),false);clampMiniCall()});
 }catch(__e){__rep(__e,392)}
@@ -3760,6 +3796,7 @@ try{window.addEventListener('resize',()=>{goPage(curPage(),false);clampMiniCall(
 window.__s=394;let editing=false,press=null,drag=null,lastTouch=0,edgeT=null,dragJustEndedAt=0;
 function enterEdit(){
 if(editing)return;
+try{goPage(curPage(),false)}catch(e){}
 editing=true;
 $('homeScreen').classList.add('editing');
 $('editBar').classList.remove('hidden');
@@ -3803,7 +3840,7 @@ try{$('resetLayout2').onclick=resetLayout;
 function startPress(ic,x,y){
 if(drag)return;
 if(editing){beginDrag(ic,x,y);return}
-press={ic,x,y,timer:setTimeout(()=>{const p=press;press=null;if(!p)return;enterEdit();beginDrag(p.ic,p.x,p.y)},480)};
+press={ic,x,y,sl:pager?pager.scrollLeft:0,timer:setTimeout(()=>{const p=press;press=null;if(!p)return;if(pager&&Math.abs(pager.scrollLeft-p.sl)>2)return;enterEdit();beginDrag(p.ic,p.x,p.y)},480)};
 }
 function beginDrag(ic,x,y){
 const g=ic.cloneNode(true);
@@ -3863,6 +3900,7 @@ dragJustEndedAt=Date.now();
 saveLayout();
 }
 try{pager.addEventListener('touchstart',e=>{
+pagerTouching=true;
 lastTouch=Date.now();
 const ic=e.target.closest('.app-icon');
 if(!ic)return;
@@ -3876,7 +3914,7 @@ if(drag){e.preventDefault();moveDrag(t.clientX,t.clientY)}
 else if(press&&Math.hypot(t.clientX-press.x,t.clientY-press.y)>10){clearTimeout(press.timer);press=null}
 },{passive:false});
 }catch(__e){__rep(__e,502)}
-window.__s=507;const touchEnd=()=>{lastTouch=Date.now();if(press){clearTimeout(press.timer);press=null}if(drag)endDrag()};
+window.__s=507;const touchEnd=()=>{pagerTouching=false;lastTouch=Date.now();if(press){clearTimeout(press.timer);press=null}if(drag)endDrag();settlePagerSoon()};
 try{pager.addEventListener('touchend',touchEnd);
 }catch(__e){__rep(__e,508)}
 try{pager.addEventListener('touchcancel',touchEnd);
