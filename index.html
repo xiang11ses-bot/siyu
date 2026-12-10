@@ -2280,8 +2280,181 @@ body{background:#eceef2}
 .char-row .char-btns button.on{background:#3a3d46;color:#fff;border-color:#3a3d46}
 .char-active-badge{display:inline-block;background:#e6f4ea;color:#237a3d;border-radius:999px;padding:1px 7px;font-size:11px;margin-left:6px}
 </style>
+<style id="sySplashCss">
+/* ===== 私屿 · 开屏与进站公告（v5 独立组件，不改动原有功能）===== */
+.sy-splash{position:fixed;inset:0;left:0;right:0;max-width:480px;margin:0 auto;z-index:9999;overflow:hidden;background:linear-gradient(180deg,#2e2547 0%,#5b4a7d 34%,#a89cc9 58%,#d9d2ea 74%,#f3eff9 100%);color:#fff;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;transition:opacity .5s ease;-webkit-tap-highlight-color:transparent}
+.sy-splash.sy-fade{opacity:0;pointer-events:none}
+.sy-sky{position:absolute;inset:0;pointer-events:none}
+.sy-moon{position:absolute;top:9%;left:50%;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#ffffff 0%,#f2edfb 42%,#d9cfee 68%,#bfaedf 100%);box-shadow:0 0 40px 10px rgba(255,255,255,.45),0 0 120px 40px rgba(216,196,245,.35);opacity:.95}
+.sy-moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 62% 60%,rgba(160,140,205,.35) 0 12px,transparent 13px),radial-gradient(circle at 40% 68%,rgba(160,140,205,.28) 0 8px,transparent 9px),radial-gradient(circle at 68% 30%,rgba(160,140,205,.22) 0 6px,transparent 7px)}
+.sy-trails{position:absolute;top:2%;left:50%;width:340px;height:340px;margin-left:-170px;opacity:.75;animation:sySpin 60s linear infinite}
+@keyframes sySpin{to{transform:rotate(360deg)}}
+.sy-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.9);animation:syTwinkle 2.6s ease-in-out infinite}
+.sy-star.s4{width:4px;height:4px}
+.sy-star.s6{width:6px;height:6px;border-radius:2px;background:linear-gradient(135deg,#fff,#e6dcff);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes syTwinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.sy-cloud{position:absolute;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(14px);animation:syDrift 46s ease-in-out infinite alternate}
+.sy-cloud-a{top:30%;left:-18%;width:150px;height:34px}
+.sy-cloud-b{top:36%;right:-22%;width:180px;height:40px;animation-duration:58s;animation-delay:-12s}
+.sy-cloud-c{top:52%;left:-10%;width:120px;height:28px;opacity:.6;animation-duration:38s}
+@keyframes syDrift{from{transform:translateX(-14px)}to{transform:translateX(38px)}}
+.sy-crystal{position:absolute;width:16px;height:26px;background:linear-gradient(160deg,#ffffff 0%,#d9c8f5 55%,#a98fd8 100%);clip-path:polygon(50% 0,100% 30%,85% 100%,15% 100%,0 30%);opacity:.9;box-shadow:0 0 12px rgba(255,255,255,.6);animation:syFloat 5s ease-in-out infinite}
+.sy-cr-a{top:24%;left:9%;animation-delay:-1s}
+.sy-cr-b{top:12%;right:12%;width:12px;height:20px;animation-delay:-2.5s}
+.sy-cr-c{top:56%;right:6%;width:13px;height:22px;animation-delay:-.6s}
+@keyframes syFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+.sy-island{position:absolute;left:50%;bottom:29%;width:260px;margin-left:-130px;text-align:center}
+.sy-island svg{display:block;width:100%;height:auto}
+.sy-sea{position:absolute;left:0;right:0;bottom:0;height:31%;background:linear-gradient(180deg,rgba(214,203,238,.9) 0%,#b7a9d8 30%,#8d7cbd 70%,#6f5da6 100%);overflow:hidden}
+.sy-sea::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 14px,rgba(255,255,255,.28) 14px 15px,transparent 16px 30px);animation:sySea 7s ease-in-out infinite alternate}
+.sy-sea::after{content:"";position:absolute;top:6%;left:50%;width:90px;height:10px;margin-left:-45px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.85),transparent 70%);filter:blur(2px);animation:syTwinkle 3.4s ease-in-out infinite}
+@keyframes sySea{from{transform:translateY(0)}to{transform:translateY(7px)}}
+.sy-petal{position:absolute;width:16px;height:11px;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#fff,#e9d9f7);opacity:.85;animation:syPetal 9s ease-in-out infinite}
+.sy-pt-a{top:44%;left:6%;animation-delay:-2s}
+.sy-pt-b{top:60%;right:9%;animation-delay:-5s}
+.sy-pt-c{top:70%;left:14%;animation-delay:-7s}
+@keyframes syPetal{0%,100%{transform:translate(0,0) rotate(12deg)}50%{transform:translate(10px,-14px) rotate(48deg)}}
+.sy-flower{position:absolute;bottom:4%;left:-14px;width:110px;height:110px;opacity:.9;pointer-events:none}
+.sy-flower-r{left:auto;right:-18px;bottom:9%;width:90px;height:90px;opacity:.8}
+.sy-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(13vh + env(safe-area-inset-top)) 28px calc(20px + env(safe-area-inset-bottom));text-align:center}
+.sy-logo-wrap{animation:syFadeUp 1.1s ease both}
+.sy-logo{font-size:64px;font-weight:300;letter-spacing:.22em;text-indent:.22em;line-height:1.1;color:#fff;text-shadow:0 0 24px rgba(255,255,255,.65),0 2px 18px rgba(90,70,140,.45)}
+.sy-logo-en{margin-top:10px;font-size:12px;letter-spacing:.55em;text-indent:.55em;color:rgba(255,255,255,.85)}
+.sy-slogan{margin-top:16px;font-size:15px;letter-spacing:.18em;color:#fff;text-shadow:0 1px 10px rgba(90,70,140,.4)}
+@keyframes syFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.sy-load{width:100%;max-width:300px;animation:syFadeUp 1.1s .25s ease both}
+.sy-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.65);overflow:hidden;box-shadow:0 1px 8px rgba(90,70,140,.25)}
+.sy-bar-fill{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#fff,#e6dcff,#c9b8ec);transform:scaleX(0);transform-origin:left center;transition:transform .12s linear}
+.sy-load-text{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(90,70,140,.45)}
+.sy-enter{margin-top:22px;width:100%;max-width:300px;padding:13px 20px;border:1px solid rgba(255,255,255,.9);border-radius:4px;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#fff;font-size:17px;letter-spacing:.28em;text-indent:.28em;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 4px 18px rgba(90,70,140,.3);transition:background .2s ease,transform .15s ease}
+.sy-enter:active{background:rgba(255,255,255,.32);transform:scale(.98)}
+.sy-foot{position:relative;z-index:2;padding-bottom:calc(18px + env(safe-area-inset-bottom));font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.9);text-shadow:0 1px 6px rgba(90,70,140,.4)}
+/* ===== 进站公告 ===== */
+.sy-notice{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(46,37,71,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.sy-notice-card{width:100%;max-width:420px;max-height:min(82vh,640px);display:flex;flex-direction:column;background:#faf8ff;border:1px solid #e4dcf3;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(46,37,71,.35)}
+.sy-notice-head{flex:none;padding:18px 20px 12px;text-align:center;border-bottom:1px solid #ece6f6;background:linear-gradient(180deg,#f3eff9,#faf8ff)}
+.sy-notice-head h2{margin:0;font-size:18px;font-weight:600;letter-spacing:.06em;color:#3d3358}
+.sy-notice-en{margin-top:5px;font-size:10px;letter-spacing:.3em;color:#9a8cc2}
+.sy-notice-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 20px 8px;color:#4a4457;font-size:14px;line-height:1.75}
+.sy-notice-body section{margin-bottom:16px}
+.sy-notice-body h3{margin:0 0 4px;font-size:14px;font-weight:600;color:#5b4a7d;letter-spacing:.04em}
+.sy-notice-body p{margin:4px 0}
+.sy-notice-author{border:1px dashed #c9b8ec;border-radius:14px;padding:12px 14px;background:#f3eff9}
+.sy-notice-author .sy-acc{display:flex;align-items:center;gap:8px;margin:6px 0;color:#3d3358}
+.sy-notice-author .sy-acc svg{flex:none;width:20px;height:20px}
+.sy-notice-author .sy-acc b{font-weight:600}
+.sy-notice-sign{margin-top:14px;text-align:center;font-size:12px;letter-spacing:.14em;color:#8a7fb5}
+.sy-notice-note{text-align:center;font-size:12px;color:#8a8496}
+.sy-notice-foot{flex:none;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #ece6f6;background:#fff}
+.sy-notice-foot button{display:block;width:100%;padding:13px;border:0;border-radius:99px;background:linear-gradient(90deg,#8f7cc0,#b9a8d9);color:#fff;font-size:16px;letter-spacing:.08em;cursor:pointer;box-shadow:0 4px 14px rgba(143,124,192,.4)}
+.sy-notice-foot button:active{transform:scale(.98)}
+</style>
 </head>
 <body>
+<!-- ===== 私屿 · 品牌开屏（v5 独立组件）===== -->
+<div id="sySplash" class="sy-splash" role="dialog" aria-label="私屿">
+  <div class="sy-sky" aria-hidden="true">
+    <div class="sy-moon"></div>
+    <svg class="sy-trails" viewBox="0 0 340 340" fill="none"><ellipse cx="170" cy="170" rx="160" ry="58" stroke="#ffffff" stroke-opacity=".55" stroke-width="1" transform="rotate(-18 170 170)"/><ellipse cx="170" cy="170" rx="132" ry="44" stroke="#ffffff" stroke-opacity=".35" stroke-width="1" transform="rotate(-18 170 170)"/></svg>
+    <span class="sy-star" style="top:6%;left:12%"></span><span class="sy-star s4" style="top:10%;left:78%;animation-delay:-.8s"></span><span class="sy-star" style="top:16%;left:30%;animation-delay:-1.6s"></span><span class="sy-star s6" style="top:20%;right:14%;animation-delay:-.4s"></span><span class="sy-star" style="top:26%;left:6%;animation-delay:-2.1s"></span><span class="sy-star s4" style="top:32%;left:88%;animation-delay:-1.1s"></span><span class="sy-star" style="top:38%;left:20%;animation-delay:-.6s"></span><span class="sy-star s6" style="top:8%;left:52%;animation-delay:-1.9s"></span><span class="sy-star" style="top:44%;left:80%;animation-delay:-2.6s"></span><span class="sy-star s4" style="top:48%;left:12%;animation-delay:-1.3s"></span><span class="sy-star" style="top:14%;left:44%;animation-delay:-2.9s"></span><span class="sy-star" style="top:58%;left:86%;animation-delay:-.2s"></span>
+    <div class="sy-cloud sy-cloud-a"></div><div class="sy-cloud sy-cloud-b"></div><div class="sy-cloud sy-cloud-c"></div>
+    <div class="sy-crystal sy-cr-a"></div><div class="sy-crystal sy-cr-b"></div><div class="sy-crystal sy-cr-c"></div>
+    <div class="sy-island"><svg viewBox="0 0 260 70" fill="none" aria-hidden="true"><path d="M10 70 Q60 34 130 40 Q200 34 250 70 Z" fill="#5b4a7d" opacity=".85"/><path d="M118 40 L118 12 L142 12 L142 40 Z" fill="#6f5da6"/><rect x="114" y="6" width="32" height="8" rx="2" fill="#6f5da6"/><rect x="126" y="0" width="8" height="8" fill="#f2edfb"/><circle cx="130" cy="10" r="5" fill="#fff" opacity=".9"/><path d="M60 62 Q80 48 100 58 Q120 46 150 56 Q180 44 210 58" stroke="#d9cfee" stroke-width="1.4" opacity=".6"/></svg></div>
+    <div class="sy-sea"></div>
+    <span class="sy-petal sy-pt-a"></span><span class="sy-petal sy-pt-b"></span><span class="sy-petal sy-pt-c"></span>
+    <svg class="sy-flower" viewBox="0 0 100 100" aria-hidden="true"><g fill="#efe7fa" opacity=".9"><ellipse cx="50" cy="30" rx="14" ry="18"/><ellipse cx="70" cy="50" rx="14" ry="18" transform="rotate(72 70 50)"/><ellipse cx="50" cy="70" rx="14" ry="18" transform="rotate(144 50 70)"/><ellipse cx="30" cy="50" rx="14" ry="18" transform="rotate(216 30 50)"/><ellipse cx="42" cy="38" rx="12" ry="16" transform="rotate(288 42 38)"/></g><circle cx="50" cy="50" r="7" fill="#c9b8ec"/></svg>
+    <svg class="sy-flower sy-flower-r" viewBox="0 0 100 100" aria-hidden="true"><g fill="#f3eff9" opacity=".85"><ellipse cx="50" cy="30" rx="13" ry="17"/><ellipse cx="70" cy="50" rx="13" ry="17" transform="rotate(72 70 50)"/><ellipse cx="50" cy="70" rx="13" ry="17" transform="rotate(144 50 70)"/><ellipse cx="30" cy="50" rx="13" ry="17" transform="rotate(216 30 50)"/></g><circle cx="50" cy="50" r="6" fill="#b9a8d9"/></svg>
+  </div>
+  <div class="sy-content">
+    <div class="sy-logo-wrap">
+      <div class="sy-logo">私屿</div>
+      <div class="sy-logo-en">S I I S L A N D</div>
+      <div class="sy-slogan">一座只属于你的岛屿。</div>
+    </div>
+    <div class="sy-load">
+      <div class="sy-bar"><span class="sy-bar-fill" id="syBarFill"></span></div>
+      <div class="sy-load-text"><span id="syLoadHint">正在载入你的岛屿……</span><span id="syLoadPct">0%</span></div>
+      <button type="button" class="sy-enter" id="syEnterBtn">✦ 进入岛屿</button>
+    </div>
+  </div>
+  <div class="sy-foot">私屿 · Designed by SIISLAND ♡</div>
+</div>
+<!-- ===== 私屿 · 进站公告（v5 独立组件）===== -->
+<div id="syNotice" class="sy-notice hidden" role="dialog" aria-modal="true" aria-labelledby="syNoticeTitle">
+  <div class="sy-notice-card">
+    <header class="sy-notice-head">
+      <h2 id="syNoticeTitle">进站公告 / 使用须知</h2>
+      <div class="sy-notice-en">WELCOME TO MY LITTLE SPACE</div>
+    </header>
+    <div class="sy-notice-body">
+      <section><h3>01｜关于本站</h3><p>私屿是一个个人非商业项目，用来整理和管理自己的梦向资料与梦角空间。本站为纯代码运行，不接入任何 AI 服务。</p></section>
+      <section><h3>02｜关于转载与二次创作</h3><p>本站的设计与原创内容，未经允许请勿搬运、复制或盗用；二次创作请先征得同意。</p></section>
+      <section><h3>03｜关于违规处理</h3><p>禁止恶意评论、恶意攻击、骚扰、盗用等影响正常使用的行为。请尊重不同使用者的喜好与创作。</p></section>
+      <section><h3>04｜关于使用与体验</h3><p>个人项目，功能会随开发进度持续调整。如果你不认同本站的设计理念或使用方式，感到不适请停止使用并离开；不相信相关玄梦链接或网站使用方式者，请勿继续使用；对基本使用方式不熟悉的，请先自行查阅相关基础知识，基础问题不提供重复的一对一教学。</p></section>
+      <section><h3>05｜关于原创与尊重</h3><p>请尊重原作者、原创设定及相关作品的版权。本站为个人非商业项目，所有权及相关权益归原作者及相应权利人所有。请勿擅自盗用、冒充或将他人的原创内容据为己有。</p></section>
+      <section class="sy-notice-author"><h3>原作者指路</h3>
+        <p class="sy-acc"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 3v10.8a3.7 3.7 0 1 1-2.6-3.54" stroke="#3d3358" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 3c.6 2.6 2.3 4.3 4.9 4.7" stroke="#3d3358" stroke-width="1.8" stroke-linecap="round"/></svg><span>抖音：<b>0823xiangli</b></span></p>
+        <p class="sy-acc"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4" stroke="#e6432a" stroke-width="1.8"/><path d="M8 9.5c.8-.9 2.2-.9 3 0l1 1.1 1-1.1c.8-.9 2.2-.9 3 0 .7.8.7 2 0 2.8L12 16.5 8 12.3c-.7-.8-.7-2 0-2.8Z" fill="#e6432a"/></svg><span>小红书：<b>63654956770</b></span></p>
+      </section>
+      <p class="sy-notice-sign">DESIGNED &amp; CREATED BY 葙</p>
+      <p class="sy-notice-note">本站为个人非商业项目，所有权及相关权益归原作者及相应权利人所有。</p>
+      <p class="sy-notice-note">感谢理解与尊重。</p>
+    </div>
+    <footer class="sy-notice-foot"><button type="button" id="syNoticeBtn">我已阅读，进入岛屿</button></footer>
+  </div>
+</div>
+<script>
+/* 私屿 · 开屏与进站公告（v5 独立组件）。只读写自己的元素与自己的 localStorage key，不碰原有功能与数据。 */
+(function(){
+try{
+var SY_NOTICE_VERSION='v1';
+var SY_NOTICE_KEY='siyu_notice_read_v1';
+var splash=document.getElementById('sySplash');
+var enterBtn=document.getElementById('syEnterBtn');
+var fill=document.getElementById('syBarFill');
+var pct=document.getElementById('syLoadPct');
+var hint=document.getElementById('syLoadHint');
+var notice=document.getElementById('syNotice');
+var noticeBtn=document.getElementById('syNoticeBtn');
+if(!splash||!enterBtn)return;
+window.syNoticeVersion=SY_NOTICE_VERSION;
+var dismissed=false;
+function setProgress(p){
+  p=Math.min(100,Math.max(0,p));
+  if(fill)fill.style.transform='scaleX('+(p/100)+')';
+  if(pct)pct.textContent=Math.round(p)+'%';
+  if(p>=100&&hint)hint.textContent='载入完成，欢迎回来';
+}
+var t0=Date.now();
+var timer=setInterval(function(){
+  var el=(Date.now()-t0)/1800;
+  if(el>=1){setProgress(100);clearInterval(timer);}
+  else setProgress(Math.round((1-Math.pow(1-el,2))*100));
+},50);
+setProgress(0);
+function noticeRead(){
+  try{return window.localStorage.getItem(SY_NOTICE_KEY)===SY_NOTICE_VERSION;}
+  catch(e){return false;}
+}
+function enterIsland(){
+  if(dismissed)return; dismissed=true;
+  clearInterval(timer); setProgress(100);
+  splash.classList.add('sy-fade');
+  setTimeout(function(){
+    splash.style.display='none';
+    if(notice&&!noticeRead())notice.classList.remove('hidden');
+  },520);
+}
+enterBtn.addEventListener('click',enterIsland);
+if(noticeBtn)noticeBtn.addEventListener('click',function(){
+  try{window.localStorage.setItem(SY_NOTICE_KEY,SY_NOTICE_VERSION);}catch(e){}
+  if(notice)notice.classList.add('hidden');
+});
+}catch(e){
+  try{var s=document.getElementById('sySplash');if(s)s.style.display='none';}catch(_){}
+}
+})();
+</script>
 <main class="phone" id="phone">
 <div class="statusbar"><span id="clock">9:41</span><span>●●●　Wi-Fi　▰</span></div>
 
