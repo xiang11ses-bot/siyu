@@ -3890,6 +3890,38 @@ function rdSchedule(getList,isMine,id,save){
 setTimeout(()=>{const l=getList();if(!Array.isArray(l))return;const i=l.findIndex(v=>v&&v.id===id);if(i>=0)rdMark(l,isMine,i,save)},rdDelayMs());
 }
 function rdAll(getList,isMine,save){const l=getList();if(Array.isArray(l))rdMark(l,isMine,l.length-1,save)}
+/* 待回覆清单：熄屏/切后台时计时器可能被系统挂起甚至丢掉，待回覆只记在内存里就永远发不出去。
+   发消息时把「谁、在什么时候回」写进 localStorage；回来（可见/打开页面/重启）时补发，
+   认领制保证同一条回覆只发一次。 */
+const PEND_KEY='l_reply_pend_v1';
+function pendLoad(){try{const a=JSON.parse(ls(PEND_KEY)||'[]');return Array.isArray(a)?a:[]}catch{return[]}}
+function pendSave(a){try{lsSet(PEND_KEY,JSON.stringify(a))}catch{}}
+function pendSet(app,key,due){const a=pendLoad().filter(e=>!(e.app===app&&e.key===key));a.push({app:app,key:key,due:due});pendSave(a)}
+function pendClaim(app,key){const a=pendLoad();const i=a.findIndex(e=>e.app===app&&e.key===key);if(i<0)return false;a.splice(i,1);pendSave(a);return true}
+function wxArmReply(rc,ms){replyTimers[rc]=setTimeout(()=>{delete replyTimers[rc];if(!pendClaim('wx',rc))return;lRespond({charId:rc});},ms)}
+function imArmReply(rc,ms){imTimers[rc]=setTimeout(()=>{delete imTimers[rc];if(!pendClaim('im',rc))return;imDoReply(rc);},ms)}
+function igArmReply(k,ms){igTimers[k]=setTimeout(()=>{delete igTimers[k];if(!pendClaim('ig',k))return;igDoReply(k);},ms)}
+function pendArm(app,key,ms){
+if(app==='wx'){if(replyTimers[key]||respondingChars.has(key))return;wxArmReply(key,ms)}
+else if(app==='im'){if(imTimers[key]||imBusyChars.has(key))return;imArmReply(key,ms)}
+else if(app==='ig'){if(igTimers[key]||igBusyChars.has(key))return;igArmReply(key,ms)}
+else if(app==='wb'){if(wbTimers[key]||wbDmBusyChars.has(key))return;wbTimers[key]=setTimeout(()=>{delete wbTimers[key];if(!pendClaim('wb',key))return;const th=WB_DMS[key];if(th)wbDoReply(th,key);},ms)}
+}
+function pendFire(app,key){
+if(app==='wx'){if(!charById(key))return true;if(respondingChars.has(key)||replyTimers[key])return false;lRespond({charId:key});return true}
+if(app==='im'){if(!charById(key))return true;if(imBusyChars.has(key)||imTimers[key])return false;imDoReply(key);return true}
+if(app==='ig'){if(!charById(charKeyOf(key)))return true;if(igBusyChars.has(key)||igTimers[key])return false;igDoReply(key);return true}
+if(app==='wb'){if(key.indexOf('c:')===0&&!charById(key.slice(2)))return true;const th=WB_DMS[key]=WB_DMS[key]||[];if(wbDmBusyChars.has(key)||wbTimers[key])return false;wbDoReply(th,key);return true}
+return true;
+}
+function pendSweep(rearm){
+const now=Date.now();
+pendLoad().forEach(e=>{
+if(now-e.due>24*3600*1000){pendClaim(e.app,e.key);return}
+if(e.due<=now){if(pendFire(e.app,e.key))pendClaim(e.app,e.key)}
+else if(rearm){pendArm(e.app,e.key,e.due-now)}
+});
+}
 function rdSweep(){
 setTimeout(()=>{
 rdAll(()=>LOG,v=>v.m,saveLog);
@@ -5557,7 +5589,7 @@ const rc=WX_CHAR;if(!rc)return;
 if(replyTimers[rc]||respondingChars.has(rc))return;
 const delay=randomReplyDelayMs();
 setTyping(true,rc);
-replyTimers[rc]=setTimeout(()=>{delete replyTimers[rc];lRespond({charId:rc})},delay);
+pendSet('wx',rc,Date.now()+delay);wxArmReply(rc,delay);
 }
 /* 引用目标：从「我」发过的所有消息里随机挑一条（想引用哪条就引用哪条），没有则不引用 */
 function lPickQuote(list,isMine){
@@ -5718,6 +5750,7 @@ try{document.addEventListener('visibilitychange',()=>{
 if(document.hidden){touchActive();return}
 const away=Date.now()-(Number(ls('l_last_active'))||Date.now());
 touchActive();
+try{pendSweep(false)}catch(e){}
 setTimeout(()=>maybeProactive(away),1500);
 });
 }catch(__e){__rep(__e,1474)}
@@ -5725,6 +5758,8 @@ try{setInterval(()=>{if(!document.hidden)touchActive()},15000);
 }catch(__e){__rep(__e,1480)}
 try{window.addEventListener('pagehide',touchActive);
 }catch(__e){__rep(__e,1481)}
+try{window.addEventListener('pageshow',()=>{try{pendSweep(false)}catch(e){}});
+}catch(__e){__rep(__e,1482)}
 
 /* ================= 锁屏 ================= */
 function pinHash(pin){
@@ -12542,14 +12577,18 @@ box.append(wrap);
 }
 
 window.__s=7037;let wbDmQuote=null,wbDmStkOn=false;
-window.__s=7038;const wbDmBusyChars=new Set();
+window.__s=7038;const wbDmBusyChars=new Set(),wbTimers={};
 function wbDmReply(thread,contactId){
 const isCo=typeof contactId==='string'&&(contactId==='co'||contactId.indexOf('co:')===0);
 const lastMine=[...thread].reverse().find(v=>v.from==='me');
 if(lastMine&&lastMine.rd===0)rdSchedule(()=>thread,v=>v.from==='me',lastMine.id,saveWbDms);
-if(isCo||wbDmBusyChars.has(contactId))return;
+if(isCo||wbDmBusyChars.has(contactId)||wbTimers[contactId])return;
+const _wbDelay=randomReplyDelayMs();pendSet('wb',contactId,Date.now()+_wbDelay);
+wbTimers[contactId]=setTimeout(()=>{delete wbTimers[contactId];if(!pendClaim('wb',contactId))return;wbDoReply(thread,contactId);},_wbDelay);
+}
+async function wbDoReply(thread,contactId){
+if(wbDmBusyChars.has(contactId))return;
 wbDmBusyChars.add(contactId);
-setTimeout(async()=>{
 try{
 const n=randInt(cfg('msgMin',contactId),cfg('msgMax',contactId));
 for(let i=0;i<n;i++){
@@ -12572,7 +12611,6 @@ if(document.hidden&&'Notification'in window&&Notification.permission==='granted'
 }
 }
 }finally{wbDmBusyChars.delete(contactId)}
-},randomReplyDelayMs());
 }
 function wbDmMenu(thread,id,el,contactId){
 hideMenu();
@@ -14528,8 +14566,12 @@ const rc=IM_CHAR;if(!rc)return;
 if(imTimers[rc]||imBusyChars.has(rc))return;
 imTypingChars.add(rc);
 if(rc===IM_CHAR)$('imSub').textContent='正在输入…';
-imTimers[rc]=setTimeout(async()=>{
-delete imTimers[rc];imBusyChars.add(rc);
+const _imDelay=randomReplyDelayMs();pendSet('im',rc,Date.now()+_imDelay);imArmReply(rc,_imDelay);
+}
+async function imDoReply(rc){
+if(imBusyChars.has(rc))return;
+imBusyChars.add(rc);imTypingChars.add(rc);
+if(rc===IM_CHAR)$('imSub').textContent='正在输入…';
 try{
 const n=randInt(cfg('msgMin',rc),cfg('msgMax',rc));
 for(let i=0;i<n;i++){
@@ -14542,7 +14584,6 @@ else addImMsg(0,makeCardText(rc),{q:lq,charId:rc});
 if(rc===IM_CHAR)$('imSub').textContent='';
 }
 }finally{imBusyChars.delete(rc);imTypingChars.delete(rc);if(rc===IM_CHAR)$('imSub').textContent=''}
-},randomReplyDelayMs());
 }
 function sendIm(){
 const inp=$('imInput');
@@ -16884,8 +16925,12 @@ const _k=key||igCharKey();
 if(igTimers[_k]||igBusyChars.has(_k))return;
 igTypingKeys.add(_k);
 igSetTyping(true,_k);
-igTimers[_k]=setTimeout(async()=>{
-delete igTimers[_k];igBusyChars.add(_k);
+const _igDelay=randomReplyDelayMs(charKeyOf(_k));pendSet('ig',_k,Date.now()+_igDelay);igArmReply(_k,_igDelay);
+}
+async function igDoReply(_k){
+if(igBusyChars.has(_k))return;
+igBusyChars.add(_k);igTypingKeys.add(_k);
+igSetTyping(true,_k);
 try{
 const n=randInt(cfg('msgMin',_k),cfg('msgMax',_k));
 for(let i=0;i<n;i++){
@@ -16899,7 +16944,6 @@ else m={k:'t',t:makeCardText(_k),q:lq};
 igPushPet(m,_k);
 }
 }finally{igBusyChars.delete(_k);igTypingKeys.delete(_k);igSetTyping(false,_k)}
-},randomReplyDelayMs(charKeyOf(_k)));
 }
 /* 夢角主动发布限时动态（由定时器触发） */
 function igLPostNote(w){
@@ -17500,6 +17544,8 @@ try{kinSweep();
 }catch(__e){__rep(__e,11144)}try{kinBoot();
 }catch(__e){__rep(__e,11144)}
 try{rdSweep();
+}catch(__e){__rep(__e,11145)}
+try{pendSweep(true);
 }catch(__e){__rep(__e,11145)}
 window.__s=11146;if(hasCookie())checkAccount(true);
 
