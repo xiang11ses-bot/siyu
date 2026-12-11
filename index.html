@@ -7062,7 +7062,7 @@ const on=()=>ls(KEY)==='1';
 const musicPlaying=()=>{try{return !!audio&&!audio.paused&&!audio.ended}catch{return false}};
 const status=t=>{const e=$('kaStatus');if(e)e.textContent='状态：'+t};
 function mkWav(){
- const sr=48000,n=sr,amp=0.002*32767;
+ const sr=48000,n=sr*5,amp=0.02*32767;
  const buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
  const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
@@ -7103,6 +7103,7 @@ sw.onchange=async e=>{
  sync();
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)unlock();else lock();sync()});
+setInterval(()=>{try{if(on()&&document.hidden&&!musicPlaying())sync()}catch{}},10000);
 document.addEventListener('pointerdown',()=>{if(on())prime()},{passive:true});
 try{['play','pause','ended'].forEach(ev=>audio.addEventListener(ev,sync))}catch{}
 lock();sync();
