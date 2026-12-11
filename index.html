@@ -3651,6 +3651,7 @@ function wxUnreadTotal(){return loadCharacters().reduce((n,c)=>n+unreadN(wxUnrea
 function imUnreadTotal(){return loadCharacters().reduce((n,c)=>n+unreadN(imUnreadKey(c.id)),0)}
 /* 動態牆 / 限動等「某位夢角發文」時用的作者：隨機一位夢角；沒有夢角時回傳 'pet'（舊資料相容） */
 function petPostW(){const id=randomCharId();return id?'c:'+id:'pet'}
+function momPostW(){const cs=loadCharacters();if(!cs.length)return 'pet';const fresh=cs.filter(c=>!MP.some(p=>p&&p.w==='c:'+c.id));return 'c:'+pick(fresh.length?fresh:cs).id}
 function resolveW(w){if(typeof w==='string'&&w.indexOf('c:')===0)return charById(w.slice(2));if(w==='pet')return firstChar();return null}
 /* 重新整理全站（只按各畫面的焦點夢角重畫，不做任何全站切換） */
 function refreshAll(){
@@ -3743,6 +3744,7 @@ function wlEnsureChar(id){try{if(typeof W!=='undefined'&&W&&W.bal&&typeof W.bal[
 function createCharacter(name,avatar){
 const c={id:uid(),name:name,wxName:'',imName:'',avatar:avatar||'',callImg:'',standing:'',lines:DEFAULT_CHAR_LINES.slice()};
 charUpsert(c);wlEnsureChar(c.id);
+try{if(cfg('momPost')>0){const _d=Number(ls('l_next_mom'))||0;if(_d-Date.now()>5*60000)lsSet('l_next_mom',String(Date.now()+randInt(1,5)*60000))}}catch(e){}
 try{if(ls('l_cfg_'+c.id)===null)S('l_cfg_'+c.id,Object.assign({},CFG_DEF))}catch(e){}
 try{if(ls('l_notes_cfg_'+c.id)===null)S('l_notes_cfg_'+c.id,{approve:50,ask:35,askGap:600,write:80,gap:3600,draw:40})}catch(e){}
 refreshAll();
@@ -15555,8 +15557,9 @@ window.addEventListener('online',()=>{if(audio.error||audio.networkState===3)rec
 /* ===== 定时发布（朋友圈/微博/写信，刷新页面也不会重置） ===== */
 function runScheduler(){
 const now=Date.now();
+try{if(loadCharacters().length&&cfg('momPost')>0&&!MP.some(p=>p&&p.w&&p.w!=='me')){const _d=Number(ls('l_next_mom'))||0;if(!_d||_d-now>5*60000)lsSet('l_next_mom',String(now+randInt(1,5)*60000))}}catch(e){}
 [
-['mom',cfg('momGapMin'),cfg('momGapMax'),1,()=>{const _w=petPostW();if(chance(cfg('momPost',charKeyOf(_w))))lPostMom(_w)}],
+['mom',cfg('momGapMin'),cfg('momGapMax'),1,()=>{const _w=momPostW();const _c=cfg('momPost',charKeyOf(_w));const _first=!MP.some(p=>p&&p.w&&p.w!=='me');if(_c>0&&(_first||chance(_c)))lPostMom(_w)}],
 ['wb',cfg('wbGapMin'),cfg('wbGapMax'),1,()=>{const _w=petPostW();if(chance(cfg('wbPost',charKeyOf(_w)))){lPostWb(chance(40)?'l_super':'',_w);addMsg({m:0,k:'t',t:'我刚发了条微博，去看看吧。',go:'wb'},{notify:true,charId:charKeyOf(_w)})}}],
 ['let',cfg('letGapMin'),cfg('letGapMax'),60,()=>{const _lc=randomChar();if(_lc&&chance(cfg('letter',_lc.id)))addPetLetter('给你的信',composeLetterBody(_lc.id),false,_lc.id)}],
 ['igst',cfg('igStGapMin'),cfg('igStGapMax'),1,()=>{const _w=petPostW();if(chance(cfg('igStory',charKeyOf(_w))))igLPostStory(_w)}],
