@@ -33,7 +33,7 @@ button{cursor:pointer}
 .widget small{opacity:.82}
 .widget strong{display:block;font-size:17px;margin-top:8px}
 .pet-stage{flex:1;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;overflow:hidden}
-.pet-stage img{flex:0 1 auto;min-height:0;max-height:min(36vh,320px);max-width:72%;width:auto;object-fit:contain;filter:drop-shadow(0 10px 20px #0004)}
+.pet-stage img{flex:0 1 auto;min-height:0;max-height:min(52vh,480px);max-width:88%;width:auto;object-fit:contain;filter:drop-shadow(0 10px 20px #0004)}
 .pet-caption{flex:none;max-width:92%;background:#ffffffd9;border-radius:25px;padding:9px 15px;color:#393a3c;font-size:14px;text-align:center;line-height:1.4}
 .pager{flex:none;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -21px;overscroll-behavior-x:contain}
 .pager::-webkit-scrollbar{display:none}
@@ -192,11 +192,11 @@ button{cursor:pointer}
 
 
 /* 多夢角：主畫面夢角列 / 陪伴頁夢角格（v2 同時共存） */
-.home-char-row{display:flex;gap:8px;justify-content:center;align-items:center;padding:6px 8px;flex-wrap:wrap}
+.home-char-row{display:flex;gap:6px;justify-content:flex-end;align-items:flex-start;padding:0 2px;margin:-6px 0 6px;flex:none;flex-wrap:wrap}
 .home-char-row button{background:none;border:0;padding:0;cursor:pointer}
-.home-char-row img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 4px #0002;display:block}
-.home-char-row .hc-add{width:44px;height:44px;border-radius:50%;border:2px dashed #b9bec9;color:#8a8d96;font-size:20px;line-height:40px}
-.home-char-row .hc-name{font-size:11px;color:#666;text-align:center;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-char-row img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 4px #0002;display:block}
+.home-char-row .hc-add{width:30px;height:30px;border-radius:50%;border:2px dashed #b9bec9;color:#8a8d96;font-size:14px;line-height:26px}
+.home-char-row .hc-name{font-size:10px;color:#666;text-align:center;max-width:40px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pet-char-grid{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:4px 0 10px}
 .pet-char-grid button{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
 .pet-char-grid img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid transparent}
@@ -2911,11 +2911,11 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="widget"><small>今天</small><strong id="homeDate">欢迎回来</strong></div>
 <div class="widget"><small>陪伴状态</small><strong>♡ 我在这里</strong></div>
 </div>
+<div class="home-char-row" id="homeCharRow"></div>
 <div class="pet-stage">
 <div class="pet-caption" id="homeSpeech">夢角：「今天也辛苦了。」</div>
 <img id="homePet" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22640%22%20viewBox%3D%220%200%20480%20640%22%3E%3Crect%20width%3D%22480%22%20height%3D%22640%22%20fill%3D%22%23eef0f4%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22150%22%20r%3D%2272%22%20fill%3D%22%23c3c8d2%22%2F%3E%3Cpath%20d%3D%22M120%20640c0-120%2054-190%20120-190s120%2070%20120%20190z%22%20fill%3D%22%23c3c8d2%22%2F%3E%3Ctext%20x%3D%22240%22%20y%3D%22540%22%20font-size%3D%2234%22%20fill%3D%22%238a8d96%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E4%B8%8A%E5%82%B3%E7%AB%8B%E7%B9%AA%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%22580%22%20font-size%3D%2220%22%20fill%3D%22%23a6a9b2%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E5%9C%A8%E5%A4%A2%E8%A7%92%E7%AE%A1%E7%90%86%E4%B8%8A%E5%82%B3%E8%87%AA%E5%B7%B1%E7%9A%84%E5%9C%96%E7%89%87%3C%2Ftext%3E%3C%2Fsvg%3E" alt="夢角">
 </div>
-<div class="home-char-row" id="homeCharRow"></div>
 <div class="widget-page" id="widgetPage"><div class="hb-card hidden" id="hbWidget"></div></div>
 <div class="pager" id="pager"></div>
 <div class="dots" id="dots"></div>
