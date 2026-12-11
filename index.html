@@ -3015,7 +3015,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="row" style="margin-top:7px"><button id="qrLogin">扫码登录</button><button id="checkAccount">检查账号</button><button id="logoutBtn">退出登录</button></div>
 <div id="accountInfo" class="subnote">未登录</div>
 <div class="row" style="margin-top:7px"><button id="musicMore">更多设置</button></div>
-<div id="musicStatus" class="subnote">默认接口：https://qijian.vercel.app</div>
+<div id="musicStatus" class="subnote">请先在「设置 → 网易云接口」里填入你的接口地址</div>
 <div id="qrArea" class="qr-box hidden"><img id="qrImage" alt="登录二维码"><span id="qrMessage">等待扫码</span></div>
 </section></div>
 </div>
@@ -3117,7 +3117,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <button class="nav-row" data-sec="chat"><span class="i">💬</span>聊天与回复设置</button>
 <button class="nav-row" data-sec="pin"><span class="i">🔒</span>锁屏密码</button>
 <button class="nav-row" data-sec="notify"><span class="i">🔔</span>通知</button>
-<button class="nav-row" data-sec="music"><span class="i">♫</span>网易云 API</button>
+<button class="nav-row" data-sec="music"><span class="i">♫</span>网易云接口</button>
 <button class="nav-row" data-sec="data"><span class="i">💾</span>数据管理与备份</button>
 </div>
 
@@ -3378,15 +3378,54 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 </div>
 
+<style id="api-clone-style">
+.api-clone-tip{font-size:12.5px;color:#847874;line-height:1.6;margin:2px 0 10px}
+.api-clone-link{font-size:12.5px;line-height:1.55;padding:10px 12px;border-radius:10px;background:#f6f1ee;border:1px solid #e9e2dd;color:#302b29;word-break:break-all;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.api-clone-btn{display:block;width:100%;margin-top:10px;min-height:42px;border:0;border-radius:12px;background:linear-gradient(135deg,#a68478,#8f6f64);color:#fff;font-size:15px;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.api-clone-btn:active{transform:translateY(1px)}
+</style>
 <!-- 网易云 -->
 <div class="set-sec hidden" id="sec-music">
 <div class="settings-card">
-<h3>网易云 API</h3>
-<input id="apiSetting" placeholder="https://qijian.vercel.app">
+<h3>网易云接口</h3>
+<input id="apiSetting" placeholder="请填入你的网易云接口地址，例如 https://你的接口域名">
+</div>
+<div class="settings-card" id="apiCloneCard">
+<h3>还没有接口？自己建一个</h3>
+<div class="api-clone-tip">复制下方链接，用浏览器打开，即可在 Vercel 一键部署你自己的网易云接口。</div>
+<div class="api-clone-link" id="apiCloneLink">https://vercel.com/new/clone?repository-url=https://github.com/NeteaseCloudMusicApiEnhanced/api-vercel-init</div>
+<button type="button" class="api-clone-btn" id="apiCloneCopy">复制链接</button>
 </div>
 </div>
 
 </div>
+<script id="api-clone-script">
+(function(){
+  var URL_='https://vercel.com/new/clone?repository-url=https://github.com/NeteaseCloudMusicApiEnhanced/api-vercel-init';
+  var btn=document.getElementById('apiCloneCopy'); if(!btn) return;
+  var timer=null;
+  function done(ok){
+    try{ if(typeof toast==='function') toast(ok?'链接已复制':'复制失败，请长按链接手动复制'); }catch(e){}
+    btn.textContent=ok?'已复制 ✓':'请长按上方链接手动复制';
+    clearTimeout(timer); timer=setTimeout(function(){btn.textContent='复制链接'},2000);
+  }
+  function fallback(){
+    var ok=false;
+    try{
+      var ta=document.createElement('textarea'); ta.value=URL_; ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,ta.value.length);
+      ok=document.execCommand('copy'); document.body.removeChild(ta);
+    }catch(e){}
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(URL_).then(function(){done(true)},fallback);
+    } else fallback();
+  });
+})();
+</script>
 <div class="save-bar"><span id="dirtyHint"></span><button id="saveAll">保存设定</button></div>
 </section>
 </main>
@@ -3545,7 +3584,7 @@ window.addEventListener('pagehide',fl);
 window.__s=2;const $=id=>document.getElementById(id);
 window.__s=3;const ls=k=>{try{return LSX.getItem(k)}catch{return null}};
 window.__s=4;const lsSet=(k,v)=>{try{LSX.setItem(k,v);return true}catch{return false}};
-window.__s=5;const DEFAULT_API='https://qijian.vercel.app';
+window.__s=5;const DEFAULT_API='';
 const PLACEHOLDER_AV_EARLY='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><rect width="240" height="240" fill="#e9ebf0"/><circle cx="120" cy="96" r="44" fill="#b9bec9"/><path d="M40 240c0-52 36-84 80-84s80 32 80 84z" fill="#b9bec9"/></svg>');
 const PLACEHOLDER_STAND_EARLY='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="640" viewBox="0 0 480 640"><rect width="480" height="640" fill="#eef0f4"/><circle cx="240" cy="150" r="72" fill="#c3c8d2"/><path d="M120 640c0-120 54-190 120-190s120 70 120 190z" fill="#c3c8d2"/><text x="240" y="540" font-size="34" fill="#8a8d96" text-anchor="middle" font-family="sans-serif">上傳立繪</text><text x="240" y="580" font-size="20" fill="#a6a9b2" text-anchor="middle" font-family="sans-serif">在夢角管理上傳自己的圖片</text></svg>');
 window.__s=6;const DEF_AV=PLACEHOLDER_AV_EARLY;
@@ -6285,7 +6324,7 @@ try{$('vidProb').oninput=()=>{$('vidProbVal').textContent=$('vidProb').value+'%'
 }catch(__e){__rep(__e,1908)}
 
 /* ================= 设置：导航 / 填充 / 保存 ================= */
-window.__s=1911;const SEC_TITLES={characters:'夢角管理',names:'名字设置',portraits:'立绘库',appearance:'外观与桌面',avatars:'头像',bubbles:'APP 气泡更换',probs:'机率设置',icons:'图标更换',widgets:'桌面小组件',cards:'字卡管理',chat:'聊天与回复设置',pin:'锁屏密码',notify:'通知',music:'网易云 API',data:'数据管理与备份',moments:'朋友圈设置'};
+window.__s=1911;const SEC_TITLES={characters:'夢角管理',names:'名字设置',portraits:'立绘库',appearance:'外观与桌面',avatars:'头像',bubbles:'APP 气泡更换',probs:'机率设置',icons:'图标更换',widgets:'桌面小组件',cards:'字卡管理',chat:'聊天与回复设置',pin:'锁屏密码',notify:'通知',music:'网易云接口',data:'数据管理与备份',moments:'朋友圈设置'};
 window.__s=1912;let curSec='';
 let setFromChat=false;
 
@@ -6567,6 +6606,7 @@ function apiBase(){
 return(ls('l_netease_api')||$('apiSetting').value||DEFAULT_API).trim().replace(/\/+$/,'');
 }
 async function api(path,auth=false,tries=2){
+if(!apiBase())throw new Error('请先在「设置 → 网易云接口」里填入你的接口地址');
 let url=apiBase()+path;
 if(auth&&LSX.getItem('l_netease_cookie')){
 url+=(url.includes('?')?'&':'?')+'cookie='+encodeURIComponent(LSX.getItem('l_netease_cookie'));
