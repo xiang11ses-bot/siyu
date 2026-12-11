@@ -2380,6 +2380,8 @@ body{background:#eceef2}
 .av-role b{display:block;font-size:17px;color:#2b2d33}
 .av-role small{display:block;margin-top:4px;font-size:12px;color:#8a8d96;line-height:1.5}
 .av-role>span{margin-left:auto;font-size:22px;color:#c3c7d2}
+.av-role .pk-ic{width:60px;height:60px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#f0ebf8,#e3dbf1);color:#8f6f64;font-size:20px;font-weight:600;border:2px solid #fff;box-shadow:0 0 0 1px #e4e7ee}
+.av-role.on{border-color:#b9a8d9;box-shadow:0 6px 20px #8f6f6430}
 .avh-row .nm b{display:block;font-weight:500;font-size:14px}
 .avh-row .nm small{display:block;font-size:11px;color:#9b9ea8;margin-top:2px}
 .avh-title{color:#7b86a3}
@@ -6329,6 +6331,7 @@ window.__s=1912;let curSec='';
 let setFromChat=false;
 
 var avView='';
+var callBgCharId=null;
 function avSetKey(k){return v=>{v?lsSet(k,v):LSX.removeItem(k)}}
 /* v11：頭像按夢角分開。who='me' 是我自己的；who=某位夢角的 id，就是那位夢角。
  * 每個 APP 的頭像讀寫都以同一位夢角為準（iMessage、通話以前讀寫用的不是同一位，已修好）。 */
@@ -6386,6 +6389,16 @@ d.append(mel('b','',who==='me'?(userName()==='我'?'我':'我（'+userName()+'�
 el.append(im,d,mel('span','','›'));
 el.onclick=()=>showAvView(who);
 }
+/* v13：选角卡片（头像页同款：圆头像 + 名字 + 灰字副标题 + ›；各选角器共用） */
+function pkCard(o){
+const b=mel('button','av-role'+(o.on?' on':''));
+if(o.av){const im=mel('img');im.src=o.av;im.onerror=()=>{im.onerror=null;im.src=DEF_AV};b.append(im)}
+else b.append(mel('span','pk-ic',o.icon||'✦'));
+const d=mel('div');d.append(mel('b','',o.title),mel('small','',o.sub||''));
+b.append(d,mel('span','','›'));
+if(o.fn)b.onclick=o.fn;
+return b;
+}
 function renderAvHub(){
 const home=$('avHome');if(!home)return;
 if(avView&&avView!=='me'&&!charById(avView))avView='';
@@ -6396,8 +6409,15 @@ if(avView==='me')avFill($('avHubMe'),'me');
 else if(avView)avFill($('avHubPet'),avView);
 const box=$('avOther');if(!box)return;box.replaceChildren();
 box.append(mel('h3','','通话与桌面图标'));
-{const _cb=(avView&&avView!=='me')?avView:((callChar()||{}).id||null);const rr=mel('div','avh-row');const im=mel('img');im.src=pcGetOwn('l_call_bg',_cb)||DEF_AV;const pk=()=>pickImg(900,v=>{pcSet('l_call_bg',_cb,v);applyCallSkin();renderAvHub()});im.onclick=pk;const nm=mel('div','nm');nm.append(mel('b','','通话背景图'),mel('small','','来电 / 通话界面 · '+(_cb?cName(charById(_cb)):'預設')));rr.append(im,nm,btn('更换',pk),btn('清除',()=>{pcSet('l_call_bg',_cb,'');applyCallSkin();renderAvHub()}));box.append(rr)}
-{const _cb2=(avView&&avView!=='me')?avView:((callChar()||{}).id||null);const rr=mel('div','avh-row');const inp=mel('input');inp.value=pcGetOwn('l_call_name',_cb2)||'';inp.placeholder='通话昵称（留空=他的名字）';inp.style.cssText='flex:1;border:1px solid #e4e7ee;border-radius:10px;padding:8px 10px;font-size:14px';inp.onchange=()=>{pcSet('l_call_name',_cb2,inp.value.trim());applyCallSkin();toast('通话昵称已保存')};rr.append(inp);box.append(rr)}
+{const chars=loadCharacters();
+box.append(mel('p','av-tip','先选一位夢角，再设置他的来电 / 通话背景图。打电话时，显示的是当事那位夢角自己的背景。'));
+if(!chars.length){box.append(mel('div','subnote','还没有夢角：先去「夢角管理」新增一位。'))}
+else{
+if(!callBgCharId||!charById(callBgCharId))callBgCharId=chars[0].id;
+chars.forEach(ch=>{const has=!!pcGetOwn('l_call_bg',ch.id);box.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:ch.name+' 的通话背景',sub:'来电 / 通话界面 · '+(has?'已更换':'默认'),on:ch.id===callBgCharId,fn:()=>{callBgCharId=ch.id;renderAvHub()}}))});
+const cb=callBgCharId;const rr=mel('div','avh-row');const im=mel('img');im.src=pcGetOwn('l_call_bg',cb)||DEF_AV;const pk=()=>pickImg(900,v=>{pcSet('l_call_bg',cb,v);applyCallSkin();renderAvHub()});im.onclick=pk;const nm=mel('div','nm');nm.append(mel('b','','通话背景图'),mel('small','','来电 / 通话界面 · '+cName(charById(cb))));rr.append(im,nm,btn('更换',pk),btn('清除',()=>{pcSet('l_call_bg',cb,'');applyCallSkin();renderAvHub()}));box.append(rr);
+}}
+{const _cb2=callBgCharId||(loadCharacters()[0]||{}).id||null;const rr=mel('div','avh-row');const inp=mel('input');inp.value=pcGetOwn('l_call_name',_cb2)||'';inp.placeholder='通话昵称（留空=他的名字）';inp.style.cssText='flex:1;border:1px solid #e4e7ee;border-radius:10px;padding:8px 10px;font-size:14px';inp.onchange=()=>{pcSet('l_call_name',_cb2,inp.value.trim());applyCallSkin();toast('通话昵称已保存')};rr.append(inp);box.append(rr)}
 {const rr=mel('div','avh-row');const im=mel('img');im.src=ls('l_home_icon')||'apple-touch-icon.png';im.onerror=()=>{im.onerror=null;im.src=DEF_AV};
 const pk=()=>pickSquare(512,v=>{lsSet('l_home_icon',v);lsFlush();applyHomeIcon();renderAvHub();toast('主画面图标已设置。iOS 需删除旧图标后重新「添加到主画面」才会显示新图标',4200)});
 im.onclick=pk;const nm=mel('div','nm');nm.append(mel('b','','APP 图标'),mel('small','','「添加到主画面」时使用'));rr.append(im,nm,btn('更换',pk),btn('还原',()=>{try{LSX.removeItem('l_home_icon');lsFlush()}catch(e){}applyHomeIcon();renderAvHub();toast('已还原默认图标（同样需要重新添加到主画面）',3500)}));box.append(rr)}
@@ -6449,21 +6469,11 @@ function setCardTab(t){if(t!=='lib'&&t!=='imp')t='lib';cardTab=t;$('cardsPageLib
 /* ===== v10 Part 5：字卡池选择界面（先选池，再进池管理）===== */
 function renderCardPoolPicker(){
 const box=$('cardPoolPicker');if(!box)return;box.replaceChildren();
-const card=mel('div','settings-card');
-card.append(mel('h3','','字卡库'));
-card.append(mel('p','subnote','公共池是所有夢角共用的字卡；每位夢角还有自己的专属池，只属于他，别的夢角抽卡时永远不会抽到。回复、写信、朋友圈评论等抽卡时，只用「公共池＋说话的那位夢角的专属池」。'));
-const mkRow=(label,sub,count,av,fn)=>{
-const r=mel('button','wx-contact-row');
-const im=mel('img','av');im.src=av||PLACEHOLDER_AV;im.alt='';
-const m=mel('div','wx-contact-main');m.append(mel('div','wx-contact-name',label),mel('div','wx-contact-sub',sub));
-const n=mel('b','',count+' 张');n.style.cssText='font-size:13px;color:#888;flex:none';
-r.append(im,m,n);r.onclick=fn;card.append(r);
-};
-mkRow('公共字卡','所有夢角共用',CL.cards.length,PLACEHOLDER_AV,()=>openCardPool('pub'));
+box.append(mel('p','av-tip','公共池是所有夢角共用的字卡；每位夢角还有自己的专属池，只属于他，别的夢角抽卡时永远不会抽到。回复、写信、朋友圈评论等抽卡时，只用「公共池＋说话的那位夢角的专属池」。'));
+box.append(pkCard({icon:'公',title:'公共字卡',sub:'所有夢角共用 · '+CL.cards.length+' 张',fn:()=>openCardPool('pub')}));
 loadCharacters().forEach(ch=>{const n=charPool(ch.id).cards.length;
-mkRow('「'+ch.name+'」的专属字卡','只属于 '+ch.name+'，别的夢角抽不到',n,ch.avatar||PLACEHOLDER_AV,()=>openCardPool(ch.id))});
-if(!loadCharacters().length)card.append(mel('div','subnote','还没有夢角：先去「夢角管理」新增一位，就能给他建专属字卡池。'));
-box.append(card);
+box.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:'「'+ch.name+'」的专属字卡',sub:'只属于 '+ch.name+'，别的夢角抽不到 · '+n+' 张',fn:()=>openCardPool(ch.id)}))});
+if(!loadCharacters().length)box.append(mel('div','subnote','还没有夢角：先去「夢角管理」新增一位，就能给他建专属字卡池。'));
 }
 function openCardPool(sel){
 cardPoolSel=sel;
@@ -7408,15 +7418,8 @@ return;
 }
 $('portPickerHint').textContent='';
 list.forEach(c=>{
-const r=mel('button','wx-contact-row');
-const im=mel('img','av');im.src=c.avatar||PLACEHOLDER_AV;im.alt=c.name;
-const m=mel('div','wx-contact-main');
 const n=portCountFor(c.id);
-m.append(mel('div','wx-contact-name','「'+c.name+'」的立绘库'),mel('div','wx-contact-sub',n?('共 '+n+' 张'+(c.standing?' · 已设当前立绘':'')):'还没有立绘，使用占位立绘'));
-const cnt=mel('b','',n+' 张');cnt.style.cssText='font-size:13px;color:#888;flex:none';
-r.append(im,m,cnt);
-r.onclick=()=>{portCharId=c.id;renderPortraits()};
-box.append(r);
+box.append(pkCard({av:c.avatar||PLACEHOLDER_AV,title:'「'+c.name+'」的立绘库',sub:n?('共 '+n+' 张'+(c.standing?' · 已设当前立绘':'')):'还没有立绘，使用占位立绘',fn:()=>{portCharId=c.id;renderPortraits()}}));
 });
 return;
 }
@@ -17637,13 +17640,7 @@ home.append(mel('div','bub-tip','先选一位夢角，再选要更换气泡的 A
 const list=loadCharacters();
 if(!bubCharId||!charById(bubCharId))bubCharId=list.length?list[0].id:null;
 if(!list.length){home.append(mel('div','subnote','還沒有夢角：先去「夢角管理」新增一位，就能給他換氣泡。'));return}
-const selRow=mel('div','row');selRow.style.cssText='align-items:center;margin-bottom:10px';
-selRow.append(mel('span','','要換哪位夢角的氣泡：'));
-const sel=document.createElement('select');sel.style.cssText='flex:1;padding:8px;border-radius:8px;border:1px solid #ddd';
-list.forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent=ch.name;sel.append(o)});
-sel.value=bubCharId;
-sel.onchange=()=>{bubCharId=sel.value;bubRenderHome()};
-selRow.append(sel);home.append(selRow);
+list.forEach(ch=>{home.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:ch.name,sub:'微信 · iMessage · 微博 · Instagram'+(ch.id===bubCharId?' · 正在设置':''),on:ch.id===bubCharId,fn:()=>{bubCharId=ch.id;bubRenderHome()}}))});
 Object.keys(BUB_APPS).forEach(a=>{
 const A=BUB_APPS[a];const b=mel('button','bub-app');
 const tx=mel('div');tx.append(mel('b','',A.n),mel('small','',bubStatus(a,bubCharId)));
@@ -17917,8 +17914,8 @@ const mk=(c,x,fn)=>{const b=document.createElement('button');b.className=c;b.tex
 /* v11 P1：各 APP 的聊天背景圖也按夢角分開（l_cbg_<app>_<charId>；先選夢角再選 APP；顯示時用目前焦點夢角的圖） */
 const apply=()=>{st.textContent=K.map(([k,,sel])=>{const v=pcGet('l_cbg_'+k,(ctxChar()||{}).id);return v?'#phone '+sel+'{background:url("'+v+'") center/cover no-repeat!important}':''}).join('');window.__cbgApply=apply};
 function render(){view.replaceChildren();
-if(!curChar){const list=document.createElement('div');list.className='nav-list';const chars=loadCharacters();if(!chars.length){list.append(mk('nav-row','還沒有夢角',()=>{}));view.append(list);return}chars.forEach(ch=>list.append(mk('nav-row','💬 '+ch.name+' 的聊天背景',()=>{curChar=ch.id;cur=null;render()})));view.append(list);return}
-if(!cur){const list=document.createElement('div');list.className='nav-list';list.append(mk('nav-row','‹ 选择其他夢角',()=>{curChar=null;render()}));K.forEach(a=>list.append(mk('nav-row',a[1]+(pcGet('l_cbg_'+a[0],curChar)?'　·　已更换':'　·　默认'),()=>{cur=a;render()})));view.append(mel('div','subnote','正在设置：'+cName(charById(curChar))+' 的聊天背景'));view.append(list);return}
+if(!curChar){const chars=loadCharacters();if(!chars.length){view.append(mel('div','subnote','還沒有夢角：先去「夢角管理」新增一位。'));return}view.append(mel('p','av-tip','先选一位夢角，再换他各 APP 的聊天背景。'));chars.forEach(ch=>{view.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:ch.name+' 的聊天背景',sub:'微信 · 微博 · iMessage · Instagram',fn:()=>{curChar=ch.id;cur=null;render()}}))});return}
+if(!cur){view.append(mk('','‹ 选择其他夢角',()=>{curChar=null;render()}));view.append(mel('p','av-tip','正在设置：'+cName(charById(curChar))+' 的聊天背景'));const GLYPH={wx:'微',wb:'博',im:'iM',ig:'IG'};K.forEach(a=>{view.append(pkCard({icon:GLYPH[a[0]]||a[1][0],title:a[1],sub:pcGet('l_cbg_'+a[0],curChar)?'已更换':'默认',fn:()=>{cur=a;render()}}))});return}
 const v=pcGet('l_cbg_'+cur[0],curChar),pv=document.createElement('div');pv.className='pv';if(v)pv.style.backgroundImage='url("'+v+'")';else pv.textContent='默认背景';
 view.append(mk('','‹ 选择其他 APP',()=>{cur=null;render()}),Object.assign(document.createElement('h3'),{textContent:cName(charById(curChar))+' · '+cur[1]}),pv,mk('','更换背景图',()=>f.click()),mk('','恢复默认',()=>{pcSet('l_cbg_'+cur[0],curChar,'');apply();render()}))}
 f.onchange=()=>{if(!f.files[0])return;const im=new Image(),u=URL.createObjectURL(f.files[0]);im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,1000/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pcSet('l_cbg_'+cur[0],curChar,c.toDataURL('image/jpeg',.8));apply();render();URL.revokeObjectURL(u);f.value=''};im.src=u};
@@ -18088,7 +18085,7 @@ const _lw=loadWrites();if(_lw){toast(cName(_lw)+' 写了一条新备忘录');if(
 if(here&&free&&view!=='edit')loadAsks()},5000);
 const sel=[[60,'每 1 分钟'],[600,'每 10 分钟'],[1800,'每半小时'],[3600,'每 1 小时'],[7200,'每 2 小时'],[21600,'每 6 小时'],[86400,'每天']];
 const box=$('notesProb');if(box){let notesCharId=null;const set=(k,v)=>{const id=notesCharId||((firstChar()||{}).id)||null;const o=NC(id);o[k]=+v;if(id)lsSet('l_notes_cfg_'+id,JSON.stringify(o));else lsSet('l_notes_cfg',JSON.stringify(o))};
-const buildNotesProb=()=>{box.replaceChildren();const list=loadCharacters();if(!notesCharId||!charById(notesCharId))notesCharId=list.length?list[0].id:null;const sel=document.createElement('select');sel.style.cssText='width:100%;padding:8px;border-radius:8px;border:1px solid #ddd;margin-bottom:6px';if(!list.length){const o=document.createElement('option');o.textContent='還沒有夢角';sel.append(o)}list.forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent='备忘录概率 · '+ch.name;sel.append(o)});if(notesCharId)sel.value=notesCharId;sel.onchange=()=>{notesCharId=sel.value;buildNotesProb()};box.append(sel);
+const buildNotesProb=()=>{box.replaceChildren();const list=loadCharacters();if(!notesCharId||!charById(notesCharId))notesCharId=list.length?list[0].id:null;const selEl=document.createElement('select');selEl.style.cssText='width:100%;padding:8px;border-radius:8px;border:1px solid #ddd;margin-bottom:6px';if(!list.length){const o=document.createElement('option');o.textContent='還沒有夢角';selEl.append(o)}list.forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent='备忘录概率 · '+ch.name;selEl.append(o)});if(notesCharId)selEl.value=notesCharId;selEl.onchange=()=>{notesCharId=selEl.value;buildNotesProb()};box.append(selEl);
 [['approve','我请求查看时，夢角同意的概率'],['ask','夢角请求查看我的概率'],['askGap','夢角请求的检测间隔',1],['write','夢角写备忘录的概率'],['gap','夢角写备忘录的检测间隔',1],['draw','夢角写的时候顺便画图的概率']].forEach(([k,name,time])=>{const lab=el('div','',name);lab.style.cssText='font-size:13px;margin-top:12px';box.append(lab);
 if(time){const m=el('select');sel.forEach(([v,t])=>{const p=el('option','',t);p.value=v;m.append(p)});m.value=NC(notesCharId)[k];m.onchange=()=>set(k,m.value);box.append(m)}
 else{const line=el('div','range-line'),r=el('input'),b=el('b','',NC(notesCharId)[k]+'%');r.type='range';r.max=100;r.value=NC(notesCharId)[k];r.oninput=()=>{b.textContent=r.value+'%';set(k,r.value)};line.append(r,b);box.append(line)}})};buildNotesProb()}
