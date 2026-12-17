@@ -2653,7 +2653,34 @@ if(!gate||!body)return;
 function lsGet(){try{var s=window.localStorage.getItem(LS_KEY);return s?JSON.parse(s):null}catch(e){return null}}
 function lsSet(v){try{if(v)window.localStorage.setItem(LS_KEY,JSON.stringify(v));else window.localStorage.removeItem(LS_KEY)}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function enter(){gate.classList.add('sy-gate-hide');window.__syGatePassed=true}
+function enter(){gate.classList.add('sy-gate-hide');window.__syGatePassed=true;mountAccountRow()}
+function mountAccountRow(){
+  function tryMount(){
+    var menu=document.getElementById('setMenu');
+    if(!menu)return;
+    var sess=lsGet();
+    var email=(sess&&sess.email)||'';
+    var row=document.getElementById('syGateAccountRow');
+    if(row){
+      var em=document.getElementById('syGateAccountEmail');
+      if(em&&em.textContent!==email)em.textContent=email;
+      return;
+    }
+    row=document.createElement('div');
+    row.id='syGateAccountRow';
+    row.className='settings-card';
+    row.innerHTML='<h3>登录账号</h3><p id="syGateAccountEmail" style="font-size:14px;color:#333;margin:0 0 10px;word-break:break-all"></p><button type="button" id="syGateLogoutBtn" style="width:100%;padding:12px;border:0;border-radius:12px;background:#f3eef8;color:#6b5b8e;font-size:15px">退出登录</button>';
+    menu.appendChild(row);
+    document.getElementById('syGateAccountEmail').textContent=email;
+    document.getElementById('syGateLogoutBtn').onclick=function(){
+      if(!confirm('确定要退出登录吗？退出后需要重新登录才能进入。'))return;
+      lsSet(null);
+      location.reload();
+    };
+  }
+  tryMount();
+  setInterval(tryMount,2000);
+}
 function req(path,opts){
   opts=opts||{};
   var headers={'apikey':SB_KEY,'Content-Type':'application/json'};
