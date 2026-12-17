@@ -14,10 +14,10 @@
 :root{--ink:#2b2d33;--muted:#8a8d96;--accent:#7b86a3;--glass:#ffffffd9;--line:#ffffff75;--wallpaper:linear-gradient(150deg,#f5f6f8,#c8cacf 55%,#919299);--wx-font:14px}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;color:var(--ink)}
-body{min-height:100svh;background:#eef0f4}
+body{min-height:100svh;min-height:100dvh;background:#eef0f4}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
-.phone{position:relative;width:min(100%,520px);height:100svh;min-height:620px;margin:auto;overflow:hidden;background:var(--wallpaper) center/cover no-repeat;display:flex;flex-direction:column;isolation:isolate}
+.phone{position:relative;width:min(100%,520px);height:100svh;height:100dvh;min-height:620px;margin:auto;overflow:hidden;background:var(--wallpaper) center/cover no-repeat;display:flex;flex-direction:column;isolation:isolate}
 .phone:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#221d2412,#211b2530 58%,#211b253f);z-index:-1}
 .statusbar{height:calc(env(safe-area-inset-top) + 35px);padding:env(safe-area-inset-top) 22px 0;display:flex;justify-content:space-between;align-items:center;color:white;text-shadow:0 1px 5px #0005;font-size:12px;flex:none}
 .screen{position:absolute;inset:calc(env(safe-area-inset-top) + 35px) 0 0;display:none;flex-direction:column;overflow:auto;will-change:transform;padding-bottom:env(safe-area-inset-bottom)}
@@ -3589,8 +3589,8 @@ window.addEventListener('pagehide',fl);
 window.__s=2;const $=id=>document.getElementById(id);
 window.__s=3;const ls=k=>{try{return LSX.getItem(k)}catch{return null}};
 window.__s=4;const lsSet=(k,v)=>{try{LSX.setItem(k,v);return true}catch{return false}};
-window.__s=5;const DEFAULT_API='https://api-enhanced.vercel.app';
-window.__s=5.1;const FALLBACK_APIS=['https://api-enhanced.vercel.app','https://netease-cloud-music-api-six.vercel.app','https://ncm-api.vercel.app'];
+window.__s=5;const DEFAULT_API='https://ncm-api.vercel.app';
+window.__s=5.1;const FALLBACK_APIS=['https://ncm-api.vercel.app','https://netease-cloud-music-api.vercel.app','https://api-netease.vercel.app','https://ncm-api-enhanced.vercel.app'];/* 只放回顯 Origin 的實例：api-enhanced 無 ACAO、six 寫死他人域名，瀏覽器會擋 */
 let apiIdx=(()=>{try{const n=parseInt(ls('l_netease_api_idx')||'0',10);return isNaN(n)?0:((n%FALLBACK_APIS.length)+FALLBACK_APIS.length)%FALLBACK_APIS.length}catch(e){return 0}})();
 const PLACEHOLDER_AV_EARLY='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><rect width="240" height="240" fill="#e9ebf0"/><circle cx="120" cy="96" r="44" fill="#b9bec9"/><path d="M40 240c0-52 36-84 80-84s80 32 80 84z" fill="#b9bec9"/></svg>');
 const PLACEHOLDER_STAND_EARLY='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="640" viewBox="0 0 480 640"><rect width="480" height="640" fill="#eef0f4"/><circle cx="240" cy="150" r="72" fill="#c3c8d2"/><path d="M120 640c0-120 54-190 120-190s120 70 120 190z" fill="#c3c8d2"/><text x="240" y="540" font-size="34" fill="#8a8d96" text-anchor="middle" font-family="sans-serif">上傳立繪</text><text x="240" y="580" font-size="20" fill="#a6a9b2" text-anchor="middle" font-family="sans-serif">在夢角管理上傳自己的圖片</text></svg>');
@@ -6673,7 +6673,7 @@ let url=base+path;
 if(auth&&LSX.getItem('l_netease_cookie'))url+=(url.includes('?')?'&':'?')+'cookie='+encodeURIComponent(LSX.getItem('l_netease_cookie'));
 const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),12000);
 try{
-const r=await fetch(url,{cache:'no-store',signal:ac.signal});
+const r=await fetch(url,{cache:'no-store',credentials:'omit',mode:'cors',signal:ac.signal});
 clearTimeout(tm);
 if(!r.ok)throw Error('接口返回 '+r.status);
 return await r.json();
@@ -6681,22 +6681,20 @@ return await r.json();
 }
 async function api(path,auth=false){
 const first=apiBase();
-try{const d=await apiOnce(first,path,auth);try{window.__mhApiOk&&window.__mhApiOk(first)}catch(e){}return d}
-catch(e1){
-const next=FALLBACK_APIS.find(u=>u!==first)||DEFAULT_API;
-try{
-const d=await apiOnce(next,path,auth);
-apiIdx=FALLBACK_APIS.indexOf(next);lsSet('l_netease_api_idx',String(apiIdx));LSX.removeItem('l_netease_api');
+const order=[first].concat(FALLBACK_APIS.filter(u=>u!==first));
+const errs=[];
+for(const base of order){
+try{const d=await apiOnce(base,path,auth);
+if(base!==first){apiIdx=FALLBACK_APIS.indexOf(base);lsSet('l_netease_api_idx',String(apiIdx));LSX.removeItem('l_netease_api');
 const inp=$('apiSetting');if(inp)inp.value='';
-try{window.__mhApiOk&&window.__mhApiOk(next)}catch(e){}
-try{toast('原接口不可用，已自动切换备用接口：'+apiHost(next))}catch(e){}
-return d;
-}catch(e2){
-const msg='接口请求失败：'+(e1&&e1.message||e1)+'；备用接口也失败：'+(e2&&e2.message||e2);
+try{toast('原接口不可用，已自动切换备用接口：'+apiHost(base))}catch(e){}}
+try{window.__mhApiOk&&window.__mhApiOk(base)}catch(e){}
+return d}
+catch(e){errs.push(apiHost(base)+'：'+(e&&e.message||e))}
+}
+const msg='接口请求失败（'+errs.join('；')+'）';
 try{window.__mhApiFail&&window.__mhApiFail(msg)}catch(e){}
 throw Error(msg);
-}
-}
 }
 function musicNoUrlMsg(s,it){
 if(s&&s.fee===1&&!hasCookie())return 'VIP歌曲，登录后可听';
@@ -18188,7 +18186,8 @@ boot();
 <style id="music-home-css">
 /* ===== 网易云仿真主页 / 心动 / 漫游 / 迷你条 / 一起听弹窗 ===== */
 #musicScreen.mh-home .appbar,#musicScreen.mh-home .m-tg-btn{display:none!important}
-#musicScreen .mh-wrap{position:absolute;inset:0;display:flex;flex-direction:column;background:#f5f6f8;color:#23252b;z-index:4}
+#musicScreen{padding-bottom:0}
+#musicScreen .mh-wrap{position:absolute;inset:0;height:100%;display:flex;flex-direction:column;background:#f5f6f8;color:#23252b;z-index:4}
 #musicScreen .mh-wrap.hidden{display:none}
 .mh-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:132px;scrollbar-width:none}
 .mh-scroll::-webkit-scrollbar{display:none}
@@ -18812,8 +18811,8 @@ async function startHeart(){
 /* ---------- 漫游模式 ---------- */
 async function roamSongs(){
   const tries=[
-    async()=>{const d=await api('/personalized/newsong?limit=30&timestamp='+Date.now(),hasCookie());
-      return (d.result||[]).map(x=>x.song||x).filter(x=>x&&x.id)},
+    async()=>{const d=await api('/top/song?type=0&timestamp='+Date.now(),hasCookie());
+      return (d.data||[]).filter(x=>x&&x.id).slice(0,30)},
     async()=>{const d=await api('/recommend/songs?timestamp='+Date.now(),true);
       return (d.data&&d.data.dailySongs)||[]},
     async()=>{const kw=['治愈','钢琴','晚安','纯音乐','民谣','日系'][Math.floor(Math.random()*6)];
@@ -19011,7 +19010,7 @@ async function fetchDisc(force){
   }
   discBusy=true;discAttemptAt=Date.now();discErr='';
   const out={ts:Date.now(),rec:[],radar:[],recSongs:[],film:[],mood:[],rap:[],top:[],custom:[],likedSongs:[]};
-  const grab=async(fn,apply)=>{try{apply(await fn())}catch(e){}};
+  let firstErr='';const grab=async(fn,apply)=>{try{apply(await fn())}catch(e){if(!firstErr)firstErr=(e&&e.message)||String(e)}};
   /* 分批，避免一次打爆接口 */
   await Promise.all([
     grab(async()=>{const d=await api('/personalized?limit=30&timestamp='+Date.now(),hasCookie());
@@ -19019,17 +19018,15 @@ async function fetchDisc(force){
     grab(async()=>{const d=await api('/toplist?timestamp='+Date.now(),hasCookie());
       return (d.list||[]).map(normPl).filter(Boolean)},v=>{out.top=v.slice(0,12)}),
     grab(async()=>{
-      try{const d=await api('/recommend/songs?timestamp='+Date.now(),true);
-        const s=((d.data&&d.data.dailySongs)||[]).map(normSong).filter(Boolean);if(s.length)return s}catch(e){}
-      const d=await api('/personalized/newsong?limit=18&timestamp='+Date.now(),hasCookie());
-      return (d.result||[]).map(normSong).filter(Boolean)},v=>{out.recSongs=v.slice(0,18)})
+      if(hasCookie()){try{const d=await api('/recommend/songs?timestamp='+Date.now(),true);
+        const s=((d.data&&d.data.dailySongs)||[]).map(normSong).filter(Boolean);if(s.length)return s}catch(e){}}
+      const d=await api('/top/song?type=0&timestamp='+Date.now(),hasCookie());
+      return (d.data||[]).map(normSong).filter(Boolean)},v=>{out.recSongs=v.slice(0,18)})
   ]);
-  await Promise.all([
-    grab(()=>discCat('影视原声'),v=>{out.film=v}),
-    grab(()=>discCat('治愈'),v=>{out.mood=v}),
-    grab(()=>discCat('说唱'),v=>{out.rap=v}),
-    grab(()=>discCat('流行'),v=>{if(!out.custom.length)out.custom=v})
-  ]);
+  await grab(()=>discCat('影视原声'),v=>{out.film=v});
+  await grab(()=>discCat('治愈'),v=>{out.mood=v});
+  await grab(()=>discCat('说唱'),v=>{out.rap=v});
+  if(!out.custom.length)await grab(()=>discCat('流行'),v=>{out.custom=v});
   await Promise.all([
     grab(async()=>{
       const rs=await Promise.allSettled([discRadar('私人雷达','私人\n雷达'),discRadar('怀旧雷达','怀旧\n雷达'),discRadar('宝藏雷达','宝藏\n雷达')]);
@@ -19045,7 +19042,7 @@ async function fetchDisc(force){
     discData=out;discoverPls=out.rec;
     try{S('l_music_disc_cache',out)}catch(e){}
   }else{
-    discErr='推荐暂时加载不到';
+    discErr=firstErr||'推荐暂时加载不到';
     if(!discData){try{const c=J('l_music_disc_cache',null);if(c&&c.ts){discData=c;discoverPls=c.rec||[]}}catch(e){}}
   }
   if(tab==='discover'&&view==='home')renderHome();
@@ -19117,7 +19114,7 @@ function renderDiscover(){
 
   if(!discData&&discBusy)scroll.append(el('div','mh-empty','正在加载推荐…'));
   else if(!discData&&discErr){
-    scroll.append(el('div','mh-empty','推荐暂时加载不到\n心动和漫游还能用'));
+    scroll.append(el('div','mh-empty','推荐加载失败：'+discErr+'\n心动和漫游还能用，也可点下方切换备用接口'));
     const rt=el('button','mh-retry','重新加载');rt.id='mhDiscRetry';
     rt.onclick=()=>{discAttemptAt=0;fetchDisc(true);renderHome()};
     scroll.append(rt);
