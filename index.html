@@ -2658,10 +2658,15 @@ function req(path,opts){
   opts=opts||{};
   var headers={'apikey':SB_KEY,'Content-Type':'application/json'};
   if(opts.token)headers['Authorization']='Bearer '+opts.token;
-  var ctrl=null,timer=null;
-  try{ctrl=new AbortController();timer=setTimeout(function(){ctrl.abort()},15000)}catch(e){}
-  return fetch(SB_URL+path,{method:opts.method||'GET',headers:headers,body:opts.body?JSON.stringify(opts.body):undefined,signal:ctrl?ctrl.signal:undefined})
-    .then(function(r){if(timer)clearTimeout(timer);return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}return{status:r.status,json:j}})});
+  function attempt(){
+    var ctrl=null,timer=null;
+    try{ctrl=new AbortController();timer=setTimeout(function(){ctrl.abort()},60000)}catch(e){}
+    return fetch(SB_URL+path,{method:opts.method||'GET',headers:headers,body:opts.body?JSON.stringify(opts.body):undefined,signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){if(timer)clearTimeout(timer);return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}return{status:r.status,json:j}})});
+  }
+  return attempt().catch(function(e){
+    return new Promise(function(res){setTimeout(res,1500)}).then(attempt);
+  });
 }
 function saveSession(j,email,approvedCached){
   var s={access_token:j.access_token,refresh_token:j.refresh_token,
