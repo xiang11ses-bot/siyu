@@ -3856,9 +3856,9 @@ window.addEventListener('pagehide',fl);
 window.__s=2;const $=id=>document.getElementById(id);
 window.__s=3;const ls=k=>{try{return LSX.getItem(k)}catch{return null}};
 window.__s=4;const lsSet=(k,v)=>{try{LSX.setItem(k,v);return true}catch{return false}};
-window.__s=5;const DEFAULT_API='https://ncm-api.vercel.app';
-window.__s=5.1;const FALLBACK_APIS=['https://ncm-api.vercel.app','https://netease-cloud-music-api.vercel.app','https://api-netease.vercel.app','https://ncm-api-enhanced.vercel.app'];/* 只放回顯 Origin 的實例：api-enhanced 無 ACAO、six 寫死他人域名，瀏覽器會擋 */
-let apiIdx=(()=>{try{const n=parseInt(ls('l_netease_api_idx')||'0',10);return isNaN(n)?0:((n%FALLBACK_APIS.length)+FALLBACK_APIS.length)%FALLBACK_APIS.length}catch(e){return 0}})();
+window.__s=5;const DEFAULT_API='https://zm.wwoyun.cn';
+window.__s=5.1;const FALLBACK_APIS=['https://zm.wwoyun.cn','https://wyyapi.9ll.uk','https://ncm-api.vercel.app','https://netease-cloud-music-api.vercel.app','https://api-netease.vercel.app','https://ncm-api-enhanced.vercel.app'];/* 非 Vercel 優先（內地 vercel.app 常超時）：zm.wwoyun.cn 公開實例、wyyapi.9ll.uk 自訂域名；其後 vercel 備援。只放回顯 Origin 的實例 */
+let apiIdx=(()=>{try{const n=parseInt(ls('l_netease_api_idx2')||'0',10);return isNaN(n)?0:((n%FALLBACK_APIS.length)+FALLBACK_APIS.length)%FALLBACK_APIS.length}catch(e){return 0}})();
 const PLACEHOLDER_AV_EARLY='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><rect width="240" height="240" fill="#e9ebf0"/><circle cx="120" cy="96" r="44" fill="#b9bec9"/><path d="M40 240c0-52 36-84 80-84s80 32 80 84z" fill="#b9bec9"/></svg>');
 const PLACEHOLDER_STAND_EARLY='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="640" viewBox="0 0 480 640"><rect width="480" height="640" fill="#eef0f4"/><circle cx="240" cy="150" r="72" fill="#c3c8d2"/><path d="M120 640c0-120 54-190 120-190s120 70 120 190z" fill="#c3c8d2"/><text x="240" y="540" font-size="34" fill="#8a8d96" text-anchor="middle" font-family="sans-serif">上傳立繪</text><text x="240" y="580" font-size="20" fill="#a6a9b2" text-anchor="middle" font-family="sans-serif">在夢角管理上傳自己的圖片</text></svg>');
 window.__s=6;const DEF_AV=PLACEHOLDER_AV_EARLY;
@@ -6872,7 +6872,7 @@ try{pending[k]?LSX.setItem(k,pending[k]):LSX.removeItem(k)}catch{fail=true}
 pending={};
 try{
 const api=$('apiSetting').value.trim().replace(/\/+$/,'');
-(api&&api!==DEFAULT_API&&FALLBACK_APIS.indexOf(api)<0)?LSX.setItem('l_netease_api',api):LSX.removeItem('l_netease_api');if(FALLBACK_APIS.indexOf(api)>=0){apiIdx=FALLBACK_APIS.indexOf(api);lsSet('l_netease_api_idx',String(apiIdx))}try{window.__mhApiOk&&window.__mhApiOk()}catch(e){}
+(api&&api!==DEFAULT_API&&FALLBACK_APIS.indexOf(api)<0)?LSX.setItem('l_netease_api',api):LSX.removeItem('l_netease_api');LSX.removeItem('l_netease_api_good');if(FALLBACK_APIS.indexOf(api)>=0){apiIdx=FALLBACK_APIS.indexOf(api);lsSet('l_netease_api_idx2',String(apiIdx));lsSet('l_netease_api_good',api)}try{window.__mhApiOk&&window.__mhApiOk()}catch(e){}
 let a=Math.max(0,Math.min(3600,Number($('replyMin').value)||0));
 let b=Math.max(0,Math.min(3600,Number($('replyMax').value)||0));
 if(a>b)[a,b]=[b,a];
@@ -6927,8 +6927,11 @@ try{window.addEventListener('pagehide',stopListen);
 try{$('distanceRandom').onclick=()=>{$('distanceValue').textContent=(0.5+Math.random()*9.4).toFixed(1)};
 }catch(__e){__rep(__e,2037)}
 
+function apiCustom(){return (ls('l_netease_api')||'').trim().replace(/\/+$/,'');}
 function apiBase(){
-const stored=(ls('l_netease_api')||'').trim().replace(/\/+$/,'');
+const good=(ls('l_netease_api_good')||'').trim().replace(/\/+$/,'');
+if(good)return good;
+const stored=apiCustom();
 if(stored)return stored;
 const inp=$('apiSetting');const iv=inp?inp.value.trim().replace(/\/+$/,''):'';
 if(iv&&iv!==DEFAULT_API&&FALLBACK_APIS.indexOf(iv)<0)return iv;
@@ -6948,13 +6951,13 @@ return await r.json();
 }
 async function api(path,auth=false){
 const first=apiBase();
-const order=[first].concat(FALLBACK_APIS.filter(u=>u!==first));
+const order=[...new Set([first,apiCustom()].filter(Boolean).concat(FALLBACK_APIS))];
 const errs=[];
 for(const base of order){
 try{const d=await apiOnce(base,path,auth);
-if(base!==first){apiIdx=FALLBACK_APIS.indexOf(base);lsSet('l_netease_api_idx',String(apiIdx));LSX.removeItem('l_netease_api');
-const inp=$('apiSetting');if(inp)inp.value='';
-try{toast('原接口不可用，已自动切换备用接口：'+apiHost(base))}catch(e){}}
+lsSet('l_netease_api_good',base);
+if(FALLBACK_APIS.indexOf(base)>=0){apiIdx=FALLBACK_APIS.indexOf(base);lsSet('l_netease_api_idx2',String(apiIdx))}
+if(base!==first){try{toast('原接口不可用，已自动切换备用接口：'+apiHost(base))}catch(e){}}
 try{window.__mhApiOk&&window.__mhApiOk(base)}catch(e){}
 return d}
 catch(e){errs.push(apiHost(base)+'：'+(e&&e.message||e))}
@@ -7247,10 +7250,18 @@ if(cover)$('albumArt').src=cover;
 $('musicStatus').textContent='正在获取播放地址…';
 const lv=$('qualitySel').value;
 const fromApi=async level=>{
-const d=await api('/song/url/v1?id='+s.id+'&level='+(LSX.getItem('l_netease_cookie')?level:'standard')+'&realIP=116.25.146.177&timestamp='+Date.now(),!!LSX.getItem('l_netease_cookie'));
+const auth=!!LSX.getItem('l_netease_cookie');
+try{
+const d=await api('/song/url/v1?id='+s.id+'&level='+(auth?level:'standard')+'&realIP=116.25.146.177&timestamp='+Date.now(),auth);
 const it=d.data?.[0];
-if(!it||!it.url)throw Error(musicNoUrlMsg(s,it));
-return{u:httpsUrl(it.url),trial:!!it.freeTrialInfo};
+if(it&&it.url)return{u:httpsUrl(it.url),trial:!!it.freeTrialInfo};
+throw Error(musicNoUrlMsg(s,it));
+}catch(e1){
+const d2=await api('/song/url?id='+s.id+'&br='+(auth?320000:128000)+'&realIP=116.25.146.177&timestamp='+Date.now(),auth);
+const it2=d2.data?.[0];
+if(!it2||!it2.url)throw e1;
+return{u:httpsUrl(it2.url),trial:!!it2.freeTrialInfo};
+}
 };
 const cached=await macGet(String(s.id));
 if(req!==playReq)return;
@@ -19518,7 +19529,7 @@ function openEditSheet(){
 /* 接口：当前主机名显示 + 切换备用（默认/备援由 api 核心自动切换并记住） */
 function apiLabelText(){
 try{const base=apiBase(),custom=!!(ls('l_netease_api')||'').trim();
-return '当前接口：'+apiHost(base)+(custom?'（自定义）':base===DEFAULT_API?'（默认）':'（备用）');
+return '当前接口：'+apiHost(base)+((custom&&base===apiCustom())?'（自定义）':base===DEFAULT_API?'（默认）':'（备用）');
 }catch(e){return '当前接口：默认接口'}
 }
 function updateApiLabels(){
@@ -19529,8 +19540,7 @@ if(inp)try{inp.placeholder='留空使用当前接口 '+apiBase()+'，也可填�
 function switchApi(){
 const cur=apiBase(),ci=FALLBACK_APIS.indexOf(cur);
 const n=ci>=0?(ci+1)%FALLBACK_APIS.length:0;
-apiIdx=n;lsSet('l_netease_api_idx',String(n));LSX.removeItem('l_netease_api');
-const inp=document.getElementById('apiSetting');if(inp)inp.value='';
+apiIdx=n;lsSet('l_netease_api_idx2',String(n));lsSet('l_netease_api_good',FALLBACK_APIS[n]);
 discData=null;discAttemptAt=0;updateApiLabels();
 toast('已切换备用接口：'+apiHost(FALLBACK_APIS[n]));
 if(view==='home')renderHome();
