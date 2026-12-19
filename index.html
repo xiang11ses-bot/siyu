@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="sy-version" content="20261220-2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -414,6 +415,12 @@ button{cursor:pointer}
 .cardrow .t{flex:1;word-break:break-all;line-height:1.45}
 .cardrow select{width:92px!important;flex:none;padding:6px!important;font-size:12px}
 .cardrow .x{flex:none;background:none!important;color:#c0614b!important;padding:6px!important;font-size:15px!important}
+.cardrow,.cardrow button,.cardrow select,#cardList{touch-action:manipulation}
+.cardrow.sel{background:#eef2ff;border-radius:10px;padding-left:6px;padding-right:6px}
+.cardrow .cb{flex:none;width:20px;height:20px;margin:0;accent-color:#5b6ee1}
+#cardBatchBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#cardBatchBar .subnote{flex:1;min-width:70px}
+#sec-cards #cardSearch{font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{background:#eff1f6;border-radius:14px;padding:5px 6px 5px 11px;font-size:12px;display:flex;align-items:center;gap:4px}
 .chip button{padding:0 6px!important;background:none!important;color:#c0614b!important;font-size:14px!important}
@@ -3244,6 +3251,7 @@ var hint=document.getElementById('syLoadHint');
 if(!splash||!enterBtn){window.__xzSplashPending=false;return;}
 var dismissed=false;
 function setProgress(p){
+  if(window.__syHintLock)return;
   p=Math.min(100,Math.max(0,p));
   if(fill)fill.style.transform='scaleX('+(p/100)+')';
   if(fill2)fill2.style.transform='scaleX('+(p/100)+')';
@@ -3810,7 +3818,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261220-1</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <!-- 机率 -->
 <div class="set-sec hidden" id="sec-probs">
 <div id="probMenu" class="nav-list"></div>
@@ -3862,6 +3870,8 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <input id="cardSearch" placeholder="搜索字卡关键词">
 <select id="cardFilter"></select>
 <div class="subnote" id="cardCount"></div>
+<div class="row" style="margin:8px 0"><button id="cardBatchBtn">批量删除</button></div>
+<div id="cardBatchBar" class="hidden"><button id="cardBatchAll">全选当前筛选</button><span class="subnote" id="cardBatchInfo">已选 0 张</span><button id="cardBatchDel">删除所选</button><button id="cardBatchCancel">取消</button></div>
 <div id="cardList"></div>
 <button id="cardMore" class="hidden" style="margin-top:8px">显示更多</button>
 </div>
@@ -4215,12 +4225,60 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 var started=false,real=null;
 try{real=window.localStorage}catch(e){}
 function memShim(){var m=new Map();return{getItem:function(k){return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(k)},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i<a.length?a[i]:null},get length(){return m.size}}}
+/* 开屏完整性：本脚本排在 mainApp 之前执行，IndexedDB 常比 1MB 主程式下载完成更早返回，
+   以前会把「还没下载完」误报成「文件不完整」。现在等 mainApp 尾部标记到齐才启动，
+   真截断（解析结束仍不完整/长时间停滞）才走有上限的自动重新读取，绝不清网站数据。 */
+var SY_MAIN_EXPECT=960000,SY_BOOT_MAX=3,bootWaitT0=Date.now(),pendingShim,hasPending=false;
+function syHint(t){window.__syHintLock=1;try{var h=document.getElementById('syLoadHint');if(h)h.textContent=t;var sh=document.querySelector('.lock-swipe-hint');if(sh&&!window.__appReady)sh.textContent=t}catch(_){}}
+function syRetryCount(){try{return Number(sessionStorage.getItem('sy_boot_retry')||0)||0}catch(_){return 0}}
+function syBootRecover(reason){
+ var n=syRetryCount();
+ window.__bootErr=reason;
+ if(n<SY_BOOT_MAX&&/^https?:$/.test(location.protocol)){
+  try{sessionStorage.setItem('sy_boot_retry',String(n+1))}catch(_){}
+  syHint('文件没读完整，正在自动重新读取（'+(n+1)+'/'+SY_BOOT_MAX+'）…');
+  var url=location.pathname+'?syboot='+(n+1)+'&t='+Date.now()+(location.hash||'');
+  window.__syBootRetryUrl=url;
+  setTimeout(function(){try{location.replace(url)}catch(_){try{location.reload()}catch(__){}}},900+n*700);
+  return true;
+ }
+ syHint('文件没读完整，点这里重新读取');
+ try{var sp=document.getElementById('sySplash');if(sp){sp.style.display='';sp.classList.remove('sy-fade');
+  sp.onclick=function(){try{sessionStorage.removeItem('sy_boot_retry')}catch(_){}location.reload()}}}catch(_){}
+ if(window.__showFail)window.__showFail();
+ return false;
+}
+function syMainSrc(){var el=document.getElementById('mainApp');return el?el.textContent:''}
+function syMainComplete(src){return src.indexOf('window.__appReady=1')>=0&&src.indexOf('SY_MAIN_END')>=0}
 function start(shim){
-if(started)return;started=true;window.__lsxStarted=1;window.__lsxStartTime=Date.now();
+if(started)return;
+var src=syMainSrc();
+if(!syMainComplete(src)){
+ pendingShim=shim;hasPending=true;
+ var kb=Math.round(src.length/1024);
+ syHint('正在读取… '+kb+'KB');
+ try{var f=document.getElementById('syBarFill');if(f)f.style.transform='scaleX('+Math.min(.95,src.length/SY_MAIN_EXPECT)+')'}catch(_){}
+ var parsed=document.readyState!=='loading';
+ var stalled=Date.now()-bootWaitT0>90000;
+ if(parsed||stalled){
+  started=true;window.__lsxStarted=1;window.__lsxStartTime=Date.now();window.LSX=shim||real||memShim();
+  syBootRecover('文件不完整：只读到'+kb+'KB');
+  return;
+ }
+ setTimeout(function(){if(hasPending){var p=pendingShim;pendingShim=null;hasPending=false;start(p)}},150);
+ return;
+ }
+started=true;window.__lsxStarted=1;window.__lsxStartTime=Date.now();
 window.LSX=shim||real||memShim();
-try{var src=document.getElementById('mainApp').textContent;if(src.indexOf('window.__appReady=1')<0){window.__bootErr='文件不完整：只读到'+Math.round(src.length/1024)+'KB，请重新导入完整的 index.html';if(window.__showFail)window.__showFail()}else{var synErr=null;try{new Function(src)}catch(e){synErr=e}if(synErr){window.__bootErr='语法错误：'+String(synErr.message||synErr);if(window.__showFail)window.__showFail()}else{var s=document.createElement('script');s.textContent=src;document.body.append(s)}}}catch(e){window.__bootErr=String(e&&e.message||e)}
+try{var synErr=null;try{new Function(src)}catch(e){synErr=e}
+ if(synErr){syBootRecover('语法错误：'+String(synErr.message||synErr))}
+ else{var sc=document.createElement('script');sc.textContent=src;document.body.append(sc);
+  if(window.__appReady){window.__syHintLock=0;try{sessionStorage.removeItem('sy_boot_retry')}catch(_){}}
+  else setTimeout(function(){if(!window.__appReady)syBootRecover(window.__bootErr||'启动未完成')},3000);
+ }}catch(e){syBootRecover(String(e&&e.message||e))}
 var l=document.getElementById('lockScreen');if(l&&window.__appReady)l.classList.remove('booting');
 }
+window.__syBoot={complete:syMainComplete,recover:syBootRecover,retryCount:syRetryCount};
 window.addEventListener('error',function(e){if(!window.__bootErr)window.__bootErr=(e.message||'error')+(window.__s?' @L'+window.__s:'');if(!window.__appReady&&window.__showFail)window.__showFail()});
 (function(){
 window.__pageT0=Date.now();var l=document.getElementById('lockScreen'),h=document.getElementById('unlockHint'),e=document.getElementById('lockTime');
@@ -5517,16 +5575,24 @@ saveLib();saveCharLibs();refreshCatSelects();renderCards();renderCardPoolPicker(
 d.append(x);box.append(d);
 });
 }
-window.__s=722;let cardLimit=60;
+window.__s=722;let cardLimit=60;let cardBatch=false;let cardSel=new Set();let cardSelPoolKey='';let cardFiltered=[];
 function renderCards(resetLimit){
 if(resetLimit)cardLimit=60;
 const pool=curCardPool();
 const q=$('cardSearch').value.trim().toLowerCase(),f=$('cardFilter').value||'';
 const list=pool.cards.filter(c=>(f==='__all'||c.c===f)&&(!q||c.t.toLowerCase().includes(q)));
+cardFiltered=list;
+const _pk=pool.kind+':'+(pool.id||'pub');
+if(cardSelPoolKey!==_pk){cardSelPoolKey=_pk;cardSel=new Set()}
+cardSel=new Set([...cardSel].filter(id=>pool.cards.some(c=>c.id===id)));
+const _bb=$('cardBatchBar');if(_bb)_bb.classList.toggle('hidden',!cardBatch);
+const _bt=$('cardBatchBtn');if(_bt)_bt.textContent=cardBatch?'退出批量删除':'批量删除';
+const _bi=$('cardBatchInfo');if(_bi)_bi.textContent='已选 '+cardSel.size+' 张';
 $('cardCount').textContent=`${pool.label}共 ${pool.cards.length} 张，当前显示 ${Math.min(list.length,cardLimit)} / ${list.length} 张`;
 const box=$('cardList');box.replaceChildren();
 list.slice(0,cardLimit).forEach(c=>{
-const r=document.createElement('div');r.className='cardrow';r.dataset.id=c.id;
+const r=document.createElement('div');r.className='cardrow'+(cardBatch&&cardSel.has(c.id)?' sel':'');r.dataset.id=c.id;
+if(cardBatch){const cb=document.createElement('input');cb.type='checkbox';cb.className='cb';cb.checked=cardSel.has(c.id);cb.onclick=e=>e.stopPropagation();cb.onchange=()=>{cb.checked?cardSel.add(c.id):cardSel.delete(c.id);renderCards()};r.append(cb);r.onclick=()=>{cardSel.has(c.id)?cardSel.delete(c.id):cardSel.add(c.id);renderCards()}}
 const t=document.createElement('div');t.className='t';t.textContent=c.t;
 const s=document.createElement('select');
 [['','未分组'],...CL.cats.map(v=>[v,v])].forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;s.append(o)});
@@ -5534,7 +5600,7 @@ s.value=c.c;
 s.onchange=()=>{c.c=s.value;pool.save();refreshCatSelects()};
 const x=document.createElement('button');x.className='x';x.textContent='✕';
 x.onclick=()=>{pool.setCards(pool.cards.filter(k=>k.id!==c.id));pool.save();refreshCatSelects();renderCards()};
-r.append(t,s,x);box.append(r);
+if(cardBatch)r.append(t);else r.append(t,s,x);box.append(r);
 });
 if(!list.length)box.innerHTML='<div class="empty-tip">没有符合的字卡</div>';
 $('cardMore').classList.toggle('hidden',list.length<=cardLimit);
@@ -5545,6 +5611,11 @@ try{$('cardSearch').oninput=()=>renderCards(true);
 }catch(__e){__rep(__e,744)}
 try{$('cardFilter').onchange=()=>renderCards(true);
 }catch(__e){__rep(__e,745)}
+try{$('cardBatchBtn').onclick=()=>{cardBatch=!cardBatch;if(!cardBatch)cardSel=new Set();renderCards()};
+$('cardBatchCancel').onclick=()=>{cardBatch=false;cardSel=new Set();renderCards()};
+$('cardBatchAll').onclick=()=>{const all=cardFiltered.length&&cardFiltered.every(c=>cardSel.has(c.id));if(all)cardFiltered.forEach(c=>cardSel.delete(c.id));else cardFiltered.forEach(c=>cardSel.add(c.id));renderCards()};
+$('cardBatchDel').onclick=()=>{if(!cardSel.size)return toast('请先勾选要删除的字卡');const pool=curCardPool();const n=pool.cards.filter(c=>cardSel.has(c.id)).length;if(!confirm('确定删除选中的 '+n+' 张字卡吗？删除后无法恢复。'))return;pool.setCards(pool.cards.filter(c=>!cardSel.has(c.id)));pool.save();cardSel=new Set();cardBatch=false;refreshCatSelects();renderCards(true);renderCardPoolPicker();toast('已删除 '+n+' 张字卡')};
+}catch(__e){__rep(__e,7451)}
 try{$('addCard').onclick=()=>{
 const t=$('newCardText').value.trim();
 if(!t)return toast('请先输入字卡内容');
@@ -20317,6 +20388,7 @@ try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
+/*SY_MAIN_END_20261220-2*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -20382,15 +20454,55 @@ var iv=setInterval(function(){
 })();
 </script>
 <script>
-/* Service Worker：页面完全加载后再注册，不影响开屏 / 解锁 / 点击；注册失败不影响任何功能 */
+/* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
+ * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
+var SY_VERSION='20261220-2',SY_SW_VER=15;
+var checking=false,pendingVer=null,updTimer=null,regRef=null;
+function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
+function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
+function doReload(v){var g=guard(v);try{sessionStorage.setItem('sy_reloaded_version',v+'|'+(g.count+1)+'|'+Date.now())}catch(e){}
+try{toast('发现新版本，正在更新…')}catch(_){}
+var url=location.pathname+'?v='+encodeURIComponent(v)+'&t='+Date.now()+(location.hash||'');
+window.__syReloadAttempt=url;
+setTimeout(function(){try{location.replace(url)}catch(e){try{location.reload()}catch(_){}}},600)}
+function maybeReload(v){
+if(!v)return;
+var g=guard(v);if(g.count>=5)return;
+if(g.count>0&&Date.now()-g.at<20000){clearTimeout(updTimer);updTimer=setTimeout(function(){maybeReload(v)},21000);return}
+pendingVer=v;
+if(busy()){clearTimeout(updTimer);updTimer=setTimeout(function(){maybeReload(pendingVer)},30000);return}
+if(regRef){try{regRef.update()}catch(_){}}
+doReload(v)}
+function checkUpdate(manual){
+if(checking||typeof fetch==='undefined'||!/^https?:$/.test(location.protocol))return Promise.resolve(null);
+if(document.hidden&&!manual)return Promise.resolve(null);
+checking=true;
+return fetch('./sw.js?__vcheck='+Date.now(),{cache:'no-store',credentials:'same-origin',headers:{'Cache-Control':'no-cache','Pragma':'no-cache'}})
+.then(function(r){return r.text()}).then(function(t){
+checking=false;var m=t.match(/VERSION\s*=\s*'v(\d+)'/);var v=m?Number(m[1]):null;
+if(v&&v>SY_SW_VER)maybeReload('sw'+v);
+else if(manual){try{toast('已经是最新版了')}catch(_){}}
+return v}).catch(function(){checking=false;if(manual){try{toast('检查更新失败，请确认网络后再试')}catch(_){}}return null})}
+window.__syUpdate={version:SY_VERSION,swVer:SY_SW_VER,check:checkUpdate,maybeReload:maybeReload,pending:function(){return pendingVer}};
+document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate()});
+window.addEventListener('pageshow',function(){checkUpdate()});
+window.addEventListener('focus',function(){checkUpdate()});
+window.addEventListener('online',function(){checkUpdate()});
+setInterval(function(){if(!document.hidden)checkUpdate()},5*60*1000);
+var cb=document.getElementById('syCheckUpdate');if(cb)cb.onclick=function(){checkUpdate(true)};
 if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
 navigator.serviceWorker.addEventListener('message',function(e){
 var d=e.data||{};
-if(d.type==='SHELL_UPDATED'){try{toast('新版本已下载，完全关闭后重新打开 APP 即可生效')}catch(_){}}
+if(d.type==='SHELL_UPDATED'||d.type==='SW_UPDATED')maybeReload('shell-'+(d.version||SY_VERSION));
 });
+navigator.serviceWorker.addEventListener('controllerchange',function(){checkUpdate()});
 function reg(){
-navigator.serviceWorker.register('./sw.js').then(function(r){try{r.update()}catch(_){}}).catch(function(){});
+navigator.serviceWorker.register('./sw.js').then(function(r){regRef=r;try{r.update()}catch(_){}
+if(r.waiting)maybeReload('sw-waiting');
+r.addEventListener('updatefound',function(){var w=r.installing;if(w)w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)maybeReload('sw-installed')})});
+}).catch(function(){});
+setTimeout(function(){checkUpdate()},1500);
 }
 if(document.readyState==='complete')setTimeout(reg,2500);
 else window.addEventListener('load',function(){setTimeout(reg,2500)});
