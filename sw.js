@@ -1,11 +1,11 @@
 /* Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v15';
+const VERSION='v17';
 const CACHE='pocket-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='pocket-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
 const RUNTIME_MAX=150;                       // 运行时缓存最多条数，防止撑爆 iPhone 存储
-const CORE=['./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
+const CORE=['./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-192.png','./icon-maskable-512.png'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 /* 同源下的 AI / 接口路径：永远不缓存、不拦截，避免旧缓存伪装成功 */
 const NO_CACHE=/^\/(api|v1|ai|chat|completions?)(\/|$)/i;

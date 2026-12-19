@@ -3,12 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261220-2">
+<meta name="sy-version" content="20261220-4">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.json">
+<script>/* 安装提示尽早捕获：浏览器只发一次，错过就没按钮了 */window.__syInstallPrompt=null;window.addEventListener('beforeinstallprompt',function(e){try{e.preventDefault()}catch(_){}window.__syInstallPrompt=e;try{window.dispatchEvent(new Event('sy-install-available'))}catch(_){}});window.addEventListener('appinstalled',function(){window.__syInstallPrompt=null;window.__syInstalled=1;try{localStorage.setItem('sy_installed','1')}catch(_){}try{window.dispatchEvent(new Event('sy-install-available'))}catch(_){}});</script>
+<style id="sy-install-css">
+.sy-inst-card{background:#fff;border:1px solid #f0f0f0;border-radius:20px;padding:20px 18px;font-size:13px;color:#333;line-height:1.7}
+.sy-inst-card h3{font-size:15px;margin:0 0 6px;color:#222}
+.sy-inst-sub{color:#9ca3af;font-size:12px;margin-bottom:12px}
+.sy-inst-btn{display:block;width:100%;background:#222;color:#fff;border:0;border-radius:999px;padding:11px;font-size:13px;margin:10px 0}
+.sy-inst-btn2{display:block;width:100%;background:#f6f7f9;color:#555;border:0;border-radius:999px;padding:10px;font-size:12px;margin:8px 0}
+.sy-inst-steps{margin:8px 0;padding-left:20px}
+.sy-inst-steps li{margin:5px 0}
+.sy-inst-note{background:#fafafa;border-radius:14px;padding:10px 12px;color:#888;font-size:12px;margin-top:12px}
+.sy-inst-hint{position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9998;background:#fff;border:1px solid #f0f0f0;border-radius:20px;padding:14px 16px;box-shadow:0 10px 34px rgba(0,0,0,.13);font-size:13px;color:#333}
+.sy-inst-hint b{font-size:13px}
+.sy-inst-hint .row{display:flex;gap:8px;margin-top:10px}
+.sy-inst-hint button{flex:1;border:0;border-radius:999px;padding:9px;font-size:12px}
+.sy-inst-hint .go{background:#222;color:#fff}
+.sy-inst-hint .no{background:#f6f7f9;color:#999}
+</style>
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3105,7 +3122,8 @@ function showForm(mode,msg,msgOk){
     (isReg?'<div class="sy-gate-field"><label>邀请码（一人一码，用过作废）</label><input id="syGateCode" type="text" autocomplete="off" autocapitalize="characters" placeholder="SIYU-XXXX-XXXX"></div>':'')+
     '<button type="button" class="sy-gate-btn" id="syGateSubmit">'+(isReg?'注册并进入岛屿':'进入岛屿')+'</button>'+
     '<div class="sy-gate-msg'+(msgOk?' ok':'')+'" id="syGateMsg">'+esc(msg||'')+'</div>'+
-    '<div class="sy-gate-note">'+(isReg?'邀请码由站长发放，没有邀请码无法注册。':'还没有账号？点上面「注册」，需要站长给的邀请码。')+'</div>';
+    '<div class="sy-gate-note">'+(isReg?'邀请码由站长发放，没有邀请码无法注册。':'还没有账号？点上面「注册」，需要站长给的邀请码。')+'</div>'+
+    '<div class="sy-gate-note" style="margin-top:6px">找站长：<span style="color:#6b5b8e;cursor:pointer;-webkit-user-select:all;user-select:all" onclick="try{navigator.clipboard.writeText(\'18162845302\')}catch(e){}">小红书号 18162845302</span>（点击复制）</div>';
   document.getElementById('syGateTabLogin').onclick=function(){showForm('login')};
   document.getElementById('syGateTabReg').onclick=function(){showForm('register')};
   document.getElementById('syGateSubmit').onclick=function(){submit(mode)};
@@ -3171,6 +3189,7 @@ function showPending(s,msg){
     '<div class="sy-gate-pending-icon">☾</div>'+
     '<div class="sy-gate-note" style="font-size:14px;color:#6a5f8c;margin-top:8px">账号 '+esc(s.email||'')+' 还没有开通</div>'+
     '<div class="sy-gate-note">如果你有邀请码，在下面填好就能开通；<br>已经联系过站长的话，等站长批准后点「刷新状态」。</div>'+
+    '<div class="sy-gate-note" style="margin-top:6px">找站长：<span style="color:#6b5b8e;cursor:pointer;-webkit-user-select:all;user-select:all" onclick="try{navigator.clipboard.writeText(\'18162845302\')}catch(e){}">小红书号 18162845302</span>（点击复制）</div>'+
     '<div class="sy-gate-field" style="margin-top:16px"><label>邀请码</label><input id="syGateCode2" type="text" autocomplete="off" autocapitalize="characters" placeholder="SIYU-XXXX-XXXX"></div>'+
     '<button type="button" class="sy-gate-btn" id="syGateRedeem">用邀请码开通</button>'+
     '<button type="button" class="sy-gate-btn plain" id="syGateRefresh" style="margin-top:10px">刷新状态</button>'+
@@ -3752,6 +3771,8 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <button class="nav-row" data-sec="notify"><span class="i">🔔</span>通知</button>
 <button class="nav-row" data-sec="music"><span class="i">♫</span>网易云接口</button>
 <button class="nav-row" data-sec="data"><span class="i">💾</span>数据管理与备份</button>
+<button class="nav-row" data-sec="syinstall"><span class="i">📲</span>添加到桌面</button>
+<button class="nav-row sy-clear-nav" data-sec="syclear" id="syClearNav"><span class="i">🗑</span>清除数据</button>
 </div>
 
 <!-- 外观 -->
@@ -3818,7 +3839,9 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261220-1</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261220-4</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
+<div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
 <div class="set-sec hidden" id="sec-probs">
 <div id="probMenu" class="nav-list"></div>
@@ -7364,7 +7387,7 @@ try{$('vidProb').oninput=()=>{$('vidProbVal').textContent=$('vidProb').value+'%'
 }catch(__e){__rep(__e,1908)}
 
 /* ================= 设置：导航 / 填充 / 保存 ================= */
-window.__s=1911;const SEC_TITLES={characters:'夢角管理',names:'名字设置',portraits:'立绘库',appearance:'外观与桌面',avatars:'头像',bubbles:'APP 气泡更换',probs:'机率设置',icons:'图标更换',widgets:'桌面小组件',cards:'字卡管理',voicelib:'语音库',chat:'聊天与回复设置',pin:'锁屏密码',notify:'通知',music:'网易云接口',data:'数据管理与备份',moments:'朋友圈设置',sylock:'锁手机',syblock:'拉黑'};
+window.__s=1911;const SEC_TITLES={characters:'夢角管理',names:'名字设置',portraits:'立绘库',appearance:'外观与桌面',avatars:'头像',bubbles:'APP 气泡更换',probs:'机率设置',icons:'图标更换',widgets:'桌面小组件',cards:'字卡管理',voicelib:'语音库',chat:'聊天与回复设置',pin:'锁屏密码',notify:'通知',music:'网易云接口',data:'数据管理与备份',moments:'朋友圈设置',sylock:'锁手机',syblock:'拉黑',syclear:'清除数据',syinstall:'添加到桌面'};
 window.__s=1912;let curSec='';
 let setFromChat=false;
 
@@ -20388,7 +20411,7 @@ try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
-/*SY_MAIN_END_20261220-2*/
+/*SY_MAIN_END_20261220-4*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -20457,7 +20480,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261220-2',SY_SW_VER=15;
+var SY_VERSION='20261220-4',SY_SW_VER=17;
 var checking=false,pendingVer=null,updTimer=null,regRef=null;
 function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
 function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
@@ -24394,6 +24417,258 @@ window.__cinemaBili={showPage,page:()=>page,openLinkSheet,closeLinkSheet,renderM
 boot();
 })();
 
+</script>
+<style id="sy-clear-css">
+#phone .sy-clear-nav{color:#e5484d}
+#phone .sy-clear-card h3{color:#e5484d;font-size:14px}
+#phone .sy-clear-card p{font-size:12.5px;color:#8a8f9c;line-height:1.7}
+#phone .sy-clear-warn{color:#e5484d!important}
+#phone .sy-clear-btn{width:100%;margin-top:12px;padding:11px;border:1px solid #f3c2c4;border-radius:999px;background:#fff5f5;color:#e5484d;font-size:13px}
+.sy-clear-ov{position:fixed;inset:0;z-index:100000;background:rgba(20,20,25,.45);display:grid;place-items:center;padding:24px;box-sizing:border-box}
+.sy-clear-modal{width:min(86vw,320px);background:#fff;border-radius:22px;padding:26px 22px 18px;box-sizing:border-box;text-align:center;font-family:-apple-system,sans-serif}
+.sy-clear-modal h4{margin:0 0 8px;font-size:15px;color:#222;font-weight:600}
+.sy-clear-modal p{margin:0 0 6px;font-size:12.5px;color:#9ca3af;line-height:1.7}
+.sy-clear-phrase{font-size:13px!important;color:#e5484d!important;background:#fff5f5;border-radius:12px;padding:10px 12px;word-break:break-all;user-select:none;-webkit-user-select:none}
+.sy-clear-input{width:100%;box-sizing:border-box;margin-top:10px;padding:11px 12px;border:1px solid #eee;border-radius:12px;font-size:16px;text-align:center;outline:none}
+.sy-clear-input:focus{border-color:#f3c2c4}
+.sy-clear-err{min-height:18px;font-size:12px;color:#e5484d;margin-top:6px}
+.sy-clear-row{display:flex;flex-direction:column;gap:8px;margin-top:14px;align-items:center}
+.sy-clear-danger{background:#e5484d;color:#fff;border:0;border-radius:999px;padding:10px 30px;font-size:13px;min-width:180px}
+.sy-clear-danger:disabled{background:#f3c2c4}
+.sy-clear-cancel{background:transparent;color:#9ca3af;border:0;padding:5px;font-size:12.5px}
+</style>
+<script id="sy-clear-js">
+/* 清除数据：设定最下方，三次确认（5秒缓冲→二次确认→逐字输入），全清本地数据后回登录页。
+   账号不注销：Supabase 只做登录门、无数据同步，清掉本地会话即登出；重新登录同一账号是全新网站。 */
+(function(){
+'use strict';
+var PHRASE='我确定要清除本网站全部数据并且确认已备份完成';
+var KNOWN_DBS=['lpc_kv','lpc','l_mc','l_music_audio','lpc_ig_gallery','l_vid','sy_voicelib'];
+/* 保持「清除数据」永远在设定最下方（登录账号卡是后来 append 的） */
+function keepBottom(){try{var m=document.getElementById('setMenu'),n=document.getElementById('syClearNav');if(m&&n&&m.lastElementChild!==n)m.appendChild(n)}catch(e){}}
+keepBottom();setInterval(keepBottom,2000);
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function openFlow(){
+  if(document.querySelector('.sy-clear-ov'))return;
+  var ov=el('div','sy-clear-ov'),card=el('div','sy-clear-modal');
+  ov.appendChild(card);document.body.appendChild(ov);
+  var timer=null;
+  function close(){if(timer)clearInterval(timer);ov.remove()}
+  function render(node){card.innerHTML='';card.appendChild(node)}
+  /* 第一次：5 秒缓冲，倒数完才能进第二次 */
+  function step1(){
+    var box=el('div');
+    box.appendChild(el('h4',null,'清除网站全部数据？'));
+    box.appendChild(el('p',null,'梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，无法恢复。账号不会被注销。'));
+    box.appendChild(el('p',null,'请先确认已经备份完成。'));
+    var row=el('div','sy-clear-row');
+    var go=el('button','sy-clear-danger');go.disabled=true;
+    var cancel=el('button','sy-clear-cancel','取消');cancel.onclick=close;
+    row.appendChild(go);row.appendChild(cancel);box.appendChild(row);render(box);
+    var left=5;
+    function tick(){if(left>0){go.textContent='请等待 '+left+' 秒…';left--;timer=setTimeout(tick,1000)}else{go.disabled=false;go.textContent='我已备份，继续'}}
+    tick();
+    go.onclick=function(){if(go.disabled)return;step2()};
+  }
+  /* 第二次：确认或取消 */
+  function step2(){
+    var box=el('div');
+    box.appendChild(el('h4',null,'第二次确认'));
+    box.appendChild(el('p',null,'真的要清除吗？清除后网站会回到没使用过的样子，重新登录同一个账号也一样。'));
+    var row=el('div','sy-clear-row');
+    var go=el('button','sy-clear-danger','确认清除');go.onclick=step3;
+    var cancel=el('button','sy-clear-cancel','取消');cancel.onclick=close;
+    row.appendChild(go);row.appendChild(cancel);box.appendChild(row);render(box);
+  }
+  /* 第三次：逐字输入，一字不差才放行（不做任何容错：错字、同音字、多空格都不行） */
+  function step3(){
+    var box=el('div');
+    box.appendChild(el('h4',null,'最后确认'));
+    box.appendChild(el('p',null,'请一字不差输入下面这句话：'));
+    box.appendChild(el('p','sy-clear-phrase',PHRASE));
+    var input=el('input','sy-clear-input');input.type='text';input.placeholder='在这里输入';input.autocomplete='off';input.setAttribute('autocapitalize','off');input.setAttribute('autocorrect','off');input.spellcheck=false;
+    box.appendChild(input);
+    var err=el('div','sy-clear-err');box.appendChild(err);
+    var row=el('div','sy-clear-row');
+    var go=el('button','sy-clear-danger','确定清除全部数据');
+    var cancel=el('button','sy-clear-cancel','取消');cancel.onclick=close;
+    row.appendChild(go);row.appendChild(cancel);box.appendChild(row);render(box);
+    setTimeout(function(){try{input.focus()}catch(e){}},80);
+    go.onclick=function(){
+      if(input.value!==PHRASE){err.textContent='输入不正确，请一字不差照抄上面那句话';return}
+      go.disabled=true;cancel.disabled=true;go.textContent='正在清除…';
+      wipe().then(function(){location.replace(location.pathname)}).catch(function(){location.replace(location.pathname)});
+    };
+  }
+  step1();
+}
+function clearDb(name){
+  return new Promise(function(res){
+    try{
+      var r=indexedDB.open(name);
+      r.onsuccess=function(){
+        var db=r.result,names=Array.prototype.slice.call(db.objectStoreNames);
+        if(!names.length){try{db.close()}catch(e){}res();return}
+        try{
+          var t=db.transaction(names,'readwrite');
+          names.forEach(function(n){try{t.objectStore(n).clear()}catch(e){}});
+          t.oncomplete=function(){try{db.close()}catch(e){}res()};
+          t.onerror=t.onabort=function(){try{db.close()}catch(e){}res()};
+        }catch(e){try{db.close()}catch(_){}res()}
+      };
+      r.onerror=r.onblocked=function(){res()};
+    }catch(e){res()}
+  });
+}
+function wipe(){
+  /* 先停掉站内所有定时器，防止清完又被内存里的状态写回来 */
+  try{var hi=setTimeout(function(){},0);for(var i=1;i<=hi;i++){clearTimeout(i);clearInterval(i)}}catch(e){}
+  var jobs=[];
+  /* LSX（IndexedDB lpc_kv 镜像）先清并落盘，再封住写入 */
+  try{
+    if(window.LSX){
+      if(window.LSX.clear)window.LSX.clear();
+      if(window.LSX.flush)jobs.push(Promise.resolve(window.LSX.flush()).catch(function(){}));
+      window.LSX.setItem=function(){};window.LSX.removeItem=function(){};
+    }
+  }catch(e){}
+  try{localStorage.clear()}catch(e){}
+  try{sessionStorage.clear()}catch(e){}
+  try{document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n)document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'})}catch(e){}
+  /* IndexedDB：能枚举就全清，不能就清已知库（逐库清 store，不删库，避免被占用连接卡住） */
+  var dbJob=(function(){
+    function all(names){return Promise.all(names.map(clearDb))}
+    if(window.indexedDB&&indexedDB.databases){
+      return indexedDB.databases().then(function(list){
+        var names=(list||[]).map(function(d){return d&&d.name}).filter(Boolean);
+        KNOWN_DBS.forEach(function(n){if(names.indexOf(n)<0)names.push(n)});
+        return all(names);
+      }).catch(function(){return all(KNOWN_DBS)});
+    }
+    return all(KNOWN_DBS);
+  })();
+  jobs.push(dbJob);
+  /* Cache Storage：删运行时缓存（图片等），保留程序外壳缓存让网站能正常打开 */
+  if(window.caches&&caches.keys){
+    jobs.push(caches.keys().then(function(keys){
+      return Promise.all(keys.filter(function(k){return k.indexOf('pocket-companion-runtime')===0||k.indexOf('l-companion-')===0}).map(function(k){return caches.delete(k)}));
+    }).catch(function(){}));
+  }
+  /* 兜底超时：最多等 8 秒就走，本地存储已清的部分不会回来 */
+  return Promise.race([Promise.all(jobs),new Promise(function(res){setTimeout(res,8000)})]);
+}
+var btn=document.getElementById('syClearBtn');
+if(btn)btn.onclick=openFlow;
+window.__syClear={phrase:PHRASE,open:openFlow,wipe:wipe,knownDbs:KNOWN_DBS};
+})();
+</script>
+
+<script>
+/* 添加到桌面：beforeinstallprompt 一键安装 + 按浏览器给步骤。独立模块，出错不影响 APP */
+(function(){
+function ua(){return navigator.userAgent||''}
+function isStandalone(){try{return (window.matchMedia&&((matchMedia('(display-mode: standalone)').matches)||matchMedia('(display-mode: fullscreen)').matches))||navigator.standalone===true||window.__syInstalled===1}catch(e){return false}}
+function detect(u){
+ u=u||ua();
+ var ios=/iPhone|iPad|iPod/i.test(u)||(/Macintosh/i.test(u)&&'ontouchend' in document);
+ if(/MicroMessenger/i.test(u))return{key:'wechat',name:'微信内置浏览器',steps:['微信里不能直接添加到桌面，先点右上角「···」','选择「在浏览器打开」（安卓）或「在Safari中打开」（苹果）','打开后再回到这一页，按你浏览器的方法添加']};
+ if(/QQ\//i.test(u)&&!/MQQBrowser/i.test(u))return{key:'qq',name:'QQ内置浏览器',steps:['QQ里不能直接添加到桌面，先点右上角菜单','选择「在浏览器打开」','打开后再回到这一页，按你浏览器的方法添加']};
+ if(ios){
+   if(/CriOS|FxiOS|EdgiOS|OPiOS/i.test(u))return{key:'ios-other',name:'苹果第三方浏览器',steps:['苹果只有Safari能添加到桌面，先复制下面的网站链接','打开Safari，粘贴链接打开私屿','点Safari下方中间的分享按钮','往下滑，点「添加到主屏幕」，再点「添加」']};
+   return{key:'ios-safari',name:'Safari',steps:['点Safari下方中间的分享按钮（方框加箭头）','往下滑，点「添加到主屏幕」','点右上角「添加」，桌面上就会有私屿图标','以后点桌面图标打开，就是全屏，像APP一样']};
+ }
+ if(/SamsungBrowser/i.test(u))return{key:'samsung',name:'三星浏览器',steps:['点下方或右上角菜单','点「添加页面到」→「主屏幕」','确认添加，桌面上就会有私屿图标']};
+ if(/EdgA|EdgiOS|Edge/i.test(u))return{key:'edge',name:'Edge浏览器',steps:['点下方中间的菜单按钮','点「添加到手机」或「安装此站点为应用」','确认安装，桌面上就会有私屿图标','如果菜单里没有，先在这个页面停留30秒、随便点几下，再打开菜单看']};
+ if(/MiuiBrowser|XiaoMi|MiBrowser/i.test(u))return{key:'xiaomi',name:'小米浏览器',steps:['点下方菜单按钮','点「工具箱」→「添加快捷方式」或「添加到桌面」','确认添加。如果点了桌面上没有图标，去手机设置→应用管理→小米浏览器→权限，打开「创建桌面快捷方式」','小米自带浏览器加的只是快捷方式，打开可能还带地址栏；想要全屏像APP，推荐装Edge浏览器再添加']};
+ if(/HeyTapBrowser|OppoBrowser|ColorOS/i.test(u))return{key:'oppo',name:'OPPO浏览器',steps:['点下方菜单按钮','点「添加到桌面」或「添加快捷方式」','确认添加。如果桌面上没有图标，检查浏览器有没有「创建桌面快捷方式」权限','自带浏览器打开可能还带地址栏；想要全屏像APP，推荐装Edge浏览器再添加']};
+ if(/VivoBrowser/i.test(u))return{key:'vivo',name:'vivo浏览器',steps:['点下方菜单按钮','点「添加到桌面」或「添加快捷方式」','确认添加。如果桌面上没有图标，检查浏览器有没有「创建桌面快捷方式」权限','自带浏览器打开可能还带地址栏；想要全屏像APP，推荐装Edge浏览器再添加']};
+ if(/HuaweiBrowser|HarmonyOS|HUAWEI/i.test(u))return{key:'huawei',name:'华为浏览器',steps:['点下方菜单按钮','点「添加到桌面」或「添加快捷方式」','确认添加。如果桌面上没有图标，检查浏览器有没有「创建桌面快捷方式」权限','自带浏览器打开可能还带地址栏；想要全屏像APP，推荐装Edge浏览器再添加']};
+ if(/MQQBrowser/i.test(u))return{key:'qqbrowser',name:'QQ浏览器',steps:['点下方菜单按钮','点「添加到桌面」或「添加快捷方式」','确认添加。打开可能还带地址栏；想要全屏像APP，推荐装Edge浏览器再添加']};
+ if(/Chrome/i.test(u)&&/Android/i.test(u))return{key:'chrome',name:'Chrome浏览器',steps:['点右上角「⋮」菜单','点「安装应用」或「添加到主屏幕」','确认安装，桌面上就会有私屿图标','如果菜单里没有，先在这个页面停留30秒、随便点几下，再打开菜单看']};
+ if(/Android/i.test(u))return{key:'android',name:'安卓浏览器',steps:['点浏览器菜单按钮','找「添加到桌面」「添加快捷方式」或「安装应用」','确认添加。如果桌面上没有图标，检查浏览器有没有「创建桌面快捷方式」权限','想要全屏像APP，推荐装Edge浏览器，打开私屿后再按这一页的方法添加']};
+ return{key:'desktop',name:'电脑浏览器',steps:['在手机浏览器打开这个网站，再到设置→添加到桌面看手机上的方法']};
+}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function render(){
+ var box=document.getElementById('syInstallBox');if(!box)return;
+ box.replaceChildren();
+ var card=el('div','sy-inst-card');
+ card.append(el('h3',null,'添加到桌面'));
+ if(isStandalone()){
+   card.append(el('div','sy-inst-sub','已经在桌面打开啦，就是全屏的私屿。'));
+   card.append(el('div',null,'以后点桌面上的私屿图标就能进来。有新版会自动更新，不用重新添加，也不要清浏览器网站数据，会删掉梦角和聊天记录。'));
+   box.append(card);return;
+ }
+ var d=detect();
+ card.append(el('div','sy-inst-sub','当前浏览器：'+d.name+'。添加到桌面后，点图标全屏打开，像APP一样，有新版也会自动更新。'));
+ var status=el('div','sy-inst-sub','');status.id='syInstallStatus';
+ if(window.__syInstallPrompt){
+   var b=el('button','sy-inst-btn','安装私屿到桌面');b.type='button';b.id='syInstallBtn';
+   b.onclick=function(){install(status)};
+   card.append(b);
+   card.append(el('div',null,'点上面的按钮就能安装。如果点了没反应，也可以按下面的方法手动添加：'));
+ }
+ var ol=el('ol','sy-inst-steps');
+ d.steps.forEach(function(t){ol.append(el('li',null,t))});
+ card.append(ol);
+ if(/Android/i.test(ua())&&d.key!=='edge'){
+   card.append(el('div','sy-inst-note','小提示：安卓想要最像APP的全屏效果，推荐用Edge浏览器打开私屿再添加到桌面，大陆也能下载Edge。添加后如果桌面上找不到图标，先检查浏览器的「创建桌面快捷方式」权限有没有打开。'));
+ }
+ var copy=el('button','sy-inst-btn2','复制网站链接');copy.type='button';
+ copy.onclick=function(){
+   var link=location.origin+location.pathname;
+   function done(){status.textContent='链接已复制：'+link}
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(done,function(){status.textContent='链接：'+link});
+   else status.textContent='链接：'+link;
+ };
+ card.append(copy);
+ card.append(status);
+ box.append(card);
+}
+function install(status){
+ var p=window.__syInstallPrompt;
+ if(!p){if(status)status.textContent='这个浏览器暂时没有一键安装，按上面的步骤添加就可以。';render();return Promise.resolve(false)}
+ window.__syInstallPrompt=null;
+ try{p.prompt()}catch(e){if(status)status.textContent='安装窗口没打开，按上面的步骤手动添加就可以。';return Promise.resolve(false)}
+ return Promise.resolve(p.userChoice).then(function(c){
+   if(c&&c.outcome==='accepted'){window.__syInstalled=1;try{localStorage.setItem('sy_installed','1')}catch(e){}if(status)status.textContent='安装好啦，去桌面点私屿图标打开吧。'}
+   else if(status)status.textContent='这次没有安装，想装的时候再回来点就可以。';
+   render();return !!(c&&c.outcome==='accepted');
+ }).catch(function(){return false});
+}
+window.__syInstall={detect:detect,render:render,install:install,isStandalone:isStandalone};
+window.addEventListener('sy-install-available',render);
+document.addEventListener('click',function(e){
+ var t=e.target&&e.target.closest?e.target.closest('[data-sec="syinstall"]'):null;
+ if(t)setTimeout(render,50);
+});
+render();
+/* 首次小提示：只出现一次，可关，不反复打扰；已在桌面打开的不提示 */
+function hint(){
+ try{
+  if(isStandalone())return;
+  if(localStorage.getItem('sy_install_hint')||localStorage.getItem('sy_installed'))return;
+ }catch(e){return}
+ var lock=document.getElementById('lockScreen');
+ if(lock&&!lock.classList.contains('hidden')){setTimeout(hint,4000);return}
+ var gate=document.getElementById('syGate');
+ if(gate&&gate.offsetParent!==null&&getComputedStyle(gate).display!=='none'){setTimeout(hint,4000);return}
+ if(!window.__appReady){setTimeout(hint,4000);return}
+ if(document.getElementById('syInstallHint'))return;
+ var h=el('div','sy-inst-hint');h.id='syInstallHint';
+ h.append(el('b',null,'把私屿添加到桌面'));
+ h.append(el('div',null,'点桌面图标全屏打开，像APP一样，有新版自动更新。'));
+ var row=el('div','row');
+ var go=el('button','go','查看方法');go.type='button';
+ var no=el('button','no','不用了');no.type='button';
+ function dismiss(){try{localStorage.setItem('sy_install_hint','1')}catch(e){}h.remove()}
+ go.onclick=function(){dismiss();if(typeof openSettings==='function')openSettings('syinstall');setTimeout(render,80)};
+ no.onclick=dismiss;
+ row.append(go);row.append(no);h.append(row);
+ document.body.append(h);
+}
+setTimeout(hint,3500);
+})();
 </script>
 </body>
 </html>
