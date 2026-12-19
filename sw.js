@@ -1,11 +1,11 @@
 /* Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v10';
+const VERSION='v11';
 const CACHE='pocket-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='pocket-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
 const RUNTIME_MAX=150;                       // 运行时缓存最多条数，防止撑爆 iPhone 存储
-const CORE=['./index.html','./manifest.json'];
+const CORE=['./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 /* 同源下的 AI / 接口路径：永远不缓存、不拦截，避免旧缓存伪装成功 */
 const NO_CACHE=/^\/(api|v1|ai|chat|completions?)(\/|$)/i;
@@ -76,7 +76,7 @@ return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;
 /* 后台更新外壳；内容真的变了才通知页面「新版本已下载」 */
 async function updateShell(){
 try{
-const res=await fetch('./index.html',{cache:'no-cache'});
+const res=await fetch('./index.html',{cache:'no-store'});
 if(!res.ok||!(res.headers.get('content-type')||'').includes('text/html'))return;   // 防止把断网认证页等写进缓存
 const cache=await caches.open(CACHE);
 const oldRes=await cache.match('./index.html');

@@ -3,11 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="私屿">
+<meta name="apple-mobile-web-app-title" content="私屿">
+<style id="sy-android-viewport-css">
+:root{--sy-app-height:100dvh}
+html.sy-android,html.sy-android body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.sy-android body{position:fixed;inset:0;width:100%}
+html.sy-android .phone{height:var(--sy-app-height);min-height:0}
+html.sy-android.sy-kb-open .screen{padding-bottom:0}
+html.sy-android.sy-kb-open .chat-compose,html.sy-android.sy-kb-open .im-compose,html.sy-android.sy-kb-open .dm-bar,html.sy-android.sy-kb-open .igc-bottom,html.sy-android.sy-kb-open .sp-bar,html.sy-android.sy-kb-open .sp-cbar{padding-bottom:10px!important}
+</style>
+<script id="sy-android-viewport-js">
+/* 安卓键盘适配：只在 Android 上把应用高度锁到 visualViewport，避免输入框下方留一大块空白。 */
+(function(){try{
+if(!/Android/i.test(navigator.userAgent||''))return;
+var root=document.documentElement,base=0;
+root.classList.add('sy-android');
+function sync(){
+  var vv=window.visualViewport;
+  var h=Math.round(vv&&vv.height?vv.height:window.innerHeight);
+  if(!h)return;
+  if(!base||h>base)base=h;
+  root.style.setProperty('--sy-app-height',h+'px');
+  root.classList.toggle('sy-kb-open',base-h>120);
+  if(window.scrollY)window.scrollTo(0,0);
+}
+sync();
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',sync);
+  window.visualViewport.addEventListener('scroll',sync);
+}
+window.addEventListener('resize',sync);
+window.addEventListener('orientationchange',function(){base=0;setTimeout(sync,250);setTimeout(sync,600)});
+document.addEventListener('focusin',function(){setTimeout(sync,50);setTimeout(sync,300)});
+document.addEventListener('focusout',function(){setTimeout(sync,50);setTimeout(sync,300)});
+}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <title>Pocket Companion · 夢角陪伴</title>
 <style>
@@ -3516,7 +3555,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <select id="importPool"></select>
 <div class="subnote">导入到分类</div>
 <select id="importCat"></select>
-<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0"><input type="checkbox" id="importReplace" style="width:auto;margin:0"> 导入时清空目标字卡池（批量 / 文件导入都适用；旧格式 JSON 文件一律导入公共池）</label>
+<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0"><input type="checkbox" id="importReplace" style="width:auto;margin:0"> 导入时清空目标字卡池（批量 / 文件导入都适用；外部 JSON 导入上面选中的字卡池，并保留文件里的分组）</label>
 </div>
 <div class="settings-card">
 <h3>批量导入（一行一张）</h3>
@@ -5075,17 +5114,60 @@ saveLib();refreshCatSelects();renderCardPoolPicker();
 };
 }catch(__e){__rep(__e,754)}
 window.__s=761;let cardTab='lib';
+
+/* 导入清理：有些 TXT/JSON 导出会给每张字卡套一层双引号（甚至带尾逗号、转义），
+ * 导入时只剥掉包住整张卡的外层引号，卡中间正常出现的引号不动。 */
+function cleanImportedCardText(v){
+  let t=String(v??'').replace(/^\uFEFF/,'').trim();
+  for(let n=0;n<4;n++){
+    const before=t;
+    t=t.replace(/(["”＂])\s*[,，;；]\s*$/,'$1').trim();
+    const pairs=[['"','"'],['“','”'],['＂','＂'],['„','“']];
+    for(const [a,b] of pairs){
+      if(t.length>=2&&t.startsWith(a)&&t.endsWith(b)){t=t.slice(a.length,t.length-b.length).trim();break}
+    }
+    t=t.replace(/\\"/g,'"').replace(/\\n/g,'\n').replace(/\\r/g,'\r').replace(/\\t/g,'\t').trim();
+    if(t===before)break;
+  }
+  return t;
+}
+function parseImportedCardLines(text){
+  const out=[];
+  String(text??'').replace(/^\uFEFF/,'').split(/\r?\n/).forEach(raw=>{
+    const line=raw.trim();
+    if(!line||line==='['||line===']'||line==='{'||line==='}')return;
+    if(/^"(?:\\.|[^"\\])+"\s*(?:,\s*"(?:\\.|[^"\\])+"\s*)+,?$/.test(line)){
+      const parts=[...line.matchAll(/"((?:\\.|[^"\\])*)"/g)].map(m=>cleanImportedCardText(m[1])).filter(Boolean);
+      out.push(...parts);return;
+    }
+    const t=cleanImportedCardText(line);
+    if(t)out.push(t);
+  });
+  return out;
+}
+function importPlainCards(pool,texts,target){
+  let added=0,updated=0,skipped=0;
+  texts.forEach(raw=>{
+    const t=cleanImportedCardText(raw);if(!t)return;
+    const exact=pool.cards.find(c=>c.t===t&&c.c===target);
+    if(exact){skipped++;return}
+    const old=pool.cards.find(c=>cleanImportedCardText(c.t)===t&&(c.c===target||!c.c));
+    if(old){old.t=t;if(target)old.c=target;updated++;return}
+    pool.cards.push({id:uid(),t,c:target});added++;
+  });
+  pool.save();
+  return{added,updated,skipped};
+}
 try{$('batchImport').onclick=()=>{
-const lines=$('batchText').value.split(/\r?\n/).map(t=>t.trim()).filter(Boolean);
+const lines=parseImportedCardLines($('batchText').value);
 if(!lines.length)return toast('请先输入字卡，一行一张');
 const target=$('importCat').value;
 const pool=importPoolObj(importPoolSel());
 if($('importReplace').checked){if(!confirm('将先清空「'+pool.label+'」的全部字卡再导入，确定吗？'))return;pool.setCards([])}
-const have=new Set(pool.cards.map(c=>c.t+'\u0000'+c.c));let added=0;
-lines.forEach(t=>{const k=t+'\u0000'+target;if(have.has(k))return;have.add(k);pool.cards.push({id:uid(),t,c:target});added++});
-pool.save();refreshCatSelects();renderCards(true);renderCardPoolPicker();
+const r=importPlainCards(pool,lines,target);
+refreshCatSelects();renderCards(true);renderCardPoolPicker();
 $('batchText').value='';
-toast(`批量导入完成，已加入${pool.label}，新增 ${added} 张`+(lines.length-added?`，跳过重复 ${lines.length-added} 张`:''));
+toast(`批量导入完成，已加入${pool.label}，新增 ${r.added} 张`+(r.updated?`，清理引号 ${r.updated} 张`:'')+(r.skipped?`，跳过重复 ${r.skipped} 张`:''));
 };
 }catch(__e){__rep(__e,762)}
 function dl(name,text,type){
@@ -5111,54 +5193,143 @@ function importCardsJSON(text,opts){
 opts=opts||{};
 const p=JSON.parse(text);
 const replace=!!opts.replace;
-let added=0;const skipped=[];
-const putInto=(poolObj,items)=>{
-if(replace)poolObj.setCards([]);
-const have=new Set(poolObj.cards.map(c=>c.t+'\u0000'+c.c));
-items.forEach(i=>{const t=String(i.t??i.text??'').trim();if(!t)return;const c=String(i.c??i.cat??i.category??'');const k=t+'\u0000'+c;if(have.has(k))return;have.add(k);poolObj.cards.push({id:uid(),t,c});added++});
-poolObj.save();
+let added=0,updated=0;const skipped=[];const catById=new Map();const foundCats=new Set();
+const TEXT_KEYS=['text','t','content','value','message','title','name','内容','文本','字卡','回复','卡片内容'];
+const CAT_KEYS=['c','cat','category','categoryName','group','groupName','folder','collection','type','tag','tags','分类','分组','类别','标签','所属分组','所属分类'];
+const CAT_ID_KEYS=['catId','categoryId','groupId','folderId','collectionId','分类id','分组id','category_id','group_id'];
+const LIST_KEYS=['cards','replies','items','list','children','texts','messages','字卡','卡片','内容列表','字卡列表'];
+const DEF_KEYS=['categories','category','groups','group','folders','collections','分类','分组','类别','分类列表','分组列表'];
+const META_KEYS=new Set(['format','version','name','title','description','author','createdAt','updatedAt','exportedAt','id','_id','type','kind']);
+const cleanCat=v=>{
+  if(Array.isArray(v))v=v.find(x=>String(x??'').trim());
+  if(v&&typeof v==='object')v=v.name??v.title??v.label??v.value??v.category??v.group??v.id??'';
+  const c=String(v??'').trim();
+  return ['未分组','未分类','无分组','无分类','默认分组','默认分类','default','none','null','undefined'].includes(c.toLowerCase())?'':c;
 };
-if(Array.isArray(p.public)||(p.chars&&typeof p.chars==='object')){
-if(Array.isArray(p.categories))p.categories.map(String).forEach(c=>{if(c&&!CL.cats.includes(c))CL.cats.push(c)});
-if(Array.isArray(p.public))putInto(importPoolObj('pub'),p.public.map(v=>typeof v==='string'?{t:v,c:''}:v));
-if(p.chars&&typeof p.chars==='object')Object.entries(p.chars).forEach(([id,po])=>{
-if(!charById(id)||!po||!Array.isArray(po.cards)){skipped.push((po&&po.name)||id);return}
-putInto(importPoolObj(id),po.cards.map(v=>typeof v==='string'?{t:v,c:''}:v));
-});
-}else{
-const arr=Array.isArray(p)?p:(p.cards||p.replies);
-if(!Array.isArray(arr))throw Error('JSON 请使用数组，或含 cards / replies 的对象');
-if(Array.isArray(p.categories))p.categories.map(String).forEach(c=>{if(c&&!CL.cats.includes(c))CL.cats.push(c)});
-putInto(importPoolObj('pub'),arr.map(v=>typeof v==='string'?{t:v,c:''}:{t:String(v?.text??v?.t??''),c:String(v?.cat??v?.c??v?.category??'')}));
+const registerCat=(raw,id)=>{
+  const c=cleanCat(raw);if(!c)return'';
+  foundCats.add(c);
+  if(id!==undefined&&id!==null&&String(id).trim())catById.set(String(id),c);
+  return c;
+};
+const firstVal=(o,keys)=>{for(const k of keys)if(o&&o[k]!==undefined&&o[k]!==null&&String(o[k]).trim())return o[k];return undefined};
+const nameOf=o=>registerCat(firstVal(o,['name','title','label','value','category','group','groupName','categoryName','分类','分组','类别','名称']),firstVal(o,['id','_id','key','catId','categoryId','groupId','分类id','分组id']));
+const listOf=o=>{if(!o||typeof o!=='object')return null;for(const k of LIST_KEYS)if(Array.isArray(o[k]))return o[k];return null};
+function collectDefs(value){
+  const grouped=[];
+  if(Array.isArray(value)){
+    value.forEach(v=>{
+      if(typeof v==='string'){registerCat(v);return}
+      if(!v||typeof v!=='object')return;
+      const c=nameOf(v);const list=listOf(v);
+      if(list)grouped.push(...extractItems(list,c));
+    });
+  }else if(value&&typeof value==='object'){
+    Object.entries(value).forEach(([k,v])=>{
+      if(typeof v==='string'){registerCat(v,k);return}
+      if(Array.isArray(v)){grouped.push(...extractItems(v,registerCat(k)));return}
+      if(v&&typeof v==='object'){
+        const c=nameOf(v)||registerCat(k);const list=listOf(v);
+        if(list)grouped.push(...extractItems(list,c));
+      }
+    });
+  }
+  return grouped;
 }
-saveLib();
-return{added,skipped};
+function extractItems(value,inheritedCat){
+  const inherited=cleanCat(inheritedCat);
+  if(typeof value==='string'){const t=cleanImportedCardText(value);return t?[{t,c:inherited}]:[]}
+  if(Array.isArray(value))return value.flatMap(v=>extractItems(v,inherited));
+  if(!value||typeof value!=='object')return[];
+  const list=listOf(value);
+  const textVal=firstVal(value,TEXT_KEYS);
+  if(list&&textVal===undefined){
+    const own=nameOf(value);
+    return extractItems(list,own||inherited);
+  }
+  if(textVal!==undefined){
+    let c=cleanCat(firstVal(value,CAT_KEYS));
+    if(!c){
+      const cid=firstVal(value,CAT_ID_KEYS);
+      if(cid!==undefined)c=catById.get(String(cid))||'';
+    }
+    if(c)registerCat(c);
+    return[{t:cleanImportedCardText(textVal),c:c||inherited}].filter(i=>i.t);
+  }
+  const out=[];
+  Object.entries(value).forEach(([k,v])=>{
+    if(META_KEYS.has(k)||DEF_KEYS.includes(k))return;
+    if(Array.isArray(v))out.push(...extractItems(v,registerCat(k)));
+    else if(v&&typeof v==='object'&&listOf(v))out.push(...extractItems(v,registerCat(k)));
+  });
+  return out;
 }
+const putInto=(poolObj,items)=>{
+  if(replace)poolObj.setCards([]);
+  items.forEach(i=>{
+    const t=cleanImportedCardText(i.t);if(!t)return;
+    const c=registerCat(i.c);
+    if(poolObj.cards.some(x=>x.t===t&&cleanCat(x.c)===c))return;
+    const old=poolObj.cards.find(x=>cleanImportedCardText(x.t)===t&&(cleanCat(x.c)===c||!cleanCat(x.c)));
+    if(old){old.t=t;if(c)old.c=c;updated++;return}
+    poolObj.cards.push({id:uid(),t,c});added++;
+  });
+  poolObj.save();
+};
+const finish=()=>{
+  foundCats.forEach(c=>{if(c&&!CL.cats.includes(c))CL.cats.push(c)});
+  saveLib();
+  return{added,updated,skipped,categories:foundCats.size};
+};
+if(p&&typeof p==='object'&&!Array.isArray(p)&&(Array.isArray(p.public)||(p.chars&&typeof p.chars==='object'))){
+  DEF_KEYS.forEach(k=>{if(p[k]!==undefined)collectDefs(p[k])});
+  if(Array.isArray(p.public))putInto(importPoolObj('pub'),extractItems(p.public,''));
+  if(p.chars&&typeof p.chars==='object')Object.entries(p.chars).forEach(([id,po])=>{
+    if(!charById(id)||!po||!Array.isArray(po.cards)){skipped.push((po&&po.name)||id);return}
+    putInto(importPoolObj(id),extractItems(po.cards,''));
+  });
+  return finish();
+}
+let root=p;
+if(root&&typeof root==='object'&&!Array.isArray(root)){
+  const nested=firstVal(root,['data','result','library','cardLibrary','cardlib','字卡库','数据']);
+  if(nested!==undefined&&(Array.isArray(nested)||(nested&&typeof nested==='object')))root=nested;
+}
+let items=[];
+if(Array.isArray(root)){
+  items=extractItems(root,'');
+}else if(root&&typeof root==='object'){
+  DEF_KEYS.forEach(k=>{if(root[k]!==undefined)items.push(...collectDefs(root[k]))});
+  const list=listOf(root);
+  if(list)items.push(...extractItems(list,''));
+  if(!list&&!items.length)items.push(...extractItems(root,''));
+}
+items=items.filter(i=>i.t);
+if(!items.length)throw Error('JSON 里没有找到有效字卡');
+putInto(importPoolObj(importPoolSel()),items);
+return finish();
+}
+
 try{$('cardsFile').onchange=async e=>{
 const f=e.target.files?.[0];
 if(!f)return;
 try{
 const text=await f.text();
-if(f.name.toLowerCase().endsWith('.json')){
+const looksJson=/^\s*[\[{]/.test(text);
+if(f.name.toLowerCase().endsWith('.json')||looksJson){
 const r=importCardsJSON(text,{replace:$('importReplace').checked});
-if(!r.added&&!r.skipped.length)throw Error('文件中没有有效字卡');
+if(!r.added&&!r.updated&&!r.skipped.length)throw Error('文件中没有有效字卡');
 refreshCatSelects();renderCards(true);renderCardPoolPicker();
-toast(`导入成功，新增 ${r.added} 张`+(r.skipped.length?`，跳过未知夢角的专属池 ${r.skipped.length} 个`:''));
+toast(`导入成功，新增 ${r.added} 张`+(r.updated?`，恢复分组 ${r.updated} 张`:'')+(r.categories?`，分类 ${r.categories} 个`:'')+(r.skipped.length?`，跳过未知夢角的专属池 ${r.skipped.length} 个`:''));
 }else{
 const target=$('importCat').value;
 const pool=importPoolObj(importPoolSel());
-let items=text.split(/\r?\n/).map(s=>({t:s.trim(),c:target})).filter(i=>i.t);
+let items=parseImportedCardLines(text).map(t=>({t,c:target}));
 if(!items.length)throw Error('文件中没有有效字卡');
 if($('importReplace').checked){if(!confirm('将先清空「'+pool.label+'」的全部字卡再导入，确定吗？'))return;pool.setCards([])}
-const have=new Set(pool.cards.map(c=>c.t+'\u0000'+c.c));
-let added=0;
-items.forEach(i=>{
-if(have.has(i.t+'\u0000'+i.c))return;
-have.add(i.t+'\u0000'+i.c);
-pool.cards.push({id:uid(),t:i.t,c:i.c});added++;
-});
-pool.save();refreshCatSelects();renderCards(true);renderCardPoolPicker();
-toast(`导入成功，已加入${pool.label}，新增 ${added} 张`);
+const r=importPlainCards(pool,items.map(i=>i.t),target);
+refreshCatSelects();renderCards(true);renderCardPoolPicker();
+toast(`导入成功，已加入${pool.label}，新增 ${r.added} 张`+(r.updated?`，清理引号 ${r.updated} 张`:'')+(r.skipped?`，跳过重复 ${r.skipped} 张`:''));
 }
 }catch(err){toast('导入失败：'+err.message)}
 e.target.value='';
