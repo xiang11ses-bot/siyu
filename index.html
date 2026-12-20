@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261220-4">
+<meta name="sy-version" content="20261220-5">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3839,7 +3839,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261220-4</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261220-5</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -19827,29 +19827,77 @@ function bubEff(a,cid){const id=cid||bubStyleCid(a);const s=bubSaved(a,id);if(BU
 function bubOn(a,cid){try{return bubEff(a,cid).on}catch(e){return false}}
 function bubStrip(s){return String(s||'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/<\/?style[^>]*>/gi,'')}
 function bubSplit(s,ch){const out=[];let d=0,q='',cur='';for(let i=0;i<s.length;i++){const c=s[i];if(q){cur+=c;if(c==='\\'){cur+=s[++i]||''}else if(c===q)q='';continue}if(c==='"'||c==="'"){q=c;cur+=c;continue}if(c==='('||c==='[')d++;else if(c===')'||c===']')d--;if(c===ch&&d<=0){out.push(cur);cur='';continue}cur+=c}out.push(cur);return out}
-var BUB_AL_ME=new Set(['me','mine','self','sent','outgoing','message-sent','msg-sent','message-me','msg-me','message-mine','msg-mine','bubble-me','bubble-sent','bubble-mine','bubble-self','bubble-right','msg-right','message-right','my-message','my-msg','my-bubble','from-me','from-self','sent-message','sent-msg','sent-bubble','me-bubble','user','user-message','user-msg','user-bubble','chat-sent','chat-me','chat-bubble-sent','chat-bubble-me','chat-bubble-right','right','is-me','is-mine','is-sent','is-self','own','own-message','outgoing-message','outgoing-msg']);
-var BUB_AL_HIM=new Set(['him','her','other','others','theirs','their','them','received','incoming','message-received','msg-received','message-other','msg-other','message-him','msg-him','message-them','msg-them','message-friend','bubble-him','bubble-her','bubble-received','bubble-other','bubble-theirs','bubble-left','msg-left','message-left','their-message','their-msg','their-bubble','other-message','other-msg','other-bubble','from-other','from-them','from-him','from-her','received-message','received-msg','received-bubble','him-bubble','friend','friend-message','bot','bot-message','assistant','assistant-message','ai','ai-message','chat-received','chat-other','chat-him','chat-bubble-received','chat-bubble-other','chat-bubble-left','left','is-other','is-them','is-received','is-him','incoming-message','incoming-msg']);
-var BUB_AL_ALL=new Set(['all','message','messages','msg','bubble','bubbles','message-bubble','msg-bubble','chat-bubble-all','bubble-all','message-item','msg-item','message-row','msg-row','chat-item','chat-row','chat-msg','chat-message-bubble','bubble-wrap','bubble-inner','bubble-body','bubble-container','message-container','message-wrapper','msg-wrapper','message-box','msg-box','message-content-wrapper']);
+var BUB_AL_ME=new Set(['me','mine','self','sent','outgoing','message-sent','msg-sent','message-me','msg-me','message-mine','msg-mine','bubble-me','bubble-sent','bubble-mine','bubble-self','bubble-right','msg-right','message-right','my-message','my-msg','my-bubble','from-me','from-self','sent-message','sent-msg','sent-bubble','me-bubble','user','user-message','user-msg','user-bubble','chat-sent','chat-me','chat-bubble-sent','chat-bubble-me','chat-bubble-right','right','is-me','is-mine','is-sent','is-self','own','own-message','outgoing-message','outgoing-msg','msg-out','message-out','msg-outgoing','message-outgoing','bubble-out','right-bubble','msg-send','message-send']);
+var BUB_AL_HIM=new Set(['him','her','other','others','theirs','their','them','received','incoming','message-received','msg-received','message-other','msg-other','message-him','msg-him','message-them','msg-them','message-friend','bubble-him','bubble-her','bubble-received','bubble-other','bubble-theirs','bubble-left','msg-left','message-left','their-message','their-msg','their-bubble','other-message','other-msg','other-bubble','from-other','from-them','from-him','from-her','received-message','received-msg','received-bubble','him-bubble','friend','friend-message','bot','bot-message','assistant','assistant-message','ai','ai-message','chat-received','chat-other','chat-him','chat-bubble-received','chat-bubble-other','chat-bubble-left','left','is-other','is-them','is-received','is-him','incoming-message','incoming-msg','msg-in','message-in','msg-incoming','message-incoming','bubble-in','bubble-incoming','left-bubble']);
+var BUB_AL_ALL=new Set(['all','message','messages','msg','bubble','bubbles','message-bubble','msg-bubble','chat-bubble-all','bubble-all','message-item','msg-item','message-row','msg-row','chat-item','chat-row','chat-msg','chat-message-bubble','bubble-wrap','bubble-inner','bubble-body','bubble-container','message-container','message-wrapper','msg-wrapper','message-box','msg-box','message-content-wrapper','chat-bubble','chat-msg-bubble']);
 var BUB_AL_TXT=new Set(['message-text','msg-text','bubble-text','text','message-content','msg-content','bubble-content','content','message-body','msg-body','message-inner','msg-inner','message-p','msg-p','chat-text','chat-content','txt','bubble-txt','inner','body']);
 function bubSel(s,A){
 s=s.trim();if(!s)return '';
 try{
 var nat=(A.me+','+A.him).match(/\.[\w-]+/g)||[];
 var hasNative=nat.some(function(c){c=c.slice(1).toLowerCase();return !BUB_AL_ME.has(c)&&!BUB_AL_HIM.has(c)&&!BUB_AL_ALL.has(c)&&!BUB_AL_TXT.has(c)&&new RegExp('\\.'+c.replace(/[-]/g,'\\-')+'(?![\\w-])').test(s)});
-if(!hasNative){
-s=s.replace(/(?:\.[A-Za-z_][\w-]*)+/g,function(m,off,whole){
-var lc=m.slice(1).split('.').map(function(x){return x.toLowerCase()});
-var isTxt=lc.length&&lc.every(function(x){return BUB_AL_TXT.has(x)});
-if(isTxt&&off>0&&/[\s>+~]/.test(whole.charAt(off-1)))return '*';
-var ok=lc.every(function(x){return BUB_AL_ALL.has(x)||BUB_AL_ME.has(x)||BUB_AL_HIM.has(x)});
-if(!ok)return m;
-var me=lc.some(function(x){return BUB_AL_ME.has(x)}),him=lc.some(function(x){return BUB_AL_HIM.has(x)});
-if(me&&him)return m;
-return me?':is('+A.me+')':him?':is('+A.him+')':':is('+A.me+','+A.him+')';
-});
+if(hasNative)return s;
+/* gallery 寫法常是「祖先方向類 + 後代氣泡類」（.msg-in .bubble、.message-left .msg-bubble），
+ * 要折疊成一個原生氣泡，方向取鏈上標明的 me/him；逐段映射會變成氣泡裡再找氣泡，永遠匹配不到。 */
+var toks=[],cur='',d=0,q='';
+function pushComb(c){if(cur.trim())toks.push({t:'c',v:cur.trim()});cur='';toks.push({t:'k',v:c})}
+for(var i=0;i<s.length;i++){var ch=s[i];
+if(q){cur+=ch;if(ch==='\\'){cur+=s[++i]||''}else if(ch===q)q='';continue}
+if(ch==='"'||ch==="'"){q=ch;cur+=ch;continue}
+if(ch==='('||ch==='['){d++;cur+=ch;continue}
+if(ch===')'||ch===']'){d--;cur+=ch;continue}
+if(d<=0&&(ch==='>'||ch==='+'||ch==='~')){pushComb(ch);continue}
+if(d<=0&&/\s/.test(ch)){if(cur.trim()){toks.push({t:'c',v:cur.trim()});cur='';toks.push({t:'k',v:' '})}continue}
+cur+=ch}
+if(cur.trim())toks.push({t:'c',v:cur.trim()});
+/* 連續空白/組合符去重：保留最後一個非空白組合符 */
+var clean=[];toks.forEach(function(tk){if(tk.t==='k'&&clean.length&&clean[clean.length-1].t==='k'){if(tk.v!==' ')clean[clean.length-1]=tk;return}clean.push(tk)});
+while(clean.length&&clean[0].t==='k')clean.shift();
+while(clean.length&&clean[clean.length-1].t==='k')clean.pop();
+function classify(comp){
+var rest=comp.replace(/^(\*|[A-Za-z][\w-]*)/,'');
+var classes=[],suffix='',ok=true;
+while(rest){
+var m;
+if(m=rest.match(/^\.([A-Za-z_][\w-]*)/)){classes.push(m[1].toLowerCase());rest=rest.slice(m[0].length)}
+else if(m=rest.match(/^(::?[A-Za-z-][\w-]*(\((?:[^()]|\([^()]*\))*\))?)/)){suffix+=m[1];rest=rest.slice(m[0].length)}
+else if(m=rest.match(/^(#[\w-]+|\[[^\]]*\])/)){suffix+=m[1];rest=rest.slice(m[0].length)}
+else{ok=false;break}
 }
-}catch(e){}
-return s.replace(/(^|[\s>+~,(])\.(me|him|all)(?![\w-])/g,function(m,p,t){return p+(t==='all'?':is('+A.me+','+A.him+')':':is('+A[t]+')')});
+if(!ok||!classes.length)return null;
+var alias=classes.filter(function(c){return BUB_AL_ME.has(c)||BUB_AL_HIM.has(c)||BUB_AL_ALL.has(c)||BUB_AL_TXT.has(c)});
+if(!alias.length)return null;
+var me=classes.some(function(c){return BUB_AL_ME.has(c)}),him=classes.some(function(c){return BUB_AL_HIM.has(c)});
+var txt=classes.every(function(c){return BUB_AL_TXT.has(c)});
+var other=classes.filter(function(c){return alias.indexOf(c)<0});
+return{dir:me&&him?'both':me?'me':him?'him':'all',txt:txt,suffix:(other.length?'.'+other.join('.'):'')+suffix};
+}
+function bubIs(dir){return dir==='me'?':is('+A.me+')':dir==='him'?':is('+A.him+')':':is('+A.me+','+A.him+')'}
+var out=[];/* {v,dir|null} dir 非 null 表示已映射的氣泡段，可與下一段折疊 */
+clean.forEach(function(tk){
+if(tk.t==='k'){out.push({v:tk.v===' '?' ':' '+tk.v+' ',comb:tk.v});return}
+var cl=classify(tk.v);
+if(!cl){out.push({v:tk.v});return}
+var prevComb=out.length&&out[out.length-1].comb?out[out.length-1].comb:null;
+var prevBub=null;
+for(var j=out.length-1;j>=0;j--){if(out[j].dir){prevBub=out[j];break}if(!out[j].comb)break}
+if(cl.txt){
+if(prevBub&&(prevComb===' '||prevComb==='>')){out.push({v:'*'+cl.suffix});return}
+out.push({v:bubIs(cl.dir)+cl.suffix,dir:cl.dir});return;
+}
+if(prevBub&&(prevComb===' '||prevComb==='>')&&!(prevBub.dir!=='all'&&cl.dir!=='all'&&prevBub.dir!==cl.dir)){
+/* 折疊：方向取標明的那邊，偽元素/附加類取後段（後段沒有就保留前段） */
+var dir=cl.dir!=='all'?cl.dir:prevBub.dir;
+out.pop();/* 組合符 */
+prevBub.dir=dir;
+prevBub.v=bubIs(dir)+(cl.suffix||prevBub.suffix||'');
+prevBub.suffix=cl.suffix||prevBub.suffix||'';
+return;
+}
+out.push({v:bubIs(cl.dir)+cl.suffix,dir:cl.dir,suffix:cl.suffix});
+});
+return out.map(function(o){return o.v}).join('');
+}catch(e){return s}
 }
 function bubWalk(text,A){
 let out='',i=0;const n=text.length;
@@ -20042,7 +20090,7 @@ help.append(mel('h3','','怎么写'));
 const li=(h)=>{const d=mel('div');d.innerHTML=h;return d};
 help.append(
 li('<code>.me</code> 代表我发的气泡，<code>.him</code> 代表他发的气泡，<code>.all</code> 代表两边。'),
-li('也可以直接粘贴 gallery 等网站的气泡 CSS：<code>.message-sent</code>、<code>.message-received</code>、<code>.sent</code>、<code>.received</code>、<code>.bubble</code> 等常见类名会自动对应到当前 APP 的气泡。'),
+li('也可以直接粘贴 gallery 等网站的气泡 CSS：<code>.message-sent</code>、<code>.message-received</code>、<code>.msg-in</code>、<code>.msg-out</code>、<code>.message-left</code>、<code>.message-right</code>、<code>.bubble</code>、<code>.msg-bubble</code> 等常见类名（包括带 border-image 图片边框的）会自动对应到当前 APP 的气泡。'),
 li('每条属性会自动加上 <code>!important</code>，直接写就行。上面的预览是实时的。'),
 li('做角标/小装饰：<code>.him::before{content:\'🎀\';position:absolute;left:-7px;top:-9px}</code>，气泡本身记得加 <code>position:relative</code>。'),
 li('图片气泡：<code>background:url(图片链接) center/cover</code>。'),
@@ -20411,7 +20459,7 @@ try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
-/*SY_MAIN_END_20261220-4*/
+/*SY_MAIN_END_20261220-5*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -20480,7 +20528,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261220-4',SY_SW_VER=17;
+var SY_VERSION='20261220-5',SY_SW_VER=18;
 var checking=false,pendingVer=null,updTimer=null,regRef=null;
 function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
 function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
