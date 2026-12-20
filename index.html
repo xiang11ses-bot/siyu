@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261220-5">
+<meta name="sy-version" content="20261220-6">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3839,7 +3839,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261220-5</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261220-6</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -15403,6 +15403,8 @@ css+=rule(im+' .im-row:not(.mine) .im-b,'+im+' .im-preview-row:not(.mine) .im-pr
 css+=rule(im+' .im-row.mine .im-b,'+im+' .im-preview-row.mine .im-preview-bub',t.m);
 css+=rule(ig+' .ig-row:not(.mine) .ig-b',t.o);
 css+=rule(ig+' .ig-row.mine .ig-b',t.m);
+css+=ig+' .ig-row .ig-qb.ig-qb-pet{background:'+t.o.bg+';color:'+t.o.tx+';border:'+(t.o.bd||'0')+';'+(t.o.sh?'box-shadow:'+t.o.sh+';':'')+'border-radius:'+(t.o.r||'16px')+'}';
+css+=ig+' .ig-row .ig-qb.ig-qb-me{background:'+t.m.bg+';color:'+t.m.tx+';border:'+(t.m.bd||'0')+';'+(t.m.sh?'box-shadow:'+t.m.sh+';':'')+'border-radius:'+(t.m.r||'16px')+'}';
 const wb='html[data-wb="'+t.id+'"]';
 css+=rule(wb+' .dm-row:not(.me) .dm-bub',t.o);
 css+=rule(wb+' .dm-row.me .dm-bub',t.m);
@@ -17956,7 +17958,7 @@ const w=mel('div','ig-wrap'+(rxs.length?' hasrx':''));
 if(x.nr)w.append(mel('div','ig-nrlab',x.m?'你回覆了 '+igName(_ik)+' 的便利贴':igName(_ik)+' 回覆了你的便利贴'));
 if(x.q){
 if(!x.nr)w.append(mel('div','ig-qlab'+(x.m?' mine':''),x.m?'你已回覆':'回覆了你的讯息'));
-const qb=mel('div','ig-qb',x.q.t);
+const _qT=x.q.id?_thread.find(v=>v.id===x.q.id):null;const qb=mel('div','ig-qb '+(((x.q.w?x.q.w==='me':(_qT?!!_qT.m:!x.m)))?'ig-qb-me':'ig-qb-pet'),x.q.t);
 qBind(qb,x.q,_thread,v=>v.m,v=>v.k==='s'?'[表情包]':v.k==='img'?'[图片]':String(v.t||'[限时动态]').slice(0,40),id=>$('igCBody').querySelector('.ig-row[data-id="'+id+'"]'));
 w.append(qb);
 }
@@ -18890,7 +18892,7 @@ bub.append(mel('div','',x.t||''));
 if(x.go){bub.classList.add('go');bub.onclick=()=>gotoLink(x.go)}
 col.append(bub);
 }
-if(x.q){const qb=mel('div','moru-b moru-quote-b');qb.append(mel('div','moru-quote','：'+x.q.t));
+if(x.q){const qb=mel('div','moru-b moru-quote-b '+(x.q.w==='me'?'moru-q-me':'moru-q-pet'));qb.append(mel('div','moru-quote','：'+x.q.t));
 qBind(qb,x.q,MORU,v=>!!v.m,v=>moruPreview(v),id=>b.querySelector('.moru-row[data-id="'+id+'"]'));
 col.append(qb)}
 r.append(col);
@@ -19802,8 +19804,8 @@ var BUB_APPS={
 wx:{n:'微信',ic:'💬',me:'.chat-message.mine .chat-bubble',him:'.chat-message:not(.mine) .chat-bubble'},
 im:{n:'iMessage',ic:'✉️',me:'.im-row.mine .im-b,.im-preview-row.mine .im-preview-bub',him:'.im-row:not(.mine) .im-b,.im-preview-row:not(.mine) .im-preview-bub'},
 wb:{n:'微博 · 私信',ic:'◉',me:'.dm-row.me .dm-bub',him:'.dm-row:not(.me) .dm-bub'},
-ig:{n:'Instagram',ic:'◎',me:'.ig-row.mine .ig-b',him:'.ig-row:not(.mine) .ig-b'},
-moru:{n:'moru',ic:'🫧',me:'.moru-row.mine .moru-b:not(.moru-money-b):not(.moru-card-b):not(.voice-b):not(.moru-quote-b)',him:'.moru-row:not(.mine) .moru-b:not(.moru-money-b):not(.moru-card-b):not(.voice-b):not(.moru-quote-b)'}
+ig:{n:'Instagram',ic:'◎',me:'.ig-row.mine .ig-b,.ig-row .ig-qb.ig-qb-me',him:'.ig-row:not(.mine) .ig-b,.ig-row .ig-qb.ig-qb-pet'},
+moru:{n:'moru',ic:'🫧',me:'.moru-row.mine .moru-b:not(.moru-money-b):not(.moru-card-b):not(.voice-b):not(.moru-quote-b),.moru-row .moru-quote-b.moru-q-me',him:'.moru-row:not(.mine) .moru-b:not(.moru-money-b):not(.moru-card-b):not(.voice-b):not(.moru-quote-b),.moru-row .moru-quote-b.moru-q-pet'}
 };
 var BUB_DRAFT=null,bubView='',bubTab='preset',bubCharId=null,bubDraftChar=null;
 /* v11：气泡按夢角分開。key 是 l_bub_<app>_<charId>，讀不到就用舊的全域 l_bub_<app> 當備援；
@@ -20016,7 +20018,7 @@ if(a==='im'&&!bubOn('im'))box.classList.add('im-theme-'+imBubbleStyle());
 const me=w==='me';
 if(a==='wx'){const r=mel('div','chat-message'+(me?' mine':''));const av=mel('img','av');setImg(av,me?meAv():petAv());const col=mel('div');col.append(mel('div','chat-bubble',t));r.append(av,col);box.append(r)}
 else if(a==='im'){const r=mel('div','im-row'+(me?' mine':''));r.append(mel('div','im-b',t));box.append(r)}
-else if(a==='ig'){const r=mel('div','ig-row'+(me?' mine':''));r.append(mel('div','ig-b',t));box.append(r)}
+else if(a==='ig'){const r=mel('div','ig-row'+(me?' mine':''));const wp=mel('div','ig-wrap');if(me)wp.append(mel('div','ig-qb ig-qb-pet','引用他的消息'));wp.append(mel('div','ig-b',t));r.append(wp);box.append(r)}
 else if(a==='moru'){const r=mel('div','moru-row'+(me?' mine':''));const col=mel('div','moru-col');col.append(mel('div','moru-b',t));r.append(col);box.append(r)}
 else{const r=mel('div','dm-row'+(me?' me':''));const av=mel('img');setImg(av,me?meAv():petAv());r.append(av,mel('div','dm-bub',t));box.append(r)}
 });
@@ -20459,7 +20461,7 @@ try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
-/*SY_MAIN_END_20261220-5*/
+/*SY_MAIN_END_20261220-6*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -20528,7 +20530,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261220-5',SY_SW_VER=18;
+var SY_VERSION='20261220-6',SY_SW_VER=19;
 var checking=false,pendingVer=null,updTimer=null,regRef=null;
 function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
 function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
