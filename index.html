@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261220-6">
+<meta name="sy-version" content="20261222-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2854,6 +2854,8 @@ body{background:#eceef2}
 .moru-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 6px;position:relative;z-index:3}
 .moru-round-btn{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:linear-gradient(115deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.2) 45%,rgba(255,255,255,.45) 100%),linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.30));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 3px 10px rgba(60,64,80,.16),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.3);color:#3a3f4a;font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
 .moru-round-btn.more{font-size:15px;letter-spacing:1px}
+.moru-head-actions{flex:none;display:flex;align-items:center;gap:7px}
+.moru-poke-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
 .moru-capsule{flex:0 1 auto;max-width:min(62vw,320px);margin:0 auto;min-width:0;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.75);background:linear-gradient(115deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.18) 45%,rgba(255,255,255,.4) 100%),linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.32));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 4px 14px rgba(60,64,80,.16),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.3)}
 .moru-capsule img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#ddd;flex:none;border:1.5px solid rgba(255,255,255,.9)}
 .moru-cap-meta{min-width:0;text-align:left;display:flex;flex-direction:column;line-height:1.3}
@@ -2946,6 +2948,16 @@ body{background:#eceef2}
 /* 自用站语音气泡与 moru ⋯（原样搬入；不含语音库） */
 .poke-btn{flex:none;display:grid;place-items:center;cursor:pointer;padding:0;line-height:1;-webkit-tap-highlight-color:transparent}
 .moru-compose .poke-btn{font-size:15px}
+.wx-chat-menu{position:absolute;top:56px;right:10px;z-index:20;display:flex;flex-direction:column;min-width:168px;padding:6px;border-radius:12px;background:#fff;border:1px solid #e8e8e8;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+#chatScreen .wx-chat-menu button{border:0;background:transparent;text-align:left;padding:11px 12px;font-size:15px;color:#111;border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#chatScreen .wx-chat-menu button:active{background:#f2f2f7}
+#chatSettingsOpen{font-size:21px;letter-spacing:-2.5px;text-indent:-2.5px}
+.ig-chat-menu{position:absolute;top:calc(62px + env(safe-area-inset-top,0px));right:10px;z-index:30;display:flex;flex-direction:column;min-width:168px;padding:6px;border-radius:12px;background:#fff;border:1px solid #e8e8e8;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+#igChatScreen .ig-chat-menu button{border:0;background:transparent;text-align:left;padding:11px 12px;font-size:15px;color:#111;border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#igChatScreen .ig-chat-menu button:active{background:#f2f2f7}
+.ig-more{font-size:18px;color:#111}
+.im-compose button.poke-btn{background:#ececef;color:#333;font-size:15px}
+.dm-bar button.poke-btn{border:1px solid #ececee;background:#f9f9fa;color:#555;width:32px;height:32px;border-radius:50%;font-size:15px}
 .voice-b{display:flex;align-items:center;gap:8px;min-width:120px}
 .v-play{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:rgba(120,125,140,.2);color:inherit;font-size:11px;display:grid;place-items:center;cursor:pointer;padding:0}
 .v-bars{flex:none;width:56px;display:flex;align-items:center;gap:2px;height:22px}
@@ -3599,7 +3611,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 
 <!-- 微信：聊天室 -->
 <section class="screen app-screen" id="chatScreen">
-<header class="appbar"><button id="wxBackList">‹ WeChat</button><strong id="chatTitle">夢角</strong><button id="chatSettingsOpen">⚙</button></header>
+<header class="appbar"><button id="wxBackList">‹ WeChat</button><strong id="chatTitle">夢角</strong><span class="wx-head-actions"><button id="chatSettingsOpen" title="聊天设置" aria-label="聊天设置">···</button></span></header> <div class="wx-chat-menu hidden" id="wxChatMenu"><button id="wxMenuPoke" type="button">让他主动说话</button><button id="wxMenuSettings" type="button">聊天设置</button></div>
 <div class="app-body chat-body" id="chatBody"><div class="chat-date" id="chatDate"></div><div id="messages"></div></div>
 <div class="quote-bar hidden" id="quoteBar"><span id="quoteText"></span><button id="quoteCancel">✕</button></div>
 <div class="chat-compose" id="wxCompose"><button class="wx-voice-btn" id="wxVoiceBtn" title="语音输入" aria-label="语音输入"><svg viewBox="0 0 24 24"><path d="M5 10v4M8.5 7.5v9M12 5v14M15.5 7.5v9M19 10v4"/></svg></button><input id="messageInput" placeholder="发送消息..."><button class="wx-hold-btn hidden" id="wxHoldBtn" type="button">按住 说话</button><button class="emo" id="emojiBtn" title="表情包"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M8 13.5c1 1.9 2.4 2.7 4 2.7s3-.8 4-2.7"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg></button><button class="plus" id="plusBtn">+</button><button id="messageSend" class="hidden">发送</button></div>
@@ -3708,7 +3720,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <input type="file" id="imStFile" accept="image/*" multiple class="hidden">
 </div>
 <div class="im-quote-bar hidden" id="imQuoteBar"><span id="imQuoteText"></span><button id="imQuoteCancel">✕</button></div>
-<div class="im-compose"><button class="im-emoji" id="imEmojiBtn" title="表情包">＋</button><input id="imInput" placeholder="iMessage信息"><button id="imSend">↑</button></div>
+<div class="im-compose"><button class="poke-btn" id="imPokeBtn" title="让他先说话" aria-label="让他先说话">⋯</button><button class="im-emoji" id="imEmojiBtn" title="表情包">＋</button><input id="imInput" placeholder="iMessage信息"><button id="imSend">↑</button></div>
 </section>
 
 <!-- iMessage：信息与气泡样式设置页 -->
@@ -3839,7 +3851,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261220-6</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-1</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -4128,7 +4140,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <img id="moruAvatar" alt="">
 <div class="moru-cap-meta"><b id="moruName">moru</b><small id="moruSub">♥ 在线</small></div>
 </div>
-<button class="moru-round-btn more" id="moruMore" title="更多">•••</button>
+<span class="moru-head-actions"><button class="moru-round-btn moru-poke-btn" id="moruPokeBtn" title="让他先说话" aria-label="让他先说话"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H12l-4.6 4v-4H6.5A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.2 9.5h.01M12 9.5h.01M15.8 9.5h.01" stroke-width="2.6"/></svg></button><button class="moru-round-btn more" id="moruMore" title="更多">•••</button></span>
 <div class="moru-menu hidden" id="moruMenu">
 <button id="moruMenuWall">更换背景</button>
 <button id="moruMenuBub">气泡样式</button>
@@ -4147,7 +4159,6 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div class="moru-quote-bar hidden" id="moruQuoteBar"><span id="moruQuoteText"></span><button id="moruQuoteCancel">✕</button></div>
 <div class="moru-compose">
-<button class="moru-round-btn poke-btn" id="moruPokeBtn" title="让他先说话" aria-label="让他先说话">⋯</button>
 <button class="moru-round-btn" id="moruPlusBtn" title="更多">＋</button>
 <div class="moru-input-pill">
 <input id="moruInput" placeholder="message...">
@@ -6731,8 +6742,10 @@ else if(a==='sticker'){stManage=false;renderStickers();$('stickerPanel').classLi
 else openSendMoney(a==='redpacket'?'rp':'tf');
 });
 }catch(__e){__rep(__e,1425)}
-try{$('chatSettingsOpen').onclick=()=>{openSettings('chat');setFromChat=true;$('setBack').textContent='‹ WeChat';};
-}catch(__e){__rep(__e,1448)}
+try{$('chatSettingsOpen').onclick=e=>{e.stopPropagation();$('wxChatMenu').classList.toggle('hidden')};}catch(__e){__rep(__e,1448)}
+try{$('wxMenuPoke').onclick=()=>{$('wxChatMenu').classList.add('hidden');scheduleReply()};}catch(__e){__rep(__e,1448)}
+try{$('wxMenuSettings').onclick=()=>{$('wxChatMenu').classList.add('hidden');openSettings('chat');setFromChat=true;$('setBack').textContent='‹ WeChat'};}catch(__e){__rep(__e,1448)}
+try{document.addEventListener('click',e=>{if(!e.target.closest('#wxChatMenu,#chatSettingsOpen')){const m=$('wxChatMenu');if(m)m.classList.add('hidden')}});}catch(__e){__rep(__e,1448)}
 try{$('musicSettingsOpen').onclick=()=>openSettings('music');
 }catch(__e){__rep(__e,1449)}
 try{$('musicMore').onclick=()=>openSettings('music');
@@ -13763,8 +13776,7 @@ const qb=mel('div','quote-bar');qb.append(mel('span','','回复：'+wbDmQuote.t)
 dmWrap.append(qb);
 }
 const bar=mel('div','dm-bar');
-const pb=btn('＋',()=>{wbDmStkOn=!wbDmStkOn;renderWeibo()});
-const inp=mel('input');inp.id='wbDmInput';inp.placeholder='发私信给 '+partnerName+'…';
+const pb=btn('＋',()=>{wbDmStkOn=!wbDmStkOn;renderWeibo()}); if(!(typeof contactId==='string'&&(contactId==='co'||contactId.indexOf('co:')===0))){const poke=mel('button','poke-btn','⋯');poke.id='wbPokeBtn';poke.title='让他先说话';poke.setAttribute('aria-label','让他先说话');poke.onclick=()=>wbDmReply(thread,contactId);bar.append(poke)} const inp=mel('input');inp.id='wbDmInput';inp.placeholder='发私信给 '+partnerName+'…';
 const sendB=btn('发送',()=>{
 const txt=inp.value.trim();
 if(!txt)return;
@@ -15685,6 +15697,7 @@ imScheduleReply();
 }
 try{$('imSend').onclick=sendIm;
 }catch(__e){__rep(__e,8876)}
+try{$('imPokeBtn').onclick=()=>imScheduleReply()}catch(__e){__rep(__e,8843)}
 try{$('imInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendIm()});
 }catch(__e){__rep(__e,8877)}
 try{$('imEmojiBtn').onclick=()=>{
@@ -17811,10 +17824,7 @@ const bStk=mel('button','ig-cbtn');bStk.innerHTML=IG_ICONS.smile;bStk.title='表
 bStk.onclick=()=>{renderIgStk();$('igStk').classList.toggle('hidden')};
 const bPh=mel('button','ig-cbtn');bPh.innerHTML=IG_ICONS.phone;bPh.title='通话';
 bPh.onclick=()=>setScreen('callScreen');
-const bTag=mel('button','ig-cbtn');bTag.innerHTML=IG_ICONS.tag;bTag.title='聊天室设置';
-bTag.onclick=()=>setScreen('igChatSet');
-acts.append(bStk,bPh,bTag);
-hd.append(back,mid,acts);
+const bMore=mel('button','ig-cbtn ig-more','···');bMore.id='igMoreBtn';bMore.title='更多';bMore.setAttribute('aria-label','更多'); const igMenuEl=mel('div','ig-chat-menu hidden');igMenuEl.id='igChatMenu'; const igMenuPoke=mel('button','','让他主动说话');igMenuPoke.id='igMenuPoke';igMenuPoke.type='button'; igMenuPoke.onclick=()=>{igMenuEl.classList.add('hidden');igScheduleReply()}; const igMenuSet=mel('button','','聊天室设置');igMenuSet.id='igMenuSettings';igMenuSet.type='button'; igMenuSet.onclick=()=>{igMenuEl.classList.add('hidden');setScreen('igChatSet')}; igMenuEl.append(igMenuPoke,igMenuSet); bMore.onclick=e=>{e.stopPropagation();igMenuEl.classList.toggle('hidden')}; document.addEventListener('click',e=>{if(!e.target.closest('#igChatMenu,#igMoreBtn'))igMenuEl.classList.add('hidden')}); acts.append(bStk,bPh,bMore); hd.append(back,mid,acts,igMenuEl);
 const bd=mel('div','app-body ig-cbody');bd.id='igCBody';
 const sp=mel('div','sticker-panel hidden');sp.id='igStk';
 const sh=mel('div','sticker-head');sh.append(mel('span','','表情包'),btn('收起',()=>sp.classList.add('hidden')));
@@ -20461,7 +20471,7 @@ try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
-/*SY_MAIN_END_20261220-6*/
+/*SY_MAIN_END_20261222-1*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -20530,7 +20540,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261220-6',SY_SW_VER=19;
+var SY_VERSION='20261222-1',SY_SW_VER=20;
 var checking=false,pendingVer=null,updTimer=null,regRef=null;
 function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
 function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
