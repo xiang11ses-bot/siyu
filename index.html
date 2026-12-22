@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261222-20">
+<meta name="sy-version" content="20261222-21">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -106,7 +106,7 @@ button{cursor:pointer}
 .bdg{position:absolute;top:-2px;right:6px;min-width:18px;height:18px;border-radius:9px;background:#ff3b30;color:#fff;font-size:11px;font-style:normal;display:grid;place-items:center;padding:0 5px;pointer-events:none}
 .bdg.dot{min-width:10px;width:10px;height:10px;padding:0;top:1px;right:12px;border-radius:50%}
 .editing .pager{overflow-x:hidden}
-.editing .app-icon{touch-action:none}
+.editing .app-icon{touch-action:none} .editing .wg,.editing .hb-card{touch-action:none!important;-webkit-touch-callout:none} .editing .wg{animation:jig .28s ease-in-out infinite alternate} .editing .wg:nth-child(2n){animation-delay:-.14s} .wg.dragging,.hb-card.dragging{opacity:.25!important;animation:none!important} .wg-ghost{position:fixed;z-index:100;pointer-events:none;opacity:.95;margin:0;transform:scale(1.03);box-shadow:0 18px 40px rgba(43,45,50,.28)} .wg img,.hb-card img{-webkit-user-drag:none;user-drag:none}
 .editing .app-icon .glyph{animation:jig .28s ease-in-out infinite alternate}
 .editing .app-icon:nth-child(2n) .glyph{animation-delay:-.14s}
 @keyframes jig{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
@@ -4179,7 +4179,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-20</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-21</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -5550,7 +5550,7 @@ try{$('doneEdit').onclick=exitEdit;
 try{$('homeScreen').addEventListener('click',e=>{
 if(!editing)return;
 if(Date.now()-dragJustEndedAt<260)return;
-if(e.target.closest('.app-icon,#editBar,.ghost'))return;
+if(e.target.closest('.app-icon,#editBar,.ghost,.wg,.hb-card'))return;
 exitEdit();
 toast('已确认位置');
 });
@@ -5677,6 +5677,89 @@ if(drag)endDrag();
 }catch(__e){__rep(__e,521)}
 try{pager.addEventListener('contextmenu',e=>e.preventDefault());
 }catch(__e){__rep(__e,526)}
+/* ===== 桌面小组件拖动（编辑模式/长按进入；安卓 WebView 触控优先） ===== */
+let wgDrag=null,wgPress=null;
+function wgKeyOf(el){return el.id==='hbWidget'?'__hb':(el.dataset?el.dataset.wg:null)}
+function wgSaveOrder(){
+  try{
+    let ord={}; try{ord=JSON.parse(localStorage.getItem('l_wgt_order')||'{}')||{}}catch(e){}
+    [[2,'widgetPage'],[3,'widgetPage3']].forEach(([pg,id])=>{
+      const box=$(id); if(!box)return;
+      const keys=[...box.children].filter(e=>e.classList&&(e.classList.contains('wg')||e.id==='hbWidget')&&!e.classList.contains('hidden')).map(wgKeyOf).filter(Boolean);
+      if(keys.length)ord[pg]=keys;
+    });
+    localStorage.setItem('l_wgt_order',JSON.stringify(ord));
+  }catch(e){}
+}
+function wgBegin(el,x,y){
+  if(wgDrag||drag)return;
+  const r=el.getBoundingClientRect();
+  const g=el.cloneNode(true); g.classList.add('wg-ghost'); g.classList.remove('dragging');
+  g.style.width=r.width+'px'; g.style.height=r.height+'px';
+  document.body.append(g); el.classList.add('dragging');
+  wgDrag={el,ghost:g,dx:x-r.left,dy:y-r.top};
+  wgMove(x,y);
+  if(navigator.vibrate)navigator.vibrate(12);
+}
+function wgMove(x,y){
+  if(!wgDrag)return;
+  const g=wgDrag.ghost;
+  g.style.left=(x-wgDrag.dx)+'px'; g.style.top=(y-wgDrag.dy)+'px';
+  const under=document.elementFromPoint(x,y); if(!under)return;
+  const t=under.closest?under.closest('.wg,.hb-card'):null;
+  const el=wgDrag.el;
+  if(t&&t!==el&&t.parentNode===el.parentNode&&!t.classList.contains('hidden')){
+    const sibs=[...el.parentNode.children];
+    if(sibs.indexOf(el)<sibs.indexOf(t))t.after(el);else t.before(el);
+  }
+}
+function wgEnd(){
+  if(!wgDrag)return;
+  wgDrag.ghost.remove(); wgDrag.el.classList.remove('dragging');
+  wgDrag=null; dragJustEndedAt=Date.now(); wgSaveOrder();
+}
+function wgStartPress(el,x,y){
+  if(wgDrag||drag)return;
+  if(editing){wgBegin(el,x,y);return}
+  if(wgPress)clearTimeout(wgPress.timer);
+  wgPress={el,x,y,timer:setTimeout(()=>{const p=wgPress;wgPress=null;if(!p)return;enterEdit();wgBegin(p.el,p.x,p.y)},480)};
+}
+function wgCancelPress(){if(wgPress){clearTimeout(wgPress.timer);wgPress=null}}
+try{
+  const hs=$('homeScreen');
+  hs.addEventListener('touchstart',e=>{
+    const el=e.target.closest?e.target.closest('.wg,.hb-card'):null;
+    if(!el||el.classList.contains('hidden'))return;
+    lastTouch=Date.now();
+    const t=e.touches[0];
+    if(editing)e.preventDefault();
+    wgStartPress(el,t.clientX,t.clientY);
+  },{passive:false});
+  hs.addEventListener('touchmove',e=>{
+    const t=e.touches[0]; if(!t)return;
+    if(wgDrag){e.preventDefault();e.stopPropagation();wgMove(t.clientX,t.clientY)}
+    else if(wgPress&&Math.hypot(t.clientX-wgPress.x,t.clientY-wgPress.y)>10)wgCancelPress();
+  },{passive:false});
+  const wgTouchEnd=()=>{lastTouch=Date.now();wgCancelPress();if(wgDrag)wgEnd()};
+  hs.addEventListener('touchend',wgTouchEnd);
+  hs.addEventListener('touchcancel',wgTouchEnd);
+  hs.addEventListener('mousedown',e=>{
+    if(Date.now()-lastTouch<800||e.button!==0)return;
+    const el=e.target.closest?e.target.closest('.wg,.hb-card'):null;
+    if(!el||el.classList.contains('hidden'))return;
+    if(editing)e.preventDefault();
+    wgStartPress(el,e.clientX,e.clientY);
+  });
+  document.addEventListener('mousemove',e=>{
+    if(wgDrag)wgMove(e.clientX,e.clientY);
+    else if(wgPress&&Math.hypot(e.clientX-wgPress.x,e.clientY-wgPress.y)>10)wgCancelPress();
+  });
+  document.addEventListener('mouseup',()=>{
+    if(Date.now()-lastTouch<800)return;
+    wgCancelPress(); if(wgDrag)wgEnd();
+  });
+}catch(__e){__rep(__e,527)}
+
 try{pager.addEventListener('click',e=>{
 const ic=e.target.closest('.app-icon');
 if(!ic||editing)return;
@@ -19061,7 +19144,7 @@ Object.keys(WG_DEF).forEach(k=>{
 const pg=c[k].page;
 if((pg===2||pg===3)&&boxes[pg]){boxes[pg].append(wgBuild(k,c[k]));counts[pg]++}
 });
-[2,3].forEach(pg=>{
+try{const ord=JSON.parse(localStorage.getItem('l_wgt_order')||'{}')||{};[2,3].forEach(pg=>{const box=boxes[pg];if(!box||!Array.isArray(ord[pg]))return;const rank=k=>{const i=ord[pg].indexOf(k);return i<0?999:i};[...box.children].filter(e=>e.classList&&(e.classList.contains('wg')||e.id==='hbWidget')).sort((a,b)=>rank(a.id==='hbWidget'?'__hb':a.dataset.wg)-rank(b.id==='hbWidget'?'__hb':b.dataset.wg)).forEach(e=>box.append(e))})}catch(e){} [2,3].forEach(pg=>{
 if(!boxes[pg]||counts[pg])return;
 const e=mel('div','wg-empty','还没有小组件 ♡\n点这里去挑几个放上来');
 e.onclick=()=>{if(typeof editing!=='undefined'&&editing)return;openSettings('widgets')};
@@ -21299,7 +21382,7 @@ try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
-/*SY_MAIN_END_20261222-20*/
+/*SY_MAIN_END_20261222-21*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -21368,7 +21451,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261222-20',SY_SW_VER=39;
+var SY_VERSION='20261222-21',SY_SW_VER=40;
 var checking=false,pendingVer=null,updTimer=null,regRef=null;
 function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
 function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
