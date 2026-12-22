@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261222-2">
+<meta name="sy-version" content="20261222-3">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2350,6 +2350,14 @@ button{cursor:pointer}
 .pager .app-icon .glyph{flex:none;width:53px;height:53px;margin:0 auto 6px;font-size:26px}
 .dock button{width:53px;height:53px;border-radius:17px}
 .home-screen.paging .hb-runwin,.home-screen.paging .hb-runin,.home-screen.paging .hb-foot em{animation-play-state:paused!important}
+/* 桌面滑页性能：小组件/dock 不再每帧重算毛玻璃；页面独立合成层；滑页中暂停桌面动画 */
+.home-screen .widget,.home-screen .dock,.home-screen .edit-bar button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.pager .page{transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.widget-page{transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;contain:layout paint}
+.widget-page .wg,.home-widgets .widget{transform:translateZ(0)}
+.home-screen.p2 #widgetPage,.home-screen.p3 #widgetPage3{animation:none}
+.home-screen.paging .widget-page *,.home-screen.paging .home-widgets *,.home-screen.paging .pet-stage *,.home-screen.paging .dock *{animation-play-state:paused!important;transition:none!important}
+
 #homeScreen{overflow:hidden;will-change:auto;touch-action:pan-y}
 #homePet{-webkit-user-drag:none}
 .pager.dragging{scroll-snap-type:none}
@@ -3851,7 +3859,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-2</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-3</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -5102,8 +5110,9 @@ lsSet('l_layout',JSON.stringify(l));
  * 而旧代码没有任何滚动结束后拉回整页的逻辑。
  * 修复：滚动中只更新圆点（不改布局）；停稳后自动吸附到最近的整页，再切
  * 换 .p2；滚动开始就取消长按计时器；goPage 按页面的实际宽度定位。 */
-let pagerTouching=false,pagerSettleT=null;
-function pageOffset(i){const pg=pager.children[0];return pg?i*pg.offsetWidth:i*Math.max(1,pager.clientWidth)}
+let pagerTouching=false,pagerSettleT=null,pagerW=0,pagerRaf=0;
+function pageW(){if(!pagerW){const pg=pager.children[0];pagerW=pg?pg.offsetWidth:Math.max(1,pager.clientWidth)}return pagerW}
+function pageOffset(i){return i*pageW()}
 function nearestPage(){let best=0,bd=Infinity;for(let i=0;i<pager.children.length;i++){const d=Math.abs(pager.scrollLeft-pageOffset(i));if(d<bd){bd=d;best=i}}return best}
 function curPage(){return nearestPage()}
 function applyHomePageClass(){const hs=$('homeScreen');if(hs)hs.classList.toggle('p2',curPage()===1);hs.classList.toggle('p3',curPage()===2)}
@@ -5121,8 +5130,9 @@ settlePagerSoon();
 function settlePagerSoon(){try{clearTimeout(pagerSettleT)}catch(e){}pagerSettleT=setTimeout(settlePager,120)}
 function settlePager(){
 if(pagerTouching){settlePagerSoon();return}
+try{$('homeScreen').classList.remove('paging')}catch(e){}
 const i=nearestPage(),target=pageOffset(i);
-if(!editing&&Math.abs(pager.scrollLeft-target)>2){pagerScrollTo(target,true);settlePagerSoon();return}
+if(!editing&&Math.abs(pager.scrollLeft-target)>2){try{$('homeScreen').classList.add('paging')}catch(e){}pagerScrollTo(target,true);settlePagerSoon();return}
 applyHomePageClass();
 }
 function renderDots(){
@@ -5138,15 +5148,16 @@ updateDots();
 }
 function updateDots(){[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===curPage()))}
 function onPagerScroll(){
-updateDots();
+try{$('homeScreen').classList.add('paging')}catch(e){}
 try{if(press){clearTimeout(press.timer);press=null}}catch(e){}
+if(!pagerRaf)pagerRaf=requestAnimationFrame(()=>{pagerRaf=0;updateDots()});
 settlePagerSoon();
 }
 try{pager.addEventListener('scroll',onPagerScroll,{passive:true});
 }catch(__e){__rep(__e,391)}
 try{pager.addEventListener('scrollend',()=>{settlePager()});
 }catch(__e){__rep(__e,391)}
-try{window.addEventListener('resize',()=>{goPage(curPage(),false);clampMiniCall()});
+try{window.addEventListener('resize',()=>{pagerW=0;goPage(curPage(),false);clampMiniCall()});
 }catch(__e){__rep(__e,392)}
 
 window.__s=394;let editing=false,press=null,drag=null,lastTouch=0,edgeT=null,dragJustEndedAt=0;
@@ -20471,7 +20482,7 @@ try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
-/*SY_MAIN_END_20261222-2*/
+/*SY_MAIN_END_20261222-3*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -20540,7 +20551,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261222-2',SY_SW_VER=21;
+var SY_VERSION='20261222-3',SY_SW_VER=22;
 var checking=false,pendingVer=null,updTimer=null,regRef=null;
 function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
 function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
