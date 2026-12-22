@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261222-22">
+<meta name="sy-version" content="20261222-24">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2431,6 +2431,16 @@ button{cursor:pointer}
 .wg-todo .it.d .wtx{text-decoration:line-through;opacity:.5}
 .wg-todo .wtx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wg-todo .wtx.ph{opacity:.35}
+.wgwall{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.wgwall-tile{background:#f4f4f6;border-radius:22px;padding:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wgwall-prev{position:relative;height:158px;background:#ececef;border-radius:16px;overflow:hidden;pointer-events:none}
+.wgwall-prev .wg,.wgwall-prev .hb-card{position:absolute;left:50%;top:50%;width:296px;min-height:158px;margin:0;transform:translate(-50%,-50%) scale(.5);transform-origin:center}
+.wgwall-prev .wg-quote{width:560px;min-height:200px;transform:translate(-50%,-50%) scale(.265)}
+.wgwall-tag{position:absolute;left:8px;top:8px;z-index:3;background:#8a8a8f;color:#fff;font-size:11px;padding:3px 9px;border-radius:99px;pointer-events:none}
+.wgwall-row{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 2px 2px}
+.wgwall-name{font-size:14px;font-weight:600;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wgwall-st{font-size:12px;color:#9a9aa0;white-space:nowrap}
+.wgwall-st.on{color:#2fae5f}
 .wg-empty{grid-column:1/-1;text-align:center;color:#fff;background:#ffffff25;border:1px dashed #ffffff80;border-radius:22px;padding:28px 16px;font-size:13px;line-height:1.8;white-space:pre-line;cursor:pointer}
 /* ===== 微信输入栏：表情包 / 加号在右侧，有字变发送 ===== */
 #chatScreen .chat-compose input{border-radius:8px}
@@ -4412,7 +4422,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-22</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-24</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -19584,7 +19594,8 @@ d.append(r);
 return d;
 }
 function applyTopWidgets(){const el=document.querySelector('.home-widgets');if(el)el.classList.toggle('hidden',ls('l_home_top_widgets')==='0')}
-function renderWgt(){applyTopWidgets();
+function applyStandee(){const el=document.querySelector('.pet-stage');if(el)el.classList.toggle('hidden',ls('l_home_standee')==='0')}
+function renderWgt(){applyTopWidgets();applyStandee();
 const boxes={2:$('widgetPage'),3:$('widgetPage3')};
 if(!boxes[2]&&!boxes[3])return;
 Object.values(boxes).forEach(b=>{if(b)b.querySelectorAll('.wg,.wg-empty').forEach(e=>e.remove())});
@@ -19612,12 +19623,33 @@ const sel=mel('select','wg2-sel');[['1','显示'],['0','不显示']].forEach(([v
 sel.value=ls('l_home_top_widgets')==='0'?'0':'1';
 sel.onchange=()=>{lsSet('l_home_top_widgets',sel.value);applyTopWidgets();toast(sel.value==='1'?'已显示顶部小组件':'已隐藏顶部小组件')};
 pr.append(sel);s.append(pr);box.append(s)}
+{const wall=mel('div','wgwall');wall.id='wgWall';
+const tile=(k,name,tag,added,prevEl,onTap)=>{
+const t=mel('div','wgwall-tile');t.dataset.wgTile=k;
+const pv=mel('div','wgwall-prev');pv.append(mel('span','wgwall-tag',tag));
+try{pv.append(prevEl)}catch(e){}
+const row=mel('div','wgwall-row');
+row.append(mel('span','wgwall-name',name),mel('span','wgwall-st'+(added?' on':''),added?'已添加 1':'点击添加'));
+t.append(pv,row);t.onclick=onTap;wall.append(t);};
+tile('__standee','立绘','第一页',ls('l_home_standee')!=='0',(()=>{const w=mel('div','wg');w.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;background:transparent;box-shadow:none';const im=mel('img');const hp=$('homePet');im.src=(hp&&hp.src)||'';im.alt='立绘';im.style.cssText='max-height:118px;max-width:80%;object-fit:contain';const cap=mel('div','','梦角立绘');cap.style.cssText='background:#ffffffd9;border-radius:99px;padding:3px 12px;font-size:12px;color:#393a3c';w.append(im,cap);return w})(),()=>{const on=ls('l_home_standee')==='0';lsSet('l_home_standee',on?'1':'0');applyStandee();renderWgtSet();toast(on?'已显示第一页立绘':'已隐藏第一页立绘')});
+try{const hb=hbCfg();tile('__hb','心跳线纪念日','宽 · 整行',!!hb.on,(()=>{const w=mel('div','hb-card');w.append(hbBuild(hb));return w})(),()=>{
+const cur=hbCfg();const pg=cur.on?0:2;hbSave({page:pg});renderWgtSet();
+toast(pg?'已添加到主屏幕第二页':'已从主屏幕移除')});}catch(e){}
+Object.keys(WG_DEF).forEach(k=>{
+tile(k,WG_NAMES[k],k==='quote'?'宽 · 整行（高）':'小 · 半行',c[k].page>0,wgBuild(k,c[k]),()=>{
+const cur=wgCfg()[k];const pg=cur.page>0?0:(WG_DEF[k].page||2);
+wgSave(k,{page:pg},true);toast(pg?'已添加到主屏幕第'+(pg===3?'三':'二')+'页':'已从主屏幕移除')});
+});
+box.append(wall);
+const tip=mel('div','subnote','点卡片添加或移除；已添加的小组件可以在下面改名字、照片和放在第几页。');tip.style.margin='2px 2px 10px';box.append(tip);}
 const txt=(s,label,val,ph,max,fn)=>{
 const h=mel('h3','',label);h.style.marginTop='8px';
 const i=mel('input');i.type='text';i.value=val||'';i.placeholder=ph;i.maxLength=max;
 i.oninput=()=>fn(i.value);s.append(h,i);
 };
+const _wgSeen=new Set();
 const card=(k,extra)=>{
+if(_wgSeen.has(k)||!(c[k].page>0))return;_wgSeen.add(k);
 const s=mel('div','settings-card');s.append(mel('h3','',WG_NAMES[k]));
 const pr=mel('div','pin-row');pr.style.marginTop='10px';pr.append(mel('span','','放在主屏幕'));
 const sel=mel('select','wg2-sel');
@@ -22267,7 +22299,7 @@ try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
-/*SY_MAIN_END_20261222-22*/
+/*SY_MAIN_END_20261222-24*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -22336,7 +22368,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261222-22',SY_SW_VER=41;
+var SY_VERSION='20261222-24',SY_SW_VER=43;
 var checking=false,pendingVer=null,updTimer=null,regRef=null;
 function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
 function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
