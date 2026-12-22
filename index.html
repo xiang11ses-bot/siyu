@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261222-11">
+<meta name="sy-version" content="20261222-12">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3005,6 +3005,81 @@ button.moru-b.voice-b{font:inherit;text-align:left;cursor:pointer}
 .vl-prog{height:8px;border-radius:99px;background:#eee;overflow:hidden;margin:12px 0}
 .vl-prog i{display:block;height:100%;width:0;background:#8f7cc9;border-radius:99px;transition:width .3s}
 </style>
+<style id="sy-wx-dark-fix">
+/* 微信深色模式：照参考图（#111 底 / #191919 行 / 白字 / 灰副字 / 绿选中） */
+#wechatScreen.wx-dark{background:#111;color:#ededed}
+#wechatScreen.wx-dark .wx-scroll{background:#111}
+#wechatScreen.wx-dark .wx-top{background:#1a1a1a;color:#ededed;border-bottom-color:#262626}
+#wechatScreen.wx-dark .wx-top-btn{color:#ededed}
+#wechatScreen.wx-dark .wx-search-box{background:#111}
+#wechatScreen.wx-dark .wx-search-input{background:#2a2a2a;color:#ededed}
+#wechatScreen.wx-dark .wx-search-input::placeholder{color:#8a8a8a}
+#wechatScreen.wx-dark .wx-list-card,#wechatScreen.wx-dark .wx-set-group{background:#191919;border-top-color:#262626;border-bottom-color:#262626}
+#wechatScreen.wx-dark .wx-contact-row,#wechatScreen.wx-dark .wx-find-row,#wechatScreen.wx-dark .wx-me-row,#wechatScreen.wx-dark .wx-me-head,#wechatScreen.wx-dark .wx-set-row{background:#191919;color:#ededed;border-bottom-color:#262626}
+#wechatScreen.wx-dark .wx-contact-row.pinned{background:#232323}
+#wechatScreen.wx-dark .wx-contact-name,#wechatScreen.wx-dark .wx-me-name,#wechatScreen.wx-dark .wx-set-row-title{color:#ededed}
+#wechatScreen.wx-dark .wx-contact-sub,#wechatScreen.wx-dark .wx-contact-time,#wechatScreen.wx-dark .wx-sub-sec,#wechatScreen.wx-dark .wx-count-foot,#wechatScreen.wx-dark .wx-me-id,#wechatScreen.wx-dark .wx-set-sec,#wechatScreen.wx-dark .wx-set-row-sub,#wechatScreen.wx-dark .wx-set-note,#wechatScreen.wx-dark .wx-find-sub{color:#8a8a8a}
+#wechatScreen.wx-dark .wx-find-arr{color:#5a5a5a}
+#wechatScreen.wx-dark .wx-pill-btn{background:#2a2a2a;color:#d8d8d8}
+#wechatScreen.wx-dark .wx-pill-btn.on{background:#07c160;color:#fff}
+#wechatScreen.wx-dark .wx-set-preview{background:#232323;border-color:#2e2e2e}
+#wechatScreen.wx-dark .wx-set-preview b{color:#ededed}
+#wechatScreen.wx-dark .wx-set-preview small{color:#8a8a8a}
+#wechatScreen.wx-dark .wx-switch span{background:#3a3a3a}
+#wechatScreen.wx-dark .wx-switch input:checked+span{background:#07c160}
+#wechatScreen.wx-dark .wx-font-bar{color:#ededed}
+#wechatScreen.wx-dark .wx-bottom-nav{background:#191919;border-top-color:#262626}
+#wechatScreen.wx-dark .wx-bottom-nav button{color:#8a8a8a}
+#wechatScreen.wx-dark .wx-bottom-nav button.on{color:#07c160}
+#wechatScreen.wx-dark .empty-tip{color:#8a8a8a}
+#wechatScreen.wx-dark .app-body{background:#111;color:#ededed}
+#wechatScreen.wx-dark .settings-card{background:#191919;border-color:#262626;color:#ededed}
+#wechatScreen.wx-dark .settings-card p{color:#8a8a8a}
+#wechatScreen.wx-dark .settings-card input,#wechatScreen.wx-dark .settings-card textarea,#wechatScreen.wx-dark .settings-card select{background:#2a2a2a;border-color:#333;color:#ededed}
+#wechatScreen.wx-dark .settings-card button{background:#2a2a2a;color:#d8d8d8}
+#wechatScreen.wx-dark .list-wrap{background:#191919}
+#wechatScreen.wx-dark .txrow{background:#191919;color:#ededed;border-bottom-color:#262626}
+#wechatScreen.wx-dark .txrow small{color:#8a8a8a}
+#wechatScreen.wx-dark .ios-tabs{background:#232323}
+#wechatScreen.wx-dark .ios-tabs button{color:#8a8a8a}
+#wechatScreen.wx-dark .ios-tabs button.on{background:#333;color:#ededed}
+#wechatScreen.wx-dark .mm-post{border-bottom-color:#262626}
+#wechatScreen.wx-dark .mm-t,#wechatScreen.wx-dark .mm-likes{color:#ededed}
+#wechatScreen.wx-dark .mm-cm{background:#232323;color:#ededed}
+#wechatScreen.wx-dark .mm-more{background:#2a2a2a}
+#wechatScreen.wx-dark .mm-sign,#wechatScreen.wx-dark .mm-bar,#wechatScreen.wx-dark .mm-time{color:#8a8a8a}
+#wechatScreen.wx-dark .mm-pet-cta button{background:#232323;border-color:#333}
+/* 微信聊天室深色 */
+#chatScreen.wx-dark{background:#111;color:#ededed}
+#chatScreen.wx-dark .appbar{background:#1a1a1a;border-bottom-color:#262626;color:#ededed;backdrop-filter:none}
+#chatScreen.wx-dark .appbar button{color:#ededed}
+#chatScreen.wx-dark .chat-body{background-color:#111}
+:where(#chatScreen.wx-dark) .chat-message:not(.mine) .chat-bubble{background:#2c2c2c;color:#ededed;box-shadow:none}
+:where(#chatScreen.wx-dark) .chat-message:not(.mine) .chat-bubble:before{border-right-color:#2c2c2c}
+:where(#chatScreen.wx-dark) .chat-message.mine .chat-bubble{background:#3eb575;color:#0d2417}
+:where(#chatScreen.wx-dark) .chat-message.mine .chat-bubble:before{border-left-color:#3eb575}
+:where(#chatScreen.wx-dark) .chat-quote{background:#ffffff14;color:#b8b8b8}
+#chatScreen.wx-dark .chat-sys{color:#8a8a8a}
+#chatScreen.wx-dark .chat-cg{background:#232323;border-color:#333;color:#ededed}
+#chatScreen.wx-dark .empty-tip{color:#8a8a8a}
+#chatScreen.wx-dark .quote-bar{background:#232323;color:#b8b8b8}
+#chatScreen.wx-dark .chat-compose{background:#1a1a1a;border-top-color:#262626}
+#chatScreen.wx-dark .chat-compose input{background:#2c2c2c;color:#ededed}
+#chatScreen.wx-dark .chat-compose input::placeholder{color:#8a8a8a}
+#chatScreen.wx-dark .wx-voice-btn{border-color:#d8d8d8;color:#d8d8d8}
+#chatScreen.wx-dark .chat-compose button.emo,#chatScreen.wx-dark .chat-compose button.plus{color:#d8d8d8}
+#chatScreen.wx-dark .chat-compose button.wx-hold-btn{background:#2c2c2c;color:#b8b8b8}
+#chatScreen.wx-dark .chat-compose.recording button.wx-hold-btn{background:#3a3a3a;color:#ededed}
+#chatScreen.wx-dark .plus-menu{background:#1a1a1a;border-top-color:#262626}
+#chatScreen.wx-dark .plus-menu button{color:#8a8a8a}
+#chatScreen.wx-dark .plus-menu .pi{background:#2c2c2c;color:#ededed;box-shadow:none}
+#chatScreen.wx-dark .sticker-panel{background:#1a1a1a;border-top-color:#262626}
+#chatScreen.wx-dark .sticker-head{color:#8a8a8a}
+#chatScreen.wx-dark .sticker-head button{background:#2c2c2c;color:#d8d8d8}
+#chatScreen.wx-dark .wx-chat-menu{background:#2c2c2c;border-color:#3a3a3a}
+#chatScreen.wx-dark .wx-chat-menu button{color:#ededed}
+#chatScreen.wx-dark .wx-chat-menu button:active{background:#3a3a3a}
+</style>
 </head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -3874,7 +3949,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-11</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-12</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -4854,8 +4929,11 @@ return `${h12}:${m} ${ap}`;
 function applyWxVisualPrefs(){
 const p=getWxPrefs();
 document.documentElement.style.setProperty('--wx-font',(p.fontSize||14)+'px');
+const _wd=isWxDark();
 const ws=$('wechatScreen');
-if(ws)ws.classList.toggle('wx-dark',isWxDark());
+if(ws)ws.classList.toggle('wx-dark',_wd);
+const cs=$('chatScreen');
+if(cs)cs.classList.toggle('wx-dark',_wd);
 }
 
 /* ================= 屏幕切换与未读标记 ================= */
@@ -20503,7 +20581,7 @@ try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
-/*SY_MAIN_END_20261222-11*/
+/*SY_MAIN_END_20261222-12*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -20572,7 +20650,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261222-11',SY_SW_VER=30;
+var SY_VERSION='20261222-12',SY_SW_VER=31;
 var checking=false,pendingVer=null,updTimer=null,regRef=null;
 function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
 function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
