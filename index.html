@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261222-26">
+<meta name="sy-version" content="20261223-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4419,7 +4419,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-26</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261223-1</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -22338,7 +22338,7 @@ try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
-/*SY_MAIN_END_20261222-26*/
+/*SY_MAIN_END_20261223-1*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -22407,7 +22407,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261222-26',SY_SW_VER=45;
+var SY_VERSION='20261223-1',SY_SW_VER=46;
 var checking=false,pendingVer=null,updTimer=null,regRef=null;
 function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
 function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
@@ -23047,17 +23047,13 @@ function expireSleep(){
   stopBySleep();
 }
 function startSleep(min){
-  min=Math.round(Number(min));if(!isFinite(min)||min<1||min>600)return toast('请输入 1 到 600 分钟');
+  min=Math.round(Number(min));if(!isFinite(min)||min<1)return toast('请输入分钟数');
   sleepCfg.last=min;saveSleepCfg();
-  let eff=min;const h=new Date().getHours();
-  if(sleepCfg.smart&&(h>=23||h<5)&&eff>30){eff=30;toast('智能关闭：深夜了，定时缩短到 30 分钟')}
+  let eff=min;
   sleepMin=min;sleepWaitFinish=false;sleepSmartCut=false;
   sleepEndAt=Date.now()+eff*60000;lastInteractAt=Date.now();
   clearInterval(sleepTick);
   sleepTick=setInterval(()=>{
-    if(sleepCfg.smart&&!sleepSmartCut&&Date.now()-lastInteractAt>15*60000&&sleepRemainSec()>300){
-      sleepSmartCut=true;sleepEndAt=Date.now()+300000;toast('智能关闭：好久没操作了，5 分钟后停止播放');
-    }
     if(sleepEndAt&&Date.now()>=sleepEndAt)expireSleep();else updateTimerUI();
   },1000);
   updateTimerUI();toast(eff+' 分钟后停止播放');
@@ -23141,7 +23137,7 @@ function openTimerSheet(){
   const custom=el('div','mh-timer-custom');
   const cBtn=el('button','','自定义');custom.append(cBtn);
   const cRow=el('div','mh-timer-crow');cRow.id='mhTimerCustomRow';
-  const cInp=el('input');cInp.id='mhTimerCustomInput';cInp.type='number';cInp.min='1';cInp.max='600';cInp.placeholder='输入分钟';
+  const cInp=el('input');cInp.id='mhTimerCustomInput';cInp.type='number';cInp.min='1';cInp.placeholder='输入分钟';
   const cGo=el('button','','开始');
   cGo.onclick=()=>{const v=Number(cInp.value);if(v>=1){startSleep(v);lastEl.textContent='⏰'+fmtClock(sleepCfg.last*60);updateTimerUI()}};
   cRow.append(cInp,cGo);custom.append(cRow);
@@ -23150,19 +23146,6 @@ function openTimerSheet(){
   const cancelBtn=el('button','mh-timer-cancel','取消定时');cancelBtn.id='mhTimerCancel';
   cancelBtn.onclick=()=>{cancelSleep();updateTimerUI()};
   timerSheet.append(cancelBtn);
-  const card2=el('div','mh-timer-card');
-  const row2=el('div','mh-timer-row');const tx2=el('div','tx');
-  tx2.append(el('div','t1','智能关闭'),el('div','t2','根据睡眠状况动态调整定时'));
-  const sw2=el('button','mh-timer-switch'+(sleepCfg.smart?' on':''));sw2.id='mhTimerSmartSwitch';
-  sw2.onclick=()=>{
-    sleepCfg.smart=!sleepCfg.smart;saveSleepCfg();sw2.classList.toggle('on',sleepCfg.smart);
-    if(sleepCfg.smart){const h=new Date().getHours();
-      if((h>=23||h<5)&&sleepRemainSec()>1800){sleepEndAt=Date.now()+1800000;toast('智能关闭：深夜了，定时缩短到 30 分钟')}
-      else toast('智能关闭已开：深夜或久无操作会自动缩短')}
-    else toast('智能关闭已关');
-    updateTimerUI();
-  };
-  row2.append(tx2,sw2);card2.append(row2);timerSheet.append(card2);
   const fin=el('button','mh-timer-finish'+(sleepCfg.finish?' on':''));fin.id='mhTimerFinish';
   fin.append(el('span','ck','✓'),document.createTextNode('播完整首歌再停止播放'));
   fin.onclick=()=>{sleepCfg.finish=!sleepCfg.finish;saveSleepCfg();fin.classList.toggle('on',sleepCfg.finish)};
@@ -26998,7 +26981,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      bar.remove();
    };
   }
-  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v2.1/siyu.apk';
+  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v2.2/siyu.apk';
   /* 立刻先显示（启动画面上也看得到），不等网路；同时绕过快取查最新 version.json，
      若有更新的下载地址就换上，查不到也不影响已显示的横幅。 */
   show(fallback);
