@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261222-17">
+<meta name="sy-version" content="20261222-18">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -304,7 +304,7 @@ button{cursor:pointer}
 .st{position:relative;width:62px;height:62px;border-radius:8px;background:#fff;display:grid;place-items:center}
 .st img{max-width:56px;max-height:56px}
 .st b{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;background:#e5484d;color:#fff;font-size:12px;display:grid;place-items:center;font-weight:400}
-.msg-menu{position:fixed;z-index:90;background:#2b2829f2;border-radius:10px;display:flex;overflow:hidden;box-shadow:0 6px 20px #0005}
+.sy-batch-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#222;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px #0004}.sy-batch-sel{outline:2px solid #07c160!important;outline-offset:2px;border-radius:10px}.msg-menu{position:fixed;z-index:90;background:#2b2829f2;border-radius:10px;display:flex;overflow:hidden;box-shadow:0 6px 20px #0005}
 .msg-menu button{background:none;border:0;color:#fff;padding:10px 14px;font-size:13px;white-space:nowrap}
 
 
@@ -3981,7 +3981,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-17</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-18</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -6465,6 +6465,23 @@ saveFavs();
 toast('已添加到「我 → 收藏」');
 }
 
+
+/* 多选删除：所有聊天共用，含系统提示与特殊卡片 */
+function syBatchStart(container,itemSel,delFn){
+ if(!container)return; const old=document.getElementById('syBatchBar'); if(old)old.remove();
+ const items=[...container.querySelectorAll(itemSel)].filter(el=>el.dataset&&el.dataset.id);
+ if(!items.length)return toast('没有可选择的消息');
+ const sel=new Set(); const bar=mel('div','sy-batch-bar'); bar.id='syBatchBar';
+ const info=mel('span','','已选 0 条'); const delB=btn('删除所选',()=>{if(!sel.size)return toast('请先选择消息'); if(!confirm('确定删除选中的 '+sel.size+' 条消息？'))return; delFn(new Set(sel)); cleanup();},'pri');
+ const cancelB=btn('取消',()=>cleanup());
+ bar.append(info,cancelB,delB); document.body.append(bar);
+ const paint=()=>{info.textContent='已选 '+sel.size+' 条'; items.forEach(el=>el.classList.toggle('sy-batch-sel',sel.has(el.dataset.id)))};
+ const onClick=e=>{const el=e.target.closest(itemSel); if(!el||!container.contains(el)||!el.dataset.id)return; e.preventDefault(); e.stopPropagation(); sel.has(el.dataset.id)?sel.delete(el.dataset.id):sel.add(el.dataset.id); paint();};
+ container.addEventListener('click',onClick,true);
+ function cleanup(){container.removeEventListener('click',onClick,true); items.forEach(el=>el.classList.remove('sy-batch-sel')); bar.remove();}
+ paint(); toast('点选要删除的消息');
+}
+
 /* ================= 微信聊天室与消息 ================= */
 function loadLog(id){
 const a=J(id?wxLogKey(id):'l_chat_log',[]);
@@ -6610,14 +6627,14 @@ function hideMenu(){const m=$('msgMenu');if(m)m.remove()}
 function showMsgMenu(id,el){
 hideMenu();
 const x=LOG.find(v=>v.id===id);
-if(!x||x.k==='sys')return;
+if(!x)return;
 const m=document.createElement('div');m.id='msgMenu';m.className='msg-menu';
 const add=(l,fn)=>{const b=document.createElement('button');b.textContent=l;b.onclick=ev=>{ev.stopPropagation();hideMenu();fn()};m.append(b)};
-if(x.k==='t')add('复制',()=>{try{navigator.clipboard.writeText(x.t)}catch{};toast('已复制')});
+if(x.k==='t'||x.k==='sys')add('复制',()=>{try{navigator.clipboard.writeText(x.t||'')}catch{};toast('已复制')});
 if(x.k==='v'&&x.vl)add('转文字',()=>vlToggleTr(el,x));
-add('收藏',()=>addFavoriteFromItem('wx',x));
-add('引用',()=>setQuote(x));
-if(x.m)add('撤回',()=>{if(confirm('确定撤回这条消息？'))recallMsg(id)});
+if(x.k!=='sys'){add('收藏',()=>addFavoriteFromItem('wx',x));add('引用',()=>setQuote(x));}
+if(x.m&&x.k!=='sys')add('撤回',()=>{if(confirm('确定撤回这条消息？'))recallMsg(id)});
+add('多选',()=>syBatchStart($('messages'),'.chat-message,.chat-sys',ids=>{LOG=LOG.filter(v=>!ids.has(v.id));saveLog();renderLog()}));
 add('删除',()=>{if(confirm('确定删除这条消息？'))deleteMsg(id)});
 document.body.append(m);
 const r=el.getBoundingClientRect();
@@ -6633,9 +6650,9 @@ if(!e.target.closest('#plusMenu')&&!e.target.closest('#plusBtn'))$('plusMenu').c
 }catch(__e){__rep(__e,1272)}
 window.__s=1277;let lp=null;
 function lpStart(e){
-const el=e.target.closest('.chat-bubble,.chat-sticker,.chat-money,.chat-img');
+const el=e.target.closest('.chat-bubble,.chat-sticker,.chat-money,.chat-img,.chat-cg,.mu-card,.tg-card,.o6-lc,.chat-sys');
 if(!el)return;
-const row=el.closest('.chat-message');
+const row=el.closest('.chat-message')||el;
 const pt=e.touches?e.touches[0]:e;
 lp={x:pt.clientX,y:pt.clientY,t:setTimeout(()=>{lp=null;showMsgMenu(row.dataset.id,el)},450)};
 }
@@ -6662,10 +6679,10 @@ try{msgBox.addEventListener('mousemove',lpMove);
 try{msgBox.addEventListener('mouseup',lpEnd);
 }catch(__e){__rep(__e,1298)}
 try{msgBox.addEventListener('contextmenu',e=>{
-const el=e.target.closest('.chat-bubble,.chat-sticker,.chat-money,.chat-img');
+const el=e.target.closest('.chat-bubble,.chat-sticker,.chat-money,.chat-img,.chat-cg,.mu-card,.tg-card,.o6-lc,.chat-sys');
 if(!el)return;
 e.preventDefault();
-showMsgMenu(el.closest('.chat-message').dataset.id,el);
+showMsgMenu((el.closest('.chat-message')||el).dataset.id,el);
 });
 }catch(__e){__rep(__e,1299)}
 
@@ -13857,6 +13874,7 @@ const add=(l,f)=>{const b=document.createElement('button');b.textContent=l;b.onc
 if(x.k!=='s')add('复制',()=>{try{navigator.clipboard.writeText(x.t)}catch{};toast('已复制')});
 add('收藏',()=>addFavoriteFromItem('wb',{id:x.id,m:x.from==='me'?1:0,k:x.k==='s'?'s':'t',t:x.t,sid:x.sid,ts:x.ts}));
 add('引用',()=>{wbDmQuote={w:x.from==='me'?'me':contactId,t:x.k==='s'?'[表情包]':String(x.t).slice(0,40),id:x.id};renderWeibo();setTimeout(()=>{const i=document.getElementById('wbDmInput');if(i)i.focus()},50)});
+add('多选',()=>syBatchStart(document.querySelector('.wb-dm-thread'),'.dm-row,.chat-sys',ids=>{for(let i=thread.length-1;i>=0;i--)if(ids.has(thread[i].id))thread.splice(i,1);saveWbDms();renderWeibo()}));
 add('删除',()=>{if(!confirm('确定删除这条私信？'))return;const i=thread.findIndex(v=>v.id===id);if(i>=0)thread.splice(i,1);saveWbDms();renderWeibo()});
 document.body.append(m);
 const r=el.getBoundingClientRect();
@@ -13884,7 +13902,7 @@ dmWrap.append(head);
 const th=mel('div','wb-dm-thread');
 if(!thread.length)th.append(mel('div','empty-tip','还没有私信消息，发一条试试吧'));
 thread.forEach(m=>{
-if(m.k==='sys'){th.append(mel('div','chat-sys',m.t));return}
+if(m.k==='sys'){const _sd=mel('div','chat-sys',m.t);_sd.dataset.id=m.id;th.append(_sd);return}
 const r=mel('div','dm-row'+(m.from==='me'?' me':''));r.dataset.id=m.id;syRefBadge(r,m);
 const av=mel('img');av.src=m.from==='me'?wbAv('me'):partnerAv;
 let body;
@@ -13905,11 +13923,11 @@ if(m.q){const qe=mel('div','im-quote',(m.q.w==='me'?userName():m.q.w===contactId
 if(m.from==='me'){const col=mel('div','dm-col');col.append(body);if(!m.refused)col.append(rdTag(m));r.append(av,col)}else r.append(av,body);th.append(r);
 });
 let lp=null;
-const st0=e=>{const el=e.target.closest('.dm-bub,.im-sticker');if(!el)return;const row=el.closest('.dm-row');const pt=e.touches?e.touches[0]:e;lp={x:pt.clientX,y:pt.clientY,t:setTimeout(()=>{lp=null;wbDmMenu(thread,row.dataset.id,el,contactId)},450)}};
+const st0=e=>{const el=e.target.closest('.dm-bub,.im-sticker,.chat-sys');if(!el)return;const row=el.closest('.dm-row')||el;const pt=e.touches?e.touches[0]:e;lp={x:pt.clientX,y:pt.clientY,t:setTimeout(()=>{lp=null;wbDmMenu(thread,row.dataset.id,el,contactId)},450)}};
 th.addEventListener('touchstart',st0,{passive:true});
 th.addEventListener('touchmove',e=>{if(!lp)return;const p=e.touches[0];if(Math.hypot(p.clientX-lp.x,p.clientY-lp.y)>10){clearTimeout(lp.t);lp=null}},{passive:true});
 th.addEventListener('touchend',()=>{if(lp){clearTimeout(lp.t);lp=null}});
-th.addEventListener('contextmenu',e=>{const el=e.target.closest('.dm-bub,.im-sticker');if(!el)return;e.preventDefault();wbDmMenu(thread,el.closest('.dm-row').dataset.id,el,contactId)});
+th.addEventListener('contextmenu',e=>{const el=e.target.closest('.dm-bub,.im-sticker,.chat-sys');if(!el)return;e.preventDefault();wbDmMenu(thread,(el.closest('.dm-row')||el).dataset.id,el,contactId)});
 dmWrap.append(th);
 if(wbDmStkOn){
 const sp=mel('div','sticker-panel');
@@ -15685,6 +15703,7 @@ if(x.k!=='s'&&x.k!=='v')add('复制',()=>{try{navigator.clipboard.writeText(x.t|
 if(x.k==='v'&&x.vl)add('转文字',()=>vlToggleTr(el,x));
 add('收藏',()=>addFavoriteFromItem('im',x));
 add('引用',()=>setImQuote(x));
+add('多选',()=>syBatchStart($('imBody'),'.im-row,.chat-sys',ids=>{IM=IM.filter(v=>!ids.has(v.id));saveIm();renderIm()}));
 add('删除',()=>{if(confirm('确定删除这条消息？'))deleteImMsg(id)});
 document.body.append(m);
 const r=el.getBoundingClientRect();
@@ -18007,12 +18026,12 @@ dn.onclick=()=>scrollElToBottom(bd);
 bd.addEventListener('scroll',()=>{dn.classList.toggle('hidden',bd.scrollHeight-bd.scrollTop-bd.clientHeight<80)});
 sec.append(hd,pb2,bd,sp,qb,cp,dn);$('phone').append(sec);
 let lp=null;
-const st=e=>{const el=e.target.closest('.ig-b,.im-sticker,.ig-scard,.ig-img');if(!el)return;const row=el.closest('.ig-row');const pt=e.touches?e.touches[0]:e;lp={x:pt.clientX,y:pt.clientY,t:setTimeout(()=>{lp=null;try{getSelection().removeAllRanges()}catch(_){}igMenu(row.dataset.id)},450)}};
+const st=e=>{const el=e.target.closest('.ig-b,.im-sticker,.ig-scard,.ig-img,.chat-sys');if(!el)return;const row=el.closest('.ig-row')||el;const pt=e.touches?e.touches[0]:e;lp={x:pt.clientX,y:pt.clientY,t:setTimeout(()=>{lp=null;try{getSelection().removeAllRanges()}catch(_){}igMenu(row.dataset.id)},450)}};
 bd.addEventListener('touchstart',st,{passive:true});
 bd.addEventListener('touchmove',e=>{if(!lp)return;const p=e.touches[0];if(Math.hypot(p.clientX-lp.x,p.clientY-lp.y)>10){clearTimeout(lp.t);lp=null}},{passive:true});
 bd.addEventListener('touchend',()=>{if(lp){clearTimeout(lp.t);lp=null}});
 bd.addEventListener('selectstart',e=>{const n=e.target.nodeType===1?e.target:e.target.parentElement;if(n&&n.closest&&n.closest('.ig-row'))e.preventDefault()});
-bd.addEventListener('contextmenu',e=>{const el=e.target.closest('.ig-b,.im-sticker,.ig-scard,.ig-img');if(!el)return;e.preventDefault();igMenu(el.closest('.ig-row').dataset.id)});
+bd.addEventListener('contextmenu',e=>{const el=e.target.closest('.ig-b,.im-sticker,.ig-scard,.ig-img,.chat-sys');if(!el)return;e.preventDefault();igMenu((el.closest('.ig-row')||el).dataset.id)});
 }
 function renderIgStk(){
 const g=$('igStkGrid');g.replaceChildren();
@@ -18048,11 +18067,12 @@ drawBar();col.append(bar);
 if(src){const cl=src.cloneNode(true);cl.style.maxWidth='88%';col.append(cl)}
 const m=mel('div','ig-mmenu');
 const add=(ic,l,f,cls)=>{const b=mel('button',cls||'');b.append(mel('i','',ic),document.createTextNode(l));b.onclick=ev=>{ev.stopPropagation();closeIgMenu();f()};m.append(b)};
-add('↩','回复',()=>{igQuote={w:x.m?'me':igCharKey(),t:x.k==='s'?'[表情包]':String(x.t||'[限时动态]').slice(0,40),id:x.id};$('igQt').textContent='回复：'+igQuote.t;$('igQb').classList.remove('hidden');$('igInput').focus()});
+if(x.k!=='sys')add('↩','回复',()=>{igQuote={w:x.m?'me':igCharKey(),t:x.k==='s'?'[表情包]':String(x.t||'[限时动态]').slice(0,40),id:x.id};$('igQt').textContent='回复：'+igQuote.t;$('igQb').classList.remove('hidden');$('igInput').focus()});
 if(x.k==='t')add('⧉','复制',()=>{try{navigator.clipboard.writeText(x.t)}catch{};toast('已复制')});
 if(x.k==='v'&&x.vl)add('文','转文字',()=>vlToggleTr(document.querySelector('#igCBody .ig-row[data-id="'+id+'"]'),x));
-add('☆','收藏',()=>addFavoriteFromItem('ig',x));
-add('📌',x.pin?'取消钉选':'钉选',()=>{if(x.pin)delete x.pin;else x.pin=Date.now();saveIg();renderIgChat()});
+if(x.k!=='sys')add('☆','收藏',()=>addFavoriteFromItem('ig',x));
+if(x.k!=='sys')add('📌',x.pin?'取消钉选':'钉选',()=>{if(x.pin)delete x.pin;else x.pin=Date.now();saveIg();renderIgChat()});
+add('☑','多选',()=>syBatchStart($('igCBody'),'.ig-row,.chat-sys',ids=>{const _k=igCharKey();IG.chats[_k]=igThread(_k).filter(v=>!ids.has(v.id));saveIg();renderIgChat()}));
 add('🗑','对你删除',()=>{if(!confirm('确定删除这条消息？'))return;const _k=igCharKey();IG.chats[_k]=igThread(_k).filter(v=>v.id!==id);saveIg();renderIgChat()},'danger');
 col.append(m);ov.append(col);document.body.append(ov);
 try{getSelection().removeAllRanges()}catch(_){}
@@ -18113,7 +18133,7 @@ let last=0;
 _thread.forEach((x,ix)=>{
 if(x.ts-last>600000)bd.append(mel('div','im-time',fmtTime(x.ts)));
 last=x.ts;
-if(x.k==='sys'){bd.append(mel('div','chat-sys',x.t));return}
+if(x.k==='sys'){const _sd=mel('div','chat-sys',x.t);_sd.dataset.id=x.id;bd.append(_sd);return}
 const r=mel('div','ig-row'+(x.m?' mine':''));r.dataset.id=x.id;syRefBadge(r,x);
 const rxs=x.rx?[x.rx.me,x.rx.pet].filter(Boolean):[];
 const w=mel('div','ig-wrap'+(rxs.length?' hasrx':''));
@@ -19227,6 +19247,7 @@ if(x.k==='t'||x.k==='sys')add('复制',()=>{try{navigator.clipboard.writeText(x.
 if(x.k==='v'&&x.vl)add('转文字',()=>vlToggleTr(el,x));
 if(x.k!=='sys'){add('引用',()=>setMoruQuote(x));
 if(x.m&&['t','s','v'].includes(x.k))add('撤回',()=>{if(confirm('确定撤回这条消息？'))recallMoruMsg(id)});}
+add('多选',()=>syBatchStart($('moruBody'),'.moru-row,.chat-sys',ids=>{MORU=MORU.filter(v=>!ids.has(v.id));saveMoru();renderMoru()}));
 add('删除',()=>{if(confirm('确定删除这条消息？'))deleteMoruMsg(id)});
 document.body.append(m);
 const r=el.getBoundingClientRect();
@@ -19236,7 +19257,7 @@ m.style.left=Math.min(Math.max(8,r.left),innerWidth-m.offsetWidth-8)+'px';
 }
 let moruLp=null;
 function moruLpStart(e){
-const el=e.target.closest('.moru-b,.moru-sticker,.moru-money-b,.chat-sys');
+const el=e.target.closest('.moru-b,.moru-sticker,.moru-money-b,.moru-card-b,.chat-money,.mu-card,.tg-card,.o6-lc,.chat-sys');
 if(!el)return;
 const row=el.closest('.moru-row')||el;
 const pt=e.touches?e.touches[0]:e;
@@ -19257,7 +19278,7 @@ mb.addEventListener('mousedown',moruLpStart);
 mb.addEventListener('mousemove',moruLpMove);
 mb.addEventListener('mouseup',moruLpEnd);
 mb.addEventListener('click',e=>{const mc=e.target.closest('.chat-money');if(mc&&mc.dataset.tid&&!$('moruMsgMenu'))openTxDetail(mc.dataset.tid)});
-mb.addEventListener('contextmenu',e=>{const el=e.target.closest('.moru-b,.moru-sticker,.moru-money-b,.chat-sys');if(!el)return;e.preventDefault();const row=el.closest('.moru-row')||el;showMoruMsgMenu(row.dataset.id,el)});
+mb.addEventListener('contextmenu',e=>{const el=e.target.closest('.moru-b,.moru-sticker,.moru-money-b,.moru-card-b,.chat-money,.mu-card,.tg-card,.o6-lc,.chat-sys');if(!el)return;e.preventDefault();const row=el.closest('.moru-row')||el;showMoruMsgMenu(row.dataset.id,el)});
 }catch(__e){__rep(__e,12120)}
 try{$('moruBack').onclick=()=>setScreen('moruContactsScreen')}catch(__e){__rep(__e,12102)}
 try{$('moruMore').onclick=e=>{e.stopPropagation();$('moruMenu').classList.toggle('hidden')}}catch(__e){__rep(__e,12103)}
@@ -19452,7 +19473,7 @@ cp.append(poke,stk,inp,send);
 sec.append(hd,prompt,bd,sp,qb,cp);
 let lp=null;
 bd.addEventListener('touchstart',e=>{
-const post=e.target.closest('.th-post');
+const post=e.target.closest('.th-post,.chat-sys');
 if(!post||e.target.closest('button'))return;
 const pt=e.touches?e.touches[0]:e;
 lp={x:pt.clientX,y:pt.clientY,t:setTimeout(()=>{lp=null;try{getSelection().removeAllRanges()}catch(_){}thMenu(post.dataset.id)},450)};
@@ -19468,7 +19489,7 @@ const n=e.target.nodeType===1?e.target:e.target.parentElement;
 if(n&&n.closest&&n.closest('.th-post')&&!n.closest('input,textarea'))e.preventDefault();
 });
 bd.addEventListener('contextmenu',e=>{
-const post=e.target.closest('.th-post');
+const post=e.target.closest('.th-post,.chat-sys');
 if(!post||e.target.closest('button'))return;
 e.preventDefault();thMenu(post.dataset.id);
 });
@@ -19508,7 +19529,7 @@ more.onclick=()=>{const h0=bd.scrollHeight,t0=bd.scrollTop;thShow+=60;renderThre
 bd.append(more);
 }
 TH.slice(-thShow).forEach(x=>{
-if(x.k==='sys'){bd.append(mel('div','chat-sys',x.t));return}
+if(x.k==='sys'){const _sd=mel('div','chat-sys',x.t);_sd.dataset.id=x.id;bd.append(_sd);return}
 const post=mel('article','th-post');post.dataset.id=x.id;syRefBadge(post,x);
 const rail=mel('div','th-rail');
 rail.append(thAvatarEl(x.m?'me':'pet'),mel('div','th-line'));
@@ -19586,14 +19607,15 @@ if(!x)return;
 showModal(c=>{
 c.append(mel('h3','','串文'));
 const add=(l,f)=>c.append(btn(l,()=>{closeModal();f()},'lnk'));
-add('↩ 引用回复',()=>thSetQuote(x));
-if(x.k==='t')add('⧉ 复制',()=>{try{navigator.clipboard.writeText(x.t)}catch(e){}toast('已复制')});
+if(x.k!=='sys')add('↩ 引用回复',()=>thSetQuote(x));
+if(x.k==='t'||x.k==='sys')add('⧉ 复制',()=>{try{navigator.clipboard.writeText(x.t)}catch(e){}toast('已复制')});
 if(x.k==='v'&&x.vl)add('文 转文字',()=>vlToggleTr(document.querySelector('#thBody .th-post[data-id="'+id+'"]'),x));
-add(x.lk&&x.lk.me?'♥ 取消按赞':'♡ 按赞',()=>{
+if(x.k!=='sys')add(x.lk&&x.lk.me?'♥ 取消按赞':'♡ 按赞',()=>{
 x.lk=x.lk||{};
 if(x.lk.me)delete x.lk.me;else x.lk.me=1;
 saveTh();renderThreads(false);
 });
+add('☑ 多选删除',()=>syBatchStart($('thBody'),'.th-post,.chat-sys',ids=>{TH=TH.filter(v=>!ids.has(v.id));saveTh();renderThreads(false)}));
 add('🗑 删除这条串文',()=>{
 if(!confirm('确定删除这条串文？'))return;
 TH=TH.filter(v=>v.id!==id);saveTh();renderThreads(false);
@@ -20623,7 +20645,7 @@ try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
-/*SY_MAIN_END_20261222-17*/
+/*SY_MAIN_END_20261222-18*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -20692,7 +20714,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261222-17',SY_SW_VER=36;
+var SY_VERSION='20261222-18',SY_SW_VER=37;
 var checking=false,pendingVer=null,updTimer=null,regRef=null;
 function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
 function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
@@ -25228,7 +25250,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=9) return;
+  if(isApp&&code>=10) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
@@ -25250,7 +25272,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      bar.remove();
    };
   }
-  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v1.8/siyu.apk';
+  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v1.9/siyu.apk';
   /* 立刻先显示（启动画面上也看得到），不等网路；同时绕过快取查最新 version.json，
      若有更新的下载地址就换上，查不到也不影响已显示的横幅。 */
   show(fallback);
@@ -25259,7 +25281,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      if(!v)return;
      var latest=parseInt(v.versionCode||v.code||0,10)||0;
      var url=v.apkUrl||v.url||v.downloadUrl||'';
-     if(latest>8&&/\.apk($|\?)/.test(url)){var a=document.querySelector('#syApkUpdateBar a');if(a)a.href=url;}
+     if(latest>9&&/\.apk($|\?)/.test(url)){var a=document.querySelector('#syApkUpdateBar a');if(a)a.href=url;}
    }).catch(function(){});
   }catch(e){}
  }catch(e){}
