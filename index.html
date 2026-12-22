@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261222-21">
+<meta name="sy-version" content="20261222-22">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3310,7 +3310,240 @@ button.moru-b.voice-b{font:inherit;text-align:left;cursor:pointer}
 .wg-quote .pg-r{background:linear-gradient(270deg,rgba(90,92,100,.13),transparent 22%)}
 .wg-quote .rings i{left:-13px;width:26px;height:9px;border-width:2.4px;border-color:#7d7f88;background:radial-gradient(ellipse at center,transparent 55%,rgba(255,255,255,.35));box-shadow:0 2px 3px rgba(90,92,100,.4),inset 0 1px 1px #fff}
 .widget-page .wg{min-height:150px}.widget-page .wg-quote{grid-column:1/-1;min-height:190px}.wg .wg-ctl{cursor:pointer}.home-widgets.hidden{display:none!important}
-</style><style>.pl-detail-ov{position:fixed;inset:0;z-index:80;background:#fff;overflow-y:auto}.pl-detail-head{position:relative;display:flex;gap:14px;align-items:flex-end;padding:64px 18px 18px;background:#333 center/cover;color:#fff;min-height:190px}.pl-detail-back{position:absolute;top:18px;left:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;border:0;font-size:22px}.pl-detail-cover{width:104px;height:104px;border-radius:14px;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.35)}.pl-detail-meta b{font-size:19px;display:block}.pl-detail-meta small{opacity:.85}.pl-detail-play{margin:14px 18px;height:44px;padding:0 22px;border-radius:99px;background:#111;color:#fff;border:0;font-weight:600}.pl-detail-list{padding:0 10px 30px}.pl-detail-song{width:100%;display:flex;align-items:center;gap:11px;padding:8px;border:0;background:none;text-align:left;border-radius:14px}.pl-detail-song:active{background:#f4f4f4}.pl-detail-song img{width:44px;height:44px;border-radius:9px;object-fit:cover;background:#eee}.pl-detail-idx{width:22px;text-align:center;color:#aaa;font-size:12px}.pl-detail-song-main{flex:1;min-width:0}.pl-detail-song-main b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl-detail-song-main small{color:#999;font-size:12px}</style></head>
+</style><style>.pl-detail-ov{position:fixed;inset:0;z-index:80;background:#fff;overflow-y:auto}.pl-detail-head{position:relative;display:flex;gap:14px;align-items:flex-end;padding:64px 18px 18px;background:#333 center/cover;color:#fff;min-height:190px}.pl-detail-back{position:absolute;top:18px;left:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;border:0;font-size:22px}.pl-detail-cover{width:104px;height:104px;border-radius:14px;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.35)}.pl-detail-meta b{font-size:19px;display:block}.pl-detail-meta small{opacity:.85}.pl-detail-play{margin:14px 18px;height:44px;padding:0 22px;border-radius:99px;background:#111;color:#fff;border:0;font-weight:600}.pl-detail-list{padding:0 10px 30px}.pl-detail-song{width:100%;display:flex;align-items:center;gap:11px;padding:8px;border:0;background:none;text-align:left;border-radius:14px}.pl-detail-song:active{background:#f4f4f4}.pl-detail-song img{width:44px;height:44px;border-radius:9px;object-fit:cover;background:#eee}.pl-detail-idx{width:22px;text-align:center;color:#aaa;font-size:12px}.pl-detail-song-main{flex:1;min-width:0}.pl-detail-song-main b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl-detail-song-main small{color:#999;font-size:12px}</style><style id="pd-css">
+#periodScreen{
+    --bg:#f6f6f7; --card:#ffffff; --ink:#2f3236; --sub:#9aa0a6; --line:#e7e8ea;
+    --rose:#6f757d; --rose-deep:#4c5258; --rose-soft:#eef0f2; --rose-mid:#cfd4d9;
+    --lav:#8a9097; --lav-soft:#f0f1f2; --mint:#8a9097; --mint-soft:#f0f1f2;
+    --shadow:0 8px 28px rgba(120,100,80,.08);
+    --radius:22px;
+  }
+@media (prefers-color-scheme: dark){#periodScreen{
+      --bg:#17181a; --card:#232528; --ink:#f4f4f5; --sub:#a7adb5; --line:#34373c;
+      --rose:#f5f5f5; --rose-deep:#f5f5f5; --rose-soft:#262626; --rose-mid:#555555;
+      --lav:#c9c9c9; --lav-soft:#1c1c1c; --mint:#c9c9c9; --mint-soft:#1c1c1c;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+}
+#periodScreen *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#periodScreen{
+    margin:0;background:radial-gradient(circle at 12% 8%,rgba(205,210,216,.38),transparent 28%),radial-gradient(circle at 88% 18%,rgba(190,196,203,.28),transparent 26%),linear-gradient(180deg,#fbfbfc,#f1f2f3);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    height:100%;overflow:hidden;
+  }
+@media (prefers-color-scheme: dark){#periodScreen{background:#17181a}
+}
+#periodScreen button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:36px}
+#periodScreen input,#periodScreen textarea,#periodScreen select{font:inherit;color:inherit}
+#periodScreen .wrap{max-width:none;margin:0 auto;padding:14px 16px calc(10px + env(safe-area-inset-bottom,0px));height:100%;display:flex;flex-direction:column}
+#periodScreen .pages{flex:1;position:relative;overflow:hidden;min-height:0}
+#periodScreen .page{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateX(24px);pointer-events:none;transition:opacity .25s,transform .25s;padding-bottom:8px;scrollbar-width:none}
+#periodScreen .page::-webkit-scrollbar{display:none}
+#periodScreen .page.active{opacity:1;transform:none;pointer-events:auto}
+#periodScreen .page .card{margin-bottom:0;min-height:100%}
+#periodScreen header{display:flex;align-items:center;gap:10px;padding:4px 2px 12px;flex:none}
+#periodScreen .logo{width:42px;height:42px;border-radius:50%;background:#6f757d;box-shadow:0 6px 16px rgba(111,117,125,.22);display:grid;place-items:center;color:#fff;flex:none}
+#periodScreen .logo svg{width:21px;height:21px}
+#periodScreen header h1{font-size:19px;margin:0;font-weight:650;letter-spacing:.02em}
+#periodScreen header p{margin:1px 0 0;font-size:12px;color:var(--sub)}
+#periodScreen .today-btn{margin-left:auto;font-size:13px;color:var(--rose-deep);background:var(--rose-soft);padding:0 14px;border-radius:999px;font-weight:600}
+#periodScreen .card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+#periodScreen .card h2{font-size:16px;margin:0;font-weight:650}
+#periodScreen .card .hint{font-size:12.5px;color:var(--sub);margin:4px 0 0;line-height:1.55}
+#periodScreen .hero{background:var(--card);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media (prefers-color-scheme: dark){#periodScreen .hero{background:#232528;border-color:#34373c}
+}
+#periodScreen .hero .moon-deco{position:absolute;right:14px;top:12px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffffff,#dfe3e7);box-shadow:inset -10px 6px 0 rgba(190,196,203,.55),0 10px 24px rgba(120,128,138,.16);opacity:.9}
+#periodScreen .hero .moon-deco::before{content:"✦";position:absolute;left:-24px;top:8px;color:#cfd4d9;font-size:15px}
+#periodScreen .hero .moon-deco::after{content:"✧  ·  ✦";position:absolute;left:-8px;bottom:-22px;color:#b8bfc7;font-size:11px;letter-spacing:2px;white-space:nowrap}
+#periodScreen .phase-tag{border-radius:999px}
+#periodScreen .home-tile,#periodScreen .mini-day,#periodScreen .stat,#periodScreen .care{border-radius:22px}
+#periodScreen .chip{border-radius:999px}
+#periodScreen .day{border-radius:50%}
+#periodScreen .phase-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--rose-deep);background:var(--bg);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+@media (prefers-color-scheme: dark){#periodScreen .phase-tag{background:rgba(0,0,0,.25)}
+}
+#periodScreen .phase-tag i{width:6px;height:6px;border-radius:50%;background:var(--rose);display:block}
+#periodScreen .hero-main{display:flex;align-items:flex-end;gap:14px;margin-top:14px;position:relative}
+#periodScreen .hero-num{font-size:58px;line-height:1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#periodScreen .hero-unit{font-size:15px;color:var(--sub);padding-bottom:7px}
+#periodScreen .hero-sub{font-size:14px;margin-top:10px;line-height:1.6}
+#periodScreen .hero-sub b{color:var(--rose-deep)}
+#periodScreen .cycle-bar{margin-top:16px}
+#periodScreen .cycle-track{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+#periodScreen .cycle-track span{display:block;height:100%}
+#periodScreen .seg-period{background:var(--rose)}
+#periodScreen .seg-fertile{background:var(--lav)}
+#periodScreen .seg-rest{background:#e1e4e7}
+#periodScreen .cycle-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:7px}
+#periodScreen .hero-actions{display:flex;gap:10px;margin-top:18px;position:relative}
+#periodScreen .btn-primary{flex:1;background:#4c5258;box-shadow:0 8px 20px rgba(76,82,88,.20);color:#fff;font-weight:650;font-size:15px;border-radius:999px;padding:13px 10px}
+#periodScreen .btn-primary:active{background:#3d4248}
+#periodScreen .btn-ghost{flex:1;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px;border-radius:999px;padding:13px 10px}
+#periodScreen .cal-head{display:flex;align-items:center;justify-content:space-between}
+#periodScreen .cal-title{font-size:17px;font-weight:650}
+#periodScreen .cal-title small{color:var(--sub);font-weight:500;font-size:13px;margin-left:6px}
+#periodScreen .nav-btn{width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--sub)}
+#periodScreen .nav-btn svg{width:17px;height:17px}
+#periodScreen .weekdays,#periodScreen .cal-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+#periodScreen .weekdays{margin-top:14px}
+#periodScreen .weekdays span{text-align:center;font-size:11.5px;color:var(--sub);padding:4px 0}
+#periodScreen .weekdays span:first-child,#periodScreen .weekdays span:last-child{color:var(--ink);font-weight:600}
+#periodScreen .cal-grid{row-gap:3px;margin-top:2px}
+#periodScreen .day{position:relative;height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;font-size:14.5px;font-variant-numeric:tabular-nums;padding:0}
+#periodScreen .day.other{color:var(--sub);opacity:.38}
+#periodScreen .day.other.period,#periodScreen .day.other.predicted,#periodScreen .day.other.fertile,#periodScreen .day.other.ovulation{opacity:.72}
+#periodScreen .day .dot{width:4.5px;height:4.5px;border-radius:50%;margin-top:2.5px;background:transparent}
+#periodScreen .day.has-note .dot{background:var(--lav)}
+#periodScreen .day.period{background:#6f757d;color:#fff;font-weight:650}
+#periodScreen .day.period .dot{background:#fff}
+#periodScreen .day.predicted{background:var(--rose-soft);color:var(--rose-deep);box-shadow:inset 0 0 0 1.5px var(--rose-mid);font-weight:600}
+#periodScreen .day.fertile{background:var(--lav-soft)}
+#periodScreen .day.ovulation{box-shadow:inset 0 0 0 1.5px var(--lav);color:var(--lav);font-weight:700}
+#periodScreen .day.today::after{content:"";position:absolute;bottom:4px;width:14px;height:2.5px;border-radius:2px;background:currentColor;opacity:.55}
+#periodScreen .day.selected{outline:2px solid var(--ink);outline-offset:-2px}
+#periodScreen .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+#periodScreen .legend span{display:inline-flex;align-items:center;gap:6px}
+#periodScreen .sw{width:12px;height:12px;border-radius:4px;display:inline-block}
+#periodScreen .sw.period{background:var(--rose)}
+#periodScreen .sw.predicted{background:var(--rose-soft);box-shadow:inset 0 0 0 1.5px var(--rose-mid)}
+#periodScreen .sw.fertile{background:var(--lav-soft)}
+#periodScreen .sw.ovulation{border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--lav)}
+#periodScreen .rec-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+#periodScreen .rec-date{font-size:17px;font-weight:650}
+#periodScreen .rec-phase{font-size:12px;color:var(--lav);background:var(--lav-soft);padding:3px 9px;border-radius:999px;font-weight:600}
+#periodScreen .rec-phase.period{color:var(--rose-deep);background:var(--rose-soft)}
+#periodScreen .group{margin-top:18px}
+#periodScreen .group-label{font-size:13px;font-weight:650;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+#periodScreen .group-label svg{width:15px;height:15px;color:var(--rose)}
+#periodScreen .group-label small{color:var(--sub);font-weight:400}
+#periodScreen .switch-row{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-radius:16px;padding:8px 8px 8px 16px}
+#periodScreen .switch-row .t{font-size:14.5px;font-weight:600}
+#periodScreen .switch-row .d{font-size:12px;color:var(--sub);margin-top:1px}
+#periodScreen .switch{width:52px;height:32px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .2s;padding:0}
+#periodScreen .switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:left .2s}
+#periodScreen .switch[aria-checked="true"]{background:var(--rose)}
+#periodScreen .switch[aria-checked="true"]::after{left:23px}
+#periodScreen .chips{display:flex;flex-wrap:wrap;gap:8px}
+#periodScreen .chip{font-size:13.5px;padding:9px 15px;border-radius:999px;background:var(--bg);color:var(--sub);border:1px solid transparent;transition:all .15s}
+#periodScreen .chip[aria-pressed="true"]{background:var(--rose-soft);color:var(--rose-deep);border-color:var(--rose-mid);font-weight:650}
+#periodScreen .chip.mood[aria-pressed="true"]{background:var(--lav-soft);color:var(--lav);border-color:var(--lav)}
+#periodScreen .flow-row{display:flex;gap:8px}
+#periodScreen .flow-btn{flex:1;background:var(--bg);border-radius:16px;padding:11px 4px 9px;font-size:13px;color:var(--sub);border:1px solid transparent}
+#periodScreen .flow-btn .drops{display:flex;justify-content:center;gap:2px;margin-bottom:5px;color:var(--rose-mid)}
+#periodScreen .flow-btn .drops svg{width:11px;height:13px}
+#periodScreen .flow-btn[aria-pressed="true"]{background:var(--rose-soft);border-color:var(--rose-mid);color:var(--rose-deep);font-weight:650}
+#periodScreen .flow-btn[aria-pressed="true"] .drops{color:var(--rose)}
+#periodScreen .flow-wrap{margin-top:12px}
+#periodScreen .flow-wrap[hidden]{display:none}
+#periodScreen textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 14px;font-size:14px;resize:none;outline:none}
+#periodScreen textarea:focus{border-color:var(--rose-mid)}
+#periodScreen .save-btn{width:100%;margin-top:20px;background:var(--ink);color:var(--bg);font-weight:650;font-size:15px;border-radius:15px;padding:14px}
+@media (prefers-color-scheme: dark){#periodScreen .save-btn{background:#f5f5f5;color:#111111}
+}
+#periodScreen .clear-btn{width:100%;margin-top:6px;color:var(--sub);font-size:13px;padding:9px}
+#periodScreen .rem-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+#periodScreen .rem-row:last-of-type{border-bottom:none}
+#periodScreen .rem-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+#periodScreen .rem-ic svg{width:18px;height:18px}
+#periodScreen .rem-ic.rose{background:var(--rose-soft);color:var(--rose-deep)}
+#periodScreen .rem-ic.lav{background:var(--lav-soft);color:var(--lav)}
+#periodScreen .rem-ic.mint{background:var(--mint-soft);color:var(--mint)}
+#periodScreen .rem-txt{flex:1;min-width:0}
+#periodScreen .rem-txt .t{font-size:14.5px;font-weight:600}
+#periodScreen .rem-txt .d{font-size:12px;color:var(--sub);margin-top:1px;line-height:1.5}
+#periodScreen .seg{display:flex;background:var(--bg);border-radius:13px;padding:3px;gap:2px;margin-top:12px}
+#periodScreen .seg button{flex:1;font-size:13px;padding:8px 2px;border-radius:10px;color:var(--sub)}
+#periodScreen .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:650;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+#periodScreen .time-input{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;font-variant-numeric:tabular-nums}
+#periodScreen .disabled-zone{opacity:.38;pointer-events:none}
+#periodScreen .notif{margin-top:16px;background:var(--bg);border-radius:18px;padding:13px 15px;display:flex;gap:11px;align-items:flex-start}
+#periodScreen .notif .app-ic{width:36px;height:36px;border-radius:50%;background:#6f757d;display:grid;place-items:center;color:#fff;flex:none}
+#periodScreen .notif .app-ic svg{width:17px;height:17px}
+#periodScreen .notif .n-head{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+#periodScreen .notif .n-title{font-size:13.5px;font-weight:650;margin-top:1px}
+#periodScreen .notif .n-body{font-size:13px;color:var(--sub);line-height:1.55;margin-top:1px}
+#periodScreen .notif > div:last-child{flex:1;min-width:0}
+#periodScreen .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+#periodScreen .stat{background:var(--bg);border-radius:16px;padding:14px 8px;text-align:center}
+#periodScreen .stat .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+#periodScreen .stat .v small{font-size:12px;color:var(--sub);font-weight:500}
+#periodScreen .stat .k{font-size:11.5px;color:var(--sub);margin-top:3px}
+#periodScreen .history{margin-top:16px}
+#periodScreen .history-item{display:flex;align-items:center;gap:11px;padding:11px 2px;border-top:1px solid var(--line);font-size:13.5px}
+#periodScreen .history-item .hd{width:9px;height:9px;border-radius:50%;background:var(--rose);flex:none}
+#periodScreen .history-item .hd.pred{background:#fff;box-shadow:inset 0 0 0 2px var(--rose-mid)}
+#periodScreen .history-item .range{font-weight:600}
+#periodScreen .history-item .meta{margin-left:auto;color:var(--sub);font-size:12px}
+#periodScreen .stepper-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+#periodScreen .stepper-row .t{font-size:14px;font-weight:600}
+#periodScreen .stepper-row .d{font-size:12px;color:var(--sub);margin-top:1px}
+#periodScreen .stepper{display:flex;align-items:center;gap:4px;background:var(--bg);border-radius:999px;padding:3px}
+#periodScreen .stepper button{width:34px;height:34px;border-radius:50%;background:var(--card);font-size:17px;line-height:1;box-shadow:0 1px 5px rgba(0,0,0,.06)}
+#periodScreen .stepper .val{min-width:52px;text-align:center;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
+#periodScreen .home-fill{flex:1;display:flex;flex-direction:column;gap:10px;margin-top:14px;min-height:0}
+#periodScreen .mini-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#periodScreen .mini-day{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:9px 0 8px;text-align:center;font-size:11px;color:var(--sub)}
+#periodScreen .mini-day b{display:block;font-size:15px;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+#periodScreen .mini-day i{display:block;width:5px;height:5px;border-radius:50%;margin:5px auto 0;background:transparent}
+#periodScreen .mini-day.period{background:#6f757d;color:#fff}
+#periodScreen .mini-day.period b{color:#fff}
+#periodScreen .mini-day.period i{background:#fff}
+#periodScreen .mini-day.predicted{background:var(--rose-soft);color:var(--rose-deep)}
+#periodScreen .mini-day.predicted i{background:var(--rose)}
+#periodScreen .mini-day.fertile i{background:var(--lav)}
+#periodScreen .mini-day.today{outline:1.5px solid var(--ink);outline-offset:-1.5px}
+#periodScreen .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#periodScreen .home-tile{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:14px;text-align:left}
+#periodScreen .home-tile .k{font-size:11.5px;color:var(--sub)}
+#periodScreen .home-tile .v{font-size:16px;font-weight:650;margin-top:4px}
+#periodScreen .home-tile .d{font-size:12px;color:var(--sub);margin-top:2px;line-height:1.5}
+#periodScreen .care{margin-top:auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:13px 15px;font-size:13px;line-height:1.6;color:var(--sub)}
+#periodScreen .care b{color:var(--ink)}
+#periodScreen .quick-chips{display:flex;gap:8px;flex-wrap:wrap}
+#periodScreen .quick-chips button{font-size:12.5px;padding:8px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+#periodScreen .quick-chips button.on{background:var(--rose-soft);color:var(--rose-deep);border-color:var(--rose-mid);font-weight:650}
+#periodScreen .bottom-nav{flex:none;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.06);display:flex;padding:6px}
+#periodScreen .bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 5px;border-radius:999px;color:var(--sub);text-decoration:none;font-size:11px;min-height:44px;justify-content:center}
+#periodScreen .bottom-nav a svg{width:19px;height:19px}
+#periodScreen .bottom-nav a.active{background:var(--ink);color:var(--bg);font-weight:650}
+#periodScreen .toast{
+    position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));
+    transform:translate(-50%,16px);background:var(--ink);color:var(--bg);
+    font-size:13.5px;font-weight:600;padding:11px 20px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:all .25s;z-index:30;white-space:nowrap;
+    box-shadow:0 12px 28px rgba(0,0,0,.2);
+  }
+@media (prefers-color-scheme: dark){#periodScreen .toast{background:#f5f5f5;color:#111111}
+}
+#periodScreen .toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-color-scheme: dark){#periodScreen .day.period,#periodScreen .mini-day.period{background:#f5f5f5;color:#111111}
+#periodScreen .day.period .dot,#periodScreen .mini-day.period i{background:#111111}
+#periodScreen .mini-day.period b{color:#111111}
+#periodScreen .btn-primary{background:#f5f5f5;color:#111111}
+#periodScreen .logo,#periodScreen .notif .app-ic{background:#f5f5f5;color:#111111}
+#periodScreen .seg-rest{background:#444444}
+}
+#periodScreen section{scroll-margin-top:16px}
+@media (prefers-reduced-motion: reduce){#periodScreen .toast,#periodScreen .switch,#periodScreen .switch::after{transition:none}
+}
+#periodScreen{background-image:radial-gradient(circle,rgba(160,167,175,.14) 1.2px,transparent 1.3px);background-size:22px 22px}
+#periodScreen .card,#periodScreen .hero{border-radius:26px}
+#periodScreen .logo{position:relative}
+#periodScreen .logo::after{content:"♡";position:absolute;right:-3px;bottom:-5px;width:16px;height:16px;border-radius:50%;background:#fff;color:#8a9097;font-size:10px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(80,88,98,.14)}
+#periodScreen .hero .moon-deco{box-shadow:inset -12px 7px 0 rgba(198,204,211,.65),0 10px 24px rgba(120,128,138,.14)}
+#periodScreen .day{border-radius:16px}
+#periodScreen .chip,#periodScreen .tag{border-radius:999px}
+
+#periodScreen{background:#f6f6f7;color:#2f3236;overflow:hidden;padding-bottom:0}
+#periodScreen .wrap{height:100%}
+#periodScreen .pd-back{width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #e7e8ea;font-size:20px;flex:none;display:grid;place-items:center}
+.app-icon[data-app=period].glyph:not(.custom){background:#fff;color:#4c5258;border:1px solid #e7e8ea}
+.phone:has(#periodScreen.active) .statusbar{background:#f6f6f7;color:#111}
+body.app-active[data-screen="periodScreen"] .phone,body.app-active[data-screen="periodScreen"] .statusbar{background:#f6f6f7;color:#111}
+@media (prefers-color-scheme: dark){#periodScreen{background:#17181a;color:#f4f4f5}#periodScreen .pd-back{background:#232528;border-color:#34373c;color:#f4f4f5}}
+</style>
+</head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
 <style id="sy-gate-css">
@@ -4179,7 +4412,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-21</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-22</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -4542,6 +4775,224 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <section class="screen app-screen" id="threadsScreen"></section>
 <section class="screen app-screen" id="tarotScreen"><header class="appbar"><button data-home>‹ 主屏幕</button><strong>塔罗</strong><span></span></header></section>
 <section class="screen app-screen" id="cinemaScreen"><header class="appbar"><button data-home>‹ 主屏幕</button><strong>一起看</strong><span></span></header></section>
+<section class="screen app-screen" id="periodScreen">
+<div class="wrap">
+  <header><button class="pd-back" data-home type="button" aria-label="返回主屏幕">‹</button>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg></div>
+    <div>
+      <h1>小月历</h1>
+      <p id="pd-headerDate">—</p>
+    </div>
+    <button class="today-btn" id="pd-goToday" type="button">回到今天</button>
+  </header>
+
+  <div class="pages" id="pd-pages">
+  <!-- 状态总览 -->
+  <section class="card hero page active" id="pd-sec-home" data-page aria-label="经期状态总览">
+    <div class="moon-deco" aria-hidden="true"></div>
+    <span class="phase-tag"><i></i><span id="pd-phaseTag">—</span></span>
+    <div class="hero-main">
+      <div class="hero-num" id="pd-heroNum">–</div>
+      <div class="hero-unit" id="pd-heroUnit">天</div>
+    </div>
+    <p class="hero-sub" id="pd-heroSub">—</p>
+    <div class="cycle-bar" aria-hidden="true">
+      <div class="cycle-track" id="pd-cycleTrack"></div>
+      <div class="cycle-labels"><span>经期</span><span>易孕期 · 排卵</span><span>下次经期</span></div>
+    </div>
+    <div class="hero-actions">
+      <button class="btn-primary" id="pd-quickPeriod" type="button">今天来月经了</button>
+      <button class="btn-ghost" id="pd-quickRecord" type="button">记录今天状态</button>
+    </div>
+    <div class="home-fill">
+      <div class="mini-week" id="pd-miniWeek"></div>
+      <div class="home-grid">
+        <button class="home-tile" id="pd-tileNext" type="button"><div class="k">预计经期</div><div class="v" id="pd-tileNextV">—</div><div class="d" id="pd-tileNextD">—</div></button>
+        <button class="home-tile" id="pd-tileOv" type="button"><div class="k">排卵日</div><div class="v" id="pd-tileOvV">—</div><div class="d">易孕期前后留意</div></button>
+        <button class="home-tile" id="pd-tileRemind" type="button"><div class="k">下次提醒</div><div class="v" id="pd-tileRemindV">—</div><div class="d" id="pd-tileRemindD">—</div></button>
+        <button class="home-tile" id="pd-tileCycle" type="button"><div class="k">平均周期</div><div class="v" id="pd-tileCycleV">—</div><div class="d" id="pd-tileCycleD">—</div></button>
+      </div>
+      <div>
+        <div class="group-label" style="margin-bottom:9px">今天感觉怎么样</div>
+        <div class="quick-chips" id="pd-quickChips"></div>
+      </div>
+      <div class="care" id="pd-careTip"><b>小提醒</b> · 包里常备一片卫生巾，快来那几天少喝冰的。</div>
+    </div>
+  </section>
+
+  <!-- 日历 -->
+  <section class="card page" id="pd-sec-cal" data-page aria-label="月历">
+    <div class="cal-head">
+      <button class="nav-btn" id="pd-prevMonth" type="button" aria-label="上个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
+      <div class="cal-title"><span id="pd-calMonth">—</span><small id="pd-calYear"></small></div>
+      <button class="nav-btn" id="pd-nextMonth" type="button" aria-label="下个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg></button>
+    </div>
+    <div class="weekdays" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+    <div class="cal-grid" id="pd-calGrid"></div>
+    <div class="legend">
+      <span><i class="sw period"></i>经期</span>
+      <span><i class="sw predicted"></i>预计经期</span>
+      <span><i class="sw fertile"></i>易孕期</span>
+      <span><i class="sw ovulation"></i>排卵日</span>
+      <span><i class="sw" style="background:var(--lav);border-radius:50%;width:7px;height:7px"></i>有记录</span>
+    </div>
+  </section>
+
+  <!-- 每日记录 -->
+  <section class="card page" id="pd-sec-record" data-page aria-label="每日记录">
+    <div class="rec-head">
+      <span class="rec-date" id="pd-recDate">—</span>
+      <span class="rec-phase" id="pd-recPhase">—</span>
+    </div>
+    <p class="hint">点日历上的任意一天，在这里记当天的状态。</p>
+
+    <div class="group">
+      <div class="switch-row">
+        <div>
+          <div class="t">这天在经期</div>
+          <div class="d" id="pd-periodHint">标记后会自动推算下次经期</div>
+        </div>
+        <button class="switch" id="pd-periodSwitch" type="button" role="switch" aria-checked="false" aria-label="这天在经期"></button>
+      </div>
+      <div class="flow-wrap" id="pd-flowWrap" hidden>
+        <div class="group-label" style="margin-top:16px">流量</div>
+        <div class="flow-row" id="pd-flowRow"></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.7-9.2C.7 8.4 2.6 5 6 5c2 0 3.4 1.1 4.2 2.4h3.6C14.6 6.1 16 5 18 5c3.4 0 5.3 3.4 3.7 6.8C19.5 16.4 12 21 12 21Z" transform="scale(.92) translate(1,0)"/></svg>
+        身体状态 <small>可多选</small>
+      </div>
+      <div class="chips" id="pd-symptomChips"></div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><path d="M9 9.6h.01M15 9.6h.01" stroke-width="2.6"/></svg>
+        心情
+      </div>
+      <div class="chips" id="pd-moodChips"></div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c2.8 3.6 5 6.6 5 9.5a5 5 0 1 1-10 0c0-2.9 2.2-5.9 5-9.5Z"/></svg>
+        分泌物
+      </div>
+      <div class="chips" id="pd-dischargeChips"></div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">备注</div>
+      <textarea id="pd-noteInput" rows="2" placeholder="比如：喝了热水好一点、吃了止痛药…"></textarea>
+    </div>
+
+    <button class="save-btn" id="pd-saveBtn" type="button">保存这一天的记录</button>
+    <button class="clear-btn" id="pd-clearBtn" type="button">清空这一天的记录</button>
+  </section>
+
+  <!-- 提醒 -->
+  <section class="card page" id="pd-sec-remind" data-page aria-label="经期提醒">
+    <h2>提醒</h2>
+    <p class="hint">快来的时候提前告诉你，不用自己记日子。</p>
+
+    <div class="rem-row">
+      <div class="rem-ic rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></div>
+      <div class="rem-txt">
+        <div class="t">经期提醒</div>
+        <div class="d" id="pd-remindDesc">预计经期前提醒你准备</div>
+      </div>
+      <button class="switch" id="pd-remindSwitch" type="button" role="switch" aria-checked="true" aria-label="经期提醒"></button>
+    </div>
+
+    <div id="pd-remindOptions">
+      <div class="group" style="margin-top:14px">
+        <div class="group-label">提前几天提醒</div>
+        <div class="seg" id="pd-advanceSeg"></div>
+      </div>
+      <div class="rem-row">
+        <div class="rem-txt">
+          <div class="t">提醒时间</div>
+          <div class="d">每天这个时间发提醒</div>
+        </div>
+        <input class="time-input" id="pd-remindTime" type="time" value="09:00" aria-label="提醒时间" />
+      </div>
+      <div class="rem-row">
+        <div class="rem-ic lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
+        <div class="rem-txt">
+          <div class="t">排卵日提醒</div>
+          <div class="d" id="pd-ovulationDesc">—</div>
+        </div>
+        <button class="switch" id="pd-ovulationSwitch" type="button" role="switch" aria-checked="false" aria-label="排卵日提醒"></button>
+      </div>
+      <div class="rem-row">
+        <div class="rem-ic mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6.5 9.5 17 4 11.5"/></svg></div>
+        <div class="rem-txt">
+          <div class="t">经期结束提醒</div>
+          <div class="d">预计结束那天提醒你记录</div>
+        </div>
+        <button class="switch" id="pd-endSwitch" type="button" role="switch" aria-checked="true" aria-label="经期结束提醒"></button>
+      </div>
+
+      <div class="notif" aria-label="提醒样式预览">
+        <div class="app-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg></div>
+        <div>
+          <div class="n-head"><span>小月历</span><span id="pd-notifWhen">—</span></div>
+          <div class="n-title">经期快到了</div>
+          <div class="n-body" id="pd-notifBody">—</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 统计与设置 -->
+  <section class="card page" id="pd-sec-stats" data-page aria-label="周期统计">
+    <h2>我的周期</h2>
+    <div class="stat-grid">
+      <div class="stat"><div class="v" id="pd-statCycle">–<small> 天</small></div><div class="k">平均周期</div></div>
+      <div class="stat"><div class="v" id="pd-statPeriod">–<small> 天</small></div><div class="k">平均经期</div></div>
+      <div class="stat"><div class="v" id="pd-statCount">–<small> 次</small></div><div class="k">已记录</div></div>
+    </div>
+    <div class="history" id="pd-historyList"></div>
+
+    <div class="stepper-row">
+      <div>
+        <div class="t">周期长度</div>
+        <div class="d">两次经期第一天之间相隔的天数</div>
+      </div>
+      <div class="stepper">
+        <button type="button" data-step="cycle:-1" aria-label="周期减一天">−</button>
+        <span class="val" id="pd-cycleVal">28 天</span>
+        <button type="button" data-step="cycle:1" aria-label="周期加一天">+</button>
+      </div>
+    </div>
+    <div class="stepper-row">
+      <div>
+        <div class="t">经期长度</div>
+        <div class="d">一般来几天</div>
+      </div>
+      <div class="stepper">
+        <button type="button" data-step="period:-1" aria-label="经期减一天">−</button>
+        <span class="val" id="pd-periodVal">5 天</span>
+        <button type="button" data-step="period:1" aria-label="经期加一天">+</button>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:14px">预测是按你记录的周期推算的，仅供参考；周期经常差很多的话，记得去看医生哦。</p>
+  </section>
+  </div>
+<nav class="bottom-nav" aria-label="小月历导航">
+  <a href="#pd-sec-home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>今天</a>
+  <a href="#pd-sec-cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>日历</a>
+  <a href="#pd-sec-record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4.2 1.2L5 15Z"/></svg>记录</a>
+  <a href="#pd-sec-remind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>提醒</a>
+  <a href="#pd-sec-stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>我的</a>
+</nav>
+</div>
+
+<div class="toast" id="pd-toast" role="status"></div>
+</section>
 </main>
 
 <div id="edgeBackIndicator" class="edge-back-indicator">‹</div>
@@ -5404,9 +5855,10 @@ moru:{n:'moru',g:'🫧',open:'moruContactsScreen'},
 cinema:{n:'一起看',g:'▶',open:'cinemaScreen'},
 tarot:{n:'塔罗',g:'☾',open:'tarotScreen'},
 threads:{n:'Threads',g:'@',open:'threadsContactsScreen'},
-chuanxun:{n:'传讯',g:'✉',open:'chuanxunContactsScreen'}
+chuanxun:{n:'传讯',g:'✉',open:'chuanxunContactsScreen'},
+period:{n:'小月历',g:'☽',open:'periodScreen'}
 };
-window.__s=339;const DEF_LAYOUT=[['wechat','imessage','music','pet','moru','instagram','weibo','call'],['letter','survey','icity','settings','phone','notes','cinema','tarot'],['threads','chuanxun']];
+window.__s=339;const DEF_LAYOUT=[['wechat','imessage','music','pet','moru','instagram','weibo','call'],['letter','survey','icity','settings','phone','notes','cinema','tarot'],['threads','chuanxun','period']];
 function loadLayout(){
 const saved=J('l_layout',null);
 const pages=[[],[],[]];
@@ -20875,7 +21327,8 @@ const SY_APPS=[
 {k:'call',n:'通话',scr:['callScreen']},
 {k:'pet',n:'陪伴',scr:['petScreen']},
 {k:'phone',n:'他的手机',scr:['petPhoneScreen']},
-{k:'notes',n:'备忘录',scr:['notesScreen']}
+{k:'notes',n:'备忘录',scr:['notesScreen']},
+{k:'period',n:'小月历',scr:['periodScreen']}
 ];
 const SY_CHAT_APPS=SY_APPS.filter(a=>a.chat).map(a=>a.k);
 const syAppName=k=>{const a=SY_APPS.find(v=>v.k===k);return a?a.n:k};
@@ -21378,11 +21831,443 @@ const r=mel('div','row');r.append(btn('取消',closeModal));c.append(r)});
 $('cxQuoteCancel').onclick=()=>{cxQuoteRef=null;$('cxQuoteBar').classList.add('hidden')};
 }catch(__e){__rep(__e,12112)}
 
+/* 小月历 */
+try{
+
+(function(){
+  "use strict";
+  var DAY = 86400000;
+  function startOfDay(d){ var x = new Date(d); x.setHours(0,0,0,0); return x; }
+  function addDays(d,n){ return new Date(startOfDay(d).getTime() + n*DAY); }
+  function diffDays(a,b){ return Math.round((startOfDay(a)-startOfDay(b))/DAY); }
+  function key(d){ return startOfDay(d).getFullYear()+"-"+(startOfDay(d).getMonth()+1)+"-"+startOfDay(d).getDate(); }
+  function fmt(d){ return (d.getMonth()+1)+"月"+d.getDate()+"日"; }
+  var WEEK = ["周日","周一","周二","周三","周四","周五","周六"];
+
+  var today = startOfDay(new Date());
+
+  var settings = { cycleLen:28, periodLen:5, remindOn:true, advance:3, remindTime:"09:00", ovulationOn:false, endOn:true };
+
+  var records={};
+  var PD_KEY='l_period_v1';
+  function pdStore(){try{return window.LSX||localStorage}catch(e){return localStorage}}
+  function pdLoad(){try{var v=JSON.parse(pdStore().getItem(PD_KEY)||'null');if(v&&typeof v==='object'){if(v.records&&typeof v.records==='object')records=v.records;if(v.settings&&typeof v.settings==='object')Object.assign(settings,v.settings);}}catch(e){}}
+  function pdSave(){try{pdStore().setItem(PD_KEY,JSON.stringify({records:records,settings:settings}))}catch(e){}}
+  pdLoad();
+
+  var viewYear = today.getFullYear(), viewMonth = today.getMonth();
+  var selected = new Date(today);
+  var draft = null;
+
+  function periodStarts(){
+    var starts = [];
+    Object.keys(records).forEach(function(k){
+      if(!records[k].period) return;
+      var p = k.split("-"), d = new Date(+p[0],+p[1]-1,+p[2]);
+      var prev = records[key(addDays(d,-1))];
+      if(!prev || !prev.period) starts.push(d);
+    });
+    starts.sort(function(a,b){return a-b;});
+    return starts;
+  }
+  function lastStart(){
+    var s = periodStarts().filter(function(d){ return d <= today; });
+    return s.length ? s[s.length-1] : null;
+  }
+  function nextPredictedStart(){
+    var last = lastStart();
+    if(!last) return addDays(today, settings.cycleLen);
+    var next = addDays(last, settings.cycleLen);
+    while(next < today && !isPeriodDay(next)) next = addDays(next, settings.cycleLen);
+    return next;
+  }
+  function isPeriodDay(d){ var r = records[key(d)]; return !!(r && r.period); }
+  function isPredictedDay(d){
+    if(isPeriodDay(d) || d < today) return false;
+    var next = nextPredictedStart();
+    for(var c=0;c<4;c++){
+      var s = addDays(next, c*settings.cycleLen);
+      if(d >= s && d < addDays(s, settings.periodLen)) return true;
+    }
+    return false;
+  }
+  function ovulationDays(){
+    var days = [], last = lastStart(), next = nextPredictedStart();
+    if(last) days.push(addDays(last, settings.cycleLen-14));
+    for(var c=0;c<4;c++) days.push(addDays(next, c*settings.cycleLen-14));
+    return days;
+  }
+  function isOvulation(d){ return ovulationDays().some(function(o){ return diffDays(o,d)===0; }); }
+  function isFertile(d){
+    return ovulationDays().some(function(o){ var n = diffDays(d,o); return n>=-5 && n<=1; });
+  }
+  function phaseOf(d){
+    if(isPeriodDay(d)){
+      var n = 1, cur = addDays(d,-1);
+      while(isPeriodDay(cur)){ n++; cur = addDays(cur,-1); }
+      return {name:"经期第 "+n+" 天", period:true};
+    }
+    if(isPredictedDay(d)) return {name:"预计经期", period:true};
+    if(isOvulation(d)) return {name:"排卵日", period:false};
+    if(isFertile(d)) return {name:"易孕期", period:false};
+    var last = lastStart();
+    var anchor = last;
+    var next = nextPredictedStart();
+    if(d >= next){
+      anchor = next;
+      while(addDays(anchor, settings.cycleLen) <= d) anchor = addDays(anchor, settings.cycleLen);
+    }
+    if(anchor && d >= anchor){
+      var cd = diffDays(d,anchor)+1;
+      if(cd <= settings.cycleLen-14) return {name:"卵泡期 · 周期第 "+cd+" 天", period:false};
+      return {name:"黄体期 · 周期第 "+cd+" 天", period:false};
+    }
+    return {name:"—", period:false};
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("pd-toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- 总览 ---------- */
+  function renderHero(){
+    $("pd-headerDate").textContent = today.getFullYear()+"年"+fmt(today)+" "+WEEK[today.getDay()];
+    var phase = phaseOf(today);
+    $("pd-phaseTag").textContent = lastStart()?phase.name:"还没有记录";
+    var next = nextPredictedStart();
+    var until = diffDays(next, today);
+    var last = lastStart();
+    if(isPeriodDay(today)){
+      var n = 1, cur = addDays(today,-1);
+      while(isPeriodDay(cur)){ n++; cur = addDays(cur,-1); }
+      $("pd-heroNum").textContent = n;
+      $("pd-heroUnit").textContent = "天 · 经期中";
+      $("pd-heroSub").innerHTML = "好好休息，热水和止痛药都备好。预计 <b>"+fmt(addDays(last,settings.periodLen-1))+"</b> 结束。";
+      $("pd-quickPeriod").textContent = "记录今天状态";
+      $("pd-quickRecord").textContent = "看提醒设置";
+    } else if(!last) {
+      $("pd-heroNum").textContent = "—";
+      $("pd-heroUnit").textContent = "还没有记录";
+      $("pd-heroSub").innerHTML = "点下面「今天来月经了」，或去日历点任意一天记录，之后会自动推算下次经期和提醒。";
+      $("pd-quickPeriod").textContent = "今天来月经了";
+      $("pd-quickRecord").textContent = "记录今天状态";
+    } else {
+      $("pd-heroNum").textContent = until;
+      $("pd-heroUnit").textContent = "天后预计来经期";
+      $("pd-heroSub").innerHTML = "预计 <b>"+fmt(next)+"（"+WEEK[next.getDay()]+"）</b> 来，记得提前把卫生巾放进包里。";
+      $("pd-quickPeriod").textContent = "今天来月经了";
+      $("pd-quickRecord").textContent = "记录今天状态";
+    }
+    /* 周期进度条 */
+    var total = settings.cycleLen, pLen = settings.periodLen;
+    var fertileStart = total-19, fertileLen = 7;
+    $("pd-cycleTrack").innerHTML =
+      '<span class="seg-period" style="width:'+(pLen/total*100)+'%"></span>'+
+      '<span class="seg-rest" style="width:'+((fertileStart-pLen)/total*100)+'%"></span>'+
+      '<span class="seg-fertile" style="width:'+(fertileLen/total*100)+'%"></span>'+
+      '<span class="seg-rest" style="width:'+((total-fertileStart-fertileLen)/total*100)+'%"></span>';
+
+    var mw=""; for(var i=0;i<7;i++){var d=addDays(today,i);var c="mini-day"+(i===0?" today":"")+(isPeriodDay(d)?" period":isPredictedDay(d)?" predicted":isFertile(d)?" fertile":"");
+      mw+='<div class="'+c+'">'+["日","一","二","三","四","五","六"][d.getDay()]+'<b>'+d.getDate()+'</b><i></i></div>';}
+    $("pd-miniWeek").innerHTML=mw;
+    $("pd-tileNextV").textContent=fmt(next); $("pd-tileNextD").textContent=until>0?until+" 天后 · "+WEEK[next.getDay()]:"就是今天";
+    var ov=addDays(next,-14); while(ov<today)ov=addDays(ov,settings.cycleLen);
+    $("pd-tileOvV").textContent=fmt(ov);
+    var rd=addDays(next,-settings.advance);
+    $("pd-tileRemindV").textContent=settings.remindOn?fmt(rd):"未开启"; $("pd-tileRemindD").textContent=settings.remindOn?settings.remindTime+" 提醒你准备":"点这里去打开";
+    $("pd-tileCycleV").textContent=settings.cycleLen+" 天"; $("pd-tileCycleD").textContent="经期约 "+settings.periodLen+" 天";
+    var todays=(records[key(today)]&&records[key(today)].symptoms)||[];
+    $("pd-quickChips").innerHTML=["痛经","腰酸","疲惫","腹胀","长痘","心情低落"].map(function(x){
+      return '<button type="button" data-q="'+x+'" class="'+(todays.indexOf(x)>=0?"on":"")+'">'+x+"</button>";}).join("");
+    Array.prototype.forEach.call($("pd-quickChips").querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){var r=records[key(today)]||blankDraft();r.symptoms=r.symptoms||[];
+        var v=b.getAttribute("data-q"),ix=r.symptoms.indexOf(v);
+        if(ix>=0)r.symptoms.splice(ix,1);else r.symptoms.push(v);
+        records[key(today)]=r;renderAll();toast("记好了："+v);});});
+  }
+
+  /* ---------- 日历 ---------- */
+  function renderCalendar(){
+    $("pd-calMonth").textContent = (viewMonth+1)+"月";
+    $("pd-calYear").textContent = viewYear+"年";
+    var first = new Date(viewYear, viewMonth, 1);
+    var gridStart = addDays(first, -first.getDay());
+    var html = "";
+    for(var i=0;i<42;i++){
+      var d = addDays(gridStart, i);
+      var cls = ["day"];
+      if(d.getMonth() !== viewMonth) cls.push("other");
+      if(isPeriodDay(d)) cls.push("period");
+      else if(isPredictedDay(d)) cls.push("predicted");
+      else if(isOvulation(d)) cls.push("ovulation");
+      else if(isFertile(d)) cls.push("fertile");
+      var r = records[key(d)];
+      if(r && ((r.symptoms&&r.symptoms.length)||r.mood||r.note)) cls.push("has-note");
+      if(diffDays(d,today)===0) cls.push("today");
+      if(diffDays(d,selected)===0) cls.push("selected");
+      html += '<button type="button" class="'+cls.join(" ")+'" data-date="'+key(d)+'" aria-label="'+fmt(d)+' '+phaseOf(d).name+'">'+d.getDate()+'<span class="dot"></span></button>';
+    }
+    $("pd-calGrid").innerHTML = html;
+    Array.prototype.forEach.call($("pd-calGrid").querySelectorAll(".day"), function(btn){
+      btn.addEventListener("click", function(){
+        var p = btn.getAttribute("data-date").split("-");
+        selected = new Date(+p[0],+p[1]-1,+p[2]);
+        loadDraft(); renderCalendar(); renderRecordHead();
+        showPage("pd-sec-record");
+      });
+    });
+  }
+
+  /* ---------- 每日记录 ---------- */
+  var SYMPTOMS = ["痛经","腰酸","头痛","乳房胀痛","腹胀","疲惫","长痘","食欲大增","没胃口","失眠"];
+  var MOODS = ["平稳","开心","低落","烦躁","敏感","想哭"];
+  var DISCHARGE = ["无","少量","较多","拉丝状"];
+  var FLOWS = ["少量","中等","较多"];
+
+  function blankDraft(){ return {period:false,flow:"中等",symptoms:[],mood:"",discharge:"",note:""}; }
+  function loadDraft(){
+    var r = records[key(selected)];
+    draft = r ? JSON.parse(JSON.stringify(r)) : blankDraft();
+    if(!draft.flow) draft.flow = "中等";
+    syncRecordUI();
+  }
+  function renderRecordHead(){
+    var label = fmt(selected)+" "+WEEK[selected.getDay()];
+    if(diffDays(selected,today)===0) label += " · 今天";
+    $("pd-recDate").textContent = label;
+    var ph = phaseOf(selected);
+    $("pd-recPhase").textContent = ph.name;
+    $("pd-recPhase").className = "rec-phase"+(ph.period?" period":"");
+  }
+  function chipGroup(el, items, isOn, onTap, extraCls){
+    el.innerHTML = items.map(function(it){
+      return '<button type="button" class="chip '+(extraCls||"")+'" data-v="'+it+'" aria-pressed="'+(isOn(it)?"true":"false")+'">'+it+'</button>';
+    }).join("");
+    Array.prototype.forEach.call(el.querySelectorAll(".chip"), function(c){
+      c.addEventListener("click", function(){ onTap(c.getAttribute("data-v")); });
+    });
+  }
+  function dropSvg(){ return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c2.8 3.8 5 6.9 5 9.8a5 5 0 1 1-10 0C7 9.9 9.2 6.8 12 3Z"/></svg>'; }
+  function syncRecordUI(){
+    $("pd-periodSwitch").setAttribute("aria-checked", draft.period ? "true":"false");
+    $("pd-flowWrap").hidden = !draft.period;
+    $("pd-flowRow").innerHTML = FLOWS.map(function(f,i){
+      var drops = ""; for(var j=0;j<=i;j++) drops += dropSvg();
+      return '<button type="button" class="flow-btn" data-v="'+f+'" aria-pressed="'+(draft.flow===f)+'"><span class="drops">'+drops+"</span>"+f+"</button>";
+    }).join("");
+    Array.prototype.forEach.call($("pd-flowRow").querySelectorAll(".flow-btn"), function(b){
+      b.addEventListener("click", function(){ draft.flow = b.getAttribute("data-v"); syncRecordUI(); });
+    });
+    chipGroup($("pd-symptomChips"), SYMPTOMS,
+      function(it){ return draft.symptoms.indexOf(it)>=0; },
+      function(it){
+        var i = draft.symptoms.indexOf(it);
+        if(i>=0) draft.symptoms.splice(i,1); else draft.symptoms.push(it);
+        syncRecordUI();
+      });
+    chipGroup($("pd-moodChips"), MOODS,
+      function(it){ return draft.mood===it; },
+      function(it){ draft.mood = draft.mood===it ? "" : it; syncRecordUI(); }, "mood");
+    chipGroup($("pd-dischargeChips"), DISCHARGE,
+      function(it){ return draft.discharge===it; },
+      function(it){ draft.discharge = draft.discharge===it ? "" : it; syncRecordUI(); });
+    $("pd-noteInput").value = draft.note || "";
+    renderRecordHead();
+  }
+  $("pd-periodSwitch").addEventListener("click", function(){
+    draft.period = !draft.period; syncRecordUI();
+  });
+  $("pd-noteInput").addEventListener("input", function(){ draft.note = this.value; });
+  $("pd-saveBtn").addEventListener("click", function(){
+    var has = draft.period || draft.symptoms.length || draft.mood || draft.discharge || draft.note.trim();
+    if(has) records[key(selected)] = JSON.parse(JSON.stringify(draft));
+    else delete records[key(selected)];
+    renderAll();
+    toast("已保存 "+fmt(selected)+" 的记录");
+  });
+  $("pd-clearBtn").addEventListener("click", function(){
+    delete records[key(selected)];
+    draft = blankDraft(); syncRecordUI(); renderAll();
+    toast("这一天的记录已清空");
+  });
+
+  /* ---------- 提醒 ---------- */
+  function renderReminder(){
+    $("pd-remindSwitch").setAttribute("aria-checked", settings.remindOn?"true":"false");
+    $("pd-ovulationSwitch").setAttribute("aria-checked", settings.ovulationOn?"true":"false");
+    $("pd-endSwitch").setAttribute("aria-checked", settings.endOn?"true":"false");
+    $("pd-remindOptions").className = settings.remindOn ? "" : "disabled-zone";
+    var next = nextPredictedStart();
+    var remindDay = addDays(next, -settings.advance);
+    $("pd-remindDesc").textContent = "预计 "+fmt(next)+" 来，提前 "+settings.advance+" 天提醒";
+    $("pd-advanceSeg").innerHTML = [1,2,3,5].map(function(n){
+      return '<button type="button" data-n="'+n+'" aria-pressed="'+(settings.advance===n)+'">'+n+" 天前</button>";
+    }).join("");
+    Array.prototype.forEach.call($("pd-advanceSeg").querySelectorAll("button"), function(b){
+      b.addEventListener("click", function(){
+        settings.advance = +b.getAttribute("data-n"); renderReminder();
+        toast("改成提前 "+settings.advance+" 天提醒");
+      });
+    });
+    var ov = addDays(next, -14);
+    while(ov < today) ov = addDays(ov, settings.cycleLen);
+    $("pd-ovulationDesc").textContent = "下次排卵日预计 "+fmt(ov);
+    $("pd-notifWhen").textContent = fmt(remindDay)+" "+settings.remindTime;
+    $("pd-notifBody").textContent = "预计 "+settings.advance+" 天后（"+fmt(next)+"）来经期，记得提前准备卫生巾，包里放一片备用哦。";
+  }
+  function bindSwitch(id, prop, label){
+    $(id).addEventListener("click", function(){
+      settings[prop] = !settings[prop]; renderReminder();
+      toast(label+(settings[prop]?"已打开":"已关闭"));
+    });
+  }
+  bindSwitch("pd-remindSwitch","remindOn","经期提醒");
+  bindSwitch("pd-ovulationSwitch","ovulationOn","排卵日提醒");
+  bindSwitch("pd-endSwitch","endOn","经期结束提醒");
+  $("pd-remindTime").addEventListener("change", function(){
+    settings.remindTime = this.value || "09:00"; renderReminder();
+    toast("提醒时间改成 "+settings.remindTime);
+  });
+
+  /* ---------- 统计 ---------- */
+  function renderStats(){
+    var starts = periodStarts();
+    var gaps = [];
+    for(var i=1;i<starts.length;i++) gaps.push(diffDays(starts[i],starts[i-1]));
+    var avgCycle = gaps.length ? Math.round(gaps.reduce(function(a,b){return a+b;},0)/gaps.length) : settings.cycleLen;
+    var lens = starts.map(function(s){
+      var n=0, d=new Date(s);
+      while(isPeriodDay(d)){ n++; d=addDays(d,1); }
+      return n;
+    });
+    var avgPeriod = lens.length ? Math.round(lens.reduce(function(a,b){return a+b;},0)/lens.length*10)/10 : settings.periodLen;
+    $("pd-statCycle").innerHTML = avgCycle+"<small> 天</small>";
+    $("pd-statPeriod").innerHTML = avgPeriod+"<small> 天</small>";
+    $("pd-statCount").innerHTML = starts.length+"<small> 次</small>";
+    $("pd-cycleVal").textContent = settings.cycleLen+" 天";
+    $("pd-periodVal").textContent = settings.periodLen+" 天";
+
+    var next = nextPredictedStart();
+    var items = [{d:next, pred:true, meta:"预计 · "+settings.periodLen+" 天"}];
+    starts.slice().reverse().slice(0,3).forEach(function(s,i){
+      var len = lens[starts.length-1-i] || settings.periodLen;
+      items.push({d:s, pred:false, meta:len+" 天"+(gaps.length&&starts.length-1-i>0?" · 周期 "+gaps[starts.length-2-i]+" 天":"")});
+    });
+    $("pd-historyList").innerHTML = items.map(function(it){
+      return '<div class="history-item"><span class="hd'+(it.pred?" pred":"")+'"></span>'+
+        '<span class="range">'+fmt(it.d)+" – "+fmt(addDays(it.d,(it.pred?settings.periodLen:parseInt(it.meta))-1))+"</span>"+
+        '<span class="meta">'+it.meta+"</span></div>";
+    }).join("");
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#periodScreen [data-step]"), function(b){
+    b.addEventListener("click", function(){
+      var parts = b.getAttribute("data-step").split(":");
+      if(parts[0]==="cycle") settings.cycleLen = Math.min(45,Math.max(20,settings.cycleLen+ +parts[1]));
+      else settings.periodLen = Math.min(10,Math.max(2,settings.periodLen+ +parts[1]));
+      renderAll();
+    });
+  });
+
+  /* ---------- 导航与快捷 ---------- */
+  $("pd-prevMonth").addEventListener("click", function(){
+    viewMonth--; if(viewMonth<0){ viewMonth=11; viewYear--; } renderCalendar();
+  });
+  $("pd-nextMonth").addEventListener("click", function(){
+    viewMonth++; if(viewMonth>11){ viewMonth=0; viewYear++; } renderCalendar();
+  });
+  function goToday(scroll){
+    selected = new Date(today);
+    viewYear = today.getFullYear(); viewMonth = today.getMonth();
+    loadDraft(); renderCalendar();
+    if(scroll) showPage("pd-sec-record");
+  }
+  $("pd-goToday").addEventListener("click", function(){
+    goToday(false);
+    showPage("pd-sec-home");
+  });
+  $("pd-quickRecord").addEventListener("click", function(){
+    if(isPeriodDay(today)) showPage("pd-sec-remind");
+    else goToday(true);
+  });
+  $("pd-quickPeriod").addEventListener("click", function(){
+    if(isPeriodDay(today)){ goToday(true); return; }
+    var r = records[key(today)] || blankDraft();
+    r.period = true; if(!r.flow) r.flow = "中等";
+    records[key(today)] = r;
+    goToday(true); renderAll();
+    toast("记好了，今天是经期第 1 天");
+  });
+  $("pd-tileNext").addEventListener("click",function(){showPage("pd-sec-cal");});
+  $("pd-tileOv").addEventListener("click",function(){showPage("pd-sec-cal");});
+  $("pd-tileRemind").addEventListener("click",function(){showPage("pd-sec-remind");});
+  $("pd-tileCycle").addEventListener("click",function(){showPage("pd-sec-stats");});
+  function showPage(id){
+    Array.prototype.forEach.call(document.querySelectorAll("#periodScreen .page"), function(pg){
+      var on = pg.id===id; pg.classList.toggle("active",on); if(on) pg.scrollTop=0;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#periodScreen .bottom-nav a"), function(a){
+      a.classList.toggle("active", a.getAttribute("href")==="#"+id);
+    });
+  }
+  
+  Array.prototype.forEach.call(document.querySelectorAll("#periodScreen .bottom-nav a"), function(a){
+    a.addEventListener("click", function(e){ e.preventDefault(); showPage(a.getAttribute("href").slice(1)); });
+  });
+  /* 左右滑切页 */
+  var touchX=null;
+  document.getElementById("pd-pages").addEventListener("touchstart",function(e){touchX=e.touches[0].clientX;},{passive:true});
+  document.getElementById("pd-pages").addEventListener("touchend",function(e){
+    if(touchX===null) return; var dx=e.changedTouches[0].clientX-touchX; touchX=null;
+    if(Math.abs(dx)<60) return;
+    var ids=["pd-sec-home","pd-sec-cal","pd-sec-record","pd-sec-remind","pd-sec-stats"];
+    var cur=ids.findIndex(function(id){return document.getElementById(id).classList.contains("active");});
+    var nxt=dx<0?Math.min(ids.length-1,cur+1):Math.max(0,cur-1);
+    if(nxt!==cur) showPage(ids[nxt]);
+  },{passive:true});
+
+  function renderAll(){
+    pdSave(); renderHero(); renderCalendar(); renderReminder(); renderStats(); renderRecordHead();
+  }
+
+  function pdNotify(title,bodyText){
+    try{if(typeof inNotice==='function')inNotice({app:'小月历',ic:'☽',name:'小月历',text:bodyText,go:function(){if(typeof setScreen==='function')setScreen('periodScreen')}});}catch(e){}
+    try{if('Notification' in window&&Notification.permission==='granted')new Notification(title,{body:bodyText});}catch(e){}
+  }
+  function pdCheckReminders(){
+    today=startOfDay(new Date());
+    if(!lastStart())return;
+    var now=new Date(), hm=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+    if(hm<(settings.remindTime||'09:00'))return;
+    var next=nextPredictedStart(), jobs=[];
+    if(settings.remindOn&&diffDays(addDays(next,-settings.advance),today)===0)jobs.push(['remind','经期快到了','预计 '+settings.advance+' 天后（'+fmt(next)+'）来经期，记得提前准备。']);
+    if(settings.remindOn&&settings.ovulationOn){var ov=addDays(next,-14);while(ov<today)ov=addDays(ov,settings.cycleLen);if(diffDays(ov,today)===0)jobs.push(['ov','排卵日提醒','今天预计是排卵日。']);}
+    if(settings.remindOn&&settings.endOn&&isPeriodDay(today)){var ls=lastStart();if(ls&&diffDays(addDays(ls,settings.periodLen-1),today)===0)jobs.push(['end','经期结束提醒','预计今天结束，记得记录今天的状态。']);}
+    settings.notified=settings.notified||{};
+    jobs.forEach(function(j){var k=j[0]+':'+key(today);if(!settings.notified[k]){settings.notified[k]=1;pdSave();pdNotify(j[1],j[2]);}});
+  }
+  try{
+    var _bs=bindSwitch;
+    $('pd-remindSwitch').addEventListener('click',function(){if(settings.remindOn&&'Notification' in window&&Notification.permission==='default'){try{Notification.requestPermission()}catch(e){}}setTimeout(pdCheckReminders,300);});
+  }catch(e){}
+  setInterval(pdCheckReminders,60000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){today=startOfDay(new Date());renderAll();pdCheckReminders();}});
+  try{RENDER.periodScreen=function(){today=startOfDay(new Date());loadDraft();renderAll();};}catch(e){}
+  window.__period={records:function(){return records},settings:function(){return settings},check:pdCheckReminders,render:renderAll};
+  setTimeout(pdCheckReminders,2500);
+  loadDraft();
+  renderAll();
+})();
+
+}catch(__e){try{__rep(__e,12120)}catch(_){}}
 try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
-/*SY_MAIN_END_20261222-21*/
+/*SY_MAIN_END_20261222-22*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -21451,7 +22336,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261222-21',SY_SW_VER=40;
+var SY_VERSION='20261222-22',SY_SW_VER=41;
 var checking=false,pendingVer=null,updTimer=null,regRef=null;
 function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
 function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
@@ -26007,7 +26892,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=11) return;
+  if(isApp&&code>=12) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
@@ -26029,7 +26914,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      bar.remove();
    };
   }
-  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v2.0/siyu.apk';
+  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v2.1/siyu.apk';
   /* 立刻先显示（启动画面上也看得到），不等网路；同时绕过快取查最新 version.json，
      若有更新的下载地址就换上，查不到也不影响已显示的横幅。 */
   show(fallback);
@@ -26038,7 +26923,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      if(!v)return;
      var latest=parseInt(v.versionCode||v.code||0,10)||0;
      var url=v.apkUrl||v.url||v.downloadUrl||'';
-     if(latest>10&&/\.apk($|\?)/.test(url)){var a=document.querySelector('#syApkUpdateBar a');if(a)a.href=url;}
+     if(latest>11&&/\.apk($|\?)/.test(url)){var a=document.querySelector('#syApkUpdateBar a');if(a)a.href=url;}
    }).catch(function(){});
   }catch(e){}
  }catch(e){}
