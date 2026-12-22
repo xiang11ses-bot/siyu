@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-4">
+<meta name="sy-version" content="20261223-5">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4422,7 +4422,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261223-4</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261223-5</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -22347,7 +22347,7 @@ try{window.__appReady=1;
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
 try{document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,select,[contenteditable]'))e.preventDefault()})}catch(e){}
-/*SY_MAIN_END_20261223-4*/
+/*SY_MAIN_END_20261223-5*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -22416,7 +22416,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261223-4',SY_SW_VER=49;
+var SY_VERSION='20261223-5',SY_SW_VER=50;
 var checking=false,pendingVer=null,updTimer=null,regRef=null;
 function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
 function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
@@ -26968,7 +26968,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=12) return;
+  if(isApp&&code>=17) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
@@ -26990,7 +26990,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      bar.remove();
    };
   }
-  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v2.5/siyu.apk';
+  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v2.6/siyu.apk';
   /* 立刻先显示（启动画面上也看得到），不等网路；同时绕过快取查最新 version.json，
      若有更新的下载地址就换上，查不到也不影响已显示的横幅。 */
   show(fallback);
@@ -26999,10 +26999,75 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      if(!v)return;
      var latest=parseInt(v.versionCode||v.code||0,10)||0;
      var url=v.apkUrl||v.url||v.downloadUrl||'';
-     if(latest>11&&/\.apk($|\?)/.test(url)){var a=document.querySelector('#syApkUpdateBar a');if(a)a.href=url;}
+     if(latest>16&&/\.apk($|\?)/.test(url)){var a=document.querySelector('#syApkUpdateBar a');if(a)a.href=url;}
    }).catch(function(){});
   }catch(e){}
  }catch(e){}
+})();
+</script>
+
+<style id="tap-reliability-css">
+/* 点击可靠性：提示/已退场通知不拦点击；行内子元素不抢点击；去掉双击缩放等待 */
+.toast{pointer-events:none!important}
+.inn.out,.sy-splash.sy-fade{pointer-events:none!important}
+button,a,[role="button"],.wx-contact-row,.wx-find-row,.wx-me-row,.moru-contact-row,.th-contact-row,.wb-conv-item,.app-icon{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
+.wx-contact-row>*,.wx-find-row>*,.wx-me-row>*,.moru-contact-row>*,.th-contact-row>*,.wb-conv-item>*{pointer-events:none}
+</style>
+<script id="tap-reliability-js">
+/* 点击可靠性层：iOS/安卓 WebView 里 click 偶发丢失（触摸中列表重渲染换掉节点、
+   透明浮层残留、滚动惯性吞 click）时，短按后若原生 click 没来，补发一次；
+   迟到的原生 click 用 capture 挡掉，保证只触发一次。长按/拖动/滚动不补发。 */
+(function(){
+ if(window.__tapFix)return; window.__tapFix=1;
+ var SEL='button,a[href],[role="button"],[data-open],[data-wxtab],.wx-contact-row,.wx-find-row,.wx-me-row,.moru-contact-row,.moru-contact-card,.th-contact-row,.wb-conv-item,.app-icon';
+ var rec=null, suppress=new WeakMap();
+ function cand(t){
+  if(!t||t.nodeType!==1||!t.closest)return null;
+  if(t.closest('input,textarea,select,label,[contenteditable]'))return null;
+  var el=t.closest(SEL); if(!el)return null;
+  if(el.disabled||el.getAttribute('aria-disabled')==='true')return null;
+  if(el.closest('.editing')&&el.classList.contains('app-icon'))return null;
+  if(el.classList.contains('wx-hold-btn')||el.closest('.chat-compose.recording'))return null;
+  return el;
+ }
+ function staleCleanup(t){
+  try{
+   document.querySelectorAll('.inn.out,.sy-splash.sy-fade').forEach(function(e){e.remove()});
+   if(t&&t.classList&&t.classList.contains('mm-more-veil')&&!document.querySelector('.mm-more-menu'))t.remove();
+  }catch(e){}
+ }
+ document.addEventListener('pointerdown',function(e){
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  var veil=(e.target&&e.target.classList&&e.target.classList.contains('mm-more-veil')&&!document.querySelector('.mm-more-menu'))?e.target:null;
+  staleCleanup(null);
+  var el;
+  if(veil){veil.style.pointerEvents='none';el=cand(document.elementFromPoint(e.clientX,e.clientY));}
+  else el=cand(e.target);
+  rec=el?{el:el,veil:veil,x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,clicked:false}:null;
+ },true);
+ document.addEventListener('click',function(e){
+  var el=cand(e.target);
+  if(el&&e.isTrusted){
+   var until=suppress.get(el)||0;
+   if(Date.now()<until){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
+  }
+  if(rec&&el&&(el===rec.el||rec.el.contains(e.target)))rec.clicked=true;
+ },true);
+ document.addEventListener('pointerup',function(e){
+  if(!rec||e.pointerId!==rec.id)return;
+  var r=rec; if(r.veil)r.veil.remove();
+  var dt=Date.now()-r.t;
+  if(r.clicked||dt>400)return;
+  if(Math.hypot(e.clientX-r.x,e.clientY-r.y)>12)return;
+  setTimeout(function(){
+   if(rec===r)rec=null;
+   if(r.clicked||r.el.disabled)return;
+   suppress.set(r.el,Date.now()+800);
+   try{r.el.click()}catch(err){}
+  },140);
+ },true);
+ document.addEventListener('pointercancel',function(){rec=null},true);
 })();
 </script>
 </body>
