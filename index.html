@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261222-1">
+<meta name="sy-version" content="20261222-2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3851,7 +3851,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-1</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261222-2</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -20471,7 +20471,7 @@ try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
-/*SY_MAIN_END_20261222-1*/
+/*SY_MAIN_END_20261222-2*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -20540,7 +20540,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261222-1',SY_SW_VER=20;
+var SY_VERSION='20261222-2',SY_SW_VER=21;
 var checking=false,pendingVer=null,updTimer=null,regRef=null;
 function busy(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;var ids=['messageInput','moruInput','imInput'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim())return true}return false}
 function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').split('|');return p[0]!==v?{count:0,at:0}:{count:Number(p[1]||0),at:Number(p[2]||0)}}catch(e){return{count:0,at:0}}}
@@ -24728,6 +24728,322 @@ function hint(){
  document.body.append(h);
 }
 setTimeout(hint,3500);
+})();
+</script>
+<script id="sy-sync-js">
+/* 私屿账号云端同步：全部数据（夢角/字卡/聊天/设置/表情包/立绘/相册/视频/语音库）
+   按账号存 Supabase sy_sync + sy_sync_chunks（gzip 后分块）。
+   登录后自动下载、改动后防抖自动上传；冲突以最后修改为准，覆盖前先把本机
+   数据备份到 IndexedDB sy_sync_backup（设置里可恢复）。本地数据永不因同步失败被删。
+   不同步：登录凭证、网易云离线音乐缓存/歌单缓存（可重新联网获取）。 */
+(function(){
+'use strict';
+var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
+var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
+var AUTH_KEY='siyu_auth_session_v1',META_KEY='sy_sync_meta_v1';
+var CAP=30*1024*1024,CHUNK=800000,DEBOUNCE=8000;
+var DBS=[{name:'lpc',stores:[{n:'portraits',o:{keyPath:'id'}}]},
+ {name:'lpc_ig_gallery',stores:[{n:'items',o:{keyPath:'id'}},{n:'full',o:{keyPath:'id'}}]},
+ {name:'l_vid',stores:[{n:'v'}]},
+ {name:'sy_voicelib',stores:[{n:'vl',o:{keyPath:'id'}}]}];
+var busy=false,dirty=false,lastSig='',started=false,statusTxt='尚未同步';
+function $(id){return document.getElementById(id)}
+function sess(){try{return JSON.parse(localStorage.getItem(AUTH_KEY)||'null')}catch(e){return null}}
+function meta(){try{return JSON.parse(localStorage.getItem(META_KEY)||'{}')}catch(e){return{}}}
+function setMeta(m){try{localStorage.setItem(META_KEY,JSON.stringify(m))}catch(e){}}
+function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
+function secret(k){return /cookie|token|secret|api[_-]?key|passw/i.test(k)}
+function say(t){statusTxt=t;var el=$('sySyncStatus');if(el)el.textContent=t}
+function fmtTime(ts){if(!ts)return'从未';var d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+/* ---------- 本机数据打包/还原 ---------- */
+function collectStorage(){
+ var out={},LSX=window.LSX;if(!LSX)return out;
+ for(var i=0;i<LSX.length;i++){var k=LSX.key(i);
+  if(k&&(k.indexOf('l_')===0||k.indexOf('sy-vl-')===0)&&!secret(k))out[k]=LSX.getItem(k)}
+ return out;
+}
+function openDB(name,stores){return new Promise(function(res,rej){
+ var r=indexedDB.open(name,1);
+ r.onupgradeneeded=function(){stores.forEach(function(s){if(!r.result.objectStoreNames.contains(s.n))r.result.createObjectStore(s.n,s.o)})};
+ r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)};r.onblocked=function(){rej(new Error('数据库被占用'))};
+})}
+function blobToDataURL(b){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(r.error)};r.readAsDataURL(b)})}
+function dataURLToBlob(d){var m=/^data:([^;,]*)(;base64)?,([\s\S]*)$/.exec(String(d));if(!m)throw new Error('媒体数据格式异常');
+ var bin=m[2]?atob(m[3]):decodeURIComponent(m[3]),u=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:m[1]||'application/octet-stream'})}
+function abToB64(ab){var u=new Uint8Array(ab),bin='',CH=0x8000;
+ for(var i=0;i<u.length;i+=CH)bin+=String.fromCharCode.apply(null,u.subarray(i,i+CH));return btoa(bin)}
+function b64ToAB(b64){var bin=atob(b64),u=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}
+async function packVal(v){
+ if(v instanceof Blob)return{__syBlob:await blobToDataURL(v)};
+ if(v instanceof ArrayBuffer)return{__syAB:abToB64(v)};
+ if(Array.isArray(v)){var a=[];for(var i=0;i<v.length;i++)a.push(await packVal(v[i]));return a}
+ if(v&&typeof v==='object'){var o={};for(var k in v)o[k]=await packVal(v[k]);return o}
+ return v;
+}
+function unpackVal(v){
+ if(v&&typeof v==='object'){
+  if(v.__syBlob)return dataURLToBlob(v.__syBlob);
+  if(v.__syAB)return b64ToAB(v.__syAB);
+  if(Array.isArray(v))return v.map(unpackVal);
+  var o={};for(var k in v)o[k]=unpackVal(v[k]);return o;
+ }
+ return v;
+}
+async function dumpDB(spec){
+ var db=await openDB(spec.name,spec.stores),out={};
+ try{
+  for(var si=0;si<spec.stores.length;si++){var sn=spec.stores[si].n;
+   var recs=await new Promise(function(res,rej){
+    var t=db.transaction(sn),st=t.objectStore(sn),kk=st.getAllKeys(),vv=st.getAll();
+    t.oncomplete=function(){res(kk.result.map(function(k,i){return{k:k,v:vv.result[i]}}))};
+    t.onerror=function(){rej(t.error)};t.onabort=function(){rej(t.error||new Error('读取失败'))};
+   });
+   out[sn]=[];
+   for(var i=0;i<recs.length;i++)out[sn].push({k:recs[i].k,v:await packVal(recs[i].v)});
+  }
+ }finally{db.close()}
+ return out;
+}
+async function replaceDB(spec,data){
+ var db=await openDB(spec.name,spec.stores);
+ try{
+  await new Promise(function(res,rej){
+   var names=spec.stores.map(function(s){return s.n});
+   var t=db.transaction(names,'readwrite');
+   names.forEach(function(sn){var st=t.objectStore(sn);st.clear();
+    ((data&&data[sn])||[]).forEach(function(r){var v=unpackVal(r.v);
+     if(spec.stores.filter(function(s){return s.n===sn})[0].o)st.put(v);else st.put(v,r.k);});});
+   t.oncomplete=res;t.onerror=function(){};t.onabort=function(){rej(t.error||new Error('写入失败（可能存储空间不足）'))};
+  });
+ }finally{db.close()}
+}
+async function collectAll(){
+ var payload={format:'Siyu-Cloud-Sync',version:1,createdAt:new Date().toISOString(),
+  storage:collectStorage(),idb:{}};
+ for(var i=0;i<DBS.length;i++)payload.idb[DBS[i].name]=await dumpDB(DBS[i]);
+ return payload;
+}
+async function applyAll(payload){
+ if(!payload||payload.format!=='Siyu-Cloud-Sync'||!payload.storage)throw new Error('云端数据格式异常');
+ var LSX=window.LSX,old=collectStorage();
+ for(var k in old)LSX.removeItem(k);
+ for(var k2 in payload.storage){if(!secret(k2))LSX.setItem(k2,payload.storage[k2])}
+ if(LSX.flush)await LSX.flush();
+ for(var i=0;i<DBS.length;i++)await replaceDB(DBS[i],(payload.idb||{})[DBS[i].name]||{});
+}
+/* 覆盖前备份：存一份本机快照，设置里可一键恢复 */
+async function savePreBackup(){
+ try{
+  var payload=await collectAll();
+  var db=await openDB('sy_sync_backup',[{n:'snap'}]);
+  await new Promise(function(res,rej){var t=db.transaction('snap','readwrite');
+   t.objectStore('snap').put({at:Date.now(),payload:payload},'pre');
+   t.oncomplete=res;t.onabort=function(){rej(t.error)}});
+  db.close();
+ }catch(e){/* 备份失败不阻断同步，但要在状态里说明 */say('覆盖前备份失败（'+((e&&e.message)||e)+'），已继续同步')}
+}
+async function restorePreBackup(){
+ var db=await openDB('sy_sync_backup',[{n:'snap'}]);
+ var rec=await new Promise(function(res,rej){var q=db.transaction('snap').objectStore('snap').get('pre');
+  q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}});
+ db.close();
+ if(!rec)throw new Error('没有可恢复的覆盖前备份');
+ await applyAll(rec.payload);
+ var m=meta();m.dirtyAt=Date.now();m.lastHash='';setMeta(m);
+}
+/* ---------- 压缩 ---------- */
+async function gzipB64(str){
+ if(typeof CompressionStream==='undefined')return{enc:'plain',data:str};
+ var cs=new CompressionStream('gzip');
+ var buf=await new Response(new Blob([str]).stream().pipeThrough(cs)).arrayBuffer();
+ return{enc:'gzip',data:abToB64(buf)};
+}
+async function gunzipB64(enc,data){
+ if(enc!=='gzip')return data;
+ var ds=new DecompressionStream('gzip');
+ return await new Response(new Blob([b64ToAB(data)]).stream().pipeThrough(ds)).text();
+}
+/* ---------- Supabase ---------- */
+async function req(path,opts){
+ opts=opts||{};
+ var s=sess();if(!s||!s.access_token)throw new Error('未登录');
+ var headers={'apikey':SB_KEY,'Content-Type':'application/json','Authorization':'Bearer '+s.access_token};
+ if(opts.prefer)headers['Prefer']=opts.prefer;
+ var r=await fetch(SB_URL+path,{method:opts.method||'GET',headers:headers,
+  body:opts.body?JSON.stringify(opts.body):undefined});
+ var t=await r.text(),j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(r.status===401&&!opts.retried){
+  var ok=await refresh(s);
+  if(ok)return req(path,Object.assign({},opts,{retried:true}));
+ }
+ return{status:r.status,json:j};
+}
+async function refresh(s){
+ try{
+  var r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',
+   headers:{'apikey':SB_KEY,'Content-Type':'application/json'},
+   body:JSON.stringify({refresh_token:s.refresh_token})});
+  var j=await r.json().catch(function(){return null});
+  if(r.status===200&&j&&j.access_token){
+   s.access_token=j.access_token;s.refresh_token=j.refresh_token||s.refresh_token;
+   s.expires_at=Math.floor(Date.now()/1000)+(j.expires_in||3600);
+   localStorage.setItem(AUTH_KEY,JSON.stringify(s));return true;
+  }
+ }catch(e){}
+ return false;
+}
+function tableMissing(r){return r.status===404||(r.json&&/sy_sync|relation|does not exist|schema cache/i.test(JSON.stringify(r.json)))}
+async function fetchRemoteMeta(uid){
+ var r=await req('/rest/v1/sy_sync?select=updated_at,version,hash,enc,chunks,size&user_id=eq.'+encodeURIComponent(uid));
+ if(tableMissing(r))throw new Error('云端同步还没开通（站长还没建表），本地数据不受影响');
+ if(r.status!==200)throw new Error('读取云端失败（HTTP '+r.status+'）');
+ return Array.isArray(r.json)&&r.json.length?r.json[0]:null;
+}
+async function download(uid,remote){
+ var parts=[];
+ for(var i=0;i<remote.chunks;i++){
+  say('正在下载云端数据 '+(i+1)+'/'+remote.chunks+'…');
+  var r=await req('/rest/v1/sy_sync_chunks?select=data&user_id=eq.'+encodeURIComponent(uid)+'&idx=eq.'+i);
+  if(r.status!==200||!r.json||!r.json.length)throw new Error('云端数据不完整（缺第 '+(i+1)+' 块），本地数据未改动');
+  parts.push(r.json[0].data);
+ }
+ var str=await gunzipB64(remote.enc,parts.join(''));
+ var payload=JSON.parse(str);
+ await savePreBackup();
+ await applyAll(payload);
+ var m=meta();m.user_id=uid;m.lastSyncedAt=Date.parse(remote.updated_at)||Date.now();
+ m.lastHash=remote.hash;m.dirtyAt=0;setMeta(m);
+ say('已同步云端数据，页面即将重新载入…');
+ setTimeout(function(){location.reload()},800);
+}
+async function upload(uid){
+ say('正在整理全部数据…');
+ var payload=await collectAll();
+ var str=JSON.stringify(payload),hash=fnv(str);
+ var packed=await gzipB64(str);
+ if(packed.data.length>CAP)throw new Error('数据太大了（约 '+Math.round(packed.data.length/1024/1024)+'MB，上限 30MB），云端同步已暂停，本地数据不受影响。可以先删一些大视频/语音再试');
+ var chunks=[];for(var i=0;i<packed.data.length;i+=CHUNK)chunks.push(packed.data.slice(i,i+CHUNK));
+ var now=new Date().toISOString();
+ for(var c=0;c<chunks.length;c++){
+  say('正在上传 '+(c+1)+'/'+chunks.length+'…');
+  var r=await req('/rest/v1/sy_sync_chunks',{method:'POST',prefer:'resolution=merge-duplicates',
+   body:{user_id:uid,idx:c,data:chunks[c]}});
+  if(tableMissing(r))throw new Error('云端同步还没开通（站长还没建表），本地数据不受影响');
+  if(r.status>=300)throw new Error('上传失败（HTTP '+r.status+'），本地数据不受影响，联网后会自动重试');
+ }
+ /* 清掉旧的多余块 */
+ await req('/rest/v1/sy_sync_chunks?user_id=eq.'+encodeURIComponent(uid)+'&idx=gte.'+chunks.length,{method:'DELETE'}).catch(function(){});
+ var r2=await req('/rest/v1/sy_sync',{method:'POST',prefer:'resolution=merge-duplicates',
+  body:{user_id:uid,payload:null,updated_at:now,version:1,hash:hash,enc:packed.enc,chunks:chunks.length,size:packed.data.length}});
+ if(r2.status>=300)throw new Error('上传失败（HTTP '+r2.status+'），本地数据不受影响');
+ var m=meta();m.user_id=uid;m.lastSyncedAt=Date.parse(now);m.lastHash=hash;m.dirtyAt=0;setMeta(m);
+ dirty=false;lastSig=await signature();
+ say('已同步 · '+fmtTime(m.lastSyncedAt)+'（约 '+Math.max(1,Math.round(packed.data.length/1024))+'KB）');
+}
+/* 轻量变化签名：storage 内容哈希 + 各库记录数 */
+async function signature(){
+ var st=collectStorage(),keys=Object.keys(st).sort(),acc='';
+ for(var i=0;i<keys.length;i++)acc+=keys[i]+'='+fnv(String(st[keys[i]]))+';';
+ for(var d=0;d<DBS.length;d++){
+  try{var db=await openDB(DBS[d].name,DBS[d].stores);
+   for(var si=0;si<DBS[d].stores.length;si++){var sn=DBS[d].stores[si].n;
+    var ks=await new Promise(function(res){var q=db.transaction(sn).objectStore(sn).getAllKeys();
+     q.onsuccess=function(){res(q.result)};q.onerror=function(){res([])}});
+    acc+=DBS[d].name+'/'+sn+':'+ks.length+':'+fnv(ks.join(','))+';';
+   }
+   db.close();
+  }catch(e){}
+ }
+ return fnv(acc);
+}
+function localHasData(){
+ var st=collectStorage();
+ try{var chars=JSON.parse(st['l_characters_v1']||st['characters_v1']||'[]');
+  if(Array.isArray(chars)&&chars.length)return true}catch(e){}
+ return Object.keys(st).length>8;
+}
+async function syncNow(manual){
+ if(busy)return;var s=sess();
+ if(!s||!s.user_id){say('登录后自动同步');return}
+ if(!navigator.onLine){dirty=true;var m0=meta();m0.dirtyAt=m0.dirtyAt||Date.now();setMeta(m0);
+  say('当前离线，联网后自动同步');return}
+ busy=true;
+ try{
+  var remote=await fetchRemoteMeta(s.user_id);
+  var m=meta();
+  if(m.user_id&&m.user_id!==s.user_id){m={user_id:s.user_id};setMeta(m)}
+  if(!remote){await upload(s.user_id);return}
+  var remoteAt=Date.parse(remote.updated_at)||0;
+  var sig=await signature();
+  var localChanged=dirty||(m.lastHash&&sig!==lastSig&&lastSig!=='')||!!m.dirtyAt;
+  if(!localHasData()&&remoteAt>(m.lastSyncedAt||0)){await download(s.user_id,remote);return}
+  if(remoteAt>(m.lastSyncedAt||0)+1000){
+   /* 云端比上次同步新：若本机也改过，以最后修改时间为准 */
+   var localAt=m.dirtyAt||0;
+   if(localChanged&&localAt>remoteAt){await upload(s.user_id);return}
+   await download(s.user_id,remote);return;
+  }
+  if(localChanged||manual&&remote.hash!==undefined){
+   /* 手动同步时也核对内容哈希，避免无谓上传 */
+   if(!localChanged&&manual){say('已是最新 · '+fmtTime(m.lastSyncedAt));return}
+   await upload(s.user_id);return;
+  }
+  say('已同步 · '+fmtTime(m.lastSyncedAt||remoteAt));
+ }catch(e){
+  dirty=true;
+  say('同步没成功：'+((e&&e.message)||e));
+ }finally{busy=false}
+}
+var debounceTimer=null;
+function markDirty(){
+ dirty=true;var m=meta();if(!m.dirtyAt){m.dirtyAt=Date.now();setMeta(m)}
+ clearTimeout(debounceTimer);
+ debounceTimer=setTimeout(function(){syncNow(false)},DEBOUNCE);
+}
+function mountUI(){
+ var sec=$('sec-data');if(!sec||$('sySyncCard'))return;
+ var card=document.createElement('div');card.className='settings-card';card.id='sySyncCard';
+ card.style.marginTop='12px';
+ card.innerHTML='<h3>账号云端同步</h3><p>夢角、字卡、聊天、设置、表情包和语音库会跟着你的账号同步，换手机或打开安卓版登录同一个账号就能接着用。改动后自动上传，冲突时以最后修改的为准，覆盖前会自动备份本机数据。</p>'+
+  '<div id="sySyncStatus" class="subnote" style="margin:8px 0">'+statusTxt+'</div>'+
+  '<div class="backup-actions"><button class="pri" id="sySyncNow" type="button">立即同步</button>'+
+  '<button id="sySyncRestore" type="button">恢复覆盖前备份</button></div>';
+ sec.appendChild(card);
+ $('sySyncNow').onclick=function(){syncNow(true)};
+ $('sySyncRestore').onclick=async function(){
+  if(!confirm('恢复到上次被云端覆盖之前的本机数据？恢复后会重新上传为最新版本。'))return;
+  try{say('正在恢复…');await restorePreBackup();say('已恢复，页面即将重新载入…');
+   setTimeout(function(){location.reload()},800)}
+  catch(e){say('恢复失败：'+((e&&e.message)||e))}
+ };
+}
+async function start(){
+ if(started)return;started=true;
+ mountUI();setInterval(mountUI,2000);
+ var wait=setInterval(async function(){
+  if(!window.__appReady||!window.LSX)return;
+  clearInterval(wait);
+  lastSig=await signature().catch(function(){return''});
+  var m=meta();if(m.dirtyAt)dirty=true;
+  if(window.__syGatePassed)syncNow(false);
+  /* 变化侦测：签名变了就防抖上传 */
+  setInterval(async function(){
+   if(busy||!window.__syGatePassed)return;
+   var sig=await signature().catch(function(){return lastSig});
+   if(sig!==lastSig){lastSig=sig;markDirty()}
+  },20000);
+  document.addEventListener('visibilitychange',function(){
+   if(document.visibilityState==='hidden'&&dirty)syncNow(false);
+   if(document.visibilityState==='visible'&&window.__syGatePassed)syncNow(false);
+  });
+  window.addEventListener('online',function(){if(dirty)syncNow(false)});
+ },500);
+}
+window.__sySync={syncNow:syncNow,collectAll:collectAll,applyAll:applyAll,signature:signature,
+ _setDirty:function(v){dirty=!!v},_status:function(){return statusTxt}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
 </body>
