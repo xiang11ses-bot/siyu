@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>私屿安卓版更新</title><style>body{font-family:sans-serif;background:#f6f7f9;color:#333;text-align:center;padding:48px 20px}button{background:#333;color:#fff;border:0;border-radius:24px;padding:14px 34px;font-size:16px}p{color:#888;font-size:14px;line-height:1.7}</style></head>
 <body><h2>私屿安卓版</h2><p id="msg">正在准备最新版安装包…</p><button id="btn" style="display:none">下载并安装更新</button>
-<p>覆盖安装即可，数据不会丢。<br>安装时提示未知来源，允许即可。</p>
+<p>覆盖安装即可，数据不会丢。<br>安装时提示未知来源，允许即可。</p><p><button id="copy" style="background:#fff;color:#333;border:1px solid #ccc">复制下载链接</button></p><p>如果在应用内点下载没反应，复制链接到浏览器打开再下载。</p>
 <script>
 var blobUrl=null;
 fetch('https://xiang11ses-bot.github.io/siyu/app/siyu.apk.b64?t='+Date.now()).then(function(r){return r.text()}).then(function(t){
@@ -12,4 +12,5 @@ fetch('https://xiang11ses-bot.github.io/siyu/app/siyu.apk.b64?t='+Date.now()).th
  var b=document.getElementById('btn');b.style.display='inline-block';
  b.onclick=function(){var a=document.createElement('a');a.href=blobUrl;a.download='siyu.apk';document.body.appendChild(a);a.click();a.remove();};
 }).catch(function(){document.getElementById('msg').textContent='下载失败，请检查网络后刷新重试';});
+document.getElementById("copy").onclick=function(){var u="https://xiang11ses-bot.github.io/siyu/app/download.html";if(navigator.clipboard)navigator.clipboard.writeText(u);this.textContent="已复制，去浏览器打开";};
 </script></body></html>
