@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-50">
+<meta name="sy-version" content="20261223-51">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5848,13 +5848,25 @@ if(IG&&IG.chats)Object.keys(IG.chats).forEach(k=>rdAll(()=>IG.chats[k],v=>v.m,sa
 
 function scrollElToBottom(el){
 if(!el)return;
-el.scrollTop=el.scrollHeight;
-requestAnimationFrame(()=>{
-el.scrollTop=el.scrollHeight;
-setTimeout(()=>{el.scrollTop=el.scrollHeight},60);
-});
+const tok=(el.__pinTok=(el.__pinTok||0)+1);
+const pin=()=>{if(el.__pinTok===tok)el.scrollTop=el.scrollHeight};
+pin();requestAnimationFrame(pin);
+[80,200,420].forEach(t=>setTimeout(pin,t));
+if(!el.__pinCancelBound){el.__pinCancelBound=1;
+const cancel=()=>{el.__pinTok=(el.__pinTok||0)+1};
+el.addEventListener('touchstart',cancel,{passive:true});
+el.addEventListener('wheel',cancel,{passive:true});}
 }
 
+function winSlice(arr,key,container,rerender){
+const n=window[key]||80;const st=Math.max(0,arr.length-n);
+if(st>0){const more=mel('button','empty-tip','查看更早的消息（还有 '+st+' 条）');
+more.style.cssText='display:block;margin:8px auto;border:0;background:none;cursor:pointer';
+more.onclick=()=>{const h0=container.scrollHeight,top0=container.scrollTop;window[key]=n+80;window.__winNoScroll=key;rerender();container.scrollTop=top0+(container.scrollHeight-h0)};
+container.append(more);}
+return arr.slice(st);
+}
+function winScroll(key,el){if(window.__winNoScroll===key){window.__winNoScroll=null;return}scrollElToBottom(el)}
 function toast(text){
 const el=$('toast');
 if(!el)return;
@@ -7963,10 +7975,10 @@ body.append(mel('div','cgh','📍 '+(x.nm||'查岗')+' · 查岗回传'),mel('di
 body=document.createElement('div');body.className='chat-img chat-vid';
 if(x.poster){const pi=document.createElement('img');pi.src=x.poster;body.append(pi)}else{body.classList.add('np')}
 body.append(mel('span','pl','▶'));body.onclick=()=>chatVidPlay(x.vid);
-}else if(x.k==='v'){body=voiceBubble(x,'chat-bubble');if(x.q){const q=document.createElement('div');q.className='chat-quote';q.textContent=(x.q.w==='me'?'我':'梦角')+'：'+x.q.t;body.append(q);qBind(q,x.q,LOG,v=>v.m,preview,id=>document.querySelector('#messages .chat-message[data-id="'+id+'"]'))}}else if(x.k==='img'){body=document.createElement('div');body.className='chat-img';const gi=document.createElement('img');gi.src=x.src;gi.onclick=()=>chatImgView(x.src);body.append(gi)}else if(x.k==='s'){
+}else if(x.k==='v'){body=voiceBubble(x,'chat-bubble');if(x.q){const q=document.createElement('div');q.className='chat-quote';q.textContent=(x.q.w==='me'?'我':'梦角')+'：'+x.q.t;body.append(q);qBind(q,x.q,LOG,v=>v.m,preview,id=>document.querySelector('#messages .chat-message[data-id="'+id+'"]'))}}else if(x.k==='img'){body=document.createElement('div');body.className='chat-img';const gi=document.createElement('img');gi.loading='lazy';gi.decoding='async';gi.src=x.src;gi.onclick=()=>chatImgView(x.src);body.append(gi)}else if(x.k==='s'){
 const st=stickerById(x.sid);
 body=document.createElement('div');
-if(st){body.className='chat-sticker';const im=document.createElement('img');im.src=st.src;body.append(im)}
+if(st){body.className='chat-sticker';const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.src=st.src;body.append(im)}
 else{body.className='chat-sticker gone';body.textContent='[表情包已删除]'}
 }else{
 body=document.createElement('div');body.className='chat-bubble';
@@ -8016,10 +8028,11 @@ if(activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite(
 return x;
 }
 if(x.m&&x.k!=='sys')x.rd=0;else if(!x.m&&x.k!=='sys')rdAll(()=>LOG,v=>v.m,saveLog);
-LOG.push(x);saveLog();
+LOG.push(x);
 if(x.rd===0){const _cid=cid,_id=x.id;setTimeout(()=>{const a=loadLog(_cid);const i=a.findIndex(v=>v&&v.id===_id);if(i>=0)rdMark(a,v=>v.m,i,()=>lsSet(wxLogKey(_cid),JSON.stringify(a)));},rdDelayMs());}
 $('messages').append(renderMsg(x,true));
 scrollElToBottom($('chatBody'));
+clearTimeout(window.__wxSaveT);window.__wxSaveT=setTimeout(saveLog,0);
 if(!x.m&&x.k!=='sys'){
 if(activeScreen!=='chatScreen'||document.hidden){
 unreadAdd(wxUnreadKey(cid));badges();
@@ -8046,7 +8059,7 @@ more.after(frag);window.__wxWinStart=st;
 if(st<=0)more.remove();else more.textContent='查看更早的消息（还有 '+st+' 条）';
 body.scrollTop+=body.scrollHeight-h0;};
 $('messages').append(more);}
-LOG.slice(__wxStart).forEach(x=>$('messages').append(renderMsg(x,false)));
+const __frag=document.createDocumentFragment();LOG.slice(__wxStart).forEach(x=>__frag.append(renderMsg(x,false)));$('messages').append(__frag);
 scrollElToBottom($('chatBody'));
 if(activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite();
 }
@@ -15347,7 +15360,7 @@ const av=mel('img');av.src=m.from==='me'?wbAv('me'):partnerAv;
 let body;
 if(m.k==='s'){
 const st=stickerById(m.sid);
-if(st){body=mel('img','im-sticker');body.src=st.src}else body=mel('div','im-sticker-gone','[表情包已删除]');
+if(st){body=mel('img','im-sticker');body.loading='lazy';body.decoding='async';body.src=st.src}else body=mel('div','im-sticker-gone','[表情包已删除]');
 if(m.q){
 const sw=mel('div','dm-stkcol'+(m.from==='me'?' me':''));
 const qe=mel('div','im-quote q-stk',(m.q.w==='me'?userName():m.q.w===contactId?partnerName:wbName(m.q.w))+'：'+m.q.t);
@@ -15374,7 +15387,7 @@ const sh=mel('div','sticker-head');sh.append(mel('span','','表情包'),btn('收
 const gr=mel('div','sticker-grid');
 const l=getStickers();
 if(!l.length)gr.append(mel('div','empty-tip','还没有表情包，请在微信「我 → 表情」导入'));
-l.forEach(x=>{const d=mel('div','st');const im=mel('img');im.src=x.src;d.append(im);d.onclick=()=>{
+l.forEach(x=>{const d=mel('div','st');const im=mel('img');im.loading='lazy';im.decoding='async';im.src=x.src;d.append(im);d.onclick=()=>{
 thread.push({id:uid(),from:'me',k:'s',sid:x.id,t:'',q:wbDmQuote,rd:0,ts:Date.now()});
 wbDmQuote=null;saveWbDms();renderWeibo();wbDmReply(thread,contactId);
 };gr.append(d)});
@@ -17220,7 +17233,7 @@ r.dataset.id=x.id;syRefBadge(r,x);
 if(x.k==='s'){
 const st=stickerById(x.sid);
 let sb;
-if(st){sb=mel('img','im-sticker');sb.src=st.src}else{sb=mel('div','im-sticker-gone','[表情包已删除]')}
+if(st){sb=mel('img','im-sticker');sb.loading='lazy';sb.decoding='async';sb.src=st.src}else{sb=mel('div','im-sticker-gone','[表情包已删除]')}
 if(x.q){
 const sc=mel('div','im-stkcol'+(x.m?' mine':''));
 const q=mel('div','im-quote q-stk',(x.q.w==='me'?'我':imName())+'：'+x.q.t);
@@ -17908,7 +17921,7 @@ tx.append(mel('div','pp-t1','图片'),mel('div','pp-t2','你发的图片 · '+pp
 }else if(f.k==='s'){
 const st=stickerById(f.sid);
 th=mel('div','pp-th big stk');
-if(st){const im=document.createElement('img');im.src=st.src;th.append(im)}else th.textContent='✕';
+if(st){const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.src=st.src;th.append(im)}else th.textContent='✕';
 tx.append(mel('div','pp-t1',st?'表情包':'表情包（已删除）'),mel('div','pp-t2','你发的表情包 · '+ppTime(f.ts)));
 }else{
 th=mel('div','pp-th','♡');
@@ -19486,7 +19499,7 @@ function renderIgStk(){
 const g=$('igStkGrid');g.replaceChildren();
 const l=getStickers();
 if(!l.length){g.append(mel('div','empty-tip','还没有表情包，请在微信「我 → 表情」导入'));return}
-l.forEach(x=>{const d=mel('div','st');const im=mel('img');im.src=x.src;d.append(im);d.onclick=()=>{igSend(x.id)};g.append(d)});
+l.forEach(x=>{const d=mel('div','st');const im=mel('img');im.loading='lazy';im.decoding='async';im.src=x.src;d.append(im);d.onclick=()=>{igSend(x.id)};g.append(d)});
 }
 window.__s=10531;const IG_RX_DEF=['💖','🤍','🫶','💕','🥹','😋'];
 function closeIgMenu(){const o=$('igMo');if(o)o.remove()}
@@ -19579,7 +19592,7 @@ const bd=$('igCBody');bd.replaceChildren();
 const bg=pcGet('l_ig_bg',(igChar()||{}).id);bd.style.backgroundImage=bg?'url("'+bg+'")':'';
 const _ik=igCharKey(),_thread=igThread(_ik);
 let last=0;
-_thread.forEach((x,ix)=>{
+winSlice(_thread,'__winIg',bd,renderIgChat).forEach((x,ix)=>{
 if(x.ts-last>600000)bd.append(mel('div','im-time',fmtTime(x.ts)));
 last=x.ts;
 if(x.k==='sys'){const _sd=mel('div','chat-sys',x.t);_sd.dataset.id=x.id;bd.append(_sd);return}
@@ -19595,7 +19608,7 @@ w.append(qb);
 }
 if(x.k==='s'){
 const st=stickerById(x.sid);
-if(st){const im=mel('img','im-sticker');im.src=st.src;w.append(im)}else w.append(mel('div','im-sticker-gone','[表情包已删除]'));
+if(st){const im=mel('img','im-sticker');im.loading='lazy';im.decoding='async';im.src=st.src;w.append(im)}else w.append(mel('div','im-sticker-gone','[表情包已删除]'));
 if(x.q){const qe=mel('div','im-quote q-stk',(x.q.w==='me'?userName():igName(_ik))+'：'+x.q.t);w.append(qe);if(!x.nr)qBind(qe,x.q,_thread,v=>v.m,v=>v.k==='s'?'[表情包]':String(v.t||'[限时动态]').slice(0,40),id=>$('igCBody').querySelector('.ig-row[data-id="'+id+'"]'))}
 }else if(x.k==='v'){
 w.append(voiceBubble(x,'ig-b'));
@@ -19604,7 +19617,7 @@ const c=mel('div','ig-scard');c.style.background=x.bg&&x.bg!=='#ffffff'?x.bg:'#2
 if(x.img){const im=mel('img');im.src=x.img;im.style.cssText='width:100%;display:block';c.append(im)}else c.append(mel('div','',x.t));
 w.append(c);
 }else if(x.k==='img'){
-const im=mel('img','ig-img');im.src=x.src;w.append(im);
+const im=mel('img','ig-img');im.loading='lazy';im.decoding='async';im.src=x.src;w.append(im);
 }else{
 const b=mel('div','ig-b',x.t);
 
@@ -19617,7 +19630,7 @@ const av=mel('img','ig-cav');av.src=igAv(_ik);r.append(av);
 r.append(w);if(x.m&&!x.refused)r.append(rdTag(x));bd.append(r);
 });
 renderIgPin();
-scrollElToBottom(bd);
+winScroll('__winIg',bd);
 }
 function igMaybeReact(id,key){
 const pool=igEmojis();
@@ -20778,7 +20791,7 @@ const sub=$('moruSub');if(sub&&!moruTimers[MORU_CHAR]&&!moruBusyChars.has(MORU_C
 b.replaceChildren();
 if(!ch){b.append(mel('div','empty-tip','还没有梦角：先去「梦角管理」新增一位吧。'));return}
 let prevDay='',prevM=null,prevTs=0;
-MORU.forEach(x=>{
+winSlice(MORU,'__winMoru',b,renderMoru).forEach(x=>{
 const d=dayStr(x.ts||Date.now());
 if(d!==prevDay){prevDay=d;b.append(mel('div','moru-day',d));prevM=null}
 if(x.k==='sys'){
@@ -20810,7 +20823,7 @@ r.dataset.id=x.id;syRefBadge(r,x);
 const col=mel('div','moru-col');
 if(x.k==='s'){
 const st=stickerById(x.sid);
-if(st){const im=mel('img','moru-sticker');im.src=st.src;col.append(im)}
+if(st){const im=mel('img','moru-sticker');im.loading='lazy';im.decoding='async';im.src=st.src;col.append(im)}
 else col.append(mel('div','moru-sticker-gone','[表情包已删除]'));
 }else if(x.k==='tf'||x.k==='tfr'||x.k==='rp'){
 const wrap=mel('div','moru-b moru-money-b');
@@ -20836,7 +20849,7 @@ b.append(r);
 }
 prevM=x.m;prevTs=x.ts;
 });
-scrollElToBottom(b);
+winScroll('__winMoru',b);
 }
 try{RENDER.moruChatScreen=renderMoru}catch(__e){__rep(__e,12101)}
 
@@ -22464,21 +22477,21 @@ cxApplyCss(CX_CHAR);
 b.replaceChildren();
 if(!ch){b.append(mel('div','empty-tip','还没有梦角。'));return}
 let prevDay='';
-CX.forEach(x=>{
+winSlice(CX,'__winCx',b,renderCx).forEach(x=>{
 const d=dayStr(x.ts||Date.now());if(d!==prevDay){prevDay=d;b.append(mel('div','cx-day',d))}
 if(x.k==='sys'){const s=mel('div','chat-sys',x.t);s.dataset.id=x.id;b.append(s);return}
 const r=mel('div','cx-row'+(x.m?' mine':''));r.dataset.id=x.id;syRefBadge(r,x);
 const av=mel('img','cx-av'+cxFrameCls(cfg.frame));av.style.cssText='width:36px;height:36px';setImg(av,x.m?(ls('l_moru_me')||meAv()):cAvatar(ch));
 const col=mel('div','cx-col');
 if(x.q)col.append(mel('div','cx-quote',(x.q.w==='me'?'你：':ch.name+'：')+x.q.t));
-if(x.k==='s'){const st=stickerById(x.sid);if(st){const im=mel('img','cx-sticker');im.src=st.src;col.append(im)}else col.append(mel('div','cx-bubble','[表情包已删除]'))}
-else if(x.k==='img'&&x.src){const im=mel('img','cx-photo');im.src=x.src;col.append(im)}
+if(x.k==='s'){const st=stickerById(x.sid);if(st){const im=mel('img','cx-sticker');im.loading='lazy';im.decoding='async';im.src=st.src;col.append(im)}else col.append(mel('div','cx-bubble','[表情包已删除]'))}
+else if(x.k==='img'&&x.src){const im=mel('img','cx-photo');im.loading='lazy';im.decoding='async';im.src=x.src;col.append(im)}
 else if(x.k==='v'){col.append(voiceBubble(x,'cx-bubble'))}
 else col.append(mel('div','cx-bubble',x.t||''));
 col.append(mel('div','cx-time',fmtClockOnly(x.ts||Date.now())));
 r.append(av,col);b.append(r);
 });
-scrollElToBottom(b);
+winScroll('__winCx',b);
 }
 try{RENDER.chuanxunChatScreen=renderCx}catch(__e){__rep(__e,12111)}
 function addCxMsg(m,text,extra={}){
@@ -22581,7 +22594,7 @@ $('cxPhotoFile').onchange=e=>{const f=e.target.files[0];if(!f||!CX_CHAR)return;r
 $('cxPlusSticker').onclick=()=>{
 const st=getStickers();if(!st.length)return toast('还没有表情包，先去设置导入');
 showModal(c=>{c.append(mel('h3','','选择表情包'));const g=mel('div','sticker-grid');
-st.forEach(x=>{const im=mel('img');im.src=x.src;im.onclick=()=>{addCxMsg(1,'',{k:'s',sid:x.id});cxScheduleReply(CX_CHAR)};g.append(im)});
+st.forEach(x=>{const im=mel('img');im.loading='lazy';im.decoding='async';im.src=x.src;im.onclick=()=>{addCxMsg(1,'',{k:'s',sid:x.id});cxScheduleReply(CX_CHAR)};g.append(im)});
 c.append(g);const r=mel('div','row');r.append(btn('取消',closeModal));c.append(r)});
 };
 $('cxPlusHeart').onclick=()=>{addCxMsg(1,'♡');$('cxPlusPanel').classList.remove('show');cxScheduleReply(CX_CHAR)};
@@ -24075,7 +24088,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-50*/
+/*SY_MAIN_END_20261223-51*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24146,7 +24159,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-50',SY_SW_VER=95;
+var SY_VERSION='20261223-51',SY_SW_VER=96;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
