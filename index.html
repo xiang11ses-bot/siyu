@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-42">
+<meta name="sy-version" content="20261223-43">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6531,9 +6531,12 @@ d.append(b);
 __dotsPage=-1;updateDots();
 }
 let __dotsPage=-1;function paintDots(p){if(p===__dotsPage)return;__dotsPage=p;[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===p))}
-let __deskClsPage=-1;function applyDeskPageClass(force){const p=curPage(),hs=$('homeScreen');paintDots(p);if(!force&&__deskClsPage>=0)return;if(hs&&p!==__deskClsPage){__deskClsPage=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());if(p>0)hs.classList.add('paging-full');else if(pager.scrollLeft<4)hs.classList.remove('paging-full');hs.dataset.page=p}}
+let __deskClsPage=-1;
+function __syP1Sync(){const hs=$('homeScreen');if(!hs)return;const w=Math.max(1,pager.clientWidth),x=Math.max(0,Math.min(w,pager.scrollLeft));hs.style.setProperty('--sy-p1',String(1-x/w));hs.style.setProperty('--sy-p1x',(-x)+'px')}
+function __syCaptureStandee(){const hs=$('homeScreen');if(!hs||hs.classList.contains('paging-full'))return;const pet=hs.querySelector('.pet-stage'),hw=hs.querySelector('.home-widgets');if(pet&&pet.offsetHeight>0){hs.style.setProperty('--sy-pet-top',pet.offsetTop+'px');hs.style.setProperty('--sy-pet-h',pet.offsetHeight+'px')}if(hw&&hw.offsetHeight>0){hs.style.setProperty('--sy-hw-top',hw.offsetTop+'px');hs.style.setProperty('--sy-hw-h',hw.offsetHeight+'px')}}
+function applyDeskPageClass(force){const p=curPage(),hs=$('homeScreen');paintDots(p);__syP1Sync();if(!force&&__deskClsPage>=0)return;if(hs&&p!==__deskClsPage){__deskClsPage=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());if(p>0)hs.classList.add('paging-full');else if(pager.scrollLeft<4){hs.classList.remove('paging-full');requestAnimationFrame(__syCaptureStandee)}hs.dataset.page=p}}
 function updateDots(){applyDeskPageClass()}
-try{let __pgRaf=0,__pgSettle=0;let __pgTries=0;const __pgDone=()=>{clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>8&&__pgTries<2){__pgTries++;goPage(curPage());__pgSettle=setTimeout(__pgDone,380);return}__pgTries=0;applyDeskPageClass(true)};const __pgScroll=()=>{__pgTries=0;if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;if(pager.scrollLeft>4)$('homeScreen').classList.add('paging-full');applyDeskPageClass()});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,220)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('touchstart',()=>{if(curPage()>0||pager.scrollLeft>4)$('homeScreen').classList.add('paging-full')},{passive:true});pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,60)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
+try{let __pgRaf=0,__pgSettle=0;let __pgTries=0;const __pgDone=()=>{clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>8&&__pgTries<2){__pgTries++;goPage(curPage());__pgSettle=setTimeout(__pgDone,380);return}__pgTries=0;applyDeskPageClass(true)};const __pgScroll=()=>{__pgTries=0;if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;if(pager.scrollLeft>4)$('homeScreen').classList.add('paging-full');__syP1Sync();applyDeskPageClass()});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,220)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('touchstart',()=>{__syCaptureStandee();if(curPage()>0||pager.scrollLeft>4)$('homeScreen').classList.add('paging-full');__syP1Sync()},{passive:true});requestAnimationFrame(__syCaptureStandee);pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,60)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
 /* 小组件/立绘区不在 pager 里：在整页任意空白处左右滑都跟手换页，纵向仍交给小组件滚动 */
 let __sw=null;const __hs=$('homeScreen');
 __hs.addEventListener('touchstart',e=>{__sw=null;if((typeof drag!=='undefined'&&drag)||e.touches.length!==1)return;if(e.target.closest('#pager,.dock,#editBar,button,input,textarea,select,a'))return;const t=e.touches[0];__sw={x:t.clientX,y:t.clientY,dx:0,left:pager.scrollLeft,page:curPage(),lock:0,w:Math.max(1,pager.clientWidth)}},{passive:true});
@@ -24028,7 +24031,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-42*/
+/*SY_MAIN_END_20261223-43*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24099,7 +24102,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-42',SY_SW_VER=87;
+var SY_VERSION='20261223-43',SY_SW_VER=88;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -28861,6 +28864,12 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 .home-screen .pager{flex:none;height:196px;min-height:0}
 .home-screen.paging-full .pager{flex:1;height:auto;min-height:0}
 .home-screen.paging-full .home-widgets,.home-screen.paging-full .pet-stage{display:none}
+/* -43 滑回第一页立绘立刻跟上：滑页中立绘/顶部小组件改为浮层随滑动进度平移淡入，
+   不再等停稳才出现；第一页图标靠下锚定，滑页中不上移。停稳后浮层几何与原位一致，无跳变。 */
+#homeScreen{--sy-p1:1;--sy-p1x:0px}
+#homeScreen.paging-full .pet-stage:not(.hidden){display:flex!important;position:absolute;left:21px;right:21px;top:var(--sy-pet-top,190px);height:var(--sy-pet-h,320px);z-index:5;pointer-events:none;opacity:var(--sy-p1);transform:translateX(var(--sy-p1x));will-change:transform,opacity}
+#homeScreen.paging-full .home-widgets:not(.hidden){display:grid!important;position:absolute;left:21px;right:21px;top:var(--sy-hw-top,52px);height:var(--sy-hw-h,72px);margin:0;z-index:5;pointer-events:none;opacity:var(--sy-p1);transform:translateX(var(--sy-p1x));will-change:transform,opacity}
+#homeScreen:not(.standee-off) .pager .page:first-child .app-grid{align-content:end!important;padding-top:12px}
 /* 小组件页顶部不截断：满高页网格靠上排，不被 align-end 顶出 pager 上沿 */
 .home-screen.desk-full .pager .app-grid,.home-screen.paging-full .pager .app-grid{align-content:start!important;padding-top:14px}
 /* 黑帧/图标重叠：桌面层补底色、每页独立绘制隔离，滑页不露黑、不串影 */
