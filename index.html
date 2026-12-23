@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-49">
+<meta name="sy-version" content="20261223-50">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5362,7 +5362,7 @@ function memShim(){var m=new Map();return{getItem:function(k){return m.has(k)?m.
 /* 开屏完整性：本脚本排在 mainApp 之前执行，IndexedDB 常比 1MB 主程式下载完成更早返回，
    以前会把「还没下载完」误报成「文件不完整」。现在等 mainApp 尾部标记到齐才启动，
    真截断（解析结束仍不完整/长时间停滞）才走有上限的自动重新读取，绝不清网站数据。 */
-var SY_MAIN_EXPECT=960000,SY_BOOT_MAX=3,bootWaitT0=Date.now(),pendingShim,hasPending=false;
+var SY_MAIN_EXPECT=1130000,SY_BOOT_MAX=3,bootWaitT0=Date.now(),pendingShim,hasPending=false,bootLastLen=-1,bootLastProgress=Date.now();
 function syHint(t){window.__syHintLock=1;try{var h=document.getElementById('syLoadHint');if(h)h.textContent=t;var sh=document.querySelector('.lock-swipe-hint');if(sh&&!window.__appReady)sh.textContent=t}catch(_){}}
 function syRetryCount(){try{return Number(sessionStorage.getItem('sy_boot_retry')||0)||0}catch(_){return 0}}
 function syBootRecover(reason){
@@ -5393,7 +5393,8 @@ if(!syMainComplete(src)){
  syHint('正在读取… '+kb+'KB');
  try{var f=document.getElementById('syBarFill');if(f)f.style.transform='scaleX('+Math.min(.95,src.length/SY_MAIN_EXPECT)+')'}catch(_){}
  var parsed=document.readyState!=='loading';
- var stalled=Date.now()-bootWaitT0>90000;
+ if(src.length!==bootLastLen){bootLastLen=src.length;bootLastProgress=Date.now()}
+ var stalled=Date.now()-bootLastProgress>12000;
  if(parsed||stalled){
   started=true;window.__lsxStarted=1;window.__lsxStartTime=Date.now();window.LSX=shim||real||memShim();
   syBootRecover('文件不完整：只读到'+kb+'KB');
@@ -24074,7 +24075,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-49*/
+/*SY_MAIN_END_20261223-50*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24145,7 +24146,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-49',SY_SW_VER=94;
+var SY_VERSION='20261223-50',SY_SW_VER=95;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -28826,7 +28827,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   var el=t.closest(SEL); if(!el)return null;
   if(el.classList.contains('moru-contact-card'))el=el.querySelector('button')||el;
   if(el.disabled||el.getAttribute('aria-disabled')==='true')return null;
-  if(el.closest('.editing')&&el.classList.contains('app-icon'))return null;
+  if(el.closest('.editing'))return null;
   if(el.classList.contains('wx-hold-btn')||el.closest('.chat-compose.recording'))return null;
   if(/send/i.test(el.id||'')||el.classList.contains('send-btn')||el.textContent==='发送')return null;
   return el;
@@ -28923,7 +28924,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 .home-screen.desk-full .pager .app-grid,.home-screen.paging-full .pager .app-grid{align-content:start!important;padding-top:14px}
 /* 黑帧/图标重叠：桌面层补底色、每页独立绘制隔离，滑页不露黑、不串影 */
 .phone{background-color:#eef0f6}
-#homeScreen .pager .page{contain:layout paint}
+#homeScreen .pager .page{contain:layout}
 #homeScreen .pager{transform:translateZ(0)}
 .home-screen.p2 .pager,.home-screen.p3 .pager,.home-screen.standee-off .pager{flex:1;height:auto;min-height:0}
 .home-screen .pet-stage{flex:1;min-height:0}
@@ -28942,7 +28943,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 .free-item .hb-in{height:100%}
 .free-item>.widget{height:100%;min-height:0}
 .free-item.dragging{opacity:.25}
-.editing .free-item{touch-action:none;animation:jig .28s ease-in-out infinite alternate}
+.editing .free-item,.editing .free-item *{touch-action:none!important}.editing .free-item{animation:jig .28s ease-in-out infinite alternate}
 .wg-xiangload .xlavs{display:flex;gap:8px;justify-content:center;margin-top:4px}.wg-xiangload .xlavs img{width:34px;height:34px;border-radius:50%;object-fit:cover}
 .wg-del{position:absolute;top:-7px;left:-7px;z-index:6;width:23px;height:23px;border-radius:50%;border:none;background:rgba(90,90,100,.88);color:#fff;font-size:13px;line-height:1;display:none;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 7px rgba(0,0,0,.25);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .editing .wg-del{display:flex}
