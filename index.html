@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-48">
+<meta name="sy-version" content="20261223-49">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5768,11 +5768,11 @@ window.confirm=function(msg){
 if(pass){pass=false;return true}
 const t=last;
 const ov=document.createElement('div');
-ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#0007;display:grid;place-items:center';
+ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#0007;display:grid;place-items:center';ov.dataset.syConfirm='1';
 ov.innerHTML='<div style="width:min(84vw,300px);background:#fff;border-radius:16px;padding:20px 18px 14px;color:#2b2d33;text-align:center"><div style="font-size:15px;line-height:1.5;margin-bottom:16px;white-space:pre-wrap"></div><div style="display:flex;gap:10px"><button data-n style="flex:1;border:0;border-radius:12px;padding:11px;background:#eff1f6;color:#5f6987;font-size:15px">取消</button><button data-y style="flex:1;border:0;border-radius:12px;padding:11px;background:#e5484d;color:#fff;font-size:15px;font-weight:600">确定</button></div></div>';
 ov.firstChild.firstChild.textContent=String(msg);
 ov.querySelector('[data-n]').onclick=()=>ov.remove();
-ov.querySelector('[data-y]').onclick=()=>{ov.remove();if(!t)return;pass=true;try{t.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}))}finally{pass=false}};
+ov.querySelector('[data-y]').onclick=()=>{ov.remove();if(!t)return;pass=true;try{var _ev=new MouseEvent('click',{bubbles:true,cancelable:true});_ev.__syReplay=1;t.dispatchEvent(_ev)}finally{pass=false}};
 document.body.append(ov);return false};
 })();
 }catch(__e){__rep(__e,22)}
@@ -7100,7 +7100,8 @@ opts.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.text
 el.value=[...el.options].some(o=>o.value===old)?old:(keep??opts[0][0]);
 };
 const cats=CL.cats.map(c=>[c,c]);
-fill('cardFilter',[['__all','全部分类'],['','未分组'],...cats]);
+const _pc=curCardPool().cards;const _cnt=c=>_pc.filter(x=>x.c===c).length;
+fill('cardFilter',[['__all','全部分类（'+_pc.length+'）'],['','未分组（'+_cnt('')+'）'],...CL.cats.map(c=>[c,c+'（'+_cnt(c)+'）'])]);
 fill('newCardCat',[['','未分组'],...cats]);
 fill('importCat',[['','未分组'],...cats]);
 fillImportPoolSelect();
@@ -7136,6 +7137,7 @@ const _bb=$('cardBatchBar');if(_bb)_bb.classList.toggle('hidden',!cardBatch);
 const _bt=$('cardBatchBtn');if(_bt)_bt.textContent=cardBatch?'退出批量删除':'批量删除';
 const _bi=$('cardBatchInfo');if(_bi)_bi.textContent='已选 '+cardSel.size+' 张';
 $('cardCount').textContent=`${pool.label}共 ${pool.cards.length} 张，当前显示 ${Math.min(list.length,cardLimit)} / ${list.length} 张`;
+try{const _sig=_pk+'|'+pool.cards.length+'|'+CL.cats.map(c=>pool.cards.filter(x=>x.c===c).length).join(',')+'|'+pool.cards.filter(x=>!x.c).length;if(window.__cardCountSig!==_sig){window.__cardCountSig=_sig;refreshCatSelects();renderCardPoolPicker()}}catch(_e){}
 const box=$('cardList');box.replaceChildren();
 list.slice(0,cardLimit).forEach(c=>{
 const r=document.createElement('div');r.className='cardrow'+(cardBatch&&cardSel.has(c.id)?' sel':'');r.dataset.id=c.id;
@@ -24072,7 +24074,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-48*/
+/*SY_MAIN_END_20261223-49*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24143,7 +24145,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-48',SY_SW_VER=93;
+var SY_VERSION='20261223-49',SY_SW_VER=94;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -28856,6 +28858,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   if(Math.hypot(e.clientX-rec.x,e.clientY-rec.y)>8)rec.moved=true;
  },true);
  document.addEventListener('click',function(e){
+  if(e.__syReplay)return; /* 确认框重放的点击不许被抑制/穿透屏蔽吞掉 */
   if(lastScrollTap&&Date.now()<lastScrollTap.until&&Math.hypot(e.clientX-lastScrollTap.x,e.clientY-lastScrollTap.y)<=48){lastScrollTap=null;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
   var el=cand(e.target);
   /* 穿透屏蔽：补发激活打开面板后，同一次触摸的原生 click 会落在
