@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-10">
+<meta name="sy-version" content="20261223-11">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -968,6 +968,41 @@ button{cursor:pointer}
 .icity-nav button .ico{font-size:19px;line-height:1}
 .icity-nav button.center-write{margin-top:-14px;background:#fff;border:1px solid #e6e8ec;border-radius:20px;width:54px;height:40px;justify-content:center;color:#3c8ce7;box-shadow:0 3px 10px #0001}
 
+
+/* iCity 深色模式 */
+#icityScreen.ic-dark{background:#111;color:#ededed}
+#icityScreen.ic-dark .icity-top{background:#1a1a1a;border-bottom-color:#2c2c2c}
+#icityScreen.ic-dark .icity-brand{color:#ededed}
+#icityScreen.ic-dark .icity-brand small{color:#8a8a8a}
+#icityScreen.ic-dark .icity-top-acts button{color:#ededed}
+#icityScreen.ic-dark .icity-quick-write{background:#191919;border-bottom-color:#2c2c2c}
+#icityScreen.ic-dark .icity-quick-write span{color:#8a8a8a}
+#icityScreen.ic-dark .icity-quick-write img,#icityScreen.ic-dark .icity-feed-user img,#icityScreen.ic-dark .ic-me-av{background:#2c2c2c}
+#icityScreen.ic-dark .icity-banner-card,#icityScreen.ic-dark .icity-feed-card,#icityScreen.ic-dark .ic-me-card,#icityScreen.ic-dark .ic-me-menu{background:#191919;border-color:#2c2c2c;color:#ededed}
+#icityScreen.ic-dark .icity-bday-strip{background:linear-gradient(90deg,#1d2b3a,#1a2430);color:#ededed}
+#icityScreen.ic-dark .icity-month-bar{color:#8a8a8a}
+#icityScreen.ic-dark .icity-month-tag{background:#3a2c17;color:#e8a84c}
+#icityScreen.ic-dark .icity-feed-user b{color:#ededed}
+#icityScreen.ic-dark .icity-feed-user small,#icityScreen.ic-dark .icity-feed-date{color:#8a8a8a}
+#icityScreen.ic-dark .icity-feed-body{color:#e6e6e6}
+#icityScreen.ic-dark .icity-feed-foot{border-top-color:#2c2c2c;color:#8a8a8a}
+#icityScreen.ic-dark .icity-feed-foot button{color:#8a8a8a}
+#icityScreen.ic-dark .icity-feed-foot button.on{color:#ff7aa2}
+#icityScreen.ic-dark .ic-me-av{border-color:#191919}
+#icityScreen.ic-dark .ic-me-name,#icityScreen.ic-dark .ic-me-stats b{color:#ededed}
+#icityScreen.ic-dark .ic-me-id,#icityScreen.ic-dark .ic-me-loc,#icityScreen.ic-dark .ic-me-stats small{color:#8a8a8a}
+#icityScreen.ic-dark .ic-me-pill{background:#232323;border-color:#333;color:#bdbdbd}
+#icityScreen.ic-dark .ic-me-btn{background:#232323;border-color:#333;color:#ededed}
+#icityScreen.ic-dark .ic-me-btn.gold{background:#33270f;border-color:#6b5518;color:#e8c15c}
+#icityScreen.ic-dark .ic-me-stats{border-top-color:#2c2c2c}
+#icityScreen.ic-dark .ic-me-row{background:#191919;border-bottom-color:#2c2c2c;color:#ededed}
+#icityScreen.ic-dark .ic-me-row .arr{color:#666}
+#icityScreen.ic-dark .icity-nav{background:#1a1a1a;border-top-color:#2c2c2c}
+#icityScreen.ic-dark .icity-nav button{color:#8a8a8a}
+#icityScreen.ic-dark .icity-nav button.on{color:#5aa9f5}
+#icityScreen.ic-dark .icity-nav button.center-write{background:#232323;border-color:#333;color:#5aa9f5;box-shadow:none}
+#icityScreen.ic-dark .empty-tip{color:#8a8a8a}
+body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{background:#1a1a1a;color:#ededed;text-shadow:none}
 .qcard{border:1px solid #edeef0;border-radius:12px;padding:10px;margin:8px 0;background:#fcfcfd}
 .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .pill{border:1px solid #e9e9eb;background:#fff;color:#5f6987;border-radius:999px;padding:5px 11px;font-size:12px}
@@ -4432,7 +4467,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261223-10</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261223-11</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -16461,9 +16496,9 @@ box.append(qw);
 const bCard=mel('div','icity-banner-card');
 const strip=mel('div','icity-bday-strip');
 const sLeft=mel('div');
-const sTitle=mel('div');sTitle.style.cssText='font-size:12px;font-weight:700;color:#1f2329';
+const sTitle=mel('div');sTitle.style.cssText='font-size:12px;font-weight:700';
 sTitle.append(mel('span','icity-bday-badge','纪念日'),document.createTextNode(' '+(IC_PROF.bdayTitle||'与 梦角的纪念日')));
-const sSub=mel('div');sSub.style.cssText='font-size:11px;color:#5a6577;margin-top:2px';sSub.textContent=IC_PROF.bdayDesc||'今天也是值得纪念的一天～';
+const sSub=mel('div');sSub.style.cssText='font-size:11px;opacity:.65;margin-top:2px';sSub.textContent=IC_PROF.bdayDesc||'今天也是值得纪念的一天～';
 sLeft.append(sTitle,sSub);
 const cta=mel('button','icity-bday-cta','留念一下');
 cta.onclick=()=>openIcCompose();
@@ -16548,6 +16583,10 @@ addMenuRow('✎','去写信','打开写信',()=>setScreen('lettersScreen'));
 box.append(menu);
 }
 
+function icTheme(){return ls('l_icity_theme')||'system'}
+function icIsDark(){const t=icTheme();return t==='dark'||(t==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
+function icApplyTheme(){const scr=$('icityScreen');if(scr)scr.classList.toggle('ic-dark',icIsDark());const b=$('icThemeBtn');if(b)b.textContent=icIsDark()?'☀️':'🌙'}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(icTheme()==='system')icApplyTheme()})}catch(e){}
 function renderIcity(){
 ensureIcSeed();
 let scr=$('icityScreen');
@@ -16556,8 +16595,10 @@ scr=mel('section','screen app-screen icity-screen');scr.id='icityScreen';
 const top=mel('div','icity-top');
 const brand=mel('div','icity-brand','iCity');brand.append(mel('small','','城市日常'));
 const acts=mel('div','icity-top-acts');
+const themeBtn=btn('🌙',()=>{lsSet('l_icity_theme',icIsDark()?'light':'dark');icApplyTheme();toast(icIsDark()?'iCity 深色模式':'iCity 普通模式')});themeBtn.id='icThemeBtn';themeBtn.title='深色模式';
 acts.append(
 btn('🔍',()=>toast('在 iCity 里随便逛逛吧～')),
+themeBtn,
 btn('✦',openIcCompose)
 );
 top.append(brand,acts);
@@ -16588,6 +16629,7 @@ $('phone').append(scr);
 }
 
 const bd=$('icBody');
+icApplyTheme();
 bd.replaceChildren();
 document.querySelectorAll('#icityScreen .icity-nav button[data-ictab]').forEach(b=>{
 b.classList.toggle('on',b.dataset.ictab===IC_TAB);
@@ -22690,7 +22732,7 @@ try{window.__appReady=1;
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
 try{document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,select,[contenteditable]'))e.preventDefault()})}catch(e){}
-/*SY_MAIN_END_20261223-10*/
+/*SY_MAIN_END_20261223-11*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -22759,7 +22801,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261223-10',SY_SW_VER=55;
+var SY_VERSION='20261223-11',SY_SW_VER=56;
 var checking=false,pendingVer=null,updTimer=null,regRef=null,lastCheck=0;
 var lastAct=Date.now();
 ['pointerdown','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){lastAct=Date.now()},{passive:true,capture:true})});
@@ -27322,7 +27364,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=22) return;
+  if(isApp&&code>=23) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
@@ -27344,7 +27386,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      bar.remove();
    };
   }
-  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v3.1/siyu.apk';
+  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v3.2/siyu.apk';
   /* 立刻先显示（启动画面上也看得到），不等网路；同时绕过快取查最新 version.json，
      若有更新的下载地址就换上，查不到也不影响已显示的横幅。 */
   show(fallback);
