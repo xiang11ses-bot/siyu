@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-39">
+<meta name="sy-version" content="20261223-40">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -104,7 +104,7 @@ html.sy-android .phone{height:min(var(--sy-app-height),100dvh);max-height:100dvh
 /* 安卓键盘适配：只在 Android 上把应用高度锁到 visualViewport，避免输入框下方留一大块空白。 */
 (function(){try{
 if(!/Android/i.test(navigator.userAgent||''))return;
-var root=document.documentElement,base=0;
+var root=document.documentElement,base=0,lastH=0,lastKb=null;
 root.classList.add('sy-android');
 function sync(){
   var vv=window.visualViewport;
@@ -112,9 +112,12 @@ function sync(){
   var h=Math.round(Math.min.apply(null,hs));
   if(!h)return;
   if(!base||h>base)base=h;
+  var kb=base-h>120;
+  if(lastH&&Math.abs(h-lastH)<24&&kb===lastKb)return;
+  lastH=h;lastKb=kb;
   root.style.setProperty('--sy-app-height',h+'px');
-  root.classList.toggle('sy-kb-open',base-h>120);
-  if(window.scrollY)window.scrollTo(0,0);
+  root.classList.toggle('sy-kb-open',kb);
+  if(kb&&window.scrollY>2)window.scrollTo(0,0);
 }
 sync();setTimeout(sync,300);setTimeout(sync,1000);setTimeout(sync,2500);
 if(window.visualViewport){
@@ -3817,10 +3820,10 @@ textarea.cx-input{height:auto;min-height:42px;padding-top:10px;padding-bottom:10
 /* 美化完整保留；仅滑页进行中临时暂停重绘开销，停稳立刻恢复 */
 #homeScreen .pager{transform:translateZ(0);will-change:scroll-position;scroll-behavior:auto!important}
 #homeScreen .pager .page{transform:translateZ(0);backface-visibility:hidden}
-html.sy-paging #homeScreen .pager *,html.sy-paging #homeScreen .pager *::before,html.sy-paging #homeScreen .pager *::after{animation-play-state:paused!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html.sy-paging .dock,html.sy-paging .dock *{animation-play-state:paused!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.sy-paging #homeScreen .pager *,html.sy-paging #homeScreen .pager *::before,html.sy-paging #homeScreen .pager *::after{animation-play-state:paused!important;transition:none!important}
+html.sy-paging .dock,html.sy-paging .dock *{animation-play-state:paused!important;transition:none!important}
 </style>
-<script>/*sy-paging-pause*/(function(){var t;document.addEventListener('scroll',function(e){var el=e.target;if(el&&el.id==='pager'){if(!document.documentElement.classList.contains('sy-paging'))document.documentElement.classList.add('sy-paging');clearTimeout(t);t=setTimeout(function(){document.documentElement.classList.remove('sy-paging');try{el.style.transform='translateZ(0)';void el.offsetHeight;el.style.transform=''}catch(x){}},160)}},true)})();</script>
+<script>/*sy-paging-pause v2*/(function(){var t,last=-9999;document.addEventListener('scroll',function(e){var el=e.target;if(el&&el.id==='pager'){var x=el.scrollLeft;if(Math.abs(x-last)<4&&!document.documentElement.classList.contains('sy-paging'))return;last=x;if(!document.documentElement.classList.contains('sy-paging'))document.documentElement.classList.add('sy-paging');clearTimeout(t);t=setTimeout(function(){document.documentElement.classList.remove('sy-paging');last=el.scrollLeft},180)}},true)})();</script>
 </head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -6529,9 +6532,9 @@ d.append(b);
 __dotsPage=-1;updateDots();
 }
 let __dotsPage=-1;function paintDots(p){if(p===__dotsPage)return;__dotsPage=p;[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===p))}
-let __deskClsPage=-1;function applyDeskPageClass(){const p=curPage(),hs=$('homeScreen');paintDots(p);if(hs&&p!==__deskClsPage){__deskClsPage=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());hs.dataset.page=p}}
+let __deskClsPage=-1;function applyDeskPageClass(force){const p=curPage(),hs=$('homeScreen');paintDots(p);if(!force&&__deskClsPage>=0&&p!==__deskClsPage){const w=Math.max(1,pager.clientWidth),frac=Math.abs(pager.scrollLeft/w-p);if(frac>0.35)return}if(hs&&p!==__deskClsPage){__deskClsPage=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());hs.dataset.page=p}}
 function updateDots(){applyDeskPageClass()}
-try{let __pgRaf=0,__pgSettle=0;const __pgDone=()=>{clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>2){goPage(curPage());__pgSettle=setTimeout(__pgDone,380);return}applyDeskPageClass()};const __pgScroll=()=>{if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;applyDeskPageClass()});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,220)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,60)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
+try{let __pgRaf=0,__pgSettle=0;let __pgTries=0;const __pgDone=()=>{clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>8&&__pgTries<2){__pgTries++;goPage(curPage());__pgSettle=setTimeout(__pgDone,380);return}__pgTries=0;applyDeskPageClass(true)};const __pgScroll=()=>{__pgTries=0;if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;applyDeskPageClass()});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,220)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,60)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
 /* 小组件/立绘区不在 pager 里：在整页任意空白处左右滑都跟手换页，纵向仍交给小组件滚动 */
 let __sw=null;const __hs=$('homeScreen');
 __hs.addEventListener('touchstart',e=>{__sw=null;if((typeof drag!=='undefined'&&drag)||e.touches.length!==1)return;if(e.target.closest('#pager,.dock,#editBar,button,input,textarea,select,a'))return;const t=e.touches[0];__sw={x:t.clientX,y:t.clientY,dx:0,left:pager.scrollLeft,page:curPage(),lock:0,w:Math.max(1,pager.clientWidth)}},{passive:true});
@@ -19932,8 +19935,7 @@ return n>0?'D-'+n:n===0?'D-DAY':'D+'+(-n);
 }
 function wgClockFill(r){
 const n=new Date();
-r.querySelector('.t').textContent=wgPad(n.getHours())+':'+wgPad(n.getMinutes());
-r.querySelector('.d').textContent=n.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'});
+const _t=wgPad(n.getHours())+':'+wgPad(n.getMinutes()),_d=n.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'});if(r.dataset.ck===_t+'|'+_d)return;r.dataset.ck=_t+'|'+_d;r.querySelector('.t').textContent=_t;r.querySelector('.d').textContent=_d;
 }
 
 function wgChar(){try{return petChar()}catch(e){return firstChar()}}
@@ -24027,7 +24029,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-39*/
+/*SY_MAIN_END_20261223-40*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24098,7 +24100,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-39',SY_SW_VER=84;
+var SY_VERSION='20261223-40',SY_SW_VER=85;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -24137,6 +24139,7 @@ function waitSw(){
 }
 function maybeReload(v){
  if(!v||reloading)return;
+ try{var _vs=String(v);if(_vs===SY_VERSION||_vs==='v'+SY_SW_VER||_vs==='sw'+SY_SW_VER||_vs==='shell-v'+SY_SW_VER)return}catch(e){}
  try{var __lastAuto=Number(localStorage.getItem('sy_last_auto_reload')||0);if(__lastAuto&&Date.now()-__lastAuto<3*60*1000){clearTimeout(updTimer);updTimer=setTimeout(function(){maybeReload(v)},3*60*1000-(Date.now()-__lastAuto)+1000);return}}catch(e){}
  v='upd-'+String(v).replace(/^(sw|shell-|sw-)/,'');
  var g=guard(v);if(g.count>=3)return;
