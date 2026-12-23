@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-14">
+<meta name="sy-version" content="20261223-15">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -94,7 +94,7 @@ button{cursor:pointer}
 .pet-caption{flex:none;max-width:82%;background:#ffffffd9;border-radius:18px;padding:6px 12px;color:#393a3c;font-size:13px;text-align:center;line-height:1.35}
 .pager{flex:none;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -21px;overscroll-behavior-x:contain}
 .pager::-webkit-scrollbar{display:none}
-.page{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0 21px}
+.page{flex:0 0 100%;scroll-snap-align:start;padding:0 21px}
 .app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;padding:12px 0 8px;min-height:178px;align-content:start}
 .dots{display:flex;justify-content:center;gap:2px;flex:none}
 .dots button{border:0;background:none;padding:8px 5px}
@@ -2398,11 +2398,18 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 #homeScreen input,#homeScreen textarea,#homeScreen [contenteditable]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
 
 #homePet{-webkit-user-drag:none}
+
+/* 桌面滑页性能 v2：滑页中暂停桌面全部动画、图标阴影降级，避免每帧重绘 */
+.pager{will-change:scroll-position;touch-action:pan-x pan-y}
+.home-screen.paging *{animation-play-state:paused!important}
+.home-screen.paging .app-icon{text-shadow:none}
+.home-screen.paging .app-icon .glyph{box-shadow:none}
+.home-screen.paging .wg,.home-screen.paging .widget,.home-screen.paging .dock{box-shadow:none!important}
 .pager.dragging{scroll-snap-type:none}
 .pager .app-icon:not(.dragging){opacity:1;visibility:visible}
 .widget-page::-webkit-scrollbar{display:none}
 .home-screen.p2 .home-widgets,.home-screen.p2 .pet-stage,.home-screen.p3 .home-widgets,.home-screen.p3 .pet-stage{display:none}
-.home-screen.p2 #widgetPage,.home-screen.p3 #widgetPage3{display:grid;animation:wgIn .3s ease}
+.home-screen.p2 #widgetPage,.home-screen.p3 #widgetPage3{display:grid}
 @keyframes wgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .widget-page .hb-card{margin:0;grid-column:1/-1}
 .wg{position:relative;min-height:118px;border-radius:22px;padding:13px 14px;color:#4b4c52;background:linear-gradient(160deg,#fffdfa,#fbf1ec);border:1px solid #ffffffb3;box-shadow:0 8px 22px #2b2d3226;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column}
@@ -4490,7 +4497,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261223-14</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261223-15</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -6323,9 +6330,9 @@ d.append(b);
 __dotsPage=-1;updateDots();
 }
 let __dotsPage=-1;function paintDots(p){if(p===__dotsPage)return;__dotsPage=p;[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===p))}
-function applyDeskPageClass(){const p=curPage(),hs=$('homeScreen');paintDots(p);if(hs){hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());hs.dataset.page=p}}
+let __deskClsPage=-1;function applyDeskPageClass(){const p=curPage(),hs=$('homeScreen');paintDots(p);if(hs&&p!==__deskClsPage){__deskClsPage=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());hs.dataset.page=p}}
 function updateDots(){applyDeskPageClass()}
-try{let __pgRaf=0,__pgSettle=0;const __pgDone=()=>{clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>2){goPage(curPage());__pgSettle=setTimeout(__pgDone,380);return}applyDeskPageClass()};const __pgScroll=()=>{if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;paintDots(curPage())});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,220)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,60)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
+try{let __pgRaf=0,__pgSettle=0,__pgW=0;const __pgDone=()=>{clearTimeout(__pgSettle);__pgSettle=0;const hs=$('homeScreen');if(hs)hs.classList.remove('paging');applyDeskPageClass()};const __pgScroll=()=>{const hs=$('homeScreen');if(hs&&!hs.classList.contains('paging'))hs.classList.add('paging');if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;if(!__pgW)__pgW=Math.max(1,pager.clientWidth);paintDots(Math.max(0,Math.min(deskPageCount()-1,Math.round(pager.scrollLeft/__pgW))))});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,160)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,40)},{passive:true});window.addEventListener('resize',()=>{__pgW=0});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
 /* 小组件/立绘区不在 pager 里：在整页任意空白处左右滑都跟手换页，纵向仍交给小组件滚动 */
 let __sw=null;const __hs=$('homeScreen');
 __hs.addEventListener('touchstart',e=>{__sw=null;if((typeof drag!=='undefined'&&drag)||e.touches.length!==1)return;if(e.target.closest('#pager,.dock,#editBar,button,input,textarea,select,a'))return;const t=e.touches[0];__sw={x:t.clientX,y:t.clientY,dx:0,left:pager.scrollLeft,page:curPage(),lock:0,w:Math.max(1,pager.clientWidth)}},{passive:true});
@@ -23341,7 +23348,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate};
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-14*/
+/*SY_MAIN_END_20261223-15*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -23410,7 +23417,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261223-14',SY_SW_VER=59;
+var SY_VERSION='20261223-15',SY_SW_VER=60;
 var checking=false,pendingVer=null,updTimer=null,regRef=null,lastCheck=0;
 var lastAct=Date.now();
 ['pointerdown','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){lastAct=Date.now()},{passive:true,capture:true})});
@@ -27973,7 +27980,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=26) return;
+  if(isApp&&code>=27) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
@@ -27995,7 +28002,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      bar.remove();
    };
   }
-  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v3.5/siyu.apk';
+  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v3.6/siyu.apk';
   /* 立刻先显示（启动画面上也看得到），不等网路；同时绕过快取查最新 version.json，
      若有更新的下载地址就换上，查不到也不影响已显示的横幅。 */
   show(fallback);
