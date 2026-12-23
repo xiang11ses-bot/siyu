@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-33">
+<meta name="sy-version" content="20261223-34">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4364,7 +4364,16 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
     unlockPage();
   }
 
-  function init() { if (getStored() === NB_VERSION) return; if (window.__xzSplashPending) { var t = setInterval(function () { if (!window.__xzSplashPending) { clearInterval(t); if (getStored() !== NB_VERSION) open(false); } }, 300); return; } open(false); }
+  function init() { if (getStored() === NB_VERSION) return;
+    /* 浮层顺序：开屏→登录/锁屏先出来，进站解锁后公告才出，不与登录页/载入卡叠 */
+    var t = setInterval(function () {
+      var gate=document.getElementById('syGate');
+      var gateOn=gate&&gate.style.display!=='none'&&gate.offsetParent!==null;
+      var lock=document.getElementById('lockScreen');
+      var lockOn=lock&&!lock.classList.contains('hidden');
+      if (!window.__xzSplashPending&&window.__appReady&&!gateOn&&!lockOn) { clearInterval(t); if (getStored() !== NB_VERSION) open(false); }
+    }, 500);
+  }
 
   /* 设置页置顶入口：随时重新阅读（可直接关闭，不倒计时，不改写阅读记录） */
   window.NBAnnounce = { review: function () { open(true); } };
@@ -23993,7 +24002,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-33*/
+/*SY_MAIN_END_20261223-34*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24064,7 +24073,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-33',SY_SW_VER=78;
+var SY_VERSION='20261223-34',SY_SW_VER=79;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -28662,7 +28671,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=45) return;
+  if(isApp&&code>=46) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
