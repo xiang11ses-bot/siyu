@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-28">
+<meta name="sy-version" content="20261223-29">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -77,6 +77,18 @@ html.sy-android .phone{height:var(--sy-app-height);min-height:0}
 html.sy-android.sy-kb-open .screen{padding-bottom:0}
 html.sy-android.sy-kb-open .chat-compose,html.sy-android.sy-kb-open .im-compose,html.sy-android.sy-kb-open .dm-bar,html.sy-android.sy-kb-open .igc-bottom,html.sy-android.sy-kb-open .sp-bar,html.sy-android.sy-kb-open .sp-cbar,html.sy-android.sy-kb-open .moru-compose,html.sy-android.sy-kb-open .th-compose,html.sy-android.sy-kb-open .cnm-compose{padding-bottom:10px!important}
 </style>
+<style id="sy-deskfit-css">
+/* 华为长屏 WebView：桌面整页 fit 一屏，dock 不掉出屏幕 */
+html.sy-android .phone{height:min(var(--sy-app-height),100dvh);max-height:100dvh}
+#homeScreen{overflow:hidden}
+#homeScreen .pet-stage{min-height:0!important;flex:0 1 auto}
+#homeScreen .pager{flex:1 1 auto!important;min-height:0!important;height:auto}
+#homeScreen .pager .page{height:100%;min-height:0}
+#homeScreen .pager .app-grid{flex:1 1 auto;min-height:0;height:100%}
+#homeScreen .dots,#homeScreen .dock{flex:none}
+#homeScreen .dock{margin-top:0}
+@media (max-height:700px){#homeScreen .pager .app-icon{height:100%;min-height:0}#homeScreen .pager .app-icon .glyph{width:44px;height:44px;margin-bottom:3px}#homeScreen .dock button{width:46px;height:46px}}
+</style>
 <script id="sy-android-viewport-js">
 /* 安卓键盘适配：只在 Android 上把应用高度锁到 visualViewport，避免输入框下方留一大块空白。 */
 (function(){try{
@@ -85,14 +97,15 @@ var root=document.documentElement,base=0;
 root.classList.add('sy-android');
 function sync(){
   var vv=window.visualViewport;
-  var h=Math.round(vv&&vv.height?vv.height:window.innerHeight);
+  var hs=[vv&&vv.height,window.innerHeight,document.documentElement.clientHeight].filter(function(x){return x>0});
+  var h=Math.round(Math.min.apply(null,hs));
   if(!h)return;
   if(!base||h>base)base=h;
   root.style.setProperty('--sy-app-height',h+'px');
   root.classList.toggle('sy-kb-open',base-h>120);
   if(window.scrollY)window.scrollTo(0,0);
 }
-sync();
+sync();setTimeout(sync,300);setTimeout(sync,1000);setTimeout(sync,2500);
 if(window.visualViewport){
   window.visualViewport.addEventListener('resize',sync);
   window.visualViewport.addEventListener('scroll',sync);
@@ -23967,7 +23980,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-28*/
+/*SY_MAIN_END_20261223-29*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24038,7 +24051,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-28',SY_SW_VER=73;
+var SY_VERSION='20261223-29',SY_SW_VER=74;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -28636,7 +28649,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=40) return;
+  if(isApp&&code>=41) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
