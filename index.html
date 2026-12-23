@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-17">
+<meta name="sy-version" content="20261223-18">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5826,6 +5826,8 @@ if(activeScreen==='wbProfScreen'){setScreen('weiboScreen');return}
 if(activeScreen==='igChatScreen'){setScreen('igScreen');return}
 if(activeScreen==='callScreen'){setScreen(callFrom||'homeScreen');return}
 if(activeScreen==='igChatSet'){setScreen('igChatScreen');return}
+if(activeScreen==='groupSettingsScreen'){setScreen('groupChatScreen');return}
+if(activeScreen==='groupChatScreen'&&window.__groups&&window.__groups.back){window.__groups.back();return}
 if(activeScreen==='settingsScreen'&&curSec){
 if(curSec==='probs'&&curPG){
 curPG='';renderProbs();
@@ -7216,7 +7218,7 @@ cardMix:30,mixMin:2,mixMax:3,sticker:5,pat:5,quote:5,imQuote:5,wbQuote:5,igQuote
 cg:5,cgTick:60,cgRefuse:30,rp:3,tf:3,tfRefuse:10,rpRefuse:10,tfMin:1,rpMin:1,meaningfulProb:10,vid:5,kinMin:100,kinMax:500,kinSpecial:20,kinGift:8,kinReq:20,kinPetUse:70,kinAgree:70,kinTick:30,
 momPost:20,momGapMin:30,momGapMax:180,momNMin:2,momNMax:4,momLike:60,momCm:30,
 letter:15,letGapMin:6,letGapMax:24,letNMin:1,letterReply:70,letReadMin:2,letReadMax:8,letWriteMin:5,letWriteMax:25,
-petFav:15,musicInvite:15,musicAccept:80,musicPetSearch:30,musicPetSearchTick:720,musicPetLike:40,musicPetSwitch:10,musicPetPause:8,musicPetPlay:10,shopBuy:10,shopSelf:50,shopGift:50,rfAgree:70,rfAgreeRet:70,rfCs:50,wbPost:25,icPost:20,icGapMin:30,icGapMax:180,icNMin:2,icNMax:4,wbGapMin:30,wbGapMax:180,wbNMin:2,wbNMax:4,wbLike:65,wbCm:35,wbCmLike:55,wbCmReply:40,igReact:40,igStory:20,igStGapMin:30,igStGapMax:240,igStNMin:1,igStNMax:3,igNoteReply:60,igNote:25,igNoteGapMin:30,igNoteGapMax:360,wbRepost:15,wbFan:25,wbFanGapMin:60,wbFanGapMax:720
+petFav:15,musicInvite:15,musicAccept:80,musicPetSearch:30,musicPetSearchTick:720,musicPetLike:40,musicPetSwitch:10,musicPetPause:8,musicPetPlay:10,shopBuy:10,shopSelf:50,shopGift:50,rfAgree:70,rfAgreeRet:70,rfCs:50,wbPost:25,icPost:20,icGapMin:30,icGapMax:180,icNMin:2,icNMax:4,wbGapMin:30,wbGapMax:180,wbNMin:2,wbNMax:4,wbLike:65,wbCm:35,wbCmLike:55,wbCmReply:40,igReact:40,igStory:20,igStGapMin:30,igStGapMax:240,igStNMin:1,igStNMax:3,igNoteReply:60,igNote:25,igNoteGapMin:30,igNoteGapMax:360,wbRepost:15,wbFan:25,wbFanGapMin:60,wbFanGapMax:720,grpReply:100,grpExtra:35,grpMention:20,grpMentionReply:100,grpRpGrab:100,grpRpSpeak:50,grpRpSend:3,grpMute:3,grpMuteAll:30,grpKick:1,grpDissolve:0
 };
 window.__s=826;const cfgAll=()=>J('l_cfg',{});
 /* ===== v11 P1：全部概率设置按梦角分开 =====
@@ -7372,7 +7374,18 @@ window.__s=850;const PROB_UI=[
 {t:'range',k:['igStNMin','igStNMax'],l:'【Instagram】梦角每条限时动态抽取字卡数量',min:1,max:10},
 {t:'prob',k:'igNoteReply',l:'【Instagram】我发布便利贴后 梦角回复便利贴的概率'},
 {t:'prob',k:'igNote',l:'【Instagram】梦角主动发布便利贴概率（每个间隔判定一次）'},
-{t:'range',k:['igNoteGapMin','igNoteGapMax'],l:'【Instagram】梦角发便利贴两次判定的随机间隔（分钟）',min:1,max:10080}
+{t:'range',k:['igNoteGapMin','igNoteGapMax'],l:'【Instagram】梦角发便利贴两次判定的随机间隔（分钟）',min:1,max:10080},
+{t:'prob',k:'grpReply',l:'【群聊】我发消息后，被选中的成员回复的概率（每次随机选 1～2 位判定）'},
+{t:'prob',k:'grpExtra',l:'【群聊】成员回复后，再多发一条的概率'},
+{t:'prob',k:'grpMention',l:'【群聊】成员发言时 @ 我或 @ 其他成员的概率'},
+{t:'prob',k:'grpMentionReply',l:'【群聊】被我 @ 到时，他回复的概率（@所有人 时每位成员分别判定）'},
+{t:'prob',k:'grpRpGrab',l:'【群聊】群里发红包后，成员抢红包的概率'},
+{t:'prob',k:'grpRpSpeak',l:'【群聊】成员抢到红包后，在群里说话的概率'},
+{t:'prob',k:'grpRpSend',l:'【群聊】成员回复后，主动在群里发拼手气红包的概率（余额够才会发）'},
+{t:'prob',k:'grpMute',l:'【群聊】他是群主 / 管理员时，我每发一条消息，他禁言某个人或全体禁言的概率（时长 5 / 10 / 15 分钟随机，谁禁的谁解）'},
+{t:'prob',k:'grpMuteAll',l:'【群聊】他决定禁言时，改成全体禁言的概率（未命中则只禁言一个人）'},
+{t:'prob',k:'grpKick',l:'【群聊】他是群主时，我每发一条消息，他把一位成员踢出群聊的概率（只有群主能踢人，也可能踢我）'},
+{t:'prob',k:'grpDissolve',l:'【群聊】他是群主时，我每发一条消息，他解散群聊的概率（只有群主能解散，默认 0%，想让他可能解散再调高）'}
 ];
 function numInput(val,min,max){
 const i=document.createElement('input');i.type='number';i.min=min;i.max=max;i.value=val;i.inputMode='numeric';return i;
@@ -7394,7 +7407,8 @@ window.__s=924;const PROB_GROUPS=[
 ['chuanxun','✉','传讯','引用、拍一拍、表情包、撤回'],
 ['moru','🫧','moru','引用、拍一拍、表情包、撤回、红包、转账'],
 ['threads','@','Threads','表情包、引用、点赞'],
-['cinema','🎬','一起看','陪聊弹幕、接受邀请、主动邀请']
+['cinema','🎬','一起看','陪聊弹幕、接受邀请、主动邀请'],
+['group','👥','群聊','回复、@、红包、禁言、踢人、解散（按梦角分别设置）']
 ];
 window.__s=938;let curPG='';
 let curCgChar=null;
@@ -7426,6 +7440,7 @@ if(/^wb/.test(k))return 'weibo';
 if(/^music/.test(k))return 'music';
 if(/^shop|^rf/.test(k))return 'shop';
 if(/^ig/.test(k))return 'ig';
+if(/^grp/.test(k))return 'group';
 return 'common';
 }
 function renderProbs(){
@@ -22777,12 +22792,19 @@ try{document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,text
 /* ===== 群聊（各聊天 APP 都可建群）=====
  * 成员 = 拉进来的梦角 + 我；群主默认是我，可转移；管理员由我设置。
  * 管理员/群主可禁言全体或某个人，时长 5/10/15 分钟随机，系统提示；
- * 谁禁的谁解，或等时间到自动解除。红包拼手气，多人可抢，自己也能抢。 */
+ * 谁禁的谁解，或等时间到自动解除。只有群主能踢人 / 解散群聊。
+ * 群聊设置是整页（不用弹窗）。@成员 / @所有人，被 @ 的会回复。
+ * 回复、@、红包、禁言、踢人、解散的概率都在 设置→机率设置→群聊 按梦角调整。
+ * 红包拼手气，多人可抢，自己也能抢。 */
 (function(){
 try{
 const GKEY='l_groups_v1';
 const GAPPS={wechat:'微信',imsg:'iMessage',ig:'Instagram',moru:'moru',threads:'Threads',cx:'传讯',wb:'微博私信'};
 let curGroupId=null,curGroupApp='wechat';
+let gSetMuteBy=null,gSetAdd=false,gSetKickMode=false;
+const gProb=(k,who,def)=>{try{const v=(who&&who!=='me'&&typeof cfg==='function')?cfg(k,who):def;return typeof v==='number'?v:def}catch(e){return def}};
+const gChance=(k,who,def)=>Math.random()*100<gProb(k,who,def);
+function gApplyTheme(el,g){if(!el||!g)return;el.classList.remove('grp-app-wechat','grp-app-imsg','grp-app-ig','grp-app-moru','grp-app-threads','grp-app-cx','grp-app-wb');el.classList.add('grp-app-'+(g.app||'wechat'))}
 const gLoad=()=>{const a=J(GKEY,[]);return Array.isArray(a)?a:[]};
 const gSave=a=>S(GKEY,a);
 const gById=id=>gLoad().find(g=>g.id===id)||null;
@@ -22808,7 +22830,7 @@ function gExpireCheck(){
   if(g.allMute&&g.allMute.until<=now){gSys(g,'全体禁言已解除');g.allMute=null;changed=true}
   Object.keys(g.mutes||{}).forEach(w=>{if(g.mutes[w].until<=now){gSys(g,gNameOf(w)+' 的禁言已解除');delete g.mutes[w];changed=true}});
  });
- if(changed){gSave(a);if(activeScreen==='groupChatScreen')renderGroup()}
+ if(changed){gSave(a);if(activeScreen==='groupChatScreen')renderGroup();if(activeScreen==='groupSettingsScreen')renderGroupSettings()}
 }
 setInterval(gExpireCheck,5000);
 
@@ -22830,9 +22852,20 @@ st.textContent=`
 .grp-sub{font-size:12.5px;color:#999;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grp-time{font-size:11.5px;color:#bbb;flex:none}
 .grp-empty{padding:16px 14px;color:#aaa;font-size:13px;text-align:center}
-#groupChatScreen{display:none;flex-direction:column;background:#f5f5f7}
+#groupChatScreen,#groupSettingsScreen{--grp-bg:#f5f5f7;--grp-head:rgba(255,255,255,.92);--grp-mine:#95ec69;--grp-mine-text:#222;--grp-other:#fff;--grp-other-text:#222;--grp-send:#07c160;--grp-accent:#576b95;--grp-radius:16px;--grp-set-bg:#ededed;--grp-card:#fff;--grp-card-margin:0 0 10px;--grp-card-radius:0;--grp-av-radius:9px}
+#groupChatScreen.grp-app-wechat,#groupSettingsScreen.grp-app-wechat{--grp-bg:#ededed;--grp-head:#ededed;--grp-mine:#95ec69;--grp-mine-text:#111;--grp-other:#fff;--grp-send:#07c160;--grp-accent:#576b95;--grp-radius:7px;--grp-set-bg:#ededed;--grp-card:#fff;--grp-card-margin:0 0 10px;--grp-card-radius:0;--grp-av-radius:8px}
+#groupChatScreen.grp-app-imsg,#groupSettingsScreen.grp-app-imsg{--grp-bg:#fff;--grp-head:rgba(246,246,246,.92);--grp-mine:#0b84ff;--grp-mine-text:#fff;--grp-other:#e9e9eb;--grp-send:#0b84ff;--grp-accent:#0b84ff;--grp-radius:19px;--grp-set-bg:#f2f2f7;--grp-card:#fff;--grp-card-margin:0 14px 12px;--grp-card-radius:14px;--grp-av-radius:50%}
+#groupChatScreen.grp-app-ig,#groupSettingsScreen.grp-app-ig{--grp-bg:#fff;--grp-head:#fff;--grp-mine:linear-gradient(135deg,#7c3aed,#d62976 55%,#feda75);--grp-mine-text:#fff;--grp-other:#efefef;--grp-send:#0095f6;--grp-accent:#d62976;--grp-radius:20px;--grp-set-bg:#fafafa;--grp-card:#fff;--grp-card-margin:0 12px 12px;--grp-card-radius:16px;--grp-av-radius:50%}
+#groupChatScreen.grp-app-moru,#groupSettingsScreen.grp-app-moru{--grp-bg:linear-gradient(180deg,#eef1f6,#f7f8fa);--grp-head:rgba(255,255,255,.55);--grp-mine:rgba(255,255,255,.62);--grp-mine-text:#222;--grp-other:rgba(255,255,255,.5);--grp-send:#222;--grp-accent:#6b7a90;--grp-radius:20px;--grp-set-bg:#eef1f6;--grp-card:rgba(255,255,255,.66);--grp-card-margin:0 14px 12px;--grp-card-radius:20px;--grp-av-radius:50%}
+#groupChatScreen.grp-app-threads,#groupSettingsScreen.grp-app-threads{--grp-bg:#fff;--grp-head:#fff;--grp-mine:#000;--grp-mine-text:#fff;--grp-other:#f0f0f0;--grp-send:#000;--grp-accent:#000;--grp-radius:18px;--grp-set-bg:#fff;--grp-card:#fff;--grp-card-margin:0 0 0;--grp-card-radius:0;--grp-av-radius:50%}
+#groupChatScreen.grp-app-cx,#groupSettingsScreen.grp-app-cx{--grp-bg:#fafafa;--grp-head:rgba(255,255,255,.9);--grp-mine:#222;--grp-mine-text:#fff;--grp-other:#fff;--grp-send:#222;--grp-accent:#222;--grp-radius:18px;--grp-set-bg:#fafafa;--grp-card:#fff;--grp-card-margin:0 14px 12px;--grp-card-radius:18px;--grp-av-radius:50%}
+#groupChatScreen.grp-app-wb,#groupSettingsScreen.grp-app-wb{--grp-bg:#f7f7f7;--grp-head:#fff;--grp-mine:#ff8200;--grp-mine-text:#fff;--grp-other:#fff;--grp-send:#ff8200;--grp-accent:#ff8200;--grp-radius:14px;--grp-set-bg:#f7f7f7;--grp-card:#fff;--grp-card-margin:0 12px 12px;--grp-card-radius:14px;--grp-av-radius:50%}
+.grp-app-moru .grp-bub,.grp-app-moru .grp-head,.grp-app-moru .grp-compose,.grp-app-moru .grp-set-card{backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+.grp-app-threads .grp-set-card{border-bottom:1px solid #eee}
+.grp-app-ig .grp-send{background:linear-gradient(135deg,#7c3aed,#d62976)}
+#groupChatScreen{display:none;flex-direction:column;background:var(--grp-bg)}
 #groupChatScreen.active{display:flex}
-.grp-head{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:rgba(255,255,255,.92);border-bottom:1px solid #eee}
+.grp-head{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:var(--grp-head);border-bottom:1px solid rgba(0,0,0,.06)}
 .grp-head .bk{border:0;background:none;font-size:22px;color:#222;padding:2px 8px;cursor:pointer}
 .grp-head .tt{flex:1;text-align:center;min-width:0}
 .grp-head .tt b{display:block;font-size:16px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -22847,31 +22880,64 @@ st.textContent=`
 .grp-msg.mine .grp-who{text-align:right}
 .grp-role{background:#f3e8c8;color:#8a6d1f;border-radius:6px;padding:1px 5px;font-size:10px;margin-left:5px}
 .grp-role.adm{background:#e3ecff;color:#3b5bdb}
-.grp-bub{background:#fff;color:#222;border-radius:16px;padding:9px 13px;font-size:15px;line-height:1.45;word-break:break-word;white-space:pre-wrap;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.grp-msg.mine .grp-bub{background:#95ec69}
+.grp-bub{background:var(--grp-other);color:var(--grp-other-text);border-radius:var(--grp-radius);padding:9px 13px;font-size:15px;line-height:1.45;word-break:break-word;white-space:pre-wrap;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.grp-msg.mine .grp-bub{background:var(--grp-mine);color:var(--grp-mine-text)}
 .grp-sys{width:fit-content;max-width:88%;margin:0 auto 14px;background:rgba(0,0,0,.07);color:#777;border-radius:999px;padding:5px 13px;font-size:12px;text-align:center;line-height:1.5}
 .grp-rp{width:230px;border:0;text-align:left;cursor:pointer;background:linear-gradient(160deg,#f2604d,#e23c2e);color:#fff;border-radius:14px;padding:14px;box-sizing:border-box;box-shadow:0 2px 8px rgba(226,60,46,.3)}
 .grp-rp .rp-t{font-size:16px;font-weight:700}
 .grp-rp .rp-n{font-size:13px;opacity:.92;margin-top:4px;word-break:break-word}
 .grp-rp .rp-s{font-size:11.5px;opacity:.85;margin-top:10px;border-top:1px solid rgba(255,255,255,.35);padding-top:8px}
 .grp-rp.done{opacity:.75}
-.grp-compose{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid #eee}
+.grp-compose{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--grp-head);border-top:1px solid rgba(0,0,0,.06)}
 .grp-compose textarea{flex:1;min-width:0;border:1px solid #e2e2e6;border-radius:18px;padding:9px 14px;font-size:15px;resize:none;max-height:110px;font-family:inherit;box-sizing:border-box;background:#fff;color:#222}
 .grp-compose textarea:disabled{background:#f0f0f2;color:#aaa}
 .grp-cbtn{border:0;background:#f0f0f3;color:#333;border-radius:50%;width:38px;height:38px;font-size:17px;cursor:pointer;flex:none}
-.grp-send{border:0;background:#07c160;color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;flex:none}
+.grp-send{border:0;background:var(--grp-send);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;flex:none}
 .grp-send:disabled{background:#ccc}
 .grp-mem{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #f4f4f4}
 .grp-mem img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#e9ebf0}
 .grp-mem .nm{flex:1;min-width:0;font-size:14.5px;color:#222}
 .grp-mem .nm small{display:block;color:#999;font-size:11.5px;margin-top:2px}
 .grp-mini{border:1px solid #e2e2e6;background:#fff;color:#444;border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer;white-space:nowrap}
-.grp-mini.on{background:#222;color:#fff;border-color:#222}
+.grp-mini.on{background:var(--grp-accent,#222);color:#fff;border-color:var(--grp-accent,#222)}
 .grp-mini.red{color:#e23c2e;border-color:#f3c1bb}
 .grp-check{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #f4f4f4;cursor:pointer}
 .grp-check img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#e9ebf0}
 .grp-check .nm{flex:1;font-size:14.5px;color:#222}
 .grp-check input{width:20px;height:20px;accent-color:#07c160}
+.grp-at{color:var(--grp-accent);font-weight:600}
+.grp-msg.mine .grp-at{color:inherit;text-decoration:underline}
+.grp-notice{margin:0 0 14px;background:#fff8e6;border:1px solid #f3e3b3;color:#8a6d1f;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.5}
+.grp-mention-bar{display:none;gap:8px;overflow-x:auto;padding:8px 12px;background:rgba(255,255,255,.97);border-top:1px solid #eee;-webkit-overflow-scrolling:touch}
+.grp-mention-bar.show{display:flex}
+.grp-mention-chip{display:flex;align-items:center;gap:7px;border:1px solid #e2e2e6;background:#fff;border-radius:999px;padding:5px 12px 5px 6px;font-size:13.5px;color:#222;cursor:pointer;white-space:nowrap;flex:none}
+.grp-mention-chip img{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#e9ebf0}
+#groupSettingsScreen{display:none;flex-direction:column;background:var(--grp-set-bg)}
+#groupSettingsScreen.active{display:flex}
+.grp-set-head{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:var(--grp-set-bg)}
+.grp-set-head .bk{border:0;background:none;font-size:22px;color:#222;padding:2px 8px;cursor:pointer}
+.grp-set-head b{flex:1;text-align:center;font-size:16.5px;color:#222;margin-right:34px}
+.grp-set-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 0 calc(28px + env(safe-area-inset-bottom));box-sizing:border-box}
+.grp-set-card{background:var(--grp-card);margin:var(--grp-card-margin);border-radius:var(--grp-card-radius);padding:4px 16px;box-sizing:border-box}
+.grp-set-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 6px;padding:16px 2px 12px}
+.grp-set-person{text-align:center;min-width:0;position:relative;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.grp-set-person img{width:52px;height:52px;border-radius:var(--grp-av-radius);object-fit:cover;background:#e9ebf0;display:block;margin:0 auto}
+.grp-set-person .pn{display:block;font-size:12px;color:#333;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp-set-person .pr{display:block;font-size:10.5px;color:#b08a2e;margin-top:1px}
+.grp-set-person .kickx{position:absolute;top:-6px;right:calc(50% - 32px);width:20px;height:20px;border-radius:50%;background:#fa5151;color:#fff;font-size:14px;line-height:20px;text-align:center}
+.grp-set-add{width:52px;height:52px;border:1.5px dashed #c9c9ce;border-radius:var(--grp-av-radius);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:26px;color:#9a9aa0;background:#fff;box-sizing:border-box}
+.grp-set-row{display:flex;align-items:center;gap:10px;min-height:54px;border-bottom:1px solid #f0f0f0;box-sizing:border-box}
+.grp-set-row:last-child{border-bottom:0}
+.grp-set-row .lb{font-size:15.5px;color:#222;flex:none}
+.grp-set-row .vl{flex:1;min-width:0;text-align:right;color:#999;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp-set-row .chev{color:#c7c7cc;font-size:18px;flex:none}
+.grp-set-row input[type=text]{flex:1;min-width:0;border:0;outline:0;text-align:right;font-size:15px;color:#222;background:none;font-family:inherit;padding:8px 0}
+.grp-set-row button.rowbtn{flex:1;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;cursor:pointer;font-family:inherit;text-align:left;min-height:54px}
+.grp-set-note{font-size:12.5px;color:#999;line-height:1.6;padding:10px 2px}
+.grp-set-danger{width:100%;border:0;background:transparent;color:#fa5151;font-size:16px;padding:16px 0;cursor:pointer;font-family:inherit}
+.grp-set-plain{width:100%;border:0;background:transparent;color:#222;font-size:16px;padding:16px 0;cursor:pointer;font-family:inherit;border-bottom:1px solid #f0f0f0}
+.grp-set-sub{padding:6px 0 12px}
+.grp-set-sub .subnote{margin:6px 0}
 .grp-rp-page{position:fixed;inset:0;z-index:99990;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:-apple-system,'PingFang SC',sans-serif}
 .grp-rp-top{position:relative;background:linear-gradient(180deg,#f2604d,#ee4a38);height:150px;border-radius:0 0 50% 50%/0 0 46px 46px;box-shadow:0 2px 0 #f3d9a4}
 .grp-rp-top .bk{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top));border:0;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:4px 8px}
@@ -22911,7 +22977,8 @@ function ensureGroupScreen(){
  const body=mel('div','grp-body');body.id='grpBody';
  const comp=mel('div','grp-compose');
  const plus=btn('＋',gPlusMenu,'grp-cbtn');plus.setAttribute('aria-label','更多功能');
- const inp=mel('textarea','chat-enter-input');inp.id='groupInput';inp.rows=1;inp.placeholder='发消息…';
+ const inp=mel('textarea','chat-enter-input');inp.id='groupInput';inp.rows=1;inp.placeholder='发消息…（输入 @ 可以@成员）';
+ inp.addEventListener('input',gMentionBarUpdate);
  inp.addEventListener('keydown',e=>{
   if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return;
   const onEnter=(()=>{try{return localStorage.getItem('l_enter_send')!=='0'}catch(x){return true}})();
@@ -22919,7 +22986,8 @@ function ensureGroupScreen(){
  });
  const send=btn('发送',gSend,'grp-send');send.id='grpSendBtn';
  comp.append(plus,inp,send);
- sec.append(head,body,comp);
+ const mbar=mel('div','grp-mention-bar');mbar.id='grpMentionBar';
+ sec.append(head,body,mbar,comp);
  $('phone').append(sec);
 }
 function gBack(){
@@ -22938,14 +23006,59 @@ function openGroup(id){
  curGroupId=id;curGroupApp=g.app;ensureGroupScreen();gExpireCheck();
  setScreen('groupChatScreen');renderGroup();
 }
+function gPeople(g){return ['me'].concat(g.members)}
+function gParseMentions(g,text){
+ const out=[];
+ if(text.includes('@所有人'))out.push('all');
+ gPeople(g).forEach(w=>{if(text.includes('@'+gNameOf(w)))out.push(w)});
+ return out;
+}
+function gRichBubble(g,text){
+ const bub=mel('div','grp-bub');
+ const names=gPeople(g).map(w=>gNameOf(w)).concat(['所有人']).sort((a,b)=>b.length-a.length);
+ let rest=String(text||'');
+ while(rest){
+  let idx=-1,hit=null;
+  names.forEach(n=>{const i=rest.indexOf('@'+n);if(i>=0&&(idx<0||i<idx)){idx=i;hit=n}});
+  if(idx<0){bub.append(document.createTextNode(rest));break}
+  if(idx>0)bub.append(document.createTextNode(rest.slice(0,idx)));
+  bub.append(mel('span','grp-at','@'+hit));
+  rest=rest.slice(idx+hit.length+1);
+ }
+ return bub;
+}
+function gMentionBarUpdate(){
+ const bar=$('grpMentionBar'),inp=$('groupInput'),g=gById(curGroupId);
+ if(!bar||!inp||!g)return;
+ const m=inp.value.match(/@([^\s@]*)$/);
+ bar.replaceChildren();
+ if(!m){bar.classList.remove('show');return}
+ const q=m[1];
+ const cand=[{who:'all',name:'所有人'}].concat(gPeople(g).filter(w=>w!=='me').map(w=>({who:w,name:gNameOf(w)})))
+  .filter(x=>!q||x.name.includes(q));
+ if(!cand.length){bar.classList.remove('show');return}
+ cand.forEach(x=>{
+  const chip=mel('button','grp-mention-chip');
+  if(x.who!=='all'){const im=mel('img');setImg(im,gAvOf(x.who));chip.append(im)}
+  chip.append(mel('span','','@'+x.name));
+  chip.onclick=()=>{
+   inp.value=inp.value.replace(/@[^\s@]*$/,'@'+x.name+' ');
+   bar.classList.remove('show');inp.focus();
+  };
+  bar.append(chip);
+ });
+ bar.classList.add('show');
+}
 function renderGroup(){
  ensureGroupScreen();
  const g=gById(curGroupId),body=$('grpBody');if(!body)return;
+ gApplyTheme($('groupChatScreen'),g);
  body.replaceChildren();
  if(!g){body.append(mel('div','grp-empty','这个群聊不存在了'));return}
  $('grpTitle').textContent=g.name+'（'+(g.members.length+1)+'）';
  const muted=gMutedInfo(g,'me');
  $('grpSub').textContent=(GAPPS[g.app]||'')+'群聊 · 群主 '+gNameOf(g.owner);
+ if(g.notice)body.append(mel('div','grp-notice','📢 群公告：'+g.notice));
  g.msgs.forEach(m=>{
   if(m.k==='sys'){body.append(mel('div','grp-sys',m.t));return}
   const mine=m.from==='me';
@@ -22964,7 +23077,7 @@ function renderGroup(){
     mel('div','rp-s',done?'已被抢完':claimed?'你已领取 ¥'+(m.claims.me/100).toFixed(2):'拼手气红包 · 还剩 '+m.left+' 个，点击领取'));
    card.onclick=()=>gRpTap(g.id,m.id);
    col.append(card);
-  }else col.append(mel('div','grp-bub',m.t||''));
+  }else col.append(gRichBubble(g,m.t||''));
   row.append(av,col);body.append(row);
  });
  const inp=$('groupInput'),send=$('grpSendBtn');
@@ -22986,18 +23099,34 @@ function gSpeak(gid,who,text){
  const g=gById(gid);if(!g||gIsMuted(g,who))return false;
  gPushMsg(gid,{id:uid(),from:who,t:text,ts:Date.now()});return true;
 }
-function gMembersReply(gid,force){
+function gMemberSpeakOnce(gid,cid,mentioned){
+ const gg=gById(gid);if(!gg||!gg.members.includes(cid)||gIsMuted(gg,cid))return;
+ let text=randomCard(cid);
+ if(gChance('grpMention',cid,20)){
+  const others=gPeople(gg).filter(w=>w!==cid);
+  const target=mentioned?'me':pick(others);
+  if(target)text='@'+gNameOf(target)+' '+text;
+ }
+ gSpeak(gid,cid,text);
+ if(gChance('grpExtra',cid,35))setTimeout(()=>{
+  const g2=gById(gid);if(g2&&g2.members.includes(cid)&&!gIsMuted(g2,cid))gSpeak(gid,cid,randomCard(cid));
+ },randInt(1200,3200));
+ if(gChance('grpRpSend',cid,3))setTimeout(()=>gRpAutoSend(gid,cid),randInt(1800,4200));
+}
+function gMembersReply(gid,force,mentions){
  const g=gById(gid);if(!g)return;
  const pool=g.members.filter(id=>charById(id)&&!gIsMuted(g,id));
  if(!pool.length){if(force)toast('成员都被禁言了，暂时没人能说话');return}
- const n=force?Math.min(pool.length,randInt(1,3)):Math.min(pool.length,randInt(1,2));
- const chosen=pool.slice().sort(()=>Math.random()-.5).slice(0,n);
- chosen.forEach((cid,i)=>{
-  setTimeout(()=>{
-   const gg=gById(gid);if(!gg||gIsMuted(gg,cid))return;
-   gSpeak(gid,cid,randomCard(cid));
-   if(Math.random()<.35)setTimeout(()=>{const g2=gById(gid);if(g2&&!gIsMuted(g2,cid))gSpeak(gid,cid,randomCard(cid))},randInt(1200,3200));
-  },randInt(900,2200)+i*randInt(1400,3000));
+ mentions=mentions||[];
+ const mentionedIds=mentions.includes('all')?pool.slice():pool.filter(id=>mentions.includes(id));
+ const rest=pool.filter(id=>!mentionedIds.includes(id));
+ const n=force?Math.min(rest.length,randInt(1,3)):Math.min(rest.length,randInt(1,2));
+ const normal=rest.slice().sort(()=>Math.random()-.5).slice(0,n);
+ const queue=[];
+ mentionedIds.forEach(cid=>{if(gChance('grpMentionReply',cid,100))queue.push({cid,mentioned:true})});
+ normal.forEach(cid=>{if(force||gChance('grpReply',cid,100))queue.push({cid,mentioned:false})});
+ queue.forEach((q,i)=>{
+  setTimeout(()=>gMemberSpeakOnce(gid,q.cid,q.mentioned),randInt(900,2200)+i*randInt(1400,3000));
  });
 }
 function gSend(){
@@ -23005,9 +23134,11 @@ function gSend(){
  const t=inp.value.trim();if(!t||!curGroupId)return;
  const g=gById(curGroupId);if(!g)return;
  if(gIsMuted(g,'me')){toast('你已被禁言，暂时不能发言');return}
- inp.value='';
+ inp.value='';const mb=$('grpMentionBar');if(mb)mb.classList.remove('show');
+ const mentions=gParseMentions(g,t);
  gSpeak(curGroupId,'me',t);
- gMembersReply(curGroupId,false);
+ gMembersReply(curGroupId,false,mentions);
+ setTimeout(()=>gAutoManage(curGroupId),randInt(3800,6500));
 }
 function gPlusMenu(){
  const g=gById(curGroupId);if(!g)return;
@@ -23021,7 +23152,8 @@ function gPlusMenu(){
    gRpCompose(pick(pool));
   });
   add('💬 让他们说话',()=>gMembersReply(curGroupId,true));
-  add('⚙ 群聊设置（管理员 / 禁言 / 群主）',()=>gSettings(curGroupId));
+  add('@ @成员 / @所有人',()=>{const inp=$('groupInput');if(inp){inp.value+='@';inp.focus();gMentionBarUpdate()}});
+  add('⚙ 群聊设置',()=>gSettings(curGroupId));
   const r=mel('div','row');r.append(btn('取消',closeModal));c.append(r);
  });
 }
@@ -23072,16 +23204,28 @@ function gRpClaim(gid,mid,who){
  if(activeScreen==='groupChatScreen'&&curGroupId===gid)renderGroup();
  return got;
 }
+function gRpAutoSend(gid,cid){
+ const g=gById(gid);if(!g||!g.members.includes(cid)||gIsMuted(g,cid))return;
+ const count=g.members.length+1;
+ const bal=wlBal(cid);if(bal<count)return;
+ const cents=Math.min(bal,randInt(100,1000));
+ if(cents<count)return;
+ wlAddBal(cid,-cents);saveWallet();
+ const m={id:uid(),k:'grp_rp',from:cid,total:cents,count,left:count,remain:cents,claims:{},note:pick(['恭喜发财，大吉大利','大家辛苦了','拼手气啦','开心一下']),ts:Date.now()};
+ gPushMsg(gid,m);
+ gRpAutoGrab(gid,m.id);
+}
 function gRpAutoGrab(gid,mid){
  const g=gById(gid);if(!g)return;
  const pool=g.members.filter(id=>charById(id)).sort(()=>Math.random()-.5);
  pool.forEach((cid,i)=>{
+  if(!gChance('grpRpGrab',cid,100))return;
   setTimeout(()=>{
    const got=gRpClaim(gid,mid,cid);
    if(got!=null){
     const gg=gById(gid),m=gg&&gg.msgs.find(x=>x.id===mid);
     if(m&&m.left<=0)gRpDone(gid,mid);
-    else if(Math.random()<.5&&gg&&!gIsMuted(gg,cid))gSpeak(gid,cid,randomCard(cid));
+    else if(gChance('grpRpSpeak',cid,50)&&gg&&!gIsMuted(gg,cid))gSpeak(gid,cid,randomCard(cid));
    }
   },randInt(800,2600)+i*randInt(900,2400));
  });
@@ -23176,6 +23320,7 @@ function gMute(gid,by,target){
   else{g.mutes=g.mutes||{};g.mutes[target]={by,until};gSys(g,gNameOf(by)+' 将 '+gNameOf(target)+' 禁言 '+mins+' 分钟')}
  });
  if(activeScreen==='groupChatScreen'&&curGroupId===gid)renderGroup();
+ if(activeScreen==='groupSettingsScreen'&&curGroupId===gid)renderGroupSettings();
  toast('已禁言 '+mins+' 分钟');
 }
 function gUnmute(gid,target){
@@ -23184,26 +23329,72 @@ function gUnmute(gid,target){
   else if(g.mutes&&g.mutes[target]){delete g.mutes[target];gSys(g,gNameOf(target)+' 的禁言已解除')}
  });
  if(activeScreen==='groupChatScreen'&&curGroupId===gid)renderGroup();
+ if(activeScreen==='groupSettingsScreen'&&curGroupId===gid)renderGroupSettings();
 }
-function gMuteMenu(gid,by){
- const g=gById(gid);if(!g)return;
- showModal(c=>{
-  c.append(mel('h3','','禁言（'+gNameOf(by)+' 操作）'));
-  c.append(mel('div','subnote','禁言时长 5 / 10 / 15 分钟随机。谁禁的谁解，或等时间到自动解除。'));
-  const add=(t,f)=>{const b=btn(t,()=>{closeModal();f()});b.style.cssText='display:block;width:100%;margin:6px 0';c.append(b)};
-  if(g.allMute&&g.allMute.until>Date.now()){
-   if(g.allMute.by===by)add('解除全体禁言',()=>gUnmute(gid,'all'));
-   else c.append(mel('div','subnote','全体禁言中（'+gNameOf(g.allMute.by)+' 禁的，只有他能提前解除）'));
-  }else add('禁言全部人',()=>gMute(gid,by,'all'));
-  ['me'].concat(g.members).filter(w=>w!==by&&!gCanMute(g,w)).forEach(w=>{
-   const m=(g.mutes||{})[w];
-   if(m&&m.until>Date.now()){
-    if(m.by===by)add('解除 '+gNameOf(w)+' 的禁言',()=>gUnmute(gid,w));
-    else c.append(mel('div','subnote',gNameOf(w)+' 禁言中（'+gNameOf(m.by)+' 禁的）'));
-   }else add('禁言 '+gNameOf(w),()=>gMute(gid,by,w));
-  });
-  const r=mel('div','row');r.append(btn('取消',closeModal));c.append(r);
+function gMuteInline(gid,by){
+ const g=gById(gid);const box=mel('div','grp-set-sub');if(!g)return box;
+ box.append(mel('div','subnote','禁言时长 5 / 10 / 15 分钟随机，有系统提示。谁禁的谁解，或等时间到自动解除。'));
+ const add=(t,f)=>{const b=btn(t,f);b.style.cssText='display:block;width:100%;margin:6px 0';box.append(b)};
+ if(g.allMute&&g.allMute.until>Date.now()){
+  if(g.allMute.by===by)add('解除全体禁言',()=>gUnmute(gid,'all'));
+  else box.append(mel('div','subnote','全体禁言中（'+gNameOf(g.allMute.by)+' 禁的，只有他能提前解除）'));
+ }else add('禁言全部人',()=>gMute(gid,by,'all'));
+ gPeople(g).filter(w=>w!==by&&!gCanMute(g,w)).forEach(w=>{
+  const m=(g.mutes||{})[w];
+  if(m&&m.until>Date.now()){
+   if(m.by===by)add('解除 '+gNameOf(w)+' 的禁言',()=>gUnmute(gid,w));
+   else box.append(mel('div','subnote',gNameOf(w)+' 禁言中（'+gNameOf(m.by)+' 禁的）'));
+  }else add('禁言 '+gNameOf(w),()=>gMute(gid,by,w));
  });
+ return box;
+}
+
+/* ---- 踢人 / 解散：只有群主可以 ---- */
+function gKick(gid,by,target){
+ const g=gById(gid);if(!g||g.owner!==by||target===by)return false;
+ if(target==='me'){
+  gSave(gLoad().filter(x=>x.id!==gid));
+  toast(gNameOf(by)+' 把你移出了群聊');
+  if(curGroupId===gid){curGroupId=null;gBack()}
+  return true;
+ }
+ gUpdate(gid,gg=>{
+  gg.members=gg.members.filter(x=>x!==target);
+  gg.admins=(gg.admins||[]).filter(x=>x!==target);
+  if(gg.mutes)delete gg.mutes[target];
+  gSys(gg,gNameOf(by)+' 将 '+gNameOf(target)+' 移出群聊');
+ });
+ if(activeScreen==='groupChatScreen'&&curGroupId===gid)renderGroup();
+ if(activeScreen==='groupSettingsScreen'&&curGroupId===gid)renderGroupSettings();
+ return true;
+}
+function gDissolve(gid,by){
+ const g=gById(gid);if(!g||g.owner!==by)return false;
+ const app=g.app;
+ gSave(gLoad().filter(x=>x.id!==gid));
+ toast(by==='me'?'群聊已解散':gNameOf(by)+' 解散了群聊');
+ if(curGroupId===gid){curGroupId=null;curGroupApp=app;gBack()}
+ return true;
+}
+function gAutoManage(gid){
+ const g=gById(gid);if(!g)return;
+ const ops=[];
+ if(g.owner!=='me')ops.push(g.owner);
+ (g.admins||[]).forEach(w=>{if(w!=='me'&&!ops.includes(w))ops.push(w)});
+ for(const op of ops){
+  const gg=gById(gid);if(!gg)return;
+  if(gg.owner===op&&gChance('grpDissolve',op,0)){gDissolve(gid,op);return}
+  if(gg.owner===op&&gChance('grpKick',op,1)){
+   const targets=gPeople(gg).filter(w=>w!==op);
+   if(targets.length){gKick(gid,op,pick(targets));return}
+  }
+  if(gChance('grpMute',op,3)){
+   const now=Date.now();
+   if(gChance('grpMuteAll',op,30)&&!(gg.allMute&&gg.allMute.until>now)){gMute(gid,op,'all');return}
+   const targets=gPeople(gg).filter(w=>w!==op&&!gCanMute(gg,w)&&!gIsMuted(gg,w));
+   if(targets.length){gMute(gid,op,pick(targets));return}
+  }
+ }
 }
 
 /* ---- 建群 / 设置 ---- */
@@ -23235,83 +23426,194 @@ function gCreate(app){
   c.append(r);
  });
 }
+function ensureGroupSettingsScreen(){
+ if($('groupSettingsScreen'))return;
+ const sec=mel('section','screen app-screen');sec.id='groupSettingsScreen';
+ const head=mel('header','grp-set-head');
+ const bk=btn('‹',()=>{setScreen('groupChatScreen');renderGroup()},'bk');bk.setAttribute('aria-label','返回群聊');
+ head.append(bk,mel('b','','群聊设置'));
+ const body=mel('div','grp-set-body');body.id='grpSetBody';
+ sec.append(head,body);
+ $('phone').append(sec);
+}
 function gSettings(gid){
  const g=gById(gid);if(!g)return;
- showModal(c=>{
-  c.append(mel('h3','','群聊设置'));
-  const name=mel('input');name.value=g.name;name.maxLength=30;name.style.cssText='width:100%;margin:6px 0;box-sizing:border-box';
-  c.append(mel('div','subnote','群聊名字'),name);
-  const saveName=btn('保存名字',()=>{gUpdate(gid,gg=>{gg.name=name.value.trim()||gg.name});closeModal();renderGroup();toast('已保存')});
-  saveName.style.cssText='display:block;width:100%;margin:4px 0 10px';c.append(saveName);
-  c.append(mel('div','subnote','群成员（管理员由你设置；群主可转移）'));
-  const people=['me'].concat(g.members);
-  people.forEach(w=>{
-   const row=mel('div','grp-mem');
-   const im=mel('img');setImg(im,gAvOf(w));
-   const nm=mel('div','nm',gNameOf(w));
-   const role=gRole(g,w),mi=gMutedInfo(g,w);
-   nm.append(mel('small','',(role||'成员')+(mi?' · 禁言中（还剩约 '+Math.max(1,Math.ceil((mi.until-Date.now())/60000))+' 分钟）':'')));
-   row.append(im,nm);
-   if(w!=='me'&&g.owner!==w){
-    const adm=btn(g.admins.includes(w)?'取消管理员':'设为管理员',()=>{
-     gUpdate(gid,gg=>{
-      if(gg.admins.includes(w)){gg.admins=gg.admins.filter(x=>x!==w);gSys(gg,gNameOf(w)+' 不再是管理员')}
-      else{gg.admins.push(w);gSys(gg,gNameOf(w)+' 被设为管理员')}
-     });closeModal();renderGroup();gSettings(gid);
-    },'grp-mini'+(g.admins.includes(w)?' on':''));
-    row.append(adm);
-   }
-   if(g.owner!==w){
-    row.append(btn('转让群主',()=>{
-     if(!confirm('确定把群主转让给 '+gNameOf(w)+'？'))return;
-     gUpdate(gid,gg=>{gg.owner=w;gg.admins=(gg.admins||[]).filter(x=>x!==w);gSys(gg,'群主已转让给 '+gNameOf(w))});
-     closeModal();renderGroup();toast('群主已转让');
-    },'grp-mini'));
-   }
-   if(w!=='me'){
-    row.append(btn('移出',()=>{
-     if(!confirm('确定把 '+gNameOf(w)+' 移出群聊？'))return;
-     gUpdate(gid,gg=>{gg.members=gg.members.filter(x=>x!==w);gg.admins=(gg.admins||[]).filter(x=>x!==w);if(gg.owner===w)gg.owner='me';gSys(gg,gNameOf(w)+' 已被移出群聊')});
-     closeModal();renderGroup();
-    },'grp-mini red'));
-   }
-   c.append(row);
-  });
-  const add=(t,f)=>{const b=btn(t,()=>{closeModal();f()});b.style.cssText='display:block;width:100%;margin:6px 0';c.append(b)};
-  add('＋ 拉梦角进群',()=>gAddMembers(gid));
-  people.filter(w=>gCanMute(g,w)).forEach(w=>{
-   add('🔇 '+(w==='me'?'我来禁言 / 解禁':'让 '+gNameOf(w)+' 禁言 / 解禁'),()=>gMuteMenu(gid,w));
-  });
-  add('🧹 清空聊天记录',()=>{if(confirm('确定清空这个群聊的记录？')){gUpdate(gid,gg=>{gg.msgs=[]});renderGroup()}});
-  add('🗑 解散群聊',()=>{
-   if(!confirm('确定解散这个群聊？记录会一起删除'))return;
-   gSave(gLoad().filter(x=>x.id!==gid));curGroupId=null;gBack();
-  });
-  const r=mel('div','row');r.append(btn('关闭',closeModal));c.append(r);
- });
+ curGroupId=gid;curGroupApp=g.app;
+ ensureGroupSettingsScreen();
+ setScreen('groupSettingsScreen');
+ renderGroupSettings();
+ const bd=$('grpSetBody');if(bd)bd.scrollTop=0;
 }
-function gAddMembers(gid){
- const g=gById(gid);if(!g)return;
- const rest=loadCharacters().filter(ch=>!g.members.includes(ch.id));
- showModal(c=>{
-  c.append(mel('h3','','拉梦角进群'));
-  if(!rest.length)c.append(mel('div','subnote','所有梦角都已经在群里了'));
-  const boxes={};
-  rest.forEach(ch=>{
-   const row=mel('label','grp-check');
-   const im=mel('img');setImg(im,cAvatar(ch));
-   const cb=mel('input');cb.type='checkbox';boxes[ch.id]=cb;
-   row.append(im,mel('span','nm',ch.name),cb);c.append(row);
+function renderGroupSettings(){
+ ensureGroupSettingsScreen();
+ const body=$('grpSetBody');if(!body)return;
+ const gid=curGroupId,g=gById(gid);
+ gApplyTheme($('groupSettingsScreen'),g);
+ body.replaceChildren();
+ if(!g){body.append(mel('div','grp-empty','这个群聊不存在了'));return}
+ const people=gPeople(g);
+ const card=()=>{const c=mel('div','grp-set-card');body.append(c);return c};
+ const rowBtn=(parent,label,value,fn)=>{
+  const row=mel('div','grp-set-row');
+  const b=mel('button','rowbtn');
+  b.append(mel('span','lb',label));
+  if(value)b.append(mel('span','vl',value));
+  b.append(mel('span','chev','›'));
+  b.onclick=fn;row.append(b);parent.append(row);return row;
+ };
+
+ /* 成员格子（像微信群聊设置整页） */
+ const c1=card();
+ const grid=mel('div','grp-set-grid');
+ people.forEach(w=>{
+  const person=mel('button','grp-set-person');
+  const im=mel('img');setImg(im,gAvOf(w));im.alt=gNameOf(w);
+  person.append(im,mel('span','pn',gNameOf(w)));
+  const role=gRole(g,w);
+  if(role)person.append(mel('span','pr',role));
+  if(gSetKickMode&&g.owner==='me'&&w!=='me')person.append(mel('span','kickx','−'));
+  person.onclick=()=>{
+   if(gSetKickMode&&g.owner==='me'&&w!=='me'){
+    if(confirm('确定把 '+gNameOf(w)+' 踢出群聊？'))gKick(gid,'me',w);
+   }
+  };
+  grid.append(person);
+ });
+ const addBox=mel('button','grp-set-person');
+ addBox.append(mel('span','grp-set-add','＋'),mel('span','pn','添加'));
+ addBox.onclick=()=>{gSetAdd=!gSetAdd;renderGroupSettings()};
+ grid.append(addBox);
+ const kickBox=mel('button','grp-set-person');
+ kickBox.append(mel('span','grp-set-add','−'),mel('span','pn',g.owner==='me'?'踢人':'群主踢人'));
+ kickBox.onclick=()=>{gSetKickMode=!gSetKickMode;renderGroupSettings()};
+ grid.append(kickBox);
+ c1.append(grid);
+ if(gSetKickMode&&g.owner==='me')c1.append(mel('div','grp-set-note','踢人模式：点成员头像把他踢出群聊（只有群主能踢人）。再点一次「−」退出。'));
+ if(gSetKickMode&&g.owner!=='me'){
+  const sub=mel('div','grp-set-sub');
+  sub.append(mel('div','subnote','只有群主 '+gNameOf(g.owner)+' 能踢人。点下面让群主踢出：'));
+  people.filter(w=>w!==g.owner).forEach(w=>{
+   const b=btn('让群主踢出 '+gNameOf(w),()=>{
+    if(confirm('确定让群主把 '+gNameOf(w)+' 踢出群聊？'))gKick(gid,g.owner,w);
+   });
+   b.style.cssText='display:block;width:100%;margin:6px 0';sub.append(b);
   });
-  const r=mel('div','row');
-  r.append(btn('取消',closeModal),btn('拉进群',()=>{
+  c1.append(sub);
+ }
+ if(gSetAdd)c1.append(gAddInline(gid));
+
+ /* 群信息 */
+ const c2=card();
+ const nameRow=mel('div','grp-set-row');
+ const nameInp=mel('input');nameInp.type='text';nameInp.value=g.name;nameInp.maxLength=30;
+ nameRow.append(mel('span','lb','群聊名称'),nameInp,btn('保存',()=>{
+  const v=nameInp.value.trim();if(!v)return toast('群聊名字不能为空');
+  gUpdate(gid,gg=>{gg.name=v});renderGroupSettings();toast('已保存');
+ },'grp-mini'));
+ c2.append(nameRow);
+ const noticeRow=mel('div','grp-set-row');
+ const noticeInp=mel('input');noticeInp.type='text';noticeInp.value=g.notice||'';noticeInp.maxLength=120;noticeInp.placeholder='未设置';
+ noticeRow.append(mel('span','lb','群公告'),noticeInp,btn('保存',()=>{
+  const v=noticeInp.value.trim();
+  gUpdate(gid,gg=>{gg.notice=v;if(v)gSys(gg,'群公告已更新：'+v)});
+  renderGroupSettings();toast(v?'群公告已保存':'群公告已清空');
+ },'grp-mini'));
+ c2.append(noticeRow);
+ const infoRow=(label,value)=>{const r=mel('div','grp-set-row');r.append(mel('span','lb',label),mel('span','vl',value));c2.append(r)};
+ infoRow('群主',gNameOf(g.owner));
+ infoRow('管理员',(g.admins||[]).length?g.admins.map(w=>gNameOf(w)).join('、'):'未设置（由你设置）');
+ infoRow('所在软件',(GAPPS[g.app]||'')+' · 共 '+people.length+' 人');
+ rowBtn(c2,'群聊概率设置','机率设置 · 群聊',()=>{
+  openSettings('probs');
+  try{curPG='group';renderProbs()}catch(e){}
+ });
+
+ /* 成员管理 */
+ const c3=card();
+ c3.append(mel('div','grp-set-note','成员管理：管理员由你设置，群主可转让；只有群主能踢人。'));
+ people.forEach(w=>{
+  const row=mel('div','grp-mem');
+  const im=mel('img');setImg(im,gAvOf(w));
+  const nm=mel('div','nm',gNameOf(w));
+  const role=gRole(g,w),mi=gMutedInfo(g,w);
+  nm.append(mel('small','',(role||'成员')+(mi?' · 禁言中（还剩约 '+Math.max(1,Math.ceil((mi.until-Date.now())/60000))+' 分钟）':'')));
+  row.append(im,nm);
+  if(w!=='me'&&g.owner!==w){
+   row.append(btn((g.admins||[]).includes(w)?'取消管理员':'设为管理员',()=>{
+    gUpdate(gid,gg=>{
+     gg.admins=gg.admins||[];
+     if(gg.admins.includes(w)){gg.admins=gg.admins.filter(x=>x!==w);gSys(gg,gNameOf(w)+' 不再是管理员')}
+     else{gg.admins.push(w);gSys(gg,gNameOf(w)+' 被设为管理员')}
+    });renderGroupSettings();
+   },'grp-mini'+((g.admins||[]).includes(w)?' on':'')));
+  }
+  if(g.owner!==w){
+   row.append(btn('转让群主',()=>{
+    if(!confirm('确定把群主转让给 '+gNameOf(w)+'？转让后只有他能踢人和解散群聊'))return;
+    gUpdate(gid,gg=>{gg.owner=w;gg.admins=(gg.admins||[]).filter(x=>x!==w);gSys(gg,'群主已转让给 '+gNameOf(w))});
+    renderGroupSettings();toast('群主已转让');
+   },'grp-mini'));
+  }
+  if(g.owner==='me'&&w!=='me'){
+   row.append(btn('踢出',()=>{
+    if(confirm('确定把 '+gNameOf(w)+' 踢出群聊？'))gKick(gid,'me',w);
+   },'grp-mini red'));
+  }
+  c3.append(row);
+ });
+
+ /* 禁言 */
+ const c4=card();
+ c4.append(mel('div','grp-set-note','禁言：群主和管理员可以禁言全部人或某个人。点操作人展开。'));
+ people.filter(w=>gCanMute(g,w)).forEach(w=>{
+  rowBtn(c4,w==='me'?'我来禁言 / 解禁':'让 '+gNameOf(w)+' 禁言 / 解禁',gSetMuteBy===w?'收起':'',()=>{
+   gSetMuteBy=gSetMuteBy===w?null:w;renderGroupSettings();
+  });
+  if(gSetMuteBy===w)c4.append(gMuteInline(gid,w));
+ });
+ if(!people.some(w=>gCanMute(g,w)))c4.append(mel('div','grp-set-note','现在没有群主 / 管理员可以禁言。'));
+
+ /* 概率说明 */
+ const c5=card();
+ c5.append(mel('div','grp-set-note','群聊的概率都在「设置 → 机率设置 → 群聊」里按每位梦角分别调整：回复、多发一条、@、被 @ 回复、抢红包、抢到后说话、主动发红包、禁言、全体禁言、群主踢人、群主解散。'));
+
+ /* 清空 / 解散 */
+ const c6=card();c6.style.padding='0 16px';
+ const clear=btn('清空聊天记录',()=>{
+  if(confirm('确定清空这个群聊的记录？')){gUpdate(gid,gg=>{gg.msgs=[]});renderGroupSettings();toast('已清空')}
+ },'grp-set-plain');
+ c6.append(clear);
+ const dissolve=btn(g.owner==='me'?'解散群聊':'让群主解散群聊',()=>{
+  if(!confirm(g.owner==='me'?'确定解散这个群聊？记录会一起删除':'确定让群主 '+gNameOf(g.owner)+' 解散这个群聊？记录会一起删除'))return;
+  gDissolve(gid,g.owner);
+ },'grp-set-danger');
+ c6.append(dissolve);
+ const c7=card();
+ c7.append(mel('div','grp-set-note','只有群主能踢人和解散群聊。群主是梦角时，他也可能按「机率设置 · 群聊」里的概率自己禁言、踢人或解散。'));
+}
+try{RENDER.groupSettingsScreen=renderGroupSettings}catch(e){}
+function gAddInline(gid){
+ const g=gById(gid);const box=mel('div','grp-set-sub');if(!g)return box;
+ const rest=loadCharacters().filter(ch=>!g.members.includes(ch.id));
+ box.append(mel('div','subnote','拉梦角进群'));
+ if(!rest.length)box.append(mel('div','subnote','所有梦角都已经在群里了'));
+ const boxes={};
+ rest.forEach(ch=>{
+  const row=mel('label','grp-check');
+  const im=mel('img');setImg(im,cAvatar(ch));
+  const cb=mel('input');cb.type='checkbox';boxes[ch.id]=cb;
+  row.append(im,mel('span','nm',ch.name),cb);box.append(row);
+ });
+ if(rest.length){
+  const b=btn('拉进群',()=>{
    const add=rest.filter(ch=>boxes[ch.id].checked).map(ch=>ch.id);
    if(!add.length)return toast('先选一位梦角');
    gUpdate(gid,gg=>{gg.members=gg.members.concat(add);gSys(gg,add.map(id=>gNameOf(id)).join('、')+' 加入了群聊')});
-   closeModal();renderGroup();
-  },'pri'));
-  c.append(r);
- });
+   gSetAdd=false;renderGroupSettings();
+  },'pri');
+  b.style.cssText='display:block;width:100%;margin:8px 0';box.append(b);
+ }
+ return box;
 }
 
 /* ---- 各 APP 列表注入群聊区 ---- */
@@ -23319,6 +23621,7 @@ function gSection(app){
  const groups=gLoad().filter(g=>g.app===app);
  const card=mel('div','grp-card');
  card.style.margin='10px 0 4px';
+ gApplyTheme(card,{app});
  if(!groups.length)return mel('span','','');
  groups.forEach(g=>{
   const row=mel('button','grp-row');
@@ -23383,11 +23686,11 @@ gWrap('renderWbDmConvList','wb',box=>{
  bar.append(gPlusBtn('wb'));box.prepend(bar);return box;
 });
 gInjectPlus();
-window.__groups={load:gLoad,open:openGroup,create:gCreate};
+window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gSettings,kick:gKick,dissolve:gDissolve,autoManage:gAutoManage,parseMentions:gParseMentions};
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-17*/
+/*SY_MAIN_END_20261223-18*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -23456,7 +23759,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261223-17',SY_SW_VER=62;
+var SY_VERSION='20261223-18',SY_SW_VER=63;
 var checking=false,pendingVer=null,updTimer=null,regRef=null,lastCheck=0;
 var lastAct=Date.now();
 ['pointerdown','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){lastAct=Date.now()},{passive:true,capture:true})});
@@ -28019,7 +28322,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=29) return;
+  if(isApp&&code>=30) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
@@ -28041,7 +28344,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      bar.remove();
    };
   }
-  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v3.8/siyu.apk';
+  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v3.9/siyu.apk';
   /* 立刻先显示（启动画面上也看得到），不等网路；同时绕过快取查最新 version.json，
      若有更新的下载地址就换上，查不到也不影响已显示的横幅。 */
   show(fallback);
