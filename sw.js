@@ -1,6 +1,6 @@
 /* Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v64';
+const VERSION='v65';
 const CACHE='pocket-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='pocket-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
@@ -19,7 +19,7 @@ self.addEventListener('install',event=>{
 event.waitUntil((async()=>{
 try{
 const cache=await caches.open(CACHE);
-const res=await fetch('./index.html',{cache:'reload'});
+const res=await fetch('./index.html',{cache:'no-store'});
 if(!res.ok||!(await validShell(res)))throw new Error('index.html 预缓存不完整，放弃本次更新');
 await cache.put('./index.html',res.clone());
 await cache.put('./',res);
@@ -59,6 +59,7 @@ const url=new URL(req.url);
 const sameOrigin=url.origin===self.location.origin;
 if(!sameOrigin&&!FONT_HOSTS.includes(url.hostname))return;   // 其他跨域（含 AI 服务）不拦截
 if(sameOrigin&&NO_CACHE.test(url.pathname))return;           // 同源接口不缓存
+if(sameOrigin&&(url.pathname.endsWith('/sw.js')||url.searchParams.has('__vcheck')))return; // 版本检查永远直达网络，不进缓存
 if(req.mode==='navigate'){event.respondWith(handleNavigate(event));return}
 event.respondWith(handleAsset(event,req,sameOrigin));
 });
@@ -68,7 +69,7 @@ const isCore=url=>CORE.some(f=>new URL(f,self.location).href===url)||url===new U
 /* 打开页面：外壳优先读缓存，同时后台检查更新 */
 async function handleNavigate(event){
 const cached=(await caches.match('./index.html'))||(await caches.match('./'));
-const recovering=new URL(event.request.url).searchParams.has('syboot');
+const recovering=new URL(event.request.url).searchParams.has('syboot')||new URL(event.request.url).searchParams.has('syfresh');
 if(cached&&!recovering&&(await validShell(cached))){event.waitUntil(updateShell());return cached}
 /* 无缓存 / 缓存已被截断污染 / 页面要求重新读取：绕过 HTTP 缓存抓一份完整的并修复缓存 */
 try{
@@ -96,16 +97,16 @@ if(!(await validShell(res)))return;   // 截断文件不进缓存，旧版继续
 const cache=await caches.open(CACHE);
 const oldRes=await cache.match('./index.html');
 const [nb,ob]=await Promise.all([res.clone().arrayBuffer(),oldRes?oldRes.arrayBuffer():Promise.resolve(null)]);
-let changed=!ob;
+let changed=!ob,nh='';
 if(ob){
-const h=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b))).join(',');
-changed=(await h(nb))!==(await h(ob));
+const h=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b))).map(x=>x.toString(16).padStart(2,'0')).join('');
+nh=await h(nb);changed=nh!==(await h(ob));
 }
 if(!changed)return;
 await cache.put('./index.html',res.clone());
 await cache.put('./',res);
 const cs=await self.clients.matchAll({type:'window'});
-cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION}));
+cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION,shellChanged:true,hash:nh.slice(0,16)}));
 }catch(_){/* 网络不可用：保持现有缓存 */}
 }
 
