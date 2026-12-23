@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-24">
+<meta name="sy-version" content="20261223-25">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23955,7 +23955,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-24*/
+/*SY_MAIN_END_20261223-25*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24026,7 +24026,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-24',SY_SW_VER=69;
+var SY_VERSION='20261223-25',SY_SW_VER=70;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -28624,7 +28624,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=36) return;
+  if(isApp&&code>=37) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
@@ -28680,7 +28680,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 (function(){
  if(window.__tapFix)return; window.__tapFix=1;
  var SEL='button,a[href],[role="button"],[data-open],[data-wxtab],.wx-contact-row,.wx-find-row,.wx-me-row,.moru-contact-row,.moru-contact-card,.th-contact-row,.wb-conv-item,.ig-conv,.cx-room,.app-icon';
- var rec=null, suppressEl=new WeakMap(), suppressKey={};
+ var rec=null, suppressEl=new WeakMap(), suppressKey={}, ghost=null;
  function cand(t){
   if(!t||t.nodeType!==1||!t.closest)return null;
   if(t.closest('input,textarea,select,label,[contenteditable]'))return null;
@@ -28706,6 +28706,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   }catch(e){}
  }
  document.addEventListener('pointerdown',function(e){
+  ghost=null; /* 新的一次触摸开始，解除上一次的穿透屏蔽 */
   if(e.pointerType==='mouse'&&e.button!==0)return;
   staleCleanup();
   var el=cand(e.target);
@@ -28718,7 +28719,12 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
  },true);
  document.addEventListener('click',function(e){
   var el=cand(e.target);
-  if(el&&e.isTrusted){
+  /* 穿透屏蔽：补发激活打开面板后，同一次触摸的原生 click 会落在
+     新面板同坐标的元素上（如表情包），必须挡掉；新触摸的 pointerdown 已解除屏蔽 */
+  if(ghost&&Date.now()<ghost.until&&Math.hypot(e.clientX-ghost.x,e.clientY-ghost.y)<=32&&el!==ghost.el&&!(ghost.key&&keyOf(el)===ghost.key)){
+   ghost=null;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return;
+  }
+  if(el){
    var until=suppressEl.get(el)||0, k=keyOf(el), kuntil=k?(suppressKey[k]||0):0;
    if(Date.now()<until||Date.now()<kuntil){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
   }
@@ -28738,10 +28744,11 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   }
   if(!target||target.disabled||!target.isConnected)return;
   /* 松手立刻激活，不等可能被吞的原生 click；迟到的原生 click 按元素/key 抑制，不会重复进 */
-  suppressEl.set(target,Date.now()+700);
-  if(r.key)suppressKey[r.key]=Date.now()+700;
+  ghost={x:e.clientX,y:e.clientY,until:Date.now()+700,el:target,key:r.key};
   r.clicked=true;
   try{target.click()}catch(err){}
+  suppressEl.set(target,Date.now()+700);
+  if(r.key)suppressKey[r.key]=Date.now()+700;
  },true);
  document.addEventListener('pointercancel',function(){rec=null},true);
 })();
