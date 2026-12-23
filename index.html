@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-25">
+<meta name="sy-version" content="20261223-26">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8088,7 +8088,6 @@ function sendSticker(sid){
 const sq=quoteRef;
 addMsg({m:1,k:'s',sid,q:sq});try{window.petMaybeFav&&window.petMaybeFav({k:'s',sid})}catch(e){}
 clearQuote();
-$('stickerPanel').classList.add('hidden');
 scheduleReply();
 }
 function sendDice(){
@@ -15255,7 +15254,7 @@ const l=getStickers();
 if(!l.length)gr.append(mel('div','empty-tip','还没有表情包，请在微信「我 → 表情」导入'));
 l.forEach(x=>{const d=mel('div','st');const im=mel('img');im.src=x.src;d.append(im);d.onclick=()=>{
 thread.push({id:uid(),from:'me',k:'s',sid:x.id,t:'',q:wbDmQuote,rd:0,ts:Date.now()});
-wbDmQuote=null;wbDmStkOn=false;saveWbDms();renderWeibo();wbDmReply(thread,contactId);
+wbDmQuote=null;saveWbDms();renderWeibo();wbDmReply(thread,contactId);
 };gr.append(d)});
 sp.append(sh,gr);dmWrap.append(sp);
 }
@@ -17192,7 +17191,6 @@ function sendImSticker(sid){
 const q=imQuoteRef;
 clearImQuote();
 addImMsg(1,'',{k:'s',sid,q});
-$('imStickerPanel').classList.add('hidden');
 imScheduleReply();
 }
 try{$('imSend').onclick=sendIm;
@@ -19364,7 +19362,7 @@ function renderIgStk(){
 const g=$('igStkGrid');g.replaceChildren();
 const l=getStickers();
 if(!l.length){g.append(mel('div','empty-tip','还没有表情包，请在微信「我 → 表情」导入'));return}
-l.forEach(x=>{const d=mel('div','st');const im=mel('img');im.src=x.src;d.append(im);d.onclick=()=>{igSend(x.id);$('igStk').classList.add('hidden')};g.append(d)});
+l.forEach(x=>{const d=mel('div','st');const im=mel('img');im.src=x.src;d.append(im);d.onclick=()=>{igSend(x.id)};g.append(d)});
 }
 window.__s=10531;const IG_RX_DEF=['💖','🤍','🫶','💕','🥹','😋'];
 function closeIgMenu(){const o=$('igMo');if(o)o.remove()}
@@ -20749,7 +20747,6 @@ const q=moruQuoteRef;addMoruMsg(1,t,{q});inp.value='';clearMoruQuote();moruSyncS
 function sendMoruSticker(sid){
 if(!MORU_CHAR)return;
 const q=moruQuoteRef;addMoruMsg(1,'',{k:'s',sid,q});clearMoruQuote();
-$('moruStickerPanel').classList.add('hidden');
 moruScheduleReply(MORU_CHAR);
 }
 function moruScheduleReply(cid){
@@ -21132,7 +21129,7 @@ e.preventDefault();thMenu(post.dataset.id);
 }
 let thStManage=false;
 function renderThStk(){
-renderStickerGridInto($('thStkGrid'),thStManage,sid=>{thSend(sid);$('thStk').classList.add('hidden')});
+renderStickerGridInto($('thStkGrid'),thStManage,sid=>{thSend(sid)});
 }
 function thQuoteText(x){
 return x.k==='s'?'[表情包]':x.k==='v'?'[语音]':String(x.t||'').slice(0,60);
@@ -22461,7 +22458,7 @@ $('cxPhotoFile').onchange=e=>{const f=e.target.files[0];if(!f||!CX_CHAR)return;r
 $('cxPlusSticker').onclick=()=>{
 const st=getStickers();if(!st.length)return toast('还没有表情包，先去设置导入');
 showModal(c=>{c.append(mel('h3','','选择表情包'));const g=mel('div','sticker-grid');
-st.forEach(x=>{const im=mel('img');im.src=x.src;im.onclick=()=>{closeModal();addCxMsg(1,'',{k:'s',sid:x.id});$('cxPlusPanel').classList.remove('show');cxScheduleReply(CX_CHAR)};g.append(im)});
+st.forEach(x=>{const im=mel('img');im.src=x.src;im.onclick=()=>{addCxMsg(1,'',{k:'s',sid:x.id});cxScheduleReply(CX_CHAR)};g.append(im)});
 c.append(g);const r=mel('div','row');r.append(btn('取消',closeModal));c.append(r)});
 };
 $('cxPlusHeart').onclick=()=>{addCxMsg(1,'♡');$('cxPlusPanel').classList.remove('show');cxScheduleReply(CX_CHAR)};
@@ -23955,7 +23952,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-25*/
+/*SY_MAIN_END_20261223-26*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24026,7 +24023,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-25',SY_SW_VER=70;
+var SY_VERSION='20261223-26',SY_SW_VER=71;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -28624,7 +28621,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=37) return;
+  if(isApp&&code>=38) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
