@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-22">
+<meta name="sy-version" content="20261223-23">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,7 +19,7 @@ function tick(){try{
  var sp=el('sySplash'),gate=el('syGate'),hint=el('syBootHint');
  var gateVisible=gate&&!gate.classList.contains('sy-gate-hide');
  var splashVisible=sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade');
- if(!splashVisible||gateVisible){if(hint)hint.style.display='none';if(window.__appReady&&!splashVisible)return;}
+ if(!splashVisible||gateVisible){if(hint&&hint.style.display!=='none')hint.style.display='none';if(!splashVisible&&!gateVisible)return;}
  else if(Date.now()-t0>3500&&document.body){
   if(!hint){hint=document.createElement('div');hint.id='syBootHint';
    hint.style.cssText='position:fixed;left:24px;right:24px;bottom:11%;z-index:100001;background:rgba(255,255,255,.95);color:#4a4066;border-radius:18px;padding:16px 18px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;font-size:15px;line-height:1.6;box-shadow:0 14px 40px rgba(30,20,60,.35)';
@@ -3819,7 +3819,7 @@ if(!gate||!body)return;
 function lsGet(){try{var s=window.localStorage.getItem(LS_KEY);return s?JSON.parse(s):null}catch(e){return null}}
 function lsSet(v){try{if(v)window.localStorage.setItem(LS_KEY,JSON.stringify(v));else window.localStorage.removeItem(LS_KEY)}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function enter(){gate.classList.add('sy-gate-hide');window.__syGatePassed=true;mountAccountRow()}
+var __entered=false;function enter(){if(__entered)return;__entered=true;gate.classList.add('sy-gate-hide');window.__syGatePassed=true;mountAccountRow()}
 function mountAccountRow(){
   function tryMount(){
     var menu=document.getElementById('setMenu');
@@ -5416,7 +5416,7 @@ window.addEventListener('pagehide',fl);
 
 window.__s=2;const $=id=>document.getElementById(id);
 window.__s=3;const ls=k=>{try{return LSX.getItem(k)}catch{return null}};
-window.__s=4;const lsSet=(k,v)=>{try{LSX.setItem(k,v);return true}catch{return false}};
+window.__s=4;const lsSet=(k,v)=>{try{LSX.setItem(k,v);try{if(/^(l_chat_log_|l_imsg_log_|l_moru_|l_threads_posts_|l_cx_|l_wb_dms|l_groups_v1)/.test(k)||k==='l_ig'){if(window.__syMarkDirty)window.__syMarkDirty()}}catch(_){}return true}catch{return false}};
 window.__s=5;const DEFAULT_API='https://zm.wwoyun.cn';
 window.__s=5.1;const FALLBACK_APIS=['https://zm.wwoyun.cn','https://wyyapi.9ll.uk','https://ncm-api.vercel.app','https://netease-cloud-music-api.vercel.app','https://api-netease.vercel.app','https://ncm-api-enhanced.vercel.app'];/* 非 Vercel 优先（内地 vercel.app 常超时）：zm.wwoyun.cn 公开实例、wyyapi.9ll.uk 自订域名；其后 vercel 备援。只放回显 Origin 的实例 */
 let apiIdx=(()=>{try{const n=parseInt(ls('l_netease_api_idx2')||'0',10);return isNaN(n)?0:((n%FALLBACK_APIS.length)+FALLBACK_APIS.length)%FALLBACK_APIS.length}catch(e){return 0}})();
@@ -5562,7 +5562,7 @@ const row=mel('div','row');row.append(btn('取消',closeModal));c.append(row);
 /* 打开某位梦角的微信对话（该梦角自己的聊天纪录） */
 function openWxThread(id){
 const c=charById(id);if(!c){toast('先在「梦角管理」新增一位梦角');return}
-WX_CHAR=id;LOG=loadLog(id);
+WX_CHAR=id;LOG=loadLog(id);LOG_CHAR=id;
 try{LSX.removeItem(wxUnreadKey(id))}catch{}
 badges();setScreen('chatScreen');applyNames();renderLog();
 try{applyWalls()}catch(e){}try{bubApplyAllSafe()}catch(e){}
@@ -5570,7 +5570,7 @@ try{applyWalls()}catch(e){}try{bubApplyAllSafe()}catch(e){}
 /* 打开某位梦角的 iMessage 对话（该梦角自己的聊天纪录） */
 function openImThread(id){
 const c=charById(id);if(!c){toast('先在「梦角管理」新增一位梦角');return}
-IM_CHAR=id;IM=loadImLog(id);
+IM_CHAR=id;IM=loadImLog(id);IM_LOG_CHAR=id;
 $('imSub').textContent=imTypingChars.has(id)?'正在输入…':'';
 try{LSX.removeItem(imUnreadKey(id))}catch{}
 badges();setScreen('imsgScreen');applyNames();renderIm();
@@ -7812,10 +7812,10 @@ function loadLog(id){
 const a=J(id?wxLogKey(id):'l_chat_log',[]);
 return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').map(x=>Object.assign({},x,{id:x.id||uid(),m:x.m?1:0,k:x.k||'t',t:x.t==null?'':x.t,q:x.q||null,ts:x.ts||0}));
 }
-let LOG=[];
+let LOG=[],LOG_CHAR=null;
 function saveLog(){
-if(!WX_CHAR)return;
-lsSet(wxLogKey(WX_CHAR),JSON.stringify(LOG));
+const _id=WX_CHAR||LOG_CHAR;if(!_id)return;
+lsSet(wxLogKey(_id),JSON.stringify(LOG));
 if(activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite();
 }
 window.__s=1146;const preview=x=>x.k==='v'?'[语音消息]':x.k==='s'?'[表情包]':x.k==='d'?'[骰子]':x.k==='rp'?'[红包]':x.k==='tf'||x.k==='tfr'?'[转账]':x.k==='img'?'[图片]':x.k==='vid'?'[视频]':x.k==='cg'?'[查岗照片]':x.k==='logi'?'[物流]':x.k==='tg'?'[一起听结算]':String(x.t).slice(0,40);
@@ -8247,14 +8247,8 @@ try{$('petTalk').onclick=()=>speech(randomCard());
 }catch(__e){__rep(__e,1458)}
 try{$('homePet').onclick=()=>speech(randomCard(petChar()),petChar());
 }catch(__e){__rep(__e,1459)}
-try{$('clearChat').onclick=()=>{
-if(!confirm('确定清空微信聊天记录？'))return;
-LOG=[];saveLog();renderLog();
-toast('聊天记录已清空');
-};
-}catch(__e){__rep(__e,1460)}
-try{$('clearIm').onclick=()=>{if(!confirm('确定清空 iMessage 聊天记录？'))return;IM=[];saveIm();renderIm();toast('iMessage 记录已清空')};
-}catch(__e){__rep(__e,1465)}
+try{$('clearChat').onclick=()=>{ if(!confirm('确定清空微信聊天记录？'))return; LOG=[];loadCharacters().forEach(c=>lsSet(wxLogKey(c.id),'[]'));lsSet('l_chat_log','[]');try{renderLog()}catch(_){} try{if(activeScreen==='wechatScreen')renderWechatSuite()}catch(_){} toast('聊天记录已清空'); }; }catch(__e){__rep(__e,1460)}
+try{$('clearIm').onclick=()=>{if(!confirm('确定清空 iMessage 聊天记录？'))return;IM=[];loadCharacters().forEach(c=>lsSet(imLogKey(c.id),'[]'));lsSet('l_imsg_log','[]');try{renderIm()}catch(_){} toast('iMessage 记录已清空')}; }catch(__e){__rep(__e,1465)}
 try{$('patUser').onchange=()=>{lsSet('l_pat_user',$('patUser').value.replace(/\r/g,'').split('\n').map(s=>s.trim()).filter(Boolean).join('\n'))};
 }catch(__e){__rep(__e,1466)}
 try{$('patL').onchange=()=>{pcSet('l_pat_l',patSetChar,$('patL').value)};
@@ -12058,7 +12052,7 @@ _found=true;
 const row=mel('button','wx-contact-row');
 const av=mel('img','av');av.alt=fName;setImg(av,cAvatar(c));
 {const m=mel('div','wx-contact-main');m.append(mel('div','wx-contact-name',fName));row.append(av,m);}
-row.onclick=()=>openWxThread(c.id);
+row.dataset.tapKey='wx:c:'+c.id;row.onclick=()=>openWxThread(c.id);
 friendCard.append(row);
 });
 if(!_found)friendCard.append(mel('div','empty-tip','没有找到该好友'));
@@ -13907,12 +13901,7 @@ plOpen(page,true);
 }
 
 /* ---------- 商城「我的」页面 + 底部导航 ---------- */
-function navBadges(){
-const n=cartCount();
-document.querySelectorAll('[data-cb]').forEach(e=>{e.textContent=n>99?'99+':String(n);e.style.display=n?'':'none'});
-const u=shopUnread();
-document.querySelectorAll('[data-mb]').forEach(e=>{e.style.display=u?'':'none'});
-}
+function navBadges(){ const n=cartCount(),txt=n>99?'99+':String(n),disp=n?'':'none'; document.querySelectorAll('[data-cb]').forEach(e=>{if(e.textContent!==txt)e.textContent=txt;if(e.style.display!==disp)e.style.display=disp}); const u=shopUnread(),ud=u?'':'none'; document.querySelectorAll('[data-mb]').forEach(e=>{if(e.style.display!==ud)e.style.display=ud}); }
 function shopNav(id,cur){
 const s=$(id),nav=mel('div','o6-nav');
 const mk=(k,ic,lab,fn,bd)=>{const b=mel('button',cur===k?'on':'');b.append(mel('span','ic',ic),mel('span','',lab));if(bd){const i=mel('i','bd');i.setAttribute(bd,'1');b.append(i)}b.onclick=fn;nav.append(b)};
@@ -16941,8 +16930,8 @@ function loadImLog(id){
 const a=J(id?imLogKey(id):'l_imsg_log',[]);
 return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').map(x=>Object.assign({},x,{id:x.id||uid(),m:x.m?1:0,k:x.k||'t',t:x.t==null?'':x.t,q:x.q||null,ts:x.ts||0}));
 }
-let IM=[];
-window.__s=8668;const saveIm=()=>{if(!IM_CHAR)return;S(imLogKey(IM_CHAR),IM)};
+let IM=[],IM_LOG_CHAR=null;
+window.__s=8668;const saveIm=()=>{const _id=IM_CHAR||IM_LOG_CHAR;if(_id)S(imLogKey(_id),IM)};
 
 window.__s=8670;const imPetAv=(c)=>cAvatar(c);
 window.__s=8671;const imBubbleStyle=(cid)=>{
@@ -17300,11 +17289,7 @@ toast('已恢复默认聊天背景');
 };
 }catch(__e){__rep(__e,8954)}
 
-try{$('imInfoClearLog').onclick=()=>{
-if(!confirm('确定删除 iMessage 聊天记录？'))return;
-IM=[];saveIm();renderIm();toast('聊天记录已删除');
-};
-}catch(__e){__rep(__e,8961)}
+try{$('imInfoClearLog').onclick=()=>{ if(!confirm('确定删除 iMessage 聊天记录？'))return; const _id=IM_CHAR||IM_LOG_CHAR||(imChar()||{}).id; IM=[];if(_id)lsSet(imLogKey(_id),'[]');try{renderIm()}catch(_){} toast('聊天记录已删除'); }; }catch(__e){__rep(__e,8961)}
 
 /* ================= 角标与启动 ================= */
 function badges(){
@@ -23970,7 +23955,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-22*/
+/*SY_MAIN_END_20261223-23*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24041,7 +24026,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-22',SY_SW_VER=67;
+var SY_VERSION='20261223-23',SY_SW_VER=68;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -24054,13 +24039,13 @@ function guard(v){try{var p=(sessionStorage.getItem('sy_reloaded_version')||'').
 function doReload(v){
  if(reloading)return;reloading=true;
  var g=guard(v);
- try{sessionStorage.setItem('sy_reloaded_version',v+'|'+(g.count+1)+'|'+Date.now());sessionStorage.setItem('sy_resume_until',String(Date.now()+5*60*1000));var l=document.getElementById('lockScreen');if(l&&l.classList.contains('hidden'))sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}
+ try{localStorage.setItem('sy_last_auto_reload',String(Date.now()));sessionStorage.setItem('sy_reloaded_version',v+'|'+(g.count+1)+'|'+Date.now());sessionStorage.setItem('sy_resume_until',String(Date.now()+5*60*1000));var l=document.getElementById('lockScreen');if(l&&l.classList.contains('hidden'))sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}
  try{toast('发现新版本，正在更新…')}catch(_){}
  /* syboot=1 让旧版 SW 也绕过缓存外壳、直接抓新 index.html，不会刷新回旧版 */
  var url=location.pathname+'?syboot=1&v='+encodeURIComponent(v)+'&t='+Date.now()+(location.hash||'');
  window.__syReloadAttempt=url;
  setTimeout(function(){try{location.replace(url)}catch(e){try{location.reload()}catch(_){}}},500);
- setTimeout(function(){try{location.reload()}catch(_){}},7000);
+ var __href0=location.href;setTimeout(function(){try{if(location.href===__href0)location.reload()}catch(_){}},30000);
 }
 function waitSw(){
  return new Promise(function(resolve){
@@ -24080,6 +24065,7 @@ function waitSw(){
 }
 function maybeReload(v){
  if(!v||reloading)return;
+ try{var __lastAuto=Number(localStorage.getItem('sy_last_auto_reload')||0);if(__lastAuto&&Date.now()-__lastAuto<3*60*1000){clearTimeout(updTimer);updTimer=setTimeout(function(){maybeReload(v)},3*60*1000-(Date.now()-__lastAuto)+1000);return}}catch(e){}
  v='upd-'+String(v).replace(/^(sw|shell-|sw-)/,'');
  var g=guard(v);if(g.count>=3)return;
  if(g.count>0&&Date.now()-g.at<20000){clearTimeout(updTimer);updTimer=setTimeout(function(){maybeReload(v)},21000);return}
@@ -24093,7 +24079,7 @@ function maybeReload(v){
 function checkUpdate(manual,force){
  if(checking||typeof fetch==='undefined'||!/^https?:$/.test(location.protocol))return Promise.resolve(null);
  if(document.hidden&&!manual)return Promise.resolve(null);
- if(!manual&&!force&&Date.now()-lastCheck<15000)return Promise.resolve(null);
+ if(!manual&&!force&&Date.now()-lastCheck<60000)return Promise.resolve(null);
  lastCheck=Date.now();checking=true;
  if(regRef){try{var p=regRef.update();if(p&&p.catch)p.catch(function(){})}catch(e){}}
  return fetch('./sw.js?__vcheck='+Date.now(),{cache:'no-store',credentials:'same-origin',headers:{'Cache-Control':'no-cache','Pragma':'no-cache'}})
@@ -24114,7 +24100,7 @@ var cb=document.getElementById('syCheckUpdate');if(cb)cb.onclick=function(){chec
 if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
 navigator.serviceWorker.addEventListener('message',function(e){
  var d=e.data||{};
- if(d.type==='SHELL_UPDATED'&&(d.shellChanged||d.hash))maybeReload('shell-'+(d.hash||d.version));
+ if(d.type==='SHELL_UPDATED'&&(d.shellChanged||d.hash)&&d.version&&d.version!==('v'+SY_SW_VER))maybeReload('shell-'+(d.hash||d.version));
  else if((d.type==='SHELL_UPDATED'||d.type==='SW_UPDATED')&&d.version&&d.version!==SY_VERSION&&d.version!==('v'+SY_SW_VER))maybeReload('shell-'+d.version);
 });
 navigator.serviceWorker.addEventListener('controllerchange',function(){checkUpdate(false,true)});
@@ -28469,7 +28455,7 @@ async function download(uid,remote){
  await savePreBackup();
  await applyAll(payload);
  var m=meta();m.user_id=uid;m.lastSyncedAt=Date.parse(remote.updated_at)||Date.now();
- m.lastHash=remote.hash;m.dirtyAt=0;setMeta(m);
+ m.lastHash=remote.hash;m.dirtyAt=0;try{m.lastSig=await signature()}catch(e){}setMeta(m);
  say('已同步云端数据，页面即将重新载入…');
  try{sessionStorage.setItem('sy_resume_until',String(Date.now()+5*60*1000));sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}
  setTimeout(function(){location.reload()},800);
@@ -28498,7 +28484,7 @@ async function upload(uid,manual){
   body:{user_id:uid,payload:null,updated_at:now,version:1,hash:hash,enc:packed.enc,chunks:chunks.length,size:packed.data.length}});
  if(r2.status>=300)throw new Error('上传失败（HTTP '+r2.status+'），本地数据不受影响');
  var m=meta();m.user_id=uid;m.lastSyncedAt=Date.parse(now);m.lastHash=hash;m.dirtyAt=0;setMeta(m);
- dirty=false;lastSig=await signature();
+ dirty=false;lastSig=await signature();try{var _m=meta();_m.lastSig=lastSig;setMeta(_m)}catch(e){}
  say('已同步 · '+fmtTime(m.lastSyncedAt)+'（约 '+Math.max(1,Math.round(packed.data.length/1024))+'KB）');
 }
 /* 轻量变化签名：storage 内容哈希 + 各库记录数 */
@@ -28536,7 +28522,7 @@ async function syncNow(manual){
   if(!remote){await upload(s.user_id,manual);return}
   var remoteAt=Date.parse(remote.updated_at)||0;
   var sig=await signature();
-  var localChanged=dirty||(m.lastHash&&sig!==lastSig&&lastSig!=='')||!!m.dirtyAt;
+  var localChanged=dirty||(m.lastHash&&sig!==lastSig&&lastSig!=='')||(m.lastSig&&sig!==m.lastSig)||!!m.dirtyAt;
   if(!localHasData()&&remoteAt>(m.lastSyncedAt||0)){await download(s.user_id,remote);return}
   if(remoteAt>(m.lastSyncedAt||0)+1000){
    var localAt=m.dirtyAt||0;
@@ -28586,6 +28572,8 @@ async function start(){
   clearInterval(wait);
   lastSig=await signature().catch(function(){return''});
   var m=meta();if(m.dirtyAt)dirty=true;
+  if(m.lastSig&&lastSig&&m.lastSig!==lastSig){dirty=true;if(!m.dirtyAt){m.dirtyAt=Date.now();setMeta(m)}}
+  else if(!m.lastSig&&lastSig){m.lastSig=lastSig;setMeta(m)}
   if(window.__syGatePassed)syncNow(false);
   /* 变化侦测：签名变了就防抖上传 */
   setInterval(async function(){
@@ -28600,6 +28588,7 @@ async function start(){
   window.addEventListener('online',function(){if(dirty)syncNow(false)});
  },500);
 }
+window.__syMarkDirty=markDirty;
 window.__sySync={syncNow:syncNow,collectAll:collectAll,applyAll:applyAll,signature:signature,
  _setDirty:function(v){dirty=!!v},_status:function(){return statusTxt}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
@@ -28635,7 +28624,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=34) return;
+  if(isApp&&code>=35) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
@@ -28657,7 +28646,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      bar.remove();
    };
   }
-  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v4.3/siyu.apk';
+  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v4.4/siyu.apk';
   /* 立刻先显示（启动画面上也看得到），不等网路；同时绕过快取查最新 version.json，
      若有更新的下载地址就换上，查不到也不影响已显示的横幅。 */
   show(fallback);
@@ -28679,7 +28668,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .inn.out,.sy-splash.sy-fade{pointer-events:none!important}
 button,a,[role="button"],.wx-contact-row,.wx-find-row,.wx-me-row,.moru-contact-row,.th-contact-row,.wb-conv-item,.app-icon{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
-.wx-contact-row>*,.wx-find-row>*,.wx-me-row>*,.moru-contact-row>*,.th-contact-row>*,.wb-conv-item>*,.cx-room>*,.ig-conv>*{pointer-events:none} .ig-conv>.ig-ring{pointer-events:auto} .ig-conv,.cx-room,.moru-contact-card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wx-contact-row>*,.wx-find-row>*,.wx-me-row>*,.moru-contact-row>*,.th-contact-row>*,.wb-conv-item>*,.cx-room>*,.ig-conv>*{pointer-events:none} .ig-conv>.ig-ring{pointer-events:auto} .ig-conv,.cx-room,.moru-contact-card,.wx-contact-row,.wx-find-row,.wx-me-row,.th-contact-row,.wb-conv-item,.moru-contact-row{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </style>
 <script id="tap-reliability-js">
 /* 点击可靠性层 v2：短按后原生 click 丢失时补发一次。
@@ -28709,6 +28698,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   try{while(n&&n!==document.body){if(n.scrollHeight>n.clientHeight+4||n.scrollWidth>n.clientWidth+4)out.push(n.scrollTop+','+n.scrollLeft);n=n.parentElement}}catch(e){}
   return out.join('|');
  }
+ function scrollDelta(a,b){try{var x=String(a||'').split('|'),y=String(b||'').split('|'),m=0;for(var i=0;i<Math.max(x.length,y.length);i++){var p=(x[i]||'0,0').split(','),q=(y[i]||'0,0').split(',');m=Math.max(m,Math.abs((+p[0]||0)-(+q[0]||0)),Math.abs((+p[1]||0)-(+q[1]||0)))}return m}catch(e){return 0}}
  function staleCleanup(){
   try{
    document.querySelectorAll('.inn.out,.sy-splash.sy-fade').forEach(function(e){e.remove()});
@@ -28724,7 +28714,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
  },true);
  document.addEventListener('pointermove',function(e){
   if(!rec||e.pointerId!==rec.id)return;
-  if(Math.hypot(e.clientX-rec.x,e.clientY-rec.y)>12)rec.moved=true;
+  if(Math.hypot(e.clientX-rec.x,e.clientY-rec.y)>16)rec.moved=true;
  },true);
  document.addEventListener('click',function(e){
   var el=cand(e.target);
@@ -28738,22 +28728,20 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   if(!rec||e.pointerId!==rec.id)return;
   var r=rec; rec=null;
   var dt=Date.now()-r.t;
-  if(r.clicked||r.moved||dt>400)return;
-  if(Math.hypot(e.clientX-r.x,e.clientY-r.y)>12)return;
-  if(scrollSig(r.el)!==r.sig)return;
-  setTimeout(function(){
-   if(r.clicked)return;
-   var target=(r.el&&r.el.isConnected&&!r.el.disabled)?r.el:null;
-   if(!target&&r.key){
-    try{target=document.querySelector('[data-tap-key="'+r.key.replace(/"/g,'')+'"]')}catch(err){}
-    if(target&&target.classList.contains('moru-contact-card'))target=target.querySelector('button')||target;
-   }
-   if(!target||target.disabled||!target.isConnected)return;
-   if(scrollSig(target)!==r.sig&&r.el.isConnected)return;
-   suppressEl.set(target,Date.now()+450);
-   if(r.key)suppressKey[r.key]=Date.now()+450;
-   try{target.click()}catch(err){}
-  },60);
+  if(r.clicked||r.moved||dt>500)return;
+  if(Math.hypot(e.clientX-r.x,e.clientY-r.y)>16)return;
+  if(scrollDelta(scrollSig(r.el),r.sig)>4)return; /* 真在滚动（含惯性）不激活；1-4px 抖动不挡点按 */
+  var target=(r.el&&r.el.isConnected&&!r.el.disabled)?r.el:null;
+  if(!target&&r.key){
+   try{target=document.querySelector('[data-tap-key="'+r.key.replace(/"/g,'')+'"]')}catch(err){}
+   if(target&&target.classList.contains('moru-contact-card'))target=target.querySelector('button')||target;
+  }
+  if(!target||target.disabled||!target.isConnected)return;
+  /* 松手立刻激活，不等可能被吞的原生 click；迟到的原生 click 按元素/key 抑制，不会重复进 */
+  suppressEl.set(target,Date.now()+700);
+  if(r.key)suppressKey[r.key]=Date.now()+700;
+  r.clicked=true;
+  try{target.click()}catch(err){}
  },true);
  document.addEventListener('pointercancel',function(){rec=null},true);
 })();
