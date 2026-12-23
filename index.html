@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-12">
+<meta name="sy-version" content="20261223-13">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4490,7 +4490,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261223-12</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261223-13</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -22757,7 +22757,523 @@ try{window.__appReady=1;
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
 try{document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,select,[contenteditable]'))e.preventDefault()})}catch(e){}
-/*SY_MAIN_END_20261223-12*/
+/* ===== 群聊（各聊天 APP 都可建群）=====
+ * 成员 = 拉进来的梦角 + 我；群主默认是我，可转移；管理员由我设置。
+ * 管理员/群主可禁言全体或某个人，时长 5/10/15 分钟随机，系统提示；
+ * 谁禁的谁解，或等时间到自动解除。红包拼手气，多人可抢，自己也能抢。 */
+(function(){
+try{
+const GKEY='l_groups_v1';
+const GAPPS={wechat:'微信',imsg:'iMessage',ig:'Instagram',moru:'moru',threads:'Threads',cx:'传讯',wb:'微博私信'};
+let curGroupId=null,curGroupApp='wechat';
+const gLoad=()=>{const a=J(GKEY,[]);return Array.isArray(a)?a:[]};
+const gSave=a=>S(GKEY,a);
+const gById=id=>gLoad().find(g=>g.id===id)||null;
+const gNameOf=who=>who==='me'?userName():(charById(who)?charById(who).name:'梦角');
+const gAvOf=who=>who==='me'?meAv():cAvatar(who);
+const gRole=(g,who)=>g.owner===who?'群主':(g.admins||[]).includes(who)?'管理员':'';
+const gCanMute=(g,who)=>g.owner===who||(g.admins||[]).includes(who);
+function gMutedInfo(g,who){
+ const now=Date.now();
+ if(g.allMute&&g.allMute.until>now&&g.allMute.by!==who&&!gCanMute(g,who))return g.allMute;
+ const m=(g.mutes||{})[who];
+ if(m&&m.until>now)return m;
+ return null;
+}
+const gIsMuted=(g,who)=>!!gMutedInfo(g,who);
+function gSys(g,t){g.msgs.push({id:uid(),k:'sys',t,ts:Date.now()})}
+function gUpdate(id,fn){const a=gLoad(),g=a.find(x=>x.id===id);if(!g)return null;fn(g);gSave(a);return g}
+function gPreview(m){if(!m)return'点击进入群聊';if(m.k==='sys')return m.t;if(m.k==='grp_rp')return gNameOf(m.from)+'：[红包] '+(m.note||'恭喜发财');return gNameOf(m.from)+'：'+String(m.t||'').slice(0,40)}
+function gExpireCheck(){
+ const now=Date.now();let changed=false;
+ const a=gLoad();
+ a.forEach(g=>{
+  if(g.allMute&&g.allMute.until<=now){gSys(g,'全体禁言已解除');g.allMute=null;changed=true}
+  Object.keys(g.mutes||{}).forEach(w=>{if(g.mutes[w].until<=now){gSys(g,gNameOf(w)+' 的禁言已解除');delete g.mutes[w];changed=true}});
+ });
+ if(changed){gSave(a);if(activeScreen==='groupChatScreen')renderGroup()}
+}
+setInterval(gExpireCheck,5000);
+
+/* ---- 样式 ---- */
+const st=document.createElement('style');st.id='groupChatCss';
+st.textContent=`
+.grp-sec{margin:14px 12px 20px}
+.grp-sec-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px}
+.grp-sec-head b{font-size:15px;color:#222}
+.grp-new{border:0;background:#222;color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+.grp-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.grp-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#fff;padding:12px 14px;cursor:pointer;border-bottom:1px solid #f2f2f2;box-sizing:border-box}
+.grp-row:last-child{border-bottom:0}
+.grp-avs{display:grid;grid-template-columns:1fr 1fr;width:46px;height:46px;border-radius:12px;overflow:hidden;background:#eee;flex:none}
+.grp-avs img{width:100%;height:100%;object-fit:cover;display:block}
+.grp-avs.one{grid-template-columns:1fr}
+.grp-main{flex:1;min-width:0}
+.grp-name{font-size:15px;color:#222;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp-sub{font-size:12.5px;color:#999;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp-time{font-size:11.5px;color:#bbb;flex:none}
+.grp-empty{padding:16px 14px;color:#aaa;font-size:13px;text-align:center}
+#groupChatScreen{display:none;flex-direction:column;background:#f5f5f7}
+#groupChatScreen.active{display:flex}
+.grp-head{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:rgba(255,255,255,.92);border-bottom:1px solid #eee}
+.grp-head .bk{border:0;background:none;font-size:22px;color:#222;padding:2px 8px;cursor:pointer}
+.grp-head .tt{flex:1;text-align:center;min-width:0}
+.grp-head .tt b{display:block;font-size:16px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp-head .tt small{color:#999;font-size:11.5px}
+.grp-head .more{border:0;background:none;font-size:20px;color:#222;padding:2px 8px;cursor:pointer}
+.grp-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 12px 18px;box-sizing:border-box}
+.grp-msg{display:flex;gap:8px;margin:0 0 14px;align-items:flex-start}
+.grp-msg.mine{flex-direction:row-reverse}
+.grp-msg .av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;background:#e9ebf0}
+.grp-col{max-width:72%;min-width:0}
+.grp-who{font-size:11.5px;color:#999;margin:0 2px 4px}
+.grp-msg.mine .grp-who{text-align:right}
+.grp-role{background:#f3e8c8;color:#8a6d1f;border-radius:6px;padding:1px 5px;font-size:10px;margin-left:5px}
+.grp-role.adm{background:#e3ecff;color:#3b5bdb}
+.grp-bub{background:#fff;color:#222;border-radius:16px;padding:9px 13px;font-size:15px;line-height:1.45;word-break:break-word;white-space:pre-wrap;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.grp-msg.mine .grp-bub{background:#95ec69}
+.grp-sys{width:fit-content;max-width:88%;margin:0 auto 14px;background:rgba(0,0,0,.07);color:#777;border-radius:999px;padding:5px 13px;font-size:12px;text-align:center;line-height:1.5}
+.grp-rp{width:230px;border:0;text-align:left;cursor:pointer;background:linear-gradient(160deg,#f2604d,#e23c2e);color:#fff;border-radius:14px;padding:14px;box-sizing:border-box;box-shadow:0 2px 8px rgba(226,60,46,.3)}
+.grp-rp .rp-t{font-size:16px;font-weight:700}
+.grp-rp .rp-n{font-size:13px;opacity:.92;margin-top:4px;word-break:break-word}
+.grp-rp .rp-s{font-size:11.5px;opacity:.85;margin-top:10px;border-top:1px solid rgba(255,255,255,.35);padding-top:8px}
+.grp-rp.done{opacity:.75}
+.grp-compose{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid #eee}
+.grp-compose textarea{flex:1;min-width:0;border:1px solid #e2e2e6;border-radius:18px;padding:9px 14px;font-size:15px;resize:none;max-height:110px;font-family:inherit;box-sizing:border-box;background:#fff;color:#222}
+.grp-compose textarea:disabled{background:#f0f0f2;color:#aaa}
+.grp-cbtn{border:0;background:#f0f0f3;color:#333;border-radius:50%;width:38px;height:38px;font-size:17px;cursor:pointer;flex:none}
+.grp-send{border:0;background:#07c160;color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;flex:none}
+.grp-send:disabled{background:#ccc}
+.grp-mem{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #f4f4f4}
+.grp-mem img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#e9ebf0}
+.grp-mem .nm{flex:1;min-width:0;font-size:14.5px;color:#222}
+.grp-mem .nm small{display:block;color:#999;font-size:11.5px;margin-top:2px}
+.grp-mini{border:1px solid #e2e2e6;background:#fff;color:#444;border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer;white-space:nowrap}
+.grp-mini.on{background:#222;color:#fff;border-color:#222}
+.grp-mini.red{color:#e23c2e;border-color:#f3c1bb}
+.grp-check{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #f4f4f4;cursor:pointer}
+.grp-check img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#e9ebf0}
+.grp-check .nm{flex:1;font-size:14.5px;color:#222}
+.grp-check input{width:20px;height:20px;accent-color:#07c160}
+`;
+document.head.append(st);
+
+/* ---- 群聊画面 ---- */
+function ensureGroupScreen(){
+ if($('groupChatScreen'))return;
+ const sec=mel('section','screen app-screen');sec.id='groupChatScreen';
+ const head=mel('header','grp-head');
+ const bk=btn('‹',gBack,'bk');bk.setAttribute('aria-label','返回');
+ const tt=mel('div','tt');tt.append(mel('b','',''));tt.id='grpTitleWrap';
+ tt.querySelector('b').id='grpTitle';const sm=mel('small','','');sm.id='grpSub';tt.append(sm);
+ const more=btn('···',()=>gSettings(curGroupId),'more');more.setAttribute('aria-label','群聊设置');
+ head.append(bk,tt,more);
+ const body=mel('div','grp-body');body.id='grpBody';
+ const comp=mel('div','grp-compose');
+ const plus=btn('＋',gPlusMenu,'grp-cbtn');plus.setAttribute('aria-label','更多功能');
+ const inp=mel('textarea','chat-enter-input');inp.id='groupInput';inp.rows=1;inp.placeholder='发消息…';
+ inp.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return;
+  const onEnter=(()=>{try{return localStorage.getItem('l_enter_send')!=='0'}catch(x){return true}})();
+  if(onEnter&&!e.shiftKey){e.preventDefault();gSend()}
+ });
+ const send=btn('发送',gSend,'grp-send');send.id='grpSendBtn';
+ comp.append(plus,inp,send);
+ sec.append(head,body,comp);
+ $('phone').append(sec);
+}
+function gBack(){
+ const app=curGroupApp;
+ if(app==='wechat'){wxTab='chats';setScreen('wechatScreen');try{renderWechatSuite()}catch(e){}}
+ else if(app==='imsg')setScreen('imsgContactsScreen');
+ else if(app==='ig'){try{igTab='dm'}catch(e){}setScreen('igScreen');try{renderIg()}catch(e){}}
+ else if(app==='moru')setScreen('moruContactsScreen');
+ else if(app==='threads')setScreen('threadsContactsScreen');
+ else if(app==='cx')setScreen('chuanxunContactsScreen');
+ else if(app==='wb'){try{wbTab='dm';wbDmContact=null}catch(e){}setScreen('weiboScreen');try{renderWeibo()}catch(e){}}
+ else setScreen('homeScreen');
+}
+function openGroup(id){
+ const g=gById(id);if(!g)return;
+ curGroupId=id;curGroupApp=g.app;ensureGroupScreen();gExpireCheck();
+ setScreen('groupChatScreen');renderGroup();
+}
+function renderGroup(){
+ ensureGroupScreen();
+ const g=gById(curGroupId),body=$('grpBody');if(!body)return;
+ body.replaceChildren();
+ if(!g){body.append(mel('div','grp-empty','这个群聊不存在了'));return}
+ $('grpTitle').textContent=g.name+'（'+(g.members.length+1)+'）';
+ const muted=gMutedInfo(g,'me');
+ $('grpSub').textContent=(GAPPS[g.app]||'')+'群聊 · 群主 '+gNameOf(g.owner);
+ g.msgs.forEach(m=>{
+  if(m.k==='sys'){body.append(mel('div','grp-sys',m.t));return}
+  const mine=m.from==='me';
+  const row=mel('div','grp-msg'+(mine?' mine':''));
+  const av=mel('img','av');setImg(av,gAvOf(m.from));av.alt=gNameOf(m.from);
+  const col=mel('div','grp-col');
+  const who=mel('div','grp-who',gNameOf(m.from));
+  const role=gRole(g,m.from);
+  if(role)who.append(mel('span','grp-role'+(role==='管理员'?' adm':''),role));
+  col.append(who);
+  if(m.k==='grp_rp'){
+   const claimed=m.claims&&m.claims.me!=null;
+   const done=m.left<=0;
+   const card=mel('button','grp-rp'+(done?' done':''));
+   card.append(mel('div','rp-t','🧧 红包'),mel('div','rp-n',m.note||'恭喜发财，大吉大利'),
+    mel('div','rp-s',done?'已被抢完':claimed?'你已领取 ¥'+(m.claims.me/100).toFixed(2):'拼手气红包 · 还剩 '+m.left+' 个，点击领取'));
+   card.onclick=()=>gRpTap(g.id,m.id);
+   col.append(card);
+  }else col.append(mel('div','grp-bub',m.t||''));
+  row.append(av,col);body.append(row);
+ });
+ const inp=$('groupInput'),send=$('grpSendBtn');
+ if(muted){
+  const mins=Math.max(1,Math.ceil((muted.until-Date.now())/60000));
+  inp.disabled=true;send.disabled=true;
+  inp.placeholder='你已被禁言，还剩约 '+mins+' 分钟';
+ }else{inp.disabled=false;send.disabled=false;inp.placeholder='发消息…'}
+ scrollElToBottom(body);
+}
+try{RENDER.groupChatScreen=renderGroup}catch(e){}
+
+function gPushMsg(gid,m){
+ const g=gUpdate(gid,gg=>{gg.msgs.push(m)});
+ if(activeScreen==='groupChatScreen'&&curGroupId===gid)renderGroup();
+ return g;
+}
+function gSpeak(gid,who,text){
+ const g=gById(gid);if(!g||gIsMuted(g,who))return false;
+ gPushMsg(gid,{id:uid(),from:who,t:text,ts:Date.now()});return true;
+}
+function gMembersReply(gid,force){
+ const g=gById(gid);if(!g)return;
+ const pool=g.members.filter(id=>charById(id)&&!gIsMuted(g,id));
+ if(!pool.length){if(force)toast('成员都被禁言了，暂时没人能说话');return}
+ const n=force?Math.min(pool.length,randInt(1,3)):Math.min(pool.length,randInt(1,2));
+ const chosen=pool.slice().sort(()=>Math.random()-.5).slice(0,n);
+ chosen.forEach((cid,i)=>{
+  setTimeout(()=>{
+   const gg=gById(gid);if(!gg||gIsMuted(gg,cid))return;
+   gSpeak(gid,cid,randomCard(cid));
+   if(Math.random()<.35)setTimeout(()=>{const g2=gById(gid);if(g2&&!gIsMuted(g2,cid))gSpeak(gid,cid,randomCard(cid))},randInt(1200,3200));
+  },randInt(900,2200)+i*randInt(1400,3000));
+ });
+}
+function gSend(){
+ const inp=$('groupInput');if(!inp)return;
+ const t=inp.value.trim();if(!t||!curGroupId)return;
+ const g=gById(curGroupId);if(!g)return;
+ if(gIsMuted(g,'me')){toast('你已被禁言，暂时不能发言');return}
+ inp.value='';
+ gSpeak(curGroupId,'me',t);
+ gMembersReply(curGroupId,false);
+}
+function gPlusMenu(){
+ const g=gById(curGroupId);if(!g)return;
+ showModal(c=>{
+  c.append(mel('h3','','群聊功能'));
+  const add=(t,f)=>{const b=btn(t,()=>{closeModal();f()});b.style.cssText='display:block;width:100%;margin:6px 0';c.append(b)};
+  add('🧧 发红包（拼手气）',()=>gRpCompose('me'));
+  add('🧧 让一位成员发红包',()=>{
+   const pool=g.members.filter(id=>charById(id)&&wlBal(id)>=100);
+   if(!pool.length)return toast('成员余额不足，暂时发不了红包');
+   gRpCompose(pick(pool));
+  });
+  add('💬 让他们说话',()=>gMembersReply(curGroupId,true));
+  add('⚙ 群聊设置（管理员 / 禁言 / 群主）',()=>gSettings(curGroupId));
+  const r=mel('div','row');r.append(btn('取消',closeModal));c.append(r);
+ });
+}
+
+/* ---- 红包：拼手气，多人抢，自己也能抢 ---- */
+function gRpCompose(from){
+ const g=gById(curGroupId);if(!g)return;
+ const maxCount=g.members.length+1;
+ showModal(c=>{
+  c.append(mel('h3','',(from==='me'?'发红包':gNameOf(from)+' 发红包')+' · 拼手气'));
+  c.append(mel('div','subnote',(from==='me'?'你的零钱':'他的零钱')+'余额 ¥'+(wlBal(from)/100).toFixed(2)+'，群里共 '+maxCount+' 人（含你），谁抢到多少凭手气'));
+  const amt=mel('input');amt.type='number';amt.min='0.01';amt.step='0.01';amt.placeholder='总金额（元）';amt.style.cssText='width:100%;margin:8px 0;box-sizing:border-box';
+  const cnt=mel('input');cnt.type='number';cnt.min='1';cnt.max=String(maxCount);cnt.value=String(maxCount);cnt.placeholder='红包个数';cnt.style.cssText='width:100%;margin:8px 0;box-sizing:border-box';
+  const note=mel('input');note.placeholder='祝福语（可留空）';note.maxLength=30;note.style.cssText='width:100%;margin:8px 0;box-sizing:border-box';
+  c.append(amt,cnt,note);
+  const r=mel('div','row');
+  r.append(btn('取消',closeModal),btn('塞钱进红包',()=>{
+   const cents=Math.round(parseFloat(amt.value)*100);
+   let count=parseInt(cnt.value,10);if(isNaN(count))count=maxCount;
+   count=Math.max(1,Math.min(maxCount,count));
+   if(!(cents>=count))return toast('总金额至少要够每个红包 1 分钱');
+   if(wlBal(from)<cents)return toast('余额不足');
+   wlAddBal(from,-cents);saveWallet();
+   const m={id:uid(),k:'grp_rp',from,total:cents,count,left:count,remain:cents,claims:{},note:note.value.trim(),ts:Date.now()};
+   closeModal();
+   gPushMsg(curGroupId,m);
+   gRpAutoGrab(curGroupId,m.id);
+  },'pri'));
+  c.append(r);
+ });
+}
+function gRpClaim(gid,mid,who){
+ let got=null;
+ const g=gUpdate(gid,gg=>{
+  const m=gg.msgs.find(x=>x.id===mid);
+  if(!m||m.k!=='grp_rp'||m.left<=0||m.claims[who]!=null)return;
+  let cents;
+  if(m.left===1)cents=m.remain;
+  else{
+   const max=Math.max(1,Math.floor(m.remain/m.left*2)-1);
+   cents=Math.max(1,Math.min(m.remain-(m.left-1),randInt(1,max)));
+  }
+  m.claims[who]=cents;m.remain-=cents;m.left--;
+  got=cents;
+ });
+ if(got==null)return null;
+ wlAddBal(who,got);saveWallet();
+ if(activeScreen==='groupChatScreen'&&curGroupId===gid)renderGroup();
+ return got;
+}
+function gRpAutoGrab(gid,mid){
+ const g=gById(gid);if(!g)return;
+ const pool=g.members.filter(id=>charById(id)).sort(()=>Math.random()-.5);
+ pool.forEach((cid,i)=>{
+  setTimeout(()=>{
+   const got=gRpClaim(gid,mid,cid);
+   if(got!=null){
+    const gg=gById(gid),m=gg&&gg.msgs.find(x=>x.id===mid);
+    if(m&&m.left<=0)gRpDone(gid,mid);
+    else if(Math.random()<.5&&gg&&!gIsMuted(gg,cid))gSpeak(gid,cid,randomCard(cid));
+   }
+  },randInt(800,2600)+i*randInt(900,2400));
+ });
+}
+function gRpDone(gid,mid){
+ const g=gById(gid);if(!g)return;
+ const m=g.msgs.find(x=>x.id===mid);if(!m||m.doneNoted)return;
+ let best=null,bestAmt=-1;
+ Object.keys(m.claims).forEach(w=>{if(m.claims[w]>bestAmt){bestAmt=m.claims[w];best=w}});
+ gUpdate(gid,gg=>{const mm=gg.msgs.find(x=>x.id===mid);if(mm)mm.doneNoted=1;gSys(gg,'红包已被抢完，手气最佳是 '+gNameOf(best)+'（¥'+(bestAmt/100).toFixed(2)+'）')});
+ if(activeScreen==='groupChatScreen'&&curGroupId===gid)renderGroup();
+}
+function gRpTap(gid,mid){
+ const g=gById(gid);if(!g)return;
+ const m=g.msgs.find(x=>x.id===mid);if(!m)return;
+ if(m.left>0&&m.claims.me==null){
+  const got=gRpClaim(gid,mid,'me');
+  if(got!=null){
+   toast('抢到 ¥'+(got/100).toFixed(2));
+   const gg=gById(gid),mm=gg.msgs.find(x=>x.id===mid);
+   if(mm&&mm.left<=0)gRpDone(gid,mid);
+   return;
+  }
+ }
+ showModal(c=>{
+  c.append(mel('h3','','🧧 '+(m.note||'恭喜发财，大吉大利')));
+  c.append(mel('div','subnote',gNameOf(m.from)+' 发的拼手气红包，共 ¥'+(m.total/100).toFixed(2)+'，'+m.count+' 个'+(m.left>0?'，还剩 '+m.left+' 个':'，已被抢完')));
+  const rows=Object.keys(m.claims).map(w=>({w,amt:m.claims[w]})).sort((a,b)=>b.amt-a.amt);
+  if(!rows.length)c.append(mel('div','subnote','还没有人领取'));
+  rows.forEach((r,i)=>{
+   const row=mel('div','grp-mem');
+   const im=mel('img');setImg(im,gAvOf(r.w));
+   const nm=mel('div','nm',gNameOf(r.w)+(m.left<=0&&i===0?' 👑 手气最佳':''));
+   row.append(im,nm,mel('b','','¥'+(r.amt/100).toFixed(2)));
+   c.append(row);
+  });
+  const r=mel('div','row');r.append(btn('关闭',closeModal));c.append(r);
+ });
+}
+
+/* ---- 禁言 ---- */
+function gMute(gid,by,target){
+ const mins=pick([5,10,15]);
+ const until=Date.now()+mins*60000;
+ gUpdate(gid,g=>{
+  if(target==='all'){g.allMute={by,until};gSys(g,gNameOf(by)+' 开启了全体禁言 '+mins+' 分钟')}
+  else{g.mutes=g.mutes||{};g.mutes[target]={by,until};gSys(g,gNameOf(by)+' 将 '+gNameOf(target)+' 禁言 '+mins+' 分钟')}
+ });
+ if(activeScreen==='groupChatScreen'&&curGroupId===gid)renderGroup();
+ toast('已禁言 '+mins+' 分钟');
+}
+function gUnmute(gid,target){
+ gUpdate(gid,g=>{
+  if(target==='all'){g.allMute=null;gSys(g,'全体禁言已解除')}
+  else if(g.mutes&&g.mutes[target]){delete g.mutes[target];gSys(g,gNameOf(target)+' 的禁言已解除')}
+ });
+ if(activeScreen==='groupChatScreen'&&curGroupId===gid)renderGroup();
+}
+function gMuteMenu(gid,by){
+ const g=gById(gid);if(!g)return;
+ showModal(c=>{
+  c.append(mel('h3','','禁言（'+gNameOf(by)+' 操作）'));
+  c.append(mel('div','subnote','禁言时长 5 / 10 / 15 分钟随机。谁禁的谁解，或等时间到自动解除。'));
+  const add=(t,f)=>{const b=btn(t,()=>{closeModal();f()});b.style.cssText='display:block;width:100%;margin:6px 0';c.append(b)};
+  if(g.allMute&&g.allMute.until>Date.now()){
+   if(g.allMute.by===by)add('解除全体禁言',()=>gUnmute(gid,'all'));
+   else c.append(mel('div','subnote','全体禁言中（'+gNameOf(g.allMute.by)+' 禁的，只有他能提前解除）'));
+  }else add('禁言全部人',()=>gMute(gid,by,'all'));
+  ['me'].concat(g.members).filter(w=>w!==by&&!gCanMute(g,w)).forEach(w=>{
+   const m=(g.mutes||{})[w];
+   if(m&&m.until>Date.now()){
+    if(m.by===by)add('解除 '+gNameOf(w)+' 的禁言',()=>gUnmute(gid,w));
+    else c.append(mel('div','subnote',gNameOf(w)+' 禁言中（'+gNameOf(m.by)+' 禁的）'));
+   }else add('禁言 '+gNameOf(w),()=>gMute(gid,by,w));
+  });
+  const r=mel('div','row');r.append(btn('取消',closeModal));c.append(r);
+ });
+}
+
+/* ---- 建群 / 设置 ---- */
+function gCreate(app){
+ const chars=loadCharacters();
+ showModal(c=>{
+  c.append(mel('h3','','新建群聊 · '+(GAPPS[app]||'')));
+  if(!chars.length){c.append(mel('div','subnote','还没有梦角，先去「梦角管理」新增一位'));const r=mel('div','row');r.append(btn('关闭',closeModal));c.append(r);return}
+  const name=mel('input');name.placeholder='群聊名字（自己填，留空自动）';name.maxLength=30;name.style.cssText='width:100%;margin:8px 0;box-sizing:border-box';
+  c.append(name,mel('div','subnote','选择拉进群的梦角（群主默认是你，之后可以转移）'));
+  const boxes={};
+  chars.forEach(ch=>{
+   const row=mel('label','grp-check');
+   const im=mel('img');setImg(im,cAvatar(ch));
+   const cb=mel('input');cb.type='checkbox';cb.checked=true;boxes[ch.id]=cb;
+   row.append(im,mel('span','nm',ch.name),cb);c.append(row);
+  });
+  const r=mel('div','row');
+  r.append(btn('取消',closeModal),btn('创建群聊',()=>{
+   const members=chars.filter(ch=>boxes[ch.id].checked).map(ch=>ch.id);
+   if(!members.length)return toast('至少拉一位梦角进群');
+   const g={id:uid(),app,name:name.value.trim()||members.map(id=>gNameOf(id)).join('、').slice(0,20)+' 的群聊',
+    members,owner:'me',admins:[],mutes:{},allMute:null,msgs:[],created:Date.now()};
+   gSys(g,'你创建了群聊，群主是 '+userName());
+   const a=gLoad();a.unshift(g);gSave(a);
+   closeModal();openGroup(g.id);
+   setTimeout(()=>gMembersReply(g.id,true),600);
+  },'pri'));
+  c.append(r);
+ });
+}
+function gSettings(gid){
+ const g=gById(gid);if(!g)return;
+ showModal(c=>{
+  c.append(mel('h3','','群聊设置'));
+  const name=mel('input');name.value=g.name;name.maxLength=30;name.style.cssText='width:100%;margin:6px 0;box-sizing:border-box';
+  c.append(mel('div','subnote','群聊名字'),name);
+  const saveName=btn('保存名字',()=>{gUpdate(gid,gg=>{gg.name=name.value.trim()||gg.name});closeModal();renderGroup();toast('已保存')});
+  saveName.style.cssText='display:block;width:100%;margin:4px 0 10px';c.append(saveName);
+  c.append(mel('div','subnote','群成员（管理员由你设置；群主可转移）'));
+  const people=['me'].concat(g.members);
+  people.forEach(w=>{
+   const row=mel('div','grp-mem');
+   const im=mel('img');setImg(im,gAvOf(w));
+   const nm=mel('div','nm',gNameOf(w));
+   const role=gRole(g,w),mi=gMutedInfo(g,w);
+   nm.append(mel('small','',(role||'成员')+(mi?' · 禁言中（还剩约 '+Math.max(1,Math.ceil((mi.until-Date.now())/60000))+' 分钟）':'')));
+   row.append(im,nm);
+   if(w!=='me'&&g.owner!==w){
+    const adm=btn(g.admins.includes(w)?'取消管理员':'设为管理员',()=>{
+     gUpdate(gid,gg=>{
+      if(gg.admins.includes(w)){gg.admins=gg.admins.filter(x=>x!==w);gSys(gg,gNameOf(w)+' 不再是管理员')}
+      else{gg.admins.push(w);gSys(gg,gNameOf(w)+' 被设为管理员')}
+     });closeModal();renderGroup();gSettings(gid);
+    },'grp-mini'+(g.admins.includes(w)?' on':''));
+    row.append(adm);
+   }
+   if(g.owner!==w){
+    row.append(btn('转让群主',()=>{
+     if(!confirm('确定把群主转让给 '+gNameOf(w)+'？'))return;
+     gUpdate(gid,gg=>{gg.owner=w;gg.admins=(gg.admins||[]).filter(x=>x!==w);gSys(gg,'群主已转让给 '+gNameOf(w))});
+     closeModal();renderGroup();toast('群主已转让');
+    },'grp-mini'));
+   }
+   if(w!=='me'){
+    row.append(btn('移出',()=>{
+     if(!confirm('确定把 '+gNameOf(w)+' 移出群聊？'))return;
+     gUpdate(gid,gg=>{gg.members=gg.members.filter(x=>x!==w);gg.admins=(gg.admins||[]).filter(x=>x!==w);if(gg.owner===w)gg.owner='me';gSys(gg,gNameOf(w)+' 已被移出群聊')});
+     closeModal();renderGroup();
+    },'grp-mini red'));
+   }
+   c.append(row);
+  });
+  const add=(t,f)=>{const b=btn(t,()=>{closeModal();f()});b.style.cssText='display:block;width:100%;margin:6px 0';c.append(b)};
+  add('＋ 拉梦角进群',()=>gAddMembers(gid));
+  people.filter(w=>gCanMute(g,w)).forEach(w=>{
+   add('🔇 '+(w==='me'?'我来禁言 / 解禁':'让 '+gNameOf(w)+' 禁言 / 解禁'),()=>gMuteMenu(gid,w));
+  });
+  add('🧹 清空聊天记录',()=>{if(confirm('确定清空这个群聊的记录？')){gUpdate(gid,gg=>{gg.msgs=[]});renderGroup()}});
+  add('🗑 解散群聊',()=>{
+   if(!confirm('确定解散这个群聊？记录会一起删除'))return;
+   gSave(gLoad().filter(x=>x.id!==gid));curGroupId=null;gBack();
+  });
+  const r=mel('div','row');r.append(btn('关闭',closeModal));c.append(r);
+ });
+}
+function gAddMembers(gid){
+ const g=gById(gid);if(!g)return;
+ const rest=loadCharacters().filter(ch=>!g.members.includes(ch.id));
+ showModal(c=>{
+  c.append(mel('h3','','拉梦角进群'));
+  if(!rest.length)c.append(mel('div','subnote','所有梦角都已经在群里了'));
+  const boxes={};
+  rest.forEach(ch=>{
+   const row=mel('label','grp-check');
+   const im=mel('img');setImg(im,cAvatar(ch));
+   const cb=mel('input');cb.type='checkbox';boxes[ch.id]=cb;
+   row.append(im,mel('span','nm',ch.name),cb);c.append(row);
+  });
+  const r=mel('div','row');
+  r.append(btn('取消',closeModal),btn('拉进群',()=>{
+   const add=rest.filter(ch=>boxes[ch.id].checked).map(ch=>ch.id);
+   if(!add.length)return toast('先选一位梦角');
+   gUpdate(gid,gg=>{gg.members=gg.members.concat(add);gSys(gg,add.map(id=>gNameOf(id)).join('、')+' 加入了群聊')});
+   closeModal();renderGroup();
+  },'pri'));
+  c.append(r);
+ });
+}
+
+/* ---- 各 APP 列表注入群聊区 ---- */
+function gSection(app){
+ const sec=mel('div','grp-sec');
+ const head=mel('div','grp-sec-head');
+ head.append(mel('b','','群聊'),btn('＋ 新建群聊',()=>gCreate(app),'grp-new'));
+ sec.append(head);
+ const card=mel('div','grp-card');
+ const groups=gLoad().filter(g=>g.app===app);
+ if(!groups.length)card.append(mel('div','grp-empty','还没有群聊，点右上角新建，把梦角拉进来一起聊'));
+ groups.forEach(g=>{
+  const row=mel('button','grp-row');
+  const avs=mel('div','grp-avs'+(g.members.length===1?' one':''));
+  g.members.slice(0,4).forEach(id=>{const im=mel('img');setImg(im,gAvOf(id));avs.append(im)});
+  const last=g.msgs.length?g.msgs[g.msgs.length-1]:null;
+  const main=mel('div','grp-main');
+  main.append(mel('div','grp-name',g.name+'（'+(g.members.length+1)+'）'),mel('div','grp-sub',gPreview(last)));
+  row.append(avs,main,mel('span','grp-time',last&&last.ts?fmtClockOnly(last.ts):''));
+  row.onclick=()=>openGroup(g.id);
+  card.append(row);
+ });
+ sec.append(card);
+ return sec;
+}
+function gWrap(name,app,getBox,renderKey){
+ try{
+  const orig=eval(name);
+  if(typeof orig!=='function'||orig.__grpWrapped)return;
+  const wrapped=function(box){const r=orig.apply(this,arguments);try{const b=getBox(box);if(b)b.append(gSection(app))}catch(e){}return r};
+  wrapped.__grpWrapped=1;
+  eval(name+'=wrapped');
+  if(renderKey&&RENDER[renderKey])RENDER[renderKey]=wrapped;
+ }catch(e){}
+}
+gWrap('renderWechatChats','wechat',box=>box);
+gWrap('renderImContacts','imsg',()=>$('imContactList'),'imsgContactsScreen');
+gWrap('igDm','ig',box=>box);
+gWrap('renderMoruContacts','moru',()=>$('moruContactList'),'moruContactsScreen');
+gWrap('renderThContacts','threads',()=>$('thContactList'),'threadsContactsScreen');
+gWrap('renderCxContacts','cx',()=>$('cxRoomList'),'chuanxunContactsScreen');
+gWrap('renderWbDmConvList','wb',box=>box);
+window.__groups={load:gLoad,open:openGroup,create:gCreate};
+}catch(__e){try{__rep(__e,12130)}catch(_){}}
+})();
+
+/*SY_MAIN_END_20261223-13*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -22826,7 +23342,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261223-12',SY_SW_VER=57;
+var SY_VERSION='20261223-13',SY_SW_VER=58;
 var checking=false,pendingVer=null,updTimer=null,regRef=null,lastCheck=0;
 var lastAct=Date.now();
 ['pointerdown','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){lastAct=Date.now()},{passive:true,capture:true})});
@@ -27389,7 +27905,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=24) return;
+  if(isApp&&code>=25) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
@@ -27411,7 +27927,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      bar.remove();
    };
   }
-  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v3.3/siyu.apk';
+  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v3.4/siyu.apk';
   /* 立刻先显示（启动画面上也看得到），不等网路；同时绕过快取查最新 version.json，
      若有更新的下载地址就换上，查不到也不影响已显示的横幅。 */
   show(fallback);
