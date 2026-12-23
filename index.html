@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-26">
+<meta name="sy-version" content="20261223-27">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,26 +11,37 @@
 <link rel="manifest" href="./manifest.json">
 <script>/* 安装提示尽早捕获：浏览器只发一次，错过就没按钮了 */window.__syInstallPrompt=null;window.addEventListener('beforeinstallprompt',function(e){try{e.preventDefault()}catch(_){}window.__syInstallPrompt=e;try{window.dispatchEvent(new Event('sy-install-available'))}catch(_){}});window.addEventListener('appinstalled',function(){window.__syInstallPrompt=null;window.__syInstalled=1;try{localStorage.setItem('sy_installed','1')}catch(_){}try{window.dispatchEvent(new Event('sy-install-available'))}catch(_){}});</script>
 <script id="sy-boot-watchdog">
-/* 开机看门狗：整站文件大、网络慢时开屏可能长时间只有深紫底，看起来像黑屏卡死。
-   超过 3.5 秒开屏还在且登录门已过，就显示可见提示＋重新载入/进入按钮，绝不纯黑屏。 */
+/* 开机看门狗：整站文件大、网络慢时开屏进度脚本（排在开屏图后）可能还没下载到，Loading 会停在 0%。
+   本脚本在 head 最早执行：兜底推进 Loading 进度；开屏停留超过 3.5 秒无条件显示进入/重新载入，
+   不依赖登录门（新装/未登录/登录请求卡住也要能进登录页或重载），绝不卡死在开屏。 */
 (function(){var t0=Date.now();
 function el(id){return document.getElementById(id)}
+function hideSplash(){var x=el('sySplash');if(x){x.classList.add('sy-fade');setTimeout(function(){x.style.display='none';window.__xzSplashPending=false},520)}var h=el('syBootHint');if(h)h.style.display='none'}
 function tick(){try{
- var sp=el('sySplash'),gate=el('syGate'),hint=el('syBootHint');
- var gateVisible=gate&&!gate.classList.contains('sy-gate-hide');
+ var sp=el('sySplash'),hint=el('syBootHint');
  var splashVisible=sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade');
- if(!splashVisible||gateVisible){if(hint&&hint.style.display!=='none')hint.style.display='none';if(!splashVisible&&!gateVisible)return;}
- else if(Date.now()-t0>3500&&document.body){
+ if(!splashVisible){if(hint&&hint.style.display!=='none')hint.style.display='none';return;}
+ /* 进度兜底：只增不减，上限 92%，不覆盖开屏脚本/完整性提示 */
+ if(!window.__syHintLock){
+  var lh=el('syLoadHint'),fill=el('syBarFill');
+  var p=Math.min(92,Math.floor((Date.now()-t0)/90));
+  var cur=0;if(lh){var m=/Loading\.\.\. (\d+)%/.exec(lh.textContent||'');if(m)cur=+m[1];}
+  if(p>cur){if(lh)lh.textContent='✦ Loading... '+p+'% ✦';if(fill)fill.style.transform='scaleX('+(p/100)+')';}
+ }
+ /* 透明进入按钮兜底绑定（开屏脚本还没到也能点） */
+ var eb=el('syEnterBtn');
+ if(eb&&!eb.__syWd){eb.__syWd=1;eb.addEventListener('click',hideSplash);}
+ if(Date.now()-t0>3500&&document.body){
   if(!hint){hint=document.createElement('div');hint.id='syBootHint';
    hint.style.cssText='position:fixed;left:24px;right:24px;bottom:11%;z-index:100001;background:rgba(255,255,255,.95);color:#4a4066;border-radius:18px;padding:16px 18px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;font-size:15px;line-height:1.6;box-shadow:0 14px 40px rgba(30,20,60,.35)';
-   hint.innerHTML='私屿正在载入…<br><span style="font-size:12px;color:#8a81a3">网络慢时要等一会儿。如果一直停在这里，点重新载入，资料不会丢。</span><br><button type="button" id="syBootEnter" style="margin:12px 6px 0;border:0;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,#9a8ab5,#7d6ba3)">进入岛屿</button><button type="button" id="syBootRetry" style="margin:12px 6px 0;border:0;border-radius:999px;padding:10px 22px;font-size:14px;color:#6a5f8c;background:#f1edf6">重新载入</button>';
+   hint.innerHTML='私屿正在载入…<br><span style="font-size:12px;color:#8a81a3">网络慢时要等一会儿。如果一直停在这里，点进入岛屿或重新载入，资料不会丢。</span><br><button type="button" id="syBootEnter" style="margin:12px 6px 0;border:0;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,#9a8ab5,#7d6ba3)">进入岛屿</button><button type="button" id="syBootRetry" style="margin:12px 6px 0;border:0;border-radius:999px;padding:10px 22px;font-size:14px;color:#6a5f8c;background:#f1edf6">重新载入</button>';
    document.body.appendChild(hint);
    el('syBootRetry').onclick=function(){location.reload()};
-   el('syBootEnter').onclick=function(){var x=el('sySplash');if(x){x.classList.add('sy-fade');setTimeout(function(){x.style.display='none';window.__xzSplashPending=false},520)}hint.style.display='none'};
+   el('syBootEnter').onclick=hideSplash;
   }else hint.style.display='';
  }
 }catch(e){}
-setTimeout(tick,700)}
+setTimeout(tick,500)}
 tick();})();
 </script>
 <style id="sy-install-css">
@@ -23952,7 +23963,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-26*/
+/*SY_MAIN_END_20261223-27*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24023,7 +24034,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-26',SY_SW_VER=71;
+var SY_VERSION='20261223-27',SY_SW_VER=72;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
