@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-32">
+<meta name="sy-version" content="20261223-33">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1633,8 +1633,8 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 .wbn-txt{font-size:14px;margin-top:5px;line-height:1.45;overflow-wrap:anywhere}
 .wbn-th{width:58px;max-height:58px;overflow:hidden;background:#f7f7f8;border-radius:6px;padding:4px 5px;font-size:10px;line-height:1.3;color:#777;flex:none;word-break:break-all}
 /* ===== 开屏稳定 ===== */
-.lock-screen.booting{background:#eef0f4 !important}
-.lock-screen.booting .lock-content{visibility:hidden}
+.lock-screen.booting{background:var(--lockwall,linear-gradient(165deg,#dfe6f2,#c9d2e6 55%,#aebbd6)) center/cover !important}
+.lock-screen.booting .lock-content{visibility:visible}
 /* ===== 多图 / 灯箱 / 轮播 ===== */
 .mi-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
 .mi-th,.modal-card button.mi-add{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#eff1f6;padding:0}
@@ -2629,7 +2629,7 @@ body{background:#eceef2}
 .lock-screen:before{background:none!important;display:none!important}
 .lock-screen .lock-time,.lock-screen .lock-date{text-shadow:0 1px 8px #ffffffaa}
 .lock-hint{background:#ffffffb8;color:#5f6987}
-.lock-screen.booting{background:#f4f5f8!important}
+.lock-screen.booting{background:var(--lockwall,linear-gradient(165deg,#dfe6f2,#c9d2e6 55%,#aebbd6)) center/cover!important}
 .pin-panel{background:#f7f8fbf2}
 .pin-title{color:#3a3d46}
 .pin-panel button{background:#e9ecf3;color:#3a3d46}
@@ -23993,7 +23993,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-32*/
+/*SY_MAIN_END_20261223-33*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24064,7 +24064,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-32',SY_SW_VER=77;
+var SY_VERSION='20261223-33',SY_SW_VER=78;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -28612,7 +28612,7 @@ async function start(){
   var m=meta();if(m.dirtyAt)dirty=true;
   if(m.lastSig&&lastSig&&m.lastSig!==lastSig){dirty=true;if(!m.dirtyAt){m.dirtyAt=Date.now();setMeta(m)}}
   else if(!m.lastSig&&lastSig){m.lastSig=lastSig;setMeta(m)}
-  if(window.__syGatePassed)syncNow(false);
+  if(window.__syGatePassed)setTimeout(function(){syncNow(false)},8000);
   /* 变化侦测：签名变了就防抖上传 */
   setInterval(async function(){
    if(busy||document.hidden||!window.__syGatePassed)return;
@@ -28662,7 +28662,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=44) return;
+  if(isApp&&code>=45) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
