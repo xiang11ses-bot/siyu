@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-9">
+<meta name="sy-version" content="20261223-10">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4432,7 +4432,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261223-9</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：20261223-10</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -7141,7 +7141,7 @@ cardMix:30,mixMin:2,mixMax:3,sticker:5,pat:5,quote:5,imQuote:5,wbQuote:5,igQuote
 cg:5,cgTick:60,cgRefuse:30,rp:3,tf:3,tfRefuse:10,rpRefuse:10,tfMin:1,rpMin:1,meaningfulProb:10,vid:5,kinMin:100,kinMax:500,kinSpecial:20,kinGift:8,kinReq:20,kinPetUse:70,kinAgree:70,kinTick:30,
 momPost:20,momGapMin:30,momGapMax:180,momNMin:2,momNMax:4,momLike:60,momCm:30,
 letter:15,letGapMin:6,letGapMax:24,letNMin:1,letterReply:70,letReadMin:2,letReadMax:8,letWriteMin:5,letWriteMax:25,
-petFav:15,musicInvite:15,musicAccept:80,musicPetSearch:30,musicPetSearchTick:720,musicPetLike:40,musicPetSwitch:10,musicPetPause:8,musicPetPlay:10,shopBuy:10,shopSelf:50,shopGift:50,rfAgree:70,rfAgreeRet:70,rfCs:50,wbPost:25,wbGapMin:30,wbGapMax:180,wbNMin:2,wbNMax:4,wbLike:65,wbCm:35,wbCmLike:55,wbCmReply:40,igReact:40,igStory:20,igStGapMin:30,igStGapMax:240,igStNMin:1,igStNMax:3,igNoteReply:60,igNote:25,igNoteGapMin:30,igNoteGapMax:360,wbRepost:15,wbFan:25,wbFanGapMin:60,wbFanGapMax:720
+petFav:15,musicInvite:15,musicAccept:80,musicPetSearch:30,musicPetSearchTick:720,musicPetLike:40,musicPetSwitch:10,musicPetPause:8,musicPetPlay:10,shopBuy:10,shopSelf:50,shopGift:50,rfAgree:70,rfAgreeRet:70,rfCs:50,wbPost:25,icPost:20,icGapMin:30,icGapMax:180,icNMin:2,icNMax:4,wbGapMin:30,wbGapMax:180,wbNMin:2,wbNMax:4,wbLike:65,wbCm:35,wbCmLike:55,wbCmReply:40,igReact:40,igStory:20,igStGapMin:30,igStGapMax:240,igStNMin:1,igStNMax:3,igNoteReply:60,igNote:25,igNoteGapMin:30,igNoteGapMax:360,wbRepost:15,wbFan:25,wbFanGapMin:60,wbFanGapMax:720
 };
 window.__s=826;const cfgAll=()=>J('l_cfg',{});
 /* ===== v11 P1：全部概率设置按梦角分开 =====
@@ -7258,6 +7258,9 @@ window.__s=850;const PROB_UI=[
 {t:'range',k:['momNMin','momNMax'],l:'【朋友圈】每条使用字卡数量',min:1,max:10},
 {t:'prob',k:'momLike',l:'【朋友圈】梦角点赞你的朋友圈概率'},
 {t:'prob',k:'momCm',l:'【朋友圈】梦角评论你的朋友圈概率'},
+{t:'prob',k:'icPost',l:'【iCity】梦角发布动态概率（每个间隔判定一次）'},
+{t:'range',k:['icGapMin','icGapMax'],l:'【iCity】两次判定的随机间隔（分钟）',min:1,max:10080},
+{t:'range',k:['icNMin','icNMax'],l:'【iCity】每条使用字卡数量',min:1,max:10},
 {t:'prob',k:'letter',l:'【写信】梦角主动写信概率（每个间隔判定一次）'},
 {t:'range',k:['letGapMin','letGapMax'],l:'【写信】两次判定的随机间隔（小时）',min:1,max:720},
 {t:'range',k:['letNMin','letNMax'],l:'【写信】梦角每封信使用字卡数量（最大值留空 = 不限）',min:1,max:9999,optMax:true},
@@ -16309,6 +16312,9 @@ function openIcCompose(){
 let img='';
 showModal(c=>{
 c.append(mel('h3','','发布 iCity 动态'));
+const authorSel=mel('select');
+[['me','以「'+icMyName()+'」发布'],...loadCharacters().map(c=>['c:'+c.id,'以「'+c.name+'」发布'])].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;authorSel.append(o)});
+c.append(mel('div','subnote','发布身份'),authorSel);
 const ta=mel('textarea');ta.placeholder='写下此刻的想法、日常或心情…';
 const pv=mel('img');pv.style.cssText='max-width:100%;max-height:150px;border-radius:10px;display:none;margin:6px 0';
 const rImg=mel('div','row');
@@ -16323,7 +16329,7 @@ const txt=ta.value.trim();
 if(!txt&&!img)return toast('请写点内容或选张图片');
 IC_POSTS.unshift({
 id:uid(),
-w:'me',
+w:authorSel.value,
 t:txt,
 img,
 ts:Date.now(),
@@ -16338,6 +16344,7 @@ c.append(r);
 });
 }
 
+function lPostIc(w){const _w=w||petPostW();IC_POSTS.unshift({id:uid(),w:_w,t:joinCards(randInt(cfg('icNMin',charKeyOf(_w)),cfg('icNMax',charKeyOf(_w)))),img:'',ts:Date.now(),lk:0,liked:false,cm:0,fav:false});saveIcPosts();if(activeScreen==='icityScreen')renderIcity();}
 function openIcEditProfile(){
 showModal(c=>{
 c.append(mel('h3','','编辑 iCity 个人资料'));
@@ -16429,7 +16436,7 @@ saveIcPosts();renderIcity();
 },p.liked?'on':'');
 
 foot.append(bFav,bCm,bLike);
-if(isMe){
+{
 foot.append(btn('删除',()=>{
 if(!confirm('删除这条动态？'))return;
 IC_POSTS=IC_POSTS.filter(v=>v.id!==p.id);
@@ -17941,6 +17948,7 @@ try{if(loadCharacters().length&&cfg('momPost')>0&&!MP.some(p=>p&&p.w&&p.w!=='me'
 [
 ['mom',cfg('momGapMin'),cfg('momGapMax'),1,()=>{const _w=momPostW();const _c=cfg('momPost',charKeyOf(_w));const _first=!MP.some(p=>p&&p.w&&p.w!=='me');if(_c>0&&(_first||chance(_c)))lPostMom(_w)}],
 ['wb',cfg('wbGapMin'),cfg('wbGapMax'),1,()=>{const _w=petPostW();if(chance(cfg('wbPost',charKeyOf(_w)))){lPostWb(chance(40)?'l_super':'',_w);addMsg({m:0,k:'t',t:'我刚发了条微博，去看看吧。',go:'wb'},{notify:true,charId:charKeyOf(_w)})}}],
+['ic',cfg('icGapMin'),cfg('icGapMax'),1,()=>{const _w=petPostW();if(chance(cfg('icPost',charKeyOf(_w))))lPostIc(_w)}],
 ['let',cfg('letGapMin'),cfg('letGapMax'),60,()=>{const _lc=randomChar();if(_lc&&chance(cfg('letter',_lc.id)))addPetLetter('给你的信',composeLetterBody(_lc.id),false,_lc.id)}],
 ['igst',cfg('igStGapMin'),cfg('igStGapMax'),1,()=>{const _w=petPostW();if(chance(cfg('igStory',charKeyOf(_w))))igLPostStory(_w)}],
 ['ignote',cfg('igNoteGapMin'),cfg('igNoteGapMax'),1,()=>{const _w=petPostW();if(chance(cfg('igNote',charKeyOf(_w))))igLPostNote(_w)}],
@@ -22682,7 +22690,7 @@ try{window.__appReady=1;
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
 try{document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,select,[contenteditable]'))e.preventDefault()})}catch(e){}
-/*SY_MAIN_END_20261223-9*/
+/*SY_MAIN_END_20261223-10*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -22751,7 +22759,7 @@ var iv=setInterval(function(){
 /* Service Worker + 自动更新：打开/切回前台/每5分钟检查 sw.js 版本（只抓小文件），
  * 有新版自动刷新一次；正在打字时延后。以后每次发版记得 bump sw.js 的 VERSION、下面 SY_SW_VER 和 mainApp 尾部 SY_MAIN_END_日期标记。 */
 (function(){
-var SY_VERSION='20261223-9',SY_SW_VER=54;
+var SY_VERSION='20261223-10',SY_SW_VER=55;
 var checking=false,pendingVer=null,updTimer=null,regRef=null,lastCheck=0;
 var lastAct=Date.now();
 ['pointerdown','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){lastAct=Date.now()},{passive:true,capture:true})});
@@ -27314,7 +27322,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=21) return;
+  if(isApp&&code>=22) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
@@ -27336,7 +27344,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      bar.remove();
    };
   }
-  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v3.0/siyu.apk';
+  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v3.1/siyu.apk';
   /* 立刻先显示（启动画面上也看得到），不等网路；同时绕过快取查最新 version.json，
      若有更新的下载地址就换上，查不到也不影响已显示的横幅。 */
   show(fallback);
