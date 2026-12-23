@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-20">
+<meta name="sy-version" content="20261223-21">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -94,7 +94,7 @@ button{cursor:pointer}
 .pet-caption{flex:none;max-width:82%;background:#ffffffd9;border-radius:18px;padding:6px 12px;color:#393a3c;font-size:13px;text-align:center;line-height:1.35}
 .pager{flex:none;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -21px;overscroll-behavior-x:contain}
 .pager::-webkit-scrollbar{display:none}
-.page{flex:0 0 100%;scroll-snap-align:start;padding:0 21px}
+.page{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0 21px}
 .app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;padding:12px 0 8px;min-height:178px;align-content:start}
 .dots{display:flex;justify-content:center;gap:2px;flex:none}
 .dots button{border:0;background:none;padding:8px 5px}
@@ -2357,7 +2357,7 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 #homePet{-webkit-user-drag:none}
 
 /* 桌面滑页性能 v2：滑页中暂停桌面全部动画、图标阴影降级，避免每帧重绘 */
-.pager{will-change:scroll-position;touch-action:pan-x pan-y}
+.pager{touch-action:pan-x}
 .home-screen.paging *{animation-play-state:paused!important}
 .home-screen.paging .app-icon{text-shadow:none}
 .home-screen.paging .app-icon .glyph{box-shadow:none}
@@ -6440,7 +6440,7 @@ __dotsPage=-1;updateDots();
 let __dotsPage=-1;function paintDots(p){if(p===__dotsPage)return;__dotsPage=p;[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===p))}
 let __deskClsPage=-1;function applyDeskPageClass(){const p=curPage(),hs=$('homeScreen');paintDots(p);if(hs&&p!==__deskClsPage){__deskClsPage=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());hs.dataset.page=p}}
 function updateDots(){applyDeskPageClass()}
-try{let __pgRaf=0,__pgSettle=0,__pgW=0;const __pgDone=()=>{clearTimeout(__pgSettle);__pgSettle=0;const hs=$('homeScreen');if(hs)hs.classList.remove('paging');applyDeskPageClass()};const __pgScroll=()=>{const hs=$('homeScreen');if(hs&&!hs.classList.contains('paging'))hs.classList.add('paging');if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;if(!__pgW)__pgW=Math.max(1,pager.clientWidth);paintDots(Math.max(0,Math.min(deskPageCount()-1,Math.round(pager.scrollLeft/__pgW))))});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,160)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,40)},{passive:true});window.addEventListener('resize',()=>{__pgW=0});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
+try{let __pgRaf=0,__pgSettle=0;const __pgDone=()=>{clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>2){goPage(curPage());__pgSettle=setTimeout(__pgDone,380);return}applyDeskPageClass()};const __pgScroll=()=>{if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;paintDots(curPage())});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,220)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,60)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
 /* 小组件/立绘区不在 pager 里：在整页任意空白处左右滑都跟手换页，纵向仍交给小组件滚动 */
 let __sw=null;const __hs=$('homeScreen');
 __hs.addEventListener('touchstart',e=>{__sw=null;if((typeof drag!=='undefined'&&drag)||e.touches.length!==1)return;if(e.target.closest('#pager,.dock,#editBar,button,input,textarea,select,a'))return;const t=e.touches[0];__sw={x:t.clientX,y:t.clientY,dx:0,left:pager.scrollLeft,page:curPage(),lock:0,w:Math.max(1,pager.clientWidth)}},{passive:true});
@@ -11988,12 +11988,12 @@ top.append(nmEl,mel('span','wx-contact-time',timeStr));
 main.append(top,mel('div','wx-contact-sub',subStr));
 row.append(av,main);
 if(unread>0)row.append(mel('span','wx-unread-badge',bdgTxt(unread)));
-row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.pin=wxPinned?'1':'';row.onclick=()=>{openWxThread(c.id)};
+row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.pin=wxPinned?'1':'';row.dataset.tapKey='wx:c:'+c.id;row.onclick=()=>{openWxThread(c.id)};
 wxItems.push({row,ts:last&&last.ts?last.ts:0,pin:wxPinned,ord:0});
 });
 }
 wxItems.sort((a,b)=>((b.pin?1:0)-(a.pin?1:0))||(b.ts-a.ts)||(a.ord-b.ord));
-wxItems.forEach(x=>{x.row.dataset.ts=x.ts||0;x.row.dataset.pin=x.pin?'1':'';x.row.dataset.ord=x.ord||0;listCard.append(x.row)});
+wxItems.forEach(x=>{if(!x.row.dataset.tapKey)x.row.dataset.tapKey='wx:sys:'+x.ord;x.row.dataset.ts=x.ts||0;x.row.dataset.pin=x.pin?'1':'';x.row.dataset.ord=x.ord||0;listCard.append(x.row)});
 if(!wxItems.length)listCard.append(mel('div','empty-tip','没有匹配的聊天记录'));
 box.append(listCard);
 }
@@ -15126,7 +15126,7 @@ main.append(top,mel('div','wb-conv-sub',last?(last.k==='s'?'[表情包]':last.t)
 row.append(im,main);
 if(unreadN(wbUnreadKey(cv.id))>0)row.append(mel('span','wb-unread-pill',bdgTxt(unreadN(wbUnreadKey(cv.id)))));
 row.append(mel('span','wx-find-arr','›'));
-row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.pin=cv.pin?'1':'';row.onclick=()=>{if(unreadN(wbUnreadKey(cv.id))){lsSet(wbUnreadKey(cv.id),'0');badges()}if(unreadN('l_wb_unread')){lsSet('l_wb_unread','0');badges()}wbDmContact=cv.id;renderWeibo()};
+row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.pin=cv.pin?'1':'';row.dataset.tapKey='wb:'+cv.id;row.onclick=()=>{if(unreadN(wbUnreadKey(cv.id))){lsSet(wbUnreadKey(cv.id),'0');badges()}if(unreadN('l_wb_unread')){lsSet('l_wb_unread','0');badges()}wbDmContact=cv.id;renderWeibo()};
 wrap.append(row);
 });
 box.append(wrap);
@@ -16960,7 +16960,7 @@ main.append(top,mel('div','wx-contact-sub',sub));
 row.append(im,main);
 if(unread>0)row.append(mel('span','wx-unread-badge',bdgTxt(unread)));
 row.append(mel('span','wx-find-arr','›'));
-row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.pin=pinned?'1':'';row.onclick=()=>{openImThread(c.id)};
+row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.pin=pinned?'1':'';row.dataset.tapKey='im:c:'+c.id;row.onclick=()=>{openImThread(c.id)};
 card.append(row);
 });
 box.append(card);
@@ -18416,7 +18416,7 @@ const igNm=mel('b','',igName(key));if(pinGet('ig_'+key))igNm.append(mel('span','
 m.append(igNm,mel('div','subnote',last?(last.k==='s'?'[表情包]':last.k==='story'?(last.post?'[贴文]':'[限时动态]'):(last.m?'你：':'')+last.t).slice(0,30):'点击开始聊天'));
 row.append(ring,m);
 if(unreadN(igUnreadKey(key))>0)row.append(mel('span','ig-ubd',bdgTxt(unreadN(igUnreadKey(key)))));
-row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.pin=pinGet('ig_'+key)?'1':'';row.onclick=()=>{IG_CHAR=key;if(unreadN(igUnreadKey(key))){lsSet(igUnreadKey(key),'0');badges()}setScreen('igChatScreen')};
+row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.pin=pinGet('ig_'+key)?'1':'';row.dataset.tapKey='ig:'+key;row.onclick=()=>{IG_CHAR=key;if(unreadN(igUnreadKey(key))){lsSet(igUnreadKey(key),'0');badges()}setScreen('igChatScreen')};
 bd.append(row);
 });
 }
@@ -20629,7 +20629,7 @@ const right=mel('div','moru-c-right');
 right.append(mel('div','wx-contact-time',last&&last.ts?fmtClockOnly(last.ts):''));
 if(unread>0)right.append(mel('span','wx-unread-badge',bdgTxt(unread)));
 row.append(im,main,right);
-row.onclick=()=>openMoruThread(ch.id);
+row.onclick=()=>openMoruThread(ch.id); row.dataset.tapKey='moru:c:'+ch.id; card.dataset.tapKey='moru:c:'+ch.id;
 card.dataset.ts=last&&last.ts?last.ts:0;card.append(row);box.append(card);
 });
 }
@@ -21047,7 +21047,7 @@ main.append(mel('div','th-contact-name',ch.name),mel('div','th-contact-sub',last
 row.append(im,main);
 if(unread>0)row.append(mel('span','wx-unread-badge',bdgTxt(unread)));
 row.append(mel('span','wx-find-arr','›'));
-row.dataset.ts=last&&last.ts?last.ts:0;row.onclick=()=>openThThread(ch.id);
+row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.tapKey='th:c:'+ch.id;row.onclick=()=>openThThread(ch.id);
 box.append(row);
 });
 }
@@ -22296,7 +22296,7 @@ const im=mel('img','cx-av'+cxFrameCls(cxCfgOf(ch.id).frame));im.style.cssText='w
 const main=mel('div','cx-room-main');main.append(mel('div','cx-room-name',ch.name),mel('div','cx-room-last',last?((last.m&&last.k!=='sys'?'我：':'')+cxPreview(last)):'点击开始聊天'));
 const side=mel('div','cx-room-side');side.append(mel('span','cx-room-time',last&&last.ts?fmtClockOnly(last.ts):''));
 if(un>0)side.append(mel('span','cx-unread',bdgTxt(un)));
-row.append(im,main,side);row.dataset.ts=last&&last.ts?last.ts:0;row.onclick=()=>openCxThread(ch.id);box.append(row);
+row.append(im,main,side);row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.tapKey='cx:c:'+ch.id;row.onclick=()=>openCxThread(ch.id);box.append(row);
 });
 }
 try{RENDER.chuanxunContactsScreen=renderCxContacts}catch(__e){__rep(__e,12110)}
@@ -23842,7 +23842,7 @@ function gRowFor(app,g){
   main.append(nm,mel('div','wx-contact-sub',sub));
   const right=mel('div','moru-c-right');right.append(mel('div','wx-contact-time',time));
   row.append(gAvs(g,'moru-avs'),main,right);
-  card.append(row);card.dataset.ts=last&&last.ts?last.ts:0;card.dataset.grp='1';
+  card.append(row);card.dataset.ts=last&&last.ts?last.ts:0;card.dataset.grp='1';card.dataset.tapKey='grp:'+app+':'+g.id;row.dataset.tapKey='grp:'+app+':'+g.id;
   row.onclick=()=>openGroup(g.id);
   return card;
  }else if(app==='threads'){
@@ -23862,7 +23862,7 @@ function gRowFor(app,g){
   main.append(top,mel('div','wb-conv-sub',sub));
   row.append(gAvs(g,'round'),main,mel('span','wx-find-arr','›'));
  }
- row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.grp='1';
+ row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.grp='1';row.dataset.tapKey='grp:'+app+':'+g.id;
  row.onclick=()=>openGroup(g.id);
  return row;
 }
@@ -23943,7 +23943,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-20*/
+/*SY_MAIN_END_20261223-21*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24014,7 +24014,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-20',SY_SW_VER=65;
+var SY_VERSION='20261223-21',SY_SW_VER=66;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -28608,7 +28608,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=32) return;
+  if(isApp&&code>=33) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
@@ -28630,7 +28630,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      bar.remove();
    };
   }
-  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v4.1/siyu.apk';
+  var fallback='https://github.com/xiang11ses-bot/siyu/releases/download/app-v4.2/siyu.apk';
   /* 立刻先显示（启动画面上也看得到），不等网路；同时绕过快取查最新 version.json，
      若有更新的下载地址就换上，查不到也不影响已显示的横幅。 */
   show(fallback);
@@ -28652,62 +28652,81 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .inn.out,.sy-splash.sy-fade{pointer-events:none!important}
 button,a,[role="button"],.wx-contact-row,.wx-find-row,.wx-me-row,.moru-contact-row,.th-contact-row,.wb-conv-item,.app-icon{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
-.wx-contact-row>*,.wx-find-row>*,.wx-me-row>*,.moru-contact-row>*,.th-contact-row>*,.wb-conv-item>*{pointer-events:none}
+.wx-contact-row>*,.wx-find-row>*,.wx-me-row>*,.moru-contact-row>*,.th-contact-row>*,.wb-conv-item>*,.cx-room>*,.ig-conv>*{pointer-events:none} .ig-conv>.ig-ring{pointer-events:auto} .ig-conv,.cx-room,.moru-contact-card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </style>
 <script id="tap-reliability-js">
-/* 点击可靠性层：iOS/安卓 WebView 里 click 偶发丢失（触摸中列表重渲染换掉节点、
-   透明浮层残留、滚动惯性吞 click）时，短按后若原生 click 没来，补发一次；
-   迟到的原生 click 用 capture 挡掉，保证只触发一次。长按/拖动/滚动不补发。 */
+/* 点击可靠性层 v2：短按后原生 click 丢失时补发一次。
+   修复旧版两个毛病：(1) 列表重渲染换掉节点时旧版直接放弃补发，
+   现在按 data-tap-key 找重渲染后的同一行再点；(2) 旧版补发后用
+   全域坐标抑制 800ms，第一次没进时第二次同位置点按也被挡掉，
+   要点好几次——现在只抑制同一元素/同一 tap-key 的迟到原生 click，
+   且窗口缩短。长按/拖动/滚动（含惯性滚动中点按停滚）不补发。 */
 (function(){
  if(window.__tapFix)return; window.__tapFix=1;
- var SEL='button,a[href],[role="button"],[data-open],[data-wxtab],.wx-contact-row,.wx-find-row,.wx-me-row,.moru-contact-row,.moru-contact-card,.th-contact-row,.wb-conv-item,.app-icon';
- var rec=null, suppress=new WeakMap();
+ var SEL='button,a[href],[role="button"],[data-open],[data-wxtab],.wx-contact-row,.wx-find-row,.wx-me-row,.moru-contact-row,.moru-contact-card,.th-contact-row,.wb-conv-item,.ig-conv,.cx-room,.app-icon';
+ var rec=null, suppressEl=new WeakMap(), suppressKey={};
  function cand(t){
   if(!t||t.nodeType!==1||!t.closest)return null;
   if(t.closest('input,textarea,select,label,[contenteditable]'))return null;
   var el=t.closest(SEL); if(!el)return null;
+  if(el.classList.contains('moru-contact-card'))el=el.querySelector('button')||el;
   if(el.disabled||el.getAttribute('aria-disabled')==='true')return null;
   if(el.closest('.editing')&&el.classList.contains('app-icon'))return null;
   if(el.classList.contains('wx-hold-btn')||el.closest('.chat-compose.recording'))return null;
   if(/send/i.test(el.id||'')||el.classList.contains('send-btn')||el.textContent==='发送')return null;
   return el;
  }
- function staleCleanup(t){
+ function keyOf(el){try{return el&&el.dataset?el.dataset.tapKey||'':''}catch(e){return ''}}
+ function scrollSig(el){
+  var out=[],n=el;
+  try{while(n&&n!==document.body){if(n.scrollHeight>n.clientHeight+4||n.scrollWidth>n.clientWidth+4)out.push(n.scrollTop+','+n.scrollLeft);n=n.parentElement}}catch(e){}
+  return out.join('|');
+ }
+ function staleCleanup(){
   try{
    document.querySelectorAll('.inn.out,.sy-splash.sy-fade').forEach(function(e){e.remove()});
-   if(t&&t.classList&&t.classList.contains('mm-more-veil')&&!document.querySelector('.mm-more-menu'))t.remove();
+   document.querySelectorAll('.mm-more-veil').forEach(function(e){if(!document.querySelector('.mm-more-menu'))e.remove()});
   }catch(e){}
  }
  document.addEventListener('pointerdown',function(e){
   if(e.pointerType==='mouse'&&e.button!==0)return;
-  var veil=(e.target&&e.target.classList&&e.target.classList.contains('mm-more-veil')&&!document.querySelector('.mm-more-menu'))?e.target:null;
-  staleCleanup(null);
-  var el;
-  if(veil){veil.style.pointerEvents='none';el=cand(document.elementFromPoint(e.clientX,e.clientY));}
-  else el=cand(e.target);
-  rec=el?{el:el,veil:veil,x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,clicked:false}:null;
+  staleCleanup();
+  var el=cand(e.target);
+  if(!el){rec=null;return}
+  rec={el:el,key:keyOf(el),x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,clicked:false,moved:false,sig:scrollSig(el)};
+ },true);
+ document.addEventListener('pointermove',function(e){
+  if(!rec||e.pointerId!==rec.id)return;
+  if(Math.hypot(e.clientX-rec.x,e.clientY-rec.y)>12)rec.moved=true;
  },true);
  document.addEventListener('click',function(e){
   var el=cand(e.target);
   if(el&&e.isTrusted){
-   var until=suppress.get(el)||0;
-   var xy=window.__tapSuppressXY;
-   if(Date.now()<until||(xy&&Date.now()-(window.__tapSuppressAt||0)<800&&Math.hypot(e.clientX-xy[0],e.clientY-xy[1])<24)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
+   var until=suppressEl.get(el)||0, k=keyOf(el), kuntil=k?(suppressKey[k]||0):0;
+   if(Date.now()<until||Date.now()<kuntil){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
   }
-  if(rec&&el&&(el===rec.el||rec.el.contains(e.target)))rec.clicked=true;
+  if(rec&&el&&(el===rec.el||rec.el.contains(e.target)||(rec.key&&keyOf(el)===rec.key)))rec.clicked=true;
  },true);
  document.addEventListener('pointerup',function(e){
   if(!rec||e.pointerId!==rec.id)return;
-  var r=rec; if(r.veil)r.veil.remove();
+  var r=rec; rec=null;
   var dt=Date.now()-r.t;
-  if(r.clicked||dt>400)return;
+  if(r.clicked||r.moved||dt>400)return;
   if(Math.hypot(e.clientX-r.x,e.clientY-r.y)>12)return;
+  if(scrollSig(r.el)!==r.sig)return;
   setTimeout(function(){
-   if(rec===r)rec=null;
-   if(r.clicked||r.el.disabled||!r.el.isConnected)return;
-   suppress.set(r.el,Date.now()+800);window.__tapSuppressAt=Date.now();window.__tapSuppressXY=[r.x,r.y];
-   try{r.el.click()}catch(err){}
-  },140);
+   if(r.clicked)return;
+   var target=(r.el&&r.el.isConnected&&!r.el.disabled)?r.el:null;
+   if(!target&&r.key){
+    try{target=document.querySelector('[data-tap-key="'+r.key.replace(/"/g,'')+'"]')}catch(err){}
+    if(target&&target.classList.contains('moru-contact-card'))target=target.querySelector('button')||target;
+   }
+   if(!target||target.disabled||!target.isConnected)return;
+   if(scrollSig(target)!==r.sig&&r.el.isConnected)return;
+   suppressEl.set(target,Date.now()+450);
+   if(r.key)suppressKey[r.key]=Date.now()+450;
+   try{target.click()}catch(err){}
+  },60);
  },true);
  document.addEventListener('pointercancel',function(){rec=null},true);
 })();
