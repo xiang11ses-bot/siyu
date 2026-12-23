@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-43">
+<meta name="sy-version" content="20261223-44">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4876,7 +4876,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="settings-card">
 <h3>统一回复等待时间（秒）</h3>
 <div class="row" style="margin-top:4px"><span style="font-size:13px">先选一位梦角：</span><select id="replyCharSel" style="flex:1;padding:8px;border-radius:8px;border:1px solid #ddd"></select></div>
-<div class="row" style="margin-top:4px"><input id="replyMin" type="number" min="0" max="3600" placeholder="最短 10"><span style="flex:none">～</span><input id="replyMax" type="number" min="0" max="3600" placeholder="最长 30"></div>
+<div class="row" style="margin-top:4px"><input id="replyMin" type="number" min="0" step="any" inputmode="decimal" placeholder="最短秒数"><span style="flex:none">～</span><input id="replyMax" type="number" min="0" step="any" inputmode="decimal" placeholder="最长秒数"></div>
 </div>
 <div class="settings-card">
 <h3>聊天记录</h3>
@@ -9195,8 +9195,8 @@ pending={};
 try{
 const api=$('apiSetting').value.trim().replace(/\/+$/,'');
 (api&&api!==DEFAULT_API&&FALLBACK_APIS.indexOf(api)<0)?LSX.setItem('l_netease_api',api):LSX.removeItem('l_netease_api');LSX.removeItem('l_netease_api_good');if(FALLBACK_APIS.indexOf(api)>=0){apiIdx=FALLBACK_APIS.indexOf(api);lsSet('l_netease_api_idx2',String(apiIdx));lsSet('l_netease_api_good',api)}try{window.__mhApiOk&&window.__mhApiOk()}catch(e){}
-let a=Math.max(0,Math.min(3600,Number($('replyMin').value)||0));
-let b=Math.max(0,Math.min(3600,Number($('replyMax').value)||0));
+let a=Math.max(0,Number($('replyMin').value)||0);
+let b=Math.max(0,Number($('replyMax').value)||0);
 if(a>b)[a,b]=[b,a];
 pcSet('l_reply_min',($('replyCharSel')||{}).value||replySetChar,String(a));
 pcSet('l_reply_max',($('replyCharSel')||{}).value||replySetChar,String(b));
@@ -14459,16 +14459,16 @@ let SUR;try{SUR=J('l_sur',[])
 }catch(__e){__rep(__e,6493)}
 window.__s=6494;if(!Array.isArray(SUR))SUR=[];
 window.__s=6495;const saveSur=()=>S('l_sur',SUR);
-function surveyDelaySetting(){let v=J('l_survey_delay',null);let min=v&&isFinite(+v.min)?+v.min:4.5,max=v&&isFinite(+v.max)?+v.max:11;min=Math.min(3600,Math.max(0,min));max=Math.min(3600,Math.max(0,max));if(max<min)[min,max]=[max,min];return{min,max}}
+function surveyDelaySetting(){let v=J('l_survey_delay',null);let min=v&&isFinite(+v.min)?+v.min:4.5,max=v&&isFinite(+v.max)?+v.max:11;min=Math.max(0,min);max=Math.max(0,max);if(max<min)[min,max]=[max,min];return{min,max}}
 function surveyDelayMs(){const d=surveyDelaySetting();return Math.round((d.min+Math.random()*(d.max-d.min))*1000)}
 try{buildSub('surveyScreen','问卷',b=>{
  const pad=mel('div','feature-panel');
  const dc=mel('div','feature-card');dc.append(mel('b','','回复时长'),mel('div','feature-meta','梦角收到问卷后，会在这个时间范围内随机填完（秒）'));
  const dr=mel('div','row');dr.style.cssText='display:flex;align-items:center;gap:8px;margin-top:8px';
  const dcur=surveyDelaySetting();
- const dmin=mel('input');dmin.type='number';dmin.min='0';dmin.max='3600';dmin.step='0.5';dmin.value=dcur.min;dmin.setAttribute('aria-label','最短回复秒数');
- const dmax=mel('input');dmax.type='number';dmax.min='0';dmax.max='3600';dmax.step='0.5';dmax.value=dcur.max;dmax.setAttribute('aria-label','最长回复秒数');
- const saveDelay=()=>{let min=parseFloat(dmin.value),max=parseFloat(dmax.value);if(!isFinite(min))min=4.5;if(!isFinite(max))max=11;min=Math.min(3600,Math.max(0,min));max=Math.min(3600,Math.max(0,max));if(max<min)[min,max]=[max,min];dmin.value=min;dmax.value=max;S('l_survey_delay',{min,max});toast('问卷回复时长已保存：'+min+'～'+max+' 秒')};
+ const dmin=mel('input');dmin.type='number';dmin.min='0';dmin.step='0.5';dmin.value=dcur.min;dmin.setAttribute('aria-label','最短回复秒数');
+ const dmax=mel('input');dmax.type='number';dmax.min='0';dmax.step='0.5';dmax.value=dcur.max;dmax.setAttribute('aria-label','最长回复秒数');
+ const saveDelay=()=>{let min=parseFloat(dmin.value),max=parseFloat(dmax.value);if(!isFinite(min))min=4.5;if(!isFinite(max))max=11;min=Math.max(0,min);max=Math.max(0,max);if(max<min)[min,max]=[max,min];dmin.value=min;dmax.value=max;S('l_survey_delay',{min,max});toast('问卷回复时长已保存：'+min+'～'+max+' 秒')};
  dmin.onchange=saveDelay;dmax.onchange=saveDelay;
  dr.append(dmin,mel('span','','～'),dmax,mel('span','','秒'));dc.append(dr);pad.append(dc);
  pad.append(btn('+ 新建问卷',()=>openSurveyForm(),'pri'));
@@ -24031,7 +24031,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-43*/
+/*SY_MAIN_END_20261223-44*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24102,7 +24102,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-43',SY_SW_VER=88;
+var SY_VERSION='20261223-44',SY_SW_VER=89;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
