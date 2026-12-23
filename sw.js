@@ -1,6 +1,6 @@
 /* Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v91';
+const VERSION='v92';
 const CACHE='pocket-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='pocket-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
@@ -59,7 +59,7 @@ const url=new URL(req.url);
 const sameOrigin=url.origin===self.location.origin;
 if(!sameOrigin&&!FONT_HOSTS.includes(url.hostname))return;   // 其他跨域（含 AI 服务）不拦截
 if(sameOrigin&&NO_CACHE.test(url.pathname))return;           // 同源接口不缓存
-if(sameOrigin&&(url.pathname.endsWith('/sw.js')||url.searchParams.has('__vcheck')))return; // 版本检查永远直达网络，不进缓存
+if(sameOrigin&&(url.pathname.endsWith('/sw.js')||url.pathname.endsWith('/app/version.json')||url.searchParams.has('__vcheck')))return; // 版本检查永远直达网络，不进缓存
 if(req.mode==='navigate'){event.respondWith(handleNavigate(event));return}
 event.respondWith(handleAsset(event,req,sameOrigin));
 });
