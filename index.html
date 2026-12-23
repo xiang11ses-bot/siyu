@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-35">
+<meta name="sy-version" content="20261223-36">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -90,6 +90,15 @@ html.sy-android .phone{height:min(var(--sy-app-height),100dvh);max-height:100dvh
 #homeScreen .dots,#homeScreen .dock{flex:none}
 #homeScreen .dock{margin-top:0}
 @media (max-height:700px){#homeScreen .pager .app-icon{height:100%;min-height:0}#homeScreen .pager .app-icon .glyph{width:44px;height:44px;margin-bottom:3px}#homeScreen .dock button{width:46px;height:46px}}
+/* -36 桌面顶部/滑页：翻页 class 即时切换，立绘区不留在小组件页占空白 */
+#homeScreen .pager{transition:none!important}
+#homeScreen.desk-full .home-widgets,#homeScreen.desk-full .pet-stage{display:none!important}
+#homeScreen.desk-full .home-char-row{margin:2px 0 0}
+#homeScreen .edge-hint{position:absolute!important;top:50%;transform:translateY(-50%);z-index:60;width:34px;height:96px;border-radius:17px;background:#ffffff59;border:1px solid #ffffffa6;color:#5f6987;display:grid;place-items:center;font-size:20px;opacity:0!important;pointer-events:none!important;transition:opacity .15s}
+#homeScreen .edge-hint.l{left:6px}#homeScreen .edge-hint.r{right:6px}
+#homeScreen.edge-l .edge-hint.l,#homeScreen.edge-r .edge-hint.r{opacity:1!important}
+#homeScreen .pager .page{overflow:hidden}
+#homeScreen .free-item>.wg{min-height:0}
 </style>
 <script id="sy-android-viewport-js">
 /* 安卓键盘适配：只在 Android 上把应用高度锁到 visualViewport，避免输入框下方留一大块空白。 */
@@ -6163,14 +6172,14 @@ let pager;try{pager=$('pager')
 }catch(__e){__rep(__e,350)}
 /* ===== 20261221-3 玻璃圖標＋自由排版 ===== */
 const FREE_KEY='l_free_layout_v1';
-let __deskRows=7;
+let __deskRows=6;
 function deskRows(){return __deskRows}
 function measureDeskRows(){
  try{
   const hs=$('homeScreen'),dock=hs&&hs.querySelector('.dock'),dots=$('dots'),top=hs&&hs.querySelector('.home-top');
   if(hs&&dock&&hs.clientHeight>300){
    const avail=dock.getBoundingClientRect().top-(top?top.getBoundingClientRect().bottom:hs.getBoundingClientRect().top)-(dots?dots.offsetHeight+8:24);
-   if(avail>300)__deskRows=Math.max(4,Math.min(7,Math.floor((avail-22+10)/90)));
+   if(avail>300)__deskRows=Math.max(4,Math.min(6,Math.floor((avail-22+10)/98)));
   }
  }catch(e){}
  return __deskRows;
@@ -6514,7 +6523,7 @@ __dotsPage=-1;updateDots();
 let __dotsPage=-1;function paintDots(p){if(p===__dotsPage)return;__dotsPage=p;[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===p))}
 let __deskClsPage=-1;function applyDeskPageClass(){const p=curPage(),hs=$('homeScreen');paintDots(p);if(hs&&p!==__deskClsPage){__deskClsPage=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());hs.dataset.page=p}}
 function updateDots(){applyDeskPageClass()}
-try{let __pgRaf=0,__pgSettle=0;const __pgDone=()=>{clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>2){goPage(curPage());__pgSettle=setTimeout(__pgDone,380);return}applyDeskPageClass()};const __pgScroll=()=>{if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;paintDots(curPage())});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,220)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,60)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
+try{let __pgRaf=0,__pgSettle=0;const __pgDone=()=>{clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>2){goPage(curPage());__pgSettle=setTimeout(__pgDone,380);return}applyDeskPageClass()};const __pgScroll=()=>{if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;applyDeskPageClass()});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,220)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,60)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
 /* 小组件/立绘区不在 pager 里：在整页任意空白处左右滑都跟手换页，纵向仍交给小组件滚动 */
 let __sw=null;const __hs=$('homeScreen');
 __hs.addEventListener('touchstart',e=>{__sw=null;if((typeof drag!=='undefined'&&drag)||e.touches.length!==1)return;if(e.target.closest('#pager,.dock,#editBar,button,input,textarea,select,a'))return;const t=e.touches[0];__sw={x:t.clientX,y:t.clientY,dx:0,left:pager.scrollLeft,page:curPage(),lock:0,w:Math.max(1,pager.clientWidth)}},{passive:true});
@@ -24010,7 +24019,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-35*/
+/*SY_MAIN_END_20261223-36*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24081,7 +24090,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-35',SY_SW_VER=80;
+var SY_VERSION='20261223-36',SY_SW_VER=81;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -28679,7 +28688,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=47) return;
+  if(isApp&&code>=48) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
@@ -28691,18 +28700,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    if(!document.body){setTimeout(function(){show(url);},200);return;}
    shown=true;
    var bar=document.createElement('div'); bar.id='syApkUpdateBar';
-   bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;background:rgba(255,255,255,.98);border:1px solid rgba(0,0,0,.08);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.22);padding:14px 16px;display:flex;align-items:center;gap:12px;font-family:sans-serif';
+   bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(112px + env(safe-area-inset-bottom));z-index:2147483647;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:rgba(255,255,255,.98);border:1px solid rgba(0,0,0,.08);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.22);padding:14px 16px;display:flex;align-items:center;gap:12px;font-family:sans-serif';
    bar.innerHTML='<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600;color:#222">安卓版有新版本</div><div style="font-size:12px;color:#888;margin-top:2px">点右边更新，数据不会丢；更新后以后可在应用内直接更新</div></div>'
     +'<a id="syApkUpdateLink" href="'+url+'" style="background:#222;color:#fff;text-decoration:none;border-radius:999px;padding:10px 16px;font-size:14px;white-space:nowrap">更新安卓版</a>'
     +'<button id="syApkUpdateClose" aria-label="关闭" style="background:none;border:0;color:#999;font-size:18px;padding:4px">×</button>';
    document.body.appendChild(bar);
    var lk=document.getElementById('syApkUpdateLink');
    if(lk){var fired=false;var go=function(e){if(e){e.preventDefault();e.stopPropagation();}if(fired)return;fired=true;lk.textContent='正在打开下载…';var url=lk.href;
-     try{if(window.SiyuNative&&SiyuNative.openExternalUrl){SiyuNative.openExternalUrl(url);setTimeout(function(){fired=false;lk.textContent='更新安卓版';},4000);return;}}catch(err){}
-     /* 旧壳：intent 跳外部浏览器下载，避免 WebView 内导航 .apk 抽搐/没反应 */
-     try{location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;action=android.intent.action.VIEW;end';}catch(err){}
-     setTimeout(function(){if(!document.hidden){location.href=url;}setTimeout(function(){fired=false;lk.textContent='更新安卓版';},4000);},1500);};
-    lk.addEventListener('touchend',go,{passive:false});lk.addEventListener('click',go);}
+     var sub=bar.querySelector('div div+div');if(sub)sub.textContent='如果没开始下载，等一下会自动换一种方式打开';
+     var done=function(){fired=false;lk.textContent='更新安卓版';if(sub)sub.innerHTML='还没下载？<u>点这里复制下载链接</u>，粘贴到浏览器打开';};
+     /* 1) 新壳原生外部打开；华为旧壳可能静默失败，超时自动走下一步 */
+     try{if(window.SiyuNative&&SiyuNative.openExternalUrl){SiyuNative.openExternalUrl(url);}}catch(err){}
+     /* 2) 直接导航 .apk：壳会拦截并交外部浏览器下载（不走 intent，华为会拦 intent） */
+     setTimeout(function(){if(!document.hidden){try{location.href=url;}catch(err){}}},900);
+     /* 3) 还没离开就给复制链接兜底，整条再点一次复制 */
+     setTimeout(function(){if(!document.hidden){done();bar.onclick=function(ev){if(ev.target.id==='syApkUpdateClose')return;ev.preventDefault();try{navigator.clipboard.writeText(url).then(function(){lk.textContent='链接已复制';});}catch(err){lk.textContent='长按复制链接';}if(sub)sub.textContent=url;};}},2600);};
+    lk.addEventListener('touchend',go,{passive:false});lk.addEventListener('click',go);
+    /* 整条横幅可点（关闭钮除外），不用只点右边小按钮 */
+    bar.addEventListener('touchend',function(e){if(e.target.id==='syApkUpdateClose')return;go(e);},{passive:false});
+    bar.addEventListener('click',function(e){if(e.target.id==='syApkUpdateClose')return;go(e);});}
    document.getElementById('syApkUpdateClose').onclick=function(){
      try{sessionStorage.setItem('sy_apk_update_closed','1');}catch(e){}
      bar.remove();
