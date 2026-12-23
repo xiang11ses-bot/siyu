@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-51">
+<meta name="sy-version" content="20261224-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5026,7 +5026,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 
 <!-- 传讯 -->
 <section class="screen app-screen" id="chuanxunContactsScreen">
-<div class="cx-list-head"><div class="cx-list-title">传讯</div><div class="cx-list-sub">每个梦角一个聊天室，美化自己调</div></div>
+<div class="cx-list-head"><div class="cx-list-title" id="cxListTitle" role="button" aria-label="返回主页">传讯</div><div class="cx-list-sub">每个梦角一个聊天室，美化自己调</div></div>
 <div class="cx-search"><span>⌕</span><input id="cxSearch" placeholder="搜索梦角"></div>
 <div class="cx-online" id="cxOnline"></div>
 <div class="cx-rooms" id="cxRoomList"></div>
@@ -6549,7 +6549,7 @@ function __syP1Sync(){const hs=$('homeScreen');if(!hs)return;const w=Math.max(1,
 function __syCaptureStandee(){const hs=$('homeScreen');if(!hs||hs.classList.contains('paging-full'))return;const pet=hs.querySelector('.pet-stage'),hw=hs.querySelector('.home-widgets');if(pet&&pet.offsetHeight>0){hs.style.setProperty('--sy-pet-top',pet.offsetTop+'px');hs.style.setProperty('--sy-pet-h',pet.offsetHeight+'px')}if(hw&&hw.offsetHeight>0){hs.style.setProperty('--sy-hw-top',hw.offsetTop+'px');hs.style.setProperty('--sy-hw-h',hw.offsetHeight+'px')}}
 function applyDeskPageClass(force){const p=curPage(),hs=$('homeScreen');paintDots(p);__syP1Sync();if(!force&&__deskClsPage>=0)return;if(hs&&p!==__deskClsPage){__deskClsPage=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());if(p>0)hs.classList.add('paging-full');else if(pager.scrollLeft<4){hs.classList.remove('paging-full');requestAnimationFrame(__syCaptureStandee)}hs.dataset.page=p}}
 function updateDots(){applyDeskPageClass()}
-try{let __pgRaf=0,__pgSettle=0;let __pgTries=0;const __pgDone=()=>{clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>8&&__pgTries<2){__pgTries++;goPage(curPage());__pgSettle=setTimeout(__pgDone,380);return}__pgTries=0;applyDeskPageClass(true)};const __pgScroll=()=>{__pgTries=0;if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;if(pager.scrollLeft>4)$('homeScreen').classList.add('paging-full');__syP1Sync();applyDeskPageClass()});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,220)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('touchstart',()=>{__syCaptureStandee();if(curPage()>0||pager.scrollLeft>4)$('homeScreen').classList.add('paging-full');__syP1Sync()},{passive:true});requestAnimationFrame(__syCaptureStandee);pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,60)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
+try{let __pgRaf=0,__pgSettle=0;let __pgTries=0;const __pgDone=()=>{clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>8&&__pgTries<2){__pgTries++;goPage(curPage());__pgSettle=setTimeout(__pgDone,380);return}__pgTries=0;applyDeskPageClass(true)};const __pgScroll=()=>{__pgTries=0;if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;if(pager.scrollLeft>4)$('homeScreen').classList.add('paging-full');__syP1Sync();applyDeskPageClass()});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,220)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('touchstart',()=>{clearTimeout(__pgSettle);__pgTries=0;__syCaptureStandee();if(curPage()>0||pager.scrollLeft>4)$('homeScreen').classList.add('paging-full');__syP1Sync()},{passive:true});requestAnimationFrame(__syCaptureStandee);pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,60)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
 /* 小组件/立绘区不在 pager 里：在整页任意空白处左右滑都跟手换页，纵向仍交给小组件滚动 */
 let __sw=null;const __hs=$('homeScreen');
 __hs.addEventListener('touchstart',e=>{__sw=null;if((typeof drag!=='undefined'&&drag)||e.touches.length!==1)return;if(e.target.closest('#pager,.dock,#editBar,button,input,textarea,select,a'))return;const t=e.touches[0];__sw={x:t.clientX,y:t.clientY,dx:0,left:pager.scrollLeft,page:curPage(),lock:0,w:Math.max(1,pager.clientWidth)}},{passive:true});
@@ -22583,6 +22583,7 @@ mask.classList.add('show');
 try{
 $('cxSearch').addEventListener('input',renderCxContacts);
 $('cxBack').onclick=()=>setScreen('chuanxunContactsScreen');
+try{$('cxListTitle').onclick=()=>setScreen('homeScreen')}catch(e){}
 $('cxDots').onclick=cxOpenSheet;
 $('cxPoke').onclick=()=>{if(CX_CHAR)cxScheduleReply(CX_CHAR)};
 $('cxSheetMask').onclick=e=>{if(e.target.id==='cxSheetMask')$('cxSheetMask').classList.remove('show')};
@@ -24088,7 +24089,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-51*/
+/*SY_MAIN_END_20261224-1*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24159,7 +24160,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-51',SY_SW_VER=96;
+var SY_VERSION='20261224-1',SY_SW_VER=97;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -28998,6 +28999,15 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 .wg-custom-label{position:absolute;left:10px;top:8px;z-index:4;display:flex;flex-direction:column;gap:1px;max-width:82%;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);border-radius:12px;padding:4px 9px;color:#3a3b40;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .wg-custom-label b{font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wg-custom-label span{font-size:11px;line-height:1.3;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 20261224-1 图标砍头+滑不动+传讯标题返回 */
+.home-screen:not(.paging-full):not(.desk-full) .pager{height:214px}
+#homeScreen .pager .page:first-child .app-grid:not(.free){grid-auto-rows:minmax(86px,auto);align-content:end;padding-top:16px}
+#homeScreen .app-icon{overflow:visible}
+#homeScreen .bdg{top:0}
+#homeScreen .pager{touch-action:pan-x pan-y}
+#homeScreen .pager .page{scroll-snap-stop:normal!important}
+#homeScreen:not(.editing) .pager .app-icon,#homeScreen:not(.editing) .pager .free-item{touch-action:pan-x pan-y}
+.cx-list-title{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .free-item>.wg{position:relative}
 </style>
 <script id="sy-session-restore">
