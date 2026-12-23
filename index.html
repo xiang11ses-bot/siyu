@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-36">
+<meta name="sy-version" content="20261223-37">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3813,6 +3813,19 @@ textarea.cx-input{height:auto;min-height:42px;padding-top:10px;padding-bottom:10
 .editing .wg-del{display:flex!important}
 .ghost .wg-del{display:none!important}
 </style>
+<script>/*sy-app-lite*/try{if(/SiyuApp\//.test(navigator.userAgent))document.documentElement.classList.add('sy-app-lite')}catch(e){}</script>
+<style id="sy-app-lite-css">
+html.sy-app-lite *,html.sy-app-lite *::before,html.sy-app-lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.sy-app-lite .pager{transform:translateZ(0);will-change:scroll-position;scroll-behavior:auto!important}
+html.sy-app-lite .pager>*{transform:translateZ(0);backface-visibility:hidden}
+html.sy-app-lite .dock,html.sy-app-lite .widget,html.sy-app-lite .desk-widget{background-color:rgba(255,255,255,.94)!important;box-shadow:0 2px 10px rgba(0,0,0,.08)!important}
+html.sy-app-lite .pager *,html.sy-app-lite .dock *{animation:none!important}
+html.sy-app-lite.sy-paging .pager *{transition:none!important}
+html.sy-app-lite .phone{transform:translateZ(0)}
+html.sy-app-lite .pager *,html.sy-app-lite .dock{box-shadow:none!important;filter:none!important;transition:none!important}
+html.sy-app-lite .pager{scroll-snap-type:x mandatory}
+</style>
+<script>/*sy-paging-pause*/(function(){if(!/SiyuApp\//.test(navigator.userAgent))return;var t;document.addEventListener('scroll',function(e){var el=e.target;if(el&&el.id==='pager'){document.documentElement.classList.add('sy-paging');clearTimeout(t);t=setTimeout(function(){document.documentElement.classList.remove('sy-paging');try{el.style.transform='translateZ(0)';void el.offsetHeight}catch(x){}},140)}},true)})();</script>
 </head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -24019,7 +24032,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-36*/
+/*SY_MAIN_END_20261223-37*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24090,7 +24103,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-36',SY_SW_VER=81;
+var SY_VERSION='20261223-37',SY_SW_VER=82;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
