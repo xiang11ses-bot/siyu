@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261223-30">
+<meta name="sy-version" content="20261223-31">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5600,7 +5600,7 @@ try{applyWalls()}catch(e){}try{bubApplyAllSafe()}catch(e){}
 /* 打开某位梦角的 iMessage 对话（该梦角自己的聊天纪录） */
 function openImThread(id){
 const c=charById(id);if(!c){toast('先在「梦角管理」新增一位梦角');return}
-IM_CHAR=id;IM=loadImLog(id);IM_LOG_CHAR=id;
+IM_CHAR=id;IM=loadImLog(id);IM_LOG_CHAR=id;window.__imAll=0;
 $('imSub').textContent=imTypingChars.has(id)?'正在输入…':'';
 try{LSX.removeItem(imUnreadKey(id))}catch{}
 badges();setScreen('imsgScreen');applyNames();renderIm();
@@ -7954,7 +7954,16 @@ applyWxVisualPrefs();
 try{applyWalls()}catch(e){}try{bubApplyAllSafe()}catch(e){}
 $('messages').replaceChildren();
 if(!WX_CHAR){$('messages').append(mel('div','empty-tip','还没有梦角：去「梦角管理」新增一位，再从微信列表点他开始聊天'));return}
-LOG.forEach(x=>$('messages').append(renderMsg(x,false)));
+const __wxStart=Math.max(0,LOG.length-80);window.__wxWinStart=__wxStart;
+if(__wxStart>0){const more=mel('button','empty-tip','查看更早的消息（还有 '+__wxStart+' 条）');more.style.cssText='display:block;margin:8px auto;border:0;background:none;cursor:pointer';
+more.onclick=()=>{const end=window.__wxWinStart||0;const st=Math.max(0,end-80);if(end<=0){more.remove();return}
+const body=$('chatBody');const h0=body.scrollHeight;const frag=document.createDocumentFragment();
+LOG.slice(st,end).forEach(x=>frag.append(renderMsg(x,false)));
+more.after(frag);window.__wxWinStart=st;
+if(st<=0)more.remove();else more.textContent='查看更早的消息（还有 '+st+' 条）';
+body.scrollTop+=body.scrollHeight-h0;};
+$('messages').append(more);}
+LOG.slice(__wxStart).forEach(x=>$('messages').append(renderMsg(x,false)));
 scrollElToBottom($('chatBody'));
 if(activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite();
 }
@@ -17118,7 +17127,9 @@ applyNames();
 const b=$('imBody');b.replaceChildren();
 if(!IM_CHAR){b.append(mel('div','empty-tip','还没有梦角：去「梦角管理」新增一位，再从列表点他开始聊天'));return}
 let prevDay='';
-IM.forEach(x=>{
+const __imList=(window.__imAll&&window.__imAllChar===IM_CHAR)?IM:IM.slice(-80);
+if(IM.length>80&&__imList!==IM){const more=mel('button','empty-tip','查看更早的消息（还有 '+(IM.length-80)+' 条）');more.style.cssText='display:block;margin:8px auto;border:0;background:none;cursor:pointer';more.onclick=()=>{window.__imAll=1;window.__imAllChar=IM_CHAR;renderIm()};b.append(more)}
+__imList.forEach(x=>{
 const d=dayStr(x.ts||Date.now());
 if(d!==prevDay){prevDay=d;b.append(mel('div','im-time',d))}
 const r=mel('div','im-row'+(x.m?' mine':''));
@@ -23982,7 +23993,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261223-30*/
+/*SY_MAIN_END_20261223-31*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24053,7 +24064,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261223-30',SY_SW_VER=75;
+var SY_VERSION='20261223-31',SY_SW_VER=76;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -28651,7 +28662,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
   var isApp=!!m, code=m?parseInt(m[1],10):0;
   var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=42) return;
+  if(isApp&&code>=43) return;
   if(!isApp&&!isOldWebView) return;
   /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
      并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
@@ -28697,7 +28708,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .inn.out,.sy-splash.sy-fade{pointer-events:none!important}
 button,a,[role="button"],.wx-contact-row,.wx-find-row,.wx-me-row,.moru-contact-row,.th-contact-row,.wb-conv-item,.app-icon{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
-.wx-contact-row>*,.wx-find-row>*,.wx-me-row>*,.moru-contact-row>*,.th-contact-row>*,.wb-conv-item>*,.cx-room>*,.ig-conv>*{pointer-events:none} .ig-conv>.ig-ring{pointer-events:auto} .ig-conv,.cx-room,.moru-contact-card,.wx-contact-row,.wx-find-row,.wx-me-row,.th-contact-row,.wb-conv-item,.moru-contact-row{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wx-contact-row:active,.moru-contact-card:active,.ig-conv:active,.th-contact-row:active,.cx-room:active,.wb-conv-item:active{filter:brightness(.92)} .wx-contact-row>*,.wx-find-row>*,.wx-me-row>*,.moru-contact-row>*,.th-contact-row>*,.wb-conv-item>*,.cx-room>*,.ig-conv>*{pointer-events:none} .ig-conv>.ig-ring{pointer-events:auto} .ig-conv,.cx-room,.moru-contact-card,.wx-contact-row,.wx-find-row,.wx-me-row,.th-contact-row,.wb-conv-item,.moru-contact-row{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </style>
 <script id="tap-reliability-js">
 /* 点击可靠性层 v2：短按后原生 click 丢失时补发一次。
@@ -28739,6 +28750,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   if(e.pointerType==='mouse'&&e.button!==0)return;
   staleCleanup();
   var el=cand(e.target);
+  if(el){suppressEl.delete(el);var _k=keyOf(el);if(_k)delete suppressKey[_k];}
   if(!el){rec=null;return}
   rec={el:el,key:keyOf(el),x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,clicked:false,moved:false,sig:scrollSig(el)};
  },true);
@@ -28763,9 +28775,9 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   if(!rec||e.pointerId!==rec.id)return;
   var r=rec; rec=null;
   var dt=Date.now()-r.t;
-  if(r.clicked||r.moved||dt>500)return;
+  if(r.clicked||r.moved||dt>800)return;
   if(Math.hypot(e.clientX-r.x,e.clientY-r.y)>16)return;
-  if(scrollDelta(scrollSig(r.el),r.sig)>4)return; /* 真在滚动（含惯性）不激活；1-4px 抖动不挡点按 */
+  if(scrollDelta(scrollSig(r.el),r.sig)>60)return; /* 只挡真的大幅滚动；重渲染/抖动造成的签名变化不挡点按 */
   var target=(r.el&&r.el.isConnected&&!r.el.disabled)?r.el:null;
   if(!target&&r.key){
    try{target=document.querySelector('[data-tap-key="'+r.key.replace(/"/g,'')+'"]')}catch(err){}
@@ -28779,7 +28791,19 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   suppressEl.set(target,Date.now()+700);
   if(r.key)suppressKey[r.key]=Date.now()+700;
  },true);
- document.addEventListener('pointercancel',function(){rec=null},true);
+ document.addEventListener('pointercancel',function(e){
+  /* 安卓 WebView 有时短按也被系统取消：没移动的短按仍当点按激活 */
+  if(rec&&e.pointerId===rec.id&&!rec.moved&&Date.now()-rec.t<400){
+   var ev={pointerId:e.pointerId,clientX:rec.x,clientY:rec.y};
+   document.dispatchEvent(new PointerEvent('pointerup',ev));
+  } else rec=null;
+ },true);
+ /* 无 PointerEvent 的 WebView 兜底：touch 序列走同一套判定 */
+ if(!window.PointerEvent){
+  var toEv=function(t,type){return{pointerId:'touch',pointerType:'touch',button:0,clientX:t.clientX,clientY:t.clientY,target:document.elementFromPoint(t.clientX,t.clientY)}};
+  document.addEventListener('touchstart',function(e){var t=e.changedTouches[0];if(t)document.dispatchEvent(Object.assign(new Event('pointerdown'),toEv(t)))},true);
+  document.addEventListener('touchend',function(e){var t=e.changedTouches[0];if(t)document.dispatchEvent(Object.assign(new Event('pointerup'),toEv(t)))},true);
+ }
 })();
 </script>
 <style id="sy-deskfix-css">
