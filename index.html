@@ -2172,6 +2172,29 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 .sp-cbar .tot{flex:1;text-align:right;font-size:13px;color:#555}.sp-cbar .tot b{color:#ff4d4f;font-size:18px}
 .sp-cbar .go{border:0;border-radius:20px;padding:11px 22px;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(90deg,#ff6a4d,#ff3b30)}
 .sp-cbar .go.del{background:#fff;color:#ff4d4f;border:1px solid #ff4d4f}
+/* 购物车管理/确认订单防重叠：窄屏与大字号下文字不叠 */
+.pl-head .pl-title{max-width:calc(100% - 132px);overflow:hidden;text-overflow:ellipsis}
+.pl-head .pl-right{flex:none;position:relative;z-index:1;white-space:nowrap}
+.sp-cr{align-items:flex-start}
+.sp-ci{gap:6px}
+.sp-cn{word-break:break-all}
+.sp-cs{display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.sp-cf{flex-wrap:wrap;gap:6px}
+.sp-cf .p{flex:none}
+.sp-cf .sp-step{flex:none;margin-left:auto}
+.sp-cgh span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-cbar{flex-wrap:wrap}
+.sp-cbar .all{flex:none}
+.sp-cbar .tot{min-width:0}
+.sp-cbar .go{flex:none;white-space:nowrap}
+.co-ln .nm{word-break:break-all}
+.co-ln .sp{display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.co-ln .pq{gap:8px}
+.co-ln .pq b{flex:none}
+.co-addr b{word-break:break-all}
+.co-row{gap:10px}
+.co-row span{min-width:0}
+.co-row b{flex:none;text-align:right}
 .sp-form{background:#f2f2f2;padding:10px 10px calc(90px + env(safe-area-inset-bottom))!important}
 .sp-fc{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .sp-fc h4{margin:0 0 8px;font-size:14px}
@@ -13352,7 +13375,7 @@ else if(g==='ic')setScreen('icityScreen');
 let CART;try{CART=J('l_cart',[])
 }catch(__e){__rep(__e,4699)}window.__s=4699;if(!Array.isArray(CART))CART=[];
 window.__s=4700;const saveCart=()=>S('l_cart',CART);
-window.__s=4701;let SHOP_Q='';
+window.__s=4701;let SHOP_Q='';let SHOP_GIFT_CHAR=null;
 window.__s=4702;const money=c=>'¥'+(c/100).toFixed(2);
 window.__s=4703;const gImgs=g=>(g.imgs&&g.imgs.length)?g.imgs:(g.img?[g.img]:[]);
 window.__s=4704;const gCover=g=>gImgs(g)[0]||'';
@@ -13841,7 +13864,6 @@ return true;
 };
 const acts=mel('div','sp-acts');
 const toCart=()=>{if(!check())return;addCart(g,sel,st.qty);refreshBadge();close();toast('已加入购物车')};
-let SHOP_GIFT_CHAR=null;
 const buyIt=kind=>()=>{if(!check())return;buyNowLegacy(g,Object.assign({},sel),st.qty,kind)};
 if(mode==='cart')acts.append(btn('加入购物车',toCart,'a1'));
 else if(mode==='buy')acts.append(btn('立即购买',buyIt('self'),'a2'),btn('送给一位梦角',()=>{pickChar('送给哪位梦角？',c=>{SHOP_GIFT_CHAR=c.id;buyIt('gift')()})},'a3'),btn('求赠送',()=>{if(!check())return;const _sp=Object.assign({},sel),_q=st.qty;close();petGiftAsk(g,_sp,_q)},'a1'));
