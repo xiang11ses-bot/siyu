@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-17">
+<meta name="sy-version" content="20261224-18">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24367,7 +24367,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-17*/
+/*SY_MAIN_END_20261224-18*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24438,7 +24438,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-17',SY_SW_VER=113;
+var SY_VERSION='20261224-18',SY_SW_VER=114;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -29083,19 +29083,29 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
  try{
   var ua=navigator.userAgent||'';
-  var m=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);
-  var isApp=!!m, code=m?parseInt(m[1],10):0;
-  var isOldWebView=!isApp&&/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
-  if(isApp&&code>=48) return;
-  if(!isApp&&!isOldWebView) return;
-  /* 旧版 APK：每次打开都提示，直到更新为止；× 只关这一次（sessionStorage），
-     并清掉旧版写的 24 小时抑制纪录，避免点过一次就一天看不到。 */
-  try{localStorage.removeItem('sy_apk_update_dismiss');}catch(e){}
-  try{if(sessionStorage.getItem('sy_apk_update_closed')==='1')return;}catch(e){}
+  function codeFrom(str){var m=String(str||'').match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);return m?parseInt(m[1],10):0;}
+  function currentCode(){
+   var c=codeFrom(ua);if(c)return c;
+   try{if(window.SiyuNative&&typeof SiyuNative.ping==='function')return codeFrom(SiyuNative.ping());}catch(e){}
+   return 0;
+  }
+  var isWv=/Android/i.test(ua)&&/;\s*wv\)/.test(ua);
+  function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+  function readSnooze(){try{return JSON.parse(localStorage.getItem('sy_apk_update_snooze_v2')||'null');}catch(e){return null;}}
+  function snooze(code){try{localStorage.setItem('sy_apk_update_snooze_v2',JSON.stringify({day:today(),code:code||0}));}catch(e){}}
+  function snoozedToday(latest){
+   var sn=readSnooze();
+   if(sn&&sn.day===today()){
+    if(!latest)return true;              /* 查不到最新版时，今天点过/关过就不再弹 */
+    if(!sn.code||sn.code>=latest)return true; /* 同版本（或更新版本）今天已点过/关过 */
+   }
+   try{if(sessionStorage.getItem('sy_apk_update_closed')==='1'){snooze(latest||0);return true;}}catch(e){}
+   return false;
+  }
   var shown=false;
-  function show(url){
+  function show(url,latest){
    if(shown||document.getElementById('syApkUpdateBar'))return;
-   if(!document.body){setTimeout(function(){show(url);},200);return;}
+   if(!document.body){setTimeout(function(){show(url,latest);},200);return;}
    shown=true;
    var bar=document.createElement('div'); bar.id='syApkUpdateBar';
    bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(112px + env(safe-area-inset-bottom));z-index:2147483647;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:rgba(255,255,255,.98);border:1px solid rgba(0,0,0,.08);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.22);padding:14px 16px;display:flex;align-items:center;gap:12px;font-family:sans-serif';
@@ -29104,36 +29114,53 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     +'<button id="syApkUpdateClose" aria-label="关闭" style="background:none;border:0;color:#999;font-size:18px;padding:4px">×</button>';
    document.body.appendChild(bar);
    var lk=document.getElementById('syApkUpdateLink');
-   if(lk){var fired=false;var go=function(e){if(e){e.preventDefault();e.stopPropagation();}if(fired)return;fired=true;lk.textContent='正在打开下载…';var url=lk.href;
+   if(lk){var fired=false;var go=function(e){if(e){e.preventDefault();e.stopPropagation();}if(fired)return;fired=true;snooze(latest||0);lk.textContent='正在打开下载…';var url=lk.href;
      var sub=bar.querySelector('div div+div');if(sub)sub.textContent='如果没开始下载，等一下会自动换一种方式打开';
      var done=function(){fired=false;lk.textContent='更新安卓版';if(sub)sub.innerHTML='还没下载？<u>点这里复制下载链接</u>，粘贴到浏览器打开';};
-     /* 1) 新壳原生外部打开；华为旧壳可能静默失败，超时自动走下一步 */
      try{if(window.SiyuNative&&SiyuNative.openExternalUrl){SiyuNative.openExternalUrl(url);}}catch(err){}
-     /* 2) 直接导航 .apk：壳会拦截并交外部浏览器下载（不走 intent，华为会拦 intent） */
      setTimeout(function(){if(!document.hidden){try{location.href=url;}catch(err){}}},900);
-     /* 3) 还没离开就给复制链接兜底，整条再点一次复制 */
-     setTimeout(function(){if(!document.hidden){done();bar.onclick=function(ev){if(ev.target.id==='syApkUpdateClose')return;ev.preventDefault();try{navigator.clipboard.writeText(url).then(function(){lk.textContent='链接已复制';});}catch(err){lk.textContent='长按复制链接';}if(sub)sub.textContent=url;};}},2600);};
+     setTimeout(function(){if(!document.hidden){done();bar.onclick=function(ev){if(ev.target.id==='syApkUpdateClose')return;ev.preventDefault();snooze(latest||0);try{navigator.clipboard.writeText(url).then(function(){lk.textContent='链接已复制';});}catch(err){lk.textContent='长按复制链接';}if(sub)sub.textContent=url;};}},2600);};
     lk.addEventListener('touchend',go,{passive:false});lk.addEventListener('click',go);
-    /* 整条横幅可点（关闭钮除外），不用只点右边小按钮 */
     bar.addEventListener('touchend',function(e){if(e.target.id==='syApkUpdateClose')return;go(e);},{passive:false});
     bar.addEventListener('click',function(e){if(e.target.id==='syApkUpdateClose')return;go(e);});}
-   document.getElementById('syApkUpdateClose').onclick=function(){
-     try{sessionStorage.setItem('sy_apk_update_closed','1');}catch(e){}
+   document.getElementById('syApkUpdateClose').onclick=function(e){
+     if(e){e.preventDefault();e.stopPropagation();}
+     snooze(latest||0);
+     try{sessionStorage.setItem('sy_apk_update_closed','1');}catch(err){}
      bar.remove();
    };
   }
   var fallback='https://xiang11ses-bot.github.io/siyu/app/siyu.apk';
-  /* 立刻先显示（启动画面上也看得到），不等网路；同时绕过快取查最新 version.json，
-     若有更新的下载地址就换上，查不到也不影响已显示的横幅。 */
-  show(fallback);
-  try{
-   fetch('app/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){
-     if(!v)return;
-     var latest=parseInt(v.versionCode||v.code||0,10)||0;
-     var url=v.apkUrl||v.url||v.downloadUrl||'';
-     if(latest>16&&/\.apk($|\?)/.test(url)){var a=document.querySelector('#syApkUpdateBar a');if(a)a.href=url;}
-   }).catch(function(){});
-  }catch(e){}
+  /* 先确认真的有更新再弹，绝不凭 UA 缺失/桥失败就误判旧版：
+     - 当前版本读得到且 >= 最新版：不弹（已是最新版）
+     - 当前版本 >=48：原生应用内更新负责，网页横幅不弹
+     - UA 和桥都读不到版本：不弹，避免把最新版误判成旧版循环提示
+     - 今天点过更新/关闭同版本：当天不再弹 */
+  var tries=0;
+  function decide(){
+   var code=currentCode();
+   if(code>=48)return;
+   if(!code&&!isWv)return;
+   if(!code&&tries<6){tries++;setTimeout(decide,500);return;}
+   if(!code)return;
+   var settled=false;
+   function onVersion(v){
+    if(settled)return;settled=true;
+    var latest=v?parseInt(v.versionCode||v.code||0,10)||0:0;
+    var url=(v&&(v.apkUrl||v.url||v.downloadUrl))||'';
+    if(latest&&latest<=code)return;
+    if(snoozedToday(latest))return;
+    show(/\.apk($|\?)/.test(url)?url:fallback,latest);
+   }
+   try{
+    fetch('app/version.json?t='+Date.now(),{cache:'no-store'})
+     .then(function(r){return r.ok?r.json():null;})
+     .then(onVersion)
+     .catch(function(){onVersion(null);});
+    setTimeout(function(){onVersion(null);},4000);
+   }catch(e){onVersion(null);}
+  }
+  decide();
  }catch(e){}
 })();
 </script>
