@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-29">
+<meta name="sy-version" content="20261224-30">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4711,7 +4711,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：私屿 20261224-29（网页和安卓同一个版本号）</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">当前版本：私屿 20261224-30（网页和安卓同一个版本号）</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -4982,12 +4982,13 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-selfcheck">
 <div class="settings-card">
 <h3>一键自检</h3>
-<p>点下面按钮，逐项检查版本、通知、悬浮窗、后台保活、登录和网络。没开的项目可以直接点「去开」。报告不含聊天、字卡和账号资料，可以复制发给老师。</p>
+<p>点下面按钮，按顺序逐项检查。没开的点「去开」会直达对应的系统设置页，开完回来再自检一次。报告不含聊天、字卡和账号资料，可以复制发给老师。</p>
 <button id="sySelfCheckRun" type="button" style="width:100%;padding:13px;border:0;border-radius:12px;background:#222;color:#fff;font-size:16px">开始自检</button>
 <div id="sySelfCheckList" style="margin-top:12px"></div>
 <button id="syTestNotif" type="button" style="width:100%;padding:13px;border:0;border-radius:12px;background:#222;color:#fff;font-size:15px;margin-top:12px">发送测试通知</button>
 <button id="sySelfCheckCopy" type="button" style="width:100%;padding:13px;border:0;border-radius:12px;background:#f3eef8;color:#6b5b8e;font-size:15px;margin-top:12px;display:none">复制自检报告</button>
-<p class="subnote" id="sySelfCheckHint">自检只看开关状态，不会读取或发送你的聊天、字卡、账号资料。OPPO/小米/华为/vivo 还要在手机设置里允许私屿自启动、后台运行不受限制，通知才能弹。</p>
+<p class="subnote" id="syTestNotifHint">点「发送测试通知」后，6秒后才会发：请马上按Home键回桌面或锁屏等横幅。在私屿里面等，系统可能不弹自己应用的横幅，看不出来通不通。</p>
+<p class="subnote" id="sySelfCheckHint">自检只看开关状态，不会读取或发送你的聊天、字卡、账号资料。通知被系统拦多半是下面几步的系统开关没开，代码开不了这些开关，只能带你直达对应页面，一步步开完再发测试通知。</p>
 </div>
 </div>
 
@@ -24435,7 +24436,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-29*/
+/*SY_MAIN_END_20261224-30*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24506,7 +24507,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-29',SY_SW_VER=125;
+var SY_VERSION='20261224-30',SY_SW_VER=126;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -29509,7 +29510,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-29';
+ var WEB_VER='20261224-30';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
@@ -29583,6 +29584,25 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   if(!isApp()){toast2('电池白名单请在安卓版 App 里设置');return;}
   if(callNative('requestBatteryExemption')===true)toast2('正在打开电池优化设置，允许私屿后台运行后回来再自检一次');
  }
+ function devInfo(){try{var b=bridge();if(b&&typeof b.deviceInfo==='function')return String(b.deviceInfo()||'');}catch(e){}return '';}
+ function isColorOS(){return /oppo|oneplus|realme/i.test(devInfo());}
+ function notifState(){try{var b=bridge();if(b&&typeof b.notifState==='function'){var a=String(b.notifState()||'').split('|');
+   return{perm:a[0],are:a[1]==='1',imp:parseInt(a[2],10),bypass:a[3]==='1',full:a[4]==='1',batt:a[5]==='1',ov:a[6]==='1',ka:a[7]==='1'};}}catch(e){}return null;}
+ function openChannel(){
+  if(!isApp()){toast2('请在安卓版 App 里设置');return;}
+  var r=callNative('openChannelSettings');
+  if(r===true)toast2(isColorOS()?'打开「私屿消息」后，把通知横幅、锁屏通知、状态栏图标都打开，重要性选高':'打开「私屿消息」后，确认允许通知、重要性选高');
+ }
+ function openAutostart(){
+  if(!isApp()){toast2('请在安卓版 App 里设置');return;}
+  var r=callNative('openAutostartSettings');
+  if(r===true)toast2(isColorOS()?'在自启动管理里找到私屿，打开允许自启动（有「关联启动」也一起打开）':'在自启动管理里允许私屿自启动');
+ }
+ function openBackground(){
+  if(!isApp()){toast2('请在安卓版 App 里设置');return;}
+  var r=callNative('openBackgroundSettings');
+  if(r===true)toast2(isColorOS()?'找到私屿，设为允许后台运行/不受限制，不要选智能限制或禁止后台':'把私屿设为允许后台运行/不受限制');
+ }
  async function run(){
   var list=document.getElementById('sySelfCheckList');if(!list)return;
   list.innerHTML='<p class="subnote">检测中…</p>';
@@ -29607,24 +29627,37 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   var np=null;
   try{var b=bridge();if(b&&typeof b.notificationPermission==='function')np=b.notificationPermission();}catch(e){}
   if(np===null&&'Notification' in window)np=Notification.permission;
-  items.push({name:'通知权限',ok:np==='granted',
-   detail:np==='granted'?'已允许，梦角发消息能提醒你':(np==='denied'?'已被拒绝，点「去开」到系统设置里允许私屿通知':'还没允许，点「去开」允许通知'),
-   act:np==='granted'?null:openNotify});
+  var ns=isApp()?notifState():null;
+  var cos=isColorOS();
+  var dev=devInfo().split('|').filter(Boolean).slice(0,3).join(' ');
+  items.push({name:'第1步 通知总开关',ok:np==='granted'&&(!ns||ns.are),
+   detail:np==='granted'?(ns&&!ns.are?'权限给了但系统通知总开关关着，点「去开」打开私屿的通知':('已允许'+(dev?'（'+dev+'）':''))):(np==='denied'?'已被拒绝，点「去开」到系统设置里允许私屿通知':'还没允许，点「去开」允许通知'),
+   act:(np==='granted'&&(!ns||ns.are))?null:openNotify});
   if(isApp()){
-   var og=nb('overlayGranted'),fe=nb('floatingEnabled');
+   var imp=ns?ns.imp:-1;
+   items.push({name:'第2步 消息横幅和锁屏通知',ok:imp>=4?null:false,
+    detail:imp>=4?(cos?'渠道重要性是高，但ColorOS的「通知横幅/锁屏通知/状态栏图标」是系统开关，自检读不到，点「去确认」把这三个都打开':'渠道重要性是高，点「去确认」看横幅/锁屏通知有没有打开')
+      :(imp===0?'消息渠道被关掉了，点「去开」打开「私屿消息」并把重要性选高'+(cos?'，再打开通知横幅、锁屏通知、状态栏图标':'')
+      :'消息渠道重要性不够高，横幅弹不出来，点「去开」把「私屿消息」重要性选高'+(cos?'，再打开通知横幅、锁屏通知、状态栏图标':'')),
+    act:openChannel,actLabel:imp>=4?'去确认':'去开'});
+   items.push({name:'第3步 允许自启动',ok:null,
+    detail:cos?'ColorOS自启动是系统开关，自检读不到，点「去开」直达自启动管理，允许私屿自启动（手动路径：设置-应用-自启动管理）':'自启动是系统开关，自检读不到，点「去开」允许私屿自启动',
+    act:openAutostart});
+   var be=ns?ns.batt:nb('batteryExempt');
+   items.push({name:'第4步 后台运行不受限制',ok:be===true?null:false,
+    detail:be===true?(cos?'电池白名单已加入，但ColorOS「后台耗电管理」是另一个系统开关，点「去确认」把私屿设为允许后台运行（手动路径：设置-电池-后台耗电管理）':'电池白名单已加入，点「去确认」看后台运行有没有被限制')
+      :'还没加入电池白名单，点「去开」允许私屿后台运行'+(cos?'，再在后台耗电管理里设为允许后台运行':''),
+    act:openBackground,actLabel:be===true?'去确认':'去开'});
+   var og=ns?ns.ov:nb('overlayGranted'),fe=nb('floatingEnabled');
    var pref=false;try{pref=localStorage.getItem('sy_float_bubble')==='1';}catch(e){}
-   items.push({name:'悬浮窗',ok:og===true&&(fe===true||pref),
-    detail:og===true?((fe===true||pref)?'已授权并开启':'已授权，但开关没开，点「去开」打开'):'还没授权，点「去开」会跳到私屿的悬浮窗授权页',
+   items.push({name:'第5步 悬浮窗提醒',ok:og===true&&(fe===true||pref),
+    detail:og===true?((fe===true||pref)?'已授权并开启，通知被拦时悬浮气泡也能提醒':'已授权，但开关没开，点「去开」打开'):'还没授权，点「去开」直达私屿的悬浮窗授权页，打开允许显示悬浮窗',
     act:(og===true&&(fe===true||pref))?null:openFloat});
-   var ka=nb('keepAliveEnabled');var kp=null;try{kp=localStorage.getItem('sy_keep_alive');}catch(e){}
-   var kaOn=ka!==null?ka:(kp!=='0');
+   var ka=ns?ns.ka:nb('keepAliveEnabled');var kp=null;try{kp=localStorage.getItem('sy_keep_alive');}catch(e){}
+   var kaOn=ka!==null&&ka!==undefined?ka:(kp!=='0');
    items.push({name:'后台保持运行',ok:!!kaOn,
-    detail:kaOn?'已开启，通知栏会有「私屿正在后台运行」':'没开启，切到其他软件时主动消息可能被冻住',
+    detail:kaOn?'已开启，通知栏会有「私屿正在后台运行」，不要划掉它':'没开启，切到其他软件时主动消息可能被冻住',
     act:kaOn?null:openKeep});
-   var be=nb('batteryExempt');
-   items.push({name:'电池优化白名单',ok:be===true,
-    detail:be===true?'已在白名单，后台不容易被手机杀掉':'还没加入，点「去开」允许私屿后台运行（小米/华为/OPPO/vivo 还要在手机设置里允许自启动）',
-    act:be===true?null:openBattery});
   }else{
    items.push({name:'悬浮窗 / 后台保活',ok:null,detail:'这是安卓版功能，网页版没有；想要后台提醒请装安卓版',act:null});
   }
@@ -29641,14 +29674,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
    +'\n设备：'+(isApp()?'安卓版':'网页版')+' · 版本：私屿 '+WEB_VER+(av&&av.name&&av.name!==WEB_VER?'（旧版安卓 '+av.name+'）':'')
    +'\n'+items.map(function(it){return (it.ok===true?'✅':(it.ok===false?'❌':'⚠️'))+' '+it.name+'：'+it.detail;}).join('\n')
    +'\n（报告不含聊天、字卡、账号资料）';
-  var tn=document.getElementById('syTestNotif');
-  if(tn&&!tn.__syBound){tn.__syBound=true;
-   tn.addEventListener('pointerup',function(e){e.preventDefault();
-    try{if(window.SiyuNative&&SiyuNative.showTestNotification){SiyuNative.showTestNotification();tn.textContent='已发送，看通知栏有没有';}
-    else if(window.Notification){new Notification('私屿',{body:'测试通知：能看到这条，通知就是通的'});tn.textContent='已发送，看通知栏有没有';}
-    else tn.textContent='这个浏览器不支持通知，装安卓版再试';}catch(err){tn.textContent='发送失败，先点「去开」允许通知';}
-    setTimeout(function(){tn.textContent='发送测试通知';},4000);});
-   tn.addEventListener('click',function(e){e.preventDefault();});}
+  bindTest();
   var cp=document.getElementById('sySelfCheckCopy');if(cp)cp.style.display='block';
  }
  function copyReport(){
@@ -29659,7 +29685,21 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   function fallback(){var ta=document.createElement('textarea');ta.value=lastReport;ta.style.cssText='position:fixed;opacity:0';
    document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast2('复制失败，请长按报告手动复制');}ta.remove();}
  }
+ function bindTest(){
+  var tn=document.getElementById('syTestNotif');
+  if(!tn||tn.__syBound)return;tn.__syBound=true;
+  tn.addEventListener('pointerup',function(e){e.preventDefault();
+   var hint=document.getElementById('syTestNotifHint');
+   try{if(window.SiyuNative&&SiyuNative.showTestNotification){
+     SiyuNative.showTestNotification();tn.textContent='6秒后发，现在回桌面或锁屏等';
+     if(hint)hint.textContent='已安排：6秒后发测试通知，现在按Home键回桌面或锁屏等横幅。没看到横幅但通知栏里有，是第2步的通知横幅没开；通知栏里也没有，依次查第1步总开关、第3步自启动、第4步后台运行。';
+    }else if(window.Notification){new Notification('私屿',{body:'测试通知：能看到这条，通知就是通的'});tn.textContent='已发送，看通知栏有没有';}
+    else tn.textContent='这个浏览器不支持通知，装安卓版再试';}catch(err){tn.textContent='发送失败，先点「去开」允许通知';}
+   setTimeout(function(){tn.textContent='发送测试通知';},9000);});
+  tn.addEventListener('click',function(e){e.preventDefault();});
+ }
  function bind(){
+  bindTest();
   var runBtn=document.getElementById('sySelfCheckRun');
   if(runBtn&&!runBtn.__syBound){runBtn.__syBound=true;
    runBtn.addEventListener('pointerup',function(e){e.preventDefault();run();});
