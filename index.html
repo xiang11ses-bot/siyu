@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-57">
+<meta name="sy-version" content="20261224-58">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4075,6 +4075,115 @@ padding:17px 0;font-size:16px;font-weight:600;letter-spacing:.14em;text-indent:.
 @media (prefers-reduced-motion:reduce){#tongpinScreen *{animation:none!important;transition:none!important}}
 </style>
 
+<style id="spark-css">
+/* ===== 续火花 ===== */
+.spark-head{display:inline-flex;align-items:center;gap:2px;margin-left:5px;vertical-align:-2px;font-weight:700}
+.spark-head svg{width:15px;height:15px;flex:none;filter:drop-shadow(0 1px 2px rgba(255,110,40,.35))}
+.spark-head .sp-days{font-size:13px;color:#ff7a1a;line-height:1}
+.spark-head.couple .sp-days{color:#ff6f9f}
+.spark-head.couple svg{filter:drop-shadow(0 1px 2px rgba(255,111,159,.4))}
+.spark-head.dim{opacity:.55}.spark-head.dim svg{filter:grayscale(.5)}
+.spark-head.out{opacity:.45}.spark-head.out svg{filter:grayscale(1)}
+.spark-head .sp-state{font-size:11px;color:#9a9aa0;font-weight:600}
+.spk-titlewrap{display:inline-flex;align-items:center;justify-content:center;min-width:0}
+.cx-head-name{display:flex;align-items:center}
+/* 小组件：微透玻璃 */
+.wg-spark{background:rgba(255,255,255,.26)!important;border:1px solid rgba(255,255,255,.62)!important;backdrop-filter:blur(13px) saturate(1.35);-webkit-backdrop-filter:blur(13px) saturate(1.35);box-shadow:0 10px 26px rgba(60,50,70,.16),inset 0 1px 0 rgba(255,255,255,.75)!important;padding:10px 12px!important;color:#5c5c64}
+.wg-spark .spk-top{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(90,80,100,.45);letter-spacing:.06em}
+.wg-spark .spk-top .spk-line{flex:1;height:1px;background:rgba(255,255,255,.75);box-shadow:0 1px 2px rgba(90,80,100,.25)}
+.wg-spark .spk-top svg{width:17px;height:17px;flex:none}
+.wg-spark .spk-mid{position:relative;flex:1;display:grid;place-items:center;min-height:0}
+.wg-spark .spk-ring{position:absolute;width:118%;max-width:none;left:50%;top:50%;transform:translate(-50%,-52%) rotate(-14deg);opacity:.9;pointer-events:none}
+.wg-spark .spk-heart{position:relative;width:62%;max-width:118px;filter:drop-shadow(0 6px 14px rgba(120,110,140,.28))}
+.wg-spark .spk-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:0 2px 8px rgba(100,90,120,.5);pointer-events:none}
+.wg-spark .spk-num b{font-size:30px;line-height:1;font-weight:700}
+.wg-spark .spk-num span{font-size:10.5px;margin-top:2px;letter-spacing:.3em;text-indent:.3em}
+.wg-spark .spk-star{position:absolute;color:#fff;text-shadow:0 1px 5px rgba(120,110,140,.6);pointer-events:none}
+.wg-spark .spk-cap{display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:5px 8px;font-size:10.5px;color:#6d6d75;white-space:nowrap;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.wg-spark .spk-cap svg{width:12px;height:12px;flex:none}
+.wg-spark .spk-cap .spk-sep{opacity:.45}
+.wg-spark .spk-cat{position:absolute;left:8px;bottom:2px;width:34px;opacity:.92;pointer-events:none}
+.wg-spark .spk-planet{position:absolute;right:9px;bottom:26px;width:22px;opacity:.85;pointer-events:none}
+.wg-spark.spk-pending .spk-heart{opacity:.72}
+.wg-spark.spk-pending .spk-mid{filter:saturate(.72) brightness(.97)}
+.wg-spark.spk-out .spk-mid{filter:grayscale(.85);opacity:.62}
+.wg-spark.spk-lit .spk-heart{filter:drop-shadow(0 6px 16px rgba(255,170,90,.5))}
+/* 情侣空间 APP */
+.app-icon[data-app=sparkspace] .glyph:not(.custom){background:linear-gradient(150deg,#ffd9e6,#ff9fbe);color:#fff;border:1px solid #ffc7da}
+#sparkSpaceScreen{background:linear-gradient(180deg,#fff5f8,#ffeef4 55%,#fff8fa);color:#4a3a41}
+#sparkSpaceScreen *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#sparkSpaceScreen .spk-wrap{height:100%;overflow-y:auto;padding:14px 16px 30px;scrollbar-width:none}
+#sparkSpaceScreen .spk-wrap::-webkit-scrollbar{display:none}
+.spk-head{display:flex;align-items:center;justify-content:space-between}
+.spk-back{width:36px;height:36px;border:0;border-radius:50%;background:#ffffffcc;font-size:20px;color:#c25b7d;cursor:pointer;box-shadow:0 3px 10px rgba(200,110,140,.16)}
+.spk-title{font-size:17px;font-weight:700;letter-spacing:.12em}
+.spk-sub{text-align:center;color:#b98a97;font-size:12px;margin:4px 0 10px;letter-spacing:.14em}
+.spk-chars{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.spk-chip{display:flex;align-items:center;gap:6px;border:1px solid #f3cdd9;background:#ffffffb8;border-radius:999px;padding:4px 12px 4px 4px;font-size:13px;color:#8a5a6b;cursor:pointer}
+.spk-chip img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.spk-chip.on{background:#ff8fb2;border-color:#ff8fb2;color:#fff;font-weight:700}
+.spk-pair{display:flex;align-items:flex-start;justify-content:center;gap:14px;margin-top:6px}
+.spk-who{display:flex;flex-direction:column;align-items:center;gap:6px;width:84px}
+.spk-who img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(210,120,150,.28)}
+.spk-who span{font-size:13px;font-weight:600;max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spk-bigheart{position:relative;width:118px;flex:none;margin-top:2px}
+.spk-bigheart img{width:100%;display:block;border-radius:22px}
+.spk-bigheart .spk-bh-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:0 2px 10px rgba(190,70,110,.55)}
+.spk-bigheart .spk-bh-num b{font-size:34px;line-height:1}
+.spk-bigheart .spk-bh-num span{font-size:11px;letter-spacing:.34em;text-indent:.34em;margin-top:3px}
+.spk-status{text-align:center;margin:10px 0 2px;font-size:13.5px;color:#c25b7d;font-weight:600}
+.spk-card{background:rgba(255,255,255,.78);border:1px solid #f6dbe4;border-radius:20px;padding:14px 16px;margin-top:12px;box-shadow:0 8px 22px rgba(210,130,155,.12);backdrop-filter:blur(8px)}
+.spk-card h3{margin:0 0 9px;font-size:14.5px;letter-spacing:.08em}
+.spk-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#7c5a66;padding:4.5px 0}
+.spk-row b{color:#c25b7d}
+.spk-bar{height:8px;border-radius:99px;background:#fbe3ec;overflow:hidden;margin:8px 0 4px}
+.spk-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb3c9,#ff7fa5);transition:width .5s ease}
+.spk-actions{display:flex;gap:10px;margin-top:4px}
+.spk-act{flex:1;border:0;border-radius:16px;padding:13px 6px;font-size:14.5px;font-weight:700;cursor:pointer;background:linear-gradient(150deg,#ffa9c4,#ff7fa5);color:#fff;box-shadow:0 8px 18px rgba(255,127,165,.35)}
+.spk-act.alt{background:#fff;color:#c25b7d;border:1.5px solid #f3cdd9;box-shadow:none}
+.spk-act:active{transform:scale(.97)}
+.spk-fly{position:absolute;font-size:20px;color:#ff7fa5;pointer-events:none;animation:spkFly 1.5s ease-out forwards;z-index:5}
+@keyframes spkFly{0%{transform:translateY(0) scale(.7);opacity:0}18%{opacity:1}100%{transform:translateY(-130px) scale(1.25) rotate(14deg);opacity:0}}
+.spk-quote{text-align:center;color:#b98a97;font-size:12.5px;margin-top:16px;line-height:1.7}
+/* 主页信封 / 邀请函 / 里程碑 */
+#sparkOverlay{position:fixed;inset:0;z-index:99990;background:rgba(70,40,55,.42);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px}
+#sparkOverlay .spk-sheet{width:min(92vw,360px);max-height:92dvh;overflow-y:auto;scrollbar-width:none;border-radius:26px;animation:spkPop .38s cubic-bezier(.2,.9,.3,1.2)}
+#sparkOverlay .spk-sheet::-webkit-scrollbar{display:none}
+@keyframes spkPop{from{transform:translateY(18px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+#sparkOverlay .spk-imgwrap{position:relative}
+#sparkOverlay .spk-imgwrap>img{width:100%;display:block;border-radius:26px}
+#sparkOverlay .spk-imgbtn{position:absolute;left:50%;transform:translateX(-50%);bottom:7.5%;width:62%;height:9%;border:0;background:transparent;cursor:pointer;border-radius:999px}
+#sparkOverlay .spk-imgbtn2{position:absolute;left:50%;transform:translateX(-50%);bottom:11.5%;width:66%;height:7.5%;border:0;background:transparent;cursor:pointer;border-radius:999px}
+#sparkOverlay .spk-card2{background:linear-gradient(180deg,#fff7fa,#ffeef4);border:1px solid #f3cdd9;border-radius:26px;padding:22px 20px 18px;text-align:center;color:#5a3d47;box-shadow:0 24px 60px rgba(120,50,80,.35)}
+#sparkOverlay .spk-card2 .spk-en{font-size:10px;letter-spacing:.42em;text-indent:.42em;color:#c99aa8;font-weight:700}
+#sparkOverlay .spk-card2 h2{margin:8px 0 2px;font-size:22px;letter-spacing:.1em}
+#sparkOverlay .spk-heartimg{width:78%;margin:8px auto 2px;display:block;border-radius:18px}
+#sparkOverlay .spk-daysbig{font-size:15px;color:#c25b7d;font-weight:700}
+#sparkOverlay .spk-daysbig b{font-size:40px;line-height:1.1}
+#sparkOverlay .spk-body{font-size:13.5px;line-height:1.85;color:#7c5a66;margin:10px 0 4px;white-space:pre-line}
+#sparkOverlay .spk-feats{display:flex;justify-content:center;gap:16px;font-size:11.5px;color:#b98a97;margin:12px 0 2px}
+#sparkOverlay .spk-mainbtn{width:100%;border:0;border-radius:999px;padding:13px;font-size:15px;font-weight:700;letter-spacing:.14em;cursor:pointer;background:linear-gradient(150deg,#ffb3c9,#ff7fa5);color:#fff;box-shadow:0 10px 22px rgba(255,127,165,.4);margin-top:14px}
+#sparkOverlay .spk-mainbtn:active{transform:scale(.98)}
+#sparkOverlay .spk-later{border:0;background:none;color:#b98a97;font-size:13px;padding:10px;cursor:pointer}
+#sparkOverlay .spk-packet{background:linear-gradient(165deg,#e5484d,#c62f3b);border-radius:24px;padding:30px 22px 22px;text-align:center;color:#ffe9c9;box-shadow:0 24px 60px rgba(140,30,40,.45)}
+#sparkOverlay .spk-packet .spk-amt{font-size:42px;font-weight:800;color:#fff;margin:12px 0 2px}
+#sparkOverlay .spk-packet .spk-mainbtn{background:linear-gradient(150deg,#ffd98a,#f5b942);color:#7a4a00;box-shadow:0 10px 22px rgba(245,185,66,.4)}
+/* 设置 */
+.spk-set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #f0eef2}
+.spk-set-row:last-child{border-bottom:0}
+.spk-set-row .spk-set-t{font-size:14.5px;font-weight:600;color:#2b2d33}
+.spk-set-row .spk-set-d{font-size:12px;color:#9a9aa0;margin-top:2px;line-height:1.55}
+.spk-switch{position:relative;flex:none;width:50px;height:30px;border:0;border-radius:999px;background:#e3e3e8;cursor:pointer;transition:background .2s;padding:0}
+.spk-switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:left .2s}
+.spk-switch.on{background:#ff8fb2}
+.spk-switch.on i{left:23px}
+.spk-switch:disabled{opacity:.4}
+.msg-menu.cx-msg-menu,.msg-menu.th-msg-menu{background:rgba(255,255,255,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.85);border-radius:16px;box-shadow:0 10px 30px rgba(60,50,70,.2)}
+.msg-menu.cx-msg-menu button,.msg-menu.th-msg-menu button{color:#2b2d33;padding:11px 16px;font-size:14px}
+.msg-menu.cx-msg-menu button+button,.msg-menu.th-msg-menu button+button{border-left:1px solid rgba(0,0,0,.07)}
+.msg-menu.cx-msg-menu button.danger,.msg-menu.th-msg-menu button.danger{color:#e5484d}
+</style>
+
 </head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -4718,7 +4827,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 
 <!-- 微信：聊天室 -->
 <section class="screen app-screen" id="chatScreen">
-<header class="appbar"><button id="wxBackList">‹ WeChat</button><strong id="chatTitle">梦角</strong><span class="wx-head-actions"><button id="chatSettingsOpen" title="聊天设置" aria-label="聊天设置">···</button></span></header> <div class="wx-chat-menu hidden" id="wxChatMenu"><button id="wxMenuPoke" type="button">让他主动说话</button><button id="wxMenuSettings" type="button">聊天设置</button></div>
+<header class="appbar"><button id="wxBackList">‹ WeChat</button><strong class="spk-titlewrap"><span id="chatTitle">梦角</span><span id="wxSparkHead"></span></strong><span class="wx-head-actions"><button id="chatSettingsOpen" title="聊天设置" aria-label="聊天设置">···</button></span></header> <div class="wx-chat-menu hidden" id="wxChatMenu"><button id="wxMenuPoke" type="button">让他主动说话</button><button id="wxMenuSettings" type="button">聊天设置</button></div>
 <div class="app-body chat-body" id="chatBody"><div class="chat-date" id="chatDate"></div><div id="messages"></div></div>
 <div class="quote-bar hidden" id="quoteBar"><span id="quoteText"></span><button id="quoteCancel">✕</button></div>
 <div class="chat-compose" id="wxCompose"><button type="button" class="wx-voice-btn" id="wxVoiceBtn" title="发语音消息" aria-label="发语音消息"><svg viewBox="0 0 24 24"><circle class="f" cx="7" cy="12" r="1.6"/><path d="M11 8.5a5 5 0 0 1 0 7M14.5 6a8.5 8.5 0 0 1 0 12"/></svg></button><textarea rows="1" class="chat-enter-input" id="messageInput" placeholder="发送消息..."></textarea><button class="wx-hold-btn hidden" id="wxHoldBtn" type="button">按住 说话</button><button class="emo" id="emojiBtn" title="表情包"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg></button><button class="plus" id="plusBtn" aria-label="更多功能"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg></button><button id="messageSend" class="hidden">发送</button></div>
@@ -4871,6 +4980,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <button class="nav-row" data-sec="appearance"><span class="i">🖼</span>外观与桌面</button>
 <button class="nav-row" data-sec="icons"><span class="i">🎀</span>图标更换</button>
 <button class="nav-row" data-sec="widgets"><span class="i">🧩</span>桌面小组件</button>
+<button class="nav-row" data-sec="spark"><span class="i">🔥</span>续火花</button>
 <button class="nav-row" data-sec="avatars"><span class="i">👤</span>头像</button>
 <button class="nav-row" data-sec="bubbles"><span class="i">💭</span>APP 气泡更换</button>
 <button class="nav-row" data-sec="cbg"><span class="i">🌄</span>聊天背景图</button>
@@ -4951,7 +5061,8 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-57｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
+<div class="set-sec hidden" id="sec-spark"><div id="sparkSetBox"></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-58｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -5361,7 +5472,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <section class="screen app-screen" id="chuanxunChatScreen">
 <div class="cx-head" id="cxHead">
 <button class="cx-back" id="cxBack">‹</button>
-<div class="cx-head-center"><img class="cx-av" id="cxHeadAv" alt=""><div><div class="cx-head-name" id="cxName">传讯</div><div class="cx-head-sub" id="cxSub">在线</div></div></div>
+<div class="cx-head-center"><img class="cx-av" id="cxHeadAv" alt=""><div><div class="cx-head-name"><span id="cxName">传讯</span><span id="cxSparkHead"></span></div><div class="cx-head-sub" id="cxSub">在线</div></div></div>
 <span class="cx-actions"><button class="cx-poke" id="cxPoke" title="让他先说话">💬</button><button class="cx-dots" id="cxDots">···</button></span>
 </div>
 <div class="cx-body" id="cxBody"></div>
@@ -5435,6 +5546,15 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="tp-kv"><span>白噪音</span><span id="tpKvNoise">未开启</span></div>
 <div class="tp-kv"><span>连接状态</span><span id="tpKvState">待连接</span></div>
 <p class="tp-note">自然声为真实录音：Robert EA Harvey、Luftrum、Gravity Sound、Glaneur de sons、W.carter（Wikimedia Commons，CC BY / CC BY-SA）</p></div>
+</section>
+<!-- 情侣火花空间 -->
+<section class="screen app-screen" id="sparkSpaceScreen">
+<div class="spk-wrap" id="spkWrap">
+<div class="spk-head"><button class="spk-back" data-home type="button" aria-label="返回主屏幕">‹</button><div class="spk-title">情侣火花空间</div><span style="width:36px"></span></div>
+<p class="spk-sub" id="spkSub">陪伴第 0 天 · 专属粉色火花</p>
+<div class="spk-chars" id="spkChars"></div>
+<div id="spkBody"></div>
+</div>
 </section>
 <section class="screen app-screen" id="periodScreen">
 <div class="wrap">
@@ -6653,9 +6773,10 @@ tarot:{n:'塔罗',g:'☾',open:'tarotScreen'},
 threads:{n:'Threads',g:'@',open:'threadsContactsScreen'},
 chuanxun:{n:'传讯',g:'✉',open:'chuanxunContactsScreen'},
 period:{n:'小月历',g:'☽',open:'periodScreen'},
-tongpin:{n:'同频',g:'∞',open:'tongpinScreen'}
+tongpin:{n:'同频',g:'∞',open:'tongpinScreen'},
+sparkspace:{n:'情侣火花',g:'♡',open:'sparkSpaceScreen'}
 };
-window.__s=339;const DEF_LAYOUT=[['wechat','imessage','music','pet','moru','instagram','weibo','call'],['letter','survey','icity','settings','phone','notes','cinema','tarot'],['threads','chuanxun','period','tongpin']];
+window.__s=339;const DEF_LAYOUT=[['wechat','imessage','music','pet','moru','instagram','weibo','call'],['letter','survey','icity','settings','phone','notes','cinema','tarot'],['threads','chuanxun','period','tongpin','sparkspace']];
 function loadLayout(){
 const saved=J('l_layout',null);
 const pages=[[],[],[]];
@@ -8455,7 +8576,7 @@ try{$('stkLibDelSel').onclick=()=>{if(!stkLibSel.size)return toast('先点选要
 /* ================= 字体库：画廊点选 + 手动直链；全局 / 每APP独立（按梦角隔离） =================
    存储（l_ 前缀自动进云同步/备份，只存名+链接）：l_fonts_v1 我的字体、l_font_global 全局、
    l_font_app_v1 {梦角id:{app:字体id|'__sys'|''跟随全局}}、l_font_gallery_cache 画廊缓存。 */
-const FONT_APPS=[['wechat','微信',['wechatScreen','chatScreen']],['imessage','iMessage',['imsgContactsScreen','imsgScreen','imsgInfoScreen']],['moru','moru',['moruContactsScreen','moruChatScreen']],['instagram','Instagram',['igScreen','igChatScreen','igChatSet']],['weibo','微博',['weiboScreen','wbProfScreen']],['threads','Threads',['threadsContactsScreen','threadsScreen']],['chuanxun','传讯',['chuanxunContactsScreen','chuanxunChatScreen']],['music','网易云音乐',['musicScreen','musicSetScreen']],['cinema','一起看',['cinemaScreen']],['tarot','塔罗',['tarotScreen']],['letter','写信',['lettersScreen','letterReadScreen','letterWriteScreen']],['survey','问卷',['surveyScreen']],['icity','iCity',['icityScreen']],['call','通话',['callScreen']],['pet','陪伴',['petScreen']],['phone','他的手机',['petPhoneScreen']],['notes','备忘录',['notesScreen']],['period','小月历',['periodScreen']],['tongpin','同频',['tongpinScreen']]];
+const FONT_APPS=[['wechat','微信',['wechatScreen','chatScreen']],['imessage','iMessage',['imsgContactsScreen','imsgScreen','imsgInfoScreen']],['moru','moru',['moruContactsScreen','moruChatScreen']],['instagram','Instagram',['igScreen','igChatScreen','igChatSet']],['weibo','微博',['weiboScreen','wbProfScreen']],['threads','Threads',['threadsContactsScreen','threadsScreen']],['chuanxun','传讯',['chuanxunContactsScreen','chuanxunChatScreen']],['music','网易云音乐',['musicScreen','musicSetScreen']],['cinema','一起看',['cinemaScreen']],['tarot','塔罗',['tarotScreen']],['letter','写信',['lettersScreen','letterReadScreen','letterWriteScreen']],['survey','问卷',['surveyScreen']],['icity','iCity',['icityScreen']],['call','通话',['callScreen']],['pet','陪伴',['petScreen']],['phone','他的手机',['petPhoneScreen']],['notes','备忘录',['notesScreen']],['period','小月历',['periodScreen']],['tongpin','同频',['tongpinScreen']],['sparkspace','情侣火花',['sparkSpaceScreen']]];
 const FONT_SYS_STACK='-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif';
 const fontList=()=>{const v=J('l_fonts_v1',[]);return Array.isArray(v)?v.filter(f=>f&&f.id&&(f.url||f.local)):[]};
 const fontById=id=>fontList().find(f=>f.id===id)||null;
@@ -8910,6 +9031,20 @@ try{$('quoteCancel').onclick=clearQuote;
 }catch(__e){__rep(__e,1251)}
 
 window.__s=1253;let menuOpenAt=0;
+function syPlaceMsgMenu(m,el){
+ const r=el.getBoundingClientRect();
+ const vv=window.visualViewport;
+ const vTop=vv?vv.offsetTop:0,vLeft=vv?vv.offsetLeft:0;
+ const vH=vv?vv.height:innerHeight,vW=vv?vv.width:innerWidth;
+ const mh=m.offsetHeight||42,mw=m.offsetWidth||160;
+ let top=r.top-mh-8;
+ if(top<vTop+8)top=r.bottom+8;
+ if(top+mh>vTop+vH-8)top=Math.max(vTop+8,vTop+vH-mh-8);
+ let left=r.left;
+ if(left+mw>vLeft+vW-8)left=vLeft+vW-mw-8;
+ if(left<vLeft+8)left=vLeft+8;
+ m.style.top=top+'px';m.style.left=left+'px';
+}
 function hideMenu(){const m=$('msgMenu');if(m)m.remove()}
 function showMsgMenu(id,el){
 hideMenu();
@@ -8924,9 +9059,7 @@ if(x.m&&x.k!=='sys')add('撤回',()=>{if(confirm('确定撤回这条消息？'))
 add('多选',()=>syBatchStart($('messages'),'.chat-message,.chat-sys',ids=>{LOG=LOG.filter(v=>!ids.has(v.id));saveLog();renderLog()}));
 add('删除',()=>{if(confirm('确定删除这条消息？'))deleteMsg(id)});
 document.body.append(m);
-const r=el.getBoundingClientRect();
-m.style.top=Math.max(60,r.top-46)+'px';
-m.style.left=Math.min(Math.max(8,r.left),innerWidth-m.offsetWidth-8)+'px';
+syPlaceMsgMenu(m,el);
 menuOpenAt=Date.now();
 }
 try{document.addEventListener('click',e=>{
@@ -9868,7 +10001,7 @@ try{$('vidProb').oninput=()=>{$('vidProbVal').textContent=$('vidProb').value+'%'
 }catch(__e){__rep(__e,1908)}
 
 /* ================= 设置：导航 / 填充 / 保存 ================= */
-window.__s=1911;const SEC_TITLES={characters:'梦角管理',names:'名字设置',portraits:'立绘库',appearance:'外观与桌面',avatars:'头像',bubbles:'APP 气泡更换',probs:'机率设置',icons:'图标更换',widgets:'桌面小组件',cards:'字卡管理',voicelib:'语音库',stickerlib:'表情包库',fontlib:'字体库',chat:'聊天与回复设置',pin:'锁屏密码',notify:'通知',selfcheck:'一键自检',music:'网易云接口',data:'数据管理与备份',moments:'朋友圈设置',sylock:'锁手机',syblock:'拉黑',syclear:'清除数据',syinstall:'添加到桌面'};
+window.__s=1911;const SEC_TITLES={characters:'梦角管理',names:'名字设置',portraits:'立绘库',appearance:'外观与桌面',avatars:'头像',bubbles:'APP 气泡更换',probs:'机率设置',icons:'图标更换',widgets:'桌面小组件',spark:'续火花',cards:'字卡管理',voicelib:'语音库',stickerlib:'表情包库',fontlib:'字体库',chat:'聊天与回复设置',pin:'锁屏密码',notify:'通知',selfcheck:'一键自检',music:'网易云接口',data:'数据管理与备份',moments:'朋友圈设置',sylock:'锁手机',syblock:'拉黑',syclear:'清除数据',syinstall:'添加到桌面'};
 window.__s=1912;let curSec='';
 let setFromChat=false;
 
@@ -10006,6 +10139,7 @@ if(curSec==='bubbles')bubRenderHome();
 if(curSec!=='bubbles'&&BUB_DRAFT){BUB_DRAFT=null;bubDraftChar=null;bubApplyAll()}
 if(curSec==='icons')renderIconSet();
 if(curSec==='widgets')renderWidgetSet();
+if(curSec==='spark'&&window.__spark)window.__spark.renderSettings();
 if(curSec==='probs'){curPG='';renderProbs()}
 if(curSec==='moments')renderMomentsSettings();
 if(curSec==='cards')setCardTab('lib');else renderSetRight();
@@ -16264,9 +16398,7 @@ add('引用',()=>{wbDmQuote={w:x.from==='me'?'me':contactId,t:x.k==='s'?'[表情
 add('多选',()=>syBatchStart(document.querySelector('.wb-dm-thread'),'.dm-row,.chat-sys',ids=>{for(let i=thread.length-1;i>=0;i--)if(ids.has(thread[i].id))thread.splice(i,1);saveWbDms();renderWeibo()}));
 add('删除',()=>{if(!confirm('确定删除这条私信？'))return;const i=thread.findIndex(v=>v.id===id);if(i>=0)thread.splice(i,1);saveWbDms();renderWeibo()});
 document.body.append(m);
-const r=el.getBoundingClientRect();
-m.style.top=Math.max(60,r.top-46)+'px';
-m.style.left=Math.min(Math.max(8,r.left),innerWidth-m.offsetWidth-8)+'px';
+syPlaceMsgMenu(m,el);
 menuOpenAt=Date.now();
 }
 function renderWbDmThread(box,contactId){
@@ -18109,9 +18241,7 @@ add('引用',()=>setImQuote(x));
 add('多选',()=>syBatchStart($('imBody'),'.im-row,.chat-sys',ids=>{IM=IM.filter(v=>!ids.has(v.id));saveIm();renderIm()}));
 add('删除',()=>{if(confirm('确定删除这条消息？'))deleteImMsg(id)});
 document.body.append(m);
-const r=el.getBoundingClientRect();
-m.style.top=Math.max(60,r.top-46)+'px';
-m.style.left=Math.min(Math.max(8,r.left),innerWidth-m.offsetWidth-8)+'px';
+syPlaceMsgMenu(m,el);
 menuOpenAt=Date.now();
 }
 
@@ -20480,6 +20610,11 @@ if(x.k!=='sys')add('📌',x.pin?'取消钉选':'钉选',()=>{if(x.pin)delete x.p
 add('☑','多选',()=>syBatchStart($('igCBody'),'.ig-row,.chat-sys',ids=>{const _k=igCharKey();IG.chats[_k]=igThread(_k).filter(v=>!ids.has(v.id));saveIg();renderIgChat()}));
 add('🗑','对你删除',()=>{if(!confirm('确定删除这条消息？'))return;const _k=igCharKey();IG.chats[_k]=igThread(_k).filter(v=>v.id!==id);saveIg();renderIgChat()},'danger');
 col.append(m);ov.append(col);document.body.append(ov);
+if(src){const r=src.getBoundingClientRect();const vv=window.visualViewport;const vTop=vv?vv.offsetTop:0,vH=vv?vv.height:innerHeight;
+let top=r.top-(x.m?0:54);const chh=col.offsetHeight||300;
+if(top+chh>vTop+vH-8)top=vTop+vH-chh-8;
+if(top<vTop+8)top=vTop+8;
+col.style.top=top+'px';col.style.transform='none';}
 try{getSelection().removeAllRanges()}catch(_){}
 }
 let IG_THEMES;try{IG_THEMES=[{id:'default',name:'Instagram 默认'}].concat(BUB.map(t=>({id:t.id,name:t.name})))
@@ -20912,9 +21047,10 @@ pixelcat:{page:0,text:''},
 profile:{page:0,img:'',name:'',loc:''},
 belong:{page:0,text:'私に属する。',sub:'days in the life.',imgPet:'',imgMe:''},
 vinyl:{page:0,img:'',cover:''},
-house:{page:0,img:'',cap:'>with my lover'}
+house:{page:0,img:'',cap:'>with my lover'},
+spark:{page:0,cid:''}
 };
-window.__s=10889;const WG_NAMES={clock:'时钟 · 深色奶茶',dday:'D-Day 倒数 · 玫瑰粉',cal:'月历 · 奶油白',pola:'拍立得 · 照片',todo:'待办清单 · 小事',tarot:'塔罗每日一抽 · 月亮',card:'字卡一句 · 他说',mood:'心情打卡 · 今天',world:'世界时钟 · 首尔',count:'倒数日 · 约定',cinema:'一起看 · 继续观看',moru:'moru · 未读消息',threads:'Threads · 最新动态',anniv:'纪念日 · 大数字天数',couple:'情侣 · 头像与音乐',polaroid:'拍立得 · 照片',datewg:'日期 · 星期',quote:'手帐 · 书本',lovely:'lovely · 电量卡',gentle:'Gentle Wind · 天使卡',loadscript:'拍立得播放器',xiangload:'花体卡',heartavs:'双头像 · 爱心气泡',pixelcat:'像素猫',profile:'个人卡 · 毛玻璃',belong:'私に属する · 胶囊卡',vinyl:'黑胶唱片机',house:'小房子 · 拍立得'};
+window.__s=10889;const WG_NAMES={clock:'时钟 · 深色奶茶',dday:'D-Day 倒数 · 玫瑰粉',cal:'月历 · 奶油白',pola:'拍立得 · 照片',todo:'待办清单 · 小事',tarot:'塔罗每日一抽 · 月亮',card:'字卡一句 · 他说',mood:'心情打卡 · 今天',world:'世界时钟 · 首尔',count:'倒数日 · 约定',cinema:'一起看 · 继续观看',moru:'moru · 未读消息',threads:'Threads · 最新动态',anniv:'纪念日 · 大数字天数',couple:'情侣 · 头像与音乐',polaroid:'拍立得 · 照片',datewg:'日期 · 星期',quote:'手帐 · 书本',lovely:'lovely · 电量卡',gentle:'Gentle Wind · 天使卡',loadscript:'拍立得播放器',xiangload:'花体卡',heartavs:'双头像 · 爱心气泡',pixelcat:'像素猫',profile:'个人卡 · 毛玻璃',belong:'私に属する · 胶囊卡',vinyl:'黑胶唱片机',house:'小房子 · 拍立得',spark:'续火花 · 我们的火花'};
 window.__s=10890;const wgPad=n=>String(n).padStart(2,'0');
 function wgCfg(){
 const c=J('l_wgt',{})||{},o={};
@@ -21017,7 +21153,8 @@ else if(act==='next'&&typeof playTrack==='function')playTrack(Math.min((musicTra
 function wgBuild(k,c){
 const d=mel('div','wg wg-'+k);d.dataset.wg=k;
 d.onclick=()=>{if(typeof editing!=='undefined'&&editing)return;openSettings('widgets')};
-if(k==='clock'){
+if(k==='spark'){if(window.__sparkWgBuild)window.__sparkWgBuild(d,c);
+}else if(k==='clock'){
 d.append(mel('div','t wg-serif'),mel('div','d'),mel('div','s wg-serif',c.sub||' '));wgClockFill(d);
 }else if(k==='dday'){
 d.append(mel('span','hrt','♡'),mel('small','',c.title||'D-Day'),mel('div','n wg-serif',wgDay(c)||'D-?'),mel('div','dt',c.date?c.date.replace(/-/g,'.'):'点这里设置日期'));
@@ -21339,6 +21476,15 @@ ta.oninput=()=>wgSave('quote',{right:ta.value});
 s.append(h,ta);
 });
 card('clock',s=>txt(s,'小字','' + c.clock.sub,'have a lovely day',24,v=>wgSave('clock',{sub:v})));
+card('spark',s=>{
+const h=mel('h3','','显示哪位梦角的火花');h.style.marginTop='8px';s.append(h);
+const selc=mel('select','wg2-sel');selc.style.width='100%';
+loadCharacters().forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent=cName(ch);selc.append(o)});
+if(c.spark.cid&&charById(c.spark.cid))selc.value=c.spark.cid;
+selc.onchange=()=>wgSave('spark',{cid:selc.value},true);
+s.append(selc);
+const tip=mel('div','subnote','微透玻璃底会透出桌面壁纸。已续时闪亮，待续时微微变暗；成为情侣火花后只有爱心变粉。开关在设置 → 续火花。');tip.style.marginTop='8px';s.append(tip);
+});
 card('cal');
 card('world');
 card('lovely',s=>{photo(s,'lovely','更换左侧照片');
@@ -21963,10 +22109,7 @@ if(x.m&&['t','s','v'].includes(x.k))add('撤回',()=>{if(confirm('确定撤回�
 add('多选',()=>syBatchStart($('moruBody'),'.moru-row,.chat-sys',ids=>{MORU=MORU.filter(v=>!ids.has(v.id));saveMoru();renderMoru()}));
 add('删除',()=>{if(confirm('确定删除这条消息？'))deleteMoruMsg(id)});
 document.body.append(m);
-const r=el.getBoundingClientRect();
-const vv=window.visualViewport;
-m.style.top=Math.max((vv?vv.offsetTop:0)+60,r.top-46)+'px';
-m.style.left=Math.min(Math.max(8,r.left),innerWidth-m.offsetWidth-8)+'px';
+syPlaceMsgMenu(m,el);
 }
 let moruLp=null;
 function moruLpStart(e){
@@ -22344,9 +22487,9 @@ if(scroll!==false)scrollElToBottom(bd);
 function thMenu(id){
 const x=TH.find(v=>v.id===id);
 if(!x)return;
-showModal(c=>{
-c.append(mel('h3','','串文'));
-const add=(l,f)=>c.append(btn(l,()=>{closeModal();f()},'lnk'));
+hideMenu();
+const m=document.createElement('div');m.id='msgMenu';m.className='msg-menu th-msg-menu';
+const add=(l,f)=>{const b=document.createElement('button');b.textContent=l.replace(/^[↩⧉♥♡☑🗑] /,'');if(l.includes('删除'))b.className='danger';b.onclick=ev=>{ev.stopPropagation();hideMenu();f()};m.append(b)};
 if(x.k!=='sys')add('↩ 引用回复',()=>thSetQuote(x));
 if(x.k==='t'||x.k==='sys')add('⧉ 复制',()=>{try{navigator.clipboard.writeText(x.t)}catch(e){}toast('已复制')});
 if(x.k==='v'&&x.vl)add('文 转文字',()=>vlToggleTr(document.querySelector('#thBody .th-post[data-id="'+id+'"]'),x));
@@ -22360,8 +22503,10 @@ add('🗑 删除这条串文',()=>{
 if(!confirm('确定删除这条串文？'))return;
 TH=TH.filter(v=>v.id!==id);saveTh();renderThreads(false);
 });
-c.append(btn('取消',closeModal));
-});
+document.body.append(m);
+const postEl=document.querySelector('#thBody .th-post[data-id="'+id+'"],#thBody .chat-sys[data-id="'+id+'"]');
+syPlaceMsgMenu(m,postEl||document.body);
+menuOpenAt=Date.now();
 }
 function thMaybeLike(cid,id){
 if(!chance(cfg('thLike',cid)))return;
@@ -23627,12 +23772,15 @@ $('cxBody').addEventListener('pointerdown',e=>{
 const row=e.target.closest('.cx-row,.chat-sys');if(!row)return;
 cxPressT=setTimeout(()=>{
 const id=row.dataset.id,item=CX.find(v=>v.id===id);if(!item)return;
-showModal(c=>{c.append(mel('h3','','消息'));
-const mk=(t,fn)=>{const b=mel('button','cx-apply',t);b.onclick=()=>{closeModal();fn()};c.append(b)};
+hideMenu();
+const m=document.createElement('div');m.id='msgMenu';m.className='msg-menu cx-msg-menu';
+const mk=(t,fn,cls)=>{const b=document.createElement('button');if(cls)b.className=cls;b.textContent=t;b.onclick=ev=>{ev.stopPropagation();hideMenu();fn()};m.append(b)};
 if(item.t)mk('复制',()=>{try{navigator.clipboard.writeText(item.t)}catch(e){}toast('已复制')});
-if(item.k!=='sys')mk('引用',()=>{cxQuoteRef={w:item.m?'me':'pet',t:cxPreview(item).slice(0,40),id:item.id};$('cxQuoteText').textContent='引用：'+cxQuoteRef.t;$('cxQuoteBar').classList.remove('hidden')});
-mk('删除',()=>{CX=CX.filter(v=>v.id!==id);S(cxLogKey(CX_CHAR),CX);renderCx()});
-const r=mel('div','row');r.append(btn('取消',closeModal));c.append(r)});
+if(item.k!=='sys')mk('引用',()=>{cxQuoteRef={w:item.m?'me':'pet',t:cxPreview(item).slice(0,40),id:item.id};$('cxQuoteText').textContent='引用：'+cxQuoteRef.t;$('cxQuoteBar').classList.remove('hidden');$('cxInput').focus()});
+mk('删除',()=>{CX=CX.filter(v=>v.id!==id);S(cxLogKey(CX_CHAR),CX);renderCx()},'danger');
+document.body.append(m);
+syPlaceMsgMenu(m,row.querySelector('.cx-bubble,.cx-photo,.cx-sticker')||row);
+menuOpenAt=Date.now();
 },520);
 });
 ['pointerup','pointercancel','pointermove'].forEach(ev=>$('cxBody').addEventListener(ev,()=>clearTimeout(cxPressT)));
@@ -25533,7 +25681,444 @@ tpEnsureTick();
 tpRenderAll();
 })()}catch(__e){try{__rep(__e,88001)}catch(_){}}
 
-/*SY_MAIN_END_20261224-57*/
+
+/* ===== 续火花 =====
+   每位梦角独立存 l_spark_v1.by[charId]（l_ 前缀自动进账号云同步/备份）：
+   {days,last,couple,coupleAt,invitePend,miles:{},milePend:[],out,saved,recover,recoverLast,outPend,hearts,gifts}
+   每天和他聊天一句（微信/传讯/moru/iMessage 发出消息）续 +1；漏 1、2 天火花变暗不清零，
+   漏满 3 天熄灭；熄灭后连续聊 3 天恢复之前的总天数（恢复中漏一天重新连）。
+   满 52 天主页弹信封，他邀请、我接受后火焰变粉；99/100/200/365 里程碑主页信封拆开对应卡。
+   聊天界面只在微信/传讯名字右边加火焰+天数，其他不动。 */
+try{(function(){
+const SPK_KEY='l_spark_v1';
+const SPK_MILES=[99,100,200,365];
+const SPK_MILE_NAME={99:'长长久久',100:'百日相守',200:'双百相伴',365:'满满一整年'};
+const SPK_MILE_EN={99:'FOREVER TOGETHER',100:'100 DAYS TOGETHER',200:'200 DAYS TOGETHER',365:'ONE FULL YEAR'};
+let store=J(SPK_KEY,null);
+if(!store||typeof store!=='object')store={cfg:{},by:{},sel:null};
+if(!store.cfg||typeof store.cfg!=='object')store.cfg={};
+if(!store.by||typeof store.by!=='object')store.by={};
+function spkCfg(){return Object.assign({on:1,wechat:1,chuanxun:1,widget:1,showDays:1,invite:1,milestone:1,pending:1,extinguish:1},store.cfg)}
+function spkSave(){lsSet(SPK_KEY,JSON.stringify(store));try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}}
+function spkDayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function spkDiff(a,b){if(!a||!b)return 999;const pa=a.split('-').map(Number),pb=b.split('-').map(Number);return Math.round((new Date(pb[0],pb[1]-1,pb[2])-new Date(pa[0],pa[1]-1,pa[2]))/86400000)}
+function spkSt(cid){
+ if(!store.by[cid]||typeof store.by[cid]!=='object')store.by[cid]={days:0,last:'',couple:0,coupleAt:'',invitePend:0,miles:{},milePend:[],out:0,saved:0,recover:0,recoverLast:'',outPend:0,hearts:0,gifts:0};
+ const s=store.by[cid];
+ if(!s.miles||typeof s.miles!=='object')s.miles={};
+ if(!Array.isArray(s.milePend))s.milePend=[];
+ return s;
+}
+/* 状态归一：漏满 3 天熄灭、恢复中漏一天重新连、待弹邀请/里程碑补齐。回传是否有变更 */
+function spkNorm(cid){
+ const s=spkSt(cid),today=spkDayKey();let changed=false;
+ if(s.out){
+  if(s.recover>0&&s.recoverLast&&spkDiff(s.recoverLast,today)>=2){s.recover=0;s.recoverLast='';changed=true}
+ }else if(s.last&&s.days>0&&spkDiff(s.last,today)>=4){
+  s.saved=s.days;s.days=0;s.out=1;s.recover=0;s.recoverLast='';s.outPend=1;changed=true;
+ }
+ const cfg=spkCfg();
+ if(!s.out&&!s.couple&&s.days>=52&&cfg.invite&&!s.invitePend){s.invitePend=1;changed=true}
+ if(!s.out&&s.couple&&cfg.milestone){
+  SPK_MILES.forEach(m=>{if(s.days>=m&&!s.miles[m]&&!s.milePend.includes(m)){s.milePend.push(m);changed=true}});
+ }
+ if(changed)spkSave();
+ return s;
+}
+function spkStatus(cid){
+ const s=spkNorm(cid),today=spkDayKey();
+ if(s.out)return s.recover>0?'recovering':'out';
+ if(!s.days||!s.last)return 'none';
+ if(s.last===today)return 'lit';
+ return 'pending';
+}
+function spkMissed(cid){const s=spkSt(cid);if(!s.last)return 0;return Math.max(0,spkDiff(s.last,spkDayKey())-1)}
+/* 聊天续火花：今天第一次和他聊天时调用 */
+function spkTouch(cid){
+ if(!cid||!charById(cid))return;
+ const cfg=spkCfg();if(!cfg.on)return;
+ const s=spkNorm(cid),today=spkDayKey();
+ if(s.last===today)return;
+ if(s.out){
+  s.recover=(s.recoverLast&&spkDiff(s.recoverLast,today)===1)?s.recover+1:1;
+  s.recoverLast=today;s.last=today;s.outPend=0;
+  if(s.recover>=3){
+   s.days=s.saved||s.recover;s.out=0;s.saved=0;s.recover=0;s.recoverLast='';
+   toast('火花重新点亮了，恢复到 '+s.days+' 天');
+  }else toast('火花恢复中 '+s.recover+'/3，明天再聊一句');
+ }else{
+  const gap=s.last?spkDiff(s.last,today):999;
+  if(!s.last||gap>=4){s.days=1}
+  else s.days=(s.days||0)+1;
+  s.last=today;
+  if(s.days===52&&!s.couple)toast('火花满 52 天了，回主页看看');
+ }
+ spkSave();spkNorm(cid);spkRefresh();
+}
+/* ---- 火焰 SVG ---- */
+let spkUid=0;
+function spkFlameSVG(couple,out){
+ const id='spkF'+(++spkUid);
+ const stops=out?'<stop offset="0" stop-color="#c9c9ce"/><stop offset="1" stop-color="#9a9aa0"/>'
+  :couple?'<stop offset="0" stop-color="#ffb3c9"/><stop offset=".55" stop-color="#ff7fa5"/><stop offset="1" stop-color="#ff5c8a"/>'
+  :'<stop offset="0" stop-color="#ffd23e"/><stop offset=".45" stop-color="#ff8a1e"/><stop offset="1" stop-color="#ff4d1a"/>';
+ return '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="1" x2="0" y2="0">'+stops+'</linearGradient></defs><path fill="url(#'+id+')" d="M12 1.6c.7 3.4-.6 5.2-2.2 7C8.1 10.5 6.6 12.3 6.6 15a5.6 5.6 0 0 0 11.2 0c0-1.9-.8-3.4-1.9-4.9-.4 1-1.1 1.8-2 2.3.5-3.4-.3-7.4-1.9-10.8z"/></svg>';
+}
+function spkHeadHTML(cid){
+ const cfg=spkCfg();if(!cfg.on||!cid)return '';
+ const s=spkNorm(cid),st=spkStatus(cid);
+ if(st==='none')return '';
+ const cls='spark-head'+(s.couple&&!s.out?' couple':'')+(st==='pending'?' dim':'')+(st==='out'||st==='recovering'?' out':'');
+ let inner=spkFlameSVG(s.couple,s.out);
+ if(st==='out')inner+='<span class="sp-state">熄灭了</span>';
+ else if(st==='recovering')inner+='<span class="sp-state">恢复中 '+s.recover+'/3</span>';
+ else if(cfg.showDays)inner+='<span class="sp-days">'+s.days+'</span>';
+ return '<span class="'+cls+'" title="续火花">'+inner+'</span>';
+}
+function spkPaintHeads(){
+ try{
+  const cfg=spkCfg();
+  const wx=$('wxSparkHead');if(wx)wx.innerHTML=(cfg.wechat&&WX_CHAR)?spkHeadHTML(WX_CHAR):'';
+  const cx=$('cxSparkHead');if(cx)cx.innerHTML=(cfg.chuanxun&&CX_CHAR)?spkHeadHTML(CX_CHAR):'';
+ }catch(e){}
+}
+/* ---- 高清素材（仓库 assets/*.webp.b64，读不到时用 CSS 卡兜底） ---- */
+const spkImgCache={};
+function spkAsset(file){
+ if(spkImgCache[file])return spkImgCache[file];
+ spkImgCache[file]=fetch((location.origin+location.pathname.replace(/[^/]*$/,''))+'assets/'+file+'.b64')
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.text()})
+  .then(t=>{const bin=atob(String(t).replace(/\s+/g,'')),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:'image/webp'}))})
+  .catch(()=>null);
+ return spkImgCache[file];
+}
+function spkSetImg(el,file){if(!el)return;spkAsset(file).then(u=>{if(u)el.src=u;else el.style.display='none'})}
+/* ---- 桌面小组件 ---- */
+function spkWidgetCid(c){
+ if(c&&c.cid&&charById(c.cid))return c.cid;
+ const p=typeof petChar==='function'?petChar():null;
+ return p?p.id:(firstChar()||{}).id||null;
+}
+window.__sparkWgBuild=function(d,c){
+ const cfg=spkCfg();
+ d.onclick=()=>{if(typeof editing!=='undefined'&&editing)return;setScreen('sparkSpaceScreen')};
+ if(!cfg.on||!cfg.widget){d.style.display='none';return}
+ const cid=spkWidgetCid(c);
+ if(!cid){d.innerHTML='<div class="spk-top">我们的火花</div><div class="spk-mid"><div class="spk-num" style="position:static;color:#8a8a92;text-shadow:none;font-size:12px">先添加一位梦角</div></div>';return}
+ const s=spkNorm(cid),st=spkStatus(cid);
+ d.classList.toggle('spk-lit',st==='lit');
+ d.classList.toggle('spk-pending',st==='pending');
+ d.classList.toggle('spk-out',st==='out'||st==='recovering');
+ const days=st==='out'||st==='recovering'?(s.saved||0):s.days;
+ const heartId='spkH'+(++spkUid);
+ const heartStops=(s.couple&&!s.out)
+  ?'<stop offset="0" stop-color="#ffd9e6" stop-opacity=".95"/><stop offset=".55" stop-color="#ffb3c9" stop-opacity=".85"/><stop offset="1" stop-color="#ff8fb2" stop-opacity=".9"/>'
+  :'<stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".55" stop-color="#f2eef4" stop-opacity=".55"/><stop offset="1" stop-color="#e3dde8" stop-opacity=".7"/>';
+ let cap;
+ if(st==='out')cap=spkFlameSVG(0,1)+'<span>火花熄灭了</span><span class="spk-sep">|</span><span>连聊 3 天恢复 ♡</span>';
+ else if(st==='recovering')cap=spkFlameSVG(0,1)+'<span>恢复中 '+s.recover+'/3</span><span class="spk-sep">|</span><span>明天再聊一句 ♡</span>';
+ else if(st==='pending')cap=spkFlameSVG(s.couple,0)+'<span>连续陪伴 '+days+' 天</span><span class="spk-sep">|</span><span>'+(cfg.pending?'今天还没续上火花 ♡':'继续加油 ♡')+'</span>';
+ else if(st==='none')cap=spkFlameSVG(0,0)+'<span>今天聊一句</span><span class="spk-sep">|</span><span>点亮火花 ♡</span>';
+ else cap=spkFlameSVG(s.couple,0)+'<span>连续陪伴 '+days+' 天</span><span class="spk-sep">|</span><span>继续加油 ♡</span>';
+ d.innerHTML=
+  '<div class="spk-top"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="9" cy="14" r="5.2"/><circle cx="15.5" cy="10" r="5.2"/></svg>我们的火花<span class="spk-line"></span><span>✦</span></div>'
+  +'<div class="spk-mid">'
+  +'<svg class="spk-ring" viewBox="0 0 200 70" fill="none"><ellipse cx="100" cy="35" rx="96" ry="27" stroke="rgba(255,255,255,.9)" stroke-width="1.6"/></svg>'
+  +'<span class="spk-star" style="left:6%;top:16%;font-size:15px">✦</span><span class="spk-star" style="right:8%;top:8%;font-size:11px">✦</span><span class="spk-star" style="right:14%;bottom:20%;font-size:13px">✦</span>'
+  +'<svg class="spk-heart" viewBox="0 0 24 24"><defs><linearGradient id="'+heartId+'" x1="0" y1="0" x2="1" y2="1">'+heartStops+'</linearGradient></defs><path fill="url(#'+heartId+')" stroke="rgba(255,255,255,.95)" stroke-width=".7" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
+  +'<div class="spk-num"><b>'+days+'</b><span>✦ 天 ✦</span></div>'
+  +'</div>'
+  +'<div class="spk-cap">'+cap+'</div>'
+  +'<svg class="spk-cat" viewBox="0 0 60 34"><path d="M8 32V18l-2-9 9 5a22 22 0 0 1 14 0l9-5-2 9v14z" fill="#fff" stroke="#b9a8b2" stroke-width="1.6"/><circle cx="18" cy="21" r="1.8" fill="#6d5a64"/><circle cx="30" cy="21" r="1.8" fill="#6d5a64"/><path d="M23 25.5q1.5 1.4 3 0" stroke="#6d5a64" fill="none" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="12" cy="32" rx="5" ry="2.6" fill="#fff" stroke="#b9a8b2"/><ellipse cx="36" cy="32" rx="5" ry="2.6" fill="#fff" stroke="#b9a8b2"/></svg>'
+  +'<svg class="spk-planet" viewBox="0 0 40 30"><circle cx="20" cy="15" r="8" fill="none" stroke="#fff" stroke-width="1.8"/><ellipse cx="20" cy="15" rx="18" ry="5.5" fill="none" stroke="#fff" stroke-width="1.5" transform="rotate(-14 20 15)"/></svg>';
+};
+/* ---- 情侣空间 ---- */
+function spkSelId(){
+ const l=loadCharacters();if(!l.length)return null;
+ if(store.sel&&l.some(c=>c.id===store.sel))return store.sel;
+ return l[0].id;
+}
+function spkNextMile(days){return SPK_MILES.find(m=>days<m)||null}
+function spkRenderSpace(){
+ const body=$('spkBody'),chips=$('spkChars');if(!body||!chips)return;
+ const l=loadCharacters(),cid=spkSelId();
+ chips.innerHTML='';
+ l.forEach(c=>{
+  const b=mel('button','spk-chip'+(c.id===cid?' on':''));b.type='button';
+  const im=mel('img');im.src=cAvatar(c);im.alt='';b.append(im,document.createTextNode(cName(c)));
+  b.onclick=()=>{store.sel=c.id;spkSave();spkRenderSpace()};
+  chips.append(b);
+ });
+ if(!cid){body.innerHTML='<div class="spk-card"><h3>还没有梦角</h3><div class="spk-row">先去设置里添加一位梦角，再来续火花。</div></div>';return}
+ const ch=charById(cid),s=spkNorm(cid),st=spkStatus(cid);
+ const days=st==='out'||st==='recovering'?(s.saved||0):s.days;
+ $('spkSub').textContent='陪伴第 '+days+' 天 · '+(s.couple?'专属粉色火花':'续满 52 天解锁情侣火花');
+ const myName=(ls('l_name_user')||'').trim()||'我';
+ const next=spkNextMile(s.days);
+ const prevMile=[52,...SPK_MILES].filter(m=>s.days>=m).pop()||0;
+ const prog=next?Math.min(100,Math.round((s.days-prevMile)/Math.max(1,next-prevMile)*100)):100;
+ const estDate=next?spkDayKey(new Date(Date.now()+(next-s.days)*86400000)):'';
+ const taskTxt=st==='lit'?'今日打卡：已完成 · 连续陪伴 +1 天'
+  :st==='pending'?'今日打卡：还没续 · 和他聊一句就续上'+(spkMissed(cid)?'（已漏 '+spkMissed(cid)+' 天，漏满 3 天会熄灭）':'')
+  :st==='recovering'?'火花恢复中 '+s.recover+'/3 · 连续聊满 3 天恢复 '+s.saved+' 天'
+  :st==='out'?'火花熄灭了 · 从今天开始连聊 3 天，恢复 '+s.saved+' 天'
+  :'今天和他聊一句，点亮第一天火花';
+ body.innerHTML='';
+ const pair=mel('div','spk-pair');
+ const who=(av,name)=>{const w=mel('div','spk-who');const im=mel('img');im.src=av;im.alt=name;w.append(im,mel('span','',name));return w};
+ const bh=mel('div','spk-bigheart');
+ const bhImg=mel('img');bhImg.alt='玻璃爱心';spkSetImg(bhImg,'spark-heart.webp');
+ const bhNum=mel('div','spk-bh-num');bhNum.innerHTML='<b>'+days+'</b><span>✦ 天 ✦</span>';
+ bh.append(bhImg,bhNum);
+ pair.append(who(cAvatar(ch),cName(ch)),bh,who(meAv(),myName));
+ body.append(pair);
+ body.append(mel('div','spk-status',s.couple?'浪漫粉色火花 · 已达成 ♡':(s.days>=52?'他邀请你成为情侣火花，回主页拆信封':'连续陪伴 '+s.days+' 天，满 52 天解锁粉色火花')));
+ const card1=mel('div','spk-card');
+ card1.innerHTML='<h3>♡ 里程碑进度</h3>'
+  +(next?'<div class="spk-row"><span>下一个里程碑：'+next+' 天「'+(SPK_MILE_NAME[next]||'情侣火花')+'」</span><b>剩余 '+(next-s.days)+' 天</b></div><div class="spk-bar"><i style="width:'+prog+'%"></i></div>'
+        :'<div class="spk-row"><span>365 天「满满一整年」已达成</span><b>'+s.days+' 天</b></div>');
+ body.append(card1);
+ const card2=mel('div','spk-card');
+ let rows='<h3>♡ 纪念日</h3>';
+ rows+='<div class="spk-row"><span>52 天 · 情侣火花</span><b>'+(s.couple?('已达成'+(s.coupleAt?' · '+s.coupleAt:'')):'还差 '+Math.max(0,52-s.days)+' 天')+'</b></div>';
+ SPK_MILES.forEach(m=>{
+  rows+='<div class="spk-row"><span>'+m+' 天 · '+SPK_MILE_NAME[m]+'</span><b>'+(s.days>=m?'已达成':'还差 '+(m-s.days)+' 天')+'</b></div>';
+ });
+ if(next)rows+='<div class="spk-row"><span>距离 '+next+' 天纪念还有</span><b>'+(next-s.days)+' 天 · 约 '+estDate+'</b></div>';
+ card2.innerHTML=rows;body.append(card2);
+ const card3=mel('div','spk-card');
+ card3.innerHTML='<h3>♡ 火花任务</h3><div class="spk-row"><span>'+taskTxt+'</span></div>'
+  +'<div class="spk-row"><span>已发送心意</span><b>'+(s.hearts||0)+' 次</b></div>'
+  +'<div class="spk-row"><span>已送小惊喜</span><b>'+(s.gifts||0)+' 次</b></div>';
+ body.append(card3);
+ const card4=mel('div','spk-card');card4.style.position='relative';
+ card4.innerHTML='<h3>♡ 心动互动</h3>';
+ const acts=mel('div','spk-actions');
+ const bHeart=mel('button','spk-act','发送心意 ♡');bHeart.type='button';
+ const bGift=mel('button','spk-act alt','送小惊喜');bGift.type='button';
+ bHeart.onclick=()=>{
+  s.hearts=(s.hearts||0)+1;spkSave();
+  for(let i=0;i<7;i++){
+   const f=mel('span','spk-fly','♡');
+   f.style.left=(38+Math.random()*24)+'%';f.style.bottom='54px';f.style.animationDelay=(i*0.09)+'s';
+   card4.append(f);setTimeout(()=>f.remove(),1900);
+  }
+  try{addMsg({m:1,t:'♡'},{charId:cid})}catch(e){}
+  toast('心意已发送给 '+cName(ch));
+  setTimeout(spkRenderSpace,650);
+ };
+ bGift.onclick=()=>spkGift(cid);
+ acts.append(bHeart,bGift);card4.append(acts);
+ card4.append(mel('div','spk-quote','发送心意：发一个爱心符号给他 · 送小惊喜：随机弹一个红包给他'));
+ body.append(card4);
+ body.append(mel('div','spk-quote','「陪伴是最长情的告白，今天也是爱你的第 '+days+' 天 ✦」'));
+}
+function spkGift(cid){
+ const ch=charById(cid),s=spkSt(cid);
+ const amt=(Math.floor(Math.random()*5100)+52)/100;
+ spkOverlay(html=>{
+  html.innerHTML='<div class="spk-packet"><div style="font-size:30px">🧧</div><div>给 '+cName(ch)+' 的小惊喜</div><div class="spk-amt">¥'+amt.toFixed(2)+'</div><div>随机红包 · 陪伴是最长情的告白</div><button class="spk-mainbtn" id="spkGiftSend" type="button">送给他</button><div><button class="spk-later" id="spkGiftLater" type="button" style="color:#ffd9a8">先不送</button></div></div>';
+  html.querySelector('#spkGiftSend').onclick=()=>{
+   s.gifts=(s.gifts||0)+1;spkSave();
+   try{addMsg({m:1,t:'🧧 小惊喜红包 ¥'+amt.toFixed(2)+'，陪伴是最长情的告白'},{charId:cid})}catch(e){}
+   spkCloseOverlay();toast('小惊喜已送给 '+cName(ch));spkRenderSpace();
+  };
+  html.querySelector('#spkGiftLater').onclick=spkCloseOverlay;
+ });
+}
+/* ---- 主页信封流程 ---- */
+let spkOverlayBusy=false;
+function spkOverlay(build){
+ spkCloseOverlay();
+ const ov=mel('div');ov.id='sparkOverlay';
+ const sheet=mel('div','spk-sheet');ov.append(sheet);document.body.append(ov);
+ build(sheet);
+ spkOverlayBusy=true;
+}
+function spkCloseOverlay(){const ov=$('sparkOverlay');if(ov)ov.remove();spkOverlayBusy=false}
+function spkCanPop(){
+ if(spkOverlayBusy)return false;
+ if(!window.__appReady||document.visibilityState==='hidden')return false;
+ const home=$('homeScreen');if(!home||!home.classList.contains('active'))return false;
+ const lock=$('lockScreen');if(lock&&!lock.classList.contains('hidden'))return false;
+ const gate=$('syGate');if(gate&&!gate.classList.contains('sy-gate-hide')&&gate.style.display!=='none')return false;
+ if(window.__xzSplashPending)return false;
+ const sp=$('sySplash');if(sp&&sp.style.display!=='none')return false;
+ if(document.querySelector('.nb-overlay')||$('syXmas'))return false;
+ const modal=$('modal');if(modal&&!modal.classList.contains('hidden'))return false;
+ return true;
+}
+function spkEnvelope(cid,kind,mile){
+ const ch=charById(cid);
+ spkOverlay(sheet=>{
+  sheet.innerHTML='<div class="spk-imgwrap"><img alt="未拆封的粉色信封，有一封专属火花心意待拆开"><button class="spk-imgbtn" type="button" aria-label="拆开信封"></button></div>'
+   +'<div class="spk-card2" style="display:none"><div class="spk-en">COUPLE SPARK</div><h2>有一封专属火花心意待拆开 ✦</h2><p class="spk-body">'+cName(ch)+' 给你留了一封信</p><button class="spk-mainbtn" type="button">拆开信封</button></div>';
+  const img=sheet.querySelector('img'),fallback=sheet.querySelector('.spk-card2');
+  spkAsset('spark-envelope.webp').then(u=>{if(u)img.src=u;else{sheet.querySelector('.spk-imgwrap').style.display='none';fallback.style.display='block'}});
+  const open=()=>{if(kind==='invite')spkInviteCard(cid);else spkMileCard(cid,mile)};
+  sheet.querySelector('.spk-imgbtn').onclick=open;
+  fallback.querySelector('.spk-mainbtn').onclick=open;
+ });
+}
+function spkInviteCard(cid){
+ const ch=charById(cid),s=spkSt(cid);
+ spkOverlay(sheet=>{
+  sheet.innerHTML='<div class="spk-card2"><div style="font-size:26px">♡♡</div><h2>情侣火花邀请函</h2><div class="spk-en">COUPLE SPARK INVITATION</div>'
+   +'<img class="spk-heartimg" alt="粉色玻璃爱心">'
+   +'<div class="spk-daysbig"><b>'+s.days+'</b> ✦ 天 ✦</div>'
+   +'<p class="spk-body">解锁情侣专属粉色火花\n连续陪伴 '+s.days+' 天\n火花已由红黄蜕变为专属浪漫粉色\n'+cName(ch)+' 诚挚邀请你，成为他的情侣火花</p>'
+   +'<div class="spk-feats"><span>✦ 粉色专属火花</span><span>♡ 情侣专属标志</span><span>✦ 纪念日里程碑</span></div>'
+   +'<button class="spk-mainbtn" id="spkAccept" type="button">接受邀请 ✦</button>'
+   +'<div><button class="spk-later" id="spkLater" type="button">稍后再说</button></div></div>';
+  spkSetImg(sheet.querySelector('.spk-heartimg'),'spark-heart.webp');
+  sheet.querySelector('#spkAccept').onclick=()=>{
+   s.couple=1;s.coupleAt=spkDayKey();s.invitePend=0;spkSave();spkNorm(cid);spkRefresh();
+   spkAcceptedCard(cid);
+  };
+  sheet.querySelector('#spkLater').onclick=()=>{spkCloseOverlay();toast('邀请函还在主页，满 52 天的火花等你拆开')};
+ });
+}
+function spkAcceptedCard(cid){
+ spkOverlay(sheet=>{
+  sheet.innerHTML='<div class="spk-imgwrap"><img alt="情侣火花已达成，我们是情侣火花啦"><button class="spk-imgbtn2" type="button" aria-label="进入情侣火花空间"></button></div>'
+   +'<div class="spk-card2" style="display:none"><div style="font-size:26px">💗</div><h2>情侣火花已达成</h2><div class="spk-en">COUPLE SPARK UNLOCKED</div><img class="spk-heartimg" alt="粉色玻璃爱心"><p class="spk-body">我们是情侣火花啦\n第 52 天，专属粉色火花已点亮\n从今天起，火花将以浪漫粉色陪伴彼此</p><button class="spk-mainbtn" type="button">进入情侣火花空间 ✦</button></div>';
+  const img=sheet.querySelector('img'),fallback=sheet.querySelector('.spk-card2');
+  spkAsset('spark-accepted.webp').then(u=>{if(u)img.src=u;else{sheet.querySelector('.spk-imgwrap').style.display='none';fallback.style.display='block';spkSetImg(fallback.querySelector('.spk-heartimg'),'spark-heart.webp')}});
+  const go=()=>{spkCloseOverlay();store.sel=cid;spkSave();setScreen('sparkSpaceScreen')};
+  sheet.querySelector('.spk-imgbtn2').onclick=go;
+  fallback.querySelector('.spk-mainbtn').onclick=go;
+ });
+}
+function spkMileCard(cid,mile){
+ const ch=charById(cid),s=spkSt(cid);
+ spkOverlay(sheet=>{
+  sheet.innerHTML='<div class="spk-card2"><div class="spk-en">COUPLE SPARK MILESTONE</div><h2>情侣火花里程碑 · '+mile+'天</h2>'
+   +'<img class="spk-heartimg" alt="粉色玻璃爱心">'
+   +'<div class="spk-daysbig"><b>'+mile+'</b> ✦ 天 ✦</div>'
+   +'<p class="spk-body">'+SPK_MILE_NAME[mile]+'\n'+SPK_MILE_EN[mile]+'\n和 '+cName(ch)+' 连续陪伴 '+s.days+' 天\n愿我们的温暖，续写每一个明天 ✦</p>'
+   +'<button class="spk-mainbtn" id="spkMileOk" type="button">珍藏此纪念 ✦</button></div>';
+  spkSetImg(sheet.querySelector('.spk-heartimg'),'spark-heart.webp');
+  sheet.querySelector('#spkMileOk').onclick=()=>{
+   s.miles[mile]=1;s.milePend=s.milePend.filter(m=>m!==mile);spkSave();
+   spkCloseOverlay();spkRefresh();setTimeout(spkCheckPop,600);
+  };
+ });
+}
+function spkOutCard(cid){
+ const ch=charById(cid),s=spkSt(cid);
+ spkOverlay(sheet=>{
+  sheet.innerHTML='<div class="spk-card2"><div style="font-size:30px;filter:grayscale(1)">🔥</div><h2>火花熄灭了</h2>'
+   +'<p class="spk-body">和 '+cName(ch)+' 的火花漏满 3 天，暂时熄灭了\n之前的 '+s.saved+' 天还留着\n从今天开始连续聊 3 天，就能恢复之前的火花天数</p>'
+   +'<button class="spk-mainbtn" id="spkOutOk" type="button">知道了</button></div>';
+  sheet.querySelector('#spkOutOk').onclick=()=>{s.outPend=0;spkSave();spkCloseOverlay()};
+ });
+}
+function spkCheckPop(){
+ try{
+  const cfg=spkCfg();if(!cfg.on||!spkCanPop())return;
+  for(const ch of loadCharacters()){
+   const s=spkNorm(ch.id);
+   if(cfg.invite&&s.invitePend&&!s.couple){spkEnvelope(ch.id,'invite');return}
+   if(cfg.milestone&&s.milePend.length){spkEnvelope(ch.id,'mile',s.milePend[0]);return}
+   if(cfg.extinguish&&s.outPend&&s.out){spkOutCard(ch.id);return}
+  }
+ }catch(e){}
+}
+/* ---- 设置 ---- */
+const SPK_SET_ROWS=[
+ ['on','续火花总开关','关掉之后所有地方的火花都不显示，天数记录还在，重新打开就回来。'],
+ ['chuanxun','传讯聊天页顶部','名字右边显示火焰跟天数。'],
+ ['wechat','微信聊天页顶部','名字右边显示火焰跟天数。'],
+ ['widget','桌面小组件','自己去桌面小组件里添加，不加就不占地方；关掉之后组件直接不显示。'],
+ ['showDays','名字旁显示天数','关掉之后聊天页名字旁只留火焰，不显示数字；熄灭、恢复中的状态文字照常显示。'],
+ ['invite','情侣火花邀请','满 52 天时主页弹信封，他邀请你。关掉之后不再弹出邀请，火花保持橙色；重新打开，邀请还会回来。'],
+ ['milestone','里程碑庆祝卡','满 99、100、200、365 天时主页先弹出未拆封信封，点「拆开信封」才展开庆祝卡。关掉之后不弹信封和卡，天数照常累计。'],
+ ['pending','待续 / 漏续提醒','今天还没续、或者漏了几天时，小组件胶囊会提醒你。关掉之后胶囊只写「继续加油」，火花变暗的样子还在。'],
+ ['extinguish','熄灭恢复提醒','漏满 3 天熄灭后，主页弹恢复卡，连续点亮三天恢复之前的火花。关掉之后不弹卡，照常聊天也能恢复。']
+];
+function spkRenderSettings(){
+ const box=$('sparkSetBox');if(!box)return;
+ const cfg=spkCfg();
+ box.innerHTML='';
+ const card=mel('div','settings-card');
+ card.append(mel('h3','','续火花'));
+ card.append(mel('p','','每天和他聊天一句，火花天数 +1。漏 1、2 天火花变暗但还在，漏满 3 天才熄灭；熄灭后连续聊 3 天，恢复之前的总天数。每位梦角的火花分开算，不会串。'));
+ SPK_SET_ROWS.forEach(([key,title,desc])=>{
+  const row=mel('div','spk-set-row');
+  const left=mel('div');
+  left.append(mel('div','spk-set-t',title),mel('div','spk-set-d',desc));
+  const sw=mel('button','spk-switch'+(cfg[key]?' on':''));sw.type='button';sw.setAttribute('aria-label',title);
+  sw.append(mel('i'));
+  if(key!=='on'&&!cfg.on)sw.disabled=true;
+  sw.onclick=()=>{
+   store.cfg[key]=cfg[key]?0:1;spkSave();
+   loadCharacters().forEach(c=>spkNorm(c.id));
+   if(key==='widget'&&!store.cfg.widget){try{wgSave('spark',{page:0},true)}catch(e){}}
+   spkRenderSettings();spkRefresh();
+   if(key==='on')toast(store.cfg.on?'续火花打开了':'续火花关掉了，火花都藏起来了，天数记录还在');
+   if(key==='widget')toast(store.cfg.widget?'去桌面小组件里把「续火花」添加回来':'小组件已从桌面移除，不留空位');
+  };
+  row.append(left,sw);card.append(row);
+ });
+ box.append(card);
+ const card2=mel('div','settings-card');card2.style.marginTop='12px';
+ card2.append(mel('h3','','每位梦角的火花'));
+ const l=loadCharacters();
+ if(!l.length)card2.append(mel('p','','还没有梦角。'));
+ l.forEach(ch=>{
+  const s=spkNorm(ch.id),st=spkStatus(ch.id);
+  const txt=st==='out'?'熄灭了 · 之前 '+s.saved+' 天，连聊 3 天恢复'
+   :st==='recovering'?'恢复中 '+s.recover+'/3 · 之前 '+s.saved+' 天'
+   :st==='none'?'还没点亮 · 今天聊一句开始'
+   :s.days+' 天'+(s.couple?' · 情侣火花 ♡':'')+(st==='lit'?' · 今天已续':' · 今天还没续');
+  const row=mel('div','spk-set-row');
+  const left=mel('div');left.append(mel('div','spk-set-t',cName(ch)),mel('div','spk-set-d',txt));
+  row.append(left);card2.append(row);
+ });
+ box.append(card2);
+}
+/* ---- 刷新 / 挂钩 ---- */
+function spkRefresh(){
+ spkPaintHeads();
+ try{if(typeof renderWgt==='function')renderWgt()}catch(e){}
+ try{if(activeScreen==='sparkSpaceScreen')spkRenderSpace()}catch(e){}
+}
+window.__spark={touch:spkTouch,state:cid=>({s:spkSt(cid),status:spkStatus(cid)}),cfg:spkCfg,checkPop:spkCheckPop,renderSpace:spkRenderSpace,renderSettings:spkRenderSettings};
+/* 聊天发出消息 = 续火花（只认用户发出的，非系统消息） */
+try{
+ const _addMsg=addMsg;
+ addMsg=function(x,opts){const r=_addMsg(x,opts);try{if(x&&x.m&&x.k!=='sys')spkTouch((opts&&opts.charId)||WX_CHAR||(firstChar()||{}).id)}catch(e){}return r};
+}catch(e){}
+try{
+ const _addCx=addCxMsg;
+ addCxMsg=function(m,text,extra){const r=_addCx(m,text,extra);try{if(m&&(!extra||extra.k!=='sys'))spkTouch((extra&&extra.charId)||CX_CHAR)}catch(e){}return r};
+}catch(e){}
+try{
+ const _addMoru=addMoruMsg;
+ addMoruMsg=function(m,text,extra){const r=_addMoru(m,text,extra);try{if(m&&(!extra||extra.k!=='sys'))spkTouch((extra&&extra.charId)||MORU_CHAR)}catch(e){}return r};
+}catch(e){}
+try{
+ const _addIm=addImMsg;
+ addImMsg=function(m,text,extra){const r=_addIm(m,text,extra);try{if(m&&(!extra||extra.k!=='sys'))spkTouch((extra&&extra.charId)||IM_CHAR||(firstChar()||{}).id)}catch(e){}return r};
+}catch(e){}
+/* 名字旁火焰：标题被正在输入等改写时也保持在名字右边 */
+try{
+ const paint=()=>spkPaintHeads();
+ ['chatTitle','cxName'].forEach(id=>{
+  const el=$(id);if(el&&window.MutationObserver)new MutationObserver(paint).observe(el,{childList:true,characterData:true,subtree:true});
+ });
+}catch(e){}
+RENDER.sparkSpaceScreen=spkRenderSpace;
+loadCharacters().forEach(c=>spkNorm(c.id));
+spkPaintHeads();
+try{if(typeof renderWgt==='function')renderWgt()}catch(e){}
+setInterval(()=>{spkPaintHeads();spkCheckPop()},4000);
+setTimeout(spkCheckPop,2500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefresh();setTimeout(spkCheckPop,800)}});
+})()}catch(__e){try{__rep(__e,99001)}catch(_){}}
+
+
+/*SY_MAIN_END_20261224-58*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -25604,7 +26189,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-57',SY_SW_VER=153;
+var SY_VERSION='20261224-58',SY_SW_VER=154;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -30654,7 +31239,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-57';
+ var WEB_VER='20261224-58';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
