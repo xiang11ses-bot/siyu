@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-47">
+<meta name="sy-version" content="20261224-48">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4713,7 +4713,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-47｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-48｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -24611,7 +24611,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-47*/
+/*SY_MAIN_END_20261224-48*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24682,7 +24682,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-47',SY_SW_VER=143;
+var SY_VERSION='20261224-48',SY_SW_VER=144;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -29732,7 +29732,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-47';
+ var WEB_VER='20261224-48';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
@@ -30059,5 +30059,172 @@ html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
 #sec-widgets .wgwall{width:100%;max-width:100%;box-sizing:border-box;overflow-x:hidden;overflow-x:clip;touch-action:pan-y;overscroll-behavior-x:none;grid-template-columns:repeat(2,minmax(0,1fr))}
 #sec-widgets .wgwall-tile,#sec-widgets .wgwall-prev,#sec-widgets .wgdetail-prev{max-width:100%;box-sizing:border-box;overflow:hidden;contain:layout paint}
 </style>
+
+<!-- ===== 私屿 · 圣诞弹窗（只在 2026-12-24 当天，进站后弹；旧开屏 sySplash 不动）=====
+     视觉独立模块：换样子只改 #sy-xmas-style 与下面 cardHTML，触发/日期门逻辑不用动。 -->
+<style id="sy-xmas-style">
+#syXmas{position:fixed;inset:0;z-index:9985;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(90% 60% at 82% 8%,rgba(240,220,170,.22),rgba(240,220,170,0) 42%),radial-gradient(120% 90% at 50% 110%,rgba(122,92,140,.28),rgba(122,92,140,0) 55%),linear-gradient(180deg,rgba(43,38,62,.72),rgba(26,24,42,.82));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .38s ease;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;-webkit-tap-highlight-color:transparent}
+#syXmas.sy-xmas-on{opacity:1}
+#syXmas.sy-xmas-off{opacity:0;pointer-events:none!important}
+#syXmas .sy-xmas-moon{position:absolute;top:34px;right:30px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffbe9,#f3dfae 62%,#e3c98d);box-shadow:0 0 34px 10px rgba(243,223,174,.42);pointer-events:none}
+#syXmas .sy-xmas-lights{position:absolute;top:0;left:0;width:100%;height:96px;pointer-events:none}
+#syXmas .sy-xmas-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#syXmas .sy-xmas-flake{position:absolute;top:-4vh;border-radius:50%;background:#fff;opacity:0;will-change:transform,opacity;animation:syXmasFall linear infinite}
+@keyframes syXmasFall{0%{transform:translate3d(0,-4vh,0);opacity:0}10%{opacity:var(--o,.8)}88%{opacity:var(--o,.8)}100%{transform:translate3d(var(--sway,10px),108vh,0);opacity:0}}
+#syXmas .sy-xmas-card{position:relative;width:min(100%,336px);box-sizing:border-box;background:linear-gradient(180deg,#fffdf7,#fbf3e2);border:1px solid rgba(190,158,92,.8);border-radius:28px;padding:34px 26px 22px;text-align:center;color:#2b2f2c;box-shadow:0 26px 64px rgba(8,8,20,.5),inset 0 1px 0 #fff;transform:translateY(14px) scale(.97);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.25,1),opacity .38s ease}
+#syXmas.sy-xmas-on .sy-xmas-card{transform:translateY(0) scale(1);opacity:1}
+#syXmas .sy-xmas-card:before{content:"";position:absolute;inset:7px;border:1px solid rgba(190,158,92,.42);border-radius:22px;pointer-events:none}
+#syXmas .sy-xmas-bow{position:absolute;top:-17px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 4px 8px rgba(110,26,42,.35))}
+#syXmas .sy-xmas-top{font-size:10px;letter-spacing:.46em;text-indent:.46em;color:#a8894f;font-weight:700}
+#syXmas .sy-xmas-scene{display:block;margin:10px auto 2px;max-width:100%}
+#syXmas .sy-xmas-title{margin-top:6px;font-size:25px;font-weight:700;letter-spacing:.22em;text-indent:.22em;color:#24382e}
+#syXmas .sy-xmas-title .sy-xmas-red{color:#8e2438}
+#syXmas .sy-xmas-body{margin-top:11px;font-size:14px;line-height:1.75;color:#54504a}
+#syXmas .sy-xmas-slogan{margin-top:7px;font-size:11px;letter-spacing:.18em;text-indent:.18em;color:#a39a8b}
+#syXmas .sy-xmas-btn{margin-top:19px;width:100%;border:1px solid rgba(201,164,92,.95);border-radius:999px;padding:13px 10px;background:linear-gradient(180deg,#2e4036,#1d2b23);color:#ecd9a4;font-size:14px;font-weight:700;letter-spacing:.34em;text-indent:.34em;cursor:pointer;box-shadow:0 12px 26px rgba(29,43,35,.32)}
+#syXmas .sy-xmas-btn:active{transform:scale(.98)}
+#syXmas .sy-xmas-foot{margin-top:12px;font-size:10px;letter-spacing:.3em;text-indent:.3em;color:#b8ab90}
+@media (max-height:660px){#syXmas .sy-xmas-card{padding:28px 22px 18px}#syXmas .sy-xmas-scene{width:210px;height:auto}#syXmas .sy-xmas-title{font-size:22px}}
+</style>
+<script id="sy-xmas-script">
+(function(){
+'use strict';
+var shown=false,closed=false,readySince=0,timer=null;
+function isXmasDay(d){d=d||new Date();return d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===24}
+function el(id){return document.getElementById(id)}
+function visibleGate(){
+  var g=el('syGate');
+  return !!(g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none');
+}
+function splashOpen(){
+  if(window.__xzSplashPending)return true;
+  var sp=el('sySplash');
+  return !!(sp&&sp.style.display!=='none');
+}
+function lockOpen(){
+  var l=el('lockScreen');
+  return !!(l&&!l.classList.contains('hidden'));
+}
+function announceOpen(){return !!document.querySelector('.nb-overlay')}
+function homeActive(){
+  var h=el('homeScreen');
+  return !!(h&&h.classList.contains('active'));
+}
+function canShow(){
+  return isXmasDay()&&!shown&&!closed&&!!window.__appReady&&homeActive()&&
+    !splashOpen()&&!visibleGate()&&!lockOpen()&&!announceOpen()&&
+    document.visibilityState!=='hidden';
+}
+function close(){
+  closed=true;
+  var ov=el('syXmas');
+  if(!ov)return;
+  ov.classList.add('sy-xmas-off');
+  ov.classList.remove('sy-xmas-on');
+  ov.style.pointerEvents='none';
+  setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov)},420);
+}
+function cardHTML(){
+  var lights='<svg class="sy-xmas-lights" viewBox="0 0 390 96" preserveAspectRatio="xMidYMin slice" aria-hidden="true">'+
+    '<path d="M-10 6 Q65 52 140 18 T290 14 T400 30" fill="none" stroke="rgba(20,18,34,.65)" stroke-width="1.6"/>'+
+    '<path d="M-10 34 Q90 74 195 40 T400 52" fill="none" stroke="rgba(20,18,34,.5)" stroke-width="1.4"/>';
+  var cols=['#f2c14e','#e4574d','#f2a7bb','#8fb7e8','#f6e3a1','#e4574d','#f2c14e','#f2a7bb','#8fb7e8','#f2c14e','#e4574d','#f6e3a1'];
+  var pts=[[18,16],[52,30],[88,34],[122,26],[156,17],[192,15],[228,17],[262,15],[298,18],[332,25],[364,32],[388,34]];
+  for(var i=0;i<pts.length;i++){
+    lights+='<circle cx="'+pts[i][0]+'" cy="'+(pts[i][1]+9)+'" r="8" fill="'+cols[i]+'" opacity=".28"/>'+
+            '<circle cx="'+pts[i][0]+'" cy="'+(pts[i][1]+9)+'" r="3.6" fill="'+cols[i]+'"/>'+
+            '<rect x="'+(pts[i][0]-1.4)+'" y="'+pts[i][1]+'" width="2.8" height="6" rx="1" fill="#2a2738"/>';
+  }
+  lights+='</svg>';
+  return '<div class="sy-xmas-moon" aria-hidden="true"></div>'+lights+
+  '<div class="sy-xmas-snow" aria-hidden="true"></div>'+
+  '<div class="sy-xmas-card" role="dialog" aria-modal="true" aria-label="圣诞快乐">'+
+    '<svg class="sy-xmas-bow" width="74" height="38" viewBox="0 0 74 38" aria-hidden="true">'+
+      '<path d="M37 19 C22 4 6 4 5 15 C4 26 20 30 37 19 Z" fill="#8e2438"/>'+
+      '<path d="M37 19 C52 4 68 4 69 15 C70 26 54 30 37 19 Z" fill="#a52c42"/>'+
+      '<path d="M33 23 L27 36 L35 32 L39 37 L41 23 Z" fill="#7c1d30"/>'+
+      '<circle cx="37" cy="19" r="6" fill="#6e1a2c"/><circle cx="37" cy="19" r="2.6" fill="#c9a45c"/>'+
+    '</svg>'+
+    '<div class="sy-xmas-top">MERRY CHRISTMAS</div>'+
+    '<svg class="sy-xmas-scene" width="252" height="196" viewBox="0 0 252 196" aria-hidden="true">'+
+      '<defs>'+
+        '<linearGradient id="syXmasTree" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6b4f"/><stop offset=".55" stop-color="#2c4f3a"/><stop offset="1" stop-color="#1e3a2a"/></linearGradient>'+
+        '<radialGradient id="syXmasGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>'+
+      '</defs>'+
+      '<ellipse cx="126" cy="178" rx="112" ry="15" fill="#ffffff"/>'+
+      '<ellipse cx="126" cy="174" rx="92" ry="12" fill="#f4f8fb"/>'+
+      '<circle cx="126" cy="22" r="24" fill="url(#syXmasGlow)"/>'+
+      '<path d="M126 8l3.4 8.4 9 .7-6.9 5.9 2.1 8.8-7.6-4.7-7.6 4.7 2.1-8.8-6.9-5.9 9-.7z" fill="#e9bd55" stroke="#c99b35" stroke-width="1"/>'+
+      '<path d="M126 34 L152 72 H100 Z" fill="url(#syXmasTree)"/>'+
+      '<path d="M126 56 L164 104 H88 Z" fill="url(#syXmasTree)"/>'+
+      '<path d="M126 82 L178 142 H74 Z" fill="url(#syXmasTree)"/>'+
+      '<path d="M104 66 Q126 76 148 66 M94 96 Q126 108 158 96 M84 128 Q126 142 168 128" fill="none" stroke="#d9b45f" stroke-width="2.2" stroke-linecap="round"/>'+
+      '<circle cx="118" cy="60" r="4.4" fill="#d94f4f"/><circle cx="138" cy="70" r="4" fill="#f2c14e"/>'+
+      '<circle cx="108" cy="90" r="4.6" fill="#8fb7e8"/><circle cx="146" cy="94" r="4.6" fill="#f2a7bb"/>'+
+      '<circle cx="126" cy="112" r="5" fill="#f2c14e"/><circle cx="98" cy="122" r="4.6" fill="#d94f4f"/>'+
+      '<circle cx="156" cy="124" r="4.6" fill="#8fb7e8"/><circle cx="116" cy="136" r="4.2" fill="#f2a7bb"/>'+
+      '<circle cx="142" cy="140" r="4" fill="#d94f4f"/>'+
+      '<rect x="119" y="142" width="14" height="18" rx="2" fill="#7a5636"/>'+
+      '<g><rect x="26" y="146" width="46" height="34" rx="4" fill="#8e2438"/><rect x="22" y="138" width="54" height="12" rx="4" fill="#a52c42"/>'+
+      '<rect x="45" y="138" width="8" height="42" fill="#e9bd55"/><path d="M49 138 C38 126 28 132 34 140 C38 145 46 142 49 138 C52 142 60 145 64 140 C70 132 60 126 49 138Z" fill="#e9bd55"/></g>'+
+      '<g><rect x="176" y="152" width="38" height="28" rx="4" fill="#2c4f3a"/><rect x="173" y="145" width="44" height="10" rx="4" fill="#3d6b4f"/>'+
+      '<rect x="191" y="145" width="7" height="35" fill="#e9bd55"/></g>'+
+      '<g><circle cx="224" cy="164" r="15" fill="#fff" stroke="#e3ebf2"/><circle cx="224" cy="140" r="10.5" fill="#fff" stroke="#e3ebf2"/>'+
+      '<rect x="214" y="120" width="20" height="12" rx="2" fill="#26262e"/><rect x="210" y="130" width="28" height="4" rx="2" fill="#26262e"/>'+
+      '<circle cx="220" cy="139" r="1.5" fill="#26262e"/><circle cx="228" cy="139" r="1.5" fill="#26262e"/>'+
+      '<path d="M224 142l7 2-7 2z" fill="#e8862e"/>'+
+      '<path d="M213 149 Q224 154 235 149 L235 155 Q224 160 213 155Z" fill="#c93b4a"/><rect x="229" y="153" width="6" height="13" rx="2" fill="#c93b4a"/>'+
+      '<circle cx="224" cy="164" r="1.8" fill="#26262e"/><circle cx="224" cy="171" r="1.8" fill="#26262e"/></g>'+
+    '</svg>'+
+    '<div class="sy-xmas-title">圣诞<span class="sy-xmas-red">快乐</span></div>'+
+    '<div class="sy-xmas-body">私屿陪你过圣诞，今天也要和他在一起。</div>'+
+    '<div class="sy-xmas-slogan">一座只属于你的岛屿。</div>'+
+    '<button type="button" class="sy-xmas-btn" id="syXmasBtn">收下祝福</button>'+
+    '<div class="sy-xmas-foot">只在今天出现</div>'+
+  '</div>';
+}
+function show(){
+  if(shown||closed||el('syXmas'))return;
+  shown=true;
+  var ov=document.createElement('div');
+  ov.id='syXmas';
+  ov.innerHTML=cardHTML();
+  document.body.appendChild(ov);
+  var snow=ov.querySelector('.sy-xmas-snow');
+  if(snow){
+    for(var i=0;i<42;i++){
+      var f=document.createElement('span');
+      f.className='sy-xmas-flake';
+      var size=(i%5===0)?4:((i%3===0)?3:2);
+      f.style.left=((i*37)%100)+'%';
+      f.style.width=size+'px';f.style.height=size+'px';
+      f.style.setProperty('--o',String(.35+((i*13)%50)/100));
+      f.style.setProperty('--sway',(((i*29)%41)-20)+'px');
+      f.style.animationDuration=(6+((i*17)%70)/10)+'s';
+      f.style.animationDelay=(-((i*23)%80)/10)+'s';
+      snow.appendChild(f);
+    }
+  }
+  var btn=el('syXmasBtn');
+  if(btn)btn.addEventListener('click',function(e){e.stopPropagation();close()});
+  ov.addEventListener('click',function(e){if(!(e.target&&e.target.closest&&e.target.closest('.sy-xmas-card')))close()});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('sy-xmas-on')})});
+}
+function tick(){
+  if(shown||closed){if(timer)clearInterval(timer);return}
+  if(!isXmasDay()){if(timer)clearInterval(timer);return}
+  if(canShow()){
+    if(!readySince)readySince=Date.now();
+    if(Date.now()-readySince>=650){show();if(timer)clearInterval(timer)}
+  }else readySince=0;
+}
+window.__syXmas={isXmasDay:isXmasDay,canShow:canShow,show:show,close:close,
+  state:function(){return{shown:shown,closed:closed}}};
+if(isXmasDay()){
+  timer=setInterval(tick,400);
+  tick();
+}
+})();
+</script>
 </body>
 </html>
