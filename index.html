@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-54">
+<meta name="sy-version" content="20261224-55">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4951,7 +4951,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-54｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-55｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -7805,11 +7805,55 @@ toast(`批量导入完成，已加入${pool.label}，新增 ${r.added} 张`+(r.u
 };
 }catch(__e){__rep(__e,762)}
 function dl(name,text,type){
-const b=new Blob([text],{type});
-const a=document.createElement('a');
-a.href=URL.createObjectURL(b);a.download=name;
-document.body.append(a);a.click();
-setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},1500);
+/* 字卡单独导出照完整备份的保存机制：安卓版走原生「保存到手机」，其次分享/存到文件，最后浏览器下载。
+   裸 blob 下载在华为等安卓 WebView 里会没反应/失败，所以不再直接下载。 */
+const blob=new Blob([text],{type});
+const anchor=$('exportJson')||$('exportTxt');
+const row=anchor?anchor.closest('.row'):null;
+const oldP=$('cardSavePanel');if(oldP)oldP.remove();
+const panel=document.createElement('div');panel.id='cardSavePanel';
+panel.style.cssText='margin-top:12px;padding:12px;border:1px solid #eee;border-radius:12px;background:#fafafa';
+const p=document.createElement('p');p.style.cssText='margin:0 0 10px;font-size:13px;line-height:1.6;color:#555';
+p.textContent='字卡已打包好（'+name+'，约 '+Math.max(1,Math.round(blob.size/1024))+'KB）。点下面按钮保存，保存完成前不要关页面。';
+panel.appendChild(p);
+const status=document.createElement('div');status.className='subnote';status.style.margin='0 0 10px';
+const say=m=>{status.textContent=m};
+panel.appendChild(status);
+const btnRow=document.createElement('div');btnRow.className='bk-save-row';panel.appendChild(btnRow);
+const done=msg=>{say(msg);toast('字卡已保存')};
+const mk=(txt,pri,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;
+ if(pri)b.className='pri';b.onclick=async()=>{btnRow.querySelectorAll('button').forEach(x=>x.disabled=true);
+  try{await fn()}catch(e){say('保存失败：'+(e&&e.message||e)+'。字卡还在这个页面里，可以再点一次，或换一种保存方式。');toast('保存失败')}
+  btnRow.querySelectorAll('button').forEach(x=>x.disabled=false)};btnRow.appendChild(b);return b};
+const shareFile=(typeof bkShareVariant==='function')?bkShareVariant(blob,name):null;
+const nativeOk=!!(window.SiyuNative&&typeof window.SiyuNative.saveFileStart==='function');
+const inApp=(typeof bkIsApp==='function')?bkIsApp():false;
+if(inApp&&nativeOk){
+ mk('💾 保存到手机',true,async()=>{const r=await bkNativeSave(blob,name,say);
+  if(r==='cancelled')say('已取消保存，字卡还没存好，可以再点一次「保存到手机」。');
+  else done('字卡保存完成：'+name+'。')});
+}
+if(shareFile){
+ mk('📁 分享 / 存到文件',!nativeOk,async()=>{
+  try{await navigator.share({files:[shareFile],title:name})}
+  catch(e){if(e&&e.name==='AbortError'){say('已取消分享，字卡还没保存，可以再点一次。');return}throw e}
+  done('字卡已分享保存：'+name+'。')});
+}
+mk('⬇ 下载文件',!nativeOk&&!shareFile,async()=>{
+ if(inApp&&!nativeOk&&!shareFile){
+  say('当前安卓版不支持直接下载文件。请先把安卓版更新到最新版，再回来点导出（覆盖安装，资料都在）；更新后这里会出现「保存到手机」。');
+  toast('请先更新安卓版');return;
+ }
+ bkBlobDownload(blob,name);
+ say('已交给浏览器下载 '+name+'。请到浏览器的下载列表确认文件真的下载好了；没看到的话，回来点「分享 / 存到文件」。');
+});
+if(!shareFile&&!nativeOk&&!inApp){
+ const tip=document.createElement('p');tip.style.margin='10px 0 0';
+ tip.textContent='当前浏览器不支持文件分享，下载没反应的话，换系统自带浏览器（Safari / Chrome）打开本站再导出。';
+ panel.appendChild(tip);
+}
+if(row)row.after(panel);else document.body.appendChild(panel);
+try{panel.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
 }
 try{$('exportTxt').onclick=()=>{const pool=importPoolObj(importPoolSel());dl('字卡.txt',pool.cards.map(c=>c.t).join('\n\n'),'text/plain')};
 }catch(__e){__rep(__e,780)}
@@ -25464,7 +25508,7 @@ tpEnsureTick();
 tpRenderAll();
 })()}catch(__e){try{__rep(__e,88001)}catch(_){}}
 
-/*SY_MAIN_END_20261224-54*/
+/*SY_MAIN_END_20261224-55*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -25535,7 +25579,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-54',SY_SW_VER=150;
+var SY_VERSION='20261224-55',SY_SW_VER=151;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -30585,7 +30629,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-54';
+ var WEB_VER='20261224-55';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
@@ -30745,30 +30789,39 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
  async function run(){
   var list=document.getElementById('sySelfCheckList');if(!list)return;
   var __tok=(window.__syCheckTok=(window.__syCheckTok||0)+1);
-  list.innerHTML='<p class="subnote">检测中…</p>';
+  list.innerHTML='<p class="subnote">检测中…正在检查更新（第1/3次）</p>';
   setTimeout(function(){
    if(window.__syCheckTok===__tok&&list.innerHTML.indexOf('检测中')>=0){
     list.innerHTML='<p class="subnote">检测超时了，网络或系统响应慢。点「开始自检」再测一次，还不行先换 Wi-Fi/流量。</p>';
    }
-  },9000);
-  var items=[],latest=null,netOk=null,netMs=null;
+  },30000);
+  var items=[],latest=null,netOk=null,netMs=null,netTries=0;
   var t0=Date.now();
-  try{
-   var __ctl=(typeof AbortController!=='undefined')?new AbortController():null;
-   var __ft=setTimeout(function(){try{if(__ctl)__ctl.abort();}catch(e){}},4000);
-   var r=await Promise.race([
-    fetch('app/version.json?t='+Date.now(),{cache:'no-store',signal:__ctl?__ctl.signal:undefined}),
-    new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},4500);})
-   ]);
-   clearTimeout(__ft);
-   if(r.ok){latest=await r.json();netOk=true;netMs=Date.now()-t0;}else netOk=false;
-  }catch(e){netOk=false;}
+  var __srcs=['app/version.json','https://xiang11ses-bot.github.io/siyu/app/version.json','https://raw.githubusercontent.com/xiang11ses-bot/siyu/main/app/version.json'];
+  for(var __try=0;__try<3&&!latest;__try++){
+   netTries=__try+1;
+   if(__try>0){
+    list.innerHTML='<p class="subnote">检测中…更新检查第'+(__try+1)+'/3次（换一条线路重试）</p>';
+    await new Promise(function(res){setTimeout(res,800*__try);});
+   }
+   try{
+    var __ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var __ft=setTimeout(function(){try{if(__ctl)__ctl.abort();}catch(e){}},6000);
+    var r=await Promise.race([
+     fetch(__srcs[__try]+'?t='+Date.now(),{cache:'no-store',signal:__ctl?__ctl.signal:undefined}),
+     new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},6500);})
+    ]);
+    clearTimeout(__ft);
+    if(r.ok){latest=await r.json();netOk=true;netMs=Date.now()-t0;}else netOk=false;
+   }catch(e){netOk=false;}
+  }
+  if(!latest)netOk=false;
   var av=appVer();
   if(isApp()){
    var latestCode=latest?+latest.versionCode||0:0;
    var uni=(latest&&(latest.versionName||latest.webVersion))||WEB_VER;
    items.push({name:'版本',ok:av?(latestCode?av.code>=latestCode:true):false,
-    detail:av?((latestCode&&av.code<latestCode)?('网页版本：私屿 '+uni+'（最新）｜安卓版本：'+(av.name||av.code)+'（旧版），点「去更新」覆盖安装，资料都在'):('网页版本：私屿 '+uni+'｜安卓版本：'+(av.name||uni)+'，都是最新')):('网页版本：私屿 '+uni+'（最新）｜安卓版本：读不到，说明安卓版还是旧版，点「去更新」覆盖安装，资料都在'),
+    detail:!latest?('更新检查失败（已自动重试'+netTries+'次、换过线路），多半是网络慢或被拦，不代表没有新版。换 Wi-Fi/流量后点「开始自检」再测，或完全关掉私屿再打开看更新提示。当前网页版本：私屿 '+WEB_VER):(av?((latestCode&&av.code<latestCode)?('网页版本：私屿 '+uni+'（最新）｜安卓版本：'+(av.name||av.code)+'（旧版），点「去更新」覆盖安装，资料都在'):('网页版本：私屿 '+uni+'｜安卓版本：'+(av.name||uni)+'，都是最新')):('网页版本：私屿 '+uni+'（最新）｜安卓版本：读不到，说明安卓版还是旧版，点「去更新」覆盖安装，资料都在')),
     act:(!av||(latestCode&&av.code<latestCode))?goUpdate:null,actLabel:'去更新'});
   }else{
    var latestWeb=latest&&latest.webVersion;
