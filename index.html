@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-13">
+<meta name="sy-version" content="20261224-14">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24364,7 +24364,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-13*/
+/*SY_MAIN_END_20261224-14*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24435,7 +24435,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-13',SY_SW_VER=109;
+var SY_VERSION='20261224-14',SY_SW_VER=110;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -29010,27 +29010,71 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script>
-(function(){function init(){var sw=document.getElementById('floatSwitch');if(!sw)return;
- try{sw.checked=localStorage.getItem('sy_float_bubble')==='1'||(window.SiyuNative&&SiyuNative.floatingEnabled&&SiyuNative.floatingEnabled());}catch(e){}
- sw.addEventListener('change',function(){
-  try{localStorage.setItem('sy_float_bubble',sw.checked?'1':'0');}catch(e){}
-  if(window.SiyuNative&&SiyuNative.setFloatingEnabled){SiyuNative.setFloatingEnabled(sw.checked);}
-  else if(sw.checked){sw.checked=false;try{localStorage.setItem('sy_float_bubble','0');}catch(e){}alert('悬浮窗需要在安卓版里开启');}
- });
- var ka=document.getElementById('keepAliveSwitch');
- if(ka){try{ka.checked=!(window.SiyuNative&&SiyuNative.keepAliveEnabled)||SiyuNative.keepAliveEnabled();}catch(e){}
-  ka.addEventListener('change',function(){
-   if(window.SiyuNative&&SiyuNative.setKeepAliveEnabled){SiyuNative.setKeepAliveEnabled(ka.checked);}
-   else if(!ka.checked){ka.checked=true;alert('后台保持运行需要在安卓版里设置');}
-  });}
- var bb=document.getElementById('batteryExemptBtn'),bs=document.getElementById('batteryExemptStatus');
- function refreshBattery(){try{if(bs&&window.SiyuNative&&SiyuNative.batteryExempt&&SiyuNative.batteryExempt())bs.textContent='私屿已经在电池优化白名单里。如果还是被挡，请再到手机设置里允许私屿自启动、后台运行不受限制。';}catch(e){}}
- if(bb)bb.addEventListener('click',function(){
-  if(window.SiyuNative&&SiyuNative.requestBatteryExemption){SiyuNative.requestBatteryExemption();setTimeout(refreshBattery,1500);}
-  else alert('这个按钮需要在安卓版里点');
- });
- refreshBattery();}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
+(function(){
+ /* 安卓版多路检测：UA 标记 / 原生桥 / Android WebView 标记，任一命中就算安卓版。
+    华为等 WebView 原生桥可能注入失败或方法不可见，此时走备用通道
+    （siyu:// 命令拦截 + console 命令），绝不再把安卓版误判成网页。 */
+ var ua=navigator.userAgent||'';
+ function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
+ function isApp(){return /SiyuApp\//.test(ua)||!!bridge()||(/Android/i.test(ua)&&/;\s*wv\)/.test(ua));}
+ function callNative(m,v){
+  var b=bridge();
+  try{if(b&&typeof b[m]==='function'){b[m](v);return true;}}catch(e){}
+  if(!isApp())return false;
+  /* 备用通道1：console 命令（新版壳拦截） */
+  try{console.log('SIYU_CMD:'+m+':'+(v===undefined?'':(v?'1':'0')));}catch(e){}
+  /* 备用通道2：隐藏 iframe 跳 siyu:// 命令（新版壳拦截，不离开页面） */
+  var cm=ua.match(/SiyuApp\/[\d.]+\s*\((\d+)\)/);if(cm&&parseInt(cm[1],10)<77)return true;
+  try{var f=document.createElement('iframe');f.style.display='none';
+   f.src='siyu://cmd?m='+encodeURIComponent(m)+'&v='+(v===undefined?'':(v?'1':'0'));
+   document.body.appendChild(f);setTimeout(function(){try{f.remove()}catch(e){}},800);}catch(e){}
+  return true;
+ }
+ function nativeBool(m){var b=bridge();try{if(b&&typeof b[m]==='function')return !!b[m]();}catch(e){}return null;}
+ function syncPrefs(){
+  /* 桥晚到时把已保存的开关状态同步给原生 */
+  var b=bridge();if(!b)return;
+  try{var f=localStorage.getItem('sy_float_bubble');
+   if(f!==null&&typeof b.setFloatingEnabled==='function'&&nativeBool('floatingEnabled')!==(f==='1'))b.setFloatingEnabled(f==='1');}catch(e){}
+ }
+ function init(){
+  var sw=document.getElementById('floatSwitch');if(!sw)return;
+  if(!sw.__syBound){sw.__syBound=true;
+   sw.addEventListener('change',function(){
+    try{localStorage.setItem('sy_float_bubble',sw.checked?'1':'0');}catch(e){}
+    if(callNative('setFloatingEnabled',sw.checked)){
+     if(sw.checked&&nativeBool('overlayGranted')===false){}
+    }else if(sw.checked){sw.checked=false;try{localStorage.setItem('sy_float_bubble','0');}catch(e){}
+     alert('悬浮窗需要在安卓版里开启');}
+   });}
+  var nb=nativeBool('floatingEnabled');
+  try{sw.checked=localStorage.getItem('sy_float_bubble')==='1'||nb===true;}catch(e){sw.checked=nb===true;}
+  var ka=document.getElementById('keepAliveSwitch');
+  if(ka){
+   if(!ka.__syBound){ka.__syBound=true;
+    ka.addEventListener('change',function(){
+     try{localStorage.setItem('sy_keep_alive',ka.checked?'1':'0');}catch(e){}
+     if(!callNative('setKeepAliveEnabled',ka.checked)&&!ka.checked){
+      ka.checked=true;alert('后台保持运行需要在安卓版里设置');}
+    });}
+   var kb=nativeBool('keepAliveEnabled');
+   try{var kp=localStorage.getItem('sy_keep_alive');
+    ka.checked=kp!==null?kp==='1':(kb===null?true:kb);}catch(e){ka.checked=kb===null?true:kb;}
+  }
+  var bb=document.getElementById('batteryExemptBtn'),bs=document.getElementById('batteryExemptStatus');
+  function refreshBattery(){try{if(bs&&nativeBool('batteryExempt')===true)bs.textContent='私屿已经在电池优化白名单里。如果还是被挡，请再到手机设置里允许私屿自启动、后台运行不受限制。';}catch(e){}}
+  if(bb&&!bb.__syBound){bb.__syBound=true;
+   bb.addEventListener('click',function(){
+    if(callNative('requestBatteryExemption'))setTimeout(refreshBattery,1500);
+    else alert('这个按钮需要在安卓版里点');
+   });}
+  refreshBattery();syncPrefs();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ /* 桥注入晚 / 设置页后打开时再同步几次开关状态 */
+ var tries=0;var iv=setInterval(function(){init();if(++tries>10)clearInterval(iv);},1500);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)init();});
+})();
 </script>
 <script>
 (function(){
