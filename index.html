@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-45">
+<meta name="sy-version" content="20261224-46">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4440,7 +4440,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </div>
 <div class="home-char-row" id="homeCharRow"></div>
 <div class="pet-stage">
-<div class="pet-caption" id="homeSpeech">梦角：「今天也辛苦了。」</div>
+<div class="pet-caption" id="homeSpeech"></div>
 <img id="homePet" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22640%22%20viewBox%3D%220%200%20480%20640%22%3E%3Crect%20width%3D%22480%22%20height%3D%22640%22%20fill%3D%22%23eef0f4%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22150%22%20r%3D%2272%22%20fill%3D%22%23c3c8d2%22%2F%3E%3Cpath%20d%3D%22M120%20640c0-120%2054-190%20120-190s120%2070%20120%20190z%22%20fill%3D%22%23c3c8d2%22%2F%3E%3Ctext%20x%3D%22240%22%20y%3D%22540%22%20font-size%3D%2234%22%20fill%3D%22%238a8d96%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E4%B8%8A%E5%82%B3%E7%AB%8B%E7%B9%AA%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%22580%22%20font-size%3D%2220%22%20fill%3D%22%23a6a9b2%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E5%9C%A8%E5%A4%A2%E8%A7%92%E7%AE%A1%E7%90%86%E4%B8%8A%E5%82%B3%E8%87%AA%E5%B7%B1%E7%9A%84%E5%9C%96%E7%89%87%3C%2Ftext%3E%3C%2Fsvg%3E" alt="梦角">
 </div>
 <div class="widget-page" id="widgetPage"><div class="hb-card hidden" id="hbWidget"></div></div>
@@ -4713,7 +4713,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-45｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-46｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -5773,11 +5773,11 @@ try{applyWalls()}catch(e){}try{bubApplyAllSafe()}catch(e){}
 }
 /* ===== 梦角管理 UI（v10 Part 6：新增只填名字＋头像，详情在设定里按梦角逐个改）===== */
 /* 新增梦角的默认值：显示名称留空（显示时自动用名字）、一句话用下面两句、钱包 ¥1000（见 charUpsert 后的补余额逻辑与建角时的 wlEnsureChar）。 */
-const DEFAULT_CHAR_LINES=['今天也辛苦了。','我一直在。'];
+const DEFAULT_CHAR_LINES=[];/* 新梦角不塞任何预设一句话 */
 let charDetailId=null;
 function wlEnsureChar(id){try{if(typeof W!=='undefined'&&W&&W.bal&&typeof W.bal[id]!=='number'){W.bal[id]=100000;if(typeof saveWallet==='function')saveWallet()}}catch(e){}}
 function createCharacter(name,avatar){
-const c={id:uid(),name:name,wxName:'',imName:'',avatar:avatar||'',callImg:'',standing:'',lines:DEFAULT_CHAR_LINES.slice()};
+const c={id:uid(),name:name,wxName:'',imName:'',avatar:avatar||'',callImg:'',standing:'',lines:[]};
 charUpsert(c);wlEnsureChar(c.id);
 try{if(cfg('momPost')>0){const _d=Number(ls('l_next_mom'))||0;if(_d-Date.now()>5*60000)lsSet('l_next_mom',String(Date.now()+randInt(1,5)*60000))}}catch(e){}
 try{if(ls('l_cfg_'+c.id)===null)S('l_cfg_'+c.id,Object.assign({},CFG_DEF))}catch(e){}
@@ -7249,17 +7249,20 @@ showMood(moodIndex);
 }
 }
 
-window.__s=656;const defaultCards=[
-'我一直在，想说什么都可以。','我爱你。今天也会一直陪着你。','今天过得怎么样？有开心的事想和我分享吗？','辛苦了，先休息一下吧，我陪着你。','不管今天发生什么，你都不是一个人。','嗯，我认真听着呢。','想不想一起听首歌？','你已经做得很好了，别对自己太苛刻。','要不要跟我说说现在的心情？','我在这里，慢慢来，不着急。','听起来今天有点累，给自己一点时间吧。','谢谢你愿意告诉我这些。','如果现在不想说话也没关系，我会安静陪你。','我也很珍惜和你相处的时间。','来，深呼吸一下，我们一起缓一缓。','今天也记得喝点水，照顾好自己。','你想先聊聊天，还是听我陪你一会儿？','我不会催你，准备好了再告诉我。'
-];
-window.__s=659;const fallbackReplies=[
-'嗯，我在听着呢。','收到啦，慢慢说。','好呀，我陪着你。','今天也辛苦了。','我一直都在这里。','要不要喝口水休息一下？'
-];
+/* 内置预设字卡彻底清除名单：只用于删除旧版种子/兜底残留，永不参与回复。
+   回复只抽用户自己公共池+当前梦角专属池的字卡（见 getCards 守卫）。 */
+const SY_PURGE_CARDS=new Set([
+'我一直在，想说什么都可以。','我爱你。今天也会一直陪着你。','今天过得怎么样？有开心的事想和我分享吗？','辛苦了，先休息一下吧，我陪着你。','不管今天发生什么，你都不是一个人。','嗯，我认真听着呢。','想不想一起听首歌？','你已经做得很好了，别对自己太苛刻。','要不要跟我说说现在的心情？','我在这里，慢慢来，不着急。','听起来今天有点累，给自己一点时间吧。','谢谢你愿意告诉我这些。','如果现在不想说话也没关系，我会安静陪你。','我也很珍惜和你相处的时间。','来，深呼吸一下，我们一起缓一缓。','今天也记得喝点水，照顾好自己。','你想先聊聊天，还是听我陪你一会儿？','我不会催你，准备好了再告诉我。',
+'嗯，我在听着呢。','收到啦，慢慢说。','好呀，我陪着你。','好呀，我陪你','好呀，我陪你。','今天也辛苦了。','今天也辛苦了','我一直都在这里。','要不要喝口水休息一下？','我一直在。','我一直在',
+'同学请自重','同学请自重。','同学，请自重','同学，请自重。'
+]);
+const syIsPurgeCard=t=>SY_PURGE_CARDS.has(String(t||'').trim());
+const syCleanCards=a=>Array.isArray(a)?a.filter(k=>k&&!syIsPurgeCard(typeof k==='string'?k:k.t)):[];
 function loadLib(){
 const x=J('l_cardlib',null);
-if(x&&Array.isArray(x.cards)){const seeded=x.cards.filter(k=>defaultCards.includes(k.t));if(seeded.length>=10&&x.cards.length>seeded.length){x.cards=x.cards.filter(k=>!defaultCards.includes(k.t));lsSet('l_cardlib',JSON.stringify(x))}return{cats:Array.isArray(x.cats)?x.cats:[],cards:x.cards}}
+if(x&&Array.isArray(x.cards)){const before=x.cards.length;x.cards=syCleanCards(x.cards);if(x.cards.length!==before)lsSet('l_cardlib',JSON.stringify(x));return{cats:Array.isArray(x.cats)?x.cats:[],cards:x.cards}}
 const o=J('l_reply_cards',null);
-const texts=(Array.isArray(o)&&o.length)?o.map(String).filter(s=>s.trim()):[];
+const texts=(Array.isArray(o)&&o.length)?o.map(String).filter(s=>s.trim()&&!syIsPurgeCard(s)):[];
 const lib={cats:[],cards:texts.map(t=>({id:uid(),t,c:''}))};
 lsSet('l_cardlib',JSON.stringify(lib));
 return lib;
@@ -7274,7 +7277,7 @@ function saveLib(){if(!lsSet('l_cardlib',JSON.stringify(CL)))toast('存储空间
  *（与 v3 的孤儿过滤一致：数据不删，只是显示时过滤）。完整备份会随 localStorage 一起导出。 */
 const CHAR_LIB_KEY='l_cardlib_chars_v1';
 function loadCharLibs(){try{const o=J(CHAR_LIB_KEY,null);return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch{return{}}}
-let CHAR_LIBS;try{CHAR_LIBS=loadCharLibs()
+let CHAR_LIBS;try{CHAR_LIBS=loadCharLibs();{let _chg=false;Object.values(CHAR_LIBS).forEach(pool=>{if(pool&&Array.isArray(pool.cards)){const b=pool.cards.length;pool.cards=syCleanCards(pool.cards);if(pool.cards.length!==b)_chg=true}});if(_chg)lsSet(CHAR_LIB_KEY,JSON.stringify(CHAR_LIBS))}
 }catch(__e){__rep(__e,672)}
 function saveCharLibs(){if(!lsSet(CHAR_LIB_KEY,JSON.stringify(CHAR_LIBS)))toast('存储空间不足，字卡未能保存')}
 function charPool(id){if(!CHAR_LIBS[id]||typeof CHAR_LIBS[id]!=='object')CHAR_LIBS[id]={cards:[]};if(!Array.isArray(CHAR_LIBS[id].cards))CHAR_LIBS[id].cards=[];return CHAR_LIBS[id]}
@@ -7297,7 +7300,8 @@ const o0=document.createElement('option');o0.value='pub';o0.textContent='公共�
 loadCharacters().forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent='「'+ch.name+'」的专属字卡';el.append(o)});
 el.value=[...el.options].some(o=>o.value===old)?old:'pub';
 }
-function getCards(c){const ch=charObj(charKeyOf(c))||ctxChar();const a=CL.cards.map(x=>x.t).concat(ch?charPool(ch.id).cards.map(x=>x.t):[]).filter(s=>s&&s.trim());return a}
+{try{const _chs=loadCharacters();let _chg=false;_chs.forEach(ch=>{if(Array.isArray(ch.lines)&&ch.lines.length&&ch.lines.every(t=>syIsPurgeCard(t))){ch.lines=[];_chg=true}});if(_chg)saveCharacters(_chs)}catch(e){}}
+function getCards(c){const ch=charObj(charKeyOf(c))||ctxChar();const a=CL.cards.map(x=>x.t).concat(ch?charPool(ch.id).cards.map(x=>x.t):[]).filter(s=>s&&s.trim()&&!syIsPurgeCard(s));return a}
 function randomCard(c){const a=getCards(c);return a.length?pick(a):''}
 window.__s=675;const trimEnd=s=>s.replace(/[\s。，、；,.;]+$/,'');
 function joinCards(n,c){
@@ -22933,7 +22937,7 @@ window.__sy={lockCfg:syLockCfg,lockSave:syLockSave,blockCfg:syBlockCfg,blockSave
 /* ================= 传讯（每位梦角一个聊天室，美化各存一套） ================= */
 let CX=[],cxQuoteRef=null;
 const cxLogKey=id=>'l_cx_'+id,cxUnreadKey=id=>'l_cx_unread_'+id,cxCfgKey=id=>'l_cx_cfg_'+id;
-const CX_DEF={nav:'chuanxun',bg:'#ffffff',bgImage:'',frame:'circle',font:'default',input:'capsule',css:'',glassT:45,glassBlur:18};
+const CX_DEF={nav:'chuanxun',bg:'#ffffff',bgImage:'',frame:'circle',font:'default',input:'capsule',css:'',cssOn:true,glassT:45,glassBlur:18};
 function cxCfgOf(id){const v=J(cxCfgKey(id),null);return Object.assign({},CX_DEF,(v&&typeof v==='object')?v:{})}
 function cxCfgSave(id,p){S(cxCfgKey(id),Object.assign(cxCfgOf(id),p));if(id===CX_CHAR)renderCx()}
 function loadCxLog(id){const a=J(cxLogKey(id),[]);return Array.isArray(a)?a:[]}
@@ -22959,17 +22963,24 @@ row.append(im,main,side);row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.tapK
 }
 try{RENDER.chuanxunContactsScreen=renderCxContacts}catch(__e){__rep(__e,12110)}
 function cxApplyCss(id){
-let st=$('cxCustomCss');if(!st){st=document.createElement('style');st.id='cxCustomCss';document.head.append(st)}
-const css=(cxCfgOf(id).css||'').trim();if(!css){st.textContent='';return}
-const scope='#chuanxunChatScreen ';
-const mapSel=sel=>sel.split(',').map(x=>{x=x.trim();if(!x)return x;
-if(x.includes('.mine'))return scope+'.cx-row.mine .cx-bubble';
-if(x.includes('.theirs'))return scope+'.cx-row:not(.mine) .cx-bubble';
-return scope+'.cx-bubble'}).join(',');
-let out='';
-if(css.includes('{')){out=css.replace(/([^{}]+)\{([^{}]*)\}/g,(m,sel,body)=>mapSel(sel)+'{'+body+'}')}
-else out=scope+'.cx-bubble{'+css+'}';
-st.textContent=out;
+/* 传讯气泡 CSS 是每个聊天室自己的：只读该梦角 l_cx_cfg_<id>.css、只写 #cxCustomCss，
+   照自用版机制借用同一套解析/守卫（方向分开、gallery 类名折叠、版面属性不拉坏气泡），
+   修一贴就字和气泡消失，不跟其他 APP 共用。 */
+let st=$('cxCustomCss');
+if(!st){st=document.createElement('style');st.id='cxCustomCss';document.head.append(st)}
+const cfg=cxCfgOf(id);
+if(cfg.cssOn===false||!(cfg.css||'').trim()){st.textContent='';return}
+const A={me:'.cx-row.mine .cx-bubble,.cx-row .cx-quote.cx-q-me',him:'.cx-row:not(.mine) .cx-bubble,.cx-row .cx-quote.cx-q-pet'};
+const rs=':where('+A.me+','+A.him+')',sp=':is('+A.me+','+A.him+')';
+let css=rs+'::before,'+rs+'::after{content:none!important;position:static!important;display:inline!important;width:auto!important;height:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;border:0 none!important;background:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;filter:none!important}\n';
+let src=bubStrip(cfg.css);if(src.trim()&&!src.includes('{'))src='.all{'+src+'}';
+css+=bubWalk(src,A);
+css+=sp+'.voice-b{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;width:fit-content!important;max-width:min(74vw,320px)!important;padding:10px 14px!important;box-sizing:border-box!important;text-align:left!important}\n';
+css+=sp+'.voice-b>.v-play{flex:none!important;flex-shrink:0!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;aspect-ratio:1/1!important;border-radius:50%!important;padding:0!important;box-sizing:border-box!important}\n';
+css+=sp+'.voice-b>.v-bars,'+sp+'.voice-b>.v-dur{flex:none!important;height:auto!important;min-height:0!important}\n';
+css+=sp+'.voice-b>.vl-tr{flex:1 1 100%!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important}\n';
+css+=sp+'.cx-quote{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}\n';
+st.textContent=css;
 }
 function renderCx(){
 const b=$('cxBody');if(!b)return;const ch=cxChar(),cfg=cxCfgOf(CX_CHAR);
@@ -22996,7 +23007,7 @@ if(x.k==='sys'){const s=mel('div','chat-sys',x.t);s.dataset.id=x.id;b.append(s);
 const r=mel('div','cx-row'+(x.m?' mine':''));r.dataset.id=x.id;syRefBadge(r,x);
 const av=mel('img','cx-av'+cxFrameCls(cfg.frame));av.style.cssText='width:36px;height:36px';setImg(av,x.m?(ls('l_moru_me')||meAv()):cAvatar(ch));
 const col=mel('div','cx-col');
-if(x.q)col.append(mel('div','cx-quote',(x.q.w==='me'?'你：':ch.name+'：')+x.q.t));
+if(x.q)col.append(mel('div','cx-quote '+(x.q.w==='me'?'cx-q-me':'cx-q-pet'),(x.q.w==='me'?'你：':ch.name+'：')+x.q.t));
 if(x.k==='s'){const st=stickerById(x.sid);if(st){const im=mel('img','cx-sticker');im.loading='lazy';im.decoding='async';im.src=st.src;col.append(im)}else col.append(mel('div','cx-bubble','[表情包已删除]'))}
 else if(x.k==='img'&&x.src){const im=mel('img','cx-photo');im.loading='lazy';im.decoding='async';im.src=x.src;col.append(im)}
 else if(x.k==='v'){col.append(voiceBubble(x,'cx-bubble'))}
@@ -23086,9 +23097,11 @@ sheet.append(r);
 };
 slider('透明度','glassT',0,90);slider('毛玻璃程度','glassBlur',0,40);
 sheet.append(mel('h3','','气泡 CSS'));
-sheet.append(mel('div','cx-note','三种写法都可以：完整 .bubble{}、只写属性、.mine{} / .theirs{} 分开写。'));
-const ta=mel('textarea');ta.value=cfg.css||'';ta.placeholder='.bubble{background:#fff;border-radius:18px}';sheet.append(ta);
-const ap=mel('button','cx-apply','应用气泡 CSS');ap.onclick=()=>{cxCfgSave(cid,{css:ta.value});toast('已应用')};sheet.append(ap);
+sheet.append(mel('div','cx-note','这是传讯聊天室自己的气泡 CSS，只存在这里：.me 我发的、.him 他发的、.all 两边；gallery 的 .message-sent / .msg-in / .bubble 等类名也可以直接粘贴。只写属性也可以。'));
+const ta=mel('textarea');ta.value=cfg.css||'';ta.placeholder='.him{background:#fff;color:#333;border-radius:18px}\n.me{background:#111;color:#fff;border-radius:18px}';sheet.append(ta);
+const tp=mel('div','bub-tpls');BUB_TPLS.forEach(t=>{const b=mel('button','',t.n);b.onclick=()=>{ta.value=t.css};tp.append(b)});sheet.append(tp);
+const ap=mel('button','cx-apply','应用气泡 CSS');ap.onclick=()=>{if(!ta.value.trim()){toast('先写点 CSS，或点上面的模板');return}cxCfgSave(cid,{css:ta.value,cssOn:true});toast('已应用')};sheet.append(ap);
+const off=mel('button','cx-apply','停用自定义（回默认气泡）');off.style.background='#f2f2f0';off.style.color='#555';off.onclick=()=>{cxCfgSave(cid,{cssOn:false});toast('已切回传讯默认气泡，CSS 还留在这里')};sheet.append(off);
 const clr=mel('button','cx-apply','清空聊天记录');clr.style.background='#f2f2f0';clr.style.color='#c0392b';
 clr.onclick=()=>{if(confirm('确定清空这个聊天室的记录？')){CX=[];S(cxLogKey(cid),[]);renderCx();mask.classList.remove('show')}};
 sheet.append(clr);
@@ -24603,7 +24616,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-45*/
+/*SY_MAIN_END_20261224-46*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24674,7 +24687,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-45',SY_SW_VER=141;
+var SY_VERSION='20261224-46',SY_SW_VER=142;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -29724,7 +29737,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-45';
+ var WEB_VER='20261224-46';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
