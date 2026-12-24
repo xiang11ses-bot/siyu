@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-49">
+<meta name="sy-version" content="20261224-50">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1053,8 +1053,7 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 .feature-tag{display:inline-block;border-radius:99px;background:#f5f6f7;color:#6f7890;padding:3px 8px;font-size:11px;margin-left:5px}
 .question-editor{border:1px solid #f0f1f2;background:#fffaf7;border-radius:12px;padding:10px;margin:10px 0}
 .question-editor input,.question-editor select,.question-editor textarea{width:100%;margin:5px 0}
-.backup-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.backup-actions button{min-height:46px}
+.backup-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.backup-actions button{min-height:46px;min-width:0;white-space:normal;word-break:break-word;line-height:1.35;padding:10px 8px}#mergeChatBackup{grid-column:1/-1}#bkSavePanel{margin-top:12px;border:1px solid #e7e8ea;background:#f7f7f8;border-radius:16px;padding:14px}#bkSavePanel p{margin:0 0 10px;font-size:13px;line-height:1.6;color:#555}#bkSavePanel .bk-save-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#bkSavePanel button{min-height:46px;min-width:0;white-space:normal;word-break:break-word;line-height:1.35;padding:10px 8px;border-radius:12px;border:1px solid #e0e0e3;background:#fff;font-size:14px}#bkSavePanel button.pri{background:#2b2d33;color:#fff;border-color:#2b2d33}#bkSavePanel button:disabled{opacity:.45}
 .hot-manage-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .hot-item-row{display:flex;align-items:center;gap:8px}
 .hot-item-main{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer}
@@ -3837,6 +3836,222 @@ html.sy-paging #homeScreen .pager *,html.sy-paging #homeScreen .pager *::before,
 html.sy-paging .dock,html.sy-paging .dock *{animation-play-state:paused!important;transition:none!important}
 </style>
 <script>/*sy-paging-pause v2*/(function(){var t,last=-9999;document.addEventListener('scroll',function(e){var el=e.target;if(el&&el.id==='pager'){var x=el.scrollLeft;if(Math.abs(x-last)<4&&!document.documentElement.classList.contains('sy-paging'))return;last=x;if(!document.documentElement.classList.contains('sy-paging'))document.documentElement.classList.add('sy-paging');clearTimeout(t);t=setTimeout(function(){document.documentElement.classList.remove('sy-paging');last=el.scrollLeft},180)}},true)})();</script>
+<style id="tongpin-css">
+/* ===== 同频 · In Sync（Ins 灰白；一屏固定不滚动）===== */
+.app-icon[data-app=tongpin] .glyph:not(.custom){background:#2b2b2e;color:#fff;border:1px solid #2b2b2e}
+body.app-active[data-screen="tongpinScreen"] .phone,body.app-active[data-screen="tongpinScreen"] .statusbar{background:#f7f7f7;color:#1c1c1e}
+#tongpinScreen{--tp-page:#f7f7f7;--tp-card:#ffffff;--tp-ink:#1c1c1e;--tp-sub:#8a8a8e;--tp-line:#e4e4e6;--tp-soft:#efeff0;--tp-mid:#c9c9cd;--tp-dark:#2b2b2e;
+background:var(--tp-page);color:var(--tp-ink);overflow:hidden;padding:0;
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+#tongpinScreen *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#tongpinScreen button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;min-height:36px}
+.tp-phone{max-width:520px;margin:0 auto;width:100%;height:100%;background:var(--tp-page);
+padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));position:relative;overflow:hidden;display:flex;flex-direction:column}
+.tp-phone>*{flex:none}
+.tp-top{display:flex;align-items:center;justify-content:space-between}
+.tp-back{width:36px;height:36px;min-height:36px;border-radius:50%;background:var(--tp-card);border:1px solid var(--tp-line);
+display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;color:var(--tp-ink);padding:0 0 2px}
+.tp-title{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;letter-spacing:.02em}
+.tp-title svg{width:19px;height:19px;stroke:var(--tp-ink)}
+.tp-title .tp-en{color:var(--tp-sub);font-weight:500;font-size:14px;letter-spacing:.04em}
+.tp-dots{width:36px;height:36px;min-height:36px;border-radius:50%;background:var(--tp-card);border:1px solid var(--tp-line);
+display:flex;align-items:center;justify-content:center;color:var(--tp-ink);padding:0}
+.tp-slogan{text-align:center;color:var(--tp-sub);font-size:12.5px;margin:7px 0 0;letter-spacing:.06em}
+.tp-pair{display:flex;align-items:flex-start;justify-content:space-between;padding:10px 26px 0;position:relative}
+.tp-linkwrap{position:absolute;left:100px;right:100px;top:10px;height:66px;pointer-events:none}
+.tp-linksvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tp-linkbase{fill:none;stroke:#d6d6da;stroke-width:1.5}
+.tp-linkflow{fill:none;stroke:var(--tp-dark);stroke-width:1.8;stroke-linecap:round;opacity:0;transition:opacity .6s}
+#tongpinScreen.tp-running .tp-linkflow{opacity:.55;animation:tp-linkpulse 2.2s ease-in-out infinite}
+@keyframes tp-linkpulse{0%,100%{opacity:.35}50%{opacity:.65}}
+.tp-spark{position:absolute;width:13px;height:13px;fill:#c9c9cd;opacity:.75;animation:tp-twinkle 3.2s ease-in-out infinite}
+.tp-spark.tp-s1{left:16%;top:2px}
+.tp-spark.tp-s2{right:16%;bottom:2px;width:10px;height:10px;animation-delay:1.6s}
+#tongpinScreen.tp-running .tp-spark{fill:#8a8a8e;opacity:1}
+@keyframes tp-twinkle{0%,100%{transform:scale(.72) rotate(0deg);opacity:.45}50%{transform:scale(1.08) rotate(20deg);opacity:1}}
+.tp-heart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;
+background:linear-gradient(145deg,#ffffff,#f1f1f3);border:1px solid var(--tp-line);
+box-shadow:0 8px 20px rgba(0,0,0,.08),inset 0 1px 0 #fff;display:flex;align-items:center;justify-content:center}
+.tp-heart::after{content:"";position:absolute;inset:3.5px;border-radius:50%;border:1px solid var(--tp-soft)}
+.tp-heart svg{width:16px;height:16px;fill:#b9b9bf;transition:fill .4s;position:relative;z-index:1}
+#tongpinScreen.tp-running .tp-heart svg{fill:var(--tp-dark)}
+#tongpinScreen.tp-running .tp-heart{animation:tp-pulse 2.2s ease-in-out infinite}
+@keyframes tp-pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.13)}}
+.tp-who{display:flex;flex-direction:column;align-items:center;gap:7px;z-index:1;min-width:0}
+.tp-ringwrap{padding:3px;border-radius:50%;background:linear-gradient(140deg,#dcdce0,#f4f4f6 45%,#c2c2c8 80%,#e6e6ea);
+box-shadow:0 12px 26px rgba(0,0,0,.07)}
+#tongpinScreen.tp-running .tp-ringwrap{background:linear-gradient(140deg,#2b2b2e,#9a9aa0 48%,#4a4a4f 82%,#c9c9cd)}
+.tp-ava{width:60px;height:60px;border-radius:50%;background:var(--tp-soft);border:2.5px solid #fff;
+display:flex;align-items:center;justify-content:center;padding:0;position:relative;overflow:hidden}
+.tp-ava img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.tp-ava .tp-initial{font-size:26px;font-weight:600;color:#9a9aa0}
+.tp-who .tp-name{font-size:12.5px;font-weight:600;background:var(--tp-card);border:1px solid var(--tp-line);
+padding:3px 12px;border-radius:999px;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+display:flex;align-items:center;gap:5px}
+.tp-who .tp-name svg{width:10px;height:10px;fill:#c4c4c9;flex:none}
+#tongpinScreen.tp-running .tp-who .tp-name svg{fill:var(--tp-dark)}
+.tp-chars{display:flex;gap:8px;justify-content:safe center;flex-wrap:nowrap;overflow-x:auto;margin-top:9px;
+padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tp-chars::-webkit-scrollbar{display:none}
+.tp-chip{flex:none;padding:5px 12px;min-height:32px;border-radius:999px;background:var(--tp-card);border:1px solid var(--tp-line);
+font-size:13px;color:var(--tp-sub);display:flex;align-items:center;gap:7px;max-width:160px;white-space:nowrap;overflow:hidden}
+.tp-chip .tp-dot{width:18px;height:18px;flex:none;border-radius:50%;background:var(--tp-soft);overflow:hidden;
+display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#9a9aa0}
+.tp-chip .tp-dot img{width:100%;height:100%;object-fit:cover}
+.tp-chip.on{background:var(--tp-dark);color:#fff;border-color:var(--tp-dark)}
+.tp-chip .tp-live{width:6px;height:6px;border-radius:50%;background:#8a8a8e;flex:none}
+.tp-chip.on .tp-live{background:#fff}
+.tp-posrow{display:flex;justify-content:center;margin-top:8px}
+.tp-pos{display:flex;align-items:center;gap:8px;background:var(--tp-card);border:1px solid var(--tp-line);
+border-radius:999px;padding:6px 16px;font-size:13px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-pos svg.tp-pin{width:15px;height:15px;flex:none;stroke:var(--tp-sub);fill:none;stroke-width:2}
+.tp-pos b{font-weight:600}
+.tp-status{margin-top:8px;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:20px;
+padding:9px 14px;display:flex;align-items:center;gap:16px}
+.tp-bars{display:flex;align-items:flex-end;gap:3px;height:22px;flex:none}
+.tp-bars i{width:4px;border-radius:2px;background:var(--tp-mid);display:block}
+.tp-bars i:nth-child(1){height:7px}.tp-bars i:nth-child(2){height:12px}
+.tp-bars i:nth-child(3){height:17px}.tp-bars i:nth-child(4){height:22px}
+#tongpinScreen.tp-running .tp-bars i{background:var(--tp-dark);animation:tp-bar 1.6s ease-in-out infinite}
+#tongpinScreen.tp-running .tp-bars i:nth-child(2){animation-delay:.15s}
+#tongpinScreen.tp-running .tp-bars i:nth-child(3){animation-delay:.3s}
+#tongpinScreen.tp-running .tp-bars i:nth-child(4){animation-delay:.45s}
+@keyframes tp-bar{0%,100%{opacity:1}50%{opacity:.35}}
+.tp-status .tp-t1{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-status .tp-t2{font-size:12px;color:var(--tp-sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-timerwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;position:relative;width:100%;padding:8px 0 2px;container-type:size}
+.tp-ring{position:relative;flex:none;width:min(190px,18dvh,56vw);width:min(190px,56vw,calc(100cqh - 48px));aspect-ratio:1}
+.tp-ring>svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tp-ring .tp-track{fill:none;stroke:var(--tp-soft);stroke-width:7}
+.tp-ring .tp-prog{fill:none;stroke:var(--tp-dark);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.tp-ring .tp-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.tp-ring .tp-center svg{width:17px;height:17px;stroke:var(--tp-sub);fill:none;stroke-width:1.8;transform:none}
+.tp-time{font-size:clamp(25px,4.2dvh,33px);font-weight:600;letter-spacing:.01em;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
+.tp-time.long{font-size:clamp(21px,3.5dvh,27px)}
+.tp-timelabel{font-size:13px;color:var(--tp-sub);text-align:center;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tp-durations{display:flex;gap:5px;margin-top:9px;flex-wrap:nowrap;justify-content:center;width:100%;flex:none}
+.tp-dur{flex:1 1 0;min-width:0;min-height:34px;padding:7px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;border-radius:999px;background:var(--tp-card);border:1px solid var(--tp-line);
+font-size:12.5px;color:var(--tp-sub);font-variant-numeric:tabular-nums}
+.tp-dur.on{background:var(--tp-dark);color:#fff;border-color:var(--tp-dark);font-weight:600}
+.tp-customrow{display:none;align-items:center;gap:10px;background:var(--tp-card);white-space:nowrap;
+border:1px solid var(--tp-line);border-radius:999px;padding:7px 8px 7px 18px;
+position:absolute;left:50%;bottom:48px;transform:translateX(-50%);z-index:6;max-width:calc(100vw - 24px);
+box-shadow:0 16px 36px rgba(0,0,0,.12)}
+.tp-customrow.open{display:flex;animation:tp-popfade .3s cubic-bezier(.32,.72,.24,1)}
+@keyframes tp-popfade{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.tp-customrow .tp-clabel{font-size:13px;color:var(--tp-sub)}
+.tp-stepper{width:34px;height:34px;min-height:34px;border-radius:50%;background:var(--tp-soft);
+font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;color:var(--tp-ink);padding:0}
+.tp-stepper:active{background:var(--tp-line)}
+.tp-customrow input{width:56px;border:none;outline:none;background:none;text-align:center;
+font-size:17px;font-weight:600;font-family:inherit;color:var(--tp-ink);font-variant-numeric:tabular-nums;padding:0}
+.tp-customrow .tp-cunit{font-size:13px;color:var(--tp-sub);margin-left:-6px}
+.tp-customok{background:var(--tp-dark);color:#fff;border-radius:999px;padding:9px 20px;font-size:13.5px;font-weight:600}
+.tp-noise{margin-top:10px;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:22px;padding:10px 12px}
+.tp-noise-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.tp-noise-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.tp-noise-title svg{width:16px;height:16px;stroke:var(--tp-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tp-noise-title .tp-cur{color:var(--tp-sub);font-weight:500}
+.tp-eqdot{width:7px;height:7px;border-radius:50%;background:var(--tp-dark);display:none;flex:none}
+#tongpinScreen.tp-noise-on .tp-eqdot{display:block;animation:tp-dotpulse 1.4s ease-in-out infinite}
+@keyframes tp-dotpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.tp-vol{display:flex;align-items:center;gap:9px;flex:1;max-width:170px}
+.tp-vol svg{width:17px;height:17px;stroke:var(--tp-sub);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tp-vol input{flex:1;min-width:0;accent-color:var(--tp-dark);height:30px;margin:0}
+.tp-noise-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px}
+.tp-nz{border:1px solid var(--tp-line);background:var(--tp-page);border-radius:15px;padding:7px 2px 6px;min-height:0;
+display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--tp-sub)}
+.tp-nz svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tp-nz.on{background:var(--tp-dark);border-color:var(--tp-dark);color:#fff;font-weight:600}
+.tp-bottombar{margin-top:10px;z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.07);background:var(--tp-card);border:1px solid var(--tp-line);border-radius:999px;
+display:flex;align-items:center;justify-content:space-between;padding:5px 8px;position:relative;flex:none}
+.tp-sidebtn{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--tp-ink);
+padding:4px 12px;border-radius:999px;min-width:84px;min-height:0}
+.tp-sidebtn svg{width:17px;height:17px;stroke:var(--tp-ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tp-sidebtn:disabled{opacity:.32;cursor:default}
+.tp-mainbtn{width:50px;height:50px;min-height:50px;border-radius:50%;background:var(--tp-dark);color:#fff;flex:none;
+display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.18);padding:0}
+.tp-mainbtn svg{width:22px;height:22px;fill:#fff}
+.tp-mainbtn:active{transform:scale(.96)}
+.tp-mainbtn:disabled{opacity:.32}
+.tp-donemsg{display:none;position:absolute;left:50%;transform:translateX(-50%);z-index:6;white-space:nowrap;
+bottom:calc(104px + env(safe-area-inset-bottom,0px));background:var(--tp-dark);color:#fff;font-size:13.5px;padding:11px 22px;border-radius:999px;
+box-shadow:0 14px 32px rgba(0,0,0,.18)}
+#tongpinScreen.tp-done .tp-donemsg{display:block}
+.tp-mask{position:fixed;inset:0;background:rgba(20,20,22,.38);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}
+.tp-mask.open{opacity:1;pointer-events:auto}
+.tp-sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(520px,100%);
+background:var(--tp-card);border-radius:28px 28px 0 0;padding:14px 24px calc(26px + env(safe-area-inset-bottom,0px));
+z-index:81;display:none;max-height:86dvh;overflow-y:auto;color:var(--tp-ink)}
+.tp-sheet.open{display:block;transform:translate(-50%,0);animation:tp-sheetup .38s cubic-bezier(.32,.72,.24,1)}
+@keyframes tp-sheetup{from{transform:translate(-50%,105%)}to{transform:translate(-50%,0)}}
+.tp-grab{width:40px;height:4px;border-radius:2px;background:var(--tp-mid);margin:0 auto 16px}
+.tp-sheet h2{font-size:16px;margin:0 0 4px}
+.tp-sheet .tp-sub{font-size:12.5px;color:var(--tp-sub);margin:0 0 16px;line-height:1.6}
+.tp-kv{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px solid var(--tp-line);font-size:14px}
+.tp-kv span:first-child{color:var(--tp-sub);flex:none}
+.tp-kv span:last-child{font-weight:600;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tp-note{font-size:12px;color:#b0b0b5;line-height:1.7;margin-top:16px;text-align:center}
+.tp-splash{position:absolute;inset:0;z-index:30;background:linear-gradient(180deg,#fbfbfb,var(--tp-page) 55%,#efeff0);
+display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+padding:38px 24px calc(30px + env(safe-area-inset-bottom,0px));transition:opacity .55s ease,transform .55s ease}
+.tp-splash.gone{opacity:0;transform:translateY(-14px);pointer-events:none}
+.tp-sp-top{width:100%;display:flex;align-items:center;justify-content:space-between}
+.tp-sp-title{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;letter-spacing:.02em}
+.tp-sp-title svg{width:19px;height:19px;stroke:var(--tp-ink)}
+.tp-sp-title .tp-en{color:var(--tp-sub);font-weight:500;font-size:14px;letter-spacing:.04em}
+.tp-sp-mid{width:100%;display:flex;flex-direction:column;align-items:center}
+.tp-sp-pair{display:flex;align-items:flex-start;justify-content:space-between;padding:0 30px;position:relative;width:100%}
+.tp-sp-pair .tp-linkwrap{left:122px;right:122px;top:10px;height:86px}
+.tp-sp-pair .tp-ava{width:82px;height:82px}
+.tp-sp-pair .tp-ava .tp-initial{font-size:30px}
+.tp-splash .tp-linkflow{opacity:.55;animation:tp-linkpulse 2.2s ease-in-out infinite}
+.tp-splash .tp-heart svg{fill:var(--tp-dark)}
+.tp-splash .tp-heart{animation:tp-pulse 2.2s ease-in-out infinite}
+.tp-splash .tp-who .tp-name svg{fill:var(--tp-dark)}
+.tp-sp-slogan{color:var(--tp-sub);font-size:13px;letter-spacing:.08em;margin:26px 0 0}
+.tp-sp-bottom{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.tp-sp-start{width:min(300px,84%);background:var(--tp-dark);color:#fff;border-radius:999px;
+padding:17px 0;font-size:16px;font-weight:600;letter-spacing:.14em;text-indent:.14em;box-shadow:0 16px 34px rgba(0,0,0,.20)}
+.tp-sp-start:active{transform:scale(.98)}
+.tp-sp-hint{color:#b0b0b5;font-size:12px;margin:0;letter-spacing:.04em}
+@media (max-height:760px){
+.tp-slogan{display:none}
+.tp-ava{width:56px;height:56px}
+.tp-linkwrap{left:96px;right:96px;height:62px}
+.tp-sp-pair .tp-ava{width:72px;height:72px}
+.tp-sp-pair .tp-linkwrap{left:112px;right:112px;height:76px}
+.tp-status{padding:8px 14px}
+.tp-noise{padding:9px 12px}
+.tp-nz{padding:6px 2px 5px}
+.tp-mainbtn{width:46px;height:46px;min-height:46px}
+}
+@media (max-height:640px){
+.tp-phone{padding-top:8px}
+.tp-dots,.tp-back{width:32px;height:32px;min-height:32px}
+.tp-title{font-size:16px}
+.tp-pair{padding-top:6px}
+.tp-ava{width:50px;height:50px}
+.tp-ava .tp-initial{font-size:22px}
+.tp-linkwrap{left:90px;right:90px;top:6px;height:56px}
+.tp-chars{margin-top:7px}
+.tp-posrow{margin-top:6px}
+.tp-status{margin-top:6px;padding:7px 14px}
+.tp-bars{height:19px}
+.tp-noise{margin-top:8px;padding:8px 12px}
+.tp-noise-grid{margin-top:6px}
+.tp-nz{padding:5px 2px 4px;gap:3px}
+.tp-nz svg{width:15px;height:15px}
+.tp-bottombar{margin-top:8px;padding:4px 8px}
+.tp-mainbtn{width:42px;height:42px;min-height:42px}
+.tp-sidebtn{gap:2px;padding:3px 10px}
+.tp-sp-pair .tp-ava{width:64px;height:64px}
+.tp-sp-pair .tp-linkwrap{left:104px;right:104px;height:68px}
+.tp-sp-slogan{margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){#tongpinScreen *{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -4713,7 +4928,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-49｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-50｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -5154,6 +5369,50 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <section class="screen app-screen" id="threadsScreen"></section>
 <section class="screen app-screen" id="tarotScreen"><header class="appbar"><button data-home>‹ 主屏幕</button><strong>塔罗</strong><span></span></header></section>
 <section class="screen app-screen" id="cinemaScreen"><header class="appbar"><button data-home>‹ 主屏幕</button><strong>一起看</strong><span></span></header></section>
+<!-- 同频 · In Sync -->
+<section class="screen app-screen" id="tongpinScreen">
+<div class="tp-phone">
+<div class="tp-top"><button class="tp-back" data-home type="button" aria-label="返回主屏幕">‹</button>
+<div class="tp-title"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>同频 <span class="tp-en">In Sync</span></div>
+<button class="tp-dots" id="tpDotsBtn" type="button" aria-label="查看详情"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
+<p class="tp-slogan">同一段时间，陪你一起过</p>
+<div class="tp-pair" ><div class="tp-linkwrap" aria-hidden="true"><svg class="tp-linksvg" viewBox="0 0 200 80" preserveAspectRatio="none"><path class="tp-linkbase" vector-effect="non-scaling-stroke" d="M1 40 C 38 16, 68 64, 100 40 C 132 16, 162 64, 199 40"/><path class="tp-linkflow" vector-effect="non-scaling-stroke" d="M1 40 C 38 16, 68 64, 100 40 C 132 16, 162 64, 199 40"/></svg><svg class="tp-spark tp-s1" viewBox="0 0 24 24"><path d="M12 1c.9 6.8 4.2 10.1 11 11-6.8.9-10.1 4.2-11 11-.9-6.8-4.2-10.1-11-11C7.8 11.1 11.1 7.8 12 1z"/></svg><svg class="tp-spark tp-s2" viewBox="0 0 24 24"><path d="M12 1c.9 6.8 4.2 10.1 11 11-6.8.9-10.1 4.2-11 11-.9-6.8-4.2-10.1-11-11C7.8 11.1 11.1 7.8 12 1z"/></svg><div class="tp-heart"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div></div>
+<div class="tp-who"><div class="tp-ringwrap"><div class="tp-ava" id="tpMyAva"><span class="tp-initial">我</span></div></div><span class="tp-name"><span id="tpMyName">我</span><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span></div>
+<div class="tp-who"><div class="tp-ringwrap"><div class="tp-ava" id="tpHisAva"><span class="tp-initial" id="tpHisInitial">梦</span></div></div><span class="tp-name"><span id="tpHisName">梦角</span><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span></div></div>
+<div class="tp-chars" id="tpChars"></div>
+<div class="tp-posrow"><div class="tp-pos"><svg class="tp-pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="tpPosText">他现在 · <b>还没来</b></span></div></div>
+<div class="tp-status"><div class="tp-bars"><i></i><i></i><i></i><i></i></div><div style="min-width:0"><div class="tp-t1" id="tpStatusTitle">连接状态 · 待连接</div><div class="tp-t2" id="tpStatusSub">点下面的播放，开始这段陪伴</div></div></div>
+<div class="tp-timerwrap"><div class="tp-ring"><svg viewBox="0 0 248 248"><circle class="tp-track" cx="124" cy="124" r="116"></circle><circle class="tp-prog" id="tpProg" cx="124" cy="124" r="116"></circle></svg>
+<div class="tp-center"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg><div class="tp-time" id="tpTimeText">25:00</div><div class="tp-timelabel" id="tpTimeLabel">一起专注吧</div></div></div>
+<div class="tp-durations" id="tpDurations"></div>
+<div class="tp-customrow" id="tpCustomRow"><span class="tp-clabel">陪伴</span><button class="tp-stepper" id="tpCustomMinus" type="button" aria-label="少一分钟">−</button><input type="number" id="tpCustomInput" min="1" max="240" value="30" inputmode="numeric" aria-label="自定义分钟数"><button class="tp-stepper" id="tpCustomPlus" type="button" aria-label="多一分钟">+</button><span class="tp-cunit">分钟</span><button class="tp-customok" id="tpCustomOk" type="button">确定</button></div></div>
+<div class="tp-noise"><div class="tp-noise-head"><div class="tp-noise-title"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>白噪音 <span class="tp-eqdot"></span><span class="tp-cur" id="tpNoiseCur">· 未开启</span></div>
+<div class="tp-vol"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg><input type="range" id="tpVol" min="0" max="100" value="45" aria-label="白噪音音量"></div></div>
+<div class="tp-noise-grid" id="tpNoiseGrid"></div></div>
+<p class="tp-donemsg" id="tpDoneMsg">这一段时间，陪你走完了。</p>
+<div class="tp-bottombar"><button class="tp-sidebtn" id="tpEndBtn" type="button" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>结束陪伴</button>
+<button class="tp-mainbtn" id="tpMainBtn" type="button" aria-label="开始陪伴"><svg id="tpMainIcon" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+<button class="tp-sidebtn" id="tpDetailBtn" type="button"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg>查看详情</button></div>
+<div class="tp-splash" id="tpSplash">
+<div class="tp-sp-top"><button class="tp-back" data-home type="button" aria-label="返回主屏幕">‹</button><div class="tp-sp-title"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>同频 <span class="tp-en">In Sync</span></div><span style="width:36px"></span></div>
+<div class="tp-sp-mid"><div class="tp-sp-pair" ><div class="tp-linkwrap" aria-hidden="true"><svg class="tp-linksvg" viewBox="0 0 200 80" preserveAspectRatio="none"><path class="tp-linkbase" vector-effect="non-scaling-stroke" d="M1 40 C 38 16, 68 64, 100 40 C 132 16, 162 64, 199 40"/><path class="tp-linkflow" vector-effect="non-scaling-stroke" d="M1 40 C 38 16, 68 64, 100 40 C 132 16, 162 64, 199 40"/></svg><svg class="tp-spark tp-s1" viewBox="0 0 24 24"><path d="M12 1c.9 6.8 4.2 10.1 11 11-6.8.9-10.1 4.2-11 11-.9-6.8-4.2-10.1-11-11C7.8 11.1 11.1 7.8 12 1z"/></svg><svg class="tp-spark tp-s2" viewBox="0 0 24 24"><path d="M12 1c.9 6.8 4.2 10.1 11 11-6.8.9-10.1 4.2-11 11-.9-6.8-4.2-10.1-11-11C7.8 11.1 11.1 7.8 12 1z"/></svg><div class="tp-heart"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div></div>
+<div class="tp-who"><div class="tp-ringwrap"><div class="tp-ava" id="tpSpMyAva"><span class="tp-initial">我</span></div></div><span class="tp-name"><span id="tpSpMyName">我</span><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span></div>
+<div class="tp-who"><div class="tp-ringwrap"><div class="tp-ava" id="tpSpHisAva"><span class="tp-initial" id="tpSpHisInitial">梦</span></div></div><span class="tp-name"><span id="tpSpHisName">梦角</span><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span></div></div><p class="tp-sp-slogan">同一段时间，陪你一起过</p></div>
+<div class="tp-sp-bottom"><button class="tp-sp-start" id="tpSpStart" type="button">开始陪伴</button><p class="tp-sp-hint">选一位梦角，同一段时间陪你一起过</p></div>
+</div>
+</div>
+<div class="tp-mask" id="tpMask"></div>
+<div class="tp-sheet" id="tpSheet" role="dialog" aria-label="陪伴详情"><div class="tp-grab"></div><h2>本次陪伴</h2>
+<p class="tp-sub">开始陪伴时，他的位置会随机出现一次，随机到什么就是什么，中途不会变。</p>
+<div class="tp-kv"><span>陪伴的梦角</span><span id="tpKvChar">梦角</span></div>
+<div class="tp-kv"><span>他现在</span><span id="tpKvPos">还没来</span></div>
+<div class="tp-kv"><span>设定时长</span><span id="tpKvDur">25 分钟</span></div>
+<div class="tp-kv"><span>已经陪伴</span><span id="tpKvElapsed">0 分 00 秒</span></div>
+<div class="tp-kv"><span>累计陪伴</span><span id="tpKvTotal">0 分钟</span></div>
+<div class="tp-kv"><span>白噪音</span><span id="tpKvNoise">未开启</span></div>
+<div class="tp-kv"><span>连接状态</span><span id="tpKvState">待连接</span></div>
+<p class="tp-note">自然声为真实录音：Robert EA Harvey、Luftrum、Gravity Sound、Glaneur de sons、W.carter（Wikimedia Commons，CC BY / CC BY-SA）</p></div>
+</section>
 <section class="screen app-screen" id="periodScreen">
 <div class="wrap">
   <header><button class="pd-back" data-home type="button" aria-label="返回主屏幕">‹</button>
@@ -6370,9 +6629,10 @@ cinema:{n:'一起看',g:'▶',open:'cinemaScreen'},
 tarot:{n:'塔罗',g:'☾',open:'tarotScreen'},
 threads:{n:'Threads',g:'@',open:'threadsContactsScreen'},
 chuanxun:{n:'传讯',g:'✉',open:'chuanxunContactsScreen'},
-period:{n:'小月历',g:'☽',open:'periodScreen'}
+period:{n:'小月历',g:'☽',open:'periodScreen'},
+tongpin:{n:'同频',g:'∞',open:'tongpinScreen'}
 };
-window.__s=339;const DEF_LAYOUT=[['wechat','imessage','music','pet','moru','instagram','weibo','call'],['letter','survey','icity','settings','phone','notes','cinema','tarot'],['threads','chuanxun','period']];
+window.__s=339;const DEF_LAYOUT=[['wechat','imessage','music','pet','moru','instagram','weibo','call'],['letter','survey','icity','settings','phone','notes','cinema','tarot'],['threads','chuanxun','period','tongpin']];
 function loadLayout(){
 const saved=J('l_layout',null);
 const pages=[[],[],[]];
@@ -7302,15 +7562,22 @@ loadCharacters().forEach(ch=>{const o=document.createElement('option');o.value=c
 el.value=[...el.options].some(o=>o.value===old)?old:'pub';
 }
 {try{const _chs=loadCharacters();let _chg=false;_chs.forEach(ch=>{if(Array.isArray(ch.lines)&&ch.lines.length&&ch.lines.every(t=>syIsPurgeCard(t))){ch.lines=[];_chg=true}});if(_chg)saveCharacters(_chs)}catch(e){}}
-function getCards(c){const ch=charObj(charKeyOf(c))||ctxChar();const a=CL.cards.map(x=>x.t).concat(ch?charPool(ch.id).cards.map(x=>x.t):[]).filter(s=>s&&s.trim()&&!syIsPurgeCard(s));return a}
-function randomCard(c){const a=getCards(c);return a.length?pick(a):''}
+function syVisibleText(t){return String(t==null?'':t).replace(/[\s\u200b-\u200d\ufeff]/g,'').length>0}
+function syIsEmptyMsg(x){if(!x||typeof x!=='object')return true;const k=x.k||'t';
+ if(k==='t')return !syVisibleText(x.t)&&!x.sid&&!x.vl&&!x.src&&!x.tid&&!x.go&&!x.song;
+ if(k==='s')return !x.sid;
+ if(k==='v')return !x.vl&&!x.src&&!x.data;
+ if(k==='img')return !x.src;
+ return false}
+function getCards(c){const ch=charObj(charKeyOf(c))||ctxChar();const a=CL.cards.map(x=>x.t).concat(ch?charPool(ch.id).cards.map(x=>x.t):[]).filter(s=>syVisibleText(s)&&!syIsPurgeCard(s));return a}
+function randomCard(c){const a=getCards(c);for(let i=0;i<8&&a.length;i++){const t=pick(a);if(syVisibleText(t))return t}return a.length?a[0]:''}
 window.__s=675;const trimEnd=s=>s.replace(/[\s。，、；,.;]+$/,'');
 function joinCards(n,c){
 const all=getCards(c).slice();
 const out=[];
 n=Math.min(n,all.length);
 while(out.length<n){out.push(all.splice(Math.floor(Math.random()*all.length),1)[0])}
-return out.map(trimEnd).filter(Boolean).join('，');
+return out.map(trimEnd).filter(syVisibleText).join('，');
 }
 function replyRange(cid){
 const id=cid||(typeof wxChar==='function'?(wxChar()||{}).id:null);
@@ -8121,7 +8388,7 @@ try{$('stkLibDelSel').onclick=()=>{if(!stkLibSel.size)return toast('先点选要
 /* ================= 字体库：画廊点选 + 手动直链；全局 / 每APP独立（按梦角隔离） =================
    存储（l_ 前缀自动进云同步/备份，只存名+链接）：l_fonts_v1 我的字体、l_font_global 全局、
    l_font_app_v1 {梦角id:{app:字体id|'__sys'|''跟随全局}}、l_font_gallery_cache 画廊缓存。 */
-const FONT_APPS=[['wechat','微信',['wechatScreen','chatScreen']],['imessage','iMessage',['imsgContactsScreen','imsgScreen','imsgInfoScreen']],['moru','moru',['moruContactsScreen','moruChatScreen']],['instagram','Instagram',['igScreen','igChatScreen','igChatSet']],['weibo','微博',['weiboScreen','wbProfScreen']],['threads','Threads',['threadsContactsScreen','threadsScreen']],['chuanxun','传讯',['chuanxunContactsScreen','chuanxunChatScreen']],['music','网易云音乐',['musicScreen','musicSetScreen']],['cinema','一起看',['cinemaScreen']],['tarot','塔罗',['tarotScreen']],['letter','写信',['lettersScreen','letterReadScreen','letterWriteScreen']],['survey','问卷',['surveyScreen']],['icity','iCity',['icityScreen']],['call','通话',['callScreen']],['pet','陪伴',['petScreen']],['phone','他的手机',['petPhoneScreen']],['notes','备忘录',['notesScreen']],['period','小月历',['periodScreen']]];
+const FONT_APPS=[['wechat','微信',['wechatScreen','chatScreen']],['imessage','iMessage',['imsgContactsScreen','imsgScreen','imsgInfoScreen']],['moru','moru',['moruContactsScreen','moruChatScreen']],['instagram','Instagram',['igScreen','igChatScreen','igChatSet']],['weibo','微博',['weiboScreen','wbProfScreen']],['threads','Threads',['threadsContactsScreen','threadsScreen']],['chuanxun','传讯',['chuanxunContactsScreen','chuanxunChatScreen']],['music','网易云音乐',['musicScreen','musicSetScreen']],['cinema','一起看',['cinemaScreen']],['tarot','塔罗',['tarotScreen']],['letter','写信',['lettersScreen','letterReadScreen','letterWriteScreen']],['survey','问卷',['surveyScreen']],['icity','iCity',['icityScreen']],['call','通话',['callScreen']],['pet','陪伴',['petScreen']],['phone','他的手机',['petPhoneScreen']],['notes','备忘录',['notesScreen']],['period','小月历',['periodScreen']],['tongpin','同频',['tongpinScreen']]];
 const FONT_SYS_STACK='-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif';
 const fontList=()=>{const v=J('l_fonts_v1',[]);return Array.isArray(v)?v.filter(f=>f&&f.id&&(f.url||f.local)):[]};
 const fontById=id=>fontList().find(f=>f.id===id)||null;
@@ -8432,7 +8699,7 @@ function syBatchStart(container,itemSel,delFn){
 /* ================= 微信聊天室与消息 ================= */
 function loadLog(id){
 const a=J(id?wxLogKey(id):'l_chat_log',[]);
-return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').map(x=>Object.assign({},x,{id:x.id||uid(),m:x.m?1:0,k:x.k||'t',t:x.t==null?'':x.t,q:x.q||null,ts:x.ts||0}));
+return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object'&&!syIsEmptyMsg(x)).map(x=>Object.assign({},x,{id:x.id||uid(),m:x.m?1:0,k:x.k||'t',t:x.t==null?'':x.t,q:x.q||null,ts:x.ts||0}));
 }
 let LOG=[],LOG_CHAR=null;
 function saveLog(){
@@ -8501,7 +8768,7 @@ row.append(av,colWrap);
 return row;
 }
 function addMsg(x,opts={}){
-x=Object.assign({id:uid(),ts:Date.now(),k:'t',m:0,q:null,t:''},x);
+x=Object.assign({id:uid(),ts:Date.now(),k:'t',m:0,q:null,t:''},x);if(syIsEmptyMsg(x))return null;
 const cid=opts.charId||WX_CHAR||(firstChar()&&firstChar().id);
 const ch=charById(cid);
 if(!cid)return x;
@@ -8766,11 +9033,10 @@ if(!qFlash(id&&findRow(id)))toast('找不到被引用的消息（可能已被删
 };
 }
 function makeCardText(c){
-if(!chance(cfg('cardProb',c))){
-return randomCard(c);
-}
-if(getCards(c).length>=2&&chance(cfg('cardMix',c)))return joinCards(randInt(cfg('mixMin',c),cfg('mixMax',c)),c);
-return randomCard(c);
+let t='';
+if(chance(cfg('cardProb',c))&&getCards(c).length>=2&&chance(cfg('cardMix',c)))t=joinCards(randInt(cfg('mixMin',c),cfg('mixMax',c)),c);
+if(!syVisibleText(t))t=randomCard(c);
+return syVisibleText(t)?t:'';
 }
 async function lRespond(opts={}){
 const rc=opts.charId||WX_CHAR;if(!rc)return;
@@ -8794,7 +9060,7 @@ x=addMsg({m:0,k:'v',vl:vlE.id,dur:vlE.dur,vt:vlE.text||'',q},{notify:true,charId
 x=addMsg({m:0,k:'s',sid:pick(st).id,q},{notify:true,charId:rc});
 }else{
 x=addMsg({m:0,t:makeCardText(rc),q},{notify:true,charId:rc});
-if(!document.hidden&&chance(cfg('recall',rc))){
+if(x&&!document.hidden&&chance(cfg('recall',rc))){
 const id=x.id;
 await sleep(2500+Math.random()*2000);
 recallMsg(id);
@@ -10413,7 +10679,84 @@ function bkU2B(d){
 /* 相册 full 记录的 data 可能是 dataURL 字符串或 Blob：Blob 打包成带标记的 dataURL */
 async function bkPackFull(x){return(x&&x.data instanceof Blob)?{id:x.id,data:await bkB2U(x.data),__blob:1}:x}
 function bkUnpackFull(x){return(x&&x.__blob)?{id:x.id,data:bkU2B(x.data)}:x}
-function bkDownload(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},60000)}
+/* 备份保存：分享文件优先（iOS/安卓浏览器）、APK 原生存文件、blob 下载兜底。
+   保存没确认前不报完成、不记上次备份时间。 */
+function bkIsApp(){return /SiyuApp\//.test(navigator.userAgent||'')||!!window.SiyuNative||!!window.__syIsApp}
+function bkShareVariant(blob,name){
+ if(!navigator.share||!navigator.canShare||typeof File==='undefined')return null;
+ const types=['application/json','application/octet-stream','text/plain',''];
+ for(const t of types){try{const f=new File([blob],name,t?{type:t}:undefined);
+  if(navigator.canShare({files:[f]}))return f}catch(e){}}
+ return null;
+}
+function bkBlobDownload(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},60000)}
+function bkChunkB64(ab){const u=new Uint8Array(ab);let bin='';const CH=0x8000;
+ for(let i=0;i<u.length;i+=CH)bin+=String.fromCharCode.apply(null,u.subarray(i,i+CH));return btoa(bin)}
+async function bkNativeSave(blob,name,say){
+ const br=window.SiyuNative;
+ if(!br||typeof br.saveFileStart!=='function')throw new Error('当前安卓版还没有存文件功能，请先更新安卓版再回来导出（覆盖安装，资料都在）');
+ if(!br.saveFileStart(name))throw new Error('没能打开保存位置，请再点一次');
+ say('请在系统窗口里选保存位置…');
+ const t0=Date.now();
+ while(true){
+  const st=String(br.saveFileState()||'');
+  if(st==='ready')break;
+  if(st==='cancelled')return 'cancelled';
+  if(st.indexOf('error')===0)throw new Error(st.slice(6)||'保存失败');
+  if(Date.now()-t0>10*60*1000)throw new Error('等太久了，请再点一次保存');
+  await sleep(400);
+ }
+ let off=0;const STEP=192*1024;
+ while(off<blob.size){
+  const ab=await blob.slice(off,off+STEP).arrayBuffer();
+  if(!br.saveFileChunk(bkChunkB64(ab)))throw new Error('写入文件失败，备份没有保存完整');
+  off+=STEP;say('正在保存到手机… '+Math.min(100,Math.round(off/blob.size*100))+'%');
+ }
+ if(!br.saveFileFinish())throw new Error('保存收尾失败，请检查文件是否完整');
+ return 'saved';
+}
+function bkShowSavePanel(blob,name,iso,say,summary){
+ const old=$('bkSavePanel');if(old)old.remove();
+ const row=document.querySelector('#sec-data .backup-actions');if(!row)return;
+ const panel=document.createElement('div');panel.id='bkSavePanel';
+ const p=document.createElement('p');
+ p.textContent='备份已打包好（'+summary+'）。点下面按钮保存，保存完成前不要关页面。备份含聊天等个人资料，请存到自己放心的位置。';
+ panel.appendChild(p);
+ const btnRow=document.createElement('div');btnRow.className='bk-save-row';panel.appendChild(btnRow);
+ const done=msg=>{lsSet('l_last_backup',iso);say(msg);toast('备份已保存')};
+ const mk=(txt,pri,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;
+  if(pri)b.className='pri';b.onclick=async()=>{btnRow.querySelectorAll('button').forEach(x=>x.disabled=true);
+   try{await fn()}catch(e){say('保存失败：'+(e&&e.message||e)+'。备份还在这个页面里，可以再点一次，或换一种保存方式。');toast('保存失败')}
+   btnRow.querySelectorAll('button').forEach(x=>x.disabled=false)};btnRow.appendChild(b);return b};
+ const shareFile=bkShareVariant(blob,name);
+ const nativeOk=!!(window.SiyuNative&&typeof window.SiyuNative.saveFileStart==='function');
+ if(bkIsApp()&&nativeOk){
+  mk('💾 保存到手机',true,async()=>{const r=await bkNativeSave(blob,name,say);
+   if(r==='cancelled')say('已取消保存，备份还没存好，可以再点一次「保存到手机」。');
+   else done('备份保存完成：'+name+'。凭证（登录 Cookie 等）未包含。')});
+ }
+ if(shareFile){
+  mk('📁 分享 / 存到文件',!nativeOk,async()=>{
+   try{await navigator.share({files:[shareFile],title:name})}
+   catch(e){if(e&&e.name==='AbortError'){say('已取消分享，备份还没保存，可以再点一次。');return}throw e}
+   done('备份已分享保存：'+name+'。凭证（登录 Cookie 等）未包含。')});
+ }
+ mk('⬇ 下载文件',!nativeOk&&!shareFile,async()=>{
+  if(bkIsApp()&&!nativeOk&&!shareFile){
+   say('当前安卓版不支持直接下载备份文件。请先把安卓版更新到最新版，再回来点导出（覆盖安装，资料都在）；更新后这里会出现「保存到手机」。');
+   toast('请先更新安卓版');return;
+  }
+  bkBlobDownload(blob,name);
+  say('已交给浏览器下载 '+name+'。请到浏览器的下载列表确认文件真的下载好了；没看到的话，回来点「分享 / 存到文件」。确认下载好之前，先不要清数据。');
+ });
+ if(!shareFile&&!nativeOk&&!bkIsApp()){
+  const tip=document.createElement('p');tip.style.margin='10px 0 0';
+  tip.textContent='当前浏览器不支持文件分享，下载没反应的话，换系统自带浏览器（Safari / Chrome）打开本站再导出。';
+  panel.appendChild(tip);
+ }
+ row.after(panel);
+ try{panel.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+}
 /* 不依赖原生 confirm（被自定义弹窗接管后在文件选择器场景会反复触发），用 Promise 弹窗 */
 function bkAsk(msg,okTxt){return new Promise(ok=>{
  const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#0007;display:grid;place-items:center';
@@ -10447,14 +10790,9 @@ window.__s=2534;if($('exportFullBackup'))$('exportFullBackup').onclick=async()=>
   const blob=new Blob(parts,{type:'application/json'});
   const name='Pocket-Companion-完整备份-'+iso.replace(/[:.]/g,'-')+'.json';
   bkLast={blob,name};
-  bkDownload(blob,name);
-  lsSet('l_last_backup',iso);
-  say('备份完成（'+Math.round(blob.size/1024/1024*10)/10+'MB）：'+counts.storage+' 项资料、'+counts.portraits+' 张立绘、'+counts.galleryItems+' 张相册、'+counts.videos+' 个视频。\n凭证（登录 Cookie 等）未包含。若没有弹出保存，可点下方「存到文件 App」。');
-  const row=document.querySelector('#sec-data .backup-actions');
-  if(row&&!$('bkShareBtn')){const b=document.createElement('button');b.id='bkShareBtn';b.textContent='📁 存到「文件」App';b.onclick=async()=>{
-   if(!bkLast)return;const f=new File([bkLast.blob],bkLast.name,{type:'application/json'});
-   try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:bkLast.name});else toast('当前浏览器不支持分享，请使用已下载的文件')}catch(e){if(e&&e.name!=='AbortError')toast('分享失败：'+e.message)}
-  };row.append(b)}
+  const summary=(Math.round(blob.size/1024/1024*10)/10)+'MB，'+counts.storage+' 项资料、'+counts.portraits+' 张立绘、'+counts.galleryItems+' 张相册、'+counts.videos+' 个视频';
+  bkShowSavePanel(blob,name,iso,say,summary);
+  say('备份已打包好（'+summary+'），点下方按钮保存。凭证（登录 Cookie 等）未包含。');
  }catch(err){say('备份失败：'+err.message);toast('备份失败：'+err.message)}
 };
 window.__s=2567;if($('chooseFullBackup'))$('chooseFullBackup').onclick=()=>$('fullBackupInput').click();
@@ -15182,7 +15520,7 @@ window.__s=6623;if(!WB_PROF.co||typeof WB_PROF.co!=='object')WB_PROF.co={};
 
 let WB_DMS;try{WB_DMS=J('l_wb_dms',{})
 }catch(__e){__rep(__e,6625)}
-window.__s=6626;if(!WB_DMS||typeof WB_DMS!=='object')WB_DMS={};
+window.__s=6626;if(!WB_DMS||typeof WB_DMS!=='object')WB_DMS={};Object.keys(WB_DMS).forEach(k=>{if(Array.isArray(WB_DMS[k]))WB_DMS[k]=WB_DMS[k].filter(x=>!syIsEmptyMsg(x))});
 
 let WB_SH;try{WB_SH=J('l_wb_sh',{exp:120,signedToday:false,lastSignDate:'',topicId:'l_super'})
 }catch(__e){__rep(__e,6628)}
@@ -15806,6 +16144,7 @@ const lm=(i===0&&chance(cfg('wbQuote',contactId)))?lPickQuoteAny(thread,v=>v.k==
 const lq=lm?{w:lm.from==='me'?'me':contactId,t:lm.k==='s'?'[表情包]':String(lm.t).slice(0,40),id:lm.id}:null;
 if(st.length&&chance(cfg('sticker',contactId)))m={k:'s',sid:pick(st).id,t:'',q:lq};
 else m={k:'t',t:makeCardText(contactId),q:lq};
+if(syIsEmptyMsg(m))continue;
 rdAll(()=>thread,v=>v.from==='me',saveWbDms);
 thread.push({id:uid(),from:'pet',ts:Date.now(),...m});saveWbDms();
 if(activeScreen==='weiboScreen'&&wbTab==='dm'&&wbDmContact===contactId&&!document.hidden){
@@ -17564,7 +17903,7 @@ let IM_BUBBLE_STYLES;try{IM_BUBBLE_STYLES=BUB.map(t=>({id:t.id,name:t.name}))
 
 function loadImLog(id){
 const a=J(id?imLogKey(id):'l_imsg_log',[]);
-return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').map(x=>Object.assign({},x,{id:x.id||uid(),m:x.m?1:0,k:x.k||'t',t:x.t==null?'':x.t,q:x.q||null,ts:x.ts||0}));
+return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object'&&!syIsEmptyMsg(x)).map(x=>Object.assign({},x,{id:x.id||uid(),m:x.m?1:0,k:x.k||'t',t:x.t==null?'':x.t,q:x.q||null,ts:x.ts||0}));
 }
 let IM=[],IM_LOG_CHAR=null;
 window.__s=8668;const saveIm=()=>{const _id=IM_CHAR||IM_LOG_CHAR;if(_id)S(imLogKey(_id),IM)};
@@ -17764,7 +18103,7 @@ try{RENDER.imsgScreen=renderIm;
 }catch(__e){__rep(__e,8828)}
 
 function addImMsg(m,text,extra={}){
-const item={id:uid(),m,k:extra.k||'t',t:text||'',sid:extra.sid,vl:extra.vl||null,dur:extra.dur||0,vt:extra.vt||'',q:extra.q||null,refused:extra.refused||undefined,ts:Date.now()};
+const item={id:uid(),m,k:extra.k||'t',t:text||'',sid:extra.sid,vl:extra.vl||null,dur:extra.dur||0,vt:extra.vt||'',q:extra.q||null,refused:extra.refused||undefined,ts:Date.now()};if(syIsEmptyMsg(item))return null;
 const cid=extra.charId||IM_CHAR||(firstChar()&&firstChar().id);
 const ch=charById(cid);
 if(!cid)return item;
@@ -18845,7 +19184,7 @@ window.__s=9429;const saveIg=()=>S('l_ig',IG);
 let IG_CHAR=null;
 function igCharKey(){return IG_CHAR&&isValidChar(IG_CHAR)?IG_CHAR:(firstChar()?('c:'+firstChar().id):'pet')}
 function igChar(){return charById(charKeyOf(igCharKey()))||firstChar()}
-function igThread(k){const key=k||igCharKey();if(!IG.chats||typeof IG.chats!=='object')IG.chats={};if(!Array.isArray(IG.chats[key]))IG.chats[key]=[];return IG.chats[key]}
+function igThread(k){const key=k||igCharKey();if(!IG.chats||typeof IG.chats!=='object')IG.chats={};if(!Array.isArray(IG.chats[key]))IG.chats[key]=[];IG.chats[key]=IG.chats[key].filter(x=>!syIsEmptyMsg(x));return IG.chats[key]}
 function igUnreadKey(k){return 'l_ig_unread_'+(k||igCharKey())}
 function igUnreadTotal(){let n=unreadN('l_ig_unread');loadCharacters().forEach(c=>{n+=unreadN(igUnreadKey('c:'+c.id))});return n}
 function igMigrateLegacy(){
@@ -20157,7 +20496,7 @@ igQuote=null;$('igQb').classList.add('hidden');inp.value='';
 igAfterMine({id:uid(),m:1,k:sid?'s':'t',t,sid:sid||null,q,ts:Date.now()});
 }
 window.__s=10660;const igTimers={},igBusyChars=new Set(),igTypingKeys=new Set();
-function igPushPet(m,key){
+function igPushPet(m,key){if(syIsEmptyMsg(m))return;
 const _k=key||igCharKey();
 rdAll(()=>igThread(_k),v=>v.m,saveIg);
 igThread(_k).push({id:uid(),m:0,ts:Date.now(),...m});saveIg();
@@ -21223,7 +21562,7 @@ try{rdSweep();
 let MORU=[];
 const moruLogKey=id=>'l_moru_'+id;
 const moruUnreadKey=id=>'l_moru_unread_'+id;
-function loadMoruLog(id){const a=J(moruLogKey(id),[]);return Array.isArray(a)?a:[]}
+function loadMoruLog(id){const a=J(moruLogKey(id),[]);return Array.isArray(a)?a.filter(x=>!syIsEmptyMsg(x)):[]}
 function saveMoruLog(id){if(id)S(moruLogKey(id),id===MORU_CHAR?MORU:loadMoruLog(id))}
 const saveMoru=()=>saveMoruLog(MORU_CHAR);
 const moruMeAv=()=>ls('l_moru_me')||meAv();
@@ -21364,7 +21703,7 @@ try{RENDER.moruChatScreen=renderMoru}catch(__e){__rep(__e,12101)}
 function addMoruMsg(m,text,extra={}){
 const cid=extra.charId||MORU_CHAR;
 if(!cid||!charById(cid))return null;
-const item={id:uid(),m,k:extra.k||'t',t:extra.t||text||'',sid:extra.sid||null,vl:extra.vl||null,q:extra.q||null,go:extra.go||null,tid:extra.tid||null,u:extra.u||null,dur:extra.dur||0,vt:extra.vt||'',ev:extra.ev||null,song:extra.song||null,sec:extra.sec||0,songs:extra.songs||0,abn:extra.abn||null,oid:extra.oid||null,refused:extra.refused||undefined,ts:extra.ts||Date.now()};
+const item={id:uid(),m,k:extra.k||'t',t:extra.t||text||'',sid:extra.sid||null,vl:extra.vl||null,q:extra.q||null,go:extra.go||null,tid:extra.tid||null,u:extra.u||null,dur:extra.dur||0,vt:extra.vt||'',ev:extra.ev||null,song:extra.song||null,sec:extra.sec||0,songs:extra.songs||0,abn:extra.abn||null,oid:extra.oid||null,refused:extra.refused||undefined,ts:extra.ts||Date.now()};if(syIsEmptyMsg(item))return null;
 const focus=cid===MORU_CHAR;
 const arr=focus?MORU:loadMoruLog(cid);
 if(m)item.rd=0;else rdAll(()=>arr,v=>v.m,()=>S(moruLogKey(cid),arr));
@@ -21653,7 +21992,7 @@ wb.addEventListener('mouseleave',moruRecEnd);
 let TH=[];
 const thLogKey=id=>'l_threads_posts_'+id;
 const thUnreadKey=id=>'l_threads_unread_'+id;
-function loadThLog(id){const a=J(thLogKey(id),[]);return Array.isArray(a)?a:[]}
+function loadThLog(id){const a=J(thLogKey(id),[]);return Array.isArray(a)?a.filter(x=>!syIsEmptyMsg(x)):[]}
 const saveTh=()=>{if(TH_CHAR)S(thLogKey(TH_CHAR),TH)};
 let thQuote=null,thShow=60;
 function thUnreadTotal(){return loadCharacters().reduce((n,c)=>n+unreadN(thUnreadKey(c.id)),0)}
@@ -21921,7 +22260,7 @@ TH.push(m);saveTh();renderThreads();
 thMaybeLike(TH_CHAR,m.id);
 thScheduleReply(TH_CHAR);
 }
-function thPushPet(cid,m){
+function thPushPet(cid,m){if(syIsEmptyMsg(m))return null;
 const item=Object.assign({id:uid(),m:0,ts:Date.now(),lk:{}},m);
 const arr=cid===TH_CHAR?TH:loadThLog(cid);
 arr.push(item);S(thLogKey(cid),arr);
@@ -22930,7 +23269,7 @@ const cxLogKey=id=>'l_cx_'+id,cxUnreadKey=id=>'l_cx_unread_'+id,cxCfgKey=id=>'l_
 const CX_DEF={nav:'chuanxun',bg:'#ffffff',bgImage:'',frame:'circle',font:'default',input:'capsule',css:'',cssOn:true,glassT:45,glassBlur:18};
 function cxCfgOf(id){const v=J(cxCfgKey(id),null);return Object.assign({},CX_DEF,(v&&typeof v==='object')?v:{})}
 function cxCfgSave(id,p){S(cxCfgKey(id),Object.assign(cxCfgOf(id),p));if(id===CX_CHAR)renderCx()}
-function loadCxLog(id){const a=J(cxLogKey(id),[]);return Array.isArray(a)?a:[]}
+function loadCxLog(id){const a=J(cxLogKey(id),[]);return Array.isArray(a)?a.filter(x=>!syIsEmptyMsg(x)):[]}
 function cxUnreadTotal(){return loadCharacters().reduce((n,c)=>n+unreadN(cxUnreadKey(c.id)),0)}
 function cxPreview(x){if(!x)return '';if(x.k==='s')return '[表情包]';if(x.k==='v')return '[语音消息]';if(x.k==='img')return '[照片]';return String(x.t||'')}
 function cxFrameCls(f){return f==='ring'?' cx-frame-ring':f==='square'?' cx-frame-square':f==='line'?' cx-frame-line':''}
@@ -23010,7 +23349,7 @@ winScroll('__winCx',b);
 try{RENDER.chuanxunChatScreen=renderCx}catch(__e){__rep(__e,12111)}
 function addCxMsg(m,text,extra={}){
 const cid=extra.charId||CX_CHAR;if(!cid||!charById(cid))return null;
-const item={id:uid(),m,k:extra.k||'t',t:extra.t||text||'',sid:extra.sid||null,src:extra.src||null,vl:extra.vl||null,q:extra.q||null,dur:extra.dur||0,vt:extra.vt||'',refused:extra.refused||undefined,ts:extra.ts||Date.now()};
+const item={id:uid(),m,k:extra.k||'t',t:extra.t||text||'',sid:extra.sid||null,src:extra.src||null,vl:extra.vl||null,q:extra.q||null,dur:extra.dur||0,vt:extra.vt||'',refused:extra.refused||undefined,ts:extra.ts||Date.now()};if(syIsEmptyMsg(item))return null;
 const focus=cid===CX_CHAR,arr=focus?CX:loadCxLog(cid);
 if(m)item.rd=0;else rdAll(()=>arr,v=>v.m,()=>S(cxLogKey(cid),arr));
 arr.push(item);S(cxLogKey(cid),arr);
@@ -23584,7 +23923,7 @@ let gSetMuteBy=null,gSetAdd=false,gSetKickMode=false;
 const gProb=(k,who,def)=>{try{const v=(who&&who!=='me'&&typeof cfg==='function')?cfg(k,who):def;return typeof v==='number'?v:def}catch(e){return def}};
 const gChance=(k,who,def)=>Math.random()*100<gProb(k,who,def);
 function gApplyTheme(el,g){if(!el||!g)return;el.classList.remove('grp-app-wechat','grp-app-imsg','grp-app-ig','grp-app-moru','grp-app-threads','grp-app-cx','grp-app-wb');el.classList.add('grp-app-'+(g.app||'wechat'))}
-const gLoad=()=>{const a=J(GKEY,[]);return Array.isArray(a)?a:[]};
+const gLoad=()=>{const a=J(GKEY,[]);if(Array.isArray(a))a.forEach(g=>{if(g&&Array.isArray(g.msgs))g.msgs=g.msgs.filter(x=>!syIsEmptyMsg(x))});return Array.isArray(a)?a:[]};
 const gSave=a=>S(GKEY,a);
 const gById=id=>gLoad().find(g=>g.id===id)||null;
 const gNameOf=who=>who==='me'?userName():(charById(who)?charById(who).name:'梦角');
@@ -23954,13 +24293,13 @@ function gPushMsg(gid,m){
  }
  return g;
 }
-function gSpeak(gid,who,text){
+function gSpeak(gid,who,text){if(!syVisibleText(text))return false;
  const g=gById(gid);if(!g||gIsMuted(g,who))return false;
  gPushMsg(gid,{id:uid(),from:who,t:text,ts:Date.now()});return true;
 }
 function gMemberSpeakOnce(gid,cid,mentioned){
  const gg=gById(gid);if(!gg||!gg.members.includes(cid)||gIsMuted(gg,cid))return;
- let text=randomCard(cid);
+ let text=randomCard(cid);if(!syVisibleText(text))return;
  if(gChance('grpMention',cid,20)){
   const others=gPeople(gg).filter(w=>w!==cid);
   const target=mentioned?'me':pick(others);
@@ -24606,7 +24945,402 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-49*/
+
+/* ===== 同频 · In Sync =====
+   梦角/用户头像名字读站里现有资料；状态按梦角隔离存 l_tongpin_v1
+   （l_ 前缀自动进账号云同步，只存偏好/累计/会话快照，不存音频）。
+   切到桌面/其他 APP 计时与白噪音继续，回来按时间戳算准。 */
+try{(function(){
+const TP_POSITIONS=["在我身边","在我左边","在我右边","坐在我对面","靠在我肩上","在我身后","趴在我桌边","站在我窗边","坐在我床边","陪我在沙发上","在我房间门口","靠在门框上看着我","坐在我脚边","枕在我腿上","站在我身后看着我写字"];
+const TP_NOISES=[
+{id:"rain",file:"assets/sound-rain.mp3",name:"雨声",icon:'<path d="M7 15a5 5 0 1 1 .9-9.9A6 6 0 0 1 19.5 7 4.2 4.2 0 0 1 18 15H7z"/><path d="M8 18.5l-.8 2M12.5 18.5l-.8 2M17 18.5l-.8 2"/>'},
+{id:"forest",file:"assets/sound-forest.mp3",name:"森林",icon:'<path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>'},
+{id:"ocean",file:"assets/sound-ocean.mp3",name:"海洋",icon:'<path d="M3 9c3-2.5 6-2.5 9 0s6 2.5 9 0M3 14c3-2.5 6-2.5 9 0s6 2.5 9 0M3 19c3-2.5 6-2.5 9 0s6 2.5 9 0"/>'},
+{id:"wind",file:"assets/sound-wind.mp3",name:"风声",icon:'<path d="M3 8h10a3 3 0 1 0-3-3M2 12.5h15a3 3 0 1 1-3 3M3 17h6"/>'},
+{id:"night",file:"assets/sound-night.mp3",name:"夜晚",icon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'}];
+const TP_DURATIONS=[15,25,45,60];
+const TP_KEY='l_tongpin_v1';
+let store=J(TP_KEY,null);if(!store||typeof store!=='object')store={sel:null,by:{}};
+if(!store.by||typeof store.by!=='object')store.by={};
+function tpSave(){lsSet(TP_KEY,JSON.stringify(store));try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}}
+function tpPref(id){if(!store.by[id])store.by[id]={mode:'down',totalSec:25*60,customMin:null,usingCustom:false,noiseId:null,vol:45,accum:0,sessions:0,session:null};return store.by[id]}
+const sessions={};let tickTimer=null,splashDone=false;
+function tpChars(){try{return loadCharacters()}catch(e){return[]}}
+function tpCurId(){const l=tpChars();if(!l.length)return null;if(store.sel&&l.some(c=>c.id===store.sel))return store.sel;return l[0].id}
+function tpSess(id){
+ if(sessions[id])return sessions[id];
+ const p=tpPref(id),sv=p.session;
+ const s=sv&&typeof sv==='object'?{state:sv.state||'idle',position:sv.position||null,mode:sv.mode||p.mode,totalSec:sv.totalSec||p.totalSec,
+  remainSec:typeof sv.remainSec==='number'?sv.remainSec:(sv.totalSec||p.totalSec),elapsedBase:sv.elapsedBase||0,
+  upStartAt:sv.upStartAt||0,endAt:sv.endAt||0,counted:sv.counted||0}
+ :{state:'idle',position:null,mode:p.mode,totalSec:p.totalSec,remainSec:p.totalSec,elapsedBase:0,upStartAt:0,endAt:0,counted:0};
+ sessions[id]=s;
+ if(s.state==='running'&&s.mode==='down'&&s.endAt&&Date.now()>=s.endAt){s.remainSec=0;tpFinish(id,true)}
+ return s;
+}
+function tpPersist(id){const s=sessions[id];if(!s)return;const p=tpPref(id);
+ p.session=s.state==='idle'?null:{state:s.state,position:s.position,mode:s.mode,totalSec:s.totalSec,
+  remainSec:tpRemain(s),elapsedBase:s.mode==='up'?(s.state==='running'?s.elapsedBase:tpElapsed(s)):0,upStartAt:s.state==='running'&&s.mode==='up'?s.upStartAt:0,
+  endAt:s.state==='running'&&s.mode==='down'?s.endAt:0,counted:s.counted};
+ tpSave();}
+function tpRemain(s){if(s.mode==='up')return 0;return s.state==='running'?Math.max(0,(s.endAt-Date.now())/1000):Math.max(0,s.remainSec)}
+function tpElapsed(s){if(s.mode==='up')return s.state==='running'?s.elapsedBase+(Date.now()-s.upStartAt)/1000:s.elapsedBase;
+ return Math.max(0,s.totalSec-tpRemain(s))}
+function tpCountAccum(id){const s=sessions[id],p=tpPref(id);const el=tpElapsed(s);
+ if(el>s.counted){p.accum=(p.accum||0)+(el-s.counted);s.counted=el}}
+function tpFmt(sec){sec=Math.max(0,Math.ceil(sec));const m=Math.floor(sec/60),x=sec%60;
+ return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+function tpFmtElapsed(sec){sec=Math.floor(Math.max(0,sec));return Math.floor(sec/60)+' 分 '+((sec%60)<10?'0':'')+(sec%60)+' 秒'}
+function tpFmtTotal(sec){sec=Math.floor(Math.max(0,sec));if(sec<3600)return Math.floor(sec/60)+' 分钟';
+ return Math.floor(sec/3600)+' 小时 '+Math.floor((sec%3600)/60)+' 分钟'}
+const CIRC=2*Math.PI*116;
+function tpSetAva(el,url,initial){
+ if(!el)return;el.innerHTML='';
+ if(url){const im=document.createElement('img');im.src=url;im.alt='';im.onerror=()=>{el.innerHTML='<span class="tp-initial"></span>';el.firstChild.textContent=initial};el.appendChild(im)}
+ else{const sp=document.createElement('span');sp.className='tp-initial';sp.textContent=initial;el.appendChild(sp)}
+}
+function tpRenderPeople(){
+ const id=tpCurId(),ch=id?charById(id):null;
+ const myName=(ls('l_name_user')||'').trim()||'我';
+ ['tp','tpSp'].forEach(p=>{
+  tpSetAva($(p+'MyAva'),meAv(),myName.slice(0,1));
+  if($(p+'MyName'))$(p+'MyName').textContent=myName;
+  tpSetAva($(p+'HisAva'),ch?cAvatar(ch):'',ch?cName(ch).slice(0,1).toUpperCase():'梦');
+  if($(p+'HisName'))$(p+'HisName').textContent=ch?cName(ch):'梦角';
+  if($(p+'HisInitial'))$(p+'HisInitial').textContent=ch?cName(ch).slice(0,1).toUpperCase():'梦';
+ });
+}
+function tpRenderChars(){
+ const box=$('tpChars');if(!box)return;box.innerHTML='';
+ const l=tpChars(),cur=tpCurId();
+ if(!l.length){const d=document.createElement('span');d.className='tp-chip';d.textContent='还没有梦角，先去设置里添加一位';box.appendChild(d);return}
+ l.forEach(c=>{
+  const b=document.createElement('button');b.type='button';b.className='tp-chip'+(c.id===cur?' on':'');
+  const dot=document.createElement('span');dot.className='tp-dot';
+  const av=cAvatar(c);
+  if(av){const im=document.createElement('img');im.src=av;im.alt='';dot.appendChild(im)}
+  else dot.textContent=cName(c).slice(0,1).toUpperCase();
+  b.appendChild(dot);b.appendChild(document.createTextNode(cName(c)));
+  const s=sessions[c.id]||(tpPref(c.id).session?tpSess(c.id):null);
+  if(s&&(s.state==='running'||s.state==='paused')){const live=document.createElement('span');live.className='tp-live';live.title=s.state==='running'?'陪伴中':'已暂停';b.appendChild(live)}
+  b.onclick=()=>tpSelect(c.id);
+  box.appendChild(b);
+ });
+}
+function tpSelect(id){
+ if(id===tpCurId())return;
+ tpTeardown(0.5);
+ store.sel=id;tpSave();
+ const s=tpSess(id),p=tpPref(id);
+ $('tpVol').value=p.vol;
+ tpRenderAll();
+ if(s.state==='running'&&p.noiseId)tpPlayNoise(p.noiseId,id);
+}
+function tpRenderDurations(){
+ const box=$('tpDurations');if(!box)return;box.innerHTML='';
+ const id=tpCurId();if(!id)return;const p=tpPref(id),s=tpSess(id);
+ const locked=s.state==='running'||s.state==='paused';
+ const up=document.createElement('button');up.type='button';
+ up.className='tp-dur'+(s.mode==='up'?' on':'');up.textContent='正计时';
+ up.onclick=()=>{if(locked)return;$('tpCustomRow').classList.remove('open');
+  p.mode='up';s.mode='up';s.state='idle';s.position=null;s.elapsedBase=0;s.counted=0;tpPersist(id);tpRenderAll()};
+ box.appendChild(up);
+ TP_DURATIONS.forEach(m=>{
+  const b=document.createElement('button');b.type='button';
+  b.className='tp-dur'+(s.mode==='down'&&!p.usingCustom&&s.totalSec===m*60?' on':'');
+  b.textContent=m+' 分钟';
+  b.onclick=()=>{if(locked)return;p.usingCustom=false;$('tpCustomRow').classList.remove('open');
+   p.mode='down';p.totalSec=m*60;s.mode='down';s.totalSec=m*60;s.remainSec=m*60;s.state='idle';s.position=null;s.counted=0;tpPersist(id);tpRenderAll()};
+  box.appendChild(b);
+ });
+ const c=document.createElement('button');c.type='button';
+ c.className='tp-dur'+(s.mode==='down'&&p.usingCustom?' on':'');
+ c.textContent=p.usingCustom?p.customMin+' 分钟':'自定义';
+ c.onclick=()=>{if(locked)return;const row=$('tpCustomRow');const opening=!row.classList.contains('open');
+  row.classList.toggle('open',opening);
+  if(opening){$('tpCustomInput').value=p.customMin||Math.round(s.totalSec/60);
+   try{$('tpCustomInput').focus();$('tpCustomInput').select()}catch(e){}}};
+ box.appendChild(c);
+}
+function tpRenderNoises(){
+ const box=$('tpNoiseGrid');if(!box)return;box.innerHTML='';
+ const id=tpCurId(),p=id?tpPref(id):null;
+ TP_NOISES.forEach(n=>{
+  const b=document.createElement('button');b.type='button';
+  b.className='tp-nz'+(p&&p.noiseId===n.id?' on':'');
+  b.innerHTML='<svg viewBox="0 0 24 24">'+n.icon+'</svg>'+n.name;
+  b.onclick=()=>{
+   if(!id)return;tpUnlockAudio();
+   if(p.noiseId===n.id){p.noiseId=null;tpSave();tpTeardown(0.9);tpRenderNoises();tpSyncSheet();return}
+   p.noiseId=n.id;tpSave();tpPlayNoise(n.id,id);tpRenderNoises();tpSyncSheet();
+  };
+  box.appendChild(b);
+ });
+ const cur=p?TP_NOISES.find(n=>n.id===p.noiseId):null;
+ $('tpNoiseCur').textContent=cur?'· '+cur.name:'· 未开启';
+}
+function tpSyncTimer(){
+ const id=tpCurId(),label=$('tpTimeLabel');if(!label)return;
+ const prog=$('tpProg');prog.style.strokeDasharray=CIRC;
+ if(!id){$('tpTimeText').textContent='--:--';label.textContent='还没有梦角';prog.style.strokeDashoffset=CIRC;return}
+ const s=tpSess(id);let str,frac;
+ if(s.mode==='up'){const el=tpElapsed(s);str=tpFmt(Math.floor(el));frac=(el%60)/60;
+  label.textContent=s.state==='running'?'正计时 · 陪伴中':s.state==='paused'?'暂停中，他还在':'不限时';
+ }else{const rem=tpRemain(s);str=tpFmt(rem);frac=s.totalSec?1-rem/s.totalSec:0;
+  label.textContent=s.state==='running'?'已陪伴 '+tpFmt(tpElapsed(s)):s.state==='paused'?'暂停中，他还在':
+   s.state==='done'?'陪伴完成':'一起专注吧';
+ }
+ $('tpTimeText').textContent=str;
+ $('tpTimeText').classList.toggle('long',str.length>5);
+ prog.style.strokeDashoffset=CIRC*(1-Math.max(0,Math.min(1,frac)));
+}
+function tpSyncState(){
+ const scr=$('tongpinScreen'),id=tpCurId(),s=id?tpSess(id):null;
+ const st=s?s.state:'idle';
+ scr.classList.toggle('tp-running',st==='running');
+ scr.classList.toggle('tp-done',st==='done');
+ const title=$('tpStatusTitle'),sub=$('tpStatusSub'),icon=$('tpMainIcon'),main=$('tpMainBtn');
+ if(st==='running'){title.textContent='连接状态 · 连接顺利';sub.textContent='信号稳定，陪伴持续中';
+  icon.innerHTML='<rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/>';
+  main.setAttribute('aria-label','暂停陪伴');
+ }else if(st==='paused'){title.textContent='连接状态 · 已暂停';sub.textContent='他还在原地等你回来';
+  icon.innerHTML='<path d="M8 5.5v13l11-6.5z"/>';main.setAttribute('aria-label','继续陪伴');
+ }else if(st==='done'){title.textContent='连接状态 · 陪伴完成';sub.textContent='这一段时间，你们一起走完了';
+  icon.innerHTML='<path d="M8 5.5v13l11-6.5z"/>';main.setAttribute('aria-label','再来一段陪伴');
+ }else{title.textContent='连接状态 · 待连接';sub.textContent=id?'点下面的播放，开始这段陪伴':'先去设置里添加一位梦角';
+  icon.innerHTML='<path d="M8 5.5v13l11-6.5z"/>';main.setAttribute('aria-label','开始陪伴');
+ }
+ $('tpEndBtn').disabled=!id||st==='idle';
+ main.disabled=!id;
+ $('tpPosText').innerHTML=s&&s.position?'他现在 · <b></b>':'他现在 · <b>还没来</b>';
+ if(s&&s.position)$('tpPosText').querySelector('b').textContent=s.position;
+ tpSyncTimer();tpSyncSheet();
+}
+function tpSyncSheet(){
+ const id=tpCurId();if(!$('tpKvChar'))return;
+ const ch=id?charById(id):null,s=id?tpSess(id):null,p=id?tpPref(id):null;
+ $('tpKvChar').textContent=ch?cName(ch):'还没有梦角';
+ $('tpKvPos').textContent=s&&s.position?s.position:'还没来';
+ $('tpKvDur').textContent=!s?'—':s.mode==='up'?'正计时 · 不限时':(s.totalSec/60)+' 分钟';
+ $('tpKvElapsed').textContent=s?tpFmtElapsed(tpElapsed(s)):'0 分 00 秒';
+ $('tpKvTotal').textContent=p?tpFmtTotal((p.accum||0)+Math.max(0,tpElapsed(s)-s.counted))+' · '+(p.sessions||0)+' 次':'0 分钟';
+ const cur=p?TP_NOISES.find(n=>n.id===p.noiseId):null;
+ $('tpKvNoise').textContent=cur?cur.name:'未开启';
+ $('tpKvState').textContent=!s?'待连接':s.state==='running'?'连接顺利':s.state==='paused'?'已暂停':s.state==='done'?'陪伴完成':'待连接';
+}
+function tpRenderAll(){tpRenderPeople();tpRenderChars();tpRenderDurations();tpRenderNoises();tpSyncState()}
+/* ---------- 计时 ---------- */
+function tpEnsureTick(){
+ const any=Object.keys(sessions).some(k=>sessions[k].state==='running');
+ if(any&&!tickTimer)tickTimer=setInterval(tpTick,250);
+ if(!any&&tickTimer){clearInterval(tickTimer);tickTimer=null}
+}
+function tpTick(){
+ Object.keys(sessions).forEach(id=>{
+  const s=sessions[id];
+  if(s.state==='running'&&s.mode==='down'&&tpRemain(s)<=0)tpFinish(id,false);
+ });
+ if(typeof activeScreen!=='undefined'&&activeScreen==='tongpinScreen'){
+  tpSyncTimer();
+  if($('tpSheet').classList.contains('open'))tpSyncSheet();
+ }
+ tpEnsureTick();
+}
+function tpStart(id){
+ const s=tpSess(id),p=tpPref(id);
+ if(s.mode==='up'){s.upStartAt=Date.now()}
+ else s.endAt=Date.now()+tpRemain(s)*1000;
+ s.state='running';tpPersist(id);tpEnsureTick();
+ if(id===tpCurId()){tpSyncState();tpRenderChars()}
+ if(p.noiseId&&(id===tpCurId()||playingFor===id))tpPlayNoise(p.noiseId,id);
+}
+function tpFinish(id,silent){
+ const s=tpSess(id);s.remainSec=0;s.state='done';tpCountAccum(id);tpPersist(id);tpEnsureTick();
+ if(playingFor===id)tpTeardown(0.9);
+ if(!silent)tpChime();
+ if(id===tpCurId()){tpSyncState();tpRenderChars()}
+}
+function tpRoll(s){
+ let next=s.position;
+ while(next===s.position)next=TP_POSITIONS[Math.floor(Math.random()*TP_POSITIONS.length)];
+ s.position=next;
+}
+$('tpMainBtn').onclick=()=>{
+ const id=tpCurId();if(!id)return;tpUnlockAudio();
+ const s=tpSess(id),p=tpPref(id);
+ if(s.state==='idle'){
+  tpRoll(s);s.counted=0;s.elapsedBase=0;if(s.mode==='down')s.remainSec=s.totalSec;
+  p.sessions=(p.sessions||0)+1;tpStart(id);
+ }else if(s.state==='running'){
+  if(s.mode==='up')s.elapsedBase=tpElapsed(s);else s.remainSec=tpRemain(s);
+  s.state='paused';tpCountAccum(id);tpPersist(id);tpEnsureTick();
+  if(playingFor===id)tpTeardown(0.5);
+  tpSyncState();tpRenderChars();
+ }else if(s.state==='paused'){tpStart(id)}
+ else if(s.state==='done'){
+  s.remainSec=s.totalSec;s.elapsedBase=0;s.counted=0;tpRoll(s);
+  p.sessions=(p.sessions||0)+1;tpStart(id);
+ }
+};
+$('tpEndBtn').onclick=()=>{
+ const id=tpCurId();if(!id)return;const s=tpSess(id);
+ tpCountAccum(id);
+ s.state='idle';s.position=null;s.remainSec=s.totalSec;s.elapsedBase=0;s.counted=0;
+ tpPersist(id);tpEnsureTick();
+ if(playingFor===id)tpTeardown(0.9);
+ tpSyncState();tpRenderChars();
+};
+/* 自定义分钟 */
+function tpClampCustom(v){v=parseInt(v,10);if(isNaN(v))return null;return Math.max(1,Math.min(240,v))}
+$('tpCustomMinus').onclick=()=>{const v=tpClampCustom($('tpCustomInput').value)||30;$('tpCustomInput').value=Math.max(1,v-1)};
+$('tpCustomPlus').onclick=()=>{const v=tpClampCustom($('tpCustomInput').value)||30;$('tpCustomInput').value=Math.min(240,v+1)};
+function tpConfirmCustom(){
+ const id=tpCurId();if(!id)return;const s=tpSess(id);
+ if(s.state==='running'||s.state==='paused')return;
+ const v=tpClampCustom($('tpCustomInput').value);if(v===null)return;
+ const p=tpPref(id);p.customMin=v;p.usingCustom=true;p.mode='down';p.totalSec=v*60;
+ s.mode='down';s.totalSec=v*60;s.remainSec=v*60;s.state='idle';s.position=null;s.counted=0;
+ $('tpCustomRow').classList.remove('open');tpPersist(id);tpRenderAll();
+}
+$('tpCustomOk').onclick=tpConfirmCustom;
+$('tpCustomInput').addEventListener('keydown',e=>{if(e.key==='Enter')tpConfirmCustom()});
+/* ---------- 白噪音（真实自然录音，按需加载，不预缓存） ---------- */
+let AC=null,master=null,unlockEl=null,playingFor=null;
+const bufCache={};let curSrc=null,curGain=null,noiseToken=0;
+function tpSilentWavUrl(){
+ const sr=8000,n=sr/2,buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
+ const str=(off,s)=>{for(let i=0;i<s.length;i++)v.setUint8(off+i,s.charCodeAt(i))};
+ str(0,'RIFF');v.setUint32(4,36+n*2,true);str(8,'WAVEfmt ');
+ v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);
+ v.setUint16(32,2,true);v.setUint16(34,16,true);
+ str(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)v.setInt16(44+i*2,i%2?1:-1,true);
+ return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
+}
+function tpUnlockAudio(){
+ try{
+  if(!unlockEl){unlockEl=new Audio(tpSilentWavUrl());unlockEl.loop=true;unlockEl.setAttribute('playsinline','')}
+  const p=unlockEl.play();if(p&&p.catch)p.catch(()=>{});
+ }catch(e){}
+}
+function tpVolGain(v){return Math.pow(v/100,1.5)*0.85}
+function tpEnsureAudio(){
+ if(!AC){
+  const Ctx=window.AudioContext||window.webkitAudioContext;AC=new Ctx();
+  master=AC.createGain();master.gain.value=tpVolGain($('tpVol').value);
+  const comp=AC.createDynamicsCompressor();
+  comp.threshold.value=-24;comp.knee.value=30;comp.ratio.value=6;
+  comp.attack.value=0.01;comp.release.value=0.3;
+  master.connect(comp);comp.connect(AC.destination);
+ }
+ if(AC.state!=='running'){const p=AC.resume();if(p&&p.catch)p.catch(()=>{})}
+}
+function tpTrimBuffer(buf){
+ try{
+  const ch=buf.getChannelData(0),sr=buf.sampleRate,max=Math.floor(sr*0.25);
+  let a=0;while(a<max&&Math.abs(ch[a])<0.0004)a++;
+  let b=ch.length-1;while(b>ch.length-max&&Math.abs(ch[b])<0.0004)b--;
+  if(a===0&&b===ch.length-1)return buf;
+  const out=AC.createBuffer(buf.numberOfChannels,b-a+1,sr);
+  for(let c=0;c<buf.numberOfChannels;c++)out.getChannelData(c).set(buf.getChannelData(c).subarray(a,b+1));
+  return out;
+ }catch(e){return buf}
+}
+function tpB64ToAB(t){
+ const bin=atob(String(t).replace(/\s+/g,'')),u=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+ return u.buffer;
+}
+function tpLoadBuffer(id){
+ if(bufCache[id])return bufCache[id];
+ const n=TP_NOISES.find(x=>x.id===id);
+ /* 先读 assets/sound-*.mp3；仓库里只有 .b64 时自动改读 .b64 解码 */
+ bufCache[id]=fetch(n.file).then(r=>{
+   if(r.ok)return r.arrayBuffer();
+   return fetch(n.file+'.b64').then(r2=>{if(!r2.ok)throw new Error(r2.status);return r2.text()}).then(tpB64ToAB);
+  }).then(ab=>new Promise((res,rej)=>{
+   const p=AC.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej);
+  })).then(tpTrimBuffer)
+  .catch(()=>{delete bufCache[id];return null});
+ return bufCache[id];
+}
+function tpTeardown(fadeSec){
+ noiseToken++;playingFor=null;
+ const scr=$('tongpinScreen');if(scr)scr.classList.remove('tp-noise-on');
+ if(curSrc&&AC){
+  const src=curSrc,g=curGain,t=AC.currentTime;
+  try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);
+   g.gain.linearRampToValueAtTime(0,t+fadeSec);src.stop(t+fadeSec+0.05)}catch(e){}
+  curSrc=null;curGain=null;
+ }
+}
+function tpPlayNoise(noiseId,charId){
+ tpUnlockAudio();tpEnsureAudio();tpTeardown(0.6);
+ const token=noiseToken;playingFor=charId;
+ tpLoadBuffer(noiseId).then(buf=>{
+  const p=tpPref(charId);
+  if(!buf||token!==noiseToken||p.noiseId!==noiseId||playingFor!==charId)return;
+  const src=AC.createBufferSource();src.buffer=buf;src.loop=true;
+  const g=AC.createGain(),t=AC.currentTime;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+1.6);
+  src.connect(g);g.connect(master);src.start();
+  curSrc=src;curGain=g;
+  const scr=$('tongpinScreen');if(scr)scr.classList.add('tp-noise-on');
+ });
+}
+function tpChime(){
+ try{
+  tpEnsureAudio();
+  [587.33,880].forEach((f,i)=>{
+   const t=AC.currentTime+i*0.4,o=AC.createOscillator(),g=AC.createGain();
+   o.type='sine';o.frequency.value=f;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.045,t+0.04);
+   g.gain.exponentialRampToValueAtTime(0.0001,t+1.4);
+   o.connect(g);g.connect(master);o.start(t);o.stop(t+1.5);
+  });
+ }catch(e){}
+}
+$('tpVol').addEventListener('input',function(){
+ const id=tpCurId();if(id){tpPref(id).vol=parseInt(this.value,10);tpSave()}
+ if(master)master.gain.value=tpVolGain(this.value);
+});
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&playingFor&&AC&&AC.state!=='running'){
+  const p=AC.resume();if(p&&p.catch)p.catch(()=>{});
+ }
+});
+/* ---------- 详情面板 ---------- */
+function tpOpenSheet(){tpSyncSheet();$('tpMask').classList.add('open');$('tpSheet').classList.add('open')}
+function tpCloseSheet(){$('tpMask').classList.remove('open');$('tpSheet').classList.remove('open')}
+$('tpDetailBtn').onclick=tpOpenSheet;
+$('tpDotsBtn').onclick=tpOpenSheet;
+$('tpMask').onclick=tpCloseSheet;
+/* ---------- 开屏 / 进入 ---------- */
+$('tpSpStart').onclick=()=>{
+ tpUnlockAudio();splashDone=true;
+ const sp=$('tpSplash');sp.classList.add('gone');
+ setTimeout(()=>{sp.style.display='none'},600);
+};
+function tpEnter(){
+ const id=tpCurId();
+ if(id){const s=tpSess(id);$('tpVol').value=tpPref(id).vol;
+  if(s.state==='running')tpEnsureTick();
+ }
+ tpRenderAll();
+ const sp=$('tpSplash'),s=id?tpSess(id):null;
+ if(!splashDone&&(!s||s.state==='idle')){sp.style.display='flex';sp.classList.remove('gone')}
+ else{sp.style.display='none';splashDone=true}
+}
+RENDER.tongpinScreen=tpEnter;
+window.__tongpin={enter:tpEnter,state:()=>{const id=tpCurId();return{id:id,sess:id?tpSess(id):null,pref:id?tpPref(id):null}}};
+/* 恢复各梦角未结束的会话（计时按时间戳继续算） */
+tpChars().forEach(c=>{if(tpPref(c.id).session)tpSess(c.id)});
+tpEnsureTick();
+tpRenderAll();
+})()}catch(__e){try{__rep(__e,88001)}catch(_){}}
+
+/*SY_MAIN_END_20261224-50*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24677,7 +25411,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-49',SY_SW_VER=145;
+var SY_VERSION='20261224-50',SY_SW_VER=146;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -29727,7 +30461,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-49';
+ var WEB_VER='20261224-50';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
