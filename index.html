@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-51">
+<meta name="sy-version" content="20261224-52">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4698,7 +4698,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <header class="appbar"><button id="wxBackList">‹ WeChat</button><strong id="chatTitle">梦角</strong><span class="wx-head-actions"><button id="chatSettingsOpen" title="聊天设置" aria-label="聊天设置">···</button></span></header> <div class="wx-chat-menu hidden" id="wxChatMenu"><button id="wxMenuPoke" type="button">让他主动说话</button><button id="wxMenuSettings" type="button">聊天设置</button></div>
 <div class="app-body chat-body" id="chatBody"><div class="chat-date" id="chatDate"></div><div id="messages"></div></div>
 <div class="quote-bar hidden" id="quoteBar"><span id="quoteText"></span><button id="quoteCancel">✕</button></div>
-<div class="chat-compose" id="wxCompose"><button class="wx-voice-btn" id="wxVoiceBtn" title="语音输入" aria-label="语音输入"><svg viewBox="0 0 24 24"><circle class="f" cx="7" cy="12" r="1.6"/><path d="M11 8.5a5 5 0 0 1 0 7M14.5 6a8.5 8.5 0 0 1 0 12"/></svg></button><textarea rows="1" class="chat-enter-input" id="messageInput" placeholder="发送消息..."></textarea><button class="wx-hold-btn hidden" id="wxHoldBtn" type="button">可按住 转文字</button><button class="emo" id="emojiBtn" title="表情包"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg></button><button class="plus" id="plusBtn" aria-label="更多功能"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg></button><button id="messageSend" class="hidden">发送</button></div>
+<div class="chat-compose" id="wxCompose"><button type="button" class="wx-voice-btn" id="wxVoiceBtn" title="发语音消息" aria-label="发语音消息"><svg viewBox="0 0 24 24"><circle class="f" cx="7" cy="12" r="1.6"/><path d="M11 8.5a5 5 0 0 1 0 7M14.5 6a8.5 8.5 0 0 1 0 12"/></svg></button><textarea rows="1" class="chat-enter-input" id="messageInput" placeholder="发送消息..."></textarea><button class="wx-hold-btn hidden" id="wxHoldBtn" type="button">按住 说话</button><button class="emo" id="emojiBtn" title="表情包"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg></button><button class="plus" id="plusBtn" aria-label="更多功能"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg></button><button id="messageSend" class="hidden">发送</button></div>
 <div class="plus-menu hidden" id="plusMenu">
 <button data-act="photo"><span class="pi"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span>图片 / 视频</button>
 <button data-act="camera"><span class="pi"><svg viewBox="0 0 24 24"><path d="M4 8h3.2l1.5-2.2h6.6L16.8 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg></span>拍摄</button>
@@ -4802,7 +4802,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="sticker-grid" id="imStickerGrid"></div>
 </div>
 <div class="im-quote-bar hidden" id="imQuoteBar"><span id="imQuoteText"></span><button id="imQuoteCancel">✕</button></div>
-<div class="im-compose"><button class="poke-btn" id="imPokeBtn" title="让他先说话" aria-label="让他先说话">⋯</button><button class="im-emoji" id="imEmojiBtn" title="表情包">＋</button><textarea rows="1" class="chat-enter-input" id="imInput" placeholder="iMessage信息"></textarea><button id="imSend">↑</button></div>
+<div class="im-compose"><button class="poke-btn" id="imPokeBtn" title="让他先说话" aria-label="让他先说话">⋯</button><button class="im-emoji" id="imEmojiBtn" title="表情包">＋</button><textarea rows="1" class="chat-enter-input" id="imInput" placeholder="iMessage信息"></textarea><button id="imMicBtn" type="button" title="按住发语音" aria-label="按住发语音" style="flex:none;width:36px;height:36px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0"></button><button id="imSend">↑</button></div>
 </section>
 
 <!-- iMessage：信息与气泡样式设置页 -->
@@ -4928,7 +4928,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-51｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-52｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -5355,7 +5355,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="moru-quote-bar hidden" id="cxQuoteBar"><span id="cxQuoteText"></span><button id="cxQuoteCancel">✕</button></div>
 <div class="cx-inputbar" id="cxInputBar">
 <button class="cx-plus" id="cxPlusBtn">＋</button>
-<textarea rows="1" class="cx-input chat-enter-input" id="cxInput" placeholder="发消息..."></textarea>
+<textarea rows="1" class="cx-input chat-enter-input" id="cxInput" placeholder="发消息..."></textarea> <button id="cxMicBtn" type="button" title="按住发语音" aria-label="按住发语音" style="flex:none;width:36px;height:36px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0"></button>
 <button class="cx-send" id="cxSendBtn">↑</button>
 </div>
 <div class="cx-sheet-mask" id="cxSheetMask"><div class="cx-sheet" id="cxSheet"></div></div>
@@ -7566,7 +7566,7 @@ function syVisibleText(t){return String(t==null?'':t).replace(/[\s\u200b-\u200d\
 function syIsEmptyMsg(x){if(!x||typeof x!=='object')return true;const k=x.k||'t';
  if(k==='t')return !syVisibleText(x.t)&&!x.sid&&!x.vl&&!x.src&&!x.tid&&!x.go&&!x.song;
  if(k==='s')return !x.sid;
- if(k==='v')return !x.vl&&!x.src&&!x.data;
+ if(k==='v')return !x.vl&&!x.u&&!x.src&&!x.data;
  if(k==='img')return !x.src;
  return false}
 function getCards(c){const ch=charObj(charKeyOf(c))||ctxChar();const a=CL.cards.map(x=>x.t).concat(ch?charPool(ch.id).cards.map(x=>x.t):[]).filter(s=>syVisibleText(s)&&!syIsPurgeCard(s));return a}
@@ -16209,6 +16209,9 @@ sw.append(body,qe);
 qBind(qe,m.q,thread,v=>v.from==='me',v=>v.k==='s'?'[表情包]':String(v.t).slice(0,40),id=>th.querySelector('.dm-row[data-id="'+id+'"]'));
 body=sw;
 }
+}else if(m.k==='v'){
+body=voiceBubble(m,'dm-bub');
+if(m.q){const qe=mel('div','im-quote',(m.q.w==='me'?userName():m.q.w===contactId?partnerName:wbName(m.q.w))+'：'+m.q.t);body.append(qe)}
 }else{
 body=mel('div','dm-bub',m.t);
 if(m.q){const qe=mel('div','im-quote',(m.q.w==='me'?userName():m.q.w===contactId?partnerName:wbName(m.q.w))+'：'+m.q.t);body.append(qe);qBind(qe,m.q,thread,v=>v.from==='me',v=>v.k==='s'?'[表情包]':String(v.t).slice(0,40),id=>th.querySelector('.dm-row[data-id="'+id+'"]'))}
@@ -16251,7 +16254,9 @@ scrollElToBottom(document.querySelector('.wb-dm-thread'));
 wbDmReply(thread,contactId);
 },'pri');
 inp.addEventListener('keydown',e=>{if(e.key==='Enter')sendB.click()});
-bar.append(pb,inp,sendB);
+const wbMic=mel('button','wb-mic-btn');wbMic.type='button';wbMic.title='按住发语音';wbMic.setAttribute('aria-label','按住发语音');wbMic.innerHTML=syMicSvg();wbMic.style.cssText='flex:none;width:36px;height:36px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0';
+try{ownVoiceHold(wbMic,()=>{const q=wbDmQuote;return (u,d)=>{thread.push({id:uid(),from:'me',k:'v',u,dur:d,t:'',q,rd:0,ts:Date.now()});wbDmQuote=null;saveWbDms();renderWeibo();scrollElToBottom(document.querySelector('.wb-dm-thread'));wbDmReply(thread,contactId)}})}catch(e){}
+bar.append(pb,inp,wbMic,sendB);
 dmWrap.append(bar);
 box.append(dmWrap);
 scrollElToBottom(th);
@@ -18103,7 +18108,7 @@ try{RENDER.imsgScreen=renderIm;
 }catch(__e){__rep(__e,8828)}
 
 function addImMsg(m,text,extra={}){
-const item={id:uid(),m,k:extra.k||'t',t:text||'',sid:extra.sid,vl:extra.vl||null,dur:extra.dur||0,vt:extra.vt||'',q:extra.q||null,refused:extra.refused||undefined,ts:Date.now()};if(syIsEmptyMsg(item))return null;
+const item={id:uid(),m,k:extra.k||'t',t:text||'',sid:extra.sid,vl:extra.vl||null,u:extra.u||null,dur:extra.dur||0,vt:extra.vt||'',q:extra.q||null,refused:extra.refused||undefined,ts:Date.now()};if(syIsEmptyMsg(item))return null;
 const cid=extra.charId||IM_CHAR||(firstChar()&&firstChar().id);
 const ch=charById(cid);
 if(!cid)return item;
@@ -21921,7 +21926,7 @@ $('moruSendBtn').onclick=sendMoru;
 }catch(__e){__rep(__e,12113)}
 
 /* moru 按住说话（我发的语音；梦角语音库不进私屿） */
-let moruRec=null,moruRecChunks=[],moruRecStart=0,moruRecTimer=null,moruRecCancel=false,moruRecStartY=0;
+let moruRec=null,moruRecChunks=[],moruRecStart=0,moruRecTimer=null,moruRecCancel=false,moruRecStartY=0,moruRecDown=false,moruRecDownAt=0,moruRecLatched=false,moruRecCap=null;
 function voiceBubble(x,cls){
 const b=mel('div',cls+' voice-b');
 const play=mel('button','v-play','▶');play.type='button';play.title='播放语音';play.setAttribute('aria-label','播放语音');
@@ -21939,48 +21944,73 @@ if(window.__voiceAudio&&!window.__voiceAudio.paused)window.__voiceAudio.pause();
 const a=new Audio(x.u);a._sySrc=x.u;window.__voiceAudio=a;
 play.textContent='⏸';
 a.onended=()=>{play.textContent='▶'};
-a.play().catch(()=>{play.textContent='▶';toast('语音播放失败')});
+a.onerror=()=>{play.textContent='▶';toast(/^data:audio\/webm/.test(x.u)?'这条是旧格式语音，iPhone 播不了，重新录一条吧':'语音播放失败')};
+a.play().catch(()=>{play.textContent='▶';toast(/^data:audio\/webm/.test(x.u)?'这条是旧格式语音，iPhone 播不了，重新录一条吧':'语音播放失败')});
 }catch(err){play.textContent='▶';toast('语音播放失败')}
 };
 play.onclick=toggle;b.onclick=toggle;
 return b;
 }
+function moruRecPaint(){
+const sec=Math.max(0,Math.floor((Date.now()-moruRecStart)/1000));
+const t=$('moruRecTime');if(t)t.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+const hint=document.querySelector('.moru-rec-hint');
+if(hint)hint.textContent=moruRecCancel?'松开取消':(moruRecLatched?'录音中 · 点一下发送':'松开发送 · ↑ 上滑取消');
+const bar=$('moruRecBar');if(bar)bar.classList.toggle('cancel',moruRecCancel);
+}
+function moruRecUiOff(){clearInterval(moruRecTimer);clearTimeout(moruRecCap);const b=$('moruRecBar');if(b){b.classList.add('hidden');b.classList.remove('cancel')}const pill=document.querySelector('.moru-input-pill');if(pill)pill.classList.remove('recording')}
 async function moruRecBegin(e){
 if(e&&e.preventDefault)e.preventDefault();
-moruRecCancel=false;moruRecStartY=e&&e.touches&&e.touches[0]?e.touches[0].clientY:(e&&typeof e.clientY==='number'?e.clientY:0);
-if(!MORU_CHAR)return;
-if(!navigator.mediaDevices||!window.MediaRecorder){toast('这个浏览器不支持录音');return}
+if(moruRecLatched&&moruRec&&moruRec.state==='recording'){moruRecLatched=false;moruRecDown=false;try{moruRec.stop()}catch(x){}return}
+if(moruRecDown)return;
+moruRecCancel=false;moruRecLatched=false;moruRecDown=true;moruRecDownAt=Date.now();
+moruRecStartY=e&&e.touches&&e.touches[0]?e.touches[0].clientY:(e&&typeof e.clientY==='number'?e.clientY:0);
+if(!MORU_CHAR){moruRecDown=false;return}
+if(window.isSecureContext===false){moruRecDown=false;toast('录音需要安全连接，请用 https 打开私屿');return}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){moruRecDown=false;toast('这个浏览器不支持录音，请用 Safari 或 Chrome 打开');return}
+const pill=document.querySelector('.moru-input-pill');if(pill)pill.classList.add('recording');
+const bar=$('moruRecBar');if(bar)bar.classList.remove('hidden');
+const hint0=document.querySelector('.moru-rec-hint');if(hint0)hint0.textContent='正在打开麦克风…';
 try{
 const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+if(moruRecCancel){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});moruRecDown=false;moruRecUiOff();toast('已取消发送');return}
+if(!moruRecDown&&Date.now()-moruRecDownAt<600){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});moruRecUiOff();toast('按住说话，松开发送');return}
+if(!moruRecDown)moruRecLatched=true;
 moruRecChunks=[];moruRecStart=Date.now();
-moruRec=new MediaRecorder(stream);
+moruRec=syMakeRecorder(stream);
 moruRec.ondataavailable=ev=>{if(ev.data&&ev.data.size)moruRecChunks.push(ev.data)};
+moruRec.onerror=()=>{toast('录音出错，请再试一次')};
 moruRec.onstop=()=>{
-stream.getTracks().forEach(t=>t.stop());
-clearInterval(moruRecTimer);
-$('moruRecBar').classList.add('hidden');$('moruRecBar').classList.remove('cancel');
-document.querySelector('.moru-input-pill').classList.remove('recording');
+stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});
+moruRecUiOff();moruRecDown=false;moruRecLatched=false;
 const dur=(Date.now()-moruRecStart)/1000;
-if(moruRecCancel){toast('已取消发送');return}
-if(dur<1){toast('说话时间太短');return}
-const blob=new Blob(moruRecChunks,{type:moruRec.mimeType||'audio/webm'});
+if(moruRecCancel){moruRecCancel=false;toast('已取消发送');return}
+const blob=new Blob(moruRecChunks,{type:(moruRec&&moruRec.mimeType)||syBlobType()});
+if(!blob.size){toast('没有录到声音，请再试一次');return}
+if(dur<0.6){toast('说话时间太短');return}
 const rd=new FileReader();
-rd.onload=()=>{addMoruMsg(1,'',{k:'v',u:rd.result,dur});moruScheduleReply(MORU_CHAR)};
+rd.onload=()=>{const cid=MORU_CHAR;addMoruMsg(1,'',{k:'v',u:rd.result,dur:Math.max(1,Math.round(dur))});moruScheduleReply(cid)};
+rd.onerror=()=>toast('语音保存失败，请再试一次');
 rd.readAsDataURL(blob);
 };
-moruRec.start();
-$('moruRecBar').classList.remove('hidden');
-document.querySelector('.moru-input-pill').classList.add('recording');
-const paint=()=>{const sec=Math.floor((Date.now()-moruRecStart)/1000);$('moruRecTime').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');const hint=document.querySelector('.moru-rec-hint');if(hint)hint.textContent=moruRecCancel?'松开取消':'松开发送 · ↑ 上滑取消';$('moruRecBar').classList.toggle('cancel',moruRecCancel)};
-paint();moruRecTimer=setInterval(paint,100);
-}catch(err){toast('录音失败：'+(err&&err.name?err.name:'无法使用麦克风'))}
+try{syRecStart(moruRec)}catch(err){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});moruRecDown=false;moruRecUiOff();toast('无法开始录音，请再试一次');return}
+moruRecPaint();moruRecTimer=setInterval(moruRecPaint,200);
+moruRecCap=setTimeout(()=>{if(moruRec&&moruRec.state==='recording'){moruRecLatched=false;try{moruRec.stop()}catch(x){}}},60000);
+}catch(err){moruRecDown=false;moruRecUiOff();toast(syRecErrText(err))}
 }
-function moruRecMove(e){if(!moruRec||moruRec.state!=='recording')return;const y=e&&e.touches&&e.touches[0]?e.touches[0].clientY:(e&&typeof e.clientY==='number'?e.clientY:moruRecStartY);moruRecCancel=moruRecStartY-y>=60;const bar=$('moruRecBar');if(bar)bar.classList.toggle('cancel',moruRecCancel);const hint=document.querySelector('.moru-rec-hint');if(hint)hint.textContent=moruRecCancel?'松开取消':'松开发送 · ↑ 上滑取消'}
-function moruRecEnd(){if(moruRec&&moruRec.state==='recording')moruRec.stop()}
+function moruRecMove(e){if(!moruRecDown||moruRecLatched)return;const y=e&&e.touches&&e.touches[0]?e.touches[0].clientY:(e&&typeof e.clientY==='number'?e.clientY:moruRecStartY);moruRecCancel=moruRecStartY-y>=60;moruRecPaint()}
+function moruRecEnd(){
+if(moruRecLatched)return;
+if(!moruRecDown)return;
+moruRecDown=false;
+if(moruRec&&moruRec.state==='recording'){try{moruRec.stop()}catch(x){}}
+/* 麦克风还没打开就松手:等权限回来后在 moruRecBegin 里决定锁存录音或提示，不在这里关界面 */
+}
 try{const wb=$('moruWaveBtn');
 wb.addEventListener('touchstart',moruRecBegin,{passive:false});
 wb.addEventListener('touchmove',moruRecMove,{passive:false});
 wb.addEventListener('touchend',moruRecEnd);
+wb.classList.add('sy-voice-hold');
 wb.addEventListener('touchcancel',()=>{moruRecCancel=true;moruRecEnd()});
 wb.addEventListener('mousedown',moruRecBegin);
 wb.addEventListener('mousemove',moruRecMove);
@@ -22083,7 +22113,9 @@ stk.onclick=()=>{renderThStk();sp.classList.toggle('hidden')};
 const inp=mel('textarea','th-input chat-enter-input');inp.rows=1;inp.id='thInput';inp.placeholder='发一条串文…';
 inp.addEventListener('keydown',e=>{if(e.key==='Enter')thSend()});
 const send=mel('button','th-send','发布');send.onclick=()=>thSend();
-cp.append(poke,stk,inp,send);
+const thMic=mel('button','th-mic-btn');thMic.type='button';thMic.title='按住发语音';thMic.setAttribute('aria-label','按住发语音');thMic.innerHTML=syMicSvg();thMic.style.cssText='flex:none;width:36px;height:36px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0';
+try{ownVoiceHold(thMic,()=>{const cid=TH_CHAR;const q=thQuote;return (u,d)=>{if(!cid)return;thQuote=null;const qb=$('thQb');if(qb)qb.classList.add('hidden');TH.push({id:uid(),m:1,k:'v',u,dur:d,t:'',q,ts:Date.now(),lk:{}});saveTh();renderThreads();thScheduleReply(cid)}})}catch(e){}
+cp.append(poke,stk,inp,thMic,send);
 sec.append(hd,prompt,bd,sp,qb,cp);
 let lp=null;
 bd.addEventListener('touchstart',e=>{
@@ -22908,37 +22940,80 @@ try{bubApplyAll()}catch(__e){__rep(__e,12002)}
 
 /* ===== 私屿：自己发语音（微信/IG，照自用站）＋ 锁手机 ＋ 拉黑 ===== */
 function syRefBadge(row,msg){try{if(msg&&msg.refused){row.style.position='relative';const b=document.createElement('span');b.className='sy-ref-badge';b.textContent='!';b.title='消息已发出，但被对方拒收了';row.append(b)}}catch(e){}}
-let __syRec=null,__syRecDown=false,__syRecCancel=false,__syRecSy=0,__syRecDone=null,__syRecUi=null;
-function syRecShow(sec){let o=$('syRecOv');if(!o){o=document.createElement('div');o.id='syRecOv';o.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:999;color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;pointer-events:none;white-space:nowrap';document.body.append(o)}o.textContent=__syRecCancel?'● 松开取消':'● 录音中 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · 松开发送';o.style.background=__syRecCancel?'rgba(180,40,45,.92)':'rgba(40,42,52,.88)';o.style.display='block'}
+let __syRec=null,__syRecDown=false,__syRecCancel=false,__syRecSy=0,__syRecDone=null,__syRecUi=null,__syRecDownAt=0,__syRecLatched=false,__syRecBtn=null;
+function syMicSvg(){return '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>'}
+function syIsIOS(){try{return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}catch(e){return false}}
+function syPickMime(){
+try{
+if(typeof MediaRecorder==='undefined'||!MediaRecorder.isTypeSupported)return '';
+const list=syIsIOS()
+?['audio/mp4','audio/aac','audio/x-m4a','audio/mpeg','audio/wav']
+:['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/mp4','audio/aac'];
+for(const t of list){try{if(MediaRecorder.isTypeSupported(t))return t}catch(e){}}
+}catch(e){}
+return '';
+}
+function syMakeRecorder(stream){
+const mime=syPickMime();
+if(mime){try{return new MediaRecorder(stream,{mimeType:mime})}catch(e){}}
+return new MediaRecorder(stream);
+}
+function syBlobType(){return syPickMime()||(syIsIOS()?'audio/mp4':'audio/webm')}
+function syRecStart(rec){
+/* iOS Safari 带 timeslice 录出的 mp4 分片拼起来常播不了;不带分片,停录时一次拿到完整文件。安卓同样可用 */
+rec.start();
+}
+function syRecErrText(err){
+const n=err&&err.name?err.name:'';
+if(n==='NotAllowedError'||n==='PermissionDeniedError')return '麦克风权限被拒绝了，请在浏览器设置里允许麦克风，再按住说话';
+if(n==='NotFoundError'||n==='DevicesNotFoundError')return '没找到麦克风，录不了语音';
+if(n==='NotReadableError'||n==='TrackStartError')return '麦克风被占用了，关掉其他录音再试';
+if(n==='SecurityError')return '这个页面不能用麦克风，请用 https 在 Safari 或 Chrome 打开';
+return '无法使用麦克风'+(n?'（'+n+'）':'')+'，请检查麦克风权限后重试';
+}
+function syRecShow(sec){let o=$('syRecOv');if(!o){o=document.createElement('div');o.id='syRecOv';o.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:999;color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;pointer-events:none;white-space:nowrap';document.body.append(o)}o.textContent=__syRecCancel?'● 松开取消':(__syRecLatched?'● 录音中 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · 点一下发送':'● 录音中 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · 松开发送');o.style.background=__syRecCancel?'rgba(180,40,45,.92)':'rgba(40,42,52,.88)';o.style.display='block'}
 function syRecHide(){const o=$('syRecOv');if(o)o.style.display='none'}
-function syRecUiStop(){if(__syRecUi)__syRecUi(false);__syRecUi=null;__syRecCancel=false;syRecHide()}
+function syRecUiStop(){if(__syRecUi)__syRecUi(false);__syRecUi=null;__syRecCancel=false;__syRecLatched=false;__syRecBtn=null;syRecHide()}
 function ownVoiceHold(btn,getDone,ui){
-if(!btn||btn.dataset.syVoice)return;btn.dataset.syVoice='1';
+if(!btn||btn.dataset.syVoice)return;btn.dataset.syVoice='1';btn.classList.add('sy-voice-hold');
+try{btn.style.touchAction='none';btn.style.webkitTouchCallout='none';btn.style.webkitUserSelect='none';btn.style.userSelect='none';btn.style.webkitTapHighlightColor='transparent'}catch(e){}
 btn.addEventListener('pointerdown',e=>{
-if(__syRecDown)return;e.preventDefault();
-if(typeof MediaRecorder==='undefined'||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){toast('当前浏览器不支持录音');return}
-__syRecDown=true;__syRecCancel=false;__syRecSy=e.clientY||0;__syRecDone=getDone();__syRecUi=ui||null;
+e.preventDefault();
+if(__syRecLatched&&__syRec&&__syRecBtn===btn){__syRecLatched=false;__syRecDown=false;const r=__syRec;__syRec=null;clearTimeout(r.timer);try{r.rec.stop()}catch(x){}return}
+if(__syRecDown||__syRec)return;
+if(window.isSecureContext===false){toast('录音需要安全连接，请用 https 打开私屿');return}
+if(typeof MediaRecorder==='undefined'||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){toast('这个浏览器不支持录音，请用 Safari 或 Chrome 打开');return}
+__syRecDown=true;__syRecCancel=false;__syRecLatched=false;__syRecSy=e.clientY||0;__syRecDownAt=Date.now();__syRecDone=getDone();__syRecUi=ui||null;__syRecBtn=btn;
 try{if(e.pointerId!==undefined&&btn.setPointerCapture)btn.setPointerCapture(e.pointerId)}catch(err){}
 if(__syRecUi)__syRecUi(true);syRecShow(0);
 navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
-if(!__syRecDown){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});syRecUiStop();return}
-const rec=new MediaRecorder(stream);const chunks=[];const t0=Date.now();
-const tick=setInterval(()=>syRecShow(Math.floor((Date.now()-t0)/1000)),500);
+if(__syRecCancel){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});__syRecDone=null;syRecUiStop();toast('已取消发送');return}
+if(!__syRecDown&&Date.now()-__syRecDownAt<600){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});__syRecDone=null;syRecUiStop();toast('按住说话，松开发送');return}
+/* 等麦克风权限时已经松手(iOS 首次授权最常见):改为锁存录音,点一下发送,不再把这条语音丢掉 */
+if(!__syRecDown)__syRecLatched=true;
+let rec;try{rec=syMakeRecorder(stream)}catch(err){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});__syRecDone=null;syRecUiStop();toast('这个浏览器不支持录音，请用 Safari 或 Chrome 打开');return}
+const chunks=[];const t0=Date.now();
+const tick=setInterval(()=>syRecShow(Math.floor((Date.now()-t0)/1000)),300);
+syRecShow(0);
 rec.ondataavailable=ev=>{if(ev.data&&ev.data.size)chunks.push(ev.data)};
-rec.onstop=()=>{clearInterval(tick);stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});const dur=Math.max(0,Math.round((Date.now()-t0)/1000));const done=__syRecDone;const disc=__syRecCancel;__syRecDone=null;syRecUiStop();if(disc){toast('已取消发送');return}if(dur<1){toast('说话时间太短');return}const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});const rd=new FileReader();rd.onload=()=>{if(done)done(rd.result,dur)};rd.readAsDataURL(blob)};
-try{rec.start(250)}catch(err){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});__syRecDone=null;syRecUiStop();toast('无法开始录音');return}
-__syRec={rec,timer:setTimeout(()=>{if(__syRec){const r=__syRec;__syRec=null;try{r.rec.stop()}catch(x){}}},60000)};
-}).catch(()=>{__syRecDone=null;syRecUiStop();toast('无法使用麦克风，请在浏览器设置里开启麦克风权限')});
+rec.onerror=()=>{toast('录音出错，请再试一次')};
+rec.onstop=()=>{clearInterval(tick);stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});const dur=(Date.now()-t0)/1000;const done=__syRecDone;const disc=__syRecCancel;__syRecDone=null;__syRec=null;syRecUiStop();if(disc){toast('已取消发送');return}const blob=new Blob(chunks,{type:rec.mimeType||syBlobType()});if(!blob.size){toast('没有录到声音，请再试一次');return}if(dur<0.6){toast('说话时间太短');return}const rd=new FileReader();rd.onload=()=>{if(done)done(rd.result,Math.max(1,Math.round(dur)))};rd.onerror=()=>toast('语音保存失败，请再试一次');rd.readAsDataURL(blob)};
+try{syRecStart(rec)}catch(err){clearInterval(tick);stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});__syRecDone=null;syRecUiStop();toast('无法开始录音，请再试一次');return}
+__syRec={rec,timer:setTimeout(()=>{if(__syRec){const r=__syRec;__syRec=null;__syRecLatched=false;try{r.rec.stop()}catch(x){}}},60000)};
+}).catch(err=>{__syRecDone=null;__syRecDown=false;syRecUiStop();toast(syRecErrText(err))});
 });
-btn.addEventListener('pointermove',e=>{if(!__syRecDown)return;__syRecCancel=((e.clientY||0)-__syRecSy)<=-60;syRecShow(0);const h=$('wxHoldBtn');if(h&&__syRecUi)h.textContent=__syRecCancel?'松开 取消':'松开 发送'});
-const up=()=>{if(!__syRecDown)return;__syRecDown=false;if(__syRec){const r=__syRec;__syRec=null;clearTimeout(r.timer);try{r.rec.stop()}catch(x){}}else syRecUiStop()};
+btn.addEventListener('pointermove',e=>{if(!__syRecDown||__syRecLatched)return;__syRecCancel=((e.clientY||0)-__syRecSy)<=-60;syRecShow(0);const h=$('wxHoldBtn');if(h&&__syRecUi&&btn===h)h.textContent=__syRecCancel?'松开 取消':'松开 发送';const gh=$('grpWxHoldBtn');if(gh&&btn===gh)gh.textContent=__syRecCancel?'松开 取消':'松开 发送'});
+const up=()=>{if(__syRecLatched)return;if(!__syRecDown)return;__syRecDown=false;if(__syRec){const r=__syRec;__syRec=null;clearTimeout(r.timer);try{r.rec.stop()}catch(x){}}/* 麦克风还没打开:等权限回来再决定锁存或提示,不关界面 */};
 btn.addEventListener('pointerup',up);
-btn.addEventListener('pointercancel',()=>{__syRecCancel=true;up()});
+btn.addEventListener('pointercancel',()=>{if(__syRecLatched)return;__syRecCancel=true;up();if(!__syRec)syRecUiStop()});
+['touchstart','touchmove','touchend'].forEach(ev=>btn.addEventListener(ev,e=>{e.preventDefault()},{passive:false}));
 btn.addEventListener('contextmenu',e=>e.preventDefault());
 }
-function setWxVoiceMode(on){const c=$('wxCompose');if(!c)return;c.classList.toggle('voice-mode',!!on);$('messageInput').placeholder=on?'可按住 转文字':'发送消息...';$('wxVoiceBtn').title=on?'键盘输入':'语音输入';$('wxVoiceBtn').setAttribute('aria-label',$('wxVoiceBtn').title);$('messageInput').focus();syncCompose()}
+function setWxVoiceMode(on){const c=$('wxCompose');if(!c)return;c.classList.toggle('voice-mode',!!on);$('messageInput').placeholder=on?'按住 说话':'发送消息...';$('wxVoiceBtn').title=on?'键盘输入':'语音输入';$('wxVoiceBtn').setAttribute('aria-label',$('wxVoiceBtn').title);$('wxHoldBtn').classList.toggle('hidden',!on);$('messageInput').classList.toggle('hidden',!!on);if(on){try{$('messageInput').blur()}catch(e){}}else $('messageInput').focus();syncCompose()}
 try{$('wxVoiceBtn').onclick=()=>setWxVoiceMode(!$('wxCompose').classList.contains('voice-mode'))}catch(__e){__rep(__e,14125)}
-try{ownVoiceHold($('wxHoldBtn'),()=>{const cid=WX_CHAR;const qr=quoteRef;return (u,d)=>{if(!cid)return;addMsg({m:1,k:'v',u,dur:d,q:qr},{charId:cid});if(qr&&quoteRef===qr)clearQuote();if(cid===WX_CHAR)scheduleReply();else if(!replyTimers[cid]&&!respondingChars.has(cid)){const delay=randomReplyDelayMs(cid);pendSet('wx',cid,Date.now()+delay);wxArmReply(cid,delay)}}},on=>{const c=$('wxCompose');if(c)c.classList.toggle('recording',on);const h=$('wxHoldBtn');if(h)h.textContent=on?'松开 发送':'可按住 转文字'})}catch(__e){__rep(__e,14126)}
+try{ownVoiceHold($('wxHoldBtn'),()=>{const cid=WX_CHAR;const qr=quoteRef;return (u,d)=>{if(!cid)return;addMsg({m:1,k:'v',u,dur:d,q:qr},{charId:cid});if(qr&&quoteRef===qr)clearQuote();if(cid===WX_CHAR)scheduleReply();else if(!replyTimers[cid]&&!respondingChars.has(cid)){const delay=randomReplyDelayMs(cid);pendSet('wx',cid,Date.now()+delay);wxArmReply(cid,delay)}}},on=>{const c=$('wxCompose');if(c)c.classList.toggle('recording',on);const h=$('wxHoldBtn');if(h)h.textContent=on?'松开 发送':'按住 说话'})}catch(__e){__rep(__e,14126)}
+try{const b=$('imMicBtn');if(b){b.innerHTML=syMicSvg();ownVoiceHold(b,()=>{const cid=IM_CHAR;const q=imQuoteRef;return (u,d)=>{if(!cid)return;clearImQuote();addImMsg(1,'',{k:'v',u,dur:d,q,charId:cid});imScheduleReply()}})}}catch(__e){__rep(__e,14127)}
+try{const b=$('cxMicBtn');if(b){b.innerHTML=syMicSvg();ownVoiceHold(b,()=>{const cid=CX_CHAR;const q=cxQuoteRef;return (u,d)=>{if(!cid)return;cxQuoteRef=null;const qb=$('cxQuoteBar');if(qb)qb.classList.add('hidden');addCxMsg(1,'',{k:'v',u,dur:d,q,charId:cid});cxScheduleReply(cid)}})}}catch(__e){__rep(__e,14128)}
 
 /* ---- 锁手机 / 拉黑 共用 ---- */
 const SY_APPS=[
@@ -23349,7 +23424,7 @@ winScroll('__winCx',b);
 try{RENDER.chuanxunChatScreen=renderCx}catch(__e){__rep(__e,12111)}
 function addCxMsg(m,text,extra={}){
 const cid=extra.charId||CX_CHAR;if(!cid||!charById(cid))return null;
-const item={id:uid(),m,k:extra.k||'t',t:extra.t||text||'',sid:extra.sid||null,src:extra.src||null,vl:extra.vl||null,q:extra.q||null,dur:extra.dur||0,vt:extra.vt||'',refused:extra.refused||undefined,ts:extra.ts||Date.now()};if(syIsEmptyMsg(item))return null;
+const item={id:uid(),m,k:extra.k||'t',t:extra.t||text||'',sid:extra.sid||null,src:extra.src||null,vl:extra.vl||null,u:extra.u||null,q:extra.q||null,dur:extra.dur||0,vt:extra.vt||'',refused:extra.refused||undefined,ts:extra.ts||Date.now()};if(syIsEmptyMsg(item))return null;
 const focus=cid===CX_CHAR,arr=focus?CX:loadCxLog(cid);
 if(m)item.rd=0;else rdAll(()=>arr,v=>v.m,()=>S(cxLogKey(cid),arr));
 arr.push(item);S(cxLogKey(cid),arr);
@@ -23940,7 +24015,7 @@ function gMutedInfo(g,who){
 const gIsMuted=(g,who)=>!!gMutedInfo(g,who);
 function gSys(g,t){g.msgs.push({id:uid(),k:'sys',t,ts:Date.now()})}
 function gUpdate(id,fn){const a=gLoad(),g=a.find(x=>x.id===id);if(!g)return null;fn(g);gSave(a);return g}
-function gPreview(m){if(!m)return'点击进入群聊';if(m.k==='sys')return m.t;if(m.k==='grp_rp')return gNameOf(m.from)+'：[红包] '+(m.note||'恭喜发财');return gNameOf(m.from)+'：'+String(m.t||'').slice(0,40)}
+function gPreview(m){if(!m)return'点击进入群聊';if(m.k==='sys')return m.t;if(m.k==='grp_rp')return gNameOf(m.from)+'：[红包] '+(m.note||'恭喜发财');if(m.k==='v')return gNameOf(m.from)+'：[语音消息]';return gNameOf(m.from)+'：'+String(m.t||'').slice(0,40)}
 function gExpireCheck(){
  const now=Date.now();let changed=false;
  const a=gLoad();
@@ -24162,7 +24237,10 @@ function gBuildCompose(app){
   comp.className='chat-compose';
   const voice=mel('button','wx-voice-btn');voice.type='button';voice.title='语音输入';voice.setAttribute('aria-label','语音输入');
   voice.innerHTML='<svg viewBox="0 0 24 24"><circle class="f" cx="7" cy="12" r="1.6"/><path d="M11 8.5a5 5 0 0 1 0 7M14.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
-  voice.onclick=()=>{const on=!comp.classList.contains('voice-mode');comp.classList.toggle('voice-mode',on);inp.placeholder=on?'可按住 转文字':'发送消息...';voice.title=on?'键盘输入':'语音输入';inp.focus()};
+  const hold=mel('button','wx-hold-btn hidden');hold.type='button';hold.id='grpWxHoldBtn';hold.textContent='按住 说话';
+  hold.style.cssText='flex:1 1 auto;width:auto;min-width:0;white-space:nowrap;height:36px;border:0;border-radius:8px;background:#fff;color:#555;font-size:15px;font-weight:600;text-align:center';
+  try{ownVoiceHold(hold,()=>{const gid=curGroupId;return (u,d)=>{if(!gid||!gById(gid))return;if(gIsMuted(gById(gid),'me')){toast('你已被禁言，暂时不能发言');return}gPushMsg(gid,{id:uid(),from:'me',k:'v',u,dur:d,t:'',ts:Date.now()});gMembersReply(gid,false,[])}},on=>{comp.classList.toggle('recording',on);hold.textContent=on?'松开 发送':'按住 说话'})}catch(e){}
+  voice.onclick=()=>{const on=!comp.classList.contains('voice-mode');comp.classList.toggle('voice-mode',on);hold.classList.toggle('hidden',!on);inp.classList.toggle('hidden',on);inp.placeholder=on?'可按住 转文字':'发送消息...';voice.title=on?'键盘输入':'语音输入';if(on){try{inp.blur()}catch(e){}}else inp.focus()};
   inp.placeholder='发送消息...';
   const emo=mel('button','emo');emo.type='button';emo.title='表情';emo.setAttribute('aria-label','表情');
   emo.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg>';
@@ -24171,14 +24249,16 @@ function gBuildCompose(app){
   plus.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>';
   plus.onclick=gPlusMenu;
   const send=btn('发送',gSend);send.id='grpSendBtn';send.classList.add('hidden');
-  comp.append(voice,inp,emo,plus,send);
+  comp.append(voice,inp,hold,emo,plus,send);
   gSyncWxCompose();
  }else{
   comp.className='grp-compose';
   inp.placeholder={imsg:'iMessage信息',ig:'发消息...',moru:'message...',threads:'发消息...',cx:'发消息...',wb:'发私信...'}[app]||'发消息…';
   const plus=btn('＋',gPlusMenu,'grp-cbtn');plus.setAttribute('aria-label','更多功能');
+  const gmic=mel('button','grp-mic-btn');gmic.type='button';gmic.title='按住发语音';gmic.setAttribute('aria-label','按住发语音');gmic.innerHTML=syMicSvg();gmic.style.cssText='flex:none;width:36px;height:36px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0';
+  try{ownVoiceHold(gmic,()=>{const gid=curGroupId;return (u,d)=>{if(!gid||!gById(gid))return;if(gIsMuted(gById(gid),'me')){toast('你已被禁言，暂时不能发言');return}gPushMsg(gid,{id:uid(),from:'me',k:'v',u,dur:d,t:'',ts:Date.now()});gMembersReply(gid,false,[])}})}catch(e){}
   const send=btn('发送',gSend,'grp-send');send.id='grpSendBtn';
-  comp.append(plus,inp,send);
+  comp.append(plus,inp,gmic,send);
  }
 }
 function gBack(){
@@ -24269,7 +24349,7 @@ function renderGroup(){
     mel('div','rp-s',done?'已被抢完':claimed?'你已领取 ¥'+(m.claims.me/100).toFixed(2):'拼手气红包 · 还剩 '+m.left+' 个，点击领取'));
    card.onclick=()=>gRpTap(g.id,m.id);
    col.append(card);
-  }else col.append(gRichBubble(g,m.t||''));
+  }else if(m.k==='v'){col.append(voiceBubble(m,'grp-bub'))}else col.append(gRichBubble(g,m.t||''));
   row.append(av,col);body.append(row);
  });
  const inp=$('groupInput'),send=$('grpSendBtn');
@@ -25340,7 +25420,7 @@ tpEnsureTick();
 tpRenderAll();
 })()}catch(__e){try{__rep(__e,88001)}catch(_){}}
 
-/*SY_MAIN_END_20261224-51*/
+/*SY_MAIN_END_20261224-52*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -25411,7 +25491,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-51',SY_SW_VER=147;
+var SY_VERSION='20261224-52',SY_SW_VER=148;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -30227,7 +30307,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   if(el.classList.contains('moru-contact-card'))el=el.querySelector('button')||el;
   if(el.disabled||el.getAttribute('aria-disabled')==='true')return null;
   if(el.closest('.editing'))return null;
-  if(el.classList.contains('wx-hold-btn')||el.closest('.chat-compose.recording'))return null;
+  if(el.classList.contains('wx-hold-btn')||el.classList.contains('sy-voice-hold')||el.closest('.chat-compose.recording'))return null;
   if(/send/i.test(el.id||'')||el.classList.contains('send-btn')||el.textContent==='发送')return null;
   return el;
  }
@@ -30461,7 +30541,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-51';
+ var WEB_VER='20261224-52';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
