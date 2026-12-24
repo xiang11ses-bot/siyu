@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-56">
+<meta name="sy-version" content="20261224-57">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4951,7 +4951,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-56｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-57｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -8097,7 +8097,7 @@ window.__s=850;const PROB_UI=[
 
 {t:'prob',k:'cardProb',l:'回复使用字卡库概率（微信 / iMessage / 微博通用）'},
 {t:'prob',k:'petFav',l:'【收藏】梦角收藏我发的内容（文字 / 图片 / 表情包，显示在「他的手机」里）的概率（我每发一条判定一次）'},
-{t:'prob',k:'proactive',l:'梦角主动发消息概率（你离开后回来时判定）'},
+{t:'prob',k:'proactive',l:'梦角主动发消息概率（离开满下面分钟数后触发）'},
 {t:'num',k:'proactiveMin',l:'离线满多少分钟才可能触发',min:0,max:10080},
 {t:'range',k:['msgMin','msgMax'],l:'可连续发送消息数量（最小～最大，微信 / iMessage / 微博私信 / Instagram 私信通用）',min:1,max:30},
 {t:'range',k:['gapMin','gapMax'],l:'连续发送时每条消息之间的随机等待（秒，四个私信通用）',min:0,max:60},
@@ -9215,24 +9215,49 @@ try{$('patL').onchange=()=>{pcSet('l_pat_l',patSetChar,$('patL').value)};
 }catch(__e){__rep(__e,1467)}
 
 function touchActive(){lsSet('l_last_active',String(Date.now()))}
+/* 主动消息：每位梦角按自己的概率/离线分钟判定；冷启动、切回前台、后台保活期间都会判，
+   同一次离开每位梦角只判一次（判过记在 l_proactive_fired，回来活动后清除）。
+   触发的 APP 在微信/iMessage/moru/传讯/Threads/Instagram/微博私信之间轮换。 */
+const __bootAwayMs=Date.now()-(Number(ls('l_last_active'))||Date.now());
 function maybeProactive(awayMs){
-if(WX_CHAR&&(respondingChars.has(WX_CHAR)||replyTimers[WX_CHAR]))return;
-if(awayMs>=cfg('proactiveMin')*60000&&chance(cfg('proactive')))lRespond({proactive:true});
+try{
+const awayStart=Date.now()-awayMs;
+let fired={};try{fired=JSON.parse(ls('l_proactive_fired')||'{}')||{}}catch(e){}
+const apps=['wx','im','moru','cx','th','ig','wb'];
+let delay=0;
+loadCharacters().forEach(ch=>{
+const cid=ch.id;
+if(fired[cid]&&Math.abs(fired[cid]-awayStart)<120000)return;
+if(awayMs<cfg('proactiveMin',cid)*60000)return;
+fired[cid]=awayStart;lsSet('l_proactive_fired',JSON.stringify(fired));
+if(!chance(cfg('proactive',cid)))return;
+const lastApp=ls('l_proactive_app_'+cid)||'wb';
+const app=apps[(apps.indexOf(lastApp)+1)%apps.length];
+const key=(app==='ig'||app==='wb')?('c:'+cid):cid;
+delay+=1600;
+setTimeout(()=>{try{if(pendFire(app,key))lsSet('l_proactive_app_'+cid,app)}catch(e){}},delay);
+});
+}catch(e){}
 }
 try{document.addEventListener('visibilitychange',()=>{
 if(document.hidden){touchActive();return}
 const away=Date.now()-(Number(ls('l_last_active'))||Date.now());
 touchActive();
 try{pendSweep(false)}catch(e){}
-setTimeout(()=>maybeProactive(away),1500);
+setTimeout(()=>maybeProactive(away),1200);
 });
 }catch(__e){__rep(__e,1474)}
-try{setInterval(()=>{if(!document.hidden)touchActive()},15000);
+try{setInterval(()=>{
+if(!document.hidden){touchActive();return}
+const away=Date.now()-(Number(ls('l_last_active'))||Date.now());
+if(away>=30000)maybeProactive(away);
+},20000);
 }catch(__e){__rep(__e,1480)}
 try{window.addEventListener('pagehide',touchActive);
 }catch(__e){__rep(__e,1481)}
-try{window.addEventListener('pageshow',()=>{try{pendSweep(false)}catch(e){}});
+try{window.addEventListener('pageshow',()=>{try{pendSweep(false)}catch(e){}setTimeout(()=>maybeProactive(__bootAwayMs),2500)});
 }catch(__e){__rep(__e,1482)}
+try{setTimeout(()=>maybeProactive(__bootAwayMs),4000)}catch(__e){}
 
 /* ================= 锁屏 ================= */
 function pinHash(pin){
@@ -11241,7 +11266,7 @@ if(!drag){kill();try{o.go&&o.go()}catch(x){}return}
 if(my<-30||Math.abs(mx)>70)return kill(Math.abs(mx)>-my?mx:0);
 d.style.transition='transform .2s';d.style.transform='none';window.__innT=setTimeout(()=>kill(),3000)};
 d.onpointerup=end;d.onpointercancel=end;
-h.append(d);window.__innT=setTimeout(()=>kill(),4500);
+h.append(d);window.__innT=setTimeout(()=>kill(),4500);const __innBorn=Date.now();const __innGuard=setInterval(()=>{if(!d.isConnected){clearInterval(__innGuard);return}if(Date.now()-__innBorn>7000){clearInterval(__innGuard);kill()}},1000);
 }
 function showModal(fn){const c=$('modalCard');c.replaceChildren();fn(c);window.__modalAt=Date.now();$('modal').classList.remove('hidden')}
 function closeModal(){$('modal').classList.add('hidden')}
@@ -25508,7 +25533,7 @@ tpEnsureTick();
 tpRenderAll();
 })()}catch(__e){try{__rep(__e,88001)}catch(_){}}
 
-/*SY_MAIN_END_20261224-56*/
+/*SY_MAIN_END_20261224-57*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -25579,7 +25604,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-56',SY_SW_VER=152;
+var SY_VERSION='20261224-57',SY_SW_VER=153;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -30629,7 +30654,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-56';
+ var WEB_VER='20261224-57';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
