@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-33">
+<meta name="sy-version" content="20261224-34">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2818,7 +2818,9 @@ body{background:#eceef2}
 
 <style id="charMgrCss">
 .home-top{display:flex;align-items:center;gap:8px}
-.home-char-btn{flex:none;border:0;border-radius:999px;padding:7px 12px;background:#ffffffcc;color:#3a3d46;font-size:12px;box-shadow:0 2px 10px #0002}
+.home-char-btn{flex:none;border:0;border-radius:999px;padding:4px 8px 4px 4px;background:#ffffffcc;color:#3a3d46;font-size:12px;box-shadow:0 2px 10px #0002;display:flex;align-items:center;cursor:pointer}
+.home-char-btn img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 4px #0002;display:block;background:#e9ebf0}
+.home-char-btn img+img{margin-left:-9px}
 .char-row{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #e6e8ee;border-radius:14px;margin-bottom:8px;background:#fff}
 .char-row img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;background:#e9ebf0}
 .char-row .char-meta{flex:1;min-width:0}
@@ -4428,7 +4430,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <!-- 主屏幕 -->
 <section class="screen home-screen active" id="homeScreen">
 <div class="home-top">
-<div class="home-title" id="homeTitle">梦角的陪伴空间</div><button id="homeCharBtn" class="home-char-btn" title="梦角管理">👤 梦角管理</button>
+<div class="home-title" id="homeTitle">梦角的陪伴空间</div><button id="homeCharBtn" class="home-char-btn" title="梦角管理" aria-label="梦角管理"><img id="homeMeAv" alt="我"><img id="homePetAv" alt="梦角"></button>
 <div class="edit-bar hidden" id="editBar"><button id="addPageBtn">＋ 新增页面</button><button id="delPageBtn">删除本页</button><button id="resetLayout">恢复默认</button><button id="doneEdit">完成</button></div>
 </div>
 <div class="edge-hint l" id="edgeHintL">‹</div><div class="edge-hint r" id="edgeHintR">›</div>
@@ -4711,7 +4713,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-33｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-34｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -5683,6 +5685,7 @@ try{renderMoruContacts();renderThContacts();if(typeof renderCxContacts==='functi
 }
 /* 主画面梦角列：所有梦角同时出现，点谁就去陪伴页看谁 */
 function renderHomeChars(){
+try{const _me=$('homeMeAv'),_pet=$('homePetAv'),_cur=petChar();if(_me){_me.onerror=()=>{_me.onerror=null;_me.src=PLACEHOLDER_AV};_me.src=ls('l_chat_me')||PLACEHOLDER_AV;_me.alt=ls('l_name_user')||'我'}if(_pet){_pet.onerror=()=>{_pet.onerror=null;_pet.src=PLACEHOLDER_AV};_pet.src=(_cur&&_cur.avatar)||PLACEHOLDER_AV;_pet.alt=_cur?_cur.name:'梦角'}}catch(e){}
 const row=$('homeCharRow');if(!row)return;row.replaceChildren();
 const list=loadCharacters();
 list.forEach(c=>{
@@ -6951,6 +6954,7 @@ img.onerror=()=>{img.onerror=null;img.src=fb||DEF_AV};
 img.src=src;
 }
 function refreshAvatars(){
+try{renderHomeChars()}catch(e){}
 document.querySelectorAll('#messages img[data-side]').forEach(im=>setImg(im,im.dataset.side==='me'?meAv():petAv(wxChar())));
 refreshImAvatars();
 setImg($('youAvatar'),youMusicAv());
@@ -24436,7 +24440,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-33*/
+/*SY_MAIN_END_20261224-34*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24507,7 +24511,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-33',SY_SW_VER=129;
+var SY_VERSION='20261224-34',SY_SW_VER=130;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -29510,7 +29514,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-33';
+ var WEB_VER='20261224-34';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
