@@ -341,8 +341,8 @@ button{cursor:pointer}
 @keyframes qflash{0%,100%{background:transparent}15%,70%{background:rgba(255,196,0,.4)}}
 .q-flash{animation:qflash 1.6s ease;border-radius:10px}
 .chat-quote,.im-quote{cursor:pointer}
-.chat-quote{margin-top:6px;padding:5px 8px;background:rgba(0,0,0,.05);background:color-mix(in srgb,currentColor 7%,transparent);border-radius:6px;font-size:12px;color:inherit;line-height:1.45;opacity:.82}
-.chat-quote.q-stk{margin-top:4px;max-width:100%;overflow-wrap:anywhere;background:rgba(255,255,255,.72);color:#555;opacity:1;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.chat-quote{display:block;align-self:flex-start;max-width:100%;margin-top:4px;padding:4px 12px;background:#e9e9eb;border-radius:999px;font-size:12px;color:#7a7a7e;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat-message.mine .chat-quote{align-self:flex-end}
+.chat-quote.q-stk{background:#e9e9eb;color:#7a7a7e}
 .chat-message.mine .chat-quote.q-stk{text-align:left}
 .chat-img,.chat-img img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .chat-sticker{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -8472,7 +8472,7 @@ body.append(mel('div','cgh','📍 '+(x.nm||'查岗')+' · 查岗回传'),mel('di
 body=document.createElement('div');body.className='chat-img chat-vid';
 if(x.poster){const pi=document.createElement('img');pi.src=x.poster;body.append(pi)}else{body.classList.add('np')}
 body.append(mel('span','pl','▶'));body.onclick=()=>chatVidPlay(x.vid);
-}else if(x.k==='v'){body=voiceBubble(x,'chat-bubble');if(x.q){const q=document.createElement('div');q.className='chat-quote';q.textContent=(x.q.w==='me'?userName():(charById(x.q.w)?cName(x.q.w):cName(wxChar())))+'：'+x.q.t;body.append(q);qBind(q,x.q,LOG,v=>v.m,preview,id=>document.querySelector('#messages .chat-message[data-id="'+id+'"]'))}}else if(x.k==='img'){body=document.createElement('div');body.className='chat-img';const gi=document.createElement('img');gi.loading='lazy';gi.decoding='async';gi.src=x.src;gi.onclick=()=>chatImgView(x.src);body.append(gi)}else if(x.k==='s'){
+}else if(x.k==='v'){body=voiceBubble(x,'chat-bubble');}else if(x.k==='img'){body=document.createElement('div');body.className='chat-img';const gi=document.createElement('img');gi.loading='lazy';gi.decoding='async';gi.src=x.src;gi.onclick=()=>chatImgView(x.src);body.append(gi)}else if(x.k==='s'){
 const st=stickerById(x.sid);
 body=document.createElement('div');
 if(st){body.className='chat-sticker';const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.src=st.src;body.append(im)}
@@ -8489,17 +8489,12 @@ body.append(f,s);
 }else{
 const t=document.createElement('div');t.textContent=x.t;body.append(t);
 }
-if(x.q){
-const q=document.createElement('div');q.className='chat-quote';
-q.textContent=(x.q.w==='me'?userName():(charById(x.q.w)?cName(x.q.w):cName(wxChar())))+'：'+x.q.t;body.append(q);
-qBind(q,x.q,LOG,v=>v.m,preview,id=>document.querySelector('#messages .chat-message[data-id="'+id+'"]'));
-}
 }
 colWrap.append(body);
-if((x.k==='s'||x.k==='img'||x.k==='vid')&&x.q){
-colWrap.style.cssText='display:flex;flex-direction:column;align-items:'+(x.m?'flex-end':'flex-start');
-const sq=document.createElement('div');sq.className='chat-quote q-stk';
-sq.textContent=(x.q.w==='me'?userName():(charById(x.q.w)?cName(x.q.w):cName(wxChar())))+'：'+x.q.t;colWrap.append(sq);
+if(x.q){
+colWrap.style.cssText='display:flex;flex-direction:column;align-items:'+(x.m?'flex-end':'flex-start')+';min-width:0;max-width:100%';
+const sq=document.createElement('div');sq.className='chat-quote';
+sq.textContent='Reply @'+(x.q.w==='me'?userName():(charById(x.q.w)?cName(x.q.w):cName(wxChar())))+': '+x.q.t;colWrap.append(sq);
 qBind(sq,x.q,LOG,v=>v.m,preview,id=>document.querySelector('#messages .chat-message[data-id="'+id+'"]'));
 }
 row.append(av,colWrap);
