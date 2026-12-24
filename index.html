@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-23">
+<meta name="sy-version" content="20261224-24">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4517,7 +4517,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="duo-music">Music</div>
 <div class="duo-avatars" id="duoAvatars"><img id="youAvatar" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23e9ebf0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%2244%22%20fill%3D%22%23b9bec9%22%2F%3E%3Cpath%20d%3D%22M40%20240c0-52%2036-84%2080-84s80%2032%2080%2084z%22%20fill%3D%22%23b9bec9%22%2F%3E%3C%2Fsvg%3E" alt="你"><img id="petAvatar" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23e9ebf0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%2244%22%20fill%3D%22%23b9bec9%22%2F%3E%3Cpath%20d%3D%22M40%20240c0-52%2036-84%2080-84s80%2032%2080%2084z%22%20fill%3D%22%23b9bec9%22%2F%3E%3C%2Fsvg%3E" alt="梦角"></div>
 <div class="together-copy">
-<div class="duo-name" id="duoName">ʚ::梦角 &amp; Xiang::ɞ</div>
+<div class="duo-name" id="duoName" title="点这里改一起听的两个名字" style="cursor:pointer">ʚ::梦角 &amp; 我::ɞ</div>
 <div class="duo-time" id="listenTime">˙.˖ ꒰ა 一起听了 0 个小时 0 分 ໒꒱ ˖.˙</div>
 <div class="duo-dist">氛围距离 <span id="distanceValue">3.2</span> km <button id="distanceRandom" title="换一个距离">⟳</button></div>
 </div>
@@ -4683,7 +4683,11 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div id="avRoleChars"></div>
 <div class="settings-card"><h3>网易云一起听</h3>
 <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="swapAvatars" style="width:auto;margin:0"> 交换网易云左右位置（他在左，我在右）</label>
-<p>勾选后需点页面底部的「保存设定」生效。</p></div>
+<p>勾选后需点页面底部的「保存设定」生效。</p>
+<div style="font-size:13px;margin-top:8px">要改哪位梦角的一起听名字</div><select id="duoCharSel" style="width:100%;padding:8px;border-radius:8px;border:1px solid #ddd"></select>
+<div style="font-size:13px;margin-top:6px">梦角显示名（留空用梦角的名字）</div><input id="duoCharNameInput" placeholder="留空用梦角的名字">
+<div style="font-size:13px;margin-top:6px">我的显示名（留空用我的名字）</div><input id="duoMeNameInput" placeholder="留空用我的名字">
+<p>一起听页面显示的两个名字可以自己改，留空就是默认名字。梦角显示名按每位梦角分开存，换梦角不会串；也可以在网易云一起听页面点名字直接改。</p></div>
 <div class="settings-card" id="avOther"></div>
 </div>
 <div id="avMeView" class="hidden"><div class="settings-card" id="avHubMe"></div></div>
@@ -5615,8 +5619,37 @@ function cStanding(c){const ch=charObj(c)||ctxChar();return ch&&ch.standing?ch.s
 function cLines(c){const ch=charObj(c)||ctxChar();return ch&&Array.isArray(ch.lines)?ch.lines.filter(x=>x&&String(x).trim()):[]}
 function cImRemark(c){const ch=charObj(c)||ctxChar();return ch?ch.imRemark||'':''}
 function cImNick(c){const ch=charObj(c)||ctxChar();return ch?ch.imNick||'':''}
+/* 网易云一起听两个显示名：默认梦角=当前一起听梦角（musicTogetherChar 优先，否则 MU_CHAR；
+ * 都没选就显示占位「梦角」，不默认第一位，避免串台），自己=userName（l_name_user，没设「我」）。
+ * 自定义名：梦角的按梦角隔离存 l_duo_name_char_<id>，自己的全局存 l_duo_name_me，留空=默认；
+ * 都是 l_ 前缀，自动进云同步/备份。注意 refreshAll 在主程式执行初期就会跑，
+ * musicTogetherChar（let，后段才宣告）与 userName（const，后段）此时还在 TDZ，
+ * 这里一律 try/catch + 直接读 l_name_user，不能直接引用。 */
+function duoCharObj(){try{return charById(musicTogetherChar)||charById(MU_CHAR)||null}catch(e){return charById(MU_CHAR)||null}}
+function duoCharName(c){const ch=c?charObj(c):duoCharObj();if(!ch)return '梦角';const v=ls('l_duo_name_char_'+ch.id);return (v&&v.trim())?v.trim():(ch.name||'梦角')}
+function duoMeName(){const v=ls('l_duo_name_me');return (v&&v.trim())?v.trim():(ls('l_name_user')||'我')}
+function renderDuoName(){const dn=$('duoName');if(dn)dn.textContent='ʚ::'+duoCharName()+' & '+duoMeName()+'::ɞ';try{if(window.__musicHome&&window.__musicHome.updateModeLabel)window.__musicHome.updateModeLabel()}catch(e){}}
+function duoSaveNames(charId,charVal,meVal){
+if(charId){const v=String(charVal==null?'':charVal).trim();if(v)lsSet('l_duo_name_char_'+charId,v);else try{LSX.removeItem('l_duo_name_char_'+charId)}catch(e){}}
+if(meVal!==undefined){const mv=String(meVal==null?'':meVal).trim();if(mv)lsSet('l_duo_name_me',mv);else try{LSX.removeItem('l_duo_name_me')}catch(e){}}
+try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}
+renderDuoName();
+}
+function openDuoNameEditor(){
+const ch=duoCharObj();
+showModal(c=>{
+c.append(mel('h3','','一起听的名字'));
+c.append(mel('div','subnote',ch?('正在和「'+ch.name+'」一起听，两个名字都可以自己改，留空用默认名字。'):'还没有选一起听的梦角，先改自己的显示名；梦角显示名等选了梦角再改。'));
+const ci=mel('input');ci.placeholder=ch?('梦角显示名（留空用「'+ch.name+'」）'):'梦角显示名';ci.value=ch?(ls('l_duo_name_char_'+ch.id)||''):'';ci.disabled=!ch;
+const mi=mel('input');mi.placeholder='我的显示名（留空用「'+(ls('l_name_user')||'我')+'」）';mi.value=ls('l_duo_name_me')||'';mi.style.marginTop='8px';
+c.append(ci,mi);
+const r=mel('div','row');
+r.append(btn('取消',closeModal),btn('保存',()=>{duoSaveNames(ch?ch.id:null,ci.value,mi.value);try{fillSettings()}catch(e){}closeModal();toast('一起听名字已保存')},'pri'));
+c.append(r);
+});
+}
 function charUpsert(c){const list=loadCharacters();const i=list.findIndex(x=>x.id===c.id);if(i>=0)list[i]=c;else list.push(c);saveCharacters(list)}
-function charDelete(id){const c=charById(id);if(!c)return;saveCharacters(loadCharacters().filter(x=>x.id!==id));['l_chat_log_'+id,'l_imsg_log_'+id,'l_wx_unread_'+id,'l_im_unread_'+id,'l_chat_wall_'+id,'l_im_wall_'+id,'l_ig_bg_'+id,'l_bub_wx_'+id,'l_bub_im_'+id,'l_bub_wb_'+id,'l_bub_ig_'+id,'l_imsg_style_'+id,'l_ig_style_'+id,'l_wb_style_'+id,'l_cg_'+id,'l_cg_last_'+id,'l_cg_pend_'+id,'l_cfg_'+id,'l_call_prob_'+id,'l_call_interval_'+id,'l_call_name_'+id,'l_call_bg_'+id,'l_call_last_'+id,'l_pat_l_'+id,'l_reply_min_'+id,'l_reply_max_'+id,'l_notes_cfg_'+id,'l_cbg_wx_'+id,'l_cbg_wb_'+id,'l_cbg_im_'+id,'l_cbg_ig_'+id,'l_moru_'+id,'l_moru_unread_'+id,'l_moru_wall_'+id,'l_bub_moru_'+id,'l_cbg_moru_'+id,'l_threads_posts_'+id,'l_threads_unread_'+id,'l_tarot_daily_'+id,'l_tarot_records_'+id,'l_cinema_chat_'+id,'l_cinema_hisdm_'+id,'l_cinema_invite_last_'+id,'l_cx_'+id,'l_cx_unread_'+id,'l_cx_cfg_'+id].forEach(k=>{try{LSX.removeItem(k)}catch{}});try{const _lk=J('l_music_likes',null);if(_lk&&typeof _lk==='object'){let _c2=false;Object.keys(_lk).forEach(s=>{if(_lk[s]&&typeof _lk[s]==='object'&&('c:'+id)in _lk[s]){delete _lk[s]['c:'+id];_c2=true}});if(_c2)S('l_music_likes',_lk)}const _pl=J('l_pet_like_songs',null);if(_pl&&typeof _pl==='object'){let _c3=false;Object.keys(_pl).forEach(s=>{if(_pl[s]&&_pl[s].cid===id){delete _pl[s];_c3=true}});if(_c3)S('l_pet_like_songs',_pl)}}catch(e){}try{if(typeof MPF!=='undefined'&&MPF){delete MPF['c:'+id];S('l_mom_prof',MPF)}}catch(e){}try{if(typeof WB_PROF!=='undefined'&&WB_PROF){delete WB_PROF['c:'+id];delete WB_PROF['co:'+id];saveWb()}}catch(e){}try{if(typeof IG!=='undefined'&&IG&&IG.prof){delete IG.prof['c:'+id];saveIg()}}catch(e){}try{if(typeof gameCharId!=='undefined'&&gameCharId===id)gameCharId=null}catch(e){}if(WX_CHAR===id)WX_CHAR=null;if(IM_CHAR===id)IM_CHAR=null;if(CALL_CHAR===id)CALL_CHAR=null;if(PET_CHAR===id)PET_CHAR=null;if(MU_CHAR===id)MU_CHAR=null;if(MORU_CHAR===id)MORU_CHAR=null;if(TH_CHAR===id)TH_CHAR=null;if(CX_CHAR===id)CX_CHAR=null;clearTimeout(cxTimers[id]);delete cxTimers[id];cxBusyChars.delete(id);if(TR_CHAR===id)TR_CHAR=null;if(CN_CHAR===id)CN_CHAR=null;clearTimeout(moruTimers[id]);delete moruTimers[id];moruBusyChars.delete(id);clearTimeout(thTimers[id]);delete thTimers[id];thBusyChars.delete(id);try{if(window.__cinemaCharDeleted)window.__cinemaCharDeleted(id)}catch(e){}try{vlDeleteChar(id)}catch(e){}try{fillSettings()}catch(e){}}
+function charDelete(id){const c=charById(id);if(!c)return;saveCharacters(loadCharacters().filter(x=>x.id!==id));['l_chat_log_'+id,'l_imsg_log_'+id,'l_wx_unread_'+id,'l_im_unread_'+id,'l_chat_wall_'+id,'l_im_wall_'+id,'l_ig_bg_'+id,'l_bub_wx_'+id,'l_bub_im_'+id,'l_bub_wb_'+id,'l_bub_ig_'+id,'l_imsg_style_'+id,'l_ig_style_'+id,'l_wb_style_'+id,'l_cg_'+id,'l_cg_last_'+id,'l_cg_pend_'+id,'l_cfg_'+id,'l_call_prob_'+id,'l_call_interval_'+id,'l_call_name_'+id,'l_call_bg_'+id,'l_call_last_'+id,'l_pat_l_'+id,'l_reply_min_'+id,'l_reply_max_'+id,'l_notes_cfg_'+id,'l_cbg_wx_'+id,'l_cbg_wb_'+id,'l_cbg_im_'+id,'l_cbg_ig_'+id,'l_moru_'+id,'l_moru_unread_'+id,'l_moru_wall_'+id,'l_bub_moru_'+id,'l_cbg_moru_'+id,'l_threads_posts_'+id,'l_threads_unread_'+id,'l_tarot_daily_'+id,'l_tarot_records_'+id,'l_cinema_chat_'+id,'l_cinema_hisdm_'+id,'l_cinema_invite_last_'+id,'l_cx_'+id,'l_cx_unread_'+id,'l_cx_cfg_'+id,'l_duo_name_char_'+id].forEach(k=>{try{LSX.removeItem(k)}catch{}});try{const _lk=J('l_music_likes',null);if(_lk&&typeof _lk==='object'){let _c2=false;Object.keys(_lk).forEach(s=>{if(_lk[s]&&typeof _lk[s]==='object'&&('c:'+id)in _lk[s]){delete _lk[s]['c:'+id];_c2=true}});if(_c2)S('l_music_likes',_lk)}const _pl=J('l_pet_like_songs',null);if(_pl&&typeof _pl==='object'){let _c3=false;Object.keys(_pl).forEach(s=>{if(_pl[s]&&_pl[s].cid===id){delete _pl[s];_c3=true}});if(_c3)S('l_pet_like_songs',_pl)}}catch(e){}try{if(typeof MPF!=='undefined'&&MPF){delete MPF['c:'+id];S('l_mom_prof',MPF)}}catch(e){}try{if(typeof WB_PROF!=='undefined'&&WB_PROF){delete WB_PROF['c:'+id];delete WB_PROF['co:'+id];saveWb()}}catch(e){}try{if(typeof IG!=='undefined'&&IG&&IG.prof){delete IG.prof['c:'+id];saveIg()}}catch(e){}try{if(typeof gameCharId!=='undefined'&&gameCharId===id)gameCharId=null}catch(e){}if(WX_CHAR===id)WX_CHAR=null;if(IM_CHAR===id)IM_CHAR=null;if(CALL_CHAR===id)CALL_CHAR=null;if(PET_CHAR===id)PET_CHAR=null;if(MU_CHAR===id)MU_CHAR=null;if(MORU_CHAR===id)MORU_CHAR=null;if(TH_CHAR===id)TH_CHAR=null;if(CX_CHAR===id)CX_CHAR=null;clearTimeout(cxTimers[id]);delete cxTimers[id];cxBusyChars.delete(id);if(TR_CHAR===id)TR_CHAR=null;if(CN_CHAR===id)CN_CHAR=null;clearTimeout(moruTimers[id]);delete moruTimers[id];moruBusyChars.delete(id);clearTimeout(thTimers[id]);delete thTimers[id];thBusyChars.delete(id);try{if(window.__cinemaCharDeleted)window.__cinemaCharDeleted(id)}catch(e){}try{vlDeleteChar(id)}catch(e){}try{fillSettings()}catch(e){}}
 const wxLogKey=id=>'l_chat_log_'+id;
 const imLogKey=id=>'l_imsg_log_'+id;
 const wxUnreadKey=id=>'l_wx_unread_'+id;
@@ -5631,7 +5664,7 @@ function resolveW(w){if(typeof w==='string'&&w.indexOf('c:')===0)return charById
 function refreshAll(){
 const list=loadCharacters();
 const ht=$('homeTitle');if(ht)ht.textContent=list.length?(list.length===1?list[0].name+' 的陪伴空间':list.length+' 位梦角的陪伴空间'):'还没有梦角，新增一位开始吧';
-const dn=$('duoName');if(dn)dn.textContent='ʚ::'+cName(muChar())+' & Xiang::ɞ';
+renderDuoName();
 if(!list.length){if($('homeSpeech'))$('homeSpeech').textContent='还没有梦角：去设定 → 梦角管理，新增一位吧。';if($('petSpeech'))$('petSpeech').textContent='还没有梦角：去设定 → 梦角管理，新增一位吧。'}
 try{applyNames()}catch(e){}
 try{fillSettings()}catch(e){}
@@ -6994,6 +7027,8 @@ renderPreviews();
 markDirty();
 });
 }catch(__e){__rep(__e,622)}
+try{['duoCharNameInput','duoMeNameInput'].forEach(id=>{const el=$(id);if(el)el.onchange=()=>{duoSaveNames(($('duoCharSel')||{}).value||null,$('duoCharNameInput').value,$('duoMeNameInput').value);toast('一起听名字已保存')}});
+}catch(__e){__rep(__e,6271)}
 try{$('swapAvatars').onchange=markDirty;
 }catch(__e){__rep(__e,627)}
 
@@ -9511,6 +9546,7 @@ $('callProbVal').textContent=callProb(callSetChar)+'%';
 $('callInterval').value=String(callInterval(callSetChar));
 if(![...$('callInterval').options].some(o=>o.value===$('callInterval').value))$('callInterval').value='60';
 $('swapAvatars').checked=ls('l_swap_avatars')==='1';
+{const _ds=$('duoCharSel');if(_ds){const _list=loadCharacters();const _cur=_ds.value;_ds.replaceChildren();_list.forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent=ch.name;_ds.append(o)});const _def=(duoCharObj()||{}).id;_ds.value=_list.some(ch=>ch.id===_cur)?_cur:(_list.some(ch=>ch.id===_def)?_def:(_list.length?_list[0].id:''));_ds.dataset.prev=_ds.value;if(!_ds.dataset.bound){_ds.dataset.bound='1';_ds.onchange=()=>{const _p=_ds.dataset.prev;if(_p&&_p!==_ds.value)duoSaveNames(_p,$('duoCharNameInput').value,$('duoMeNameInput').value);fillSettings()}}const _dc=charById(_ds.value);const _ci=$('duoCharNameInput'),_mi=$('duoMeNameInput');if(_ci){_ci.value=_dc?(ls('l_duo_name_char_'+_dc.id)||''):'';_ci.placeholder=_dc?('留空用「'+_dc.name+'」'):'先新增一位梦角';_ci.disabled=!_dc}if(_mi){_mi.value=ls('l_duo_name_me')||'';_mi.placeholder='留空用「'+(ls('l_name_user')||'我')+'」'}}}
 $('patUser').value=ls('l_pat_user')||'';
 $('nameUser').value=ls('l_name_user')||'';const _sel=$('nameCharSel');if(_sel){const _list=loadCharacters();const _cur=_sel.value;_sel.replaceChildren();_list.forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent=ch.name;_sel.append(o)});if(_list.length)_sel.value=_list.some(ch=>ch.id===_cur)?_cur:_list[0].id;if(!_sel.dataset.bound){_sel.dataset.bound='1';_sel.onchange=()=>{fillSettings()}}}const _ac=charById(_sel&&_sel.value)||firstChar();$('nameL').value=_ac?(_ac.name||''):'';$('nameWx').value=_ac?(_ac.wxName||''):'';$('nameIm').value=_ac?(_ac.imName||''):'';
 $('vidProb').value=cfg('vid',callSetChar);$('vidProbVal').textContent=cfg('vid',callSetChar)+'%';
@@ -9534,6 +9570,7 @@ refreshAvatars();
 applyImBubbleTheme();
 applyWxVisualPrefs();
 $('duoAvatars').classList.toggle('swapped',ls('l_swap_avatars')==='1');
+renderDuoName();
 }
 function saveAll(){
 let fail=false;
@@ -9554,6 +9591,7 @@ pcSet('l_reply_max',($('replyCharSel')||{}).value||replySetChar,String(b));
 pcSet('l_call_prob',($('callCharSel')||{}).value||callSetChar,$('callProb').value);
 pcSet('l_call_interval',($('callCharSel')||{}).value||callSetChar,$('callInterval').value);
 LSX.setItem('l_swap_avatars',$('swapAvatars').checked?'1':'0');
+try{duoSaveNames(($('duoCharSel')||{}).value||null,($('duoCharNameInput')||{}).value,($('duoMeNameInput')||{}).value)}catch(e){}
 const mInp=document.querySelector('#sec-probs input[type="text"]');
 if(mInp)setMeaningfulRaw(mInp.value);
 }catch{fail=true}
@@ -17755,15 +17793,16 @@ window.__s=8988;let musicTogether=false,musicSolo=false,musicTogetherChar=null,l
 function musicOverlay(build){const c=$('musicOvCard');c.replaceChildren();build(c);$('musicOv').classList.remove('hidden')}
 function closeMusicOv(){$('musicOv').classList.add('hidden')}
 function applyTogether(){
-const _tc=charById(musicTogetherChar)||muChar();
-const _dn=$('duoName');if(_dn)_dn.textContent='ʚ::'+cName(_tc)+' & Xiang::ɞ';
-try{setImg($('petAvatar'),petMusicAv(_tc))}catch(e){}
+const _tc=duoCharObj();
+renderDuoName();
+try{setImg($('petAvatar'),_tc?petMusicAv(_tc):PLACEHOLDER_AV)}catch(e){}
 const card=document.querySelector('#musicScreen .together-card');
 if(card)card.classList.toggle('hidden',!musicTogether);
 const ms=$('musicScreen');if(ms)ms.classList.toggle('solo',!musicTogether);
 const sh=$('soloHead');if(sh){sh.classList.toggle('hidden',musicTogether);const d=new Date(),p2=n=>String(n).padStart(2,'0');const sd=$('soloDate');if(sd)sd.textContent=d.getFullYear()+'.'+p2(d.getMonth()+1)+'.'+p2(d.getDate())}
 $('duoAvatars').classList.toggle('swapped',ls('l_swap_avatars')==='1');
 }
+try{const _dnEl=$('duoName');if(_dnEl)_dnEl.onclick=openDuoNameEditor}catch(e){}
 function showMusicInvite(){
 const _ic=ls('l_music_invite_char');if(_ic&&!(musicTogether&&musicTogetherChar&&musicTogetherChar!==_ic))MU_CHAR=_ic;
 const _invChar=_ic||MU_CHAR;
@@ -24388,7 +24427,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-23*/
+/*SY_MAIN_END_20261224-24*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24459,7 +24498,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-23',SY_SW_VER=119;
+var SY_VERSION='20261224-24',SY_SW_VER=120;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -24898,7 +24937,7 @@ boot();
 .mh-nav button{flex:1;background:none;border:0;color:#9aa0ad;font-size:10.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .mh-nav button .ic{font-size:21px;line-height:1}
 .mh-nav button.on{color:#1d1f26;font-weight:700}
-#musicScreen .mh-modelabel{position:absolute;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;font-size:13px;letter-spacing:.35em;text-indent:.35em;color:#8a8f9c;pointer-events:none}
+#musicScreen .mh-modelabel{display:none!important}/* 顶部模式字整行移除：不再显示「和X一起听」，只保留 Music 标题，避免叠字 */
 #musicScreen.mh-home .mh-modelabel{display:none}
 #musicScreen .mh-minbtn{position:absolute;top:calc(54px + env(safe-area-inset-top));left:14px;z-index:6;width:34px;height:34px;border:0;border-radius:0;background:none;color:#6d7280;font-size:23px;font-weight:300;display:grid;place-items:center;box-shadow:none;padding:0}
 #musicScreen.mh-home .mh-minbtn{display:none}
@@ -25088,7 +25127,7 @@ scroll.addEventListener('touchend',()=>{
 },{passive:true});
 
 /* 播放页：模式字样 + 缩小钮 + 最下方一排图标（左数第二个＝两个人一起听） */
-const modeEl=el('div','mh-modelabel');modeEl.id='mhModeLabel';scr.append(modeEl);
+const modeEl=el('div','mh-modelabel');modeEl.id='mhModeLabel';/* 不挂到页面上：顶部那行字整行移除，不留占位 */
 const minBtn=el('button','mh-minbtn','⌄');minBtn.id='mhMinBtn';minBtn.title='缩小成迷你条';
 minBtn.onclick=()=>showView('home');scr.append(minBtn);
 const SVG={
@@ -25272,7 +25311,7 @@ function showView(v){
   updateMini();updateModeLabel();
 }
 function updateModeLabel(){
-  modeEl.textContent=modeLabel||(musicTogether?('和'+cName(musicTogetherChar)+'一起听'):'');
+  modeEl.textContent='';/* 顶部模式字已整行移除，modeLabel 只保留给心动/漫游队列逻辑用 */
 }
 function updateMini(){
   const s=musicTracks[trackIndex]||window.__curSong;
@@ -25934,7 +25973,7 @@ window.__musicHome={showView,view:()=>view,tab:()=>tab,setTab:t=>{tab=t;renderHo
   renderHome,startHeart,startRoam,petSearchNow,openInviteSheet,closeInviteSheet,invitePet,
   modeLabel:()=>modeLabel,petLikedSongs,openTimerSheet,closeTimerSheet,startSleep,cancelSleep,expireSleep,inviteChar,switchApi,apiLabelText,guest:()=>!hasCookie(),togetherChar:()=>musicTogetherChar,
   openEditSheet,pickProfImg,clearProfImg,sleepState:()=>({min:sleepMin,endAt:sleepEndAt,waitFinish:sleepWaitFinish,remain:sleepRemainSec(),cfg:Object.assign({},sleepCfg)}),likedPlaylist:()=>likedPlaylist(),
-  setLists:v=>{lists=v},lists:()=>lists,updateMini,refreshDisc:()=>fetchDisc(true),pullRefresh:refreshCurrent,discState:()=>discData};
+  setLists:v=>{lists=v},lists:()=>lists,updateMini,updateModeLabel,refreshDisc:()=>fetchDisc(true),pullRefresh:refreshCurrent,discState:()=>discData};
 }
 boot();
 })();
@@ -29449,7 +29488,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-23';
+ var WEB_VER='20261224-24';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
