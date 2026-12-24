@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-58">
+<meta name="sy-version" content="20261224-59">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -331,7 +331,7 @@ button{cursor:pointer}
 #messages{display:flex;flex-direction:column;gap:20px}
 .chat-message{display:flex;align-items:flex-start;gap:9px;max-width:82%}
 .chat-message.mine{margin-left:auto;flex-direction:row-reverse}
-.chat-message>img.av{width:34px;height:34px;border-radius:6px;object-fit:cover;background:#ddd;flex:none;-webkit-touch-callout:none}
+.chat-message>img.av{width:42px;height:42px;border-radius:6px;object-fit:cover;background:#ddd;flex:none;-webkit-touch-callout:none}
 .chat-bubble{position:relative;padding:8px 11px;border-radius:8px;background:#fff;box-shadow:0 1px 2px #0001;line-height:1.5;font-size:var(--wx-font,14px);overflow-wrap:anywhere;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .chat-bubble:before{content:"";position:absolute;top:13px;left:-6px;width:0;height:0;border:6px solid transparent;border-left:0;border-right-color:#fff}
 .chat-message.mine .chat-bubble{background:#95ec69}
@@ -5062,7 +5062,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div id="wgtMoreBox"></div>
 </div>
 <div class="set-sec hidden" id="sec-spark"><div id="sparkSetBox"></div></div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-58｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-59｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -26118,7 +26118,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261224-58*/
+/*SY_MAIN_END_20261224-59*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26189,7 +26189,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-58',SY_SW_VER=154;
+var SY_VERSION='20261224-59',SY_SW_VER=155;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -31239,7 +31239,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-58';
+ var WEB_VER='20261224-59';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
