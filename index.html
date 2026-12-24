@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-34">
+<meta name="sy-version" content="20261224-35">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4713,7 +4713,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-34｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-35｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -24440,7 +24440,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-34*/
+/*SY_MAIN_END_20261224-35*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24511,7 +24511,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-34',SY_SW_VER=130;
+var SY_VERSION='20261224-35',SY_SW_VER=131;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -29514,7 +29514,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-34';
+ var WEB_VER='20261224-35';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
@@ -29540,12 +29540,45 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
    toast2('不用去浏览器下载。完全关掉私屿再打开，会弹出更新窗口，点「立即更新」就在应用内下载安装，资料都在');
    return;
   }
-  toast2('正在下载最新安卓版，资料都在。下载完点「打开」安装；如果点了没跳安装，去手机设置里允许浏览器安装应用，再回下载列表点打开');
-  /* 1.0等极旧壳没有应用内更新、也没有下载监听，相对链接在WebView里只会重载进岛。
-     多路真下载：绝对链接 a[download] -> window.open -> intent跳浏览器，任一开始下载就停。 */
-  var apk='https://xiang11ses-bot.github.io/siyu/app/siyu.apk?t='+Date.now();
-  try{location.href='intent://xiang11ses-bot.github.io/siyu/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;type=application/vnd.android.package-archive;end';}catch(e){}
-  setTimeout(function(){if(document.hidden)return;try{location.href=apk;}catch(e){}},1800);
+  showOldShellUpdate();
+ }
+ function showOldShellUpdate(){
+  /* 极旧壳（1.0等）：没有应用内更新、桥也注入不了，只能浏览器下载+手动允许安装。
+     不再只弹一句提示：给一步步面板，每个按钮直达对应页面，找不到开关也有手动路径。 */
+  try{console.log('SIYU_CMD:startUpdate:');}catch(e){}
+  var old=document.getElementById('syOldUpd');if(old)old.remove();
+  var apk='https://xiang11ses-bot.github.io/siyu/app/siyu.apk';
+  var wrap=document.createElement('div');wrap.id='syOldUpd';
+  wrap.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;font-family:sans-serif';
+  function btn(id,label,primary){return '<button id="'+id+'" style="width:100%;padding:13px;border:0;border-radius:14px;font-size:15px;margin-top:10px;'+(primary?'background:#222;color:#fff':'background:#f2f2f2;color:#222')+'">'+label+'</button>';}
+  wrap.innerHTML='<div style="background:#fff;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;max-height:88vh;overflow:auto">'
+   +'<div style="font-size:17px;font-weight:700;color:#222">更新安卓版（资料都在，不用卸载）</div>'
+   +'<div style="font-size:13px;color:#666;line-height:1.7;margin-top:8px">你的安卓版比较旧，要分三步：<br>1. 点下面按钮下载最新版<br>2. 下载完点文件安装；如果提示不允许安装，先点第2步按钮去打开「允许安装应用」<br>3. 回到下载列表点文件，覆盖安装完打开就是最新版</div>'
+   +btn('syOldDl','第1步：下载最新版',true)
+   +btn('syOldPerm','第2步：打开「允许安装应用」设置',false)
+   +btn('syOldCopy','复制下载链接（粘贴到浏览器打开）',false)
+   +'<div style="font-size:12px;color:#999;line-height:1.7;margin-top:12px">第2步没直达开关时手动开：华为/荣耀 设置→安全→更多安全设置→安装外部应用来源→找到你用的浏览器（或私屿）打开；小米 设置→应用设置→授权管理→安装未知应用；OPPO/vivo 设置→应用→找到浏览器→安装未知应用。打开后回下载列表点安装包就行。</div>'
+   +btn('syOldClose','关闭',false)
+   +'</div>';
+  document.body.appendChild(wrap);
+  function go(url){try{location.href=url;}catch(e){}}
+  document.getElementById('syOldDl').onclick=function(){
+   go('intent://xiang11ses-bot.github.io/siyu/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;type=application/vnd.android.package-archive;end');
+   setTimeout(function(){if(!document.hidden)go(apk+'?t='+Date.now());},1800);
+  };
+  document.getElementById('syOldPerm').onclick=function(){
+   /* 先直达私屿的安装权限页；跳不过去换浏览器包名，再不行开安全设置总页 */
+   go('intent:#Intent;action=android.settings.MANAGE_UNKNOWN_APP_SOURCES;data=package%3Acom.siyu.app;end');
+   setTimeout(function(){if(!document.hidden)go('intent:#Intent;action=android.settings.MANAGE_UNKNOWN_APP_SOURCES;end');},1600);
+   setTimeout(function(){if(!document.hidden)go('intent:#Intent;action=android.settings.SECURITY_SETTINGS;end');},3200);
+  };
+  document.getElementById('syOldCopy').onclick=function(){
+   var t=this;
+   try{navigator.clipboard.writeText(apk).then(function(){t.textContent='链接已复制';});}
+   catch(e){t.textContent=apk;}
+  };
+  document.getElementById('syOldClose').onclick=function(){wrap.remove();};
+  wrap.addEventListener('click',function(e){if(e.target===wrap)wrap.remove();});
  }
  function nb(m){var b=bridge();try{if(b&&typeof b[m]==='function')return !!b[m]();}catch(e){}return null;}
  function callNative(m,v){var b=bridge();
