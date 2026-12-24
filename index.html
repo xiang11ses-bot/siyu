@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-6">
+<meta name="sy-version" content="20261224-7">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6246,14 +6246,14 @@ let pager;try{pager=$('pager')
 }catch(__e){__rep(__e,350)}
 /* ===== 20261221-3 玻璃圖標＋自由排版 ===== */
 const FREE_KEY='l_free_layout_v1';
-let __deskRows=6;
+let __deskRows=7;
 function deskRows(){return __deskRows}
 function measureDeskRows(){
  try{
   const hs=$('homeScreen'),dock=hs&&hs.querySelector('.dock'),dots=$('dots'),top=hs&&hs.querySelector('.home-top');
   if(hs&&dock&&hs.clientHeight>300){
    const avail=dock.getBoundingClientRect().top-(top?top.getBoundingClientRect().bottom:hs.getBoundingClientRect().top)-(dots?dots.offsetHeight+8:24);
-   if(avail>300)__deskRows=Math.max(4,Math.min(6,Math.floor((avail-22+10)/98)));
+   if(avail>300)__deskRows=Math.max(4,Math.min(7,Math.floor((avail-22+10)/90)));
   }
  }catch(e){}
  return __deskRows;
@@ -24317,7 +24317,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-6*/
+/*SY_MAIN_END_20261224-7*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24388,7 +24388,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-6',SY_SW_VER=102;
+var SY_VERSION='20261224-7',SY_SW_VER=103;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -28400,7 +28400,7 @@ boot();
 #homeScreen.no-standee .pager .app-grid{flex:1 1 auto;min-height:0;align-content:space-evenly}
 #homeScreen.p2 .pager,#homeScreen.p3 .pager{flex:none}
 #homeScreen.p2 .pager .app-grid,#homeScreen.p3 .pager .app-grid{min-height:0;align-content:start}
-#homeScreen .widget-page{flex:1 1 auto;min-height:0;grid-auto-rows:minmax(138px,1fr);align-content:stretch;overflow-y:auto;padding:12px 2px 14px;contain:none}
+#homeScreen .widget-page{flex:1 1 auto;min-height:0;grid-auto-rows:max-content;align-content:start;overflow-y:auto;padding:12px 2px 14px;contain:none}
 #homeScreen .widget-page>*{min-height:0}
 #homeScreen .widget-page .wg{min-height:0;height:100%}
 #homeScreen .widget-page .wg-quote{min-height:0}
@@ -29195,7 +29195,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 /* 20261221-13 桌面固定空間：每頁列數固定、不縱向捲動，放不下自動到下一頁 */
 .home-screen.desk-full .pager{flex:1;height:auto;min-height:0}
 .pager .page{min-height:0;overflow:hidden}
-.pager .page .app-grid.free{overflow:hidden;touch-action:pan-x;grid-template-rows:repeat(var(--desk-rows,6),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);padding:10px 0 12px}
+.pager .page .app-grid.free{overflow:hidden;touch-action:pan-x;grid-template-rows:repeat(var(--desk-rows,6),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);padding:10px 0 12px} /* 20261224-7 小组件照自用站：行高80px */ .pager .page .app-grid.free{grid-auto-rows:80px;padding:10px 0 18px}
 .standee-switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border:1.5px solid #d9dce6;border-radius:16px;background:linear-gradient(135deg,#fff,#f4f5fa);cursor:pointer;margin:6px 0 12px}
 .standee-switch strong{display:block;font-size:16px;color:#2c2e38}
 .standee-switch small{display:block;margin-top:4px;font-size:12px;line-height:1.5;color:#777b8a}
@@ -29227,7 +29227,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 .wg-custom-label{position:absolute;left:10px;top:8px;z-index:4;display:flex;flex-direction:column;gap:1px;max-width:82%;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);border-radius:12px;padding:4px 9px;color:#3a3b40;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .wg-custom-label b{font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wg-custom-label span{font-size:11px;line-height:1.3;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* 20261224-6 小组件恢复原大小：pager 还原 196px，不再撑大小组件挤到下一页；
+/* 20261224-7 小组件恢复原大小：pager 还原 196px，不再撑大小组件挤到下一页；
    图标不砍头改在原高度内收行距+徽章内收，不动小组件占格 */
 .home-screen:not(.paging-full):not(.desk-full) .pager{height:196px}
 #homeScreen .pager .page:first-child .app-grid:not(.free){grid-auto-rows:78px;row-gap:10px;align-content:end;padding-top:8px}
