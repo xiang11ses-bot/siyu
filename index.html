@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-7">
+<meta name="sy-version" content="20261224-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7952,7 +7952,8 @@ const fontById=id=>fontList().find(f=>f.id===id)||null;
 const fontFam=id=>'syfont-'+String(id).replace(/[^A-Za-z0-9_-]/g,'');
 function fontSave(list){S('l_fonts_v1',list);try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}}
 function fontCssUrl(u){return String(u).replace(/\\/g,'\\\\').replace(/'/g,"%27").replace(/\(/g,'%28').replace(/\)/g,'%29')}
-function fontFaceCss(f){const ext=(String(f.url).split('?')[0].match(/\.(\w+)$/)||[])[1]||'';const fmt={ttf:'truetype',otf:'opentype',woff:'woff',woff2:'woff2'}[ext.toLowerCase()];return "@font-face{font-family:'"+fontFam(f.id)+"';src:url('"+fontCssUrl(f.url)+"')"+(fmt?" format('"+fmt+"')":'')+";font-display:swap}"}
+const fontBlobUrls={};
+function fontFaceCss(f){const srcUrl=fontBlobUrls[f.id]||f.url;const ext=(String(f.url).split('?')[0].match(/\.(\w+)$/)||[])[1]||'';const fmt={ttf:'truetype',otf:'opentype',woff:'woff',woff2:'woff2'}[ext.toLowerCase()];return "@font-face{font-family:'"+fontFam(f.id)+"';src:url('"+fontCssUrl(srcUrl)+"')"+(fmt?" format('"+fmt+"')":'')+";font-display:swap}"}
 let fontGalleryCache=null,fontGalleryLoading=false;
 /* 画廊真实接口是它同源 /api/items?type=font（cf-adapter.js），无 CORS 头，跨站直连会被浏览器挡；
    内置当前全部字体保底（2026-12-24 拉取，共 24 个），刷新走直连+公共代理多路线合并新字体。 */
@@ -7996,11 +7997,39 @@ list.push(f);fontSave(list);return f;
 async function fontTryLoad(f){
 try{
 if(!window.FontFace)return true;
-const ff=new FontFace(fontFam(f.id),"url('"+fontCssUrl(f.url)+"')");
-const done=await Promise.race([ff.load().then(()=>true).catch(()=>false),sleep(20000).then(()=>'timeout')]);
+const fam=fontFam(f.id);
+try{const ff=new FontFace(fam,"url('"+fontCssUrl(f.url)+"')");
+const done=await Promise.race([ff.load().then(()=>true).catch(()=>false),sleep(15000).then(()=>'timeout')]);
 if(done===true){try{document.fonts.add(ff)}catch(e){}return true}
-return done;
+if(done==='timeout')return 'timeout';
+}catch(e){}
+/* 直连被跨域挡住时走代理拉文件本体再注册 */
+const routes=['https://api.allorigins.win/raw?url='+encodeURIComponent(f.url),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(f.url),'https://corsproxy.io/?url='+encodeURIComponent(f.url)];
+for(const u of routes){
+try{
+const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),30000);
+const r=await fetch(u,{signal:ctl.signal});clearTimeout(tm);
+if(!r.ok)continue;
+const buf=await r.arrayBuffer();
+if(!buf||buf.byteLength<1000)continue;
+const ff2=new FontFace(fam,buf);
+await ff2.load();
+try{document.fonts.add(ff2)}catch(e){}
+try{fontBlobUrls[f.id]=URL.createObjectURL(new Blob([buf]))}catch(e){}
+applyFonts(true);
+return true;
+}catch(e){}
+}
+return false;
 }catch(e){return false}
+}
+async function fontEnsureSelected(){
+try{
+const ids=new Set();const g=ls('l_font_global');if(g)ids.add(g);
+const map=J('l_font_app_v1',{});Object.values(map||{}).forEach(m=>Object.values(m||{}).forEach(v=>{if(v&&v!=='__sys')ids.add(v)}));
+for(const id of ids){const f=fontById(id);if(f)await fontTryLoad(f)}
+applyFonts(true);
+}catch(e){}
 }
 function fontRow(f,opts){
 opts=opts||{};
@@ -8055,7 +8084,7 @@ const gs=$('fontGlobalSel');
 if(gs){gs.replaceChildren();const o0=mel('option','','系统字体（默认）');o0.value='';gs.append(o0);
 list.forEach(f=>{const o=mel('option','',f.name);o.value=f.id;gs.append(o)});
 gs.value=ls('l_font_global')||'';if(gs.value!== (ls('l_font_global')||''))gs.value='';
-gs.onchange=()=>{lsSet('l_font_global',gs.value);try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}applyFonts(true);toast(gs.value?'全局字体已换':'全局字体已回到系统字体')};}
+gs.onchange=async()=>{lsSet('l_font_global',gs.value);try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}applyFonts(true);if(!gs.value)return toast('全局字体已回到系统字体');toast('正在加载字体…');const f=fontById(gs.value);const ok=f?await fontTryLoad(f):false;applyFonts(true);toast(ok===false?'这个字体加载失败，换一个试试':'全局字体已换')};}
 const cs=$('fontCharSel'),chars=loadCharacters();
 if(cs){if(!fontSetChar||!charById(fontSetChar))fontSetChar=chars.length?chars[0].id:null;
 cs.replaceChildren();if(!chars.length){const o=mel('option','','还没有梦角');cs.append(o)}
@@ -8072,7 +8101,7 @@ const o0=mel('option','','跟随全局');o0.value='';sel.append(o0);
 const os=mel('option','','系统字体');os.value='__sys';sel.append(os);
 list.forEach(f=>{const o=mel('option','',f.name);o.value=f.id;sel.append(o)});
 sel.value=mine2[k]||'';if(sel.value!==(mine2[k]||''))sel.value='';
-sel.onchange=()=>{if(!fontSetChar)return toast('先新增一位梦角');const m=J('l_font_app_v1',{});m[fontSetChar]=m[fontSetChar]||{};if(sel.value)m[fontSetChar][k]=sel.value;else delete m[fontSetChar][k];S('l_font_app_v1',m);try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}applyFonts(true);toast(n+' 字体已更新')};
+sel.onchange=async()=>{if(!fontSetChar)return toast('先新增一位梦角');const m=J('l_font_app_v1',{});m[fontSetChar]=m[fontSetChar]||{};if(sel.value)m[fontSetChar][k]=sel.value;else delete m[fontSetChar][k];S('l_font_app_v1',m);try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}applyFonts(true);toast(n+' 字体已更新')};
 row.append(lb,sel);al.append(row);
 });}
 renderFontGallery();
@@ -8116,9 +8145,10 @@ css+='\n'+sel+'{font-family:'+fam+'!important}';
 let st=document.getElementById('syFontCss');
 if(!st){st=document.createElement('style');st.id='syFontCss';document.head.append(st)}
 if(st.textContent!==css)st.textContent=css;
+try{if(gf)document.body.style.setProperty('font-family',"'"+fontFam(gf.id)+"',"+FONT_SYS_STACK,'important');else document.body.style.removeProperty('font-family')}catch(e){}
 }catch(e){}
 }
-try{applyFonts(true);setInterval(()=>applyFonts(false),1500);document.addEventListener('click',()=>setTimeout(()=>applyFonts(false),60),true)}catch(e){}
+try{applyFonts(true);fontEnsureSelected();setInterval(()=>applyFonts(false),1500);document.addEventListener('click',()=>setTimeout(()=>applyFonts(false),60),true)}catch(e){}
 
 
 /* ================= 收藏系统 ================= */
@@ -24317,7 +24347,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-7*/
+/*SY_MAIN_END_20261224-8*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24388,7 +24418,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-7',SY_SW_VER=103;
+var SY_VERSION='20261224-8',SY_SW_VER=104;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -29195,7 +29225,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 /* 20261221-13 桌面固定空間：每頁列數固定、不縱向捲動，放不下自動到下一頁 */
 .home-screen.desk-full .pager{flex:1;height:auto;min-height:0}
 .pager .page{min-height:0;overflow:hidden}
-.pager .page .app-grid.free{overflow:hidden;touch-action:pan-x;grid-template-rows:repeat(var(--desk-rows,6),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);padding:10px 0 12px} /* 20261224-7 小组件照自用站：行高80px */ .pager .page .app-grid.free{grid-auto-rows:80px;padding:10px 0 18px}
+.pager .page .app-grid.free{overflow:hidden;touch-action:pan-x;grid-template-rows:repeat(var(--desk-rows,6),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);padding:10px 0 12px} /* 20261224-8 小组件照自用站：行高80px */ .pager .page .app-grid.free{grid-auto-rows:80px;padding:10px 0 18px}
 .standee-switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border:1.5px solid #d9dce6;border-radius:16px;background:linear-gradient(135deg,#fff,#f4f5fa);cursor:pointer;margin:6px 0 12px}
 .standee-switch strong{display:block;font-size:16px;color:#2c2e38}
 .standee-switch small{display:block;margin-top:4px;font-size:12px;line-height:1.5;color:#777b8a}
@@ -29227,7 +29257,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 .wg-custom-label{position:absolute;left:10px;top:8px;z-index:4;display:flex;flex-direction:column;gap:1px;max-width:82%;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);border-radius:12px;padding:4px 9px;color:#3a3b40;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .wg-custom-label b{font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wg-custom-label span{font-size:11px;line-height:1.3;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* 20261224-7 小组件恢复原大小：pager 还原 196px，不再撑大小组件挤到下一页；
+/* 20261224-8 小组件恢复原大小：pager 还原 196px，不再撑大小组件挤到下一页；
    图标不砍头改在原高度内收行距+徽章内收，不动小组件占格 */
 .home-screen:not(.paging-full):not(.desk-full) .pager{height:196px}
 #homeScreen .pager .page:first-child .app-grid:not(.free){grid-auto-rows:78px;row-gap:10px;align-content:end;padding-top:8px}
