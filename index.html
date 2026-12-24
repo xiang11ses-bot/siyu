@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-14">
+<meta name="sy-version" content="20261224-15">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2512,8 +2512,9 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 .wgwall{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 .wgwall-tile{background:#f4f4f6;border-radius:22px;padding:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .wgwall-prev{position:relative;height:158px;background:#ececef;border-radius:16px;overflow:hidden;pointer-events:none}
-.wgwall-prev .wg,.wgwall-prev .hb-card{position:absolute;left:50%;top:50%;width:296px;min-height:158px;margin:0;transform:translate(-50%,-50%) scale(.5);transform-origin:center}
-.wgwall-prev .wg-quote{width:560px;min-height:200px;transform:translate(-50%,-50%) scale(.265)}
+.wgwall-prev .wg,.wgwall-prev .hb-card{position:absolute;left:50%;top:50%;width:296px;height:142px;min-height:0;margin:0;transform:translate(-50%,-50%) scale(.5);transform-origin:center}
+.wgwall-prev.sz-sq .wg,.wgwall-prev.sz-sq .hb-card{width:316px;height:316px;transform:translate(-50%,-50%) scale(.5)}
+
 .wgwall-tag{position:absolute;left:8px;top:8px;z-index:3;background:#8a8a8f;color:#fff;font-size:11px;padding:3px 9px;border-radius:99px;pointer-events:none}
 .wgwall-row{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 2px 2px}
 .wgwall-name{font-size:14px;font-weight:600;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2521,8 +2522,9 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 .wgwall-st.on{color:#2fae5f}
 .wgdetail-back{border:0;background:none;color:#7b86a3;font-size:15px;padding:6px 2px;cursor:pointer}
 .wgdetail-prev{position:relative;height:210px;background:#ececef;border-radius:20px;overflow:hidden;pointer-events:none;margin:8px 0 12px}
-.wgdetail-prev .wg,.wgdetail-prev .hb-card{position:absolute;left:50%;top:50%;width:320px;min-height:170px;margin:0;transform:translate(-50%,-50%) scale(.62);transform-origin:center}
-.wgdetail-prev .wg-quote{width:560px;min-height:200px;transform:translate(-50%,-50%) scale(.33)}
+.wgdetail-prev .wg,.wgdetail-prev .hb-card{position:absolute;left:50%;top:50%;width:320px;height:154px;min-height:0;margin:0;transform:translate(-50%,-50%) scale(.62);transform-origin:center}
+.wgdetail-prev.sz-sq .wg,.wgdetail-prev.sz-sq .hb-card{width:320px;height:320px;transform:translate(-50%,-50%) scale(.62)}
+
 .wgdetail-actions{display:flex;gap:10px;margin:14px 0 6px}
 .wgdetail-actions button{flex:1;border:0;border-radius:16px;padding:14px 10px;font-size:15px;font-weight:650;cursor:pointer}
 .wgdetail-confirm{background:#4c5258;color:#fff}
@@ -20570,11 +20572,12 @@ if(k==='__top'){const w=mel('div','wg');w.style.cssText='display:flex;flex-direc
 if(k==='__hb'){const w=mel('div','hb-card');w.append(hbBuild(hbCfg()));return w}
 return wgBuild(k,wgCfg()[k]);
 }
+function wgPrevSz(k){if(k==='__hb'||k==='__top')return 'wide';if(k==='__standee')return 'sq';try{const[w,h]=freeSize('wg:'+k);return w>h?'wide':'sq'}catch(e){return 'sq'}}
 function wgTileMeta(k){
 if(k==='__standee')return{name:'立绘',tag:'第一页',added:standeeOn()};
 if(k==='__top')return{name:'桌面顶部小组件',tag:'第一页',added:ls('l_home_top_widgets')!=='0'};
 if(k==='__hb')return{name:'心跳线纪念日',tag:'宽 · 整行',added:!!hbCfg().on};
-return{name:(wgCfg()[k].customName||WG_NAMES[k]),tag:k==='quote'?'宽 · 整行（高）':'小 · 半行',added:wgCfg()[k].page>0};
+return{name:(wgCfg()[k].customName||WG_NAMES[k]),tag:wgPrevSz(k)==='wide'?'宽 · 整行':'小 · 正方形',added:wgCfg()[k].page>0};
 }
 function renderWgtSet(){
 const box=$('wgtMoreBox');if(!box)return;
@@ -20585,7 +20588,7 @@ const wall=mel('div','wgwall');wall.id='wgWall';
 ['__standee','__top','__hb',...Object.keys(WG_DEF)].forEach(k=>{
 const m=wgTileMeta(k);
 const t=mel('div','wgwall-tile');t.dataset.wgTile=k;
-const pv=mel('div','wgwall-prev');pv.append(mel('span','wgwall-tag',m.tag));
+const pv=mel('div','wgwall-prev sz-'+wgPrevSz(k));pv.append(mel('span','wgwall-tag',m.tag));
 try{pv.append(wgPrevEl(k))}catch(e){}
 const row=mel('div','wgwall-row');
 row.append(mel('span','wgwall-name',m.name),mel('span','wgwall-st'+(m.added?' on':''),m.added?'已添加 1':'点击添加'));
@@ -20603,7 +20606,7 @@ const __wgBack=()=>{if(window.__wgBackAt&&Date.now()-window.__wgBackAt<700)retur
 back.onclick=__wgBack;
 back.addEventListener('pointerup',e=>{e.preventDefault();e.stopPropagation();__wgBack()});
 box.append(back);
-const pv=mel('div','wgdetail-prev');pv.id='wgDetailPrev';pv.append(mel('span','wgwall-tag',m.tag));
+const pv=mel('div','wgdetail-prev sz-'+wgPrevSz(k));pv.id='wgDetailPrev';pv.append(mel('span','wgwall-tag',m.tag));
 try{pv.append(wgPrevEl(k))}catch(e){}
 box.append(pv);
 const s=mel('div','settings-card');s.id='wgDetailCard';s.append(mel('h3','',m.name));
@@ -24364,7 +24367,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-14*/
+/*SY_MAIN_END_20261224-15*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24435,7 +24438,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-14',SY_SW_VER=110;
+var SY_VERSION='20261224-15',SY_SW_VER=111;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
