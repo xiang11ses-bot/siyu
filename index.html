@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-11">
+<meta name="sy-version" content="20261224-12">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2418,9 +2418,11 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 #homeScreen,#homeScreen *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 #lockScreen,#lockScreen *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent!important}
 #lockScreen::selection,#lockScreen *::selection{background:transparent!important;color:inherit!important}
-#pinEntry,#pinEntry *{touch-action:manipulation;-webkit-user-drag:none}
+#pinEntry,#pinEntry *{touch-action:none;-webkit-user-drag:none}
 #pinEntry .keypad button{outline:none}
-#pinEntry{background:#f7f8fb!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:translateZ(0);contain:paint}
+#pinEntry{background:#f7f8fb!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:translateZ(0);contain:strict;isolation:isolate;touch-action:none;overscroll-behavior:none}
+#pinEntry .keypad button:active{background:#fff!important}
+#pinEntry *{animation:none!important;transition:none!important}
 #pinEntry .keypad button{-webkit-tap-highlight-color:transparent!important}
 #homeScreen input,#homeScreen textarea,#homeScreen [contenteditable]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
 
@@ -7953,7 +7955,8 @@ const fontById=id=>fontList().find(f=>f.id===id)||null;
 const fontFam=id=>'syfont-'+String(id).replace(/[^A-Za-z0-9_-]/g,'');
 function fontSave(list){S('l_fonts_v1',list);try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}}
 function fontCssUrl(u){return String(u).replace(/\\/g,'\\\\').replace(/'/g,"%27").replace(/\(/g,'%28').replace(/\)/g,'%29')}
-const fontBlobUrls={};
+const fontBlobUrls={};const fontLoadTried={};
+const FONT_APP_CHAR={wechat:()=>wxChar(),imessage:()=>imChar(),moru:()=>moruChar(),instagram:()=>petChar(),weibo:()=>petChar(),threads:()=>thChar(),chuanxun:()=>cxChar(),music:()=>muChar(),cinema:()=>cnChar(),tarot:()=>trChar(),call:()=>callChar(),pet:()=>petChar(),phone:()=>petChar()};
 function fontFaceCss(f){const srcUrl=fontBlobUrls[f.id]||f.url;const ext=(String(f.url).split('?')[0].match(/\.(\w+)$/)||[])[1]||'';const fmt={ttf:'truetype',otf:'opentype',woff:'woff',woff2:'woff2'}[ext.toLowerCase()];return "@font-face{font-family:'"+fontFam(f.id)+"';src:url('"+fontCssUrl(srcUrl)+"')"+(fmt?" format('"+fmt+"')":'')+";font-display:swap}"}
 let fontGalleryCache=null,fontGalleryLoading=false;
 /* 画廊真实接口是它同源 /api/items?type=font（cf-adapter.js），无 CORS 头，跨站直连会被浏览器挡；
@@ -7995,13 +7998,15 @@ if(exist)return exist;
 const f={id:uid(),name:name||'未命名字体',url:url,author:author||'',gid:gid||''};
 list.push(f);fontSave(list);return f;
 }
-async function fontTryLoad(f){
+async function fontTryLoad(f,force){
 try{
+if(!force&&fontLoadTried[f.id])return fontLoadTried[f.id]==='ok'?true:false;
+fontLoadTried[f.id]='ing';
 if(!window.FontFace)return true;
 const fam=fontFam(f.id);
 try{const ff=new FontFace(fam,"url('"+fontCssUrl(f.url)+"')");
 const done=await Promise.race([ff.load().then(()=>true).catch(()=>false),sleep(15000).then(()=>'timeout')]);
-if(done===true){try{document.fonts.add(ff)}catch(e){}return true}
+if(done===true){try{document.fonts.add(ff)}catch(e){}fontLoadTried[f.id]='ok';return true}
 if(done==='timeout')return 'timeout';
 }catch(e){}
 /* 直连被跨域挡住时走代理拉文件本体再注册 */
@@ -8017,11 +8022,11 @@ const ff2=new FontFace(fam,buf);
 await ff2.load();
 try{document.fonts.add(ff2)}catch(e){}
 try{fontBlobUrls[f.id]=URL.createObjectURL(new Blob([buf]))}catch(e){}
-applyFonts(true);
+applyFonts(true);fontLoadTried[f.id]='ok';
 return true;
 }catch(e){}
 }
-return false;
+fontLoadTried[f.id]='fail';return false;
 }catch(e){return false}
 }
 async function fontEnsureSelected(){
@@ -8102,7 +8107,7 @@ const o0=mel('option','','跟随全局');o0.value='';sel.append(o0);
 const os=mel('option','','系统字体');os.value='__sys';sel.append(os);
 list.forEach(f=>{const o=mel('option','',f.name);o.value=f.id;sel.append(o)});
 sel.value=mine2[k]||'';if(sel.value!==(mine2[k]||''))sel.value='';
-sel.onchange=async()=>{if(!fontSetChar)return toast('先新增一位梦角');const m=J('l_font_app_v1',{});m[fontSetChar]=m[fontSetChar]||{};if(sel.value)m[fontSetChar][k]=sel.value;else delete m[fontSetChar][k];S('l_font_app_v1',m);try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}applyFonts(true);toast(n+' 字体已更新')};
+sel.onchange=async()=>{if(!fontSetChar)return toast('先新增一位梦角');const m=J('l_font_app_v1',{});m[fontSetChar]=m[fontSetChar]||{};if(sel.value)m[fontSetChar][k]=sel.value;else delete m[fontSetChar][k];S('l_font_app_v1',m);try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}applyFonts(true);if(!sel.value||sel.value==='__sys')return toast(n+' 字体已更新');toast('正在加载字体…');const f=fontById(sel.value);const ok=f?await fontTryLoad(f,true):false;applyFonts(true);toast(ok===false?'这个字体加载失败，换一个试试':n+' 字体已换')};
 row.append(lb,sel);al.append(row);
 });}
 renderFontGallery();
@@ -8128,25 +8133,30 @@ let fontAppliedSig='';
 function applyFonts(force){
 try{
 const list=fontList(),globalId=ls('l_font_global')||'';
-const ch=ctxChar(),cid=ch?ch.id:'';
-const map=J('l_font_app_v1',{});const mine=(cid&&map[cid])||{};
-const sig=JSON.stringify([list.map(f=>f.id+f.url),globalId,cid,mine,fontGallery().map(g=>g.gid+g.url)]);
+const map=J('l_font_app_v1',{});
+const appVal={};FONT_APPS.forEach(([k])=>{const getter=FONT_APP_CHAR[k];const ch=getter?getter():firstChar();const cid=ch?ch.id:'';appVal[k]=(cid&&map[cid]&&map[cid][k])||''});
+const sig=JSON.stringify([list.map(f=>f.id+f.url),globalId,appVal,fontGallery().map(g=>g.gid+g.url),Object.keys(fontBlobUrls)]);
 if(!force&&sig===fontAppliedSig)return;fontAppliedSig=sig;
 let css=list.map(fontFaceCss).join('\n');
 css+='\n'+fontGallery().map(g=>fontFaceCss({id:'gal-'+g.gid,url:g.url})).join('\n');
 const gf=fontById(globalId);
-if(gf)css+="\nbody,body *:not(.sy-keepfont){font-family:'"+fontFam(gf.id)+"',"+FONT_SYS_STACK+"!important}";
+if(gf)css+="\nhtml body,html body *:not(.sy-keepfont),html body input,html body textarea,html body button,html body select{font-family:'"+fontFam(gf.id)+"',"+FONT_SYS_STACK+"!important}\nhtml body input::placeholder,html body textarea::placeholder{font-family:'"+fontFam(gf.id)+"',"+FONT_SYS_STACK+"!important}";
 FONT_APPS.forEach(([k,n,scrs])=>{
-const v=mine[k];if(!v)return;
+const v=appVal[k];if(!v)return;
 const fam=v==='__sys'?FONT_SYS_STACK:(fontById(v)?("'"+fontFam(v)+"',"+FONT_SYS_STACK):null);
 if(!fam)return;
-const sel=scrs.map(id=>'#'+id+',#'+id+' *:not(.sy-keepfont)').join(',');
-css+='\n'+sel+'{font-family:'+fam+'!important}';
+const sel=scrs.map(id=>'#'+id+',#'+id+' *:not(.sy-keepfont),#'+id+' input,#'+id+' textarea,#'+id+' button,#'+id+' select').join(',');
+const selPh=scrs.map(id=>'#'+id+' input::placeholder,#'+id+' textarea::placeholder').join(',');
+css+='\n'+sel+'{font-family:'+fam+'!important}\n'+selPh+'{font-family:'+fam+'!important}';
 });
 let st=document.getElementById('syFontCss');
-if(!st){st=document.createElement('style');st.id='syFontCss';document.head.append(st)}
+if(!st){st=document.createElement('style');st.id='syFontCss'}
+document.head.append(st);/* 永远排在 head 最后，压过各APP写死的 font-family */
 if(st.textContent!==css)st.textContent=css;
 try{if(gf)document.body.style.setProperty('font-family',"'"+fontFam(gf.id)+"',"+FONT_SYS_STACK,'important');else document.body.style.removeProperty('font-family')}catch(e){}
+/* 选中的字体文件没加载进来时主动拉（直连被跨域挡就走代理），不然规则在、字体不在，还是预设字体 */
+const need=new Set();if(globalId)need.add(globalId);Object.values(appVal).forEach(v=>{if(v&&v!=='__sys')need.add(v)});
+need.forEach(id=>{const f=fontById(id);if(f&&!fontLoadTried[id])fontTryLoad(f)});
 }catch(e){}
 }
 try{applyFonts(true);fontEnsureSelected();setInterval(()=>applyFonts(false),1500);document.addEventListener('click',()=>setTimeout(()=>applyFonts(false),60),true)}catch(e){}
@@ -8755,8 +8765,9 @@ if(_lkName)_lkName.textContent='♥ 私屿 ♥';
 window.__s=1497;let pinBuf='';
 window.__s=1498;const pinLen=()=>Number(ls('l_lock_pin_len'))||4;
 function renderDots2(){
-const n=pinLen();
-$('pinDots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<pinBuf.length?'on':''}"></i>`).join('');
+const n=pinLen(),box=$('pinDots');
+if(box.children.length!==n){box.replaceChildren();for(let i=0;i<n;i++)box.append(document.createElement('i'))}
+for(let i=0;i<n;i++)box.children[i].classList.toggle('on',i<pinBuf.length);
 }
 function pinPress(k){
 if(k==='del'){pinBuf=pinBuf.slice(0,-1);renderDots2();return}
@@ -8779,8 +8790,9 @@ setTimeout(()=>{d.classList.remove('shake');pinBuf='';renderDots2()},400);
 },120);
 }
 }
-try{const _pe=$('pinEntry');['selectstart','dblclick','contextmenu','dragstart'].forEach(ev=>_pe.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation()},{passive:false}));_pe.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-document.querySelectorAll('#keypad button[data-k]').forEach(b=>{let _pd=0;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();_pd=Date.now();pinPress(b.dataset.k)});b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(Date.now()-_pd>350)pinPress(b.dataset.k)});b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})});
+try{const _pe=$('pinEntry');
+['selectstart','dblclick','contextmenu','dragstart','touchstart','touchmove','touchend','pointerup','pointercancel','click'].forEach(ev=>_pe.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()},{passive:false,capture:true}));
+_pe.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const b=e.target.closest('#keypad button[data-k]');if(b)pinPress(b.dataset.k);else if(e.target.closest('#cancelPin')){pinBuf='';_pe.classList.add('hidden')}},{passive:false,capture:true});
 }catch(__e){__rep(__e,1524)}
 try{$('cancelPin').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pinBuf='';$('pinEntry').classList.add('hidden')});$('cancelPin').onclick=e=>{e.preventDefault();e.stopPropagation()};
 }catch(__e){__rep(__e,1525)}
@@ -24350,7 +24362,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-11*/
+/*SY_MAIN_END_20261224-12*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24421,7 +24433,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-11',SY_SW_VER=107;
+var SY_VERSION='20261224-12',SY_SW_VER=108;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -29098,7 +29110,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
  var rec=null, suppressEl=new WeakMap(), suppressKey={}, ghost=null, lastScrollTap=null;
  function cand(t){
   if(!t||t.nodeType!==1||!t.closest)return null;
-  if(t.closest('input,textarea,select,label,[contenteditable],#syApkUpdateBar,.wgdetail-back,#setBack,#cardPoolBack,#vlBackBtn,#portBackBtn'))return null;
+  if(t.closest('input,textarea,select,label,[contenteditable],#syApkUpdateBar,.wgdetail-back,#setBack,#cardPoolBack,#vlBackBtn,#portBackBtn,#pinEntry'))return null;
   var el=t.closest(SEL); if(!el)return null;
   if(el.classList.contains('moru-contact-card'))el=el.querySelector('button')||el;
   if(el.disabled||el.getAttribute('aria-disabled')==='true')return null;
