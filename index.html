@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-8">
+<meta name="sy-version" content="20261224-9">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20564,7 +20564,7 @@ return{name:(wgCfg()[k].customName||WG_NAMES[k]),tag:k==='quote'?'宽 · 整行�
 function renderWgtSet(){
 const box=$('wgtMoreBox');if(!box)return;
 box.replaceChildren();
-const scrollTop=()=>{const sc=box.closest('.screen');if(sc)sc.scrollTop=0};
+const scrollTop=()=>{const sc=box.closest('.app-body')||box.closest('.screen');if(sc)sc.scrollTop=0};
 if(!wgDetailKey){
 const wall=mel('div','wgwall');wall.id='wgWall';
 ['__standee','__top','__hb',...Object.keys(WG_DEF)].forEach(k=>{
@@ -20575,7 +20575,7 @@ try{pv.append(wgPrevEl(k))}catch(e){}
 const row=mel('div','wgwall-row');
 row.append(mel('span','wgwall-name',m.name),mel('span','wgwall-st'+(m.added?' on':''),m.added?'已添加 1':'点击添加'));
 t.append(pv,row);
-t.onclick=()=>{wgDetailKey=k;renderWgtSet();scrollTop()};
+t.onclick=()=>{if(window.__wgBackAt&&Date.now()-window.__wgBackAt<700)return;wgDetailKey=k;renderWgtSet();scrollTop()};
 wall.append(t);
 });
 box.append(wall);
@@ -20583,8 +20583,10 @@ const tip=mel('div','subnote','点卡片进详情，设置好文字、头像和�
 return;
 }
 const k=wgDetailKey,m=wgTileMeta(k),c=wgCfg();
-const back=mel('button','wgdetail-back','‹ 返回小组件列表');
-back.onclick=()=>{wgDetailKey=null;renderWgtSet();scrollTop()};
+const back=mel('button','wgdetail-back','‹ 返回小组件列表');back.type='button';back.style.cssText='position:relative;z-index:5;pointer-events:auto;touch-action:manipulation;padding:12px 10px;margin:-6px 0';
+const __wgBack=()=>{if(window.__wgBackAt&&Date.now()-window.__wgBackAt<700)return;window.__wgBackAt=Date.now();wgDetailKey=null;renderWgtSet();scrollTop()};
+back.onclick=__wgBack;
+back.addEventListener('pointerup',e=>{e.preventDefault();e.stopPropagation();__wgBack()});
 box.append(back);
 const pv=mel('div','wgdetail-prev');pv.id='wgDetailPrev';pv.append(mel('span','wgwall-tag',m.tag));
 try{pv.append(wgPrevEl(k))}catch(e){}
@@ -24347,7 +24349,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-8*/
+/*SY_MAIN_END_20261224-9*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24418,7 +24420,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-8',SY_SW_VER=104;
+var SY_VERSION='20261224-9',SY_SW_VER=105;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -29095,7 +29097,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
  var rec=null, suppressEl=new WeakMap(), suppressKey={}, ghost=null, lastScrollTap=null;
  function cand(t){
   if(!t||t.nodeType!==1||!t.closest)return null;
-  if(t.closest('input,textarea,select,label,[contenteditable],#syApkUpdateBar'))return null;
+  if(t.closest('input,textarea,select,label,[contenteditable],#syApkUpdateBar,.wgdetail-back,#setBack,#cardPoolBack,#vlBackBtn,#portBackBtn'))return null;
   var el=t.closest(SEL); if(!el)return null;
   if(el.classList.contains('moru-contact-card'))el=el.querySelector('button')||el;
   if(el.disabled||el.getAttribute('aria-disabled')==='true')return null;
