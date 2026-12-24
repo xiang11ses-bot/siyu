@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-12">
+<meta name="sy-version" content="20261224-13">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2419,8 +2419,8 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 #lockScreen,#lockScreen *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent!important}
 #lockScreen::selection,#lockScreen *::selection{background:transparent!important;color:inherit!important}
 #pinEntry,#pinEntry *{touch-action:none;-webkit-user-drag:none}
-#pinEntry .keypad button{outline:none}
-#pinEntry{background:#f7f8fb!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:translateZ(0);contain:strict;isolation:isolate;touch-action:none;overscroll-behavior:none}
+#pinEntry .keypad button,#pinEntry button{outline:none!important;-webkit-tap-highlight-color:transparent!important}
+#pinEntry{background:#f7f8fb!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:translateZ(0);contain:layout paint;isolation:isolate;touch-action:none;overscroll-behavior:none}
 #pinEntry .keypad button:active{background:#fff!important}
 #pinEntry *{animation:none!important;transition:none!important}
 #pinEntry .keypad button{-webkit-tap-highlight-color:transparent!important}
@@ -8791,8 +8791,10 @@ setTimeout(()=>{d.classList.remove('shake');pinBuf='';renderDots2()},400);
 }
 }
 try{const _pe=$('pinEntry');
-['selectstart','dblclick','contextmenu','dragstart','touchstart','touchmove','touchend','pointerup','pointercancel','click'].forEach(ev=>_pe.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()},{passive:false,capture:true}));
-_pe.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const b=e.target.closest('#keypad button[data-k]');if(b)pinPress(b.dataset.k);else if(e.target.closest('#cancelPin')){pinBuf='';_pe.classList.add('hidden')}},{passive:false,capture:true});
+['selectstart','dblclick','contextmenu','dragstart','touchmove','touchend','pointerup','pointercancel','click'].forEach(ev=>_pe.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()},{passive:false,capture:true}));
+const _pinHit=e=>{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(_){}const b=e.target.closest('#keypad button[data-k]');if(b)pinPress(b.dataset.k);else if(e.target.closest('#cancelPin')){pinBuf='';_pe.classList.add('hidden')}};
+if(window.PointerEvent){_pe.addEventListener('pointerdown',_pinHit,{passive:false,capture:true});_pe.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()},{passive:false,capture:true})}
+else _pe.addEventListener('touchstart',_pinHit,{passive:false,capture:true});
 }catch(__e){__rep(__e,1524)}
 try{$('cancelPin').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pinBuf='';$('pinEntry').classList.add('hidden')});$('cancelPin').onclick=e=>{e.preventDefault();e.stopPropagation()};
 }catch(__e){__rep(__e,1525)}
@@ -24362,7 +24364,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-12*/
+/*SY_MAIN_END_20261224-13*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24433,7 +24435,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-12',SY_SW_VER=108;
+var SY_VERSION='20261224-13',SY_SW_VER=109;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
