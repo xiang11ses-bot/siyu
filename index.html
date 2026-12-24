@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-44">
+<meta name="sy-version" content="20261224-45">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -341,8 +341,8 @@ button{cursor:pointer}
 @keyframes qflash{0%,100%{background:transparent}15%,70%{background:rgba(255,196,0,.4)}}
 .q-flash{animation:qflash 1.6s ease;border-radius:10px}
 .chat-quote,.im-quote{cursor:pointer}
-.chat-quote{margin-top:6px;padding:4px 8px;background:#0000000d;border-radius:5px;font-size:12px;color:#6d6d6d;line-height:1.4}
-.chat-quote.q-stk{margin-top:4px;max-width:100%;overflow-wrap:anywhere;background:#00000014}
+.chat-quote{margin-top:6px;padding:5px 8px;background:rgba(0,0,0,.05);background:color-mix(in srgb,currentColor 7%,transparent);border-radius:6px;font-size:12px;color:inherit;line-height:1.45;opacity:.82}
+.chat-quote.q-stk{margin-top:4px;max-width:100%;overflow-wrap:anywhere;background:rgba(255,255,255,.72);color:#555;opacity:1;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .chat-message.mine .chat-quote.q-stk{text-align:left}
 .chat-img,.chat-img img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .chat-sticker{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -3303,7 +3303,7 @@ button.moru-b.voice-b{font:inherit;text-align:left;cursor:pointer}
 :where(#chatScreen.wx-dark) .chat-message:not(.mine) .chat-bubble:before{border-right-color:#2c2c2c}
 :where(#chatScreen.wx-dark) .chat-message.mine .chat-bubble{background:#3eb575;color:#0d2417}
 :where(#chatScreen.wx-dark) .chat-message.mine .chat-bubble:before{border-left-color:#3eb575}
-:where(#chatScreen.wx-dark) .chat-quote{background:#ffffff14;color:#b8b8b8}
+:where(#chatScreen.wx-dark) .chat-quote{background:rgba(255,255,255,.10);background:color-mix(in srgb,currentColor 10%,transparent)}
 #chatScreen.wx-dark .chat-sys{color:#8a8a8a}
 #chatScreen.wx-dark .chat-cg{background:#232323;border-color:#333;color:#ededed}
 #chatScreen.wx-dark .empty-tip{color:#8a8a8a}
@@ -4713,7 +4713,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-44｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-45｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -4864,6 +4864,20 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div style="font-size:13px;margin-top:6px">字体名称</div><input id="fontImpName" placeholder="例如：手写体">
 <div style="font-size:13px;margin-top:6px">字体直链</div><input id="fontImpUrl" placeholder="https://…">
 <div class="row" style="margin-top:10px"><button id="fontImpBtn">导入字体</button></div>
+<h3 style="margin-top:14px">导入本地字体文件</h3>
+<p class="subnote">从手机里选字体文件（TTF / OTF / WOFF / WOFF2）导入，导入后就能在下面选它做全局字体或某个 APP 的字体。字体文件存在这台设备里，也会跟着账号云同步到其他设备（文件比较大时自动同步可能先暂停，到数据管理点「立即同步」手动传）。</p>
+<div class="row" style="margin-top:10px"><button id="fontFileBtn">选择字体文件导入</button></div>
+<input type="file" id="fontFileInput" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" style="display:none">
+</div>
+<div class="settings-card">
+<h3>全局字体大小</h3>
+<p class="subnote">自己调，全站一起变大变小，桌面、锁屏和每个 APP 都生效。100% 是默认大小。</p>
+<div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+<input type="range" id="fontScaleRange" min="80" max="130" step="1" value="100" style="flex:1">
+<input type="number" id="fontScaleNum" min="80" max="130" step="1" value="100" style="width:72px;padding:8px;border-radius:10px;border:1px solid #ddd;text-align:center">
+<span style="font-size:13px;color:#666">%</span>
+</div>
+<div class="row" style="margin-top:10px"><button id="fontScaleReset">恢复默认大小（100%）</button></div>
 </div>
 <div class="settings-card">
 <h3>全局字体</h3>
@@ -5733,6 +5747,14 @@ const row=mel('div','row');row.append(btn('取消',closeModal));c.append(row);
 });
 }
 /* 打开某位梦角的微信对话（该梦角自己的聊天纪录） */
+window.__syRestoreChat=function(scr,cid){
+try{
+const open={chatScreen:()=>openWxThread(cid),imsgScreen:()=>openImThread(cid),moruChatScreen:()=>openMoruThread(cid),threadsScreen:()=>openThThread(cid),chuanxunChatScreen:()=>openCxThread(cid),
+igChatScreen:()=>{IG_CHAR=cid;setScreen('igChatScreen')},
+weiboScreen:()=>{wbTab='dm';wbDmContact=cid;wbDetailId=null;setScreen('weiboScreen');renderWeibo()}};
+if(open[scr]&&cid&&(scr==='igChatScreen'||scr==='weiboScreen'||charById(cid))){open[scr]();return true}
+}catch(e){}
+return false};
 function openWxThread(id){
 const c=charById(id);if(!c){toast('先在「梦角管理」新增一位梦角');return}
 WX_CHAR=id;LOG=loadLog(id);LOG_CHAR=id;
@@ -6152,7 +6174,9 @@ badges();
 window.__s=168;let lastScreenId='';
 let callFrom='homeScreen';
 function setScreen(id){
-try{sessionStorage.setItem('sy_screen',id)}catch(e){}
+try{sessionStorage.setItem('sy_screen',id);
+const __cm={chatScreen:()=>WX_CHAR,imsgScreen:()=>IM_CHAR,moruChatScreen:()=>MORU_CHAR,threadsScreen:()=>TH_CHAR,chuanxunChatScreen:()=>CX_CHAR,igChatScreen:()=>IG_CHAR,weiboScreen:()=>wbDmContact};
+if(__cm[id]){const __cv=__cm[id]();if(__cv)sessionStorage.setItem('sy_screen_char',String(__cv))}}catch(e){}
 if(activeScreen==='chatScreen'&&id!=='chatScreen')WX_CHAR=null;
 if(activeScreen==='imsgScreen'&&id!=='imsgScreen')IM_CHAR=null;
 if(PL&&PL.stack&&PL.stack.length)plClose();
@@ -6679,9 +6703,10 @@ sorted.forEach(it=>{
   b.append(g,APPS[id].n);
   if(free){b.style.gridColumn=(it.x+1)+' / span 1';b.style.gridRow=(it.y+1)+' / span 1'}
   grid.append(b);
- }else if(free){
+ }else if(free||it.k==='hb'||it.k.startsWith('wg:')){
   const w=document.createElement('div');w.className='free-item';w.dataset.free=it.k;
-  w.style.gridColumn=(it.x+1)+' / span '+it.w;w.style.gridRow=(it.y+1)+' / span '+it.h;
+  if(free){w.style.gridColumn=(it.x+1)+' / span '+it.w;w.style.gridRow=(it.y+1)+' / span '+it.h}
+  else{w.style.gridColumn='span '+it.w;w.style.gridRow='span '+it.h}
   grid.append(w);
  }
 });
@@ -6826,9 +6851,9 @@ function applyFreePos(){
  __free.pages.forEach((items,pg)=>{
   const grid=dragGrid(pg);if(!grid)return;
   if(pg===0&&standeeOn()){
-   [...items].filter(it=>it.k.startsWith('app:')).sort((a,b)=>a.y-b.y||a.x-b.x).forEach(it=>{
+   [...items].filter(it=>!it.k.startsWith('home:')).sort((a,b)=>a.y-b.y||a.x-b.x).forEach(it=>{
     const el=grid.querySelector('[data-free="'+it.k+'"]');
-    if(el){el.style.gridColumn='';el.style.gridRow='';grid.append(el)}
+    if(el){if(it.k.startsWith('app:')){el.style.gridColumn='';el.style.gridRow=''}else{el.style.gridColumn='span '+it.w;el.style.gridRow='span '+it.h}grid.append(el)}
    });return;
   }
   items.forEach(it=>{const el=grid.querySelector('[data-free="'+it.k+'"]');
@@ -6885,7 +6910,6 @@ function scheduleEdgeTurn(){
   const edge=drag.edge;let p=curPage()+edge;
   if(p<0){drag.edge=0;edgeHint(0);return}
   const f=dragItem();if(!f)return;
-  if(p===0&&standeeOn()&&!f.it.k.startsWith('app:')){drag.edge=0;edgeHint(0);return}
   if(p>=deskPageCount()){__free.pages.push([]);const keepGhost=drag.ghost;renderPager();updateDeskPageInfo();
    const el=pager.querySelector('[data-free="'+f.it.k+'"]');if(el){drag.ic=el;el.classList.add('dragging')}}
   goPage(p,false);updateDots();
@@ -6917,9 +6941,8 @@ function dragFrame(){
  const cellW=(gr.width||390)/4;
  let tx,ty;
  if(pg===0&&standeeOn()){
-  if(!f.it.k.startsWith('app:'))return;
-  tx=Math.max(0,Math.min(3,Math.round((x-drag.gx-gr.left)/cellW)));
-  ty=Math.max(1,Math.min(2,Math.round((y-drag.gy-gr.top-12)/94)+1));
+  tx=Math.max(0,Math.min(4-f.it.w,Math.round((x-drag.gx-gr.left)/cellW)));
+  ty=f.it.k.startsWith('app:')?Math.max(1,Math.min(2,Math.round((y-drag.gy-gr.top-12)/94)+1)):Math.max(0,Math.min(Math.max(0,deskRows()-f.it.h),Math.round((y-drag.gy-gr.top-12)/94)+1));
  }else{
   if(!grid.classList.contains('free'))return;
   const cellH=(gr.height||560)/Math.max(1,deskRows());
@@ -8095,14 +8118,22 @@ try{$('stkLibDelSel').onclick=()=>{if(!stkLibSel.size)return toast('先点选要
    l_font_app_v1 {梦角id:{app:字体id|'__sys'|''跟随全局}}、l_font_gallery_cache 画廊缓存。 */
 const FONT_APPS=[['wechat','微信',['wechatScreen','chatScreen']],['imessage','iMessage',['imsgContactsScreen','imsgScreen','imsgInfoScreen']],['moru','moru',['moruContactsScreen','moruChatScreen']],['instagram','Instagram',['igScreen','igChatScreen','igChatSet']],['weibo','微博',['weiboScreen','wbProfScreen']],['threads','Threads',['threadsContactsScreen','threadsScreen']],['chuanxun','传讯',['chuanxunContactsScreen','chuanxunChatScreen']],['music','网易云音乐',['musicScreen','musicSetScreen']],['cinema','一起看',['cinemaScreen']],['tarot','塔罗',['tarotScreen']],['letter','写信',['lettersScreen','letterReadScreen','letterWriteScreen']],['survey','问卷',['surveyScreen']],['icity','iCity',['icityScreen']],['call','通话',['callScreen']],['pet','陪伴',['petScreen']],['phone','他的手机',['petPhoneScreen']],['notes','备忘录',['notesScreen']],['period','小月历',['periodScreen']]];
 const FONT_SYS_STACK='-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif';
-const fontList=()=>{const v=J('l_fonts_v1',[]);return Array.isArray(v)?v.filter(f=>f&&f.id&&f.url):[]};
+const fontList=()=>{const v=J('l_fonts_v1',[]);return Array.isArray(v)?v.filter(f=>f&&f.id&&(f.url||f.local)):[]};
 const fontById=id=>fontList().find(f=>f.id===id)||null;
 const fontFam=id=>'syfont-'+String(id).replace(/[^A-Za-z0-9_-]/g,'');
 function fontSave(list){S('l_fonts_v1',list);try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}}
+/* 本地导入字体文件存 IndexedDB（sy_fonts/f，键=字体id，值=Blob）；云同步 DBS 已含此库，文件跟着账号走 */
+function fontDB(){return new Promise((res,rej)=>{const r=indexedDB.open('sy_fonts',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('f'))r.result.createObjectStore('f')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('数据库被占用'))})}
+async function fontBlobPut(id,blob){const d=await fontDB();return new Promise((res,rej)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(blob,id);t.oncomplete=()=>{d.close();res()};t.onerror=()=>{d.close();rej(t.error)}})}
+async function fontBlobGet(id){const d=await fontDB();return new Promise((res,rej)=>{const q=d.transaction('f').objectStore('f').get(id);q.onsuccess=()=>{d.close();res(q.result||null)};q.onerror=()=>{d.close();rej(q.error)}})}
+async function fontBlobDel(id){try{const d=await fontDB();await new Promise(res=>{const t=d.transaction('f','readwrite');t.objectStore('f').delete(id);t.oncomplete=()=>{d.close();res()};t.onerror=()=>{d.close();res()}})}catch(e){}}
+/* 全局字号：百分比 80–130，自己填/滑杆，l_ 前缀进云同步 */
+function fontScale(){const n=parseInt(ls('l_font_scale')||'100',10);return isFinite(n)?Math.min(130,Math.max(80,n)):100}
+function fontScaleSet(n){n=Math.min(130,Math.max(80,Math.round(Number(n)||100)));lsSet('l_font_scale',String(n));try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}applyFonts(true);return n}
 function fontCssUrl(u){return String(u).replace(/\\/g,'\\\\').replace(/'/g,"%27").replace(/\(/g,'%28').replace(/\)/g,'%29')}
 const fontBlobUrls={};const fontLoadTried={};
 const FONT_APP_CHAR={wechat:()=>wxChar(),imessage:()=>imChar(),moru:()=>moruChar(),instagram:()=>petChar(),weibo:()=>petChar(),threads:()=>thChar(),chuanxun:()=>cxChar(),music:()=>muChar(),cinema:()=>cnChar(),tarot:()=>trChar(),call:()=>callChar(),pet:()=>petChar(),phone:()=>petChar()};
-function fontFaceCss(f){const srcUrl=fontBlobUrls[f.id]||f.url;const ext=(String(f.url).split('?')[0].match(/\.(\w+)$/)||[])[1]||'';const fmt={ttf:'truetype',otf:'opentype',woff:'woff',woff2:'woff2'}[ext.toLowerCase()];return "@font-face{font-family:'"+fontFam(f.id)+"';src:url('"+fontCssUrl(srcUrl)+"')"+(fmt?" format('"+fmt+"')":'')+";font-display:swap}"}
+function fontFaceCss(f){if(f.local&&!fontBlobUrls[f.id])return '';const srcUrl=fontBlobUrls[f.id]||f.url;const ext=(String(f.url).split('?')[0].match(/\.(\w+)$/)||[])[1]||'';const fmt={ttf:'truetype',otf:'opentype',woff:'woff',woff2:'woff2'}[ext.toLowerCase()];return "@font-face{font-family:'"+fontFam(f.id)+"';src:url('"+fontCssUrl(srcUrl)+"')"+(fmt?" format('"+fmt+"')":'')+";font-display:swap}"}
 let fontGalleryCache=null,fontGalleryLoading=false;
 /* 画廊真实接口是它同源 /api/items?type=font（cf-adapter.js），无 CORS 头，跨站直连会被浏览器挡；
    内置当前全部字体保底（2026-12-24 拉取，共 24 个），刷新走直连+公共代理多路线合并新字体。 */
@@ -8149,6 +8180,17 @@ if(!force&&fontLoadTried[f.id])return fontLoadTried[f.id]==='ok'?true:false;
 fontLoadTried[f.id]='ing';
 if(!window.FontFace)return true;
 const fam=fontFam(f.id);
+if(f.local){
+try{
+const blob=await fontBlobGet(f.id);
+if(!blob){fontLoadTried[f.id]='fail';return false}
+const buf=await blob.arrayBuffer();
+const ff0=new FontFace(fam,buf);await ff0.load();
+try{document.fonts.add(ff0)}catch(e){}
+try{fontBlobUrls[f.id]=URL.createObjectURL(blob)}catch(e){}
+applyFonts(true);fontLoadTried[f.id]='ok';return true;
+}catch(e){fontLoadTried[f.id]='fail';return false}
+}
 try{const ff=new FontFace(fam,"url('"+fontCssUrl(f.url)+"')");
 const done=await Promise.race([ff.load().then(()=>true).catch(()=>false),sleep(15000).then(()=>'timeout')]);
 if(done===true){try{document.fonts.add(ff)}catch(e){}fontLoadTried[f.id]='ok';return true}
@@ -8186,7 +8228,7 @@ function fontRow(f,opts){
 opts=opts||{};
 const row=mel('div');row.style.cssText='display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #f2f2f2';
 const main=mel('div');main.style.cssText='flex:1;min-width:0';
-const nm=mel('div','',f.name+(f.author?' · '+f.author:''));nm.style.cssText='font-size:13px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+const nm=mel('div','',f.name+(f.author?' · '+f.author:'')+(f.local?' · 本地导入':''));nm.style.cssText='font-size:13px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
 const pv=mel('div','','我许愿一个有你的冬天 Aa 123');pv.style.cssText='font-size:17px;color:#111;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
 pv.dataset.fontFam=fontFam(opts.previewId||f.id);
 main.append(nm,pv);row.append(main);
@@ -8220,17 +8262,19 @@ let fontSetChar=null;
 function renderFontLib(){
 const mine=$('fontMineList');if(!mine)return;
 const list=fontList();mine.replaceChildren();
-if(!list.length)mine.append(mel('div','subnote','还没有字体，从上面画廊点「使用」，或手动导入直链。'));
+if(!list.length)mine.append(mel('div','subnote','还没有字体，从上面画廊点「使用」，或导入直链 / 本地字体文件。'));
 list.forEach(f=>{
 mine.append(fontRow(f,{buttons:[['删除',()=>{
 if(!confirm('删除字体「'+f.name+'」？用到它的地方会回到跟随全局/系统字体。'))return;
 fontSave(fontList().filter(x=>x.id!==f.id));
+if(f.local)fontBlobDel(f.id);
 if(ls('l_font_global')===f.id)lsSet('l_font_global','');
 const map=J('l_font_app_v1',{});Object.keys(map||{}).forEach(cid=>{Object.keys(map[cid]||{}).forEach(a=>{if(map[cid][a]===f.id)delete map[cid][a]})});S('l_font_app_v1',map);
 applyFonts(true);renderFontLib();toast('已删除「'+f.name+'」');
 }]]}));
 });
 fontObservePreviews(mine);
+list.forEach(f=>{if(f.local&&!fontLoadTried[f.id])fontTryLoad(f)});
 const gs=$('fontGlobalSel');
 if(gs){gs.replaceChildren();const o0=mel('option','','系统字体（默认）');o0.value='';gs.append(o0);
 list.forEach(f=>{const o=mel('option','',f.name);o.value=f.id;gs.append(o)});
@@ -8273,6 +8317,35 @@ if(ok===false){fontSave(fontList().filter(x=>x.id!==f.id));applyFonts(true);rend
 $('fontImpName').value='';$('fontImpUrl').value='';renderFontLib();
 toast(ok==='timeout'?'已导入，字体比较大，第一次用会慢慢加载':'已导入「'+f.name+'」，在下面选全局或某个 APP 用它');
 }}catch(e){}
+try{$('fontFileBtn').onclick=()=>$('fontFileInput').click()}catch(e){}
+try{$('fontFileInput').onchange=async e=>{
+const file=e.target.files&&e.target.files[0];e.target.value='';
+if(!file)return;
+if(!/\.(ttf|otf|woff2?)$/i.test(file.name))return toast('请选择字体文件（TTF / OTF / WOFF / WOFF2）');
+if(file.size>30*1024*1024)return toast('这个字体文件太大了（超过 30MB），换一个小一点的');
+const btnEl=$('fontFileBtn');btnEl.disabled=true;btnEl.textContent='正在导入字体…';
+try{
+const buf=await file.arrayBuffer();
+const id=uid(),fam=fontFam(id);
+const ff=new FontFace(fam,buf);await ff.load();
+try{document.fonts.add(ff)}catch(_){}
+await fontBlobPut(id,new Blob([buf],{type:file.type||'application/octet-stream'}));
+const name=file.name.replace(/\.[^.]+$/,'')||'本地字体';
+const list=fontList();list.push({id,name,local:1,ext:(file.name.split('.').pop()||'').toLowerCase(),author:'',gid:''});fontSave(list);
+fontLoadTried[id]='ok';try{fontBlobUrls[id]=URL.createObjectURL(new Blob([buf]))}catch(_){}
+applyFonts(true);renderFontLib();
+toast('已导入「'+name+'」，在下面选全局或某个 APP 用它');
+}catch(err){toast('这个字体文件读不出来，换一个文件试试')}
+btnEl.disabled=false;btnEl.textContent='选择字体文件导入';
+}}catch(e){}
+try{
+const rg=$('fontScaleRange'),nm=$('fontScaleNum');
+const syncScaleUi=()=>{const v=fontScale();if(rg)rg.value=String(v);if(nm)nm.value=String(v)};
+syncScaleUi();
+if(rg)rg.oninput=()=>{const v=fontScaleSet(rg.value);if(nm)nm.value=String(v)};
+if(nm)nm.onchange=()=>{const v=fontScaleSet(nm.value);syncScaleUi();toast('全局字体大小已设为 '+v+'%')};
+const rs=$('fontScaleReset');if(rs)rs.onclick=()=>{fontScaleSet(100);syncScaleUi();toast('全局字体大小已恢复默认（100%）')};
+}catch(e){}
 /* 应用字体：全局打底（桌面/锁屏/设置跟全局），每APP按当前梦角覆写；只生成规则不下载未用字体 */
 let fontAppliedSig='';
 function applyFonts(force){
@@ -8280,7 +8353,7 @@ try{
 const list=fontList(),globalId=ls('l_font_global')||'';
 const map=J('l_font_app_v1',{});
 const appVal={};FONT_APPS.forEach(([k])=>{const getter=FONT_APP_CHAR[k];const ch=getter?getter():firstChar();const cid=ch?ch.id:'';appVal[k]=(cid&&map[cid]&&map[cid][k])||''});
-const sig=JSON.stringify([list.map(f=>f.id+f.url),globalId,appVal,fontGallery().map(g=>g.gid+g.url),Object.keys(fontBlobUrls)]);
+const sig=JSON.stringify([list.map(f=>f.id+(f.url||'local')),globalId,appVal,fontGallery().map(g=>g.gid+g.url),Object.keys(fontBlobUrls),fontScale()]);
 if(!force&&sig===fontAppliedSig)return;fontAppliedSig=sig;
 let css=list.map(fontFaceCss).join('\n');
 css+='\n'+fontGallery().map(g=>fontFaceCss({id:'gal-'+g.gid,url:g.url})).join('\n');
@@ -8294,6 +8367,8 @@ const sel=scrs.map(id=>'#'+id+',#'+id+' *:not(.sy-keepfont),#'+id+' input,#'+id+
 const selPh=scrs.map(id=>'#'+id+' input::placeholder,#'+id+' textarea::placeholder').join(',');
 css+='\n'+sel+'{font-family:'+fam+'!important}\n'+selPh+'{font-family:'+fam+'!important}';
 });
+const __fs=fontScale()/100;
+if(__fs!==1)css+='\nhtml{font-size:'+(16*__fs)+'px}body{zoom:'+__fs+'}.phone{height:calc(100dvh/'+__fs+')!important;min-height:calc(min(620px,100dvh)/'+__fs+')!important}html.sy-android .phone{height:min(calc(var(--sy-app-height)/'+__fs+'),calc(100dvh/'+__fs+'))!important;max-height:calc(100dvh/'+__fs+')!important}';
 let st=document.getElementById('syFontCss');
 if(!st){st=document.createElement('style');st.id='syFontCss'}
 document.head.append(st);/* 永远排在 head 最后，压过各APP写死的 font-family */
@@ -20775,8 +20850,8 @@ const pageRow=(def)=>{
 const pr=mel('div','pin-row');pr.style.marginTop='10px';pr.append(mel('span','','放在主屏幕'));
 const sel=mel('select','wg2-sel');sel.id='wgDetailPage';
 const __np=Math.max(3,typeof deskPageCount==='function'?deskPageCount():3);
-for(let __pg=2;__pg<=__np;__pg++){const o=document.createElement('option');o.value=String(__pg);o.textContent='第'+deskPageName(__pg)+'页';sel.append(o)}
-sel.value=String(def>=2?def:2);pr.append(sel);s.append(pr);return sel;
+for(let __pg=1;__pg<=__np;__pg++){const o=document.createElement('option');o.value=String(__pg);o.textContent='第'+deskPageName(__pg)+'页';sel.append(o)}
+sel.value=String(def>=1&&def<=__np?def:2);pr.append(sel);s.append(pr);return sel;
 };
 const onOffRow=(label,on)=>{
 const pr=mel('div','pin-row');pr.style.marginTop='10px';pr.append(mel('span','',label));
@@ -20905,8 +20980,8 @@ confirm.onclick=()=>{
 const v=sel?sel.value:'1';wgDetailKey=null;
 if(k==='__standee'){freeLoad();__free.standee=v==='1'?1:0;freePersist();renderPager();applyTopWidgets();renderWgtSet();toast(v==='1'?'已显示第一页立绘':'已隐藏第一页立绘')}
 else if(k==='__top'){lsSet('l_home_top_widgets',v);applyTopWidgets();renderWgtSet();toast(v==='1'?'已显示顶部小组件':'已隐藏顶部小组件')}
-else if(k==='__hb'){hbSave({page:Number(v)});renderWgtSet();toast('已添加到主屏幕第'+deskPageName(Number(v))+'页')}
-else{wgSave(k,{page:Number(v)},true);toast('已添加到主屏幕第'+deskPageName(Number(v))+'页')}
+else if(k==='__hb'){hbSave({page:Number(v)});renderWgtSet();const __ap=hbCfg().page||Number(v);toast('已添加到主屏幕第'+deskPageName(__ap)+'页'+(__ap!==Number(v)?'（选的那页放不下）':''))}
+else{wgSave(k,{page:Number(v)},true);const __ap=wgCfg()[k].page||Number(v);toast('已添加到主屏幕第'+deskPageName(__ap)+'页'+(__ap!==Number(v)?'（选的那页放不下）':''))}
 scrollTop();
 };
 acts.append(confirm);
@@ -24528,7 +24603,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-44*/
+/*SY_MAIN_END_20261224-45*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24599,7 +24674,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-44',SY_SW_VER=140;
+var SY_VERSION='20261224-45',SY_SW_VER=141;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -28632,7 +28707,7 @@ boot();
 (function(){
 'use strict';
 var PHRASE='我确定要清除本网站全部数据并且确认已备份完成';
-var KNOWN_DBS=['lpc_kv','lpc','l_mc','l_music_audio','lpc_ig_gallery','l_vid','sy_voicelib'];
+var KNOWN_DBS=['lpc_kv','lpc','l_mc','l_music_audio','lpc_ig_gallery','l_vid','sy_voicelib','sy_fonts'];
 /* 保持「清除数据」永远在设定最下方（登录账号卡是后来 append 的） */
 function keepBottom(){try{var m=document.getElementById('setMenu'),n=document.getElementById('syClearNav');if(m&&n&&m.lastElementChild!==n)m.appendChild(n)}catch(e){}}
 keepBottom();setInterval(keepBottom,2000);
@@ -28874,7 +28949,8 @@ var CAP=30*1024*1024,CHUNK=800000,DEBOUNCE=60000,AUTO_CAP=8*1024*1024,MIN_UPLOAD
 var DBS=[{name:'lpc',stores:[{n:'portraits',o:{keyPath:'id'}}]},
  {name:'lpc_ig_gallery',stores:[{n:'items',o:{keyPath:'id'}},{n:'full',o:{keyPath:'id'}}]},
  {name:'l_vid',stores:[{n:'v'}]},
- {name:'sy_voicelib',stores:[{n:'vl',o:{keyPath:'id'}}]}];
+ {name:'sy_voicelib',stores:[{n:'vl',o:{keyPath:'id'}}]},
+ {name:'sy_fonts',stores:[{n:'f'}]}];
 var busy=false,dirty=false,lastSig='',started=false,statusTxt='尚未同步';
 function $(id){return document.getElementById(id)}
 function sess(){try{return JSON.parse(localStorage.getItem(AUTH_KEY)||'null')}catch(e){return null}}
@@ -29000,7 +29076,7 @@ async function applyAll(payload){
  for(var k in old)LSX.removeItem(k);
  for(var k2 in merged){if(!secret(k2))LSX.setItem(k2,merged[k2])}
  if(LSX.flush)await LSX.flush();
- for(var i=0;i<DBS.length;i++)await replaceDB(DBS[i],(payload.idb||{})[DBS[i].name]||{});
+ for(var i=0;i<DBS.length;i++){if(payload.idb&&payload.idb[DBS[i].name])await replaceDB(DBS[i],payload.idb[DBS[i].name])}
 }
 /* 覆盖前备份：存一份本机快照，设置里可一键恢复 */
 async function savePreBackup(){
@@ -29593,7 +29669,13 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
    var l=document.getElementById('lockScreen');if(l)l.classList.add('hidden');
    if(!window.__appReady){setTimeout(tryRestore,400);return}
    var scr=sessionStorage.getItem('sy_screen')||'homeScreen';
-   var map={chatScreen:'wechatScreen',imsgScreen:'imsgContactsScreen',moruChatScreen:'moruContactsScreen',threadsScreen:'threadsContactsScreen',chuanxunChatScreen:'chuanxunContactsScreen',igChatScreen:'igScreen',wbDmScreen:'weiboScreen',callScreen:'homeScreen',lockScreen:'homeScreen'};
+   /* 切屏回来保持原页：页面没被系统回收时当前页就是原页，什么都不动（旧版把聊天页映射回消息列表，就是切屏跳列表的来源） */
+   var cur=document.querySelector('.screen.active');
+   if(cur&&cur.id===scr){sessionStorage.removeItem('sy_resume_until');return}
+   /* 页面被回收重载后：聊天页回到原来那位梦角的对话，不跳消息列表 */
+   var chats={chatScreen:1,imsgScreen:1,moruChatScreen:1,threadsScreen:1,chuanxunChatScreen:1,igChatScreen:1};
+   if(chats[scr]&&typeof window.__syRestoreChat==='function'&&window.__syRestoreChat(scr,sessionStorage.getItem('sy_screen_char')||'')){sessionStorage.removeItem('sy_resume_until');return}
+   var map={chatScreen:'wechatScreen',imsgScreen:'imsgContactsScreen',moruChatScreen:'moruContactsScreen',threadsScreen:'threadsContactsScreen',chuanxunChatScreen:'chuanxunContactsScreen',igChatScreen:'igScreen',wbDmScreen:'weiboScreen',groupChatScreen:'wechatScreen',groupSettingsScreen:'wechatScreen',callScreen:'homeScreen',lockScreen:'homeScreen'};
    if(map[scr])scr=map[scr];
    if(scr&&scr!=='homeScreen'&&document.getElementById(scr)&&typeof window.setScreen==='function'){try{window.setScreen(scr)}catch(e){}}
    sessionStorage.removeItem('sy_resume_until');
@@ -29642,7 +29724,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-44';
+ var WEB_VER='20261224-45';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
