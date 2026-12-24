@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-38">
+<meta name="sy-version" content="20261224-39">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4713,7 +4713,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="set-sec hidden" id="sec-widgets">
 <div id="wgtMoreBox"></div>
 </div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-38｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-39｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -5945,8 +5945,12 @@ else if(rearm){pendArm(e.app,e.key,e.due-now)}
 }
 /* 系统通知：先落库再通知；记下通知目标，点通知/回前台时直接打开对应聊天定位，
    不再出现通知栏有消息、点进去找不到。未读已清（已看过）就不重复跳转。 */
+function syNoticeInbox(){try{const a=JSON.parse(ls('l_sy_notice_inbox')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function syNoticeClear(app,key){try{lsSet('l_sy_notice_inbox',JSON.stringify(syNoticeInbox().filter(o=>!(o.app===app&&String(o.key)===String(key)))))}catch(e){}}
 function syOpenNotice(app,key){
 try{lsSet('l_sy_last_notice','')}catch(e){}
+syNoticeClear(app,key);
+try{const _uk=app==='wx'?wxUnreadKey(key):app==='im'?imUnreadKey(key):app==='moru'?moruUnreadKey(key):app==='cx'?cxUnreadKey(key):app==='th'?thUnreadKey(key):app==='ig'?igUnreadKey(key):app==='wb'?wbUnreadKey(key):'';const _un=_uk?unreadN(_uk):0;const _wn=Math.max(80,_un+30);window.__wxWinN=_wn;window.__winMoru=_wn;window.__winCx=_wn;window.__winIg=_wn;if(app==='im'&&_un>70){window.__imAll=1;window.__imAllChar=key}if(app==='th')thShow=Math.max(60,_un+30);}catch(e){}
 try{
 if(app==='wx')openWxThread(key);
 else if(app==='im')openImThread(key);
@@ -5963,20 +5967,51 @@ const SY_APP_LABEL={wx:'微信',im:'iMessage',moru:'moru',cx:'传讯',th:'Thread
 function sySysNotify(app,key,title,body){
 const _lb=SY_APP_LABEL[app];if(_lb&&String(title).indexOf('【'+_lb+'】')!==0)title='【'+_lb+'】'+title;
 const bg=document.hidden;
-if(bg){try{lsSet('l_sy_last_notice',JSON.stringify({app:app,key:key,ts:Date.now()}));if(window.LSX&&LSX.flush)LSX.flush()}catch(e){}}
+if(bg){try{
+lsSet('l_sy_last_notice',JSON.stringify({app:app,key:key,ts:Date.now()}));
+const _now=Date.now();let _in=syNoticeInbox().filter(o=>_now-o.ts<24*3600*1000);
+if(!_in.some(o=>o.app===app&&String(o.key)===String(key)&&o.body===String(body||'')&&_now-o.ts<8000)){
+_in.push({app:app,key:key,title:title,body:String(body||''),ts:_now});if(_in.length>60)_in=_in.slice(-60);
+lsSet('l_sy_notice_inbox',JSON.stringify(_in));}
+if(window.LSX&&LSX.flush)LSX.flush()}catch(e){}}
 if(!(bg||window.__syIsApp))return;
 if(!('Notification'in window)||Notification.permission!=='granted')return;
 try{const n=new Notification(title,{body:body,icon:DEF_AV,tag:'sy-'+app+'-'+key});n.onclick=function(){try{window.focus()}catch(e){}syOpenNotice(app,key)}}catch(e){}
 }
+function syNoticeUnread(o){
+try{const uk=o.app==='wx'?wxUnreadKey(o.key):o.app==='im'?imUnreadKey(o.key):o.app==='moru'?moruUnreadKey(o.key):o.app==='cx'?cxUnreadKey(o.key):o.app==='th'?thUnreadKey(o.key):o.app==='ig'?igUnreadKey(o.key):o.app==='wb'?wbUnreadKey(o.key):'';
+return uk?unreadN(uk):1}catch(e){return 1}
+}
 function syConsumeNotice(){
 try{
 if(document.hidden)return false;
-const o=JSON.parse(ls('l_sy_last_notice')||'null');if(!o||!o.app)return false;
-if(Date.now()-o.ts>15*60*1000){lsSet('l_sy_last_notice','');return false}
 const lk=$('lockScreen');if(lk&&!lk.classList.contains('hidden'))return false;
-const uk=o.app==='wx'?wxUnreadKey(o.key):o.app==='im'?imUnreadKey(o.key):o.app==='moru'?moruUnreadKey(o.key):o.app==='cx'?cxUnreadKey(o.key):o.app==='th'?thUnreadKey(o.key):o.app==='ig'?igUnreadKey(o.key):o.app==='wb'?wbUnreadKey(o.key):'';
-if(uk&&unreadN(uk)<=0){lsSet('l_sy_last_notice','');return false}
-syOpenNotice(o.app,o.key);return true;
+let inbox=syNoticeInbox().filter(o=>Date.now()-o.ts<24*3600*1000&&syNoticeUnread(o)>0);
+const last=JSON.parse(ls('l_sy_last_notice')||'null');
+if(last&&last.app&&Date.now()-last.ts<=15*60*1000&&syNoticeUnread(last)>0&&!inbox.some(o=>o.app===last.app&&String(o.key)===String(last.key)))
+inbox.push({app:last.app,key:last.key,title:'',body:'',ts:last.ts});
+lsSet('l_sy_notice_inbox',JSON.stringify(inbox));
+if(!inbox.length){lsSet('l_sy_last_notice','');return false}
+const targets=[];const seen={};
+inbox.slice().reverse().forEach(o=>{const k=o.app+'|'+o.key;if(!seen[k]){seen[k]=1;targets.push(o)}});
+lsSet('l_sy_last_notice','');
+if(targets.length===1){syOpenNotice(targets[0].app,targets[0].key);return true}
+showModal(c=>{
+c.append(mel('h3','','新消息（'+inbox.length+' 条）'),mel('div','subnote','点一条直接打开对应软件对应梦角的聊天，消息都在聊天记录里。'));
+targets.forEach(o=>{
+const list=inbox.filter(x=>x.app===o.app&&String(x.key)===String(o.key));
+const latest=list[list.length-1];
+const b=mel('button','wx-contact-row');
+const main=mel('div','wx-contact-main');
+main.append(mel('div','wx-contact-name',(latest.title||('【'+(SY_APP_LABEL[o.app]||o.app)+'】新消息'))+(list.length>1?' · '+list.length+' 条':'')),
+mel('div','wx-contact-sub',latest.body||'点开查看'));
+b.append(main,mel('span','wx-find-arr','›'));
+b.onclick=()=>{closeModal();syOpenNotice(o.app,o.key)};
+c.append(b);
+});
+const r=mel('div','row');r.append(btn('稍后再看',closeModal));c.append(r);
+});
+return true;
 }catch(e){return false}
 }
 try{document.addEventListener('visibilitychange',function(){
@@ -6003,7 +6038,7 @@ if(!el)return;
 const tok=(el.__pinTok=(el.__pinTok||0)+1);
 const pin=()=>{if(el.__pinTok===tok)el.scrollTop=el.scrollHeight};
 pin();requestAnimationFrame(pin);
-[80,200,420].forEach(t=>setTimeout(pin,t));
+[80,200,420,900,1600].forEach(t=>setTimeout(pin,t));
 if(!el.__pinCancelBound){el.__pinCancelBound=1;
 const cancel=()=>{el.__pinTok=(el.__pinTok||0)+1};
 el.addEventListener('touchstart',cancel,{passive:true});
@@ -8430,7 +8465,7 @@ applyWxVisualPrefs();
 try{applyWalls()}catch(e){}try{bubApplyAllSafe()}catch(e){}
 $('messages').replaceChildren();
 if(!WX_CHAR){$('messages').append(mel('div','empty-tip','还没有梦角：去「梦角管理」新增一位，再从微信列表点他开始聊天'));return}
-const __wxStart=Math.max(0,LOG.length-80);window.__wxWinStart=__wxStart;
+const __wxStart=Math.max(0,LOG.length-Math.max(80,window.__wxWinN||80));window.__wxWinStart=__wxStart;
 if(__wxStart>0){const more=mel('button','empty-tip','查看更早的消息（还有 '+__wxStart+' 条）');more.style.cssText='display:block;margin:8px auto;border:0;background:none;cursor:pointer';
 more.onclick=()=>{const end=window.__wxWinStart||0;const st=Math.max(0,end-80);if(end<=0){more.remove();return}
 const body=$('chatBody');const h0=body.scrollHeight;const frag=document.createDocumentFragment();
@@ -24493,7 +24528,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-38*/
+/*SY_MAIN_END_20261224-39*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24564,7 +24599,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-38',SY_SW_VER=134;
+var SY_VERSION='20261224-39',SY_SW_VER=135;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -28919,11 +28954,51 @@ async function collectAll(){
  for(var i=0;i<DBS.length;i++)payload.idb[DBS[i].name]=await dumpDB(DBS[i]);
  return payload;
 }
+function syMergeMsgs(a,b){
+ var seen={},out=[];
+ (Array.isArray(b)?b:[]).concat(Array.isArray(a)?a:[]).forEach(function(m){
+  if(!m||typeof m!=='object')return;
+  var id=m.id||((m.ts||0)+'|'+(m.t||'')+'|'+(m.from||m.m||''));
+  if(seen[id])return;seen[id]=1;out.push(m);
+ });
+ out.sort(function(x,y){return (x.ts||0)-(y.ts||0)});
+ return out;
+}
+function syMergeChatStorage(oldSt,newSt){
+ var out={};for(var k in newSt)out[k]=newSt[k];
+ var logRe=/^(l_chat_log_|l_imsg_log_|l_moru_|l_threads_posts_|l_cx_)/;
+ Object.keys(oldSt).forEach(function(k){
+  try{
+   if(logRe.test(k)){
+    var a=JSON.parse(oldSt[k]||'[]'),b=JSON.parse(out[k]||'[]');
+    if(Array.isArray(a)&&a.length)out[k]=JSON.stringify(syMergeMsgs(a,b));
+   }else if(k==='l_ig'||k==='l_wb_dms'){
+    var oa=JSON.parse(oldSt[k]||'{}'),ob=JSON.parse(out[k]||'{}');
+    var chatsA=k==='l_ig'?(oa.chats||{}):oa,chatsB=k==='l_ig'?(ob.chats=ob.chats||{}):ob;
+    Object.keys(chatsA).forEach(function(ck){
+     if(Array.isArray(chatsA[ck])&&chatsA[ck].length)chatsB[ck]=syMergeMsgs(chatsA[ck],chatsB[ck]||[]);
+    });
+    out[k]=JSON.stringify(ob);
+   }else if(k==='l_groups_v1'){
+    var ga=JSON.parse(oldSt[k]||'[]'),gb=JSON.parse(out[k]||'[]');
+    if(Array.isArray(ga)&&Array.isArray(gb)){
+     ga.forEach(function(g){
+      var t=gb.find(function(x){return x&&g&&x.id===g.id});
+      if(t)t.msgs=syMergeMsgs(g.msgs||[],t.msgs||[]);else if(g)gb.push(g);
+     });
+     out[k]=JSON.stringify(gb);
+    }
+   }
+  }catch(e){}
+ });
+ return out;
+}
 async function applyAll(payload){
  if(!payload||payload.format!=='Siyu-Cloud-Sync'||!payload.storage)throw new Error('云端数据格式异常');
  var LSX=window.LSX,old=collectStorage();
+ var merged=syMergeChatStorage(old,payload.storage);
  for(var k in old)LSX.removeItem(k);
- for(var k2 in payload.storage){if(!secret(k2))LSX.setItem(k2,payload.storage[k2])}
+ for(var k2 in merged){if(!secret(k2))LSX.setItem(k2,merged[k2])}
  if(LSX.flush)await LSX.flush();
  for(var i=0;i<DBS.length;i++)await replaceDB(DBS[i],(payload.idb||{})[DBS[i].name]||{});
 }
@@ -29265,8 +29340,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      try{if(window.SiyuNative&&SiyuNative.openExternalUrl){SiyuNative.openExternalUrl(url);opened=true;}}catch(err){}
      try{if(!opened&&window.SiyuApp&&SiyuApp.openExternalUrl){SiyuApp.openExternalUrl(url);opened=true;}}catch(err){}
      try{if(!opened&&window.Android&&Android.openExternalUrl){Android.openExternalUrl(url);opened=true;}}catch(err){}
-     setTimeout(function(){if(!document.hidden){try{var w=window.open(url,'_blank');if(!w)location.href=url;}catch(err){try{location.href=url;}catch(e2){}}}},700);
-     setTimeout(function(){if(!document.hidden){try{location.href='intent://xiang11ses-bot.github.io/siyu/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;end';}catch(err){}}},1800);
+     setTimeout(function(){if(!document.hidden){try{location.href='intent://xiang11ses-bot.github.io/siyu/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(url)+';end';}catch(err){}}},700);
+     setTimeout(function(){if(!document.hidden){try{location.href='intent://xiang11ses-bot.github.io/siyu/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.huawei.browser;end';}catch(err){}}},1800);
      setTimeout(function(){if(!document.hidden){done();bar.onclick=function(ev){if(ev.target.id==='syApkUpdateClose')return;ev.preventDefault();snooze(latest||0);try{navigator.clipboard.writeText(url).then(function(){lk.textContent='链接已复制';});}catch(err){lk.textContent='长按复制链接';}if(sub)sub.textContent=url;};}},2600);};
     lk.addEventListener('touchend',go,{passive:false});lk.addEventListener('click',go);
     bar.addEventListener('touchend',function(e){if(e.target.id==='syApkUpdateClose')return;go(e);},{passive:false});
@@ -29567,7 +29642,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-38';
+ var WEB_VER='20261224-39';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
@@ -29616,8 +29691,14 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   document.body.appendChild(wrap);
   function go(url){try{location.href=url;}catch(e){}}
   document.getElementById('syOldDl').onclick=function(){
-   go('intent://xiang11ses-bot.github.io/siyu/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;type=application/vnd.android.package-archive;end');
-   setTimeout(function(){if(!document.hidden)go(apk+'?t='+Date.now());},1800);
+   var b=this;b.textContent='正在打开浏览器下载…';
+   var host='xiang11ses-bot.github.io/siyu/app/siyu.apk';
+   go('intent://'+host+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(apk)+';end');
+   setTimeout(function(){if(!document.hidden)go('intent://'+host+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.huawei.browser;end');},1800);
+   setTimeout(function(){if(!document.hidden)go('intent://'+host+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;end');},3600);
+   setTimeout(function(){if(!document.hidden){b.textContent='还没开始下载？点下面「复制下载链接」粘贴到浏览器';
+    try{navigator.clipboard.writeText(apk);}catch(e){}
+    var cp=document.getElementById('syOldCopy');if(cp)cp.textContent='下载链接已复制，粘贴到浏览器打开';}},5400);
   };
   document.getElementById('syOldPerm').onclick=function(){
    /* 先直达私屿的安装权限页；跳不过去换浏览器包名，再不行开安全设置总页 */
