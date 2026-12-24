@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-21">
+<meta name="sy-version" content="20261224-22">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24388,7 +24388,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-21*/
+/*SY_MAIN_END_20261224-22*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24459,7 +24459,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-21',SY_SW_VER=117;
+var SY_VERSION='20261224-22',SY_SW_VER=118;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -29040,7 +29040,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     （siyu:// 命令拦截 + console 命令），绝不再把安卓版误判成网页。 */
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
- function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||(/Android/i.test(ua)&&(/;\s*wv\)/.test(ua)||/\bwv\b/.test(ua)||/Version\/[\d.]+/.test(ua)));}
+ function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
  function callNative(m,v){
   var b=bridge();
   try{if(b&&typeof b[m]==='function'){b[m](v);return true;}}catch(e){}
@@ -29083,8 +29083,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    if(!ka.__syBound){ka.__syBound=true;
     ka.addEventListener('change',function(){
      try{localStorage.setItem('sy_keep_alive',ka.checked?'1':'0');}catch(e){}
-     if(!callNative('setKeepAliveEnabled',ka.checked)&&!ka.checked){
-      ka.checked=true;alert('后台保持运行需要在安卓版里设置');}
+     if(!callNative('setKeepAliveEnabled',ka.checked)){
+      if(/Android/i.test(ua)){try{console.log('SIYU_CMD:setKeepAliveEnabled:'+(ka.checked?'1':'0'));}catch(e){}
+       try{var f=document.createElement('iframe');f.style.display='none';f.src='siyu://cmd?m=setKeepAliveEnabled&v='+(ka.checked?'1':'0');document.body.appendChild(f);setTimeout(function(){try{f.remove()}catch(e){}},800);}catch(e){}}
+      else if(!ka.checked){ka.checked=true;alert('后台保持运行请在安卓版 App 里设置');}}
     });}
    var kb=nativeBool('keepAliveEnabled');
    try{var kp=localStorage.getItem('sy_keep_alive');
@@ -29095,7 +29097,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(bb&&!bb.__syBound){bb.__syBound=true;
    bb.addEventListener('click',function(){
     if(callNative('requestBatteryExemption'))setTimeout(refreshBattery,1500);
-    else alert('这个按钮需要在安卓版里点');
+    else if(/Android/i.test(ua)){try{console.log('SIYU_CMD:requestBatteryExemption:');}catch(e){}
+     try{var f=document.createElement('iframe');f.style.display='none';f.src='siyu://cmd?m=requestBatteryExemption&v=';document.body.appendChild(f);setTimeout(function(){try{f.remove()}catch(e){}},800);}catch(e){}setTimeout(refreshBattery,1500);}
+    else alert('电池白名单请在安卓版 App 里设置');
    });}
   refreshBattery();syncPrefs();
  }
@@ -29445,10 +29449,10 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-21';
+ var WEB_VER='20261224-22';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
- function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||(/Android/i.test(ua)&&(/;\s*wv\)/.test(ua)||/\bwv\b/.test(ua)||/Version\/[\d.]+/.test(ua)));}
+ function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
  function appVer(){var m=ua.match(/SiyuApp\/([\d.]+)\s*\((\d+)\)/);if(m)return{name:m[1],code:+m[2]};
    try{var b=bridge();if(b&&b.ping){var p=String(b.ping()).match(/SiyuApp\/([\d.]+)\s*\((\d+)\)/);if(p)return{name:p[1],code:+p[2]};}}catch(e){}
    return null;}
