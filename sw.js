@@ -1,6 +1,6 @@
 /* Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v100';
+const VERSION='v101';
 const CACHE='pocket-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='pocket-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];

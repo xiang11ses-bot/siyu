@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-4">
+<meta name="sy-version" content="20261224-5">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4839,7 +4839,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="settings-card">
 <h3>字体库</h3>
 <p>画廊里的字体都在下面，点「使用」就会加进你的字体库，再选全局或某个 APP 用它。桌面和锁屏跟全局字体走。</p>
-<div class="row" style="margin-top:10px"><button id="fontGalleryRefresh">刷新画廊字体</button></div>
+<div class="row" style="margin-top:10px;display:flex;gap:8px"><button id="fontGalleryRefresh" style="flex:1">刷新画廊字体</button><button id="fontGalleryOpen" style="flex:1">打开画廊挑字体</button></div>
 <div class="subnote" id="fontGalleryState" style="margin-top:8px"></div>
 <div id="fontGalleryList" style="margin-top:8px"></div>
 </div>
@@ -7954,24 +7954,36 @@ function fontSave(list){S('l_fonts_v1',list);try{if(window.__syMarkDirty)window.
 function fontCssUrl(u){return String(u).replace(/\\/g,'\\\\').replace(/'/g,"%27").replace(/\(/g,'%28').replace(/\)/g,'%29')}
 function fontFaceCss(f){const ext=(String(f.url).split('?')[0].match(/\.(\w+)$/)||[])[1]||'';const fmt={ttf:'truetype',otf:'opentype',woff:'woff',woff2:'woff2'}[ext.toLowerCase()];return "@font-face{font-family:'"+fontFam(f.id)+"';src:url('"+fontCssUrl(f.url)+"')"+(fmt?" format('"+fmt+"')":'')+";font-display:swap}"}
 let fontGalleryCache=null,fontGalleryLoading=false;
-function fontGallery(){if(fontGalleryCache)return fontGalleryCache;const v=J('l_font_gallery_cache',[]);fontGalleryCache=Array.isArray(v)?v:[];return fontGalleryCache}
-/* 画廊公开接口：与画廊站自己一样读已通过的字体列表，新增字体刷新就能拉到 */
+/* 画廊真实接口是它同源 /api/items?type=font（cf-adapter.js），无 CORS 头，跨站直连会被浏览器挡；
+   内置当前全部字体保底（2026-12-24 拉取，共 24 个），刷新走直连+公共代理多路线合并新字体。 */
+const FONT_GALLERY_BUILTIN=[{"gid": "8327bb1b-5132-4f3d-9470-0020718c8e63", "name": "辰宇落雁體—繁體", "author": "蘇柚", "url": "https://files.catbox.moe/42xay8.ttf", "cat": ""}, {"gid": "80ccc04c-7606-4524-9382-81e13db54f7a", "name": "1", "author": "ccot", "url": "https://files.catbox.moe/ntc4pn.ttf", "cat": ""}, {"gid": "429a7501-c5a0-475f-9744-cea751ab8574", "name": "首尔泪樱花雨", "author": "han", "url": "https://www.lnjubao.cn/minio-jbpt/upload/20260920/a752a49ccfc36e69daeba0c50d94d19e.ttf", "cat": ""}, {"gid": "93cbda08-f69a-4781-bb5b-937bab9485ab", "name": "可爱手写体", "author": "顾侑", "url": "https://image.uglycat.cc/n2epca.ttf", "cat": ""}, {"gid": "0c21d36e-5401-4b48-971a-2c1e94cb1df4", "name": "轻松熊", "author": "han", "url": "https://files.catbox.moe/dksjih.ttf", "cat": ""}, {"gid": "be5c1fbb-a0d4-438d-8e64-679d28ed2f31", "name": "乐米小熊日记体", "author": "han", "url": "https://files.catbox.moe/cxx3ct.ttf", "cat": ""}, {"gid": "352d3b4d-a194-4aed-9add-a62835f79715", "name": "乐米曲奇方块体", "author": "han", "url": "https://files.catbox.moe/83exka.ttf", "cat": ""}, {"gid": "9245b088-440a-4d97-863a-00b64b5ec614", "name": "和音特粗", "author": "han", "url": "https://files.catbox.moe/z2kpt9.ttf", "cat": ""}, {"gid": "744078e9-e4e6-4e60-a1fb-205082e1d81b", "name": "古早宅味的小猫", "author": "han", "url": "https://files.catbox.moe/fk1iwj.ttf", "cat": ""}, {"gid": "641372ba-e104-4b01-9a0c-152763b55bc5", "name": "冬日限定", "author": "冬眠", "url": "https://files.catbox.moe/rggo1s.ttf", "cat": "其他"}, {"gid": "908584c3-8edc-44ed-a463-b7fce72abb32", "name": "爱点风雅黑长体", "author": "y", "url": "https://files.catbox.moe/7v1zr4.ttf", "cat": "其他"}, {"gid": "f2033bf6-7137-4f42-8446-fe65da0f219b", "name": "也字工厂小石头", "author": "来自网络", "url": "https://raw.githubusercontent.com/whitneysun016/Font/214c4fe1a3852b140c75985a8dd4ff3c8e8cfdb8/%E4%B9%9F%E5%AD%97%E5%B7%A5%E5%8E%82%E5%B0%8F%E7%9F%B3%E5%A4%B4.ttf", "cat": "手写"}, {"gid": "19ac6720-e6e6-45fa-8a6d-fe578fd6dabb", "name": "京华体", "author": "milk", "url": "https://files.catbox.moe/kmyipl.TTF", "cat": "手写"}, {"gid": "1b4aa939-d3d3-4671-8ecf-fff74365ce19", "name": "寒蝉团圆体", "author": "石榴", "url": "https://raw.githubusercontent.com/whitneysun016/Font/3fe9030d3efaf58c8f8905a7b216444a7661a9b8/ChillReunion_Round.otf", "cat": "其他"}, {"gid": "20b12080-7a16-4758-a52b-d5e055776b5b", "name": "Skies", "author": "颜小雪", "url": "https://github.com/chutray0410-netizen/font/raw/2ef077d876da7b77da82f301233cb5d652afce72/Everskies%208.ttf", "cat": "等宽"}, {"gid": "2598c683-ca1f-4789-ba05-c71d2a057f65", "name": "呆萌手写体", "author": "来自网络", "url": "https://raw.githubusercontent.com/whitneysun016/Font/214c4fe1a3852b140c75985a8dd4ff3c8e8cfdb8/Dymon-ShouXieTi.otf", "cat": "手写"}, {"gid": "32d1ea91-e417-4e00-8b4f-3de07ac72905", "name": "我有一点想你", "author": "老猫", "url": "https://files.catbox.moe/3bm8wp.ttf", "cat": "手写"}, {"gid": "36263bde-97ee-492a-bb4f-5524e5c40c69", "name": "缝合怪像素字体", "author": "来自网络", "url": "https://raw.githubusercontent.com/whitneysun016/Font/214c4fe1a3852b140c75985a8dd4ff3c8e8cfdb8/fusion-pixel-12px-proportional.ttf", "cat": "其他"}, {"gid": "75b29a92-507f-4b38-bc00-ea6db1b0e0c4", "name": "真爱降临", "author": "小鼠比尼", "url": "https://files.catbox.moe/sfl1v7.ttf", "cat": "手写"}, {"gid": "8a4725a7-99a7-44ac-8c23-ffb8c124c261", "name": "苹方细体", "author": "Wind", "url": "https://files.catbox.moe/vgvbzl.ttf", "cat": "手写"}, {"gid": "8c8c602c-6500-46f1-9c6c-14ba7367a4f9", "name": "白开水宋体", "author": "老猫", "url": "https://files.catbox.moe/sshsu7.ttf", "cat": "其他"}, {"gid": "c18c87c7-482e-47ed-b951-61faaa25bce3", "name": "苹方黑体", "author": "Wind", "url": "https://files.catbox.moe/t0ivgi.ttf", "cat": "手写"}, {"gid": "cabfecf5-a909-4a6b-823c-107f567ceec0", "name": "Code2003", "author": "来自网络", "url": "https://raw.githubusercontent.com/whitneysun016/Font/214c4fe1a3852b140c75985a8dd4ff3c8e8cfdb8/Code2003.ttf", "cat": "无衬线"}, {"gid": "dfb8708c-8e5c-445a-86be-18200a4a5ea4", "name": "方正楷体", "author": "milk", "url": "https://files.catbox.moe/caatu4.TTF", "cat": "楷体"}];
+function fontGallery(){
+const seen={},out=[];
+const push=x=>{if(x&&x.url&&/^https:\/\//i.test(x.url)&&!seen[x.url]){seen[x.url]=1;out.push(x)}};
+FONT_GALLERY_BUILTIN.forEach(push);
+const v=J('l_font_gallery_cache',[]);(Array.isArray(v)?v:[]).forEach(push);
+fontGalleryCache=out;return out}
 async function fontFetchGallery(force){
 if(fontGalleryLoading)return;fontGalleryLoading=true;
 const st=$('fontGalleryState');if(st&&force)st.textContent='正在拉取画廊字体…';
+const api='https://gallery-cf.milk-gallery.workers.dev/api/items?page=1&pageSize=200&type=font';
+const routes=[api,'https://api.allorigins.win/raw?url='+encodeURIComponent(api),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(api),'https://corsproxy.io/?url='+encodeURIComponent(api)];
+let rows=null;
+for(const u of routes){
 try{
-const u='https://faqjazoxdqinzwukrpkx.supabase.co/rest/v1/items?select=id,name,author_name,font_url,font_category,created_at&type=eq.font&status=eq.approved&deleted_at=is.null&order=created_at.desc&limit=500';
-const k='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhcWphem94ZHFpbnp3dWtycGt4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3OTMxMjEsImV4cCI6MjEwNDM2OTEyMX0.3zRQTqoF8w0XUEMOrYyVvV2v3Km7Yu6_YoVL-4VYVHc';
-const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
-const r=await fetch(u,{headers:{apikey:k,Authorization:'Bearer '+k},signal:ctl.signal});clearTimeout(tm);
-if(!r.ok)throw new Error('HTTP '+r.status);
-const rows=await r.json();
-fontGalleryCache=(Array.isArray(rows)?rows:[]).filter(x=>x&&x.font_url&&/^https:\/\//i.test(x.font_url)).map(x=>({gid:String(x.id),name:String(x.name||'未命名字体'),author:String(x.author_name||''),url:String(x.font_url),cat:String(x.font_category||'')}));
-S('l_font_gallery_cache',fontGalleryCache);
-if(st)st.textContent='画廊共 '+fontGalleryCache.length+' 个字体，点「使用」加进我的字体。';
-}catch(e){
-if(st)st.textContent=fontGallery().length?('画廊刷新失败，先显示上次拉到的 '+fontGallery().length+' 个；也可以手动导入直链。'):'画廊字体拉取失败，检查网络后点「刷新画廊字体」；也可以手动导入直链。';
+const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),12000);
+const r=await fetch(u,{signal:ctl.signal});clearTimeout(tm);
+if(!r.ok)continue;
+const data=await r.json();
+const items=Array.isArray(data)?data:(data&&data.items);
+if(Array.isArray(items)&&items.length){rows=items;break}
+}catch(e){}
 }
+if(rows){
+const fresh=rows.filter(x=>x&&x.font_url&&/^https:\/\//i.test(x.font_url)).map(x=>({gid:String(x.id),name:String(x.name||'未命名字体'),author:String(x.author_name||''),url:String(x.font_url),cat:String(x.font_category||'')}));
+if(fresh.length){S('l_font_gallery_cache',fresh);if(st)st.textContent='画廊共 '+fontGallery().length+' 个字体，点「使用」加进我的字体。'}
+else if(st)st.textContent='画廊共 '+fontGallery().length+' 个字体，点「使用」加进我的字体。';
+}else if(st)st.textContent='画廊共 '+fontGallery().length+' 个字体，点「使用」加进我的字体；也可以点「打开画廊挑字体」去画廊复制直链回来手动导入。';
 fontGalleryLoading=false;renderFontGallery();applyFonts(true);
 }
 function fontAdd(name,url,author,gid){
@@ -8067,6 +8079,7 @@ renderFontGallery();
 if(!fontGallery().length&&!fontGalleryLoading)fontFetchGallery(false);
 }
 try{$('fontGalleryRefresh').onclick=()=>fontFetchGallery(true)}catch(e){}
+try{$('fontGalleryOpen').onclick=()=>{const u='https://gallery-cf.milk-gallery.workers.dev';try{if(window.SiyuApp&&SiyuApp.openExternalUrl){SiyuApp.openExternalUrl(u);return}}catch(e){}window.open(u,'_blank')}}catch(e){}
 try{$('fontImpBtn').onclick=async()=>{
 const name=($('fontImpName').value||'').trim(),url=($('fontImpUrl').value||'').trim();
 if(!/^https:\/\//i.test(url))return toast('请粘贴 https 开头的字体直链');
@@ -24304,7 +24317,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-4*/
+/*SY_MAIN_END_20261224-5*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24375,7 +24388,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-4',SY_SW_VER=100;
+var SY_VERSION='20261224-5',SY_SW_VER=101;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
