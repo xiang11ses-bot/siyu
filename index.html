@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-59">
+<meta name="sy-version" content="20261224-60">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5062,7 +5062,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div id="wgtMoreBox"></div>
 </div>
 <div class="set-sec hidden" id="sec-spark"><div id="sparkSetBox"></div></div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-59｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-60｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -25688,7 +25688,10 @@ tpRenderAll();
    每天和他聊天一句（微信/传讯/moru/iMessage 发出消息）续 +1；漏 1、2 天火花变暗不清零，
    漏满 3 天熄灭；熄灭后连续聊 3 天恢复之前的总天数（恢复中漏一天重新连）。
    满 52 天主页弹信封，他邀请、我接受后火焰变粉；99/100/200/365 里程碑主页信封拆开对应卡。
-   聊天界面只在微信/传讯名字右边加火焰+天数，其他不动。 */
+   聊天界面只在微信/传讯名字右边加火焰+天数，其他不动。
+   2026-12-24 起重新计数：不按历史聊天记录回填天数，一次性迁移（store.reset20261224 标记，
+   随 l_spark_v1 进云同步）把回填出的天数/情侣/里程碑/邀请状态清掉，只认 2026-12-24 当天起
+   自己发出的聊天；当天聊过 = 第 1 天，没聊 = 0 待续。开关设置保留。 */
 try{(function(){
 const SPK_KEY='l_spark_v1';
 const SPK_MILES=[99,100,200,365];
@@ -25698,6 +25701,7 @@ let store=J(SPK_KEY,null);
 if(!store||typeof store!=='object')store={cfg:{},by:{},sel:null};
 if(!store.cfg||typeof store.cfg!=='object')store.cfg={};
 if(!store.by||typeof store.by!=='object')store.by={};
+const SPK_EPOCH='2026-12-24'; /* 火花计数起点：这天之前聊多少都不算，不回填 */
 function spkCfg(){return Object.assign({on:1,wechat:1,chuanxun:1,widget:1,showDays:1,invite:1,milestone:1,pending:1,extinguish:1},store.cfg)}
 function spkSave(){lsSet(SPK_KEY,JSON.stringify(store));try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}}
 function spkDayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -25709,6 +25713,42 @@ function spkSt(cid){
  if(!Array.isArray(s.milePend))s.milePend=[];
  return s;
 }
+/* 一次性重置迁移：清掉回填天数，只按 SPK_EPOCH 起自己发出的消息重算连续天数。
+   标记存在 store 里随云同步走；旧云端数据（无标记）覆盖回来时迁移会再跑并算出同一结果，
+   且同步合并时带标记的一份优先（见 syMergeChatStorage），不会被旧的回填天数盖回去。 */
+function spkChatDays(cid){
+ const days=new Set(),today=spkDayKey();
+ ['l_chat_log_','l_imsg_log_','l_moru_','l_cx_'].forEach(pre=>{
+  const a=J(pre+cid,[]);
+  if(!Array.isArray(a))return;
+  a.forEach(x=>{
+   if(!x||typeof x!=='object'||!x.m||x.k==='sys'||!x.ts)return;
+   const k=spkDayKey(new Date(x.ts));
+   if(k>=SPK_EPOCH&&k<=today)days.add(k);
+  });
+ });
+ return days;
+}
+function spkMigrateReset(){
+ if(store.reset20261224)return;
+ const ids=new Set(Object.keys(store.by||{}));
+ try{loadCharacters().forEach(c=>ids.add(c.id))}catch(e){}
+ ids.forEach(cid=>{
+  const s=spkSt(cid),days=spkChatDays(cid);
+  let last='',n=0;
+  if(days.size){
+   last=[...days].sort().pop();
+   let cur=last;
+   while(days.has(cur)){n++;const d=new Date(cur+'T12:00:00');d.setDate(d.getDate()-1);cur=spkDayKey(d);if(cur<SPK_EPOCH)break}
+  }
+  s.days=n;s.last=n?last:'';
+  s.couple=0;s.coupleAt='';s.invitePend=0;s.miles={};s.milePend=[];
+  s.out=0;s.saved=0;s.recover=0;s.recoverLast='';s.outPend=0;
+ });
+ store.reset20261224=Date.now();
+ spkSave(); /* markDirty：重置立刻进同步队列，时间戳新于旧云端，上传优先 */
+}
+spkMigrateReset();
 /* 状态归一：漏满 3 天熄灭、恢复中漏一天重新连、待弹邀请/里程碑补齐。回传是否有变更 */
 function spkNorm(cid){
  const s=spkSt(cid),today=spkDayKey();let changed=false;
@@ -25747,8 +25787,8 @@ function spkTouch(cid){
    toast('火花重新点亮了，恢复到 '+s.days+' 天');
   }else toast('火花恢复中 '+s.recover+'/3，明天再聊一句');
  }else{
-  const gap=s.last?spkDiff(s.last,today):999;
-  if(!s.last||gap>=4){s.days=1}
+  const gap=(s.last&&s.last>=SPK_EPOCH)?spkDiff(s.last,today):999;
+  if(!s.last||s.last<SPK_EPOCH||gap>=4){s.days=1}
   else s.days=(s.days||0)+1;
   s.last=today;
   if(s.days===52&&!s.couple)toast('火花满 52 天了，回主页看看');
@@ -26118,7 +26158,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261224-59*/
+/*SY_MAIN_END_20261224-60*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26189,7 +26229,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-59',SY_SW_VER=155;
+var SY_VERSION='20261224-60',SY_SW_VER=156;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -30570,6 +30610,9 @@ function syMergeChatStorage(oldSt,newSt){
      if(Array.isArray(chatsA[ck])&&chatsA[ck].length)chatsB[ck]=syMergeMsgs(chatsA[ck],chatsB[ck]||[]);
     });
     out[k]=JSON.stringify(ob);
+   }else if(k==='l_spark_v1'){
+    var spOld=JSON.parse(oldSt[k]||'null'),spNew=JSON.parse(out[k]||'null');
+    if(spOld&&spOld.reset20261224&&!(spNew&&spNew.reset20261224))out[k]=oldSt[k];
    }else if(k==='l_groups_v1'){
     var ga=JSON.parse(oldSt[k]||'[]'),gb=JSON.parse(out[k]||'[]');
     if(Array.isArray(ga)&&Array.isArray(gb)){
@@ -31239,7 +31282,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-59';
+ var WEB_VER='20261224-60';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
