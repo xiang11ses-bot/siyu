@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-9">
+<meta name="sy-version" content="20261224-10">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6249,6 +6249,7 @@ const FREE_KEY='l_free_layout_v1';
 let __deskRows=7;
 function deskRows(){return __deskRows}
 function measureDeskRows(){
+ if(typeof editing!=='undefined'&&editing)return __deskRows;
  try{
   const hs=$('homeScreen'),dock=hs&&hs.querySelector('.dock'),dots=$('dots'),top=hs&&hs.querySelector('.home-top');
   if(hs&&dock&&hs.clientHeight>300){
@@ -24349,7 +24350,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-9*/
+/*SY_MAIN_END_20261224-10*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24420,7 +24421,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-9',SY_SW_VER=105;
+var SY_VERSION='20261224-10',SY_SW_VER=106;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -29227,7 +29228,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 /* 20261221-13 桌面固定空間：每頁列數固定、不縱向捲動，放不下自動到下一頁 */
 .home-screen.desk-full .pager{flex:1;height:auto;min-height:0}
 .pager .page{min-height:0;overflow:hidden}
-.pager .page .app-grid.free{overflow:hidden;touch-action:pan-x;grid-template-rows:repeat(var(--desk-rows,6),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);padding:10px 0 12px} /* 20261224-8 小组件照自用站：行高80px */ .pager .page .app-grid.free{grid-auto-rows:80px;padding:10px 0 18px}
+.pager .page .app-grid.free{overflow:hidden;touch-action:pan-x;grid-template-rows:repeat(var(--desk-rows,7),80px);grid-auto-rows:80px;padding:10px 0 18px} /* 小组件照自用站行高80px，拖动落位不拉伸 */
 .standee-switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border:1.5px solid #d9dce6;border-radius:16px;background:linear-gradient(135deg,#fff,#f4f5fa);cursor:pointer;margin:6px 0 12px}
 .standee-switch strong{display:block;font-size:16px;color:#2c2e38}
 .standee-switch small{display:block;margin-top:4px;font-size:12px;line-height:1.5;color:#777b8a}
