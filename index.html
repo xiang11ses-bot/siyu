@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-61">
+<meta name="sy-version" content="20261224-62">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5065,7 +5065,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div id="wgtMoreBox"></div>
 </div>
 <div class="set-sec hidden" id="sec-spark"><div id="sparkSetBox"></div></div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-61｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261224-62｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开网站、切回前台时会自动检查，有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -6835,7 +6835,13 @@ function updateDeskPageInfo(){
  const del=$('delDeskPage');if(del)del.disabled=n<=3;
  const del2=$('delPageBtn');if(del2)del2.disabled=n<=3;
 }
-const freeSize=k=>k==='hb'||['wg:couple','wg:quote','wg:lovely','wg:loadscript','wg:heartavs','wg:cinema','wg:moru','wg:threads'].includes(k)?[4,2]:k.startsWith('wg:')?[2,2]:k.startsWith('home:')?[2,1]:[1,1];
+/* 20261224-62 小组件同款可重复添加：实例键 wg:<类型>#<id> / hb#<id>，第一个仍用原键 wg:<类型> / hb，
+   设置存在原 l_wgt[<类型>#<id>] / l_hb.__inst[<id>]，跟原数据一起云同步，互不串台。 */
+function wgBaseK(k){return String(k||'').split('#')[0]}
+function wgIsHbK(k){return k==='hb'||String(k||'').startsWith('hb#')}
+function wgLayoutBase(k){return wgIsHbK(k)?'hb':wgBaseK(k)}
+function wgNewInstId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+const freeSize=k=>{const b=wgLayoutBase(k);return b==='hb'||['wg:couple','wg:quote','wg:lovely','wg:loadscript','wg:heartavs','wg:cinema','wg:moru','wg:threads'].includes(b)?[4,2]:b.startsWith('wg:')?[2,2]:b.startsWith('home:')?[2,1]:[1,1]};
 const WG_REMOVED=[]; /* 私屿保留塔罗/字卡/心情小组件 */
 function freeDefault(){
  const pages=[[],[],[]];const legacy=loadLayout();
@@ -6886,11 +6892,11 @@ function migrateAppsToPage2(){
  const sortIt=a=>[...a].sort((x,y)=>x.y-y.y||x.x-y.x);
  const p1=__free.pages[0]||[];
  const home=p1.filter(it=>it.k.startsWith('home:'));
- const p1wg=sortIt(p1.filter(it=>it.k==='hb'||it.k.startsWith('wg:')));
+ const p1wg=sortIt(p1.filter(it=>wgIsHbK(it.k)||it.k.startsWith('wg:')));
  const apps=[];const wgs=[];
  __free.pages.forEach((items,pg)=>{sortIt(items).forEach(it=>{
   if(it.k.startsWith('app:'))apps.push({it,pg});
-  else if(pg>0&&(it.k==='hb'||it.k.startsWith('wg:')))wgs.push(it);
+  else if(pg>0&&(wgIsHbK(it.k)||it.k.startsWith('wg:')))wgs.push(it);
  })});
  const pages=[[],[],[]];
  home.forEach(it=>pages[0].push(it));
@@ -6984,7 +6990,7 @@ function normalizeOverflow(){
  while(__free.pages.length<3)__free.pages.push([]);
 }
 function syncAllWidgetCfg(){
- __free.pages.forEach((items,pg)=>items.forEach(it=>{if(it.k==='hb'||it.k.startsWith('wg:'))freeCfgFromDrag(it.k,pg)}));
+ __free.pages.forEach((items,pg)=>items.forEach(it=>{if(wgIsHbK(it.k)||it.k.startsWith('wg:'))freeCfgFromDrag(it.k,pg)}));
 }
 function addDeskPage(){
  freeLoad();__free.pages.push([]);freePersist();renderPager();goPage(__free.pages.length-1);
@@ -7018,7 +7024,7 @@ function freeInsert(pg,it){
   const s=freeSpot(p,it,null);
   if(s){
    it.x=s.x;it.y=s.y;__free.pages[p].push(it);
-   if(p!==start&&(it.k==='hb'||it.k.startsWith('wg:'))){try{freeCfgFromDrag(it.k,p)}catch(e){}}
+   if(p!==start&&(wgIsHbK(it.k)||it.k.startsWith('wg:'))){try{freeCfgFromDrag(it.k,p)}catch(e){}}
    return p;
   }
  }
@@ -7051,8 +7057,8 @@ function freeSyncWidget(k,page){ // settings chose a page or 0=off
 }
 function freeCfgFromDrag(k,pg){
  try{
-  if(k==='hb'){const c=hbCfg();c.page=pg+1;c.on=true;S('l_hb',c)}
-  else if(k.startsWith('wg:')){const key=k.slice(3),c=wgCfg();c[key].page=pg+1;c[key].on=true;S('l_wgt',c)}
+  if(wgIsHbK(k)){const ik=k==='hb'?'__hb':'__hb#'+k.slice(3);if(typeof hbSaveFor==='function')hbSaveFor(ik,{page:pg+1},true)}
+  else if(k.startsWith('wg:')){const key=k.slice(3),c=wgCfg();if(!c[key])c[key]=wgCfgFor(key);c[key].page=pg+1;c[key].on=true;S('l_wgt',c)}
  }catch(e){}
 }
 function standeeOn(){return freeLoad().standee!==0}
@@ -7061,7 +7067,7 @@ function removeWidgetFromDesk(k){
  freeLoad();
  __free.pages.forEach((items,pg)=>{__free.pages[pg]=items.filter(it=>it.k!==k)});
  try{
-  if(k==='hb'){const c=hbCfg();c.page=0;c.on=false;S('l_hb',c)}
+  if(wgIsHbK(k)){const ik=k==='hb'?'__hb':'__hb#'+k.slice(3);if(typeof hbSaveFor==='function')hbSaveFor(ik,{page:0},true)}
   else if(k.startsWith('wg:')){const key=k.slice(3),c=wgCfg();if(c[key]){c[key].page=0;c[key].on=false;S('l_wgt',c)}}
  }catch(e){}
  freePersist();renderPager();
@@ -7071,7 +7077,7 @@ function removeWidgetFromDesk(k){
 function addWidgetDelButtons(){
  pager.querySelectorAll('.free-item[data-free]').forEach(slot=>{
   const k=slot.dataset.free;
-  if(!(k==='hb'||k.startsWith('wg:')))return;
+  if(!(wgIsHbK(k)||k.startsWith('wg:')))return;
   if(slot.querySelector(':scope>.wg-del'))return;
   const b=document.createElement('button');
   b.className='wg-del';b.type='button';b.textContent='✕';b.setAttribute('aria-label','删除小组件');
@@ -7111,14 +7117,14 @@ sorted.forEach(it=>{
   b.append(g,APPS[id].n);
   if(free){b.style.gridColumn=(it.x+1)+' / span 1';b.style.gridRow=(it.y+1)+' / span 1'}
   grid.append(b);
- }else if(free||it.k==='hb'||it.k.startsWith('wg:')){
+ }else if(free||wgIsHbK(it.k)||it.k.startsWith('wg:')){
   const w=document.createElement('div');w.className='free-item';w.dataset.free=it.k;
   if(free){w.style.gridColumn=(it.x+1)+' / span '+it.w;w.style.gridRow=(it.y+1)+' / span '+it.h}
   else{w.style.gridColumn='span '+it.w;w.style.gridRow='span '+it.h}
   grid.append(w);
  }
 });
-if(free&&pg>0&&items.reduce((m,it)=>Math.max(m,it.y+it.h),0)<deskRows()&&!items.some(it=>it.k==='hb'||it.k.startsWith('wg:'))){
+if(free&&pg>0&&items.reduce((m,it)=>Math.max(m,it.y+it.h),0)<deskRows()&&!items.some(it=>wgIsHbK(it.k)||it.k.startsWith('wg:'))){
  const e=document.createElement('div');e.className='wg-empty free-item';e.dataset.free='empty:'+pg;
  e.textContent='还没有小组件 ♡\n点这里去挑几个放上来';
  e.style.gridColumn='1 / span 4';
@@ -7216,7 +7222,8 @@ toast('已确认位置');
 
 function resetLayout(){
 const st=freeLoad().standee;LSX.removeItem('l_layout');LSX.removeItem(FREE_KEY);
-try{const c=wgCfg();c.anniv.page=3;c.couple.page=3;c.polaroid.page=3;c.datewg.page=3;c.quote.page=3;c.tarot.page=3;c.card.page=3;c.mood.page=3;c.clock.page=2;c.cal.page=2;c.pola.page=2;c.todo.page=2;S('l_wgt',c)}catch(e){}
+try{const c=wgCfg();c.anniv.page=3;c.couple.page=3;c.polaroid.page=3;c.datewg.page=3;c.quote.page=3;c.tarot.page=3;c.card.page=3;c.mood.page=3;c.clock.page=2;c.cal.page=2;c.pola.page=2;c.todo.page=2;Object.keys(c).forEach(key=>{if(key.includes('#')){c[key].page=0;c[key].on=false}});S('l_wgt',c)}catch(e){}
+try{const hb=hbCfg();Object.values(hb.__inst||{}).forEach(v=>{v.page=0;v.on=false});S('l_hb',hb)}catch(e){}
 __free=null;freeLoad();__free.standee=st;freePersist();
 renderPager();
 goPage(0,false);
@@ -20949,12 +20956,36 @@ window.__s=10813;const HB_D='M0 20H58L64 16L70 20H100L106 5L113 34L120 12L125 20
 window.__s=10814;const HB_COLORS=['#c4373f','#e0566b','#a8384f','#e8806a','#7c6bd6'];
 window.__s=10815;const HB_TOTAL=320;
 function hbToday(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+const HB_DEF={on:false,page:0,left:'',right:'',text:'慢慢来，我们有很长的以后',label:'相恋',start:'',color:HB_COLORS[0]};
 function hbCfg(){
-const c=Object.assign({on:false,page:0,left:'',right:'',text:'慢慢来，我们有很长的以后',label:'相恋',start:'',color:HB_COLORS[0]},J('l_hb',{})||{});
+const c=Object.assign({},HB_DEF,J('l_hb',{})||{});
+if(!c.__inst||typeof c.__inst!=='object')c.__inst={};
 if(!c.start)c.start=hbToday();
 c.page=(Number.isInteger(c.page)&&c.page>=0)?c.page:(c.on?2:0);
 c.on=c.page>0;
 return c;
+}
+function hbCfgFor(ik){
+if(!ik||ik==='__hb')return hbCfg();
+const id=String(ik).split('#')[1]||'';
+const c=Object.assign({},HB_DEF,(hbCfg().__inst||{})[id]||{});
+delete c.__inst;
+if(!c.start)c.start=hbToday();
+c.page=(Number.isInteger(c.page)&&c.page>=0)?c.page:0;
+c.on=c.page>0;
+return c;
+}
+function hbInstKeys(){return ['__hb',...Object.keys(hbCfg().__inst||{}).map(id=>'__hb#'+id)]}
+function hbLayoutK(ik){return(!ik||ik==='__hb')?'hb':'hb#'+String(ik).split('#')[1]}
+function hbSaveFor(ik,p,quiet,skipSet){
+if(p.page!==undefined)p.on=p.page>0;
+const all=hbCfg();
+if(!ik||ik==='__hb'){Object.assign(all,p);S('l_hb',all)}
+else{const id=String(ik).split('#')[1]||'';const cur=hbCfgFor(ik);Object.assign(cur,p);all.__inst[id]=cur;S('l_hb',all)}
+if(quiet)return;
+if(p.page!==undefined){freeSyncWidget(hbLayoutK(ik),p.page);renderPager();if(!skipSet&&curSec==='widgets')renderWidgetSet();return}
+renderHbWidget();
+if(!skipSet&&curSec==='widgets')renderWidgetSet();
 }
 function hbDays(c){
 const a=new Date(c.start+'T00:00:00'),b=new Date();b.setHours(0,0,0,0);
@@ -20978,31 +21009,34 @@ const t=Math.floor(Date.now()/1000)%HB_TOTAL;
 els.forEach(e=>{const t1=e.querySelector('.hb-t1');if(t1&&t1.textContent!==hbMmss(t))t1.textContent=hbMmss(t);const i=e.querySelector('.hb-bar i');if(i)i.style.width=(t/HB_TOTAL*100).toFixed(1)+'%'});
 }
 function renderHbWidget(){
-const box=$('hbWidget');if(!box)return;
-const c=hbCfg();
 freeLoad();
-if(c.on){const f=freeFind('hb');if(!f){freeInsert(c.page-1,{k:'hb',x:0,y:99,w:4,h:2});freePersist();renderPager();return}}
-const slot=c.on?pager.querySelector('[data-free="hb"]'):null;
-if(slot){if(box.parentNode!==slot)slot.replaceChildren(box)}
-else if(box.parentNode&&box.parentNode.classList.contains('free-item')){const host=$('widgetPage');if(host)host.append(box)}
-box.classList.toggle('hidden',!c.on);
-box.replaceChildren();
-if(c.on){box.append(hbBuild(c));hbTick();if(typeof wgCustomBadge==='function'){const bd=wgCustomBadge('hb',c);if(bd){box.style.position='relative';box.append(bd)}}}
+let need=false;
+hbInstKeys().forEach(ik=>{const c=hbCfgFor(ik),lk=hbLayoutK(ik);if(c.on&&!freeFind(lk)){freeInsert(c.page-1,{k:lk,x:0,y:99,w:4,h:2});need=true}});
+if(need){freePersist();renderPager();return}
+const box=$('hbWidget');
+__free.pages.forEach((items,pg)=>items.forEach(it=>{
+if(!wgIsHbK(it.k))return;
+const ik=it.k==='hb'?'__hb':'__hb#'+it.k.slice(3);
+let c=hbCfgFor(ik);
+if(!c.page){c.page=pg+1;c.on=true;hbSaveFor(ik,{page:pg+1},true)}
+const slot=pager.querySelector('[data-free="'+it.k+'"]');if(!slot)return;
+let el;
+if(ik==='__hb'&&box){el=box;el.classList.remove('hidden')}
+else{el=mel('div','hb-card');el.onclick=()=>{if(typeof editing!=='undefined'&&editing)return;wgDetailKey=ik;openSettings('widgets')}}
+el.replaceChildren(hbBuild(c));
+if(typeof wgCustomBadge==='function'){const bd=wgCustomBadge('hb',c);if(bd){el.style.position='relative';el.append(bd)}}
+slot.replaceChildren(el);
+}));
+if(box&&!hbCfg().on){box.classList.add('hidden');box.replaceChildren();if(box.parentNode&&box.parentNode.classList.contains('free-item')){const host=$('widgetPage');if(host)host.append(box)}}
+hbTick();
 if(typeof renderWgt==='function')renderWgt();
 if(typeof addWidgetDelButtons==='function')addWidgetDelButtons();
 }
-try{$('hbWidget').addEventListener('click',()=>{if(typeof editing!=='undefined'&&editing)return;openSettings('widgets')});
+try{$('hbWidget').addEventListener('click',()=>{if(typeof editing!=='undefined'&&editing)return;wgDetailKey='__hb';openSettings('widgets')});
 }catch(__e){__rep(__e,10851)}
 try{setInterval(()=>{if(document.hidden)return;if(activeScreen==='homeScreen'||activeScreen==='settingsScreen')hbTick()},1000);
 }catch(__e){__rep(__e,10852)}
-function hbSave(p){
-if(p.page!==undefined)p.on=p.page>0;
-const c=Object.assign(hbCfg(),p);
-S('l_hb',c);
-if(p.page!==undefined){freeSyncWidget('hb',p.page);renderPager();if(curSec==='widgets')renderWidgetSet();return}
-renderHbWidget();
-if(curSec==='widgets')renderWidgetSet();
-}
+function hbSave(p){hbSaveFor('__hb',p)}
 function renderWidgetSet(){
 if(typeof renderWgtSet==='function')renderWgtSet();
 }
@@ -21057,17 +21091,41 @@ window.__s=10889;const WG_NAMES={clock:'时钟 · 深色奶茶',dday:'D-Day 倒�
 window.__s=10890;const wgPad=n=>String(n).padStart(2,'0');
 function wgCfg(){
 const c=J('l_wgt',{})||{},o={};
-Object.keys(WG_DEF).forEach(k=>{o[k]=JSON.parse(JSON.stringify(Object.assign({},WG_DEF[k],c[k]||{})));
-const rawW=(c[k]||{});
-/* 上一版 staging 默认开的新小组件不算用户选择：塔罗回第三页，其余先不放 */
-if(['cinema','moru','threads'].includes(k)&&rawW.page===undefined&&rawW.on===true)o[k].page=0;
-else if(k==='tarot'&&rawW.page===undefined&&rawW.on===true)o[k].page=3;
-else o[k].page=(Number.isInteger(rawW.page)&&rawW.page>=0)?rawW.page:(rawW.on!==undefined?(rawW.on?2:0):(WG_DEF[k].page||0));
-o[k].on=o[k].page>0;});
-if(!Array.isArray(o.todo.items)||o.todo.items.length!==3)o.todo.items=JSON.parse(JSON.stringify(WG_DEF.todo.items));
+const norm=(k,raw)=>{
+const base=wgBaseK(k),isInst=k.includes('#');
+const v=JSON.parse(JSON.stringify(Object.assign({},WG_DEF[base],raw||{})));
+const rawW=raw||{};
+if(!isInst&&['cinema','moru','threads'].includes(k)&&rawW.page===undefined&&rawW.on===true)v.page=0;
+else if(!isInst&&k==='tarot'&&rawW.page===undefined&&rawW.on===true)v.page=3;
+else if(isInst)v.page=(Number.isInteger(rawW.page)&&rawW.page>=0)?rawW.page:0;
+else v.page=(Number.isInteger(rawW.page)&&rawW.page>=0)?rawW.page:(rawW.on!==undefined?(rawW.on?2:0):(WG_DEF[k].page||0));
+v.on=v.page>0;
+if(base==='todo'&&(!Array.isArray(v.items)||v.items.length!==3))v.items=JSON.parse(JSON.stringify(WG_DEF.todo.items));
+return v;
+};
+Object.keys(WG_DEF).forEach(k=>{o[k]=norm(k,c[k])});
+Object.keys(c).forEach(k=>{if(k.includes('#')&&WG_DEF[wgBaseK(k)])o[k]=norm(k,c[k])});
 return o;
 }
-function wgSave(k,p,full){if(p.page!==undefined)p.on=p.page>0;const c=wgCfg();Object.assign(c[k],p);S('l_wgt',c);if(p.page!==undefined){if(p.page>0&&typeof freeSyncWidget==='function')freeSyncWidget('wg:'+k,p.page);else if(p.page===0&&typeof removeWidgetFromDesk==='function'&&typeof freeFind==='function'&&freeFind('wg:'+k)){__free.pages.forEach((items,pg)=>{__free.pages[pg]=items.filter(it=>it.k!=='wg:'+k)});freePersist()}if(typeof renderPager==='function')renderPager();else renderWgt()}else renderWgt();if(full&&curSec==='widgets')renderWgtSet()}
+function wgCfgFor(ik){
+const c=wgCfg();if(c[ik])return c[ik];
+const v=JSON.parse(JSON.stringify(WG_DEF[wgBaseK(ik)]||{}));
+v.page=0;v.on=false;
+if(wgBaseK(ik)==='todo'&&(!Array.isArray(v.items)||v.items.length!==3))v.items=JSON.parse(JSON.stringify(WG_DEF.todo.items));
+return v;
+}
+function wgInstKeys(base){const c=wgCfg();return Object.keys(c).filter(k=>wgBaseK(k)===base)}
+function wgCountOn(base){
+if(base==='__hb')return hbInstKeys().filter(ik=>hbCfgFor(ik).page>0).length;
+const c=wgCfg();return Object.keys(c).filter(k=>wgBaseK(k)===base&&c[k].page>0).length;
+}
+function wgDeleteInstCfg(k){
+try{
+if(String(k).startsWith('__hb#')){const all=hbCfg();delete all.__inst[String(k).split('#')[1]];S('l_hb',all)}
+else if(String(k).includes('#')){const c=wgCfg();delete c[k];S('l_wgt',c)}
+}catch(e){}
+}
+function wgSave(k,p,full){if(p.page!==undefined)p.on=p.page>0;const c=wgCfg();if(!c[k])c[k]=wgCfgFor(k);Object.assign(c[k],p);S('l_wgt',c);if(p.page!==undefined){if(p.page>0&&typeof freeSyncWidget==='function')freeSyncWidget('wg:'+k,p.page);else if(p.page===0&&typeof freeFind==='function'&&freeFind('wg:'+k)){__free.pages.forEach((items,pg)=>{__free.pages[pg]=items.filter(it=>it.k!=='wg:'+k)});freePersist()}if(typeof renderPager==='function')renderPager();else renderWgt()}else renderWgt();if(full&&curSec==='widgets')renderWgtSet()}
 function wgDay(c){
 if(!c.date)return null;
 const a=new Date(c.date+'T00:00:00'),b=new Date();b.setHours(0,0,0,0);
@@ -21079,7 +21137,7 @@ const n=new Date();
 const _t=wgPad(n.getHours())+':'+wgPad(n.getMinutes()),_d=n.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'});if(r.dataset.ck===_t+'|'+_d)return;r.dataset.ck=_t+'|'+_d;r.querySelector('.t').textContent=_t;r.querySelector('.d').textContent=_d;
 }
 
-function wgChar(){try{return petChar()}catch(e){return firstChar()}}
+function wgChar(c){try{if(c&&c.cid&&typeof charById==='function'&&charById(c.cid))return charById(c.cid)}catch(e){}try{return petChar()}catch(e){return firstChar()}}
 function wgTodayKey(){const d=new Date();return d.getFullYear()+'-'+wgPad(d.getMonth()+1)+'-'+wgPad(d.getDate())}
 const WG2_MAJOR=['愚者','魔术师','女祭司','皇后','皇帝','教皇','恋人','战车','力量','隐者','命运之轮','正义','倒吊人','死神','节制','恶魔','高塔','星星','月亮','太阳','审判','世界'];
 function wg2TarotName(id){
@@ -21093,8 +21151,8 @@ return (suits[Number(su[1])]||'')+(ranks[Number(su[2])]||'');
 }
 return '塔罗牌';
 }
-function wg2CardText(){
-const ch=wgChar();
+function wg2CardText(c){
+const ch=wgChar(c);
 try{const t=randomCard(ch?ch.id:null);if(t&&String(t).trim())return String(t)}catch(e){}
 return '';
 }
@@ -21110,8 +21168,8 @@ const a=new Date(c.date+'T00:00:00'),b=new Date();b.setHours(0,0,0,0);
 const n=Math.round((a-b)/864e5);if(isNaN(n))return '还有 ? 天';
 return n>0?'还有 '+n+' 天':n===0?'就是今天':'已过 '+(-n)+' 天';
 }
-function wgAppBuild(k,d){
-const ch=wgChar(),cid=ch?ch.id:null,nm=ch?ch.name:'梦角';
+function wgAppBuild(k,d,c){
+const ch=wgChar(c),cid=ch?ch.id:null,nm=ch?ch.name:'梦角';
 const head=(t)=>d.append(mel('div','wg-t',t));
 const main=(t)=>d.append(mel('div','wg-main',t));
 const sub=(t)=>d.append(mel('div','wg-sub',t));
@@ -21153,9 +21211,10 @@ if(act==='play'){const a=$('audio')||document.querySelector('audio');if(a&&a.src
 else if(act==='prev'&&typeof playTrack==='function')playTrack(Math.max(0,(trackIndex||0)-1));
 else if(act==='next'&&typeof playTrack==='function')playTrack(Math.min((musicTracks||[]).length-1,(trackIndex||0)+1));
 }catch(err){}setTimeout(renderWgt,400)}}
-function wgBuild(k,c){
-const d=mel('div','wg wg-'+k);d.dataset.wg=k;
-d.onclick=()=>{if(typeof editing!=='undefined'&&editing)return;openSettings('widgets')};
+function wgBuild(k,c,ik){
+ik=ik||k;
+const d=mel('div','wg wg-'+k);d.dataset.wg=k;d.dataset.wgInst=ik;
+d.onclick=()=>{if(typeof editing!=='undefined'&&editing)return;wgDetailKey=ik;openSettings('widgets')};
 if(k==='spark'){if(window.__sparkWgBuild)window.__sparkWgBuild(d,c);
 }else if(k==='clock'){
 d.append(mel('div','t wg-serif'),mel('div','d'),mel('div','s wg-serif',c.sub||' '));wgClockFill(d);
@@ -21175,7 +21234,7 @@ const ph=mel('div','ph',c.img?'':'♡');
 if(c.img)ph.style.backgroundImage='url("'+c.img+'")';
 d.append(ph,mel('div','cp wg-serif',c.cap||' '));
 }else if(k==='tarot'){
-const ch=wgChar(),cid=ch?ch.id:null;
+const ch=wgChar(c),cid=ch?ch.id:null;
 const daily=cid?J('l_tarot_daily_'+cid,null):null;
 d.append(mel('div','moon','☾'));
 if(daily&&daily.date===wgTodayKey()&&daily.cardId){
@@ -21185,11 +21244,11 @@ d.append(mel('div','nm','每日一抽'),mel('div','ori','今 天 还 没 抽'),m
 }
 d.onclick=()=>{if(typeof editing!=='undefined'&&editing)return;if(cid)TR_CHAR=cid;setScreen('tarotScreen')};
 }else if(k==='card'){
-const q=mel('div','q',wg2CardText());
+const q=mel('div','q',wg2CardText(c));
 d.append(mel('small','','♡ 他说'),q,mel('div','hint','点一下换一句'));
-d.onclick=e=>{e.stopPropagation();if(typeof editing!=='undefined'&&editing)return;q.textContent=wg2CardText()};
+d.onclick=e=>{e.stopPropagation();if(typeof editing!=='undefined'&&editing)return;q.textContent=wg2CardText(c)};
 }else if(k==='mood'){
-const ch=wgChar(),mkey='wg2-mood_'+(ch?ch.id:'none');
+const ch=wgChar(c),mkey='wg2-mood_'+(ch?ch.id:'none')+(ik!==k?'#'+ik.split('#')[1]:'');
 const saved=J(mkey,null);
 const cur=saved&&saved.date===wgTodayKey()?saved.mood:'';
 d.append(mel('div','ti','今天的心情'));
@@ -21206,14 +21265,14 @@ wg2WorldFill(d);
 }else if(k==='count'){
 d.append(mel('span','leaf','❧'),mel('small','',c.title||'倒数日'),mel('div','n wg-serif',wg2CountText(c)),mel('div','dt',c.date?c.date.replace(/-/g,'.'):'点这里设置日期'));
 }else if(k==='cinema'||k==='moru'||k==='threads'){
-wgAppBuild(k,d);
+wgAppBuild(k,d,c);
 }else if(k==='anniv'){
 const c2=c.date?Object.assign({},hbCfg(),{start:c.date}):hbCfg();
 d.append(mel('div','hrt2','" ♡ "'),mel('div','big',hbDays(c2)),mel('div','days','days'),mel('div','cap wg-serif',c.title||' '));
 }else if(k==='couple'){
 const avs=mel('div','avs');
-const i1=mel('img');i1.alt='';setImg(i1,c.imgMe||meAv());wgPhotoTap(i1,'couple','imgMe',360);
-const i2=mel('img');i2.alt='';setImg(i2,c.imgPet||cAvatar(wgChar()));wgPhotoTap(i2,'couple','imgPet',360);
+const i1=mel('img');i1.alt='';setImg(i1,c.imgMe||meAv());wgPhotoTap(i1,ik,'imgMe',360);
+const i2=mel('img');i2.alt='';setImg(i2,c.imgPet||cAvatar(wgChar(c)));wgPhotoTap(i2,ik,'imgPet',360);
 avs.append(i1,i2);
 const love=mel('div','love');love.append(mel('span','',c.text||'We fall in love'),mel('b','',hbDays(hbCfg())+' 天'));
 const mini=mel('div','mini');
@@ -21233,10 +21292,10 @@ d.onclick=()=>{if(typeof editing!=='undefined'&&editing)return;setScreen('musicS
 const ph=mel('div','ph',c.img?'':'♡');
 if(c.img)ph.style.backgroundImage='url("'+c.img+'")';
 d.append(ph,mel('div','cp wg-serif',c.cap||' '));
-wgPhotoTap(ph,'polaroid','img',420);
+wgPhotoTap(ph,ik,'img',420);
 }else if(k==='datewg'){
 const n=new Date();
-const av=mel('img','av');av.alt='';setImg(av,c.img||cAvatar(wgChar()));wgPhotoTap(av,'datewg','img',360);
+const av=mel('img','av');av.alt='';setImg(av,c.img||cAvatar(wgChar(c)));wgPhotoTap(av,ik,'img',360);
 d.append(av,mel('div','dow',n.toLocaleDateString('en-US',{weekday:'short'})+'.'),mel('div','md',(n.getMonth()+1)+'月'+n.getDate()+'日'),mel('div','sub wg-serif',c.sub||' '));
 }else if(k==='quote'){
 const book=mel('div','book');
@@ -21244,15 +21303,15 @@ const pl=mel('div','pg pg-l');
 const bimg=c.img||((wgCfg().polaroid||{}).img||'');
 const bph=mel('div','bph',bimg?'':'♡');
 if(bimg)bph.style.backgroundImage='url("'+bimg+'")';
-bph.onclick=e=>{e.stopPropagation();if(typeof editing!=='undefined'&&editing)return;pickSquare(420,v=>wgSave('quote',{img:v},true))};
+bph.onclick=e=>{e.stopPropagation();if(typeof editing!=='undefined'&&editing)return;pickSquare(420,v=>wgSave(ik,{img:v},true))};
 pl.append(bph,mel('div','plog','☆Plog ♥ ⁺'),mel('div','bsub',c.sub||' '));
 const pc=mel('div','pg pg-c');pc.append(mel('div','qt',c.text||' '));
 const pr=mel('div','pg pg-r');
 const bavs=mel('div','bavs');
-const ba1=mel('img');ba1.alt='';setImg(ba1,c.imgPet||cAvatar(wgChar()));wgPhotoTap(ba1,'quote','imgPet',360);
-const ba2=mel('img');ba2.alt='';setImg(ba2,c.imgMe||meAv());wgPhotoTap(ba2,'quote','imgMe',360);
+const ba1=mel('img');ba1.alt='';setImg(ba1,c.imgPet||cAvatar(wgChar(c)));wgPhotoTap(ba1,ik,'imgPet',360);
+const ba2=mel('img');ba2.alt='';setImg(ba2,c.imgMe||meAv());wgPhotoTap(ba2,ik,'imgMe',360);
 bavs.append(mel('span','wing','🪽'),ba1,ba2,mel('span','wing','🪽'));
-const chibi=mel('img','bchibi');chibi.alt='';setImg(chibi,c.imgChibi||cAvatar(wgChar()));wgPhotoTap(chibi,'quote','imgChibi',360);
+const chibi=mel('img','bchibi');chibi.alt='';setImg(chibi,c.imgChibi||cAvatar(wgChar(c)));wgPhotoTap(chibi,ik,'imgChibi',360);
 pr.append(bavs,mel('div','brt',c.right||' '),chibi);
 const r1=mel('div','rings');r1.style.left='31%';for(let i=0;i<4;i++)r1.append(mel('i'));
 const r2=mel('div','rings');r2.style.left='62%';for(let i=0;i<4;i++)r2.append(mel('i'));
@@ -21261,7 +21320,7 @@ d.append(book);
 
 }else if(k==='lovely'){
 const ph=mel('div','lph',c.img?'':'♡');if(c.img)ph.style.backgroundImage='url("'+c.img+'")';
-ph.onclick=e=>{e.stopPropagation();if(typeof editing!=='undefined'&&editing)return;pickSquare(420,v=>wgSave('lovely',{img:v},true))};
+ph.onclick=e=>{e.stopPropagation();if(typeof editing!=='undefined'&&editing)return;pickSquare(420,v=>wgSave(ik,{img:v},true))};
 const rt=mel('div','lrt');
 rt.append(mel('div','lt wg-serif','♡lovely .˚₊·'),mel('div','bunny','🐰'));
 const pill=mel('div','lpill');pill.append(mel('span','bico','▭'),mel('b','batt-num',(c.batt||'95')+'%'),mel('i','','⊘'),mel('i','','ᛒ'),mel('i','','☀'));
@@ -21270,15 +21329,15 @@ row2.append(mel('span','lheart','♥'),stor);
 rt.append(pill,row2);d.append(ph,rt);
 try{if(navigator.getBattery)navigator.getBattery().then(bt=>{const u=()=>{const el=d.querySelector('.batt-num');if(el)el.textContent=Math.round(bt.level*100)+'%'};u();bt.onlevelchange=u}).catch(()=>{})}catch(e){}
 }else if(k==='gentle'){
-const av=mel('img','gav');av.alt='';setImg(av,c.img||cAvatar(wgChar()));wgPhotoTap(av,'gentle','img',360);
+const av=mel('img','gav');av.alt='';setImg(av,c.img||cAvatar(wgChar(c)));wgPhotoTap(av,ik,'img',360);
 const mid=mel('div','gmid');mid.append(mel('span','gwing l','🪽'),av,mel('span','gwing r','🪽'));
 d.append(mel('div','halo'),mid,mel('div','gtx wg-serif','˚₊· '+(c.text||'Gentle Wind')+' ·₊˚'));
 }else if(k==='loadscript'){
 const top=mel('div','lst');
-const lf=mel('div','lsl');lf.append(mel('div','lsname wg-serif',c.name||cName(wgChar())),mel('div','lsstar','☆ 🐶 💍 ☆'));
+const lf=mel('div','lsl');lf.append(mel('div','lsname wg-serif',c.name||cName(wgChar(c))),mel('div','lsstar','☆ 🐶 💍 ☆'));
 const pols=mel('div','lspols');
 [['img','p1'],['img2','p2']].forEach(([f,cl])=>{const pp=mel('div','lspol '+cl,c[f]?'':'♡');if(c[f])pp.style.backgroundImage='url("'+c[f]+'")';
-pp.onclick=e=>{e.stopPropagation();if(typeof editing!=='undefined'&&editing)return;pickSquare(420,v=>wgSave('loadscript',{[f]:v},true))};pols.append(pp)});
+pp.onclick=e=>{e.stopPropagation();if(typeof editing!=='undefined'&&editing)return;pickSquare(420,v=>wgSave(ik,{[f]:v},true))};pols.append(pp)});
 top.append(lf,pols);
 const bar=mel('div','lsbar');
 [['⏮','prevSong',''],['▶','playPause','play'],['⏭','nextSong','']].forEach(([t,id,cl])=>{const bb=mel('button','wg-plbtn '+cl,t);bb.onclick=e=>{e.stopPropagation();if(typeof editing!=='undefined'&&editing)return;const b=document.getElementById(id);if(b)b.click()};bar.append(bb)});
@@ -21287,12 +21346,12 @@ d.append(top,bar,prog);
 d.onclick=()=>{if(typeof editing!=='undefined'&&editing)return;setScreen('musicScreen')};
 }else if(k==='xiangload'){
 d.append(mel('div','xlt wg-serif',c.text||'You & Me.'),mel('div','xlh','-ˋˏ 𓆩 💜 𓆪 ˎˊ-'));
-if(c.imgMe||c.imgPet){const xar=mel('div','xlavs');const xa1=mel('img');xa1.alt='';setImg(xa1,c.imgMe||meAv());wgPhotoTap(xa1,'xiangload','imgMe',360);const xa2=mel('img');xa2.alt='';setImg(xa2,c.imgPet||cAvatar(wgChar()));wgPhotoTap(xa2,'xiangload','imgPet',360);xar.append(xa1,xa2);d.append(xar)}
+if(c.imgMe||c.imgPet){const xar=mel('div','xlavs');const xa1=mel('img');xa1.alt='';setImg(xa1,c.imgMe||meAv());wgPhotoTap(xa1,ik,'imgMe',360);const xa2=mel('img');xa2.alt='';setImg(xa2,c.imgPet||cAvatar(wgChar(c)));wgPhotoTap(xa2,ik,'imgPet',360);xar.append(xa1,xa2);d.append(xar)}
 }else if(k==='heartavs'){
 const row=mel('div','harow');
-[['c.nameMe',c.imgMe||meAv(),'imgMe'],['c.namePet',c.imgPet||cAvatar(wgChar()),'imgPet']].forEach(([nm,src,field])=>{const col=mel('div','hacol');
-const bub=mel('div','habub','♥');const av=mel('img','haav');av.alt='';setImg(av,src);wgPhotoTap(av,'heartavs',field,360);
-col.append(bub,av,mel('div','hanm',nm==='c.nameMe'?(c.nameMe||userName()):(c.namePet||cName(wgChar()))));row.append(col)});
+[['c.nameMe',c.imgMe||meAv(),'imgMe'],['c.namePet',c.imgPet||cAvatar(wgChar(c)),'imgPet']].forEach(([nm,src,field])=>{const col=mel('div','hacol');
+const bub=mel('div','habub','♥');const av=mel('img','haav');av.alt='';setImg(av,src);wgPhotoTap(av,ik,field,360);
+col.append(bub,av,mel('div','hanm',nm==='c.nameMe'?(c.nameMe||userName()):(c.namePet||cName(wgChar(c)))));row.append(col)});
 d.append(row,mel('div','hatx',c.text||'永遠に一緒にいよう'));
 }else if(k==='pixelcat'){
 const map=['..XX......XX..','.XXXX....XXXX.','.XXXXXXXXXXXX.','XXXXXXXXXXXXXX','XXWWXXXXXXWWXX','XXXXXXXXXXXXXX','.XXXXXXXXXXXX.','..XXXXXXXXXX..','...XX....XX...'];
@@ -21301,13 +21360,13 @@ map.forEach(r=>[...r].forEach(ch=>grid.append(mel('i',ch==='X'?'on':ch==='W'?'ey
 d.append(grid);if(c.text)d.append(mel('div','pxcap wg-serif',c.text));
 }else if(k==='profile'){
 const av=mel('img','pfav');av.alt='';if(c.img)av.src=c.img;else setImg(av,meAv());
-av.onclick=e=>{e.stopPropagation();if(typeof editing!=='undefined'&&editing)return;pickSquare(360,v=>wgSave('profile',{img:v},true))};
+av.onclick=e=>{e.stopPropagation();if(typeof editing!=='undefined'&&editing)return;pickSquare(360,v=>wgSave(ik,{img:v},true))};
 const card2=mel('div','pfcard');
 card2.append(mel('div','pfnm',c.name||userName()),mel('div','pfloc','♥ | '+(c.loc||'')),mel('div','pfpill wg-serif','have a nice day ˚₊·'));
 d.append(av,card2);
 }else if(k==='belong'){
-const av=mel('img','blav');av.alt='';setImg(av,c.imgPet||cAvatar(wgChar()));wgPhotoTap(av,'belong','imgPet',360);
-const small=mel('img','blsmall');small.alt='';setImg(small,c.imgMe||meAv());wgPhotoTap(small,'belong','imgMe',360);
+const av=mel('img','blav');av.alt='';setImg(av,c.imgPet||cAvatar(wgChar(c)));wgPhotoTap(av,ik,'imgPet',360);
+const small=mel('img','blsmall');small.alt='';setImg(small,c.imgMe||meAv());wgPhotoTap(small,ik,'imgMe',360);
 const p2=mel('div','blpill sub');p2.append(mel('span','',(c.sub||'days in the life.')+' ♥'),small);
 d.append(av,mel('div','blpill',c.text||'私に属する。'),p2);
 }else if(k==='vinyl'){
@@ -21322,7 +21381,7 @@ d.onclick=()=>{if(typeof editing!=='undefined'&&editing)return;setScreen('musicS
 }else if(k==='house'){
 const fr=mel('div','hsfr');
 const ph=mel('div','hsph',c.img?'':'♡');if(c.img)ph.style.backgroundImage='url("'+c.img+'")';
-ph.onclick=e=>{e.stopPropagation();if(typeof editing!=='undefined'&&editing)return;pickSquare(420,v=>wgSave('house',{img:v},true))};
+ph.onclick=e=>{e.stopPropagation();if(typeof editing!=='undefined'&&editing)return;pickSquare(420,v=>wgSave(ik,{img:v},true))};
 fr.append(ph,mel('div','hscap wg-serif',c.cap||'>with my lover'));
 d.append(fr);
 }else if(k==='todo'){
@@ -21334,7 +21393,7 @@ r.onclick=e=>{
 e.stopPropagation();
 if(typeof editing!=='undefined'&&editing)return;
 if(!it.t)return openSettings('widgets');
-const items=c.items.map(x=>Object.assign({},x));items[i].d=!items[i].d;wgSave('todo',{items});
+const items=c.items.map(x=>Object.assign({},x));items[i].d=!items[i].d;wgSave(ik,{items});
 };
 d.append(r);
 });
@@ -21355,31 +21414,37 @@ applyTopWidgets();applyStandee();
 freeLoad();
 const c=wgCfg();
 let needRender=false;
-Object.keys(WG_DEF).forEach(k=>{
+Object.keys(c).forEach(k=>{
  if(c[k].page&&!freeFind('wg:'+k)){const[w,h]=freeSize('wg:'+k);freeInsert(c[k].page-1,{k:'wg:'+k,x:0,y:99,w,h});needRender=true}
 });
 if(needRender){freePersist();renderPager();return}
-Object.keys(WG_DEF).forEach(k=>{
- const slot=pager.querySelector('[data-free="wg:'+k+'"]');
+__free.pages.forEach((items,pg)=>items.forEach(it=>{
+ if(!it.k.startsWith('wg:'))return;
+ const ik=it.k.slice(3),base=wgBaseK(ik);
+ if(!WG_DEF[base])return;
+ const slot=pager.querySelector('[data-free="'+it.k+'"]');
  if(!slot)return;
- if(c[k].page){const w=wgBuild(k,c[k]);const bd=wgCustomBadge(k,c[k]);if(bd)w.append(bd);slot.replaceChildren(w)}
- else slot.replaceChildren();
-});
+ let cfg=c[ik]||wgCfgFor(ik);
+ if(!cfg.page){cfg.page=pg+1;cfg.on=true;const all=wgCfg();all[ik]=cfg;S('l_wgt',all);c[ik]=cfg}
+ const w=wgBuild(base,cfg,ik);const bd=wgCustomBadge(base,cfg);if(bd)w.append(bd);slot.replaceChildren(w);
+}));
 if(typeof addWidgetDelButtons==='function')addWidgetDelButtons();
 }
 let wgDetailKey=null;
 function wgPrevEl(k){
 if(k==='__standee'){const w=mel('div','wg');w.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;background:transparent;box-shadow:none';const im=mel('img');const hp=$('homePet');im.src=(hp&&hp.src)||'';im.alt='立绘';im.style.cssText='max-height:118px;max-width:80%;object-fit:contain';const cap=mel('div','','梦角立绘');cap.style.cssText='background:#ffffffd9;border-radius:99px;padding:3px 12px;font-size:12px;color:#393a3c';w.append(im,cap);return w}
 if(k==='__top'){const w=mel('div','wg');w.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px';const n=new Date();w.append(mel('div','',n.getMonth()+1+'月'+n.getDate()+'日'),mel('div','','桌面顶部 · 日期 / 陪伴状态'));return w}
-if(k==='__hb'){const w=mel('div','hb-card');w.append(hbBuild(hbCfg()));return w}
-return wgBuild(k,wgCfg()[k]);
+if(k==='__hb'||String(k).startsWith('__hb#')){const w=mel('div','hb-card');w.append(hbBuild(hbCfgFor(k)));return w}
+return wgBuild(wgBaseK(k),wgCfgFor(k),k);
 }
-function wgPrevSz(k){if(k==='__hb'||k==='__top')return 'wide';if(k==='__standee')return 'sq';try{const[w,h]=freeSize('wg:'+k);return w>h?'wide':'sq'}catch(e){return 'sq'}}
+function wgPrevSz(k){if(k==='__hb'||String(k).startsWith('__hb#')||k==='__top')return 'wide';if(k==='__standee')return 'sq';try{const[w,h]=freeSize('wg:'+wgBaseK(k));return w>h?'wide':'sq'}catch(e){return 'sq'}}
 function wgTileMeta(k){
-if(k==='__standee')return{name:'立绘',tag:'第一页',added:standeeOn()};
-if(k==='__top')return{name:'桌面顶部小组件',tag:'第一页',added:ls('l_home_top_widgets')!=='0'};
-if(k==='__hb')return{name:'心跳线纪念日',tag:'宽 · 整行',added:!!hbCfg().on};
-return{name:(wgCfg()[k].customName||WG_NAMES[k]),tag:wgPrevSz(k)==='wide'?'宽 · 整行':'小 · 正方形',added:wgCfg()[k].page>0};
+if(k==='__standee')return{name:'立绘',tag:'第一页',added:standeeOn(),count:standeeOn()?1:0};
+if(k==='__top'){const on=ls('l_home_top_widgets')!=='0';return{name:'桌面顶部小组件',tag:'第一页',added:on,count:on?1:0}}
+const base=String(k).startsWith('__hb')?'__hb':wgBaseK(k);
+const count=wgCountOn(base);
+if(base==='__hb')return{name:(hbCfgFor(k).customName||'心跳线纪念日'),tag:'宽 · 整行',added:count>0,count};
+return{name:(wgCfgFor(k).customName||WG_NAMES[base]),tag:wgPrevSz(k)==='wide'?'宽 · 整行':'小 · 正方形',added:count>0,count};
 }
 function renderWgtSet(){
 const box=$('wgtMoreBox');if(!box)return;
@@ -21393,24 +21458,55 @@ const t=mel('div','wgwall-tile');t.dataset.wgTile=k;
 const pv=mel('div','wgwall-prev sz-'+wgPrevSz(k));pv.append(mel('span','wgwall-tag',m.tag));
 try{pv.append(wgPrevEl(k))}catch(e){}
 const row=mel('div','wgwall-row');
-row.append(mel('span','wgwall-name',m.name),mel('span','wgwall-st'+(m.added?' on':''),m.added?'已添加 1':'点击添加'));
+row.append(mel('span','wgwall-name',m.name),mel('span','wgwall-st'+(m.added?' on':''),m.added?'已添加 '+m.count:'点击添加'));
 t.append(pv,row);
 t.onclick=()=>{if(window.__wgBackAt&&Date.now()-window.__wgBackAt<700)return;wgDetailKey=k;renderWgtSet();scrollTop()};
 wall.append(t);
 });
 box.append(wall);
-const tip=mel('div','subnote','点卡片进详情，设置好文字、头像和放在第几页，再按「确定添加到桌面」。');tip.style.margin='2px 2px 10px';box.append(tip);
+const tip=mel('div','subnote','点卡片进详情，设置好文字、头像和放在第几页，再按「确定添加到桌面」。同一款小组件可以重复添加，每个的文字、照片、梦角和位置都各自独立。');tip.style.margin='2px 2px 10px';box.append(tip);
 return;
 }
 const k=wgDetailKey,m=wgTileMeta(k),c=wgCfg();
+const __baseK=String(k).startsWith('__hb')?'__hb':wgBaseK(k);
+if(k!=='__standee'&&k!=='__top'){
+ const __instCfg=__baseK==='__hb'?hbCfgFor(k):wgCfgFor(k);
+ m.added=__instCfg.page>0;
+ if(__instCfg.customName)m.name=__instCfg.customName;
+ if(__baseK!=='__hb'){if(!c[k]){c[k]=__instCfg;S('l_wgt',c)}c[__baseK]=c[k]}
+}
 const back=mel('button','wgdetail-back','‹ 返回小组件列表');back.type='button';back.style.cssText='position:relative;z-index:5;pointer-events:auto;touch-action:manipulation;padding:12px 10px;margin:-6px 0';
-const __wgBack=()=>{if(window.__wgBackAt&&Date.now()-window.__wgBackAt<700)return;window.__wgBackAt=Date.now();wgDetailKey=null;renderWgtSet();scrollTop()};
+const __wgBack=()=>{if(window.__wgBackAt&&Date.now()-window.__wgBackAt<700)return;window.__wgBackAt=Date.now();if(window.__wgDraft===k){wgDeleteInstCfg(k);window.__wgDraft=null}wgDetailKey=null;renderWgtSet();scrollTop()};
 back.onclick=__wgBack;
 back.addEventListener('pointerup',e=>{e.preventDefault();e.stopPropagation();__wgBack()});
 box.append(back);
 const pv=mel('div','wgdetail-prev sz-'+wgPrevSz(k));pv.id='wgDetailPrev';pv.append(mel('span','wgwall-tag',m.tag));
 try{pv.append(wgPrevEl(k))}catch(e){}
 box.append(pv);
+if(k!=='__standee'&&k!=='__top'){
+ const __keys=__baseK==='__hb'?hbInstKeys():wgInstKeys(__baseK);
+ const __row=mel('div','wg-inst-row');__row.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:0 2px 10px';
+ __keys.forEach((ik2,i)=>{
+  const cfg2=__baseK==='__hb'?hbCfgFor(ik2):wgCfgFor(ik2);
+  const b=mel('button','',(cfg2.customName||('第'+(i+1)+'个'))+(cfg2.page>0?' · 第'+deskPageName(cfg2.page)+'页':' · 未添加'));
+  b.type='button';
+  b.style.cssText='border:1px solid #e3e3e8;border-radius:99px;padding:7px 13px;font-size:13px;'+(ik2===k?'background:#393a3c;color:#fff;':'background:#fff;color:#393a3c;');
+  b.onclick=()=>{if(window.__wgDraft&&window.__wgDraft!==ik2){wgDeleteInstCfg(window.__wgDraft);window.__wgDraft=null}wgDetailKey=ik2;renderWgtSet();scrollTop()};
+  __row.append(b);
+ });
+ const __add=mel('button','','＋ 再添加一个同款');__add.type='button';__add.id='wgAddAnother';
+ __add.style.cssText='border:1px dashed #c9c9d1;border-radius:99px;padding:7px 13px;font-size:13px;background:transparent;color:#393a3c;';
+ __add.onclick=()=>{
+  if(window.__wgDraft&&window.__wgDraft!==k){wgDeleteInstCfg(window.__wgDraft)}
+  const nid=wgNewInstId();let nik;
+  if(__baseK==='__hb'){nik='__hb#'+nid;const all=hbCfg();all.__inst[nid]=Object.assign(hbCfgFor(nik),{page:0,on:false});S('l_hb',all)}
+  else{nik=__baseK+'#'+nid;const cc=wgCfg();cc[nik]=wgCfgFor(nik);cc[nik].page=0;cc[nik].on=false;S('l_wgt',cc)}
+  window.__wgDraft=nik;wgDetailKey=nik;renderWgtSet();scrollTop();
+  toast('这是新添加的一个，设置好再按「确定添加到桌面」');
+ };
+ __row.append(__add);
+ box.append(__row);
+}
 const s=mel('div','settings-card');s.id='wgDetailCard';s.append(mel('h3','',m.name));
 const txt=(s,label,val,ph,max,fn)=>{
 const h=mel('h3','',label);h.style.marginTop='8px';
@@ -21434,99 +21530,99 @@ sel.value=on?'1':'0';pr.append(sel);s.append(pr);return sel;
 let sel=null;
 if(k==='__standee'){sel=onOffRow('第一页立绘',m.added)}
 else if(k==='__top'){sel=onOffRow('日期 / 陪伴状态（最上面两个）',m.added)}
-else if(k==='__hb'){
-const hb=hbCfg();sel=pageRow(hb.page||2);
-const pick=(label,field,cur)=>{const r=mel('div','row');r.style.marginTop='8px';r.append(btn(label,()=>pickSquare(160,v=>hbSave({[field]:v}))),btn('恢复默认头像',()=>hbSave({[field]:''})));s.append(r)};
+else if(__baseK==='__hb'){
+const hb=hbCfgFor(k);sel=pageRow(hb.page||2);
+const pick=(label,field,cur)=>{const r=mel('div','row');r.style.marginTop='8px';r.append(btn(label,()=>pickSquare(160,v=>hbSaveFor(k,{[field]:v}))),btn('恢复默认头像',()=>hbSaveFor(k,{[field]:''})));s.append(r)};
 pick('更换左边头像','left');pick('更换右边头像','right');
-txt(s,'一句话',hb.text,'写一句想对彼此说的话',26,v=>{const cc=Object.assign(hbCfg(),{text:v});S('l_hb',cc);renderHbWidget();const p=$('wgDetailPrev');if(p){p.querySelectorAll('.hb-card').forEach(e=>e.remove());p.append(wgPrevEl('__hb'))}});
-txt(s,'在一起的日子的叫法',hb.label,'相恋',6,v=>{const cc=Object.assign(hbCfg(),{label:v});S('l_hb',cc);renderHbWidget()});
+txt(s,'一句话',hb.text,'写一句想对彼此说的话',26,v=>{hbSaveFor(k,{text:v},false,true);const p=$('wgDetailPrev');if(p){p.querySelectorAll('.hb-card').forEach(e=>e.remove());p.append(wgPrevEl(k))}});
+txt(s,'在一起的日子的叫法',hb.label,'相恋',6,v=>hbSaveFor(k,{label:v},false,true));
 const h=mel('h3','','在一起的日子');h.style.marginTop='8px';
-const di=mel('input');di.type='date';di.value=hb.start||'';di.onchange=()=>{if(di.value)hbSave({start:di.value})};s.append(h,di);
+const di=mel('input');di.type='date';di.value=hb.start||'';di.onchange=()=>{if(di.value)hbSaveFor(k,{start:di.value})};s.append(h,di);
 const ch=mel('h3','','跑马灯颜色');ch.style.marginTop='8px';s.append(ch);
-const sw=mel('div','hb-sw');HB_COLORS.forEach(col=>{const b=mel('button',col===hb.color?'on':'');b.style.background=col;b.onclick=()=>hbSave({color:col});sw.append(b)});s.append(sw);
+const sw=mel('div','hb-sw');HB_COLORS.forEach(col=>{const b=mel('button',col===hb.color?'on':'');b.style.background=col;b.onclick=()=>hbSaveFor(k,{color:col});sw.append(b)});s.append(sw);
 }else{
-sel=pageRow(c[k].page||WG_DEF[k].page||2);
+sel=pageRow(c[k].page||WG_DEF[__baseK].page||2);
 const fields={};
 const card=(k,extra)=>{if(extra)fields[k]=extra};
 card('anniv',s=>{
-txt(s,'下方小字',c.anniv.title,'Hide in your heart',30,v=>wgSave('anniv',{title:v}));
+txt(s,'下方小字',c.anniv.title,'Hide in your heart',30,v=>wgSave(k,{title:v}));
 const h=mel('h3','','起始日期（不填就用心跳线纪念日的日期）');h.style.marginTop='8px';
-const i=mel('input');i.type='date';i.value=c.anniv.date||'';i.onchange=()=>wgSave('anniv',{date:i.value});
+const i=mel('input');i.type='date';i.value=c.anniv.date||'';i.onchange=()=>wgSave(k,{date:i.value});
 s.append(h,i);
 });
-card('couple',s=>{photo(s,'couple','更换我的头像','imgMe','恢复默认头像');photo(s,'couple','更换他的头像','imgPet','恢复默认头像');photo(s,'couple','自己导入播放器封面（可选）','img','恢复歌曲封面');
-photo(s,'couple','手动封面（留空用当前歌曲封面）','cover','恢复歌曲封面');txt(s,'中间那句话',c.couple.text,'We fall in love',26,v=>wgSave('couple',{text:v}))});
+card('couple',s=>{photo(s,k,'更换我的头像','imgMe','恢复默认头像');photo(s,k,'更换他的头像','imgPet','恢复默认头像');photo(s,k,'自己导入播放器封面（可选）','img','恢复歌曲封面');
+photo(s,k,'手动封面（留空用当前歌曲封面）','cover','恢复歌曲封面');txt(s,'中间那句话',c.couple.text,'We fall in love',26,v=>wgSave(k,{text:v}))});
 card('polaroid',s=>{
 const r=mel('div','row');r.style.marginTop='8px';
-r.append(btn('更换照片',()=>pickSquare(420,v=>wgSave('polaroid',{img:v},true))),btn('清除照片',()=>wgSave('polaroid',{img:''},true)));
+r.append(btn('更换照片',()=>pickSquare(420,v=>wgSave(k,{img:v},true))),btn('清除照片',()=>wgSave(k,{img:''},true)));
 s.append(r);
-txt(s,'照片下方的字',c.polaroid.cap,'our moment',22,v=>wgSave('polaroid',{cap:v}));
+txt(s,'照片下方的字',c.polaroid.cap,'our moment',22,v=>wgSave(k,{cap:v}));
 });
-card('datewg',s=>{photo(s,'datewg','更换头像','img','恢复默认头像');
-txt(s,'下方小字',c.datewg.sub,'have a nice day',26,v=>wgSave('datewg',{sub:v}))});
+card('datewg',s=>{photo(s,k,'更换头像','img','恢复默认头像');
+txt(s,'下方小字',c.datewg.sub,'have a nice day',26,v=>wgSave(k,{sub:v}))});
 card('quote',s=>{
 const r=mel('div','row');r.style.marginTop='8px';
-r.append(btn('更换左页照片',()=>pickSquare(420,v=>wgSave('quote',{img:v},true))),btn('清除照片',()=>wgSave('quote',{img:''},true)));
+r.append(btn('更换左页照片',()=>pickSquare(420,v=>wgSave(k,{img:v},true))),btn('清除照片',()=>wgSave(k,{img:''},true)));
 s.append(r);
-photo(s,'quote','更换右页他的头像','imgPet','恢复默认头像');
-photo(s,'quote','更换右页我的头像','imgMe','恢复默认头像');
-photo(s,'quote','更换右下小头像','imgChibi','恢复默认头像');
-txt(s,'中间大字',c.quote.text,'直到确定手的温度来自你的掌心',60,v=>wgSave('quote',{text:v}));
-txt(s,'左页下方小字',c.quote.sub,'- 幸福=你 -',26,v=>wgSave('quote',{sub:v}));
+photo(s,k,'更换右页他的头像','imgPet','恢复默认头像');
+photo(s,k,'更换右页我的头像','imgMe','恢复默认头像');
+photo(s,k,'更换右下小头像','imgChibi','恢复默认头像');
+txt(s,'中间大字',c.quote.text,'直到确定手的温度来自你的掌心',60,v=>wgSave(k,{text:v}));
+txt(s,'左页下方小字',c.quote.sub,'- 幸福=你 -',26,v=>wgSave(k,{sub:v}));
 const h=mel('h3','','右页小字（一行一句）');h.style.marginTop='8px';
 const ta=mel('textarea');ta.rows=3;ta.value=c.quote.right||'';ta.maxLength=90;ta.style.width='100%';
-ta.oninput=()=>wgSave('quote',{right:ta.value});
+ta.oninput=()=>wgSave(k,{right:ta.value});
 s.append(h,ta);
 });
-card('clock',s=>txt(s,'小字','' + c.clock.sub,'have a lovely day',24,v=>wgSave('clock',{sub:v})));
+card('clock',s=>txt(s,'小字','' + c.clock.sub,'have a lovely day',24,v=>wgSave(k,{sub:v})));
 card('spark',s=>{
 const h=mel('h3','','显示哪位梦角的火花');h.style.marginTop='8px';s.append(h);
 const selc=mel('select','wg2-sel');selc.style.width='100%';
 loadCharacters().forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent=cName(ch);selc.append(o)});
 if(c.spark.cid&&charById(c.spark.cid))selc.value=c.spark.cid;
-selc.onchange=()=>wgSave('spark',{cid:selc.value},true);
+selc.onchange=()=>wgSave(k,{cid:selc.value},true);
 s.append(selc);
 const tip=mel('div','subnote','微透玻璃底会透出桌面壁纸。已续时闪亮，待续时微微变暗；成为情侣火花后只有爱心变粉。开关在设置 → 续火花。');tip.style.marginTop='8px';s.append(tip);
 });
 card('cal');
 card('world');
-card('lovely',s=>{photo(s,'lovely','更换左侧照片');
-txt(s,'电量 %（浏览器读不到时显示这个）',c.lovely.batt,'95',3,v=>wgSave('lovely',{batt:v.replace(/[^0-9]/g,'')}));
-txt(s,'存储胶囊',c.lovely.storage,'198.3/255G',16,v=>wgSave('lovely',{storage:v}));});
-card('gentle',s=>{photo(s,'gentle','更换头像','img','恢复默认头像');
-txt(s,'花体字',c.gentle.text,'Gentle Wind',24,v=>wgSave('gentle',{text:v}))});
-card('loadscript',s=>{txt(s,'名字（留空显示梦角名字）',c.loadscript.name,'',20,v=>wgSave('loadscript',{name:v}));photo(s,'loadscript','更换左拍立得');photo(s,'loadscript','更换右拍立得','img2');photo(s,'loadscript','手动封面（留空用当前歌曲封面）','cover','恢复歌曲封面')});
-card('xiangload',s=>{photo(s,'xiangload','加上/更换我的头像','imgMe','移除头像');photo(s,'xiangload','加上/更换他的头像','imgPet','移除头像');
-txt(s,'花体字',c.xiangload.text,'You & Me.',24,v=>wgSave('xiangload',{text:v}))});
-card('heartavs',s=>{photo(s,'heartavs','更换我的头像','imgMe','恢复默认头像');photo(s,'heartavs','更换他的头像','imgPet','恢复默认头像');
-txt(s,'我的名字（留空显示你的名字）',c.heartavs.nameMe,'',16,v=>wgSave('heartavs',{nameMe:v}));txt(s,'他的名字（留空显示梦角名字）',c.heartavs.namePet,'',16,v=>wgSave('heartavs',{namePet:v}));txt(s,'下方那句话',c.heartavs.text,'永遠に一緒にいよう',24,v=>wgSave('heartavs',{text:v}))});
-card('pixelcat',s=>txt(s,'下方小字（可留空）',c.pixelcat.text,'',20,v=>wgSave('pixelcat',{text:v})));
-card('profile',s=>{photo(s,'profile','更换头像照片','img','恢复默认头像');
-txt(s,'名字',c.profile.name,'你的名字',20,v=>wgSave('profile',{name:v}));
-txt(s,'地点',c.profile.loc,'你的城市',12,v=>wgSave('profile',{loc:v}));});
-card('belong',s=>{photo(s,'belong','更换大头像','imgPet','恢复默认头像');photo(s,'belong','更换小头像','imgMe','恢复默认头像');
-txt(s,'第一行胶囊',c.belong.text,'私に属する。',20,v=>wgSave('belong',{text:v}));
-txt(s,'第二行胶囊',c.belong.sub,'days in the life.',24,v=>wgSave('belong',{sub:v}));});
-card('vinyl',s=>photo(s,'vinyl','自己导入唱片中心照片（可选）','img','恢复歌曲封面'));
-card('house',s=>{photo(s,'house','更换房子里照片');
-txt(s,'下方小字',c.house.cap,'>with my lover',22,v=>wgSave('house',{cap:v}));});
-card('clock',s=>txt(s,'小字','' + c.clock.sub,'have a lovely day',24,v=>wgSave('clock',{sub:v})));
+card('lovely',s=>{photo(s,k,'更换左侧照片');
+txt(s,'电量 %（浏览器读不到时显示这个）',c.lovely.batt,'95',3,v=>wgSave(k,{batt:v.replace(/[^0-9]/g,'')}));
+txt(s,'存储胶囊',c.lovely.storage,'198.3/255G',16,v=>wgSave(k,{storage:v}));});
+card('gentle',s=>{photo(s,k,'更换头像','img','恢复默认头像');
+txt(s,'花体字',c.gentle.text,'Gentle Wind',24,v=>wgSave(k,{text:v}))});
+card('loadscript',s=>{txt(s,'名字（留空显示梦角名字）',c.loadscript.name,'',20,v=>wgSave(k,{name:v}));photo(s,k,'更换左拍立得');photo(s,k,'更换右拍立得','img2');photo(s,k,'手动封面（留空用当前歌曲封面）','cover','恢复歌曲封面')});
+card('xiangload',s=>{photo(s,k,'加上/更换我的头像','imgMe','移除头像');photo(s,k,'加上/更换他的头像','imgPet','移除头像');
+txt(s,'花体字',c.xiangload.text,'You & Me.',24,v=>wgSave(k,{text:v}))});
+card('heartavs',s=>{photo(s,k,'更换我的头像','imgMe','恢复默认头像');photo(s,k,'更换他的头像','imgPet','恢复默认头像');
+txt(s,'我的名字（留空显示你的名字）',c.heartavs.nameMe,'',16,v=>wgSave(k,{nameMe:v}));txt(s,'他的名字（留空显示梦角名字）',c.heartavs.namePet,'',16,v=>wgSave(k,{namePet:v}));txt(s,'下方那句话',c.heartavs.text,'永遠に一緒にいよう',24,v=>wgSave(k,{text:v}))});
+card('pixelcat',s=>txt(s,'下方小字（可留空）',c.pixelcat.text,'',20,v=>wgSave(k,{text:v})));
+card('profile',s=>{photo(s,k,'更换头像照片','img','恢复默认头像');
+txt(s,'名字',c.profile.name,'你的名字',20,v=>wgSave(k,{name:v}));
+txt(s,'地点',c.profile.loc,'你的城市',12,v=>wgSave(k,{loc:v}));});
+card('belong',s=>{photo(s,k,'更换大头像','imgPet','恢复默认头像');photo(s,k,'更换小头像','imgMe','恢复默认头像');
+txt(s,'第一行胶囊',c.belong.text,'私に属する。',20,v=>wgSave(k,{text:v}));
+txt(s,'第二行胶囊',c.belong.sub,'days in the life.',24,v=>wgSave(k,{sub:v}));});
+card('vinyl',s=>photo(s,k,'自己导入唱片中心照片（可选）','img','恢复歌曲封面'));
+card('house',s=>{photo(s,k,'更换房子里照片');
+txt(s,'下方小字',c.house.cap,'>with my lover',22,v=>wgSave(k,{cap:v}));});
+card('clock',s=>txt(s,'小字','' + c.clock.sub,'have a lovely day',24,v=>wgSave(k,{sub:v})));
 card('dday',s=>{
-txt(s,'标题',c.dday.title,'our day',14,v=>wgSave('dday',{title:v}));
+txt(s,'标题',c.dday.title,'our day',14,v=>wgSave(k,{title:v}));
 const h=mel('h3','','日期（未来显示 D-天数，过去显示 D+天数）');h.style.marginTop='8px';
-const i=mel('input');i.type='date';i.value=c.dday.date||'';i.onchange=()=>wgSave('dday',{date:i.value});
+const i=mel('input');i.type='date';i.value=c.dday.date||'';i.onchange=()=>wgSave(k,{date:i.value});
 s.append(h,i);
 });
 card('cal');
 card('pola',s=>{
 const r=mel('div','row');r.style.marginTop='8px';
-r.append(btn('更换照片',()=>pickSquare(360,v=>wgSave('pola',{img:v},true))),btn('清除照片',()=>wgSave('pola',{img:''},true)));
+r.append(btn('更换照片',()=>pickSquare(360,v=>wgSave(k,{img:v},true))),btn('清除照片',()=>wgSave(k,{img:''},true)));
 s.append(r);
-txt(s,'照片下方的字',c.pola.cap,'our little moment',22,v=>wgSave('pola',{cap:v}));
+txt(s,'照片下方的字',c.pola.cap,'our little moment',22,v=>wgSave(k,{cap:v}));
 });
 card('todo',s=>{
 c.todo.items.forEach((it,i)=>txt(s,'第 '+(i+1)+' 件小事（主屏幕上点一下可打勾）',it.t,'写点今天要做的事',16,v=>{
-const cc=wgCfg();cc.todo.items[i].t=v;S('l_wgt',cc);renderWgt();
+const cc=wgCfg();if(!cc[k])cc[k]=wgCfgFor(k);cc[k].items[i].t=v;S('l_wgt',cc);renderWgt();
 }));
 });
 card('tarot');
@@ -21534,22 +21630,31 @@ card('card');
 card('mood');
 card('world');
 card('count',s=>{
-txt(s,'名称',c.count.title,'我们的约定',14,v=>wgSave('count',{title:v}));
+txt(s,'名称',c.count.title,'我们的约定',14,v=>wgSave(k,{title:v}));
 const h=mel('h3','','日期');h.style.marginTop='8px';
-const i=mel('input');i.type='date';i.value=c.count.date||'';i.onchange=()=>wgSave('count',{date:i.value});
+const i=mel('input');i.type='date';i.value=c.count.date||'';i.onchange=()=>wgSave(k,{date:i.value});
 s.append(h,i);
 });
 card('cinema');card('moru');card('threads');
-if(fields[k])fields[k](s);
+if(fields[__baseK])fields[__baseK](s);
+}
+if(__baseK!=='__hb'&&k!=='__standee'&&k!=='__top'&&__baseK!=='spark'){
+ const h=mel('h3','','显示哪位梦角');h.style.marginTop='8px';s.append(h);
+ const selc=mel('select','wg2-sel');selc.style.width='100%';
+ const o0=document.createElement('option');o0.value='';o0.textContent='跟随当前梦角';selc.append(o0);
+ loadCharacters().forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent=cName(ch);selc.append(o)});
+ if(c[k].cid&&charById(c[k].cid))selc.value=c[k].cid;
+ selc.onchange=()=>wgSave(k,{cid:selc.value},true);
+ s.append(selc);
 }
 if(k!=='__standee'&&k!=='__top'){
- const __cc=k==='__hb'?hbCfg():c[k];
+ const __cc=__baseK==='__hb'?hbCfgFor(k):c[k];
  txt(s,'小组件名字（自己填，留空用默认）',__cc.customName||'','例如：我们的纪念日',20,v=>{
-   if(k==='__hb'){const cc=Object.assign(hbCfg(),{customName:v});S('l_hb',cc);renderHbWidget()}
+   if(__baseK==='__hb'){hbSaveFor(k,{customName:v},false,true)}
    else wgSave(k,{customName:v});
  });
  txt(s,'小组件文案（自己填，可留空）',__cc.customText||'','想写什么都可以',40,v=>{
-   if(k==='__hb'){const cc=Object.assign(hbCfg(),{customText:v});S('l_hb',cc);renderHbWidget()}
+   if(__baseK==='__hb'){hbSaveFor(k,{customText:v},false,true)}
    else wgSave(k,{customText:v});
  });
 }
@@ -21561,14 +21666,14 @@ confirm.onclick=()=>{
 const v=sel?sel.value:'1';wgDetailKey=null;
 if(k==='__standee'){freeLoad();__free.standee=v==='1'?1:0;freePersist();renderPager();applyTopWidgets();renderWgtSet();toast(v==='1'?'已显示第一页立绘':'已隐藏第一页立绘')}
 else if(k==='__top'){lsSet('l_home_top_widgets',v);applyTopWidgets();renderWgtSet();toast(v==='1'?'已显示顶部小组件':'已隐藏顶部小组件')}
-else if(k==='__hb'){hbSave({page:Number(v)});renderWgtSet();const __ap=hbCfg().page||Number(v);toast('已添加到主屏幕第'+deskPageName(__ap)+'页'+(__ap!==Number(v)?'（选的那页放不下）':''))}
-else{wgSave(k,{page:Number(v)},true);const __ap=wgCfg()[k].page||Number(v);toast('已添加到主屏幕第'+deskPageName(__ap)+'页'+(__ap!==Number(v)?'（选的那页放不下）':''))}
+else if(__baseK==='__hb'){if(window.__wgDraft===k)window.__wgDraft=null;hbSaveFor(k,{page:Number(v)});renderWgtSet();const __ap=hbCfgFor(k).page||Number(v);toast('已添加到主屏幕第'+deskPageName(__ap)+'页'+(__ap!==Number(v)?'（选的那页放不下）':''))}
+else{if(window.__wgDraft===k)window.__wgDraft=null;wgSave(k,{page:Number(v)},true);const __ap=wgCfgFor(k).page||Number(v);toast('已添加到主屏幕第'+deskPageName(__ap)+'页'+(__ap!==Number(v)?'（选的那页放不下）':''))}
 scrollTop();
 };
 acts.append(confirm);
 if(m.added&&k!=='__standee'&&k!=='__top'){
 const rm=mel('button','wgdetail-remove','从桌面移除');rm.id='wgDetailRemove';
-rm.onclick=()=>{wgDetailKey=null;if(k==='__hb'){hbSave({page:0});renderWgtSet()}else wgSave(k,{page:0},true);toast('已从主屏幕移除');scrollTop()};
+rm.onclick=()=>{wgDetailKey=null;if(window.__wgDraft===k)window.__wgDraft=null;if(__baseK==='__hb'){hbSaveFor(k,{page:0});renderWgtSet()}else wgSave(k,{page:0},true);toast('已从主屏幕移除这一个');scrollTop()};
 acts.append(rm);
 }
 box.append(acts);
@@ -21578,8 +21683,8 @@ try{setInterval(()=>{
 if(document.hidden||activeScreen!=='homeScreen'||$('homeScreen').classList.contains('paging'))return;
 document.querySelectorAll('.pager .wg-clock').forEach(r=>wgClockFill(r));
 document.querySelectorAll('.pager .wg-world').forEach(r=>wg2WorldFill(r));
-const cl=document.querySelector('.pager .wg-cal'),n=new Date();
-if(cl&&cl.dataset.d!==n.getFullYear()+'-'+n.getMonth()+'-'+n.getDate())renderWgt();
+const n=new Date();
+document.querySelectorAll('.pager .wg-cal').forEach(cl=>{if(cl.dataset.d!==n.getFullYear()+'-'+n.getMonth()+'-'+n.getDate())renderWgt()});
 },1000);
 }catch(__e){__rep(__e,10993)}
 
@@ -26198,7 +26303,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261224-61*/
+/*SY_MAIN_END_20261224-62*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26269,7 +26374,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-61',SY_SW_VER=157;
+var SY_VERSION='20261224-62',SY_SW_VER=158;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),bootCheckDone=false;
 function inBoot(){return Date.now()-bootAt<90000} /* 开机90秒内发现的新版不受节流挡：关掉重开必更新 */
@@ -31322,7 +31427,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-61';
+ var WEB_VER='20261224-62';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
