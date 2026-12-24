@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-10">
+<meta name="sy-version" content="20261224-11">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7094,9 +7094,9 @@ window.__s=659;const fallbackReplies=[
 ];
 function loadLib(){
 const x=J('l_cardlib',null);
-if(x&&Array.isArray(x.cards))return{cats:Array.isArray(x.cats)?x.cats:[],cards:x.cards};
+if(x&&Array.isArray(x.cards)){const seeded=x.cards.filter(k=>defaultCards.includes(k.t));if(seeded.length>=10&&x.cards.length>seeded.length){x.cards=x.cards.filter(k=>!defaultCards.includes(k.t));lsSet('l_cardlib',JSON.stringify(x))}return{cats:Array.isArray(x.cats)?x.cats:[],cards:x.cards}}
 const o=J('l_reply_cards',null);
-const texts=(Array.isArray(o)&&o.length)?o.map(String).filter(s=>s.trim()):defaultCards;
+const texts=(Array.isArray(o)&&o.length)?o.map(String).filter(s=>s.trim()):[];
 const lib={cats:[],cards:texts.map(t=>({id:uid(),t,c:''}))};
 lsSet('l_cardlib',JSON.stringify(lib));
 return lib;
@@ -7134,8 +7134,8 @@ const o0=document.createElement('option');o0.value='pub';o0.textContent='公共�
 loadCharacters().forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent='「'+ch.name+'」的专属字卡';el.append(o)});
 el.value=[...el.options].some(o=>o.value===old)?old:'pub';
 }
-function getCards(c){const ch=charObj(charKeyOf(c))||ctxChar();const a=CL.cards.map(x=>x.t).concat(ch?charPool(ch.id).cards.map(x=>x.t):[]).concat(cLines(ch)).filter(s=>s&&s.trim());return a.length?a:defaultCards}
-function randomCard(c){return pick(getCards(c))}
+function getCards(c){const ch=charObj(charKeyOf(c))||ctxChar();const a=CL.cards.map(x=>x.t).concat(ch?charPool(ch.id).cards.map(x=>x.t):[]).filter(s=>s&&s.trim());return a}
+function randomCard(c){const a=getCards(c);return a.length?pick(a):''}
 window.__s=675;const trimEnd=s=>s.replace(/[\s。，、；,.;]+$/,'');
 function joinCards(n,c){
 const all=getCards(c).slice();
@@ -8539,7 +8539,7 @@ if(!qFlash(id&&findRow(id)))toast('找不到被引用的消息（可能已被删
 }
 function makeCardText(c){
 if(!chance(cfg('cardProb',c))){
-return pick(fallbackReplies);
+return randomCard(c);
 }
 if(getCards(c).length>=2&&chance(cfg('cardMix',c)))return joinCards(randInt(cfg('mixMin',c),cfg('mixMax',c)),c);
 return randomCard(c);
@@ -20279,7 +20279,7 @@ return '塔罗牌';
 function wg2CardText(){
 const ch=wgChar();
 try{const t=randomCard(ch?ch.id:null);if(t&&String(t).trim())return String(t)}catch(e){}
-return '今天也要好好陪着你。';
+return '';
 }
 function wg2WorldFill(r){
 const rows=r.querySelectorAll('.row2');if(rows.length<2)return;
@@ -24350,7 +24350,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-10*/
+/*SY_MAIN_END_20261224-11*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24421,7 +24421,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-10',SY_SW_VER=106;
+var SY_VERSION='20261224-11',SY_SW_VER=107;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
