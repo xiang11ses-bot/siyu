@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-3">
+<meta name="sy-version" content="20261224-4">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4637,6 +4637,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <button class="nav-row" data-sec="cards"><span class="i">🗂</span>字卡管理</button>
 <button class="nav-row" data-sec="voicelib"><span class="i">🎙</span>语音库</button>
 <button class="nav-row" data-sec="stickerlib"><span class="i">😊</span>表情包库</button>
+<button class="nav-row" data-sec="fontlib"><span class="i">Aa</span>字体库</button>
 <button class="nav-row" data-sec="portraits"><span class="i">🖼</span>立绘库</button>
 <button class="nav-row" data-sec="chat"><span class="i">💬</span>聊天与回复设置</button>
 <button class="nav-row" data-sec="pin"><span class="i">🔒</span>锁屏密码</button>
@@ -4830,6 +4831,35 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <input type="file" id="stkLibFile" accept="image/*" multiple class="hidden">
 <div class="subnote" id="stkLibCount" style="margin-top:8px"></div>
 <div class="sticker-grid" id="stkLibGrid" style="margin-top:10px"></div>
+</div>
+</div>
+
+<!-- 字体库：画廊字体点选 + 手动直链导入；全局 / 每APP独立（按梦角隔离） -->
+<div class="set-sec hidden" id="sec-fontlib">
+<div class="settings-card">
+<h3>字体库</h3>
+<p>画廊里的字体都在下面，点「使用」就会加进你的字体库，再选全局或某个 APP 用它。桌面和锁屏跟全局字体走。</p>
+<div class="row" style="margin-top:10px"><button id="fontGalleryRefresh">刷新画廊字体</button></div>
+<div class="subnote" id="fontGalleryState" style="margin-top:8px"></div>
+<div id="fontGalleryList" style="margin-top:8px"></div>
+</div>
+<div class="settings-card">
+<h3>我的字体</h3>
+<div id="fontMineList"></div>
+<h3 style="margin-top:14px">手动导入字体直链</h3>
+<p class="subnote">在画廊或其他地方复制字体文件的 https 直链（TTF / OTF / WOFF），填名字粘贴进来。</p>
+<div style="font-size:13px;margin-top:6px">字体名称</div><input id="fontImpName" placeholder="例如：手写体">
+<div style="font-size:13px;margin-top:6px">字体直链</div><input id="fontImpUrl" placeholder="https://…">
+<div class="row" style="margin-top:10px"><button id="fontImpBtn">导入字体</button></div>
+</div>
+<div class="settings-card">
+<h3>全局字体</h3>
+<p class="subnote">所有 APP 默认用这个，桌面和锁屏也跟它走。</p>
+<select id="fontGlobalSel" style="width:100%;padding:9px;border-radius:10px;border:1px solid #ddd"></select>
+<h3 style="margin-top:14px">每个 APP 独立字体</h3>
+<p class="subnote">先选梦角，再给每个 APP 单独选字体；选「跟随全局」就用上面的全局字体。不同梦角互不影响。</p>
+<select id="fontCharSel" style="width:100%;padding:9px;border-radius:10px;border:1px solid #ddd"></select>
+<div id="fontAppList" style="margin-top:8px"></div>
 </div>
 </div>
 
@@ -7912,6 +7942,172 @@ try{$('stkLibFile').onchange=async e=>{await importStickerFiles([...(e.target.fi
 try{$('stkLibBatch').onclick=()=>{stkLibBatch=!stkLibBatch;stkLibSel.clear();renderStickerLib()}}catch(e){}
 try{$('stkLibDelSel').onclick=()=>{if(!stkLibSel.size)return toast('先点选要删除的表情包');lsSet('l_stickers',JSON.stringify(getStickers().filter(v=>!stkLibSel.has(v.id))));toast('已删除 '+stkLibSel.size+' 个表情包');stkLibSel.clear();stkLibBatch=false;renderStickerLib();refreshAllStickerPanels()}}catch(e){}
 
+/* ================= 字体库：画廊点选 + 手动直链；全局 / 每APP独立（按梦角隔离） =================
+   存储（l_ 前缀自动进云同步/备份，只存名+链接）：l_fonts_v1 我的字体、l_font_global 全局、
+   l_font_app_v1 {梦角id:{app:字体id|'__sys'|''跟随全局}}、l_font_gallery_cache 画廊缓存。 */
+const FONT_APPS=[['wechat','微信',['wechatScreen','chatScreen']],['imessage','iMessage',['imsgContactsScreen','imsgScreen','imsgInfoScreen']],['moru','moru',['moruContactsScreen','moruChatScreen']],['instagram','Instagram',['igScreen','igChatScreen','igChatSet']],['weibo','微博',['weiboScreen','wbProfScreen']],['threads','Threads',['threadsContactsScreen','threadsScreen']],['chuanxun','传讯',['chuanxunContactsScreen','chuanxunChatScreen']],['music','网易云音乐',['musicScreen','musicSetScreen']],['cinema','一起看',['cinemaScreen']],['tarot','塔罗',['tarotScreen']],['letter','写信',['lettersScreen','letterReadScreen','letterWriteScreen']],['survey','问卷',['surveyScreen']],['icity','iCity',['icityScreen']],['call','通话',['callScreen']],['pet','陪伴',['petScreen']],['phone','他的手机',['petPhoneScreen']],['notes','备忘录',['notesScreen']],['period','小月历',['periodScreen']]];
+const FONT_SYS_STACK='-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif';
+const fontList=()=>{const v=J('l_fonts_v1',[]);return Array.isArray(v)?v.filter(f=>f&&f.id&&f.url):[]};
+const fontById=id=>fontList().find(f=>f.id===id)||null;
+const fontFam=id=>'syfont-'+String(id).replace(/[^A-Za-z0-9_-]/g,'');
+function fontSave(list){S('l_fonts_v1',list);try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}}
+function fontCssUrl(u){return String(u).replace(/\\/g,'\\\\').replace(/'/g,"%27").replace(/\(/g,'%28').replace(/\)/g,'%29')}
+function fontFaceCss(f){const ext=(String(f.url).split('?')[0].match(/\.(\w+)$/)||[])[1]||'';const fmt={ttf:'truetype',otf:'opentype',woff:'woff',woff2:'woff2'}[ext.toLowerCase()];return "@font-face{font-family:'"+fontFam(f.id)+"';src:url('"+fontCssUrl(f.url)+"')"+(fmt?" format('"+fmt+"')":'')+";font-display:swap}"}
+let fontGalleryCache=null,fontGalleryLoading=false;
+function fontGallery(){if(fontGalleryCache)return fontGalleryCache;const v=J('l_font_gallery_cache',[]);fontGalleryCache=Array.isArray(v)?v:[];return fontGalleryCache}
+/* 画廊公开接口：与画廊站自己一样读已通过的字体列表，新增字体刷新就能拉到 */
+async function fontFetchGallery(force){
+if(fontGalleryLoading)return;fontGalleryLoading=true;
+const st=$('fontGalleryState');if(st&&force)st.textContent='正在拉取画廊字体…';
+try{
+const u='https://faqjazoxdqinzwukrpkx.supabase.co/rest/v1/items?select=id,name,author_name,font_url,font_category,created_at&type=eq.font&status=eq.approved&deleted_at=is.null&order=created_at.desc&limit=500';
+const k='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhcWphem94ZHFpbnp3dWtycGt4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3OTMxMjEsImV4cCI6MjEwNDM2OTEyMX0.3zRQTqoF8w0XUEMOrYyVvV2v3Km7Yu6_YoVL-4VYVHc';
+const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
+const r=await fetch(u,{headers:{apikey:k,Authorization:'Bearer '+k},signal:ctl.signal});clearTimeout(tm);
+if(!r.ok)throw new Error('HTTP '+r.status);
+const rows=await r.json();
+fontGalleryCache=(Array.isArray(rows)?rows:[]).filter(x=>x&&x.font_url&&/^https:\/\//i.test(x.font_url)).map(x=>({gid:String(x.id),name:String(x.name||'未命名字体'),author:String(x.author_name||''),url:String(x.font_url),cat:String(x.font_category||'')}));
+S('l_font_gallery_cache',fontGalleryCache);
+if(st)st.textContent='画廊共 '+fontGalleryCache.length+' 个字体，点「使用」加进我的字体。';
+}catch(e){
+if(st)st.textContent=fontGallery().length?('画廊刷新失败，先显示上次拉到的 '+fontGallery().length+' 个；也可以手动导入直链。'):'画廊字体拉取失败，检查网络后点「刷新画廊字体」；也可以手动导入直链。';
+}
+fontGalleryLoading=false;renderFontGallery();applyFonts(true);
+}
+function fontAdd(name,url,author,gid){
+const list=fontList();
+const exist=list.find(f=>f.url===url);
+if(exist)return exist;
+const f={id:uid(),name:name||'未命名字体',url:url,author:author||'',gid:gid||''};
+list.push(f);fontSave(list);return f;
+}
+async function fontTryLoad(f){
+try{
+if(!window.FontFace)return true;
+const ff=new FontFace(fontFam(f.id),"url('"+fontCssUrl(f.url)+"')");
+const done=await Promise.race([ff.load().then(()=>true).catch(()=>false),sleep(20000).then(()=>'timeout')]);
+if(done===true){try{document.fonts.add(ff)}catch(e){}return true}
+return done;
+}catch(e){return false}
+}
+function fontRow(f,opts){
+opts=opts||{};
+const row=mel('div');row.style.cssText='display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #f2f2f2';
+const main=mel('div');main.style.cssText='flex:1;min-width:0';
+const nm=mel('div','',f.name+(f.author?' · '+f.author:''));nm.style.cssText='font-size:13px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+const pv=mel('div','','我许愿一个有你的冬天 Aa 123');pv.style.cssText='font-size:17px;color:#111;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+pv.dataset.fontFam=fontFam(opts.previewId||f.id);
+main.append(nm,pv);row.append(main);
+(opts.buttons||[]).forEach(b=>{const btnEl=mel('button','',b[0]);btnEl.style.cssText='flex:none;padding:7px 12px;border-radius:999px;border:1px solid #e5e5e5;background:#fff;font-size:12px';btnEl.onclick=b[1];row.append(btnEl)});
+return row;
+}
+let fontPvObserver=null;
+function fontObservePreviews(box){
+try{
+if(fontPvObserver)fontPvObserver.disconnect();
+fontPvObserver=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.style.fontFamily="'"+en.target.dataset.fontFam+"',"+FONT_SYS_STACK;fontPvObserver.unobserve(en.target)}})},{root:null,rootMargin:'200px'});
+box.querySelectorAll('[data-font-fam]').forEach(el=>fontPvObserver.observe(el));
+}catch(e){box.querySelectorAll('[data-font-fam]').forEach(el=>{el.style.fontFamily="'"+el.dataset.fontFam+"',"+FONT_SYS_STACK})}
+}
+function renderFontGallery(){
+const box=$('fontGalleryList');if(!box)return;box.replaceChildren();
+const gal=fontGallery(),mine=fontList();
+if(!gal.length){box.append(mel('div','subnote','还没有拉到画廊字体，点上面「刷新画廊字体」。'));return}
+gal.forEach(g=>{
+const added=mine.find(f=>f.url===g.url);
+const btns=added?[['已加入',()=>toast('已经在「我的字体」里了')]]:[['使用',async()=>{
+const f=fontAdd(g.name,g.url,g.author,g.gid);applyFonts(true);renderFontLib();
+toast('已加入「'+g.name+'」，在下面选全局或某个 APP 用它');
+fontTryLoad(f).then(ok=>{if(ok===false)toast('「'+g.name+'」加载失败，可能是链接失效，先保留在字体库里')});
+}]];
+box.append(fontRow(g,{previewId:'gal-'+g.gid,buttons:btns}));
+});
+fontObservePreviews(box);
+}
+let fontSetChar=null;
+function renderFontLib(){
+const mine=$('fontMineList');if(!mine)return;
+const list=fontList();mine.replaceChildren();
+if(!list.length)mine.append(mel('div','subnote','还没有字体，从上面画廊点「使用」，或手动导入直链。'));
+list.forEach(f=>{
+mine.append(fontRow(f,{buttons:[['删除',()=>{
+if(!confirm('删除字体「'+f.name+'」？用到它的地方会回到跟随全局/系统字体。'))return;
+fontSave(fontList().filter(x=>x.id!==f.id));
+if(ls('l_font_global')===f.id)lsSet('l_font_global','');
+const map=J('l_font_app_v1',{});Object.keys(map||{}).forEach(cid=>{Object.keys(map[cid]||{}).forEach(a=>{if(map[cid][a]===f.id)delete map[cid][a]})});S('l_font_app_v1',map);
+applyFonts(true);renderFontLib();toast('已删除「'+f.name+'」');
+}]]}));
+});
+fontObservePreviews(mine);
+const gs=$('fontGlobalSel');
+if(gs){gs.replaceChildren();const o0=mel('option','','系统字体（默认）');o0.value='';gs.append(o0);
+list.forEach(f=>{const o=mel('option','',f.name);o.value=f.id;gs.append(o)});
+gs.value=ls('l_font_global')||'';if(gs.value!== (ls('l_font_global')||''))gs.value='';
+gs.onchange=()=>{lsSet('l_font_global',gs.value);try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}applyFonts(true);toast(gs.value?'全局字体已换':'全局字体已回到系统字体')};}
+const cs=$('fontCharSel'),chars=loadCharacters();
+if(cs){if(!fontSetChar||!charById(fontSetChar))fontSetChar=chars.length?chars[0].id:null;
+cs.replaceChildren();if(!chars.length){const o=mel('option','','还没有梦角');cs.append(o)}
+chars.forEach(c=>{const o=mel('option','',c.name);o.value=c.id;cs.append(o)});
+if(fontSetChar)cs.value=fontSetChar;
+cs.onchange=()=>{fontSetChar=cs.value;renderFontLib()};}
+const al=$('fontAppList');if(al){al.replaceChildren();
+const map=J('l_font_app_v1',{});const mine2=(fontSetChar&&map[fontSetChar])||{};
+FONT_APPS.forEach(([k,n])=>{
+const row=mel('div');row.style.cssText='display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid #f6f6f6';
+const lb=mel('div','',n);lb.style.cssText='flex:none;width:96px;font-size:13px;color:#333';
+const sel=mel('select');sel.style.cssText='flex:1;min-width:0;padding:8px;border-radius:10px;border:1px solid #ddd';
+const o0=mel('option','','跟随全局');o0.value='';sel.append(o0);
+const os=mel('option','','系统字体');os.value='__sys';sel.append(os);
+list.forEach(f=>{const o=mel('option','',f.name);o.value=f.id;sel.append(o)});
+sel.value=mine2[k]||'';if(sel.value!==(mine2[k]||''))sel.value='';
+sel.onchange=()=>{if(!fontSetChar)return toast('先新增一位梦角');const m=J('l_font_app_v1',{});m[fontSetChar]=m[fontSetChar]||{};if(sel.value)m[fontSetChar][k]=sel.value;else delete m[fontSetChar][k];S('l_font_app_v1',m);try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}applyFonts(true);toast(n+' 字体已更新')};
+row.append(lb,sel);al.append(row);
+});}
+renderFontGallery();
+if(!fontGallery().length&&!fontGalleryLoading)fontFetchGallery(false);
+}
+try{$('fontGalleryRefresh').onclick=()=>fontFetchGallery(true)}catch(e){}
+try{$('fontImpBtn').onclick=async()=>{
+const name=($('fontImpName').value||'').trim(),url=($('fontImpUrl').value||'').trim();
+if(!/^https:\/\//i.test(url))return toast('请粘贴 https 开头的字体直链');
+if(!/\.(ttf|otf|woff2?|eot)(\?|#|$)/i.test(url))return toast('链接要指向字体文件（TTF / OTF / WOFF），网盘分享链接用不了');
+const btnEl=$('fontImpBtn');btnEl.disabled=true;btnEl.textContent='正在加载字体…';
+const f=fontAdd(name||decodeURIComponent((url.split('/').pop()||'字体').split('?')[0].replace(/\.\w+$/,'')),url,'','');
+applyFonts(true);
+const ok=await fontTryLoad(f);
+btnEl.disabled=false;btnEl.textContent='导入字体';
+if(ok===false){fontSave(fontList().filter(x=>x.id!==f.id));applyFonts(true);renderFontLib();return toast('这个字体加载失败，检查直链能不能直接打开')}
+$('fontImpName').value='';$('fontImpUrl').value='';renderFontLib();
+toast(ok==='timeout'?'已导入，字体比较大，第一次用会慢慢加载':'已导入「'+f.name+'」，在下面选全局或某个 APP 用它');
+}}catch(e){}
+/* 应用字体：全局打底（桌面/锁屏/设置跟全局），每APP按当前梦角覆写；只生成规则不下载未用字体 */
+let fontAppliedSig='';
+function applyFonts(force){
+try{
+const list=fontList(),globalId=ls('l_font_global')||'';
+const ch=ctxChar(),cid=ch?ch.id:'';
+const map=J('l_font_app_v1',{});const mine=(cid&&map[cid])||{};
+const sig=JSON.stringify([list.map(f=>f.id+f.url),globalId,cid,mine,fontGallery().map(g=>g.gid+g.url)]);
+if(!force&&sig===fontAppliedSig)return;fontAppliedSig=sig;
+let css=list.map(fontFaceCss).join('\n');
+css+='\n'+fontGallery().map(g=>fontFaceCss({id:'gal-'+g.gid,url:g.url})).join('\n');
+const gf=fontById(globalId);
+if(gf)css+="\nbody,body *:not(.sy-keepfont){font-family:'"+fontFam(gf.id)+"',"+FONT_SYS_STACK+"!important}";
+FONT_APPS.forEach(([k,n,scrs])=>{
+const v=mine[k];if(!v)return;
+const fam=v==='__sys'?FONT_SYS_STACK:(fontById(v)?("'"+fontFam(v)+"',"+FONT_SYS_STACK):null);
+if(!fam)return;
+const sel=scrs.map(id=>'#'+id+',#'+id+' *:not(.sy-keepfont)').join(',');
+css+='\n'+sel+'{font-family:'+fam+'!important}';
+});
+let st=document.getElementById('syFontCss');
+if(!st){st=document.createElement('style');st.id='syFontCss';document.head.append(st)}
+if(st.textContent!==css)st.textContent=css;
+}catch(e){}
+}
+try{applyFonts(true);setInterval(()=>applyFonts(false),1500);document.addEventListener('click',()=>setTimeout(()=>applyFonts(false),60),true)}catch(e){}
+
+
 /* ================= 收藏系统 ================= */
 let FAVS;try{FAVS=J('l_favorites',[])
 }catch(__e){__rep(__e,1113)}
@@ -9035,7 +9231,7 @@ try{$('vidProb').oninput=()=>{$('vidProbVal').textContent=$('vidProb').value+'%'
 }catch(__e){__rep(__e,1908)}
 
 /* ================= 设置：导航 / 填充 / 保存 ================= */
-window.__s=1911;const SEC_TITLES={characters:'梦角管理',names:'名字设置',portraits:'立绘库',appearance:'外观与桌面',avatars:'头像',bubbles:'APP 气泡更换',probs:'机率设置',icons:'图标更换',widgets:'桌面小组件',cards:'字卡管理',voicelib:'语音库',stickerlib:'表情包库',chat:'聊天与回复设置',pin:'锁屏密码',notify:'通知',music:'网易云接口',data:'数据管理与备份',moments:'朋友圈设置',sylock:'锁手机',syblock:'拉黑',syclear:'清除数据',syinstall:'添加到桌面'};
+window.__s=1911;const SEC_TITLES={characters:'梦角管理',names:'名字设置',portraits:'立绘库',appearance:'外观与桌面',avatars:'头像',bubbles:'APP 气泡更换',probs:'机率设置',icons:'图标更换',widgets:'桌面小组件',cards:'字卡管理',voicelib:'语音库',stickerlib:'表情包库',fontlib:'字体库',chat:'聊天与回复设置',pin:'锁屏密码',notify:'通知',music:'网易云接口',data:'数据管理与备份',moments:'朋友圈设置',sylock:'锁手机',syblock:'拉黑',syclear:'清除数据',syinstall:'添加到桌面'};
 window.__s=1912;let curSec='';
 let setFromChat=false;
 
@@ -9180,6 +9376,7 @@ if(curSec==='characters')renderCharManager();
 if(curSec==='portraits'){portCharId=null;renderPortraits()}
 if(curSec==='voicelib'){vlCharId=null;vlRenderLib()}
 if(curSec==='stickerlib')renderStickerLib()
+if(curSec==='fontlib')renderFontLib()
 }
 function renderSetRight(){const r=$('setRight');if(!r)return;r.replaceChildren();if(curSec!=='cards')return;[['lib','字卡库'],['imp','字卡导入']].forEach(([k,n])=>{const b=document.createElement('button');b.className='set-tab'+(cardTab===k?' on':'');b.textContent=n;b.onclick=()=>setCardTab(k);r.append(b)})}
 function setCardTab(t){if(t!=='lib'&&t!=='imp')t='lib';cardTab=t;$('cardsPageLib').classList.toggle('hidden',t!=='lib');$('cardsPageImp').classList.toggle('hidden',t!=='imp');if(t==='lib')showCardPoolPicker();renderSetRight();document.querySelector('#settingsScreen .app-body').scrollTop=0}
@@ -24107,7 +24304,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-3*/
+/*SY_MAIN_END_20261224-4*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24178,7 +24375,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-3',SY_SW_VER=99;
+var SY_VERSION='20261224-4',SY_SW_VER=100;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
