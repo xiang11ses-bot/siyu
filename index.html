@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261224-24">
+<meta name="sy-version" content="20261224-25">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24427,7 +24427,7 @@ window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gS
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
-/*SY_MAIN_END_20261224-24*/
+/*SY_MAIN_END_20261224-25*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -24498,7 +24498,7 @@ var iv=setInterval(function(){
  * 正在点按/停在聊天页就无限延后。每次发版 bump sw VERSION、SY_SW_VER、
  * SY_VERSION 与 mainApp 尾部 SY_MAIN_END 标记。 */
 (function(){
-var SY_VERSION='20261224-24',SY_SW_VER=120;
+var SY_VERSION='20261224-25',SY_SW_VER=121;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -29186,8 +29186,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    if(lk){var fired=false;var go=function(e){if(e){e.preventDefault();e.stopPropagation();}if(fired)return;fired=true;snooze(latest||0);lk.textContent='正在打开下载…';var url=lk.href;
      var sub=bar.querySelector('div div+div');if(sub)sub.textContent='如果没开始下载，等一下会自动换一种方式打开';
      var done=function(){fired=false;lk.textContent='更新安卓版';if(sub)sub.innerHTML='还没下载？<u>点这里复制下载链接</u>，粘贴到浏览器打开';};
-     try{if(window.SiyuNative&&SiyuNative.openExternalUrl){SiyuNative.openExternalUrl(url);}}catch(err){}
-     setTimeout(function(){if(!document.hidden){try{location.href=url;}catch(err){}}},900);
+     var opened=false;
+     try{if(window.SiyuNative&&SiyuNative.openExternalUrl){SiyuNative.openExternalUrl(url);opened=true;}}catch(err){}
+     try{if(!opened&&window.SiyuApp&&SiyuApp.openExternalUrl){SiyuApp.openExternalUrl(url);opened=true;}}catch(err){}
+     try{if(!opened&&window.Android&&Android.openExternalUrl){Android.openExternalUrl(url);opened=true;}}catch(err){}
+     setTimeout(function(){if(!document.hidden){try{var w=window.open(url,'_blank');if(!w)location.href=url;}catch(err){try{location.href=url;}catch(e2){}}}},700);
+     setTimeout(function(){if(!document.hidden){try{location.href='intent://xiang11ses-bot.github.io/siyu/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;end';}catch(err){}}},1800);
      setTimeout(function(){if(!document.hidden){done();bar.onclick=function(ev){if(ev.target.id==='syApkUpdateClose')return;ev.preventDefault();snooze(latest||0);try{navigator.clipboard.writeText(url).then(function(){lk.textContent='链接已复制';});}catch(err){lk.textContent='长按复制链接';}if(sub)sub.textContent=url;};}},2600);};
     lk.addEventListener('touchend',go,{passive:false});lk.addEventListener('click',go);
     bar.addEventListener('touchend',function(e){if(e.target.id==='syApkUpdateClose')return;go(e);},{passive:false});
@@ -29211,7 +29215,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    if(code>=48)return;
    if(!code&&!isWv)return;
    if(!code&&tries<6){tries++;setTimeout(decide,500);return;}
-   if(!code)return;
+   if(!code)code=1; /* 安卓 WebView 读不到版本=1.0等极旧壳（新壳UA必带标记），按旧版弹横幅 */
    var settled=false;
    function onVersion(v){
     if(settled)return;settled=true;
@@ -29488,7 +29492,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261224-24';
+ var WEB_VER='20261224-25';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
