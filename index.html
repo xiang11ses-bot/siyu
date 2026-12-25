@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-18">
+<meta name="sy-version" content="20261225-19">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5082,7 +5082,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div id="wgtMoreBox"></div>
 </div>
 <div class="set-sec hidden" id="sec-spark"><div id="sparkSetBox"></div></div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept="*/*" style="display:none"><input id="mergeChatInput" type="file" accept="*/*" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261225-18｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开或切到后台再回来时会检查更新，使用中不会中途刷新打断你；想马上更新就点上面的「检查更新」。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept="*/*" style="display:none"><input id="mergeChatInput" type="file" accept="*/*" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261225-19｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开或切到后台再回来时会检查更新，使用中不会中途刷新打断你；想马上更新就点上面的「检查更新」。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -6014,8 +6014,19 @@ const CHAR_KEY='pc_characters_v1';
 const PLACEHOLDER_AV=PLACEHOLDER_AV_EARLY;
 const PLACEHOLDER_STAND=PLACEHOLDER_STAND_EARLY;
 const PLACEHOLDER_CALL=PLACEHOLDER_AV;
-let __charRaw=null,__charCache=[];function loadCharacters(){try{const raw=ls(CHAR_KEY)||'[]';if(raw===__charRaw)return __charCache;const a=JSON.parse(raw);__charRaw=raw;__charCache=Array.isArray(a)?a.filter(c=>c&&c.id&&c.name):[];return __charCache}catch{return[]}}
-function saveCharacters(list){lsSet(CHAR_KEY,JSON.stringify(list||[]))}
+let __charRaw=null,__charCache=[];function loadCharacters(){try{const raw=ls(CHAR_KEY)||'[]';if(raw===__charRaw)return __charCache;let a=JSON.parse(raw);a=Array.isArray(a)?a.filter(c=>c&&c.id&&c.name):[];
+ if(!a.length){try{const mir=JSON.parse(localStorage.getItem('sy_chars_mirror_v1')||'[]');if(Array.isArray(mir)&&mir.length){a=mir.filter(c=>c&&c.id&&c.name);if(a.length)lsSet(CHAR_KEY,JSON.stringify(a))}}catch(_){}}
+ if(!a.length){try{const rec=syRecoverCharsFromOrphans();if(rec.length){a=rec;lsSet(CHAR_KEY,JSON.stringify(a));try{localStorage.setItem('sy_chars_mirror_v1',JSON.stringify(a))}catch(_){}}}catch(_){}}
+ __charRaw=ls(CHAR_KEY)||raw;__charCache=a;return __charCache}catch{return[]}}
+function saveCharacters(list){const v=JSON.stringify(list||[]);lsSet(CHAR_KEY,v);try{if(list&&list.length)localStorage.setItem('sy_chars_mirror_v1',v)}catch(_){}}
+/* 梦角名单丢失恢复：聊天/设置等 l_ 数据还在时，按孤儿键里的梦角 id 重建名单，
+   名字优先取一起听/通话等已存名字，取不到先用「梦角」占位，用户可在梦角管理改名。
+   只在名单为空时跑，绝不覆盖已有名单。 */
+function syRecoverCharsFromOrphans(){const ids=new Map();const pref=['l_chat_log_','l_imsg_log_','l_moru_','l_cx_','l_threads_posts_','l_cfg_','l_duo_name_char_'];
+ try{for(let i=0;i<LSX.length;i++){const k=LSX.key(i);if(!k)continue;for(const pf of pref){if(k.indexOf(pf)===0){let id=k.slice(pf.length);if(id&&id!=='pet'&&id.indexOf('_')<0&&!/unread|wall|cfg|posts/.test(id)){if(!ids.has(id))ids.set(id,0);ids.set(id,ids.get(id)+1)}break}}}}catch(_){}
+ const out=[];ids.forEach((n,id)=>{let name='';try{name=ls('l_duo_name_char_'+id)||ls('l_call_name_'+id)||''}catch(_){}
+  out.push({id:id,name:name||'梦角',recovered:true})});
+ return out}
 function charById(id){if(!id)return null;return loadCharacters().find(c=>c.id===id)||null}
 function firstChar(){const l=loadCharacters();return l.length?l[0]:null}
 function randomChar(){const l=loadCharacters();return l.length?pick(l):null}
@@ -10919,7 +10930,7 @@ window.__s=2478;const bkSecret=k=>/cookie|token|secret|api[_-]?key|passw/i.test(
 function bkFnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
 function collectLocalData(withSecrets){
  const out={};
- for(let i=0;i<LSX.length;i++){const k=LSX.key(i);if(k&&k.startsWith('l_')&&(withSecrets||!bkSecret(k)))out[k]=LSX.getItem(k)}
+ for(let i=0;i<LSX.length;i++){const k=LSX.key(i);if(k&&(k.startsWith('l_')||k.startsWith('pc_'))&&(withSecrets||!bkSecret(k)))out[k]=LSX.getItem(k)}
  return out;
 }
 window.__s=2485;const bkOpen=(name,stores)=>new Promise((res,rej)=>{
@@ -26382,7 +26393,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-18*/
+/*SY_MAIN_END_20261225-19*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26458,7 +26469,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-18',SY_SW_VER=177;
+var SY_VERSION='20261225-19',SY_SW_VER=178;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -30841,7 +30852,7 @@ function fmtTime(ts){if(!ts)return'从未';var d=new Date(ts);return d.getFullYe
 function collectStorage(){
  var out={},LSX=window.LSX;if(!LSX)return out;
  for(var i=0;i<LSX.length;i++){var k=LSX.key(i);
-  if(k&&(k.indexOf('l_')===0||k.indexOf('sy-vl-')===0)&&!secret(k))out[k]=LSX.getItem(k)}
+  if(k&&(k.indexOf('l_')===0||k.indexOf('pc_')===0||k.indexOf('sy-vl-')===0)&&!secret(k))out[k]=LSX.getItem(k)}
  return out;
 }
 function openDB(name,stores){return new Promise(function(res,rej){
@@ -31045,6 +31056,11 @@ async function download(uid,remote){
  setTimeout(function(){location.reload()},800);
 }
 async function upload(uid,manual){
+ try{var _st=collectStorage();var _chars=[];try{_chars=JSON.parse(_st['pc_characters_v1']||'[]')}catch(e){}
+  var _m=meta();if((!Array.isArray(_chars)||!_chars.length)&&(_m.lastHash||_m.lastSyncedAt)){
+   say('本机梦角名单是空的，已暂停上传避免覆盖云端；正在从云端恢复…');
+   var _remote=await fetchRemoteMeta(uid);if(_remote){await download(uid,_remote);return}
+   say('本机梦角名单是空的，云端也没有数据，已暂停上传');return}}catch(e){if(e&&/云端/.test(e.message||''))throw e}
  if(!manual&&Date.now()-lastUploadAt<MIN_UPLOAD_GAP){dirty=true;say('已同步 · 稍后自动上传');return}
  lastUploadAt=Date.now();
  say('正在整理全部数据…');
@@ -31107,7 +31123,7 @@ async function syncNow(manual){
   var remoteAt=Date.parse(remote.updated_at)||0;
   var sig=await signature();
   var localChanged=dirty||(m.lastHash&&sig!==lastSig&&lastSig!=='')||(m.lastSig&&sig!==m.lastSig)||!!m.dirtyAt;
-  if(!localHasData()&&remoteAt>(m.lastSyncedAt||0)){await download(s.user_id,remote);return}
+  if(!localHasData()){await download(s.user_id,remote);return}
   if(remoteAt>(m.lastSyncedAt||0)+1000){
    var localAt=m.dirtyAt||0;
    if(localChanged&&localAt>remoteAt){await upload(s.user_id,manual);return}
