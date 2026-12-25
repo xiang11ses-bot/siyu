@@ -1,6 +1,6 @@
 /* Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v167';
+const VERSION='v168';
 const CACHE='pocket-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='pocket-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
@@ -17,18 +17,20 @@ const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" c
 /* ---------- 安装：把新版本完整缓存好；失败则放弃本次更新，旧版本继续可用 ---------- */
 self.addEventListener('install',event=>{
 event.waitUntil((async()=>{
-try{
-const cache=await caches.open(CACHE);
+/* 先确认新版 index 真的拉得到且完整；拉不到/截断才放弃，旧版继续可用 */
 const res=await fetch('./index.html',{cache:'no-store'});
 if(!res.ok||!(await validShell(res)))throw new Error('index.html 预缓存不完整，放弃本次更新');
+try{
+const cache=await caches.open(CACHE);
 await cache.put('./index.html',res.clone());
 await cache.put('./',res);
 for(const f of CORE.slice(1)){try{await cache.add(new Request(f,{cache:'reload'}))}catch(_){}}
 }catch(err){
-try{await caches.delete(CACHE)}catch(_){}
-throw err; // 安装失败 → 浏览器继续使用旧版 Service Worker，不影响现有使用
+/* 新版明明拉到了，只是写缓存失败（容量不足等）：不要放弃更新卡死在旧版
+   （潘寒网页版卡在旧版多次更新还是旧版）。照样接管，激活时清旧缓存，
+   下一次打开直接从网络拉新版。 */
 }
-await self.skipWaiting(); /* 新版缓存就绪立即接管，页面收到通知后自动刷新一次（打字中延后） */
+await self.skipWaiting(); /* 新版就绪立即接管；页面只在打开/切回/手动检查时刷新一次 */
 })());
 });
 
@@ -73,7 +75,11 @@ const recovering=new URL(event.request.url).searchParams.has('syboot')||new URL(
 if(cached&&!recovering&&(await validShell(cached))){event.waitUntil(updateShell());return cached}
 /* 无缓存 / 缓存已被截断污染 / 页面要求重新读取：绕过 HTTP 缓存抓一份完整的并修复缓存 */
 try{
-const res=await fetch('./index.html?syfresh='+Date.now(),{cache:'no-store'});
+let res=await fetch('./index.html?syfresh='+Date.now(),{cache:'no-store'});
+if(!res||!res.ok||!(await validShell(res))){
+ /* 大文件偶发截断/失败时再试一次，别直接退回旧缓存让人以为更新没用 */
+ try{res=await fetch('./index.html?syfresh='+Date.now()+'r',{cache:'reload'})}catch(_){}
+}
 if(res&&res.ok&&(await validShell(res))){
  const cache=await caches.open(CACHE);
  await cache.put('./index.html',res.clone());await cache.put('./',res.clone());
