@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-27">
+<meta name="sy-version" content="20261225-28">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -35,7 +35,7 @@ try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message
    本脚本在 head 最早执行：兜底推进 Loading 进度；开屏停留超过 3.5 秒无条件显示进入/重新载入，
    不依赖登录门（新装/未登录/登录请求卡住也要能进登录页或重载），绝不卡死在开屏。 */
 (function(){var t0=Date.now();
-/* SW 注册在页尾（20261225-27 恢复版：head 早期注册在 APP WebView/慢设备上会干扰启动，已撤） */
+/* SW 注册在页尾（20261225-28 恢复版：head 早期注册在 APP WebView/慢设备上会干扰启动，已撤） */
 /* 修复载入：注销 SW+只清程序外壳缓存后直拉新版。梦角/聊天在
    localStorage/IndexedDB，不受影响；绝不清网站数据。 */
 window.__syRepairLoad=function(){var go=function(){location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''))};var jobs=[];try{if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}try{if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('pocket-companion-')===0||k.indexOf('l-companion-')===0}).map(function(k){return caches.delete(k)}))}))}catch(e){}if(!jobs.length){go();return}Promise.all(jobs).then(go,go);setTimeout(go,3000)};
@@ -56,7 +56,7 @@ function tick(){try{
   if(!window.__appReady&&Date.now()-t0>(lockVisible?40000:25000)&&document.body){
    var tried=0,repaired=0;try{tried=sessionStorage.getItem('sy_white_retry')==='1';repaired=sessionStorage.getItem('sy_white_repair')==='1'}catch(_){}
    if(!tried){try{sessionStorage.setItem('sy_white_retry','1')}catch(_){}location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''));return;}
-   /* 20261225-27：不再自动修复载入（慢设备启动中被误判白屏会循环重载），
+   /* 20261225-28：不再自动修复载入（慢设备启动中被误判白屏会循环重载），
       只显示带「修复载入」按钮的卡，用户点了才清外壳缓存。 */
    if(!hint){hint=document.createElement('div');hint.id='syBootHint';
     hint.style.cssText='position:fixed;left:24px;right:24px;bottom:11%;z-index:100001;background:rgba(255,255,255,.95);color:#4a4066;border-radius:18px;padding:16px 18px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;font-size:15px;line-height:1.6;box-shadow:0 14px 40px rgba(30,20,60,.35)';
@@ -6043,7 +6043,7 @@ const PLACEHOLDER_AV=PLACEHOLDER_AV_EARLY;
 const PLACEHOLDER_STAND=PLACEHOLDER_STAND_EARLY;
 const PLACEHOLDER_CALL=PLACEHOLDER_AV;
 let __charRaw=null,__charCache=[];function loadCharacters(){try{const raw=ls(CHAR_KEY)||'[]';if(raw===__charRaw)return __charCache;let a=JSON.parse(raw);a=Array.isArray(a)?a.filter(c=>c&&c.id&&c.name):[];
- if(!a.length){try{const mir=JSON.parse(localStorage.getItem('sy_chars_mirror_v1')||'[]');if(Array.isArray(mir)&&mir.length){a=mir.filter(c=>c&&c.id&&c.name);if(a.length)lsSet(CHAR_KEY,JSON.stringify(a))}}catch(_){}}
+ try{const mir=JSON.parse(localStorage.getItem('sy_chars_mirror_v1')||'[]');if(Array.isArray(mir)&&mir.length){if(!a.length){a=mir.filter(c=>c&&c.id&&c.name);if(a.length)lsSet(CHAR_KEY,JSON.stringify(a))}else{let _chg=false;a.forEach(c=>{const m=mir.find(x=>x&&x.id===c.id);if(m){['name','avatar','standing','callImg','wxName','imName','imRemark','imNick'].forEach(k=>{if((!c[k]||c[k]==='梦角')&&m[k]&&m[k]!=='梦角'){c[k]=m[k];_chg=true}});if(c.recovered&&c.avatar&&c.name&&c.name!=='梦角'){delete c.recovered;_chg=true}}});if(_chg)lsSet(CHAR_KEY,JSON.stringify(a))}}}catch(_){}
  if(!a.length){try{const rec=syRecoverCharsFromOrphans();if(rec.length){a=rec;lsSet(CHAR_KEY,JSON.stringify(a));try{localStorage.setItem('sy_chars_mirror_v1',JSON.stringify(a))}catch(_){}}}catch(_){}}
  __charRaw=ls(CHAR_KEY)||raw;__charCache=a;return __charCache}catch{return[]}}
 function saveCharacters(list){const v=JSON.stringify(list||[]);lsSet(CHAR_KEY,v);try{if(list&&list.length)localStorage.setItem('sy_chars_mirror_v1',v)}catch(_){}}
@@ -6052,8 +6052,8 @@ function saveCharacters(list){const v=JSON.stringify(list||[]);lsSet(CHAR_KEY,v)
    只在名单为空时跑，绝不覆盖已有名单。 */
 function syRecoverCharsFromOrphans(){const ids=new Map();const pref=['l_chat_log_','l_imsg_log_','l_moru_','l_cx_','l_threads_posts_','l_cfg_','l_duo_name_char_'];
  try{for(let i=0;i<LSX.length;i++){const k=LSX.key(i);if(!k)continue;for(const pf of pref){if(k.indexOf(pf)===0){let id=k.slice(pf.length);if(id&&id!=='pet'&&id.indexOf('_')<0&&!/unread|wall|cfg|posts/.test(id)){if(!ids.has(id))ids.set(id,0);ids.set(id,ids.get(id)+1)}break}}}}catch(_){}
- const out=[];ids.forEach((n,id)=>{let name='';try{name=ls('l_duo_name_char_'+id)||ls('l_call_name_'+id)||''}catch(_){}
-  out.push({id:id,name:name||'梦角',recovered:true})});
+ const out=[];ids.forEach((n,id)=>{let name='',avatar='';try{name=ls('l_duo_name_char_'+id)||ls('l_call_name_'+id)||'';const cfg=JSON.parse(ls('l_cfg_'+id)||'{}');if(cfg){name=name||cfg.name||cfg.charName||'';avatar=cfg.avatar||cfg.avatarUrl||''}const ig=JSON.parse(ls('l_ig')||'{}');const ip=ig&&ig.prof&&(ig.prof['c:'+id]||ig.prof[id]);if(ip){name=name||ip.name||ip.nick||'';avatar=avatar||ip.avatar||ip.img||''}const wb=JSON.parse(ls('l_wb_prof')||'{}');const wp=wb&&(wb['c:'+id]||wb[id]);if(wp){name=name||wp.name||wp.nick||'';avatar=avatar||wp.avatar||wp.img||''}}catch(_){}
+  const o={id:id,name:name||'梦角',recovered:true};if(avatar)o.avatar=avatar;out.push(o)});
  return out}
 function charById(id){if(!id)return null;return loadCharacters().find(c=>c.id===id)||null}
 function firstChar(){const l=loadCharacters();return l.length?l[0]:null}
@@ -26559,7 +26559,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-27*/
+/*SY_MAIN_END_20261225-28*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26635,7 +26635,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-27',SY_SW_VER=186;
+var SY_VERSION='20261225-28',SY_SW_VER=187;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -31109,6 +31109,14 @@ function syMergeChatStorage(oldSt,newSt){
      if(Array.isArray(chatsA[ck])&&chatsA[ck].length)chatsB[ck]=syMergeMsgs(chatsA[ck],chatsB[ck]||[]);
     });
     out[k]=JSON.stringify(ob);
+   }else if(k==='pc_characters_v1'){
+    var ca=JSON.parse(oldSt[k]||'[]'),cb=JSON.parse(out[k]||'[]');
+    if(Array.isArray(ca)&&ca.length){
+     if(!Array.isArray(cb)||!cb.length)out[k]=oldSt[k];
+     else{ca.forEach(function(c){if(!c||!c.id)return;var t=cb.find(function(x){return x&&x.id===c.id});
+      if(!t)cb.push(c);else['name','avatar','standing','callImg','wxName','imName','imRemark','imNick'].forEach(function(f){if((!t[f]||t[f]==='梦角')&&c[f]&&c[f]!=='梦角')t[f]=c[f]})});
+      out[k]=JSON.stringify(cb)}
+    }
    }else if(k==='l_spark_v1'){
     var spOld=JSON.parse(oldSt[k]||'null'),spNew=JSON.parse(out[k]||'null');
     if(spOld&&spOld.reset20261224&&!(spNew&&spNew.reset20261224))out[k]=oldSt[k];
@@ -31130,6 +31138,7 @@ async function applyAll(payload){
  if(!payload||payload.format!=='Siyu-Cloud-Sync'||!payload.storage)throw new Error('云端数据格式异常');
  var LSX=window.LSX,old=collectStorage();
  var merged=syMergeChatStorage(old,payload.storage);
+ if(!merged['pc_characters_v1']&&old['pc_characters_v1'])merged['pc_characters_v1']=old['pc_characters_v1'];
  for(var k in old)LSX.removeItem(k);
  for(var k2 in merged){if(!secret(k2))LSX.setItem(k2,merged[k2])}
  if(LSX.flush)await LSX.flush();
@@ -31470,8 +31479,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      try{if(window.SiyuNative&&SiyuNative.openExternalUrl){SiyuNative.openExternalUrl(url);opened=true;}}catch(err){}
      try{if(!opened&&window.SiyuApp&&SiyuApp.openExternalUrl){SiyuApp.openExternalUrl(url);opened=true;}}catch(err){}
      try{if(!opened&&window.Android&&Android.openExternalUrl){Android.openExternalUrl(url);opened=true;}}catch(err){}
-     setTimeout(function(){if(!document.hidden){try{location.href='intent://xiang11ses-bot.github.io/siyu/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(url)+';end';}catch(err){}}},700);
-     setTimeout(function(){if(!document.hidden){try{location.href='intent://xiang11ses-bot.github.io/siyu/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.huawei.browser;end';}catch(err){}}},1800);
+     setTimeout(function(){if(!document.hidden){try{location.href='intent://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(url)+';end';}catch(err){}}},700);
+     setTimeout(function(){if(!document.hidden){try{location.href='intent://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.huawei.browser;end';}catch(err){}}},1800);
      setTimeout(function(){if(!document.hidden){done();bar.onclick=function(ev){if(ev.target.id==='syApkUpdateClose')return;ev.preventDefault();snooze(latest||0);var _ta=document.createElement('textarea');_ta.value=url;_ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(_ta);_ta.select();var _ok=false;try{_ok=document.execCommand('copy');}catch(err){}_ta.remove();if(_ok)lk.textContent='链接已复制';else{try{navigator.clipboard.writeText(url).then(function(){lk.textContent='链接已复制';},function(){lk.textContent='长按复制链接';});}catch(err){lk.textContent='长按复制链接';}}if(sub){sub.textContent=url;sub.style.cssText='-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;word-break:break-all';}};}},2600);};
     lk.addEventListener('touchend',go,{passive:false});lk.addEventListener('click',go);
     bar.addEventListener('touchend',function(e){if(e.target.id==='syApkUpdateClose')return;go(e);},{passive:false});
@@ -31483,7 +31492,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      bar.remove();
    };
   }
-  var fallback='https://xiang11ses-bot.github.io/siyu/app/siyu.apk';
+  var fallback='https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/app/siyu.apk';
   /* 先确认真的有更新再弹，绝不凭 UA 缺失/桥失败就误判旧版：
      - 当前版本读得到且 >= 最新版：不弹（已是最新版）
      - 当前版本 >=48：原生应用内更新负责，网页横幅不弹
@@ -31811,7 +31820,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
      不再只弹一句提示：给一步步面板，每个按钮直达对应页面，找不到开关也有手动路径。 */
   try{console.log('SIYU_CMD:startUpdate:');}catch(e){}
   var old=document.getElementById('syOldUpd');if(old)old.remove();
-  var apk='https://xiang11ses-bot.github.io/siyu/app/siyu.apk';
+  var apk='https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/app/siyu.apk';
   var wrap=document.createElement('div');wrap.id='syOldUpd';
   wrap.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;font-family:sans-serif';
   function btn(id,label,primary){return '<button id="'+id+'" style="width:100%;padding:13px;border:0;border-radius:14px;font-size:15px;margin-top:10px;'+(primary?'background:#222;color:#fff':'background:#f2f2f2;color:#222')+'">'+label+'</button>';}
@@ -31830,7 +31839,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   function go(url){try{location.href=url;}catch(e){}}
   document.getElementById('syOldDl').onclick=function(){
    var b=this;b.textContent='正在打开浏览器下载…';
-   var host='xiang11ses-bot.github.io/siyu/app/siyu.apk';
+   var host='cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/app/siyu.apk';
    go('intent://'+host+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(apk)+';end');
    setTimeout(function(){if(!document.hidden)go('intent://'+host+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.huawei.browser;end');},1800);
    setTimeout(function(){if(!document.hidden)go('intent://'+host+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;end');},3600);
