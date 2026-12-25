@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-31">
+<meta name="sy-version" content="20261225-32">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -38,7 +38,7 @@ try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message
 /* SW 注册在页尾（20261225-28 恢复版：head 早期注册在 APP WebView/慢设备上会干扰启动，已撤） */
 /* 修复载入：注销 SW+只清程序外壳缓存后直拉新版。梦角/聊天在
    localStorage/IndexedDB，不受影响；绝不清网站数据。 */
-window.__syRepairLoad=function(){var go=function(){location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''))};var jobs=[];try{if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}try{if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('pocket-companion-')===0||k.indexOf('l-companion-')===0}).map(function(k){return caches.delete(k)}))}))}catch(e){}if(!jobs.length){go();return}Promise.all(jobs).then(go,go);setTimeout(go,3000)};
+window.__syRepairLoad=function(){var SRC=['https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/index.html','https://gh-proxy.com/https://raw.githubusercontent.com/xiang11ses-bot/siyu/main/index.html','https://raw.githubusercontent.com/xiang11ses-bot/siyu/main/index.html','./index.html?syfresh='+Date.now()];var i=0;function next(){if(i>=SRC.length){location.replace(location.pathname+'?syfresh='+Date.now());return}fetch(SRC[i++],{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(!t||t.length<500000||t.indexOf('mainApp')<0)throw 0;if(t.indexOf('<base')<0)t=t.replace(/<head[^>]*>/i,'$&<base href="'+location.origin+location.pathname.replace(/[^/]*$/,'')+'">');document.open();document.write(t);document.close()}).catch(next)}next()};
 function uiVisible(){var g=el('syGate');if(vis(g)&&!g.classList.contains('sy-gate-hide'))return true;var l=el('lockScreen');if(vis(l)&&!l.classList.contains('hidden')&&!l.classList.contains('booting'))return true;var h=el('homeScreen');if(window.__appReady&&vis(h))return true;return false}
 function showRescue(){var hint=el('syBootHint');if(!document.body)return;
  if(!hint||!el('syBootRepair')){if(hint)hint.remove();hint=document.createElement('div');hint.id='syBootHint';
@@ -26562,7 +26562,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-31*/
+/*SY_MAIN_END_20261225-32*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26638,7 +26638,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-31',SY_SW_VER=190;
+var SY_VERSION='20261225-32',SY_SW_VER=191;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -31796,7 +31796,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER=(function(){try{if(window.__syUpdate&&window.__syUpdate.version)return window.__syUpdate.version;var m=document.querySelector('meta[name="sy-version"]');if(m&&m.content)return m.content;}catch(e){}return '20261225-31';})();
+ var WEB_VER=(function(){try{if(window.__syUpdate&&window.__syUpdate.version)return window.__syUpdate.version;var m=document.querySelector('meta[name="sy-version"]');if(m&&m.content)return m.content;}catch(e){}return '20261225-32';})();
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||(/Android/i.test(ua)&&/;\s*wv\)/.test(ua));}
