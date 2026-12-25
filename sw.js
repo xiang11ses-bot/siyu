@@ -1,6 +1,6 @@
 /* Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v175';
+const VERSION='v176';
 const CACHE='pocket-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='pocket-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
@@ -97,9 +97,9 @@ async function handleNavigate(event){
 const cache=await caches.open(CACHE).catch(()=>null);
 const own=cache?await cache.match('./index.html'):null;
 const recovering=new URL(event.request.url).searchParams.has('syboot')||new URL(event.request.url).searchParams.has('syfresh');
-if(own&&!recovering&&(await validShell(own))){event.waitUntil(updateShell());return own}
+if(own&&(await validShell(own))){event.waitUntil(updateShell());return own}
 const anyCached=own||(await caches.match('./index.html'))||(await caches.match('./'));
-if(anyCached&&!recovering&&(await validShell(anyCached))){event.waitUntil(updateShell());return anyCached}
+if(anyCached&&(await validShell(anyCached))){event.waitUntil(updateShell());return anyCached}
 /* 无缓存 / 只有旧版缓存 / 页面要求更新：绕过 HTTP 缓存抓新版。
  * 关键兜底（iOS）：抓到完整新版就直接返回给页面，写缓存失败
  * （配额等）绝不再退回旧版——旧版就是这样卡死的。 */
