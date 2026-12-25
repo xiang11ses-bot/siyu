@@ -6,7 +6,7 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v201';
+const VERSION='v202';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -25,16 +25,27 @@ function offlineRes(){return new Response(OFFLINE_HTML,{status:200,headers:{'Con
 /* 一条线路拉外壳（20261225-33）：只走 jsDelivr，不再多线路竞速/换线路。
  * 镜像若比本机缓存旧就不用，绝不降级；拉不到退回缓存/自救页。 */
 async function fetchShellOne(minVer,ms){
+ /* 20261225-43 根治升不上去：旧版用总时长超时，4.2MB 外壳在慢网络下
+    还没下完就被掐断、每次从零重下，永远升不上去。改成停滞超时：
+    只要还在下就不掐，20 秒没数据才断。 */
  const ctl=(()=>{try{return new AbortController()}catch(_){return null}})();
- const to=ctl?setTimeout(()=>{try{ctl.abort()}catch(_){}},ms):null;
+ let stall=null;
+ const arm=()=>{if(stall)clearTimeout(stall);stall=setTimeout(()=>{try{ctl&&ctl.abort()}catch(_){}},20000)};
  try{
+  arm();
   const res=await fetch('./index.html?__vcheck='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined});
   if(!res||!res.ok)return null;
-  const text=await res.text();
+  arm();
+  let text='';
+  if(res.body&&res.body.getReader&&typeof TextDecoder!=='undefined'){
+   const rd=res.body.getReader(),dec=new TextDecoder();let parts=[];
+   for(;;){const x=await rd.read();if(x.done)break;arm();parts.push(dec.decode(x.value,{stream:true}))}
+   parts.push(dec.decode());text=parts.join('');
+  }else{text=await res.text()}
   if(!shellComplete(text))return null;
   if(minVer&&shellVer(text)<minVer)return null;
   return new Response(text,{status:200,headers:{'Content-Type':'text/html;charset=utf-8','x-sy-ver':String(shellVer(text))}});
- }catch(_){return null}finally{if(to)clearTimeout(to)}
+ }catch(_){return null}finally{if(stall)clearTimeout(stall)}
 }
 async function cachedMetaVer(cache){
  try{
@@ -42,6 +53,16 @@ async function cachedMetaVer(cache){
   if(m){const t=await race(m.text(),1500,'0');try{const j=JSON.parse(t);return j&&j.ok?(parseInt(j.ver,10)||0):0}catch(_){return 0}}
  }catch(_){}
  return 0;
+}
+async function anyMetaVer(){
+ try{
+  const keys=await race(caches.keys(),2500,[]);
+  let best=0;
+  for(const k of keys){if(!(k.startsWith('pocket-companion-')||k.startsWith('l-companion-')))continue;
+   const c=await race(caches.open(k),1500,null);if(!c)continue;
+   const v=await cachedMetaVer(c);if(v>best)best=v}
+  return best;
+ }catch(_){return 0}
 }
 async function anyCachedShell(){if(!self.caches)return null;
  const own=await race(caches.open(CACHE).then(c=>c.match('./index.html')),2500,null);
@@ -55,7 +76,7 @@ event.waitUntil((async()=>{
 try{
 const cache=await race(caches.open(CACHE),3000,null);
 if(cache)for(const f of CORE.slice(1)){await race(cache.add(new Request(f,{cache:'reload'})),3000,null)}
-const shell=await fetchShellOne(0,15000);if(shell)await cacheShell(shell.clone());
+const shell=await fetchShellOne(0,0);if(shell)await cacheShell(shell.clone());
 }catch(_){}
 await self.skipWaiting();
 })());
@@ -88,6 +109,7 @@ event.waitUntil((async()=>{
 try{
 const cache=await race(caches.open(CACHE),3000,null);
 if(cache&&await race(cache.match('./index.html'),2000,null))await cleanupOldShellCaches();
+else event.waitUntil(updateShell());
 }catch(_){}
 await self.clients.claim();
 const cs=await self.clients.matchAll({type:'window'});
@@ -124,21 +146,19 @@ const isCore=url=>CORE.some(f=>new URL(f,self.location).href===url)||url===new U
 async function handleNavigate(event){
 const recovering=new URL(event.request.url).searchParams.has('syboot')||new URL(event.request.url).searchParams.has('syfresh');
 const cached=await anyCachedShell();
-const cache0=await race(caches.open(CACHE),2500,null);
-const ownVer0=await cachedMetaVer(cache0);
-const cachedOk=!!cached; /* 有缓存先给缓存进站，绝不因缺校验标记删掉再靠网络重拉 */
-/* 20261225-42 救援卡旧版升上来消失：缓存外壳比 -42 旧时，打开先直拉新版进站，
-   不再把带救援卡的旧版喂回去；已是新版的缓存照常立刻给，不拖慢、不自刷新。 */
-if(!recovering&&cachedOk&&ownVer0&&ownVer0<2026122542){const fresh=await fetchShellOne(2026122542,10000);if(fresh){event.waitUntil(cacheShell(fresh.clone()));return fresh}event.waitUntil(updateShell());return cached.res}
-if(!recovering&&cachedOk&&ownVer0){event.waitUntil(updateShell());return cached.res}
-if(!recovering&&cachedOk&&!ownVer0){const fresh=await fetchShellOne(0,8000);if(fresh){event.waitUntil(cacheShell(fresh.clone()));return fresh}event.waitUntil(updateShell());return cached.res}
+const cachedOk=!!cached;
+/* 20261225-43：有缓存立刻给缓存进站，绝不先等网络（旧版等 8~10 秒拉新版，
+   慢网络拉不到又退回旧版，用户干等还升不上去）。新版在后台下好，
+   页面收到通知后在开机窗口自动换上，或弹可点的小提示。 */
+if(!recovering&&cachedOk){event.waitUntil(updateShell());return cached.res}
 if(recovering){
- const res=await fetchShellOne(ownVer0||0,cachedOk?8000:12000);
+ const ownVer0=await anyMetaVer();
+ const res=await fetchShellOne(ownVer0||0,0);
  if(res){event.waitUntil(cacheShell(res.clone()));return res}
  if(cachedOk)return cached.res;
  return offlineRes();
 }
-const res=await fetchShellOne(0,12000); /* 无缓存最多等12秒，超时给带进度/重试的修复页，不再卡在载入 */
+const res=await fetchShellOne(0,0); /* 无缓存：停滞超时拉取，拉不到给自救页自动重试 */
 if(res){event.waitUntil(cacheShell(res.clone()));return res}
 return offlineRes();
 }
@@ -146,10 +166,10 @@ return offlineRes();
 let lastShellCheck=0;
 async function updateShell(){
 try{
-if(Date.now()-lastShellCheck<5*60*1000)return;
+if(Date.now()-lastShellCheck<60*1000)return;
 lastShellCheck=Date.now();
 const cache=await race(caches.open(CACHE),3000,null);
-const ownVer=await cachedMetaVer(cache);
+const ownVer=await anyMetaVer();
 const ctl=(()=>{try{return new AbortController()}catch(_){return null}})();
 const to=ctl?setTimeout(()=>{try{ctl.abort()}catch(_){}},6000):null;
 let latest=0;
@@ -159,7 +179,7 @@ try{
 }catch(_){}
 if(to)clearTimeout(to);
 if(latest&&ownVer&&latest<=ownVer)return;
-const res=await fetchShellOne(latest>ownVer?latest:(ownVer||0),25000);
+const res=await fetchShellOne(latest>ownVer?latest:(ownVer||0),0);
 if(!res)return;
 const newVer=parseInt(res.headers.get('x-sy-ver')||'0',10)||0;
 if(ownVer&&newVer<ownVer)return;

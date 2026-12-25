@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-42">
+<meta name="sy-version" content="20261225-43">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26545,7 +26545,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-42*/
+/*SY_MAIN_END_20261225-43*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26621,16 +26621,19 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-42',SY_SW_VER=201;
+var SY_VERSION='20261225-43',SY_SW_VER=202;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
 function inReturn(){return Date.now()<returnUntil}
 var userTouched=false;
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(){userTouched=true},{capture:true,passive:true})});
-function canApply(manual){/* 20261225-42 更新不自刷新：自动检查只记待更新，绝不自己刷新页面；
-   只有用户手动点检查更新/去更新才刷新一次。新版靠完全关掉再打开由 SW 换上。 */
- return !!manual}
+function canApply(manual){/* 20261225-43：手动随时；自动只在刚打开25秒内且用户还没碰过、
+   或切后台45秒以上回来且没碰过时换一次新版（-41改成只能手动后旧版永远升不上去）。
+   使用中碰过就只记待更新，绝不中途刷新打断。 */
+ if(manual)return true;
+ if(userTouched)return false;
+ return inBoot()||inReturn()}
 function verNewer(a,b){var pa=String(a||'').match(/^(\d+)-(\d+)$/),pb=String(b||'').match(/^(\d+)-(\d+)$/);if(!pa||!pb)return String(a)!==String(b);return (+pa[1]>+pb[1])||(+pa[1]===+pb[1]&&+pa[2]>+pb[2])}
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -26764,7 +26767,7 @@ function forceUpdate(){
     资料在 localStorage/IndexedDB 不受影响；拉不到才走跳转兜底。 */
  var writeFresh=function(){
   if(went)return Promise.resolve(false);
-  return fetchT('./index.html?__vcheck='+Date.now(),false,30000).then(function(t){
+  return fetchT('./index.html?__vcheck='+Date.now(),false,90000).then(function(t){
    if(went||!t||t.length<500000||t.indexOf('SY_MAIN_END')<0||t.indexOf('id="mainApp"')<0)return false;
    var _m=t.match(/SY_VERSION='(\d{8})-(\d+)'/),_c=SY_VERSION.match(/(\d{8})-(\d+)/);
    if(_m&&_c&&(+_m[1]*1000+ +_m[2])<=(+_c[1]*1000+ +_c[2]))return false; /* 20261225-42 同版/旧版外壳不重写，避免写完又查又刷的循环 */
@@ -26785,6 +26788,18 @@ function forceUpdate(){
  Promise.all(jobs).then(finish,finish);
  setTimeout(finish,3000); /* 清理卡住也照样更新，不等死 */
 }
+function showUpdPill(){
+ try{
+  if(document.getElementById('syUpdPill'))return;
+  var b=document.createElement('button');b.id='syUpdPill';b.type='button';
+  b.textContent='新版已下好，点这里更新';
+  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:2147483000;background:#2b2d33;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.25);cursor:pointer';
+  b.onclick=function(){try{b.remove()}catch(e){}forceUpdate()};
+  document.body.appendChild(b);
+  setTimeout(function(){try{b.remove()}catch(e){}},60000);
+ }catch(e){}
+}
+try{['syRescue','sy-rescue','rescueCard'].forEach(function(id){var el=document.getElementById(id);if(el)el.remove()})}catch(e){}
 window.__syUpdate={version:SY_VERSION,swVer:SY_SW_VER,check:checkUpdate,maybeReload:maybeReload,force:forceUpdate,pending:function(){return pendingVer}};
 document.addEventListener('visibilitychange',function(){
  if(document.hidden){hiddenAt=Date.now();return}
@@ -26807,7 +26822,7 @@ if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
 navigator.serviceWorker.addEventListener('message',function(e){
  var d=e.data||{};
  /* 后台下载好新版只记待更新，使用中不立刻刷新 */
- if(d.type==='SHELL_UPDATED'&&(d.shellChanged||d.hash))maybeReload('shell-'+(d.hash||d.version||'new'));
+ if(d.type==='SHELL_UPDATED'&&(d.shellChanged||d.hash)){var _v='shell-'+(d.hash||d.version||'new');if(canApply(false))maybeReload(_v);else{pendingVer=_v;showUpdPill()}}
  else if((d.type==='SHELL_UPDATED'||d.type==='SW_UPDATED')&&d.version&&d.version!==SY_VERSION&&d.version!==('v'+SY_SW_VER))maybeReload('shell-'+d.version);
 });
 navigator.serviceWorker.addEventListener('controllerchange',function(){checkUpdate(false,true)});
