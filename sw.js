@@ -6,7 +6,7 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v189';
+const VERSION='v190';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -59,7 +59,7 @@ srcs.forEach((u,i)=>{
 async function cachedMetaVer(cache){
  try{
   const m=cache?await race(cache.match('./__sy_shell_ver'),1500,null):null;
-  if(m)return parseInt(await race(m.text(),1500,'0'),10)||0;
+  if(m){const t=await race(m.text(),1500,'0');try{const j=JSON.parse(t);return j&&j.ok?(parseInt(j.ver,10)||0):0}catch(_){return 0}}
  }catch(_){}
  return 0;
 }
@@ -75,6 +75,7 @@ event.waitUntil((async()=>{
 try{
 const cache=await race(caches.open(CACHE),3000,null);
 if(cache)for(const f of CORE.slice(1)){await race(cache.add(new Request(f,{cache:'reload'})),3000,null)}
+const shell=await fetchShellMulti(0,15000);if(shell)await cacheShell(shell.clone());
 }catch(_){}
 await self.skipWaiting();
 })());
@@ -85,7 +86,9 @@ const ver=res.headers.get('x-sy-ver')||'';
 const put=async()=>{
  const cache=await caches.open(CACHE);
  await cache.put('./index.html',res.clone());
- if(ver)await cache.put('./__sy_shell_ver',new Response(ver));
+ const back=await cache.match('./index.html');
+ if(!back||!await validShell(back)){await cache.delete('./index.html');await cache.delete('./__sy_shell_ver');throw new Error('shell readback invalid')}
+ if(ver)await cache.put('./__sy_shell_ver',new Response(JSON.stringify({ver:parseInt(ver,10)||0,ok:1})));
 };
 try{await race(put(),8000,null);await cleanupOldShellCaches();return true}
 catch(_){
@@ -141,18 +144,17 @@ const isCore=url=>CORE.some(f=>new URL(f,self.location).href===url)||url===new U
 async function handleNavigate(event){
 const recovering=new URL(event.request.url).searchParams.has('syboot')||new URL(event.request.url).searchParams.has('syfresh');
 const cached=await anyCachedShell();
-if(!recovering&&cached){
- if(cached.own||await validShell(cached.res)){event.waitUntil(updateShell());return cached.res}
-}
+const cache0=await race(caches.open(CACHE),2500,null);
+const ownVer0=await cachedMetaVer(cache0);
+const cachedOk=cached&&(cached.own?ownVer0>0:await validShell(cached.res));
+if(!recovering&&cachedOk){event.waitUntil(updateShell());return cached.res}
 if(recovering){
- const cache=await race(caches.open(CACHE),2500,null);
- const ownVer=await cachedMetaVer(cache);
- if(cached&&cached.own&&ownVer){event.waitUntil(updateShell());return cached.res}
- const res=await fetchShellMulti(ownVer,cached?9000:20000);
+ const res=await fetchShellMulti(0,cachedOk?12000:20000);
  if(res){event.waitUntil(cacheShell(res.clone()));return res}
- if(cached&&(cached.own||await validShell(cached.res)))return cached.res;
+ if(cachedOk)return cached.res;
  return offlineRes();
 }
+if(cached&&!cachedOk){try{const c=await caches.open(CACHE);await c.delete('./index.html');await c.delete('./__sy_shell_ver')}catch(_){}}
 const res=await fetchShellMulti(0,20000);
 if(res){event.waitUntil(cacheShell(res.clone()));return res}
 return offlineRes();
@@ -174,11 +176,10 @@ try{
 }catch(_){}
 if(to)clearTimeout(to);
 if(latest&&ownVer&&latest<=ownVer)return;
-if(!latest&&ownVer)return;
-const res=await fetchShellMulti(ownVer,25000);
+const res=await fetchShellMulti(latest>ownVer?latest:0,25000);
 if(!res)return;
 const newVer=parseInt(res.headers.get('x-sy-ver')||'0',10)||0;
-if(ownVer&&newVer<=ownVer)return;
+if(ownVer&&newVer<ownVer)return;
 await cacheShell(res.clone());
 const cs=await self.clients.matchAll({type:'window'});
 cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION,shellChanged:true,hash:String(newVer)}));
