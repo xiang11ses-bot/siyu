@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-28">
+<meta name="sy-version" content="20261225-29">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26559,7 +26559,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-28*/
+/*SY_MAIN_END_20261225-29*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26635,7 +26635,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-28',SY_SW_VER=187;
+var SY_VERSION='20261225-29',SY_SW_VER=188;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -31479,8 +31479,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      try{if(window.SiyuNative&&SiyuNative.openExternalUrl){SiyuNative.openExternalUrl(url);opened=true;}}catch(err){}
      try{if(!opened&&window.SiyuApp&&SiyuApp.openExternalUrl){SiyuApp.openExternalUrl(url);opened=true;}}catch(err){}
      try{if(!opened&&window.Android&&Android.openExternalUrl){Android.openExternalUrl(url);opened=true;}}catch(err){}
-     setTimeout(function(){if(!document.hidden){try{location.href='intent://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(url)+';end';}catch(err){}}},700);
-     setTimeout(function(){if(!document.hidden){try{location.href='intent://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.huawei.browser;end';}catch(err){}}},1800);
+     setTimeout(function(){if(!document.hidden){try{location.href='intent://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@9a8399f/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(url)+';end';}catch(err){}}},700);
+     setTimeout(function(){if(!document.hidden){try{location.href='intent://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@9a8399f/app/siyu.apk#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.huawei.browser;end';}catch(err){}}},1800);
      setTimeout(function(){if(!document.hidden){done();bar.onclick=function(ev){if(ev.target.id==='syApkUpdateClose')return;ev.preventDefault();snooze(latest||0);var _ta=document.createElement('textarea');_ta.value=url;_ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(_ta);_ta.select();var _ok=false;try{_ok=document.execCommand('copy');}catch(err){}_ta.remove();if(_ok)lk.textContent='链接已复制';else{try{navigator.clipboard.writeText(url).then(function(){lk.textContent='链接已复制';},function(){lk.textContent='长按复制链接';});}catch(err){lk.textContent='长按复制链接';}}if(sub){sub.textContent=url;sub.style.cssText='-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;word-break:break-all';}};}},2600);};
     lk.addEventListener('touchend',go,{passive:false});lk.addEventListener('click',go);
     bar.addEventListener('touchend',function(e){if(e.target.id==='syApkUpdateClose')return;go(e);},{passive:false});
@@ -31492,7 +31492,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      bar.remove();
    };
   }
-  var fallback='https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/app/siyu.apk';
+  var fallback='https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@9a8399f/app/siyu.apk';
   /* 先确认真的有更新再弹，绝不凭 UA 缺失/桥失败就误判旧版：
      - 当前版本读得到且 >= 最新版：不弹（已是最新版）
      - 当前版本 >=48：原生应用内更新负责，网页横幅不弹
@@ -31820,7 +31820,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
      不再只弹一句提示：给一步步面板，每个按钮直达对应页面，找不到开关也有手动路径。 */
   try{console.log('SIYU_CMD:startUpdate:');}catch(e){}
   var old=document.getElementById('syOldUpd');if(old)old.remove();
-  var apk='https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/app/siyu.apk';
+  var apk='https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@9a8399f/app/siyu.apk';
   var wrap=document.createElement('div');wrap.id='syOldUpd';
   wrap.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;font-family:sans-serif';
   function btn(id,label,primary){return '<button id="'+id+'" style="width:100%;padding:13px;border:0;border-radius:14px;font-size:15px;margin-top:10px;'+(primary?'background:#222;color:#fff':'background:#f2f2f2;color:#222')+'">'+label+'</button>';}
@@ -31839,7 +31839,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   function go(url){try{location.href=url;}catch(e){}}
   document.getElementById('syOldDl').onclick=function(){
    var b=this;b.textContent='正在打开浏览器下载…';
-   var host='cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/app/siyu.apk';
+   var host='cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@9a8399f/app/siyu.apk';
    go('intent://'+host+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(apk)+';end');
    setTimeout(function(){if(!document.hidden)go('intent://'+host+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.huawei.browser;end');},1800);
    setTimeout(function(){if(!document.hidden)go('intent://'+host+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;end');},3600);
