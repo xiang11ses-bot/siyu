@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-41">
+<meta name="sy-version" content="20261225-42">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -38,7 +38,7 @@ try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message
 /* SW 注册在页尾（20261225-28 恢复版：head 早期注册在 APP WebView/慢设备上会干扰启动，已撤） */
 /* 修复载入：注销 SW+只清程序外壳缓存后直拉新版。梦角/聊天在
    localStorage/IndexedDB，不受影响；绝不清网站数据。 */
-window.__syRepairLoad=function(){/* 一条线路 jsDelivr；带超时+同线路重试，绝不卡死在载入（20261225-35） */if(window.__syRepairing)return;window.__syRepairing=1;var tries=0;function done(){window.__syRepairing=0}function attempt(){if(++tries>3){done();return}/* 20261225-41 不再每15秒自己重试刷新，失败就停，用户完全关掉再打开 */var ctl=null;try{ctl=new AbortController()}catch(e){}var to=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},30000);fetch('./index.html?__vcheck='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){clearTimeout(to);if(!t||t.length<500000||t.indexOf('mainApp')<0)throw 0;if(t.indexOf('<base')<0)t=t.replace(/<head[^>]*>/i,'$&<base href="'+location.origin+location.pathname.replace(/[^/]*$/,'')+'">');document.open();document.write(t);document.close()}).catch(function(){clearTimeout(to);setTimeout(attempt,800)})}attempt()};
+window.__syRepairLoad=function(){/* 一条线路 jsDelivr；带超时+同线路重试，绝不卡死在载入（20261225-35） */if(window.__syRepairing)return;window.__syRepairing=1;var tries=0;function done(){window.__syRepairing=0}function attempt(){if(++tries>3){done();return}/* 20261225-42 不再每15秒自己重试刷新，失败就停，用户完全关掉再打开 */var ctl=null;try{ctl=new AbortController()}catch(e){}var to=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},30000);fetch('./index.html?__vcheck='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){clearTimeout(to);if(!t||t.length<500000||t.indexOf('mainApp')<0)throw 0;if(t.indexOf('<base')<0)t=t.replace(/<head[^>]*>/i,'$&<base href="'+location.origin+location.pathname.replace(/[^/]*$/,'')+'">');document.open();document.write(t);document.close()}).catch(function(){clearTimeout(to);setTimeout(attempt,800)})}attempt()};
 function uiVisible(){var g=el('syGate');if(vis(g)&&!g.classList.contains('sy-gate-hide'))return true;var l=el('lockScreen');if(vis(l)&&!l.classList.contains('hidden')&&!l.classList.contains('booting'))return true;if(window.__appReady){/* 使用中绝不误报（20261225-35）：进任何 APP 后桌面会隐藏，
    只认 homeScreen 会把正常使用误判成没载入。任一 *Screen 可见都算界面已出来。 */
   try{var ss=document.querySelectorAll('[id$="Screen"]');for(var i=0;i<ss.length;i++){if(ss[i].id!=='lockScreen'&&vis(ss[i]))return true}}catch(_){}}
@@ -5047,7 +5047,6 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <button class="nav-row" data-sec="chat"><span class="i">💬</span>聊天与回复设置</button>
 <button class="nav-row" data-sec="pin"><span class="i">🔒</span>锁屏密码</button>
 <button class="nav-row" data-sec="notify" id="syNotifyNav"><span class="i">🔔</span>通知</button>
-<button class="nav-row" data-sec="selfcheck" id="sySelfCheckNav"><span class="i">🩺</span>一键自检</button>
 <button class="nav-row" data-sec="music"><span class="i">♫</span>网易云接口</button>
 <button class="nav-row" data-sec="data"><span class="i">💾</span>数据管理与备份</button>
 <button class="nav-row" data-sec="syinstall"><span class="i">📲</span>添加到桌面</button>
@@ -5390,20 +5389,6 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <p>后台保活开启时手机会弹出权限请求：通知、后台运行、屏幕常亮，请允许。</p>
 <p>静音音频保活已走媒体通道，不受手机静音键影响；正在放音乐时会自动让位，不抢音频会话。</p>
 <div class="subnote" id="kaStatus"></div>
-</div>
-</div>
-
-<!-- 一键自检 -->
-<div class="set-sec hidden" id="sec-selfcheck">
-<div class="settings-card">
-<h3>一键自检</h3>
-<p>点下面按钮，按顺序逐项检查。没开的点「去开」会直达对应的系统设置页，开完回来再自检一次。报告不含聊天、字卡和账号资料，可以复制发给老师。</p>
-<button id="sySelfCheckRun" type="button" style="width:100%;padding:13px;border:0;border-radius:12px;background:#222;color:#fff;font-size:16px">开始自检</button>
-<div id="sySelfCheckList" style="margin-top:12px"></div>
-<button id="syTestNotif" type="button" style="width:100%;padding:13px;border:0;border-radius:12px;background:#222;color:#fff;font-size:15px;margin-top:12px">发送测试通知</button>
-<button id="sySelfCheckCopy" type="button" style="width:100%;padding:13px;border:0;border-radius:12px;background:#f3eef8;color:#6b5b8e;font-size:15px;margin-top:12px;display:none">复制自检报告</button>
-<p class="subnote" id="syTestNotifHint">点「发送测试通知」后，6秒后才会发：请马上按Home键回桌面或锁屏等横幅。在私屿里面等，系统可能不弹自己应用的横幅，看不出来通不通。</p>
-<p class="subnote" id="sySelfCheckHint">自检只看开关状态，不会读取或发送你的聊天、字卡、账号资料。通知被系统拦多半是下面几步的系统开关没开，代码开不了这些开关，只能带你直达对应页面，一步步开完再发测试通知。</p>
 </div>
 </div>
 
@@ -10231,7 +10216,7 @@ try{$('vidProb').oninput=()=>{$('vidProbVal').textContent=$('vidProb').value+'%'
 }catch(__e){__rep(__e,1908)}
 
 /* ================= 设置：导航 / 填充 / 保存 ================= */
-window.__s=1911;const SEC_TITLES={characters:'梦角管理',names:'名字设置',portraits:'立绘库',appearance:'外观与桌面',avatars:'头像',bubbles:'APP 气泡更换',probs:'机率设置',icons:'图标更换',widgets:'桌面小组件',spark:'续火花',cards:'字卡管理',voicelib:'语音库',stickerlib:'表情包库',fontlib:'字体库',chat:'聊天与回复设置',pin:'锁屏密码',notify:'通知',selfcheck:'一键自检',music:'网易云接口',data:'数据管理与备份',moments:'朋友圈设置',sylock:'锁手机',syblock:'拉黑',syclear:'清除数据',syinstall:'添加到桌面'};
+window.__s=1911;const SEC_TITLES={characters:'梦角管理',names:'名字设置',portraits:'立绘库',appearance:'外观与桌面',avatars:'头像',bubbles:'APP 气泡更换',probs:'机率设置',icons:'图标更换',widgets:'桌面小组件',spark:'续火花',cards:'字卡管理',voicelib:'语音库',stickerlib:'表情包库',fontlib:'字体库',chat:'聊天与回复设置',pin:'锁屏密码',notify:'通知',music:'网易云接口',data:'数据管理与备份',moments:'朋友圈设置',sylock:'锁手机',syblock:'拉黑',syclear:'清除数据',syinstall:'添加到桌面'};
 window.__s=1912;let curSec='';
 let setFromChat=false;
 
@@ -26560,7 +26545,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-41*/
+/*SY_MAIN_END_20261225-42*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26636,14 +26621,14 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-41',SY_SW_VER=200;
+var SY_VERSION='20261225-42',SY_SW_VER=201;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
 function inReturn(){return Date.now()<returnUntil}
 var userTouched=false;
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(){userTouched=true},{capture:true,passive:true})});
-function canApply(manual){/* 20261225-41 更新不自刷新：自动检查只记待更新，绝不自己刷新页面；
+function canApply(manual){/* 20261225-42 更新不自刷新：自动检查只记待更新，绝不自己刷新页面；
    只有用户手动点检查更新/去更新才刷新一次。新版靠完全关掉再打开由 SW 换上。 */
  return !!manual}
 function verNewer(a,b){var pa=String(a||'').match(/^(\d+)-(\d+)$/),pb=String(b||'').match(/^(\d+)-(\d+)$/);if(!pa||!pb)return String(a)!==String(b);return (+pa[1]>+pb[1])||(+pa[1]===+pb[1]&&+pa[2]>+pb[2])}
@@ -26688,7 +26673,7 @@ function doReload(v,manual){
  setTimeout(function(){try{location.replace(url)}catch(e){try{location.reload()}catch(_){}}},400);
  /* 看门狗：12秒还没离开本页 = 这次没刷成，解除卡住状态，本次打开不再自动刷，
     不再像旧版30秒后再刷一次打断使用 */
- /* 20261225-41 去掉6秒后第二次跳转：慢网络时它会打断正在载入的新版，看起来一直刷新卡住 */
+ /* 20261225-42 去掉6秒后第二次跳转：慢网络时它会打断正在载入的新版，看起来一直刷新卡住 */
  setTimeout(function(){
   if(!reloading)return;
   reloading=false;suppressed=true;pendingVer=null;pendingSince=0;
@@ -26782,7 +26767,7 @@ function forceUpdate(){
   return fetchT('./index.html?__vcheck='+Date.now(),false,30000).then(function(t){
    if(went||!t||t.length<500000||t.indexOf('SY_MAIN_END')<0||t.indexOf('id="mainApp"')<0)return false;
    var _m=t.match(/SY_VERSION='(\d{8})-(\d+)'/),_c=SY_VERSION.match(/(\d{8})-(\d+)/);
-   if(_m&&_c&&(+_m[1]*1000+ +_m[2])<=(+_c[1]*1000+ +_c[2]))return false; /* 20261225-41 同版/旧版外壳不重写，避免写完又查又刷的循环 */
+   if(_m&&_c&&(+_m[1]*1000+ +_m[2])<=(+_c[1]*1000+ +_c[2]))return false; /* 20261225-42 同版/旧版外壳不重写，避免写完又查又刷的循环 */
    went=true;
    try{document.open();document.write(t);document.close();return true}catch(e){went=false;return false}
   }).catch(function(){return false});
@@ -26794,7 +26779,7 @@ function forceUpdate(){
  try{
   if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('pocket-companion-')===0||k.indexOf('l-companion-')===0}).map(function(k){return caches.delete(k)}))}));
  }catch(e){}
- /* 20261225-41 不清防循环计数，清了就会一遍遍刷 */
+ /* 20261225-42 不清防循环计数，清了就会一遍遍刷 */
  var finish=function(){writeFresh().then(function(ok){if(!ok){forcing=false;try{sessionStorage.removeItem('sy_force_at')}catch(e){}try{toast('新版还没完全上线，先继续用，完全关掉再打开会自动更新')}catch(_){}}})};
  if(!jobs.length){finish();return}
  Promise.all(jobs).then(finish,finish);
@@ -31480,7 +31465,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     +'<a id="syApkUpdateLink" href="'+url+'" style="background:#222;color:#fff;text-decoration:none;border-radius:999px;padding:10px 16px;font-size:14px;white-space:nowrap">更新安卓版</a>'
     +'<button id="syApkUpdateClose" aria-label="关闭" style="background:none;border:0;color:#999;font-size:18px;padding:4px">×</button>';
    document.body.appendChild(bar);
-   setTimeout(function(){try{sessionStorage.setItem('sy_apk_update_closed','1');}catch(e){} if(bar.parentNode)bar.remove();},12000); /* 20261225-41 横幅12秒自动消失，不盖住界面 */
+   setTimeout(function(){try{sessionStorage.setItem('sy_apk_update_closed','1');}catch(e){} if(bar.parentNode)bar.remove();},12000); /* 20261225-42 横幅12秒自动消失，不盖住界面 */
    var lk=document.getElementById('syApkUpdateLink');
    if(lk){var fired=false;var go=function(e){if(e){e.preventDefault();e.stopPropagation();}if(fired)return;fired=true;snooze(latest||0);lk.textContent='正在打开下载…';var url=lk.href;
      var sub=bar.querySelector('div div+div');if(sub)sub.textContent='如果没开始下载，点下面复制链接到浏览器打开';
@@ -31489,7 +31474,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      try{if(window.SiyuNative&&SiyuNative.openExternalUrl){SiyuNative.openExternalUrl(url);opened=true;}}catch(err){}
      try{if(!opened&&window.SiyuApp&&SiyuApp.openExternalUrl){SiyuApp.openExternalUrl(url);opened=true;}}catch(err){}
      try{if(!opened&&window.Android&&Android.openExternalUrl){Android.openExternalUrl(url);opened=true;}}catch(err){}
-     /* 20261225-41 去掉定时 intent 跳转链：它会反复导航刷新页面、弹窗盖住；只试原生打开一次，不行给复制链接 */
+     /* 20261225-42 去掉定时 intent 跳转链：它会反复导航刷新页面、弹窗盖住；只试原生打开一次，不行给复制链接 */
      setTimeout(function(){if(!document.hidden){done();bar.onclick=function(ev){if(ev.target.id==='syApkUpdateClose')return;ev.preventDefault();snooze(latest||0);var _ta=document.createElement('textarea');_ta.value=url;_ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(_ta);_ta.select();var _ok=false;try{_ok=document.execCommand('copy');}catch(err){}_ta.remove();if(_ok)lk.textContent='链接已复制';else{try{navigator.clipboard.writeText(url).then(function(){lk.textContent='链接已复制';},function(){lk.textContent='长按复制链接';});}catch(err){lk.textContent='长按复制链接';}}if(sub){sub.textContent=url;sub.style.cssText='-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;word-break:break-all';}};}},1200);};
     lk.addEventListener('touchend',go,{passive:false});lk.addEventListener('click',go);
     bar.addEventListener('touchend',function(e){if(e.target.id==='syApkUpdateClose')return;go(e);},{passive:false});
@@ -31557,7 +31542,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
  var rec=null, suppressEl=new WeakMap(), suppressKey={}, ghost=null, lastScrollTap=null;
  function cand(t){
   if(!t||t.nodeType!==1||!t.closest)return null;
-  if(t.closest('input,textarea,select,label,[contenteditable],#syApkUpdateBar,.wgdetail-back,#setBack,#cardPoolBack,#vlBackBtn,#portBackBtn,#pinEntry,#syNotifyNav,#sySelfCheckNav,#sySelfCheckRun,#sySelfCheckCopy'))return null;
+  if(t.closest('input,textarea,select,label,[contenteditable],#syApkUpdateBar,.wgdetail-back,#setBack,#cardPoolBack,#vlBackBtn,#portBackBtn,#pinEntry,#syNotifyNav'))return null;
   var el=t.closest(SEL); if(!el)return null;
   if(el.classList.contains('moru-contact-card'))el=el.querySelector('button')||el;
   if(el.disabled||el.getAttribute('aria-disabled')==='true')return null;
@@ -31794,336 +31779,6 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 })();
 </script>
 
-<script id="sy-selfcheck">
-(function(){
- var WEB_VER=(function(){try{if(window.__syUpdate&&window.__syUpdate.version)return window.__syUpdate.version;var m=document.querySelector('meta[name="sy-version"]');if(m&&m.content)return m.content;}catch(e){}return '20261225-41';})();
- var ua=navigator.userAgent||'';
- function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
- function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||(/Android/i.test(ua)&&/;\s*wv\)/.test(ua));}
- function parseVer(str){var m=String(str||'').match(/SiyuApp\/([\d.-]+)\s*\((\d+)\)/);if(m)return{name:m[1],code:+m[2]};
-   m=String(str||'').match(/^\s*([\d]+\.[\d]+)\s*\((\d+)\)\s*$/);if(m)return{name:m[1],code:+m[2]};return null;}
- function appVer(){var v=null;
-   try{v=parseVer(window.__syAppVer);}catch(e){}
-   if(!v){try{var c=+window.__syAppCode||0;if(c>0){var known={85:'9.4',86:'9.5'};v={name:known[c]||'',code:c};}}catch(e){}}
-   if(!v)v=parseVer(ua);
-   if(!v){try{var b=bridge();if(b){var fns=['ping','version','appVersion','getVersion','versionName'];for(var i=0;i<fns.length&&!v;i++){try{if(typeof b[fns[i]]==='function')v=parseVer(b[fns[i]]());}catch(e){}}}}catch(e){}}
-   if(!v){try{v=parseVer(localStorage.getItem('sy_app_ver'));}catch(e){}}
-   if(v&&v.code){try{localStorage.setItem('sy_app_ver','SiyuApp/'+(v.name||'0')+' ('+v.code+')');}catch(e){}}
-   return v;}
- function bridgeHas(m){try{var b=bridge();return !!(b&&typeof b[m]==='function');}catch(e){return false;}}
- function needUpdate(){return isApp()&&!bridge()&&!appVer();}
- function goUpdate(){
-  var b=bridge();var av0=appVer();
-  if(av0&&av0.code&&av0.code<100){showOldShellUpdate();return;}
-  try{if(b&&typeof b.startUpdate==='function'){b.startUpdate();toast2('正在应用内下载更新，下载完会直接跳安装，资料都在');return;}}catch(e){}
-  var av=appVer();
-  if((av&&av.code>=48)||b){ /* 有桥/新壳自带应用内更新弹窗，只是网页触发不了：发命令+引导重开，不走会重载页面的下载链接 */
-   try{console.log('SIYU_CMD:startUpdate:');}catch(e){}
-   try{var f=document.createElement('iframe');f.style.display='none';f.src='siyu://cmd?m=startUpdate';document.body.appendChild(f);setTimeout(function(){try{f.remove()}catch(e){}},800);}catch(e){}
-   toast2('不用去浏览器下载。完全关掉私屿再打开，会弹出更新窗口，点「立即更新」就在应用内下载安装，资料都在');
-   return;
-  }
-  showOldShellUpdate();
- }
- function showOldShellUpdate(){
-  /* 极旧壳（1.0等）：没有应用内更新、桥也注入不了，只能浏览器下载+手动允许安装。
-     不再只弹一句提示：给一步步面板，每个按钮直达对应页面，找不到开关也有手动路径。 */
-  try{console.log('SIYU_CMD:startUpdate:');}catch(e){}
-  var old=document.getElementById('syOldUpd');if(old)old.remove();
-  var apk='https://xiang11ses-bot.github.io/siyu/app/siyu.apk';
-  var wrap=document.createElement('div');wrap.id='syOldUpd';
-  wrap.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;font-family:sans-serif';
-  function btn(id,label,primary){return '<button id="'+id+'" style="width:100%;padding:13px;border:0;border-radius:14px;font-size:15px;margin-top:10px;'+(primary?'background:#222;color:#fff':'background:#f2f2f2;color:#222')+'">'+label+'</button>';}
-  wrap.innerHTML='<div style="background:#fff;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;max-height:88vh;overflow:auto">'
-   +'<div style="font-size:17px;font-weight:700;color:#222">更新安卓版（资料都在，不用卸载）</div>'
-   +'<div style="font-size:13px;color:#666;line-height:1.7;margin-top:8px">你的安卓版比较旧，要分三步：<br>1. 点下面按钮下载最新版<br>2. 下载完点文件安装；如果提示不允许安装，先点第2步按钮去打开「允许安装应用」<br>3. 回到下载列表点文件，覆盖安装完打开就是最新版<br>vivo 等机型如果装不上：到手机设置里搜「纯净模式」关掉，再搜「安装未知应用」给浏览器或文件管理打开允许；提示风险时点「仍要安装 / 继续安装」</div>'
-   +btn('syOldDl','第1步：下载最新版',true)
-   +btn('syOldPerm','第2步：打开「允许安装应用」设置',false)
-   +btn('syOldCopy','复制下载链接（粘贴到浏览器打开）',false)
-   +'<textarea id="syOldLink" readonly rows="2" style="width:100%;box-sizing:border-box;margin-top:10px;padding:10px;border:1px solid #ddd;border-radius:12px;font-size:12px;color:#333;background:#fafafa;word-break:break-all;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default">'+apk+'</textarea>'
-   +'<div style="font-size:12px;color:#999;margin-top:4px">复制不了就长按上面链接全选复制</div>'
-   +'<div style="font-size:12px;color:#999;line-height:1.7;margin-top:12px">第2步没直达开关时手动开：华为/荣耀 设置→安全→更多安全设置→安装外部应用来源→找到你用的浏览器（或私屿）打开；小米 设置→应用设置→授权管理→安装未知应用；OPPO/vivo 设置→应用→找到浏览器→安装未知应用。打开后回下载列表点安装包就行。</div>'
-   +btn('syOldClose','关闭',false)
-   +'</div>';
-  document.body.appendChild(wrap);
-  function go(url){try{location.href=url;}catch(e){}}
-  document.getElementById('syOldDl').onclick=function(){
-   var b=this;b.textContent='正在打开浏览器下载…';
-   var host='xiang11ses-bot.github.io/siyu/app/siyu.apk';
-   go('intent://'+host+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(apk)+';end');
-   /* 20261225-41 只跳一次，不再定时连跳三个浏览器反复刷新盖住界面 */
-   setTimeout(function(){if(!document.hidden){b.textContent='还没开始下载？点下面「复制下载链接」粘贴到浏览器';
-    try{navigator.clipboard.writeText(apk);}catch(e){}
-    var cp=document.getElementById('syOldCopy');if(cp)cp.textContent='下载链接已复制，粘贴到浏览器打开';}},2500);
-  };
-  document.getElementById('syOldPerm').onclick=function(){
-   /* 先直达私屿的安装权限页；跳不过去换浏览器包名，再不行开安全设置总页 */
-   go('intent:#Intent;action=android.settings.MANAGE_UNKNOWN_APP_SOURCES;data=package%3Acom.siyu.app;end');
-   /* 20261225-41 只跳一次，跳不过去看面板里的手动路径，不连跳 */
-  };
-  function syCopyLink(t){
-   var ta=document.getElementById('syOldLink');
-   function ok(){t.textContent='链接已复制，粘贴到浏览器打开';}
-   function manual(){if(ta){ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length);}catch(e){}}t.textContent='长按上面链接全选复制';}
-   /* 旧壳 WebView 没有 navigator.clipboard，先走 execCommand */
-   try{if(ta){ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);if(document.execCommand('copy')){ok();return;}}}catch(e){}
-   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(apk).then(ok,manual);return;}}catch(e){}
-   manual();
-  }
-  var cpBtn=document.getElementById('syOldCopy');
-  cpBtn.addEventListener('touchend',function(e){e.preventDefault();syCopyLink(cpBtn);},{passive:false});
-  cpBtn.onclick=function(){syCopyLink(cpBtn);};
-  document.getElementById('syOldClose').onclick=function(){wrap.remove();};
-  wrap.addEventListener('click',function(e){if(e.target===wrap)wrap.remove();});
- }
- function nb(m){var b=bridge();try{if(b&&typeof b[m]==='function')return !!b[m]();}catch(e){}return null;}
- function callNative(m,v){var b=bridge();
-  try{if(b&&typeof b[m]==='function'){b[m](v);return true;}}catch(e){}
-  if(!isApp())return false;
-  if(needUpdate()){goUpdate();return false;}
-  try{console.log('SIYU_CMD:'+m+':'+(v===undefined?'':(v?'1':'0')));}catch(e){}
-  try{var f=document.createElement('iframe');f.style.display='none';
-   f.src='siyu://cmd?m='+encodeURIComponent(m)+'&v='+(v===undefined?'':(v?'1':'0'));
-   document.body.appendChild(f);setTimeout(function(){try{f.remove()}catch(e){}},800);}catch(e){}
-  setTimeout(function(){
-   if(document.hidden||document.visibilityState==='hidden')return;
-   try{location.href='siyu://cmd?m='+encodeURIComponent(m)+'&v='+(v===undefined?'':(v?'1':'0'));}catch(e){}
-   setTimeout(function(){
-    if(document.hidden||document.visibilityState==='hidden')return;
-    toast2('没能跳到系统授权页，你的安卓版太旧了，先到一键自检点「去更新」更新安卓版，资料都在');
-   },1200);
-  },1200);
-  return 'cmd';}
- function toast2(t){try{if(window.toast)toast(t);else alert(t);}catch(e){}}
- var lastReport='';
- function row(list,item){
-  var d=document.createElement('div');
-  d.style.cssText='display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #eee';
-  var ic=document.createElement('span');ic.textContent=item.ok===true?'✅':(item.ok===false?'❌':'⚠️');ic.style.fontSize='18px';
-  var mid=document.createElement('div');mid.style.cssText='flex:1;min-width:0';
-  var t=document.createElement('div');t.textContent=item.name;t.style.cssText='font-size:15px;font-weight:600;color:#222';
-  var sub=document.createElement('div');sub.textContent=item.detail;sub.style.cssText='font-size:12.5px;color:#888;margin-top:2px;line-height:1.5';
-  mid.appendChild(t);mid.appendChild(sub);d.appendChild(ic);d.appendChild(mid);
-  if(item.act){var b=document.createElement('button');b.type='button';b.textContent=item.actLabel||'去开';
-   b.style.cssText='flex:none;padding:9px 16px;border:0;border-radius:999px;background:#222;color:#fff;font-size:14px';
-   var lastTap=0;function fire(e){e.preventDefault();e.stopPropagation();var n=Date.now();if(n-lastTap<900)return;lastTap=n;item.act();}
-   b.addEventListener('pointerup',fire);b.addEventListener('touchend',fire,{passive:false});b.addEventListener('click',fire);
-   d.appendChild(b);}
-  list.appendChild(d);
- }
- function openNotify(){
-  if(isApp()){var r=callNative('requestNotificationPermission');if(r===true)toast2('正在打开系统通知授权，允许后回来再自检一次');else if(r===false)sendCmd('requestNotificationPermission');return;}
-  if('Notification' in window){Notification.requestPermission().then(function(p){toast2(p==='granted'?'通知已允许':'通知未允许，请在浏览器设置里允许');setTimeout(run,600);});}
-  else toast2('此浏览器不支持通知，请用安卓版或把私屿添加到主屏幕');
- }
- function openFloat(){
-  if(!isApp()){toast2('悬浮窗请在安卓版 App 里开启');return;}
-  try{localStorage.setItem('sy_float_bubble','1');}catch(e){}
-  var sw=document.getElementById('floatSwitch');if(sw)sw.checked=true;
-  if(callNative('setFloatingEnabled',true)===true)toast2('正在打开悬浮窗授权，允许私屿显示悬浮窗后回来再自检一次');
- }
- function openKeep(){
-  if(!isApp()){toast2('后台保活请在安卓版 App 里开启');return;}
-  try{localStorage.setItem('sy_keep_alive','1');}catch(e){}
-  var ka=document.getElementById('keepAliveSwitch');if(ka)ka.checked=true;
-  callNative('setKeepAliveEnabled',true);toast2('后台保持运行已开启');
- }
- function openBattery(){
-  if(!isApp()){toast2('电池白名单请在安卓版 App 里设置');return;}
-  if(callNative('requestBatteryExemption')===true)toast2('正在打开电池优化设置，允许私屿后台运行后回来再自检一次');
- }
- function devInfo(){try{var b=bridge();if(b&&typeof b.deviceInfo==='function')return String(b.deviceInfo()||'');}catch(e){}return '';}
- function isColorOS(){return /oppo|oneplus|realme/i.test(devInfo());}
- function notifState(){try{var b=bridge();if(b&&typeof b.notifState==='function'){var a=String(b.notifState()||'').split('|');
-   return{perm:a[0],are:a[1]==='1',imp:parseInt(a[2],10),bypass:a[3]==='1',full:a[4]==='1',batt:a[5]==='1',ov:a[6]==='1',ka:a[7]==='1'};}}catch(e){}return null;}
- function openChannel(){
-  if(!isApp()){toast2('请在安卓版 App 里设置');return;}
-  var r=callNative('openChannelSettings');
-  if(r===true)toast2(isColorOS()?'打开「私屿消息」后，把通知横幅、锁屏通知、状态栏图标都打开，重要性选高':'打开「私屿消息」后，确认允许通知、重要性选高');
- }
- function openAutostart(){
-  if(!isApp()){toast2('请在安卓版 App 里设置');return;}
-  var r=callNative('openAutostartSettings');
-  if(r===true)toast2(isColorOS()?'在自启动管理里找到私屿，打开允许自启动（有「关联启动」也一起打开）':'在自启动管理里允许私屿自启动');
- }
- function openBackground(){
-  if(!isApp()){toast2('请在安卓版 App 里设置');return;}
-  var r=callNative('openBackgroundSettings');
-  if(r===true)toast2(isColorOS()?'找到私屿，设为允许后台运行/不受限制，不要选智能限制或禁止后台':'把私屿设为允许后台运行/不受限制');
- }
- async function run(){
-  window.__sySelfChecking=Date.now();
-  var list=document.getElementById('sySelfCheckList');if(!list)return;
-  var __tok=(window.__syCheckTok=(window.__syCheckTok||0)+1);
-  list.innerHTML='<p class="subnote">检测中…正在检查更新</p>';
-  setTimeout(function(){
-   if(window.__syCheckTok===__tok&&list.innerHTML.indexOf('检测中')>=0){
-    list.innerHTML='<p class="subnote">检测超时了，网络或系统响应慢。点「开始自检」再测一次，还不行先换 Wi-Fi/流量。</p>';
-   }
-  },30000);
-  var items=[],latest=null,netOk=null,netMs=null,netTries=0;
-  var t0=Date.now();
-  var __srcs=['app/version.json'];
-  for(var __try=0;__try<2&&!latest;__try++){
-   netTries=__try+1;
-   if(__try>0){
-    list.innerHTML='<p class="subnote">检测中…正在检查更新</p>';
-    await new Promise(function(res){setTimeout(res,800*__try);});
-   }
-   try{
-    var __ctl=(typeof AbortController!=='undefined')?new AbortController():null;
-    var __ft=setTimeout(function(){try{if(__ctl)__ctl.abort();}catch(e){}},6000);
-    var r=await Promise.race([
-     fetch(__srcs[0]+'?t='+Date.now(),{cache:'no-store',signal:__ctl?__ctl.signal:undefined}),
-     new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},6500);})
-    ]);
-    clearTimeout(__ft);
-    if(r.ok){latest=await r.json();netOk=true;netMs=Date.now()-t0;}else netOk=false;
-   }catch(e){netOk=false;}
-  }
-  if(!latest)netOk=false;
-  var av=appVer();
-  if(isApp()){
-   var latestCode=latest?+latest.versionCode||0:0;
-   var uni=WEB_VER;var latestWeb2=(latest&&latest.webVersion)||WEB_VER;var latestAnd=(latest&&latest.versionName)||'';
-   items.push({name:'版本',ok:av?(latestCode?av.code>=latestCode:true):false,
-    detail:!latest?('更新检查失败，多半是网络慢或被拦，不代表没有新版。换 Wi-Fi/流量后点「开始自检」再测，或完全关掉私屿再打开看更新提示。当前网页版本：私屿 '+WEB_VER):(av?((latestCode&&av.code<latestCode)?('网页版本：私屿 '+uni+(uni>=latestWeb2?'（最新）':'（最新是 '+latestWeb2+'，完全关掉再打开更新）')+'｜安卓版本：'+(av.name||av.code)+'（旧版，最新安卓是 '+latestAnd+'），点「去更新」覆盖安装，资料都在'):('网页版本：私屿 '+uni+'｜安卓版本：'+(av.name||latestAnd)+'，都是最新')):('网页版本：私屿 '+uni+'｜安卓版本：读不到，说明安卓版还是旧版（最新安卓是 '+latestAnd+'），点「去更新」覆盖安装，资料都在')),
-    act:(!av||(latestCode&&av.code<latestCode))?goUpdate:null,actLabel:'去更新'});
-  }else{
-   var latestWeb=latest&&latest.webVersion;
-   items.push({name:'版本',ok:latestWeb?WEB_VER>=latestWeb:true,
-    detail:'当前版本：私屿 '+WEB_VER+(latestWeb&&WEB_VER<latestWeb?'，最新是私屿 '+latestWeb+'，完全关掉再打开就会更新':'，已是最新（网页和安卓同一个版本号）'),
-    act:(latestWeb&&WEB_VER<latestWeb)?function(){if(window.__syUpdate&&window.__syUpdate.force)window.__syUpdate.force();else location.replace(location.pathname+'?syfresh='+Date.now());}:null,actLabel:'去更新'});
-  }
-  var np=null;
-  try{var b=bridge();if(b&&typeof b.notificationPermission==='function')np=b.notificationPermission();}catch(e){}
-  if(np===null&&'Notification' in window)np=Notification.permission;
-  var ns=isApp()?notifState():null;
-  var cos=isColorOS();
-  var dev=devInfo().split('|').filter(Boolean).slice(0,3).join(' ');
-  items.push({name:'第1步 通知总开关',ok:np==='granted'&&(!ns||ns.are),
-   detail:np==='granted'?(ns&&!ns.are?'权限给了但系统通知总开关关着，点「去开」打开私屿的通知':('已允许'+(dev?'（'+dev+'）':''))):(np==='denied'?'已被拒绝，点「去开」到系统设置里允许私屿通知':'还没允许，点「去开」允许通知'),
-   act:(np==='granted'&&(!ns||ns.are))?null:openNotify});
-  if(isApp()){
-   var imp=ns?ns.imp:-1;
-   items.push({name:'第2步 消息横幅和锁屏通知',ok:imp>=4?null:false,
-    detail:imp>=4?(cos?'渠道重要性是高，但ColorOS的「通知横幅/锁屏通知/状态栏图标」是系统开关，自检读不到，点「去确认」把这三个都打开':'渠道重要性是高，点「去确认」看横幅/锁屏通知有没有打开')
-      :(imp===0?'消息渠道被关掉了，点「去开」打开「私屿消息」并把重要性选高'+(cos?'，再打开通知横幅、锁屏通知、状态栏图标':'')
-      :'消息渠道重要性不够高，横幅弹不出来，点「去开」把「私屿消息」重要性选高'+(cos?'，再打开通知横幅、锁屏通知、状态栏图标':'')),
-    act:openChannel,actLabel:imp>=4?'去确认':'去开'});
-   items.push({name:'第3步 允许自启动',ok:null,
-    detail:cos?'ColorOS自启动是系统开关，自检读不到，点「去开」直达自启动管理，允许私屿自启动（手动路径：设置-应用-自启动管理）':'自启动是系统开关，自检读不到，点「去开」允许私屿自启动',
-    act:openAutostart});
-   var be=ns?ns.batt:nb('batteryExempt');
-   items.push({name:'第4步 后台运行不受限制',ok:be===true?null:false,
-    detail:be===true?(cos?'电池白名单已加入，但ColorOS「后台耗电管理」是另一个系统开关，点「去确认」把私屿设为允许后台运行（手动路径：设置-电池-后台耗电管理）':'电池白名单已加入，点「去确认」看后台运行有没有被限制')
-      :'还没加入电池白名单，点「去开」允许私屿后台运行'+(cos?'，再在后台耗电管理里设为允许后台运行':''),
-    act:openBackground,actLabel:be===true?'去确认':'去开'});
-   var og=ns?ns.ov:nb('overlayGranted'),fe=nb('floatingEnabled');
-   var pref=false;try{pref=localStorage.getItem('sy_float_bubble')==='1';}catch(e){}
-   items.push({name:'第5步 悬浮窗提醒',ok:og===true&&(fe===true||pref),
-    detail:og===true?((fe===true||pref)?'已授权并开启，通知被拦时悬浮气泡也能提醒':'已授权，但开关没开，点「去开」打开'):'还没授权，点「去开」直达私屿的悬浮窗授权页，打开允许显示悬浮窗',
-    act:(og===true&&(fe===true||pref))?null:openFloat});
-   var ka=ns?ns.ka:nb('keepAliveEnabled');var kp=null;try{kp=localStorage.getItem('sy_keep_alive');}catch(e){}
-   var kaOn=ka!==null&&ka!==undefined?ka:(kp!=='0');
-   items.push({name:'后台保持运行',ok:!!kaOn,
-    detail:kaOn?'已开启，通知栏会有「私屿正在后台运行」，不要划掉它':'没开启，切到其他软件时主动消息可能被冻住',
-    act:kaOn?null:openKeep});
-  }else{
-   items.push({name:'悬浮窗 / 后台保活',ok:null,detail:'这是安卓版功能，网页版没有；想要后台提醒请装安卓版',act:null});
-  }
-  items.push({name:'登录状态',ok:!!window.__syGatePassed,
-   detail:window.__syGatePassed?'已登录，资料会跟着账号同步':'未登录或登录状态还没确认，请完全关掉再打开重新登录',
-   act:window.__syGatePassed?null:function(){location.reload();},actLabel:'重新打开'});
-  items.push({name:'网络',ok:netOk===true&&navigator.onLine!==false,
-   detail:netOk?('能连上私屿服务器'+(netMs!==null?'（'+netMs+'ms）':'')):'连不上私屿服务器，请换 Wi-Fi/流量、关加速器再试',
-   act:netOk?null:function(){run();},actLabel:'重测'});
-  list.innerHTML='';
-  items.forEach(function(it){row(list,it);});
-  var d=new Date();
-  lastReport='私屿一键自检报告\n时间：'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+' '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)
-   +'\n设备：'+(isApp()?'安卓版':'网页版')+' · 版本：私屿 '+WEB_VER+(av&&av.name&&av.name!==WEB_VER?'（旧版安卓 '+av.name+'）':'')
-   +'\n'+items.map(function(it){return (it.ok===true?'✅':(it.ok===false?'❌':'⚠️'))+' '+it.name+'：'+it.detail;}).join('\n')
-   +'\n（报告不含聊天、字卡、账号资料）';
-  bindTest();
-  var cp=document.getElementById('sySelfCheckCopy');if(cp)cp.style.display='block';
- }
- function copyReport(){
-  if(!lastReport){toast2('先点「开始自检」');return;}
-  function done(){toast2('自检报告已复制，可以发给老师了');}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastReport).then(done).catch(function(){fallback();});}
-  else fallback();
-  function fallback(){var ta=document.createElement('textarea');ta.value=lastReport;ta.style.cssText='position:fixed;opacity:0';
-   document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast2('复制失败，请长按报告手动复制');}ta.remove();}
- }
- /* 安卓多路判定：同 isApp，再加 Android WebView 的 wv/Version 标记。
-    华为等旧壳桥注入失败/方法不可见/晚到时，也绝不能掉到浏览器分支。 */
- function isAndroid(){return isApp();}
- /* 备用通道：console SIYU_CMD + siyu://cmd（原生 handleNativeCmd 两条都处理
-    showTestNotification）。不用 callNative 本体：它 1.2 秒后还会 location 跳
-    siyu:// 并弹「没能跳到系统授权页」，用在测试通知上会重复发、话也对不上。 */
- function sendCmd(m){
-  try{console.log('SIYU_CMD:'+m+':');}catch(e){}
-  try{var f=document.createElement('iframe');f.style.display='none';
-   f.src='siyu://cmd?m='+encodeURIComponent(m)+'&v=';
-   document.body.appendChild(f);setTimeout(function(){try{f.remove()}catch(e){}},800);}catch(e){}
- }
- function tryNativeTest(){
-  var bridges=[];try{bridges=[window.SiyuNative,window.SiyuApp,window.Android];}catch(e){}
-  var fns=['showTestNotification','testNotification'];
-  for(var i=0;i<bridges.length;i++){var b=bridges[i];if(!b)continue;
-   for(var j=0;j<fns.length;j++){try{if(typeof b[fns[j]]==='function'){b[fns[j]]();return true;}}catch(e){}}}
-  for(var k=0;k<bridges.length;k++){var b2=bridges[k];if(!b2)continue;
-   try{if(typeof b2.showNotification==='function'){b2.showNotification('私屿','测试通知：能看到横幅，通知就是通的');return true;}}catch(e){}}
-  return false;
- }
- function bindTest(){
-  var tn=document.getElementById('syTestNotif');
-  if(!tn||tn.__syBound)return;tn.__syBound=true;
-  tn.addEventListener('pointerup',function(e){e.preventDefault();
-   var hint=document.getElementById('syTestNotifHint');
-   try{
-    if(isAndroid()){
-     /* 安卓版：依次试各桥方法，再走备用通道；绝不弹浏览器话 */
-     var ok=tryNativeTest();
-     if(!ok)sendCmd('showTestNotification');
-     tn.textContent='6秒后发，现在回桌面或锁屏等';
-     if(hint)hint.textContent='已安排：6秒后发测试通知，现在按Home键回桌面或锁屏等横幅。没看到横幅但通知栏里有，是第2步的通知横幅没开；通知栏里也没有，依次查第1步总开关、第3步自启动、第4步后台运行。如果连「6秒后发」的系统提示都没出现，说明安卓版太旧，先更新到最新安卓版再测，资料都在。';
-    }else if(window.Notification){syShowNotif('私屿',{body:'测试通知：能看到这条，通知就是通的'});tn.textContent='已发送，看通知栏有没有';}
-    else tn.textContent='这个浏览器不支持通知，装安卓版再试';
-   }catch(err){tn.textContent=isAndroid()?'发送失败，先查第1步通知总开关，还不行就更新安卓版再测':'发送失败，先点「去开」允许通知';}
-   setTimeout(function(){tn.textContent='发送测试通知';},9000);});
-  tn.addEventListener('click',function(e){e.preventDefault();});
- }
- function bind(){
-  bindTest();
-  var runBtn=document.getElementById('sySelfCheckRun');
-  if(runBtn&&!runBtn.__syBound){runBtn.__syBound=true;
-   runBtn.addEventListener('pointerup',function(e){e.preventDefault();run();});
-   runBtn.addEventListener('click',function(e){e.preventDefault();});}
-  var cp=document.getElementById('sySelfCheckCopy');
-  if(cp&&!cp.__syBound){cp.__syBound=true;
-   cp.addEventListener('pointerup',function(e){e.preventDefault();copyReport();});
-   cp.addEventListener('click',function(e){e.preventDefault();});}
-  /* 设置→通知/一键自检入口：自己接 pointerup，不等可能被吞的 click */
-  [['syNotifyNav','notify'],['sySelfCheckNav','selfcheck']].forEach(function(pair){
-   var el=document.getElementById(pair[0]);if(!el||el.__syBound)return;el.__syBound=true;
-   el.addEventListener('pointerup',function(e){
-    e.preventDefault();e.stopPropagation();window.__sySelfChecking=Date.now();
-    try{if(typeof showSec==='function')showSec(pair[1]);else el.click();}catch(err){}
-    if(pair[1]==='selfcheck')setTimeout(run,350);
-   });
-  });
-  /* 通知页开关/按钮加大可点范围、自己接事件，点不动时也有反应 */
-  var ne=document.getElementById('notifyEnable');
-  if(ne&&!ne.__syBound2){ne.__syBound2=true;ne.style.cssText='width:100%;padding:13px;border:0;border-radius:12px;background:#222;color:#fff;font-size:15px';
-   ne.addEventListener('pointerup',function(e){e.preventDefault();e.stopPropagation();openNotify();});}
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
- var tries=0;var iv=setInterval(function(){bind();if(++tries>10)clearInterval(iv);},1500);
- window.__sySelfCheck=run;
-})();
-</script>
 <style id="sy-wgwall-fix">
 /* 小组件卡片墙：两列刚好贴合屏幕，只上下滑，禁止左右跑/橡皮筋 */
 html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
@@ -32279,7 +31934,7 @@ function show(){
   var btn=el('syXmasBtn');
   if(btn)btn.addEventListener('click',function(e){e.stopPropagation();close()});
   ov.addEventListener('click',function(){close()});
-  /* 20261225-41 网页首次进入卡圣诞白屏：CSS 淡入源头已拆（默认不透明、无 transition），
+  /* 20261225-42 网页首次进入卡圣诞白屏：CSS 淡入源头已拆（默认不透明、无 transition），
      关闭立即移除不留淡白层；10 秒自动关，点任意处关，绝不卡人。 */
   ov.classList.add('sy-xmas-on');ov.style.opacity='1';
   var card=ov.querySelector('.sy-xmas-card');
