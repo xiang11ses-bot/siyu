@@ -1,6 +1,6 @@
 /* Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v176';
+const VERSION='v177';
 const CACHE='pocket-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='pocket-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
@@ -97,6 +97,19 @@ async function handleNavigate(event){
 const cache=await caches.open(CACHE).catch(()=>null);
 const own=cache?await cache.match('./index.html'):null;
 const recovering=new URL(event.request.url).searchParams.has('syboot')||new URL(event.request.url).searchParams.has('syfresh');
+/* 更新跳转（syboot/syfresh）必须直拉网络新版：旧版这里算了 recovering 却没用，
+   照样把本版旧缓存喂回页面，iOS 网页版点多少次更新都升不上去（潘寒卡 -12）。
+   拉不到完整新版才退回缓存进站，不白屏。 */
+if(recovering){
+try{
+const c=new AbortController();const t=setTimeout(()=>c.abort(),20000);
+const res=await fetch('./index.html?syfresh='+Date.now(),{cache:'no-store',signal:c.signal}).finally(()=>clearTimeout(t));
+if(res&&res.ok&&(await validShell(res))){event.waitUntil(cacheShell(res.clone()));return res}
+}catch(_){}
+const fb=own||(await caches.match('./index.html'))||(await caches.match('./'));
+if(fb&&(await validShell(fb)))return fb;
+return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;charset=utf-8'}});
+}
 if(own&&(await validShell(own))){event.waitUntil(updateShell());return own}
 const anyCached=own||(await caches.match('./index.html'))||(await caches.match('./'));
 if(anyCached&&(await validShell(anyCached))){event.waitUntil(updateShell());return anyCached}
@@ -129,7 +142,7 @@ return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;
 /* 后台更新外壳；内容真的变了才通知页面「新版本已下载」 */
 async function updateShell(){
 try{
-const res=await fetch('./index.html',{cache:'no-store'});
+const res=await fetch('./index.html?__shell='+Date.now(),{cache:'no-store'}); /* 带时间戳绕 CDN 缓存，不然后台永远拉到旧外壳 */
 if(!res.ok||!(res.headers.get('content-type')||'').includes('text/html'))return;   // 防止把断网认证页等写进缓存
 if(!(await validShell(res)))return;   // 截断文件不进缓存，旧版继续可用
 const cache=await caches.open(CACHE);
