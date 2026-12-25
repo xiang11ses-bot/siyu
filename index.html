@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-13">
+<meta name="sy-version" content="20261225-14">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5082,7 +5082,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div id="wgtMoreBox"></div>
 </div>
 <div class="set-sec hidden" id="sec-spark"><div id="sparkSetBox"></div></div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept="*/*" style="display:none"><input id="mergeChatInput" type="file" accept="*/*" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261225-13｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开或切到后台再回来时会检查更新，使用中不会中途刷新打断你；想马上更新就点上面的「检查更新」。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept="*/*" style="display:none"><input id="mergeChatInput" type="file" accept="*/*" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261225-14｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开或切到后台再回来时会检查更新，使用中不会中途刷新打断你；想马上更新就点上面的「检查更新」。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -22349,14 +22349,14 @@ const pill=document.querySelector('.moru-input-pill');if(pill)pill.classList.add
 const bar=$('moruRecBar');if(bar)bar.classList.remove('hidden');
 const hint0=document.querySelector('.moru-rec-hint');if(hint0)hint0.textContent='正在打开麦克风…';
 try{
-const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+const stream=await syGetMic();
 if(moruRecCancel){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});moruRecDown=false;moruRecUiOff();toast('已取消发送');return}
 if(!moruRecDown&&Date.now()-moruRecDownAt<600){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});moruRecUiOff();toast('按住说话，松开发送');return}
 if(!moruRecDown)moruRecLatched=true;
 moruRecChunks=[];moruRecStart=Date.now();
 moruRec=syMakeRecorder(stream);
 moruRec.ondataavailable=ev=>{if(ev.data&&ev.data.size)moruRecChunks.push(ev.data)};
-moruRec.onerror=()=>{toast('录音出错，请再试一次')};
+moruRec.onerror=()=>{syStopMicStream(stream);moruRecDown=false;moruRecUiOff();toast('录音出错，请再试一次')};
 moruRec.onstop=()=>{
 stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});
 moruRecUiOff();moruRecDown=false;moruRecLatched=false;
@@ -23351,11 +23351,32 @@ rec.start();
 }
 function syRecErrText(err){
 const n=err&&err.name?err.name:'';
-if(n==='NotAllowedError'||n==='PermissionDeniedError')return '麦克风权限被拒绝了，请在浏览器设置里允许麦克风，再按住说话';
+if(n==='NotAllowedError'||n==='PermissionDeniedError')return '麦克风权限还没允许：请在弹窗或手机设置里允许私屿使用麦克风，再按住说话';
 if(n==='NotFoundError'||n==='DevicesNotFoundError')return '没找到麦克风，录不了语音';
-if(n==='NotReadableError'||n==='TrackStartError')return '麦克风被占用了，关掉其他录音再试';
+if(n==='NotReadableError'||n==='TrackStartError'||n==='AbortError')return '麦克风打开失败：先确认已允许私屿使用麦克风；若其他应用正在通话或录音，关掉后再试';
+if(n==='OverconstrainedError'||n==='ConstraintNotSatisfiedError')return '麦克风打开失败，请再按住说话试一次';
 if(n==='SecurityError')return '这个页面不能用麦克风，请用 https 在 Safari 或 Chrome 打开';
 return '无法使用麦克风'+(n?'（'+n+'）':'')+'，请检查麦克风权限后重试';
+}
+let __syMicStream=null;
+function syStopMicStream(st){const t=st||__syMicStream;if(t){try{t.getTracks().forEach(x=>{try{x.stop()}catch(e){}})}catch(e){}if(__syMicStream===t)__syMicStream=null}}
+async function syGetMic(){
+/* 上一条录音的轨道没释放干净、或语音正在播放占着音频通道时,安卓会误报 NotReadable(被占用)。
+   先停旧轨道+暂停播放,再带重试打开;权限被拒不重试,直接报权限。 */
+syStopMicStream();
+try{if(window.__voiceAudio&&!window.__voiceAudio.paused)window.__voiceAudio.pause()}catch(e){}
+const tries=[{audio:{echoCancellation:true,noiseSuppression:true}},{audio:true},{audio:true}];
+let lastErr=null;
+for(let i=0;i<tries.length;i++){
+if(i)await new Promise(r=>setTimeout(r,i===1?350:800));
+try{const st=await navigator.mediaDevices.getUserMedia(tries[i]);__syMicStream=st;return st}catch(err){
+lastErr=err;const n=err&&err.name?err.name:'';
+if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='NotFoundError'||n==='DevicesNotFoundError'||n==='SecurityError')throw err;
+}
+}
+/* 重试后仍失败:查权限状态分清是没授权还是真被占用 */
+try{if(navigator.permissions&&navigator.permissions.query){const q=await navigator.permissions.query({name:'microphone'});if(q&&q.state==='denied'){const e=new Error('denied');e.name='NotAllowedError';throw e}}}catch(e){if(e&&e.name==='NotAllowedError')throw e}
+throw lastErr||new Error('mic');
 }
 function syRecShow(sec){let o=$('syRecOv');if(!o){o=document.createElement('div');o.id='syRecOv';o.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:999;color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;pointer-events:none;white-space:nowrap';document.body.append(o)}o.textContent=__syRecCancel?'● 松开取消':(__syRecLatched?'● 录音中 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · 点一下发送':'● 录音中 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · 松开发送');o.style.background=__syRecCancel?'rgba(180,40,45,.92)':'rgba(40,42,52,.88)';o.style.display='block'}
 function syRecHide(){const o=$('syRecOv');if(o)o.style.display='none'}
@@ -23372,7 +23393,7 @@ if(typeof MediaRecorder==='undefined'||!(navigator.mediaDevices&&navigator.media
 __syRecDown=true;__syRecCancel=false;__syRecLatched=false;__syRecSy=e.clientY||0;__syRecDownAt=Date.now();__syRecDone=getDone();__syRecUi=ui||null;__syRecBtn=btn;
 try{if(e.pointerId!==undefined&&btn.setPointerCapture)btn.setPointerCapture(e.pointerId)}catch(err){}
 if(__syRecUi)__syRecUi(true);syRecShow(0);
-navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+syGetMic().then(stream=>{
 if(__syRecCancel){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});__syRecDone=null;syRecUiStop();toast('已取消发送');return}
 if(!__syRecDown&&Date.now()-__syRecDownAt<600){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});__syRecDone=null;syRecUiStop();toast('按住说话，松开发送');return}
 /* 等麦克风权限时已经松手(iOS 首次授权最常见):改为锁存录音,点一下发送,不再把这条语音丢掉 */
@@ -23382,7 +23403,7 @@ const chunks=[];const t0=Date.now();
 const tick=setInterval(()=>syRecShow(Math.floor((Date.now()-t0)/1000)),300);
 syRecShow(0);
 rec.ondataavailable=ev=>{if(ev.data&&ev.data.size)chunks.push(ev.data)};
-rec.onerror=()=>{toast('录音出错，请再试一次')};
+rec.onerror=()=>{syStopMicStream(stream);toast('录音出错，请再试一次')};
 rec.onstop=()=>{clearInterval(tick);stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});const dur=(Date.now()-t0)/1000;const done=__syRecDone;const disc=__syRecCancel;__syRecDone=null;__syRec=null;syRecUiStop();if(disc){toast('已取消发送');return}const blob=new Blob(chunks,{type:rec.mimeType||syBlobType()});if(!blob.size){toast('没有录到声音，请再试一次');return}if(dur<0.6){toast('说话时间太短');return}const rd=new FileReader();rd.onload=()=>{if(done)done(rd.result,Math.max(1,Math.round(dur)))};rd.onerror=()=>toast('语音保存失败，请再试一次');rd.readAsDataURL(blob)};
 try{syRecStart(rec)}catch(err){clearInterval(tick);stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});__syRecDone=null;syRecUiStop();toast('无法开始录音，请再试一次');return}
 __syRec={rec,timer:setTimeout(()=>{if(__syRec){const r=__syRec;__syRec=null;__syRecLatched=false;try{r.rec.stop()}catch(x){}}},60000)};
@@ -26346,7 +26367,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-13*/
+/*SY_MAIN_END_20261225-14*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26422,7 +26443,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-13',SY_SW_VER=172;
+var SY_VERSION='20261225-14',SY_SW_VER=173;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -31528,7 +31549,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261225-13';
+ var WEB_VER='20261225-14';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||(/Android/i.test(ua)&&/;\s*wv\)/.test(ua));}
