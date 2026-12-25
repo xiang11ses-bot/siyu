@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-43">
+<meta name="sy-version" content="20261225-44">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -38,7 +38,25 @@ try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message
 /* SW 注册在页尾（20261225-28 恢复版：head 早期注册在 APP WebView/慢设备上会干扰启动，已撤） */
 /* 修复载入：注销 SW+只清程序外壳缓存后直拉新版。梦角/聊天在
    localStorage/IndexedDB，不受影响；绝不清网站数据。 */
-window.__syRepairLoad=function(){/* 一条线路 jsDelivr；带超时+同线路重试，绝不卡死在载入（20261225-35） */if(window.__syRepairing)return;window.__syRepairing=1;var tries=0;function done(){window.__syRepairing=0}function attempt(){if(++tries>3){done();return}/* 20261225-42 不再每15秒自己重试刷新，失败就停，用户完全关掉再打开 */var ctl=null;try{ctl=new AbortController()}catch(e){}var to=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},30000);fetch('./index.html?__vcheck='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){clearTimeout(to);if(!t||t.length<500000||t.indexOf('mainApp')<0)throw 0;if(t.indexOf('<base')<0)t=t.replace(/<head[^>]*>/i,'$&<base href="'+location.origin+location.pathname.replace(/[^/]*$/,'')+'">');document.open();document.write(t);document.close()}).catch(function(){clearTimeout(to);setTimeout(attempt,800)})}attempt()};
+window.__syRepairLoad=function(){/* 20261225-44：只用 fetch 拉新版写进当前页，绝不导航主框架
+   （导航到连不上的原站会落到原生「没能载入」页）。停滞超时：还在下就不掐。 */
+if(window.__syRepairing)return;window.__syRepairing=1;var tries=0;
+function done(){window.__syRepairing=0}
+function hint(t){try{window.__syHintLock=1;var h=document.getElementById('syLoadHint');if(h)h.textContent=t}catch(e){}}
+function attempt(){if(++tries>3){done();hint('载入还没成功，检查网络后点封面重试');return}
+var ctl=null;try{ctl=new AbortController()}catch(e){}
+var stall=null;function arm(){if(stall)clearTimeout(stall);stall=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},20000)}
+arm();hint('正在载入私屿…');
+fetch('./index.html?__vcheck='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){
+if(!r.ok)throw 0;arm();
+if(r.body&&r.body.getReader&&window.TextDecoder){var rd=r.body.getReader(),dec=new TextDecoder(),parts=[],got=0;
+function step(){return rd.read().then(function(x){if(x.done){parts.push(dec.decode());return parts.join('')}arm();got+=x.value.length;parts.push(dec.decode(x.value,{stream:true}));hint('正在载入私屿…已载入 '+(got/1048576).toFixed(1)+' MB');return step()})}
+return step()}
+return r.text()}).then(function(t){if(stall)clearTimeout(stall);
+if(!t||t.length<500000||t.indexOf('mainApp')<0||t.indexOf('SY_MAIN_END')<0)throw 0;
+if(t.indexOf('<base')<0)t=t.replace(/<head[^>]*>/i,'$&<base href="'+location.origin+location.pathname.replace(/[^/]*$/,'')+'">');
+document.open();document.write(t);document.close()}).catch(function(){if(stall)clearTimeout(stall);setTimeout(attempt,800)})}
+attempt()};
 function uiVisible(){var g=el('syGate');if(vis(g)&&!g.classList.contains('sy-gate-hide'))return true;var l=el('lockScreen');if(vis(l)&&!l.classList.contains('hidden')&&!l.classList.contains('booting'))return true;if(window.__appReady){/* 使用中绝不误报（20261225-35）：进任何 APP 后桌面会隐藏，
    只认 homeScreen 会把正常使用误判成没载入。任一 *Screen 可见都算界面已出来。 */
   try{var ss=document.querySelectorAll('[id$="Screen"]');for(var i=0;i<ss.length;i++){if(ss[i].id!=='lockScreen'&&vis(ss[i]))return true}}catch(_){}}
@@ -50,17 +68,22 @@ function showRescue(){/* 20261225-36：去掉救援卡误报源头。载入失�
  if(stage>=2)return; /* 已自动恢复两次仍不行就停在开屏/载入字，不循环、不弹窗 */
  window.__syAutoRecovering=1;
  try{sessionStorage.setItem('sy_auto_recover',String(stage+1))}catch(_){}
- if(stage===0){location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''));return;}
+ /* 20261225-44：绝不导航 ?syfresh=（连不上原站就落到原生没能载入页），
+    只 fetch 拉新版写进当前页，失败也还停在封面能重试。 */
  window.__syRepairLoad();}
 function vis(x){if(!x)return false;try{var cs=getComputedStyle(x);if(cs.display==='none'||cs.visibility==='hidden'||cs.opacity==='0')return false;var r=x.getBoundingClientRect();return r.width>0&&r.height>0}catch(e){return false}}
 function el(id){return document.getElementById(id)}
-function hideSplash(){var x=el('sySplash');if(x){x.classList.add('sy-fade');x.style.pointerEvents='none';setTimeout(function(){x.style.display='none';window.__xzSplashPending=false},520)}var h=el('syBootHint');if(h)h.style.display='none'}
+function hideSplash(){/* 20261225-44：主程序没就绪、登录门也没出来时点封面不关封面
+   （关了只剩白屏，就是卡封面和白屏来回）。先记下想进入，就绪后自动进。 */
+ var g=el('syGate');var gateVisible=vis(g)&&!g.classList.contains('sy-gate-hide');
+ if(!window.__appReady&&!gateVisible){window.__syEnterPending=1;window.__syHintLock=1;var lh=el('syLoadHint');if(lh)lh.textContent='正在载入私屿，请稍候…';return}
+ var x=el('sySplash');if(x){x.classList.add('sy-fade');x.style.pointerEvents='none';setTimeout(function(){x.style.display='none';window.__xzSplashPending=false},520)}var h=el('syBootHint');if(h)h.style.display='none'}
 /* 进入按钮 head 早期委托绑定：开屏脚本/主程序还没下载到、华为 WebView click 不灵时，touchend/pointerup 也能无条件关开屏 */
 ['click','touchend','pointerup'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;while(t&&t!==document){if(t.id==='syEnterBtn'||t.id==='syEnterBtn2'||t.id==='syBootEnter'){hideSplash();return}t=t.parentNode}},true)});
 function tick(){try{
  var sp=el('sySplash'),hint=el('syBootHint');
  var gate=el('syGate');var gateVisible=vis(gate)&&!gate.classList.contains('sy-gate-hide');
- if(uiVisible()){window.__syBooted=1;try{sessionStorage.removeItem('sy_auto_recover');sessionStorage.removeItem('sy_white_retry')}catch(_){}try{document.documentElement.classList.add('sy-ready')}catch(_){}if(hint)hint.style.display='none';if(window.__appReady&&sp&&!window.__syHintLock){var lh2=el('syLoadHint'),fl2=el('syBarFill');if(lh2)lh2.textContent='✦ Loading... 100% ✦';if(fl2){fl2.style.animation='none';fl2.style.transform='scaleX(1)'}if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(Date.now()-window.__syReadyAt>10000)hideSplash()}if(sp&&gateVisible)hideSplash();setTimeout(tick,500);return;}
+ if(uiVisible()){window.__syBooted=1;try{sessionStorage.removeItem('sy_auto_recover');sessionStorage.removeItem('sy_white_retry')}catch(_){}try{document.documentElement.classList.add('sy-ready')}catch(_){}if(hint)hint.style.display='none';if(window.__appReady&&sp&&!window.__syHintLock){var lh2=el('syLoadHint'),fl2=el('syBarFill');if(lh2)lh2.textContent='✦ Loading... 100% ✦';if(fl2){fl2.style.animation='none';fl2.style.transform='scaleX(1)'}if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(window.__syEnterPending||Date.now()-window.__syReadyAt>10000){window.__syEnterPending=0;hideSplash()}}if(sp&&gateVisible)hideSplash();setTimeout(tick,500);return;}
  if(window.__appReady&&!uiVisible()){if(window.__syBooted){setTimeout(tick,2000);return}if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(Date.now()-window.__syReadyAt>8000)showRescue();setTimeout(tick,500);return;}
  var splashVisible=sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade');
  if(!splashVisible){
@@ -69,7 +92,7 @@ function tick(){try{
   var lock=el('lockScreen'),lockVisible=vis(lock)&&!lock.classList.contains('hidden');
   if(!window.__appReady&&Date.now()-t0>7000&&document.body){
    var tried=0,repaired=0;try{tried=sessionStorage.getItem('sy_white_retry')==='1';repaired=sessionStorage.getItem('sy_white_repair')==='1'}catch(_){}
-   if(!tried){try{sessionStorage.setItem('sy_white_retry','1')}catch(_){}location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''));return;}
+   if(!tried){try{sessionStorage.setItem('sy_white_retry','1')}catch(_){}window.__syRepairLoad();return;}
    showRescue();
   }else if(hint&&hint.style.display!=='none')hint.style.display='none';
   setTimeout(tick,500);return;}
@@ -4552,6 +4575,10 @@ var timer=setInterval(function(){
 },50);
 setProgress(0);
 function enterIsland(){
+  /* 20261225-44：没就绪不关封面（关了是白屏），记下想进入，就绪自动进 */
+  var g=document.getElementById('syGate');
+  var gateVisible=g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none';
+  if(!window.__appReady&&!gateVisible){window.__syEnterPending=1;window.__syHintLock=1;if(hint)hint.textContent='正在载入私屿，请稍候…';return;}
   if(dismissed)return; dismissed=true;
   clearInterval(timer); setProgress(100);
   splash.classList.add('sy-fade');
@@ -5900,14 +5927,14 @@ function syBootRecover(reason){
  if(n<SY_BOOT_MAX&&/^https?:$/.test(location.protocol)){
   try{sessionStorage.setItem('sy_boot_retry',String(n+1))}catch(_){}
   syHint('文件没读完整，正在自动重新读取（'+(n+1)+'/'+SY_BOOT_MAX+'）…');
-  var url=location.pathname+'?syboot='+(n+1)+'&t='+Date.now()+(location.hash||'');
-  window.__syBootRetryUrl=url;
-  setTimeout(function(){try{location.replace(url)}catch(_){try{location.reload()}catch(__){}}},900+n*700);
+  /* 20261225-44：不导航主框架（连不上原站会落到原生没能载入页），
+     fetch 拉完整版写进当前页；拉不到还停在封面。 */
+  setTimeout(function(){if(window.__syRepairLoad)window.__syRepairLoad()},900+n*700);
   return true;
  }
  syHint('文件没读完整，点这里重新读取');
  try{var sp=document.getElementById('sySplash');if(sp){sp.style.display='';sp.classList.remove('sy-fade');
-  sp.onclick=function(){try{sessionStorage.removeItem('sy_boot_retry')}catch(_){}location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''))}}}catch(_){}
+  sp.onclick=function(){try{sessionStorage.removeItem('sy_boot_retry')}catch(_){}if(window.__syRepairLoad)window.__syRepairLoad()}}}catch(_){}
  if(window.__showFail)window.__showFail();
  return false;
 }
@@ -26545,7 +26572,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-43*/
+/*SY_MAIN_END_20261225-44*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26621,7 +26648,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-43',SY_SW_VER=202;
+var SY_VERSION='20261225-44',SY_SW_VER=203;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -26671,9 +26698,16 @@ function doReload(v,manual){
   if(l&&l.classList.contains('hidden'))sessionStorage.setItem('sy_unlocked_at',String(Date.now()));
  }catch(e){}
  try{toast('发现新版本，正在更新…')}catch(_){}
- var url=location.pathname+'?syboot=1&v='+encodeURIComponent(v)+'&t='+Date.now()+(location.hash||'');
- window.__syReloadAttempt=url;
- setTimeout(function(){try{location.replace(url)}catch(e){try{location.reload()}catch(_){}}},400);
+  var url=location.pathname+'?syboot=1&v='+encodeURIComponent(v)+'&t='+Date.now()+(location.hash||'');
+  window.__syReloadAttempt=url;
+  /* 20261225-44：有 SW 控制才跳转（缓存立刻给）；没 SW 控制（安卓壳/首次）
+     跳转会真连原站，连不上就落到原生没能载入页——改 fetch 写进当前页。 */
+  var controlled=false;try{controlled=!!(navigator.serviceWorker&&navigator.serviceWorker.controller)}catch(e){}
+  setTimeout(function(){
+    if(controlled){try{location.replace(url)}catch(e){try{location.reload()}catch(_){}}}
+    else if(window.__syRepairLoad){window.__syRepairLoad()}
+    else{try{location.reload()}catch(_){}}
+  },400);
  /* 看门狗：12秒还没离开本页 = 这次没刷成，解除卡住状态，本次打开不再自动刷，
     不再像旧版30秒后再刷一次打断使用 */
  /* 20261225-42 去掉6秒后第二次跳转：慢网络时它会打断正在载入的新版，看起来一直刷新卡住 */
@@ -26761,7 +26795,6 @@ function forceUpdate(){
  forcing=true;
  try{toast('发现新版本，正在更新…')}catch(_){}
  var went=false;
- var go=function(){if(went)return;went=true;try{location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''))}catch(e){try{location.reload()}catch(_){}}};
  /* iOS：注销 SW 后当前页仍被旧 SW 控制，跳转还会被喂旧缓存。
     直接 fetch 新版外壳（带 syfresh 参数绕缓存）写进当前页，新版立刻生效，
     资料在 localStorage/IndexedDB 不受影响；拉不到才走跳转兜底。 */
@@ -31933,7 +31966,7 @@ function show(){
   document.body.appendChild(ov);
   var snow=ov.querySelector('.sy-xmas-snow');
   if(snow){
-    for(var i=0;i<42;i++){
+    for(var i=0;i<14;i++){
       var f=document.createElement('span');
       f.className='sy-xmas-flake';
       var size=(i%5===0)?4:((i%3===0)?3:2);
@@ -31948,7 +31981,10 @@ function show(){
   }
   var btn=el('syXmasBtn');
   if(btn)btn.addEventListener('click',function(e){e.stopPropagation();close()});
+  /* 20261225-44 点不掉根治：click 被吞时 pointerdown/touchend 也关，捕获阶段先关 */
   ov.addEventListener('click',function(){close()});
+  ov.addEventListener('pointerdown',function(){close()},true);
+  ov.addEventListener('touchend',function(){close()},true);
   /* 20261225-42 网页首次进入卡圣诞白屏：CSS 淡入源头已拆（默认不透明、无 transition），
      关闭立即移除不留淡白层；10 秒自动关，点任意处关，绝不卡人。 */
   ov.classList.add('sy-xmas-on');ov.style.opacity='1';

@@ -6,7 +6,7 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v202';
+const VERSION='v203';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -72,14 +72,11 @@ async function anyCachedShell(){if(!self.caches)return null;
 }
 
 self.addEventListener('install',event=>{
-event.waitUntil((async()=>{
-try{
-const cache=await race(caches.open(CACHE),3000,null);
-if(cache)for(const f of CORE.slice(1)){await race(cache.add(new Request(f,{cache:'reload'})),3000,null)}
-const shell=await fetchShellOne(0,0);if(shell)await cacheShell(shell.clone());
-}catch(_){}
-await self.skipWaiting();
-})());
+/* 20261225-44 根治升不上去：旧版 install 要先下完 4.2MB 外壳+图标才
+   skipWaiting，慢网络下新 SW 永远激活不了，旧 SW 一直喂旧页面（救援卡/
+   白屏怎么重开都在）。现在 install 立刻激活，外壳更新走后台 updateShell，
+   打开页面先用缓存进站，绝不拿激活去等下载。 */
+event.waitUntil(self.skipWaiting());
 });
 
 async function cacheShell(res){
@@ -106,14 +103,13 @@ await Promise.all(keys.filter(k=>(k.startsWith('l-companion-')||k.startsWith('po
 
 self.addEventListener('activate',event=>{
 event.waitUntil((async()=>{
+await self.clients.claim();
 try{
 const cache=await race(caches.open(CACHE),3000,null);
 if(cache&&await race(cache.match('./index.html'),2000,null))await cleanupOldShellCaches();
-else event.waitUntil(updateShell());
 }catch(_){}
-await self.clients.claim();
-const cs=await self.clients.matchAll({type:'window'});
-cs.forEach(c=>c.postMessage({type:'SW_UPDATED',version:VERSION}));
+try{const cs=await self.clients.matchAll({type:'window'});
+cs.forEach(c=>c.postMessage({type:'SW_UPDATED',version:VERSION}));}catch(_){}
 })());
 });
 
@@ -150,12 +146,12 @@ const cachedOk=!!cached;
 /* 20261225-43：有缓存立刻给缓存进站，绝不先等网络（旧版等 8~10 秒拉新版，
    慢网络拉不到又退回旧版，用户干等还升不上去）。新版在后台下好，
    页面收到通知后在开机窗口自动换上，或弹可点的小提示。 */
-if(!recovering&&cachedOk){event.waitUntil(updateShell());return cached.res}
+/* 20261225-44：有缓存一律立刻进站（包括 syboot/syfresh 恢复跳转），
+   绝不先等网络拉新版——等不到就白屏/落到原生没能载入页。新版后台下。 */
+if(cachedOk){event.waitUntil(updateShell());return cached.res}
 if(recovering){
- const ownVer0=await anyMetaVer();
- const res=await fetchShellOne(ownVer0||0,0);
+ const res=await fetchShellOne(0,0);
  if(res){event.waitUntil(cacheShell(res.clone()));return res}
- if(cachedOk)return cached.res;
  return offlineRes();
 }
 const res=await fetchShellOne(0,0); /* 无缓存：停滞超时拉取，拉不到给自救页自动重试 */
@@ -166,7 +162,7 @@ return offlineRes();
 let lastShellCheck=0;
 async function updateShell(){
 try{
-if(Date.now()-lastShellCheck<60*1000)return;
+if(Date.now()-lastShellCheck<15*1000)return;
 lastShellCheck=Date.now();
 const cache=await race(caches.open(CACHE),3000,null);
 const ownVer=await anyMetaVer();
