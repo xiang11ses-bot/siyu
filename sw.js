@@ -1,6 +1,6 @@
 /* Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v170';
+const VERSION='v171';
 const CACHE='pocket-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='pocket-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
@@ -167,3 +167,14 @@ const keys=await cache.keys();
 for(let i=0;i<keys.length-RUNTIME_MAX;i++)await cache.delete(keys[i]);
 }catch(_){}
 }
+
+/* 网页版通知点击：聚焦已有页面并让它打开对应聊天，没有页面就新开 */
+self.addEventListener('notificationclick',event=>{
+event.notification.close();
+const d=event.notification.data||{};
+event.waitUntil((async()=>{
+const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+for(const c of cs){try{await c.focus();c.postMessage({type:'SY_NOTICE_CLICK',app:d.app,key:d.key});return}catch(_){}}
+await self.clients.openWindow('./');
+})());
+});

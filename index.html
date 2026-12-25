@@ -3,13 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-11">
+<meta name="sy-version" content="20261225-12">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.json">
 <script>/* 安装提示尽早捕获：浏览器只发一次，错过就没按钮了 */window.__syInstallPrompt=null;window.addEventListener('beforeinstallprompt',function(e){try{e.preventDefault()}catch(_){}window.__syInstallPrompt=e;try{window.dispatchEvent(new Event('sy-install-available'))}catch(_){}});window.addEventListener('appinstalled',function(){window.__syInstallPrompt=null;window.__syInstalled=1;try{localStorage.setItem('sy_installed','1')}catch(_){}try{window.dispatchEvent(new Event('sy-install-available'))}catch(_){}});</script>
+<script>/* 网页版通知/复制兜底：安卓Chrome/iOS PWA 必须走 SW showNotification；复制失败不假报 */
+window.syShowNotif=function(title,opts){opts=opts||{};var o={body:opts.body||'',icon:'./icon-192.png',badge:'./icon-192.png',data:opts.data||{}};
+ try{if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){return r.showNotification(title,o)}).catch(function(){try{new Notification(title,o)}catch(e){}});return{}} }catch(e){}
+ try{return new Notification(title,o)}catch(e){return{}}};
+window.syCopy=function(t,msg){t=String(t==null?'':t);
+ function ok(){try{toast(msg||'已复制')}catch(e){}}
+ function manual(){var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;left:12px;right:12px;top:20%;z-index:2147483647;height:90px;font-size:14px;padding:10px;border-radius:12px;border:1px solid #ddd';document.body.appendChild(ta);ta.focus();ta.select();
+  try{toast('复制没成功，长按框里的文字复制，点空白处关闭')}catch(e){}
+  setTimeout(function(){document.addEventListener('pointerdown',function h(e){if(e.target!==ta){ta.remove();document.removeEventListener('pointerdown',h)}},{once:false})},50);}
+ function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand('copy')}catch(e){}ta.remove();if(r)ok();else manual();}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);return}}catch(e){}
+ fb();};
+try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='SY_NOTICE_CLICK'&&window.__syOpenNotice)window.__syOpenNotice(d.app,d.key)});}catch(e){}
+</script>
 <script id="sy-boot-watchdog">
 /* 开机看门狗：整站文件大、网络慢时开屏进度脚本（排在开屏图后）可能还没下载到，Loading 会停在 0%。
    本脚本在 head 最早执行：兜底推进 Loading 进度；开屏停留超过 3.5 秒无条件显示进入/重新载入，
@@ -50,6 +64,8 @@ function tick(){try{
 setTimeout(tick,500)}
 tick();})();
 </script>
+<style>@media (pointer:coarse){.chat-compose input,.chat-compose textarea,.im-compose input,.moru-compose input,.moru-compose textarea,.cx-input,#cxInput,.th-compose input,.igc-bottom input,.dm-bar input{font-size:16px!important}}</style>
+<style>.msg-menu,.msg-menu *{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important}</style>
 <style id="sy-install-css">
 .sy-inst-card{background:#fff;border:1px solid #f0f0f0;border-radius:20px;padding:20px 18px;font-size:13px;color:#333;line-height:1.7}
 .sy-inst-card h3{font-size:15px;margin:0 0 6px;color:#222}
@@ -103,9 +119,8 @@ html.sy-android .phone{height:min(var(--sy-app-height),100dvh);max-height:100dvh
 <script id="sy-android-viewport-js">
 /* 安卓键盘适配：只在 Android 上把应用高度锁到 visualViewport，避免输入框下方留一大块空白。 */
 (function(){try{
-if(!/Android/i.test(navigator.userAgent||''))return;
 var root=document.documentElement,base=0,lastH=0,lastKb=null;
-root.classList.add('sy-android');
+if(/Android/i.test(navigator.userAgent||''))root.classList.add('sy-android');
 function sync(){
   var vv=window.visualViewport;
   var hs=[vv&&vv.height,window.innerHeight,document.documentElement.clientHeight].filter(function(x){return x>0});
@@ -138,7 +153,7 @@ html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,
 body{min-height:100svh;min-height:100dvh;background:#eef0f4}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
-.phone{position:relative;width:min(100%,520px);height:100svh;height:100dvh;min-height:620px;margin:auto;overflow:hidden;background:var(--wallpaper) center/cover no-repeat;display:flex;flex-direction:column;isolation:isolate}
+.phone{position:relative;width:min(100%,520px);height:100svh;height:100dvh;height:var(--sy-app-height,100dvh);min-height:620px;margin:auto;overflow:hidden;background:var(--wallpaper) center/cover no-repeat;display:flex;flex-direction:column;isolation:isolate}
 .phone:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#221d2412,#211b2530 58%,#211b253f);z-index:-1}
 /* 顶部空白条：无假时间/Wi-Fi，只刷各APP自身底色到真实状态栏下；桌面透明露全屏壁纸 */
 .statusbar{display:block;height:env(safe-area-inset-top);flex:none;background:transparent;color:transparent;text-shadow:none;position:relative;z-index:1}
@@ -4344,7 +4359,7 @@ function showForm(mode,msg,msgOk){
     '<button type="button" class="sy-gate-btn" id="syGateSubmit">'+(isReg?'注册并进入岛屿':'进入岛屿')+'</button>'+
     '<div class="sy-gate-msg'+(msgOk?' ok':'')+'" id="syGateMsg">'+esc(msg||'')+'</div>'+
     '<div class="sy-gate-note">'+(isReg?'邀请码由站长发放，没有邀请码无法注册。':'还没有账号？点上面「注册」，需要站长给的邀请码。')+'</div>'+
-    '<div class="sy-gate-note" style="margin-top:6px">找站长：<span style="color:#6b5b8e;cursor:pointer;-webkit-user-select:all;user-select:all" onclick="try{navigator.clipboard.writeText(\'18162845302\')}catch(e){}">小红书号 18162845302</span>（点击复制）</div>';
+    '<div class="sy-gate-note" style="margin-top:6px">找站长：<span style="color:#6b5b8e;cursor:pointer;-webkit-user-select:all;user-select:all" onclick="syCopy(&quot;18162845302&quot;,&quot;小红书号已复制&quot;)">小红书号 18162845302</span>（点击复制）</div>';
   document.getElementById('syGateTabLogin').onclick=function(){showForm('login')};
   document.getElementById('syGateTabReg').onclick=function(){showForm('register')};
   document.getElementById('syGateSubmit').onclick=function(){submit(mode)};
@@ -4411,7 +4426,7 @@ function showPending(s,msg){
     '<div class="sy-gate-pending-icon">☾</div>'+
     '<div class="sy-gate-note" style="font-size:14px;color:#6a5f8c;margin-top:8px">账号 '+esc(s.email||'')+' 还没有开通</div>'+
     '<div class="sy-gate-note">如果你有邀请码，在下面填好就能开通；<br>已经联系过站长的话，等站长批准后点「刷新状态」。</div>'+
-    '<div class="sy-gate-note" style="margin-top:6px">找站长：<span style="color:#6b5b8e;cursor:pointer;-webkit-user-select:all;user-select:all" onclick="try{navigator.clipboard.writeText(\'18162845302\')}catch(e){}">小红书号 18162845302</span>（点击复制）</div>'+
+    '<div class="sy-gate-note" style="margin-top:6px">找站长：<span style="color:#6b5b8e;cursor:pointer;-webkit-user-select:all;user-select:all" onclick="syCopy(&quot;18162845302&quot;,&quot;小红书号已复制&quot;)">小红书号 18162845302</span>（点击复制）</div>'+
     '<div class="sy-gate-field" style="margin-top:16px"><label>邀请码</label><input id="syGateCode2" type="text" autocomplete="off" autocapitalize="characters" placeholder="SIYU-XXXX-XXXX"></div>'+
     '<button type="button" class="sy-gate-btn" id="syGateRedeem">用邀请码开通</button>'+
     '<button type="button" class="sy-gate-btn plain" id="syGateRefresh" style="margin-top:10px">刷新状态</button>'+
@@ -5067,7 +5082,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div id="wgtMoreBox"></div>
 </div>
 <div class="set-sec hidden" id="sec-spark"><div id="sparkSetBox"></div></div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept=".json,application/json" style="display:none"><input id="mergeChatInput" type="file" accept=".json,application/json" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261225-11｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开或切到后台再回来时会检查更新，使用中不会中途刷新打断你；想马上更新就点上面的「检查更新」。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept="*/*" style="display:none"><input id="mergeChatInput" type="file" accept="*/*" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：私屿 20261225-12｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开或切到后台再回来时会检查更新，使用中不会中途刷新打断你；想马上更新就点上面的「检查更新」。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -5222,7 +5237,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <h3 style="margin-top:14px">导入本地字体文件</h3>
 <p class="subnote">从手机里选字体文件（TTF / OTF / WOFF / WOFF2）导入，导入后就能在下面选它做全局字体或某个 APP 的字体。字体文件存在这台设备里，也会跟着账号云同步到其他设备（文件比较大时自动同步可能先暂停，到数据管理点「立即同步」手动传）。</p>
 <div class="row" style="margin-top:10px"><button id="fontFileBtn">选择字体文件导入</button></div>
-<input type="file" id="fontFileInput" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" style="display:none">
+<input type="file" id="fontFileInput" accept="*/*" style="display:none">
 </div>
 <div class="settings-card">
 <h3>全局字体大小</h3>
@@ -6406,7 +6421,7 @@ lsSet('l_sy_notice_inbox',JSON.stringify(_in));}
 if(window.LSX&&LSX.flush)LSX.flush()}catch(e){}}
 if(!(bg||window.__syIsApp))return;
 if(!('Notification'in window)||Notification.permission!=='granted')return;
-try{const n=new Notification(title,{body:body,icon:DEF_AV});n.onclick=function(){try{window.focus()}catch(e){}syOpenNotice(app,key)}}catch(e){}
+try{syShowNotif(title,{body:body,data:{app:app,key:key}})}catch(e){}
 }
 function syNoticeUnread(o){
 try{const uk=o.app==='wx'?wxUnreadKey(o.key):o.app==='im'?imUnreadKey(o.key):o.app==='moru'?moruUnreadKey(o.key):o.app==='cx'?cxUnreadKey(o.key):o.app==='th'?thUnreadKey(o.key):o.app==='ig'?igUnreadKey(o.key):o.app==='wb'?wbUnreadKey(o.key):'';
@@ -7491,6 +7506,8 @@ if(activeScreen==='imsgContactsScreen')renderImContacts();
 }
 function readImage(file,max,png){
 return new Promise((resolve,reject)=>{
+if(file&&(/gif/i.test(file.type||'')||/\.gif$/i.test(file.name||'')||/webp/i.test(file.type||'')||/\.webp$/i.test(file.name||''))&&file.size<=3*1024*1024){
+const rr=new FileReader();rr.onerror=reject;rr.onload=()=>resolve(rr.result);rr.readAsDataURL(file);return}
 const r=new FileReader();
 r.onerror=reject;
 r.onload=()=>{
@@ -7971,7 +7988,7 @@ if(shareFile){
  mk('📁 分享 / 存到文件',!nativeOk,async()=>{
   try{await navigator.share({files:[shareFile],title:name})}
   catch(e){if(e&&e.name==='AbortError'){say('已取消分享，字卡还没保存，可以再点一次。');return}throw e}
-  done('字卡已分享保存：'+name+'。')});
+  say('已交给分享面板：'+name+'。请确认已存到「文件」或下载文件夹，确认前先不要清数据。');toast('请确认已存好')});
 }
 mk('⬇ 下载文件',!nativeOk&&!shareFile,async()=>{
  if(inApp&&!nativeOk&&!shareFile){
@@ -8529,7 +8546,7 @@ gridEl.append(d);
 }
 
 async function importStickerFiles(files){
-let list=getStickers(),ok=0,big=0;
+let list=getStickers(),ok=0,big=0,fail=0;
 for(const f of files){
 try{
 const isGif=/gif/i.test(f.type||'')||/\.gif$/i.test(f.name||'');
@@ -8540,9 +8557,10 @@ if(f.size>3*1024*1024){big++;continue}
 src=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
 }else src=await readImage(f,200,true);
 list.push({id:uid(),src});ok++;
-}catch{}
+}catch{fail++}
 }
 if(big)toast(big+' 个动图超过 3MB 太大了，没导入');
+if(fail)toast(fail+' 个导入失败，可能是格式不支持（HEIC 请先转 JPG）');
 if(ok){
 if(!lsSet('l_stickers',JSON.stringify(list)))toast('存储空间不足，未能保存表情包');
 else toast(`已导入 ${ok} 个表情包`);
@@ -8667,7 +8685,7 @@ applyFonts(true);fontLoadTried[f.id]='ok';return true;
 try{const ff=new FontFace(fam,"url('"+fontCssUrl(f.url)+"')");
 const done=await Promise.race([ff.load().then(()=>true).catch(()=>false),sleep(15000).then(()=>'timeout')]);
 if(done===true){try{document.fonts.add(ff)}catch(e){}fontLoadTried[f.id]='ok';return true}
-if(done==='timeout')return 'timeout';
+if(done==='timeout'){try{delete fontLoadTried[f.id]}catch(e){}ff.load().then(()=>{try{document.fonts.add(ff);applyFonts(true)}catch(e){}}).catch(()=>{});return 'timeout';}
 }catch(e){}
 /* 直连被跨域挡住时走代理拉文件本体再注册 */
 const routes=['https://api.allorigins.win/raw?url='+encodeURIComponent(f.url),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(f.url),'https://corsproxy.io/?url='+encodeURIComponent(f.url)];
@@ -9071,7 +9089,7 @@ const x=LOG.find(v=>v.id===id);
 if(!x)return;
 const m=document.createElement('div');m.id='msgMenu';m.className='msg-menu';
 const add=(l,fn)=>{const b=document.createElement('button');b.textContent=l;b.onclick=ev=>{ev.stopPropagation();hideMenu();fn()};m.append(b)};
-if(x.k==='t'||x.k==='sys')add('复制',()=>{try{navigator.clipboard.writeText(x.t||'')}catch{};toast('已复制')});
+if(x.k==='t'||x.k==='sys')add('复制',()=>{syCopy(x.t||'')});
 if(x.k==='v'&&x.vl)add('转文字',()=>vlToggleTr(el,x));
 if(x.k!=='sys'){add('收藏',()=>addFavoriteFromItem('wx',x));add('引用',()=>setQuote(x));}
 if(x.m&&x.k!=='sys')add('撤回',()=>{if(confirm('确定撤回这条消息？'))recallMsg(id)});
@@ -9437,7 +9455,7 @@ const show=ov.classList.contains('hidden');
 ov.classList.toggle('hidden',!show);
 $('lockTorch').classList.toggle('on',show);
 });
-$('lockCamera').addEventListener('click',e=>{e.stopPropagation();unlock()});
+$('lockCamera').addEventListener('click',e=>{e.stopPropagation();try{if(ls('l_lock_pin_hash')){toast('先输入锁屏密码');return}}catch(_){}unlock()});
 }catch(__e){__rep(__e,1491)}
 
 
@@ -9793,7 +9811,7 @@ $('ibKind').textContent=kind==='video'?'视讯通话':'语音通话';
 showOverlay('incBanner',true);
 if(navigator.vibrate)navigator.vibrate([300,200,300,200,300]);
 if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted'){
-new Notification(cName(callChar())+(kind==='video'?' 视讯来电':' 来电'),{body:cName(callChar())+' 正在呼叫你',icon:DEF_AV});
+syShowNotif(cName(callChar())+(kind==='video'?' 视讯来电':' 来电'),{body:cName(callChar())+' 正在呼叫你',icon:DEF_AV});
 }
 ringTimeout=setTimeout(()=>{
 if(callState!=='ringing')return;
@@ -10748,7 +10766,7 @@ $('duration').textContent=fmtSec(Math.max(0,Math.ceil(audio.duration-audio.curre
 /* ================= 通知 ================= */
 try{$('notifyEnable').onclick=async()=>{
 var ua=navigator.userAgent||'';
-var isApp=!!window.__syIsApp||/SiyuApp\//.test(ua)||!!window.SiyuNative||(/Android/i.test(ua)&&(/;\s*wv\)/.test(ua)||/\bwv\b/.test(ua)||/Version\/[\d.]+/.test(ua)));
+var isApp=!!window.__syIsApp||/SiyuApp\//.test(ua)||!!window.SiyuNative||(/Android/i.test(ua)&&/;\s*wv\)/.test(ua));
 if(isApp){
 try{if(window.SiyuNative&&typeof SiyuNative.requestNotificationPermission==='function'){SiyuNative.requestNotificationPermission();toast('已打开系统通知授权');return;}}catch(e){}
 try{console.log('SIYU_CMD:requestNotificationPermission:');}catch(e){}
@@ -10937,7 +10955,7 @@ function bkShareVariant(blob,name){
   if(navigator.canShare({files:[f]}))return f}catch(e){}}
  return null;
 }
-function bkBlobDownload(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},60000)}
+function bkBlobDownload(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},60000)}
 function bkChunkB64(ab){const u=new Uint8Array(ab);let bin='';const CH=0x8000;
  for(let i=0;i<u.length;i+=CH)bin+=String.fromCharCode.apply(null,u.subarray(i,i+CH));return btoa(bin)}
 async function bkNativeSave(blob,name,say){
@@ -10987,7 +11005,7 @@ function bkShowSavePanel(blob,name,iso,say,summary){
   mk('📁 分享 / 存到文件',!nativeOk,async()=>{
    try{await navigator.share({files:[shareFile],title:name})}
    catch(e){if(e&&e.name==='AbortError'){say('已取消分享，备份还没保存，可以再点一次。');return}throw e}
-   done('备份已分享保存：'+name+'。凭证（登录 Cookie 等）未包含。')});
+   say('已交给分享面板：'+name+'。请确认已存到「文件」或下载文件夹，确认存好前先不要清数据。凭证（登录 Cookie 等）未包含。');toast('请确认已存好')});
  }
  mk('⬇ 下载文件',!nativeOk&&!shareFile,async()=>{
   if(bkIsApp()&&!nativeOk&&!shareFile){
@@ -11786,7 +11804,7 @@ if(!wxViewing){unreadAdd('l_wxpay_unread')}
 badges();
 const text=wxPayText(m);
 inNotice({app:'微信',ic:'💬',name:'微信支付',av:WXPAY_ICON,text,go:()=>openWxPayMsgs()});
-try{if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')new Notification('微信支付',{body:text})}catch(e){}
+try{if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')syShowNotif('微信支付',{body:text})}catch(e){}
 if(wxViewing)plRefresh();
 if(activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite();
 return m;
@@ -11879,7 +11897,7 @@ r2.onclick=()=>{plClose();openWxThread(WX_CHAR||(firstChar()||{}).id)};list.appe
 row('doc','查看往来记录',()=>plDealings());
 row('wallet','分享凭证',()=>{
 const t=(rfd?'微信支付退款凭证\n退款金额：¥'+yuan(m.cents)+'\n退款来源：'+m.payee+'\n退回方式：'+m.method:'微信支付凭证\n金额：¥'+yuan(m.cents)+'\n收款方：'+m.payee+'\n支付方式：'+m.method)+'\n时间：'+fmtDetailTime(m.ts)+'\n单号：'+m.no;
-try{navigator.clipboard.writeText(t);toast('凭证内容已复制')}catch(e){toast('当前环境无法复制')}
+syCopy(t,'凭证内容已复制')
 });
 sc.append(list);
 root.append(sc);
@@ -12538,7 +12556,7 @@ plRefresh();
 function kinNotifyNew(){
 const r=W.kinReq;if(!r)return;
 if(document.hidden){
-try{if('Notification' in window&&Notification.permission==='granted')new Notification((W.kinReq&&kinGet(W.kinReq.cid)?cName(kinGet(W.kinReq.cid).holder):wechatName())+' 申请亲属卡额度',{body:r.text})}catch(e){}
+try{if('Notification' in window&&Notification.permission==='granted')syShowNotif((W.kinReq&&kinGet(W.kinReq.cid)?cName(kinGet(W.kinReq.cid).holder):wechatName())+' 申请亲属卡额度',{body:r.text})}catch(e){}
 return;
 }
 kinReqModal();
@@ -12557,7 +12575,7 @@ addMsg({k:'sys',t:cName(ch)+' 赠送了你一张亲属卡（每月 ¥'+yuan(cent
 if(activeScreen!=='chatScreen'||document.hidden){unreadAdd(wxUnreadKey(ch.id));badges()}
 const text='赠送了你一张亲属卡，每月额度 ¥'+yuan(cents);
 inNotice({app:'微信',ic:'💬',name:cName(ch),av:cAvatar(ch),text,go:()=>{plWallet();plKin('me')}});
-try{if((document.hidden||window.__syIsApp)&&'Notification' in window&&Notification.permission==='granted')new Notification(cName(ch),{body:text})}catch(e){}
+try{if((document.hidden||window.__syIsApp)&&'Notification' in window&&Notification.permission==='granted')syShowNotif(cName(ch),{body:text})}catch(e){}
 refreshMoneyViews();
 }
 function kinAiTick(){
@@ -13417,7 +13435,7 @@ left.append(bodyDiv,mel('small','','收藏于 '+fmtTime(item.savedAt)));
 
 const right=mel('div');right.style.cssText='display:flex;flex-direction:column;gap:6px;flex:none';
 if(!item.stickerSrc&&item.text){
-right.append(btn('复制',()=>{try{navigator.clipboard.writeText(item.text)}catch{};toast('已复制')}));
+right.append(btn('复制',()=>{syCopy(item.text)}));
 }
 right.append(btn('移除',()=>{
 FAVS=FAVS.filter(v=>v.id!==item.id);
@@ -14361,7 +14379,7 @@ window.__s=5454;const ORD_T={acc:[20,60],ship:[60,300],arr:[240,900]};
 window.__s=5455;const LOGI_CO=['顺丰速运','中通快递','圆通速递','京东物流','韵达快递','极兔速递'];
 window.__s=5456;const rnd=(a,b)=>a+Math.random()*(b-a);
 window.__s=5457;const p2=n=>String(n).padStart(2,'0');
-window.__s=5458;const cpTxt=t=>{try{navigator.clipboard.writeText(String(t))}catch(e){}toast('已复制')};
+window.__s=5458;const cpTxt=t=>syCopy(String(t));
 function fmtETA(ts){const d=new Date(ts),n=new Date();const hm=p2(d.getHours())+':'+p2(d.getMinutes());return d.toDateString()===n.toDateString()?'今天 '+hm:(d.getMonth()+1)+'月'+d.getDate()+'日 '+hm}
 var SHOPMSG;try{SHOPMSG=J('l_shopmsg',[])
 }catch(__e){__rep(__e,5460)}window.__s=5460;if(!Array.isArray(SHOPMSG))SHOPMSG=[];
@@ -14406,7 +14424,7 @@ const m={id:uid(),ts:Date.now(),oid:o.id,type,title:T[0],text:T[1],rd:0,wx};
 SHOPMSG.push(m);saveShopMsg();
 if(wx){unreadAdd('l_wxshop_unread');badges();inNotice({app:'微信',ic:'💬',name:'商城到货通知',av:SHOP_ICON,text:T[1],go:()=>openWxShopMsgs()})}
 else inNotice({app:'商城',ic:'🛍',name:T[0],av:SHOP_ICON,text:T[1],go:()=>openOrderDetail(o.id)});
-try{if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')new Notification(wx?'商城到货通知':'商城 · '+T[0],{body:T[1]})}catch(e){}
+try{if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')syShowNotif(wx?'商城到货通知':'商城 · '+T[0],{body:T[1]})}catch(e){}
 try{if(wx&&activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite()}catch(e){}
 try{navBadges()}catch(e){}
 }
@@ -14485,7 +14503,7 @@ const m={id:uid(),ts:Date.now(),oid:o.id,type:'rf',title:T[0],text:T[1],rd:0,wx}
 SHOPMSG.push(m);saveShopMsg();
 if(wx){unreadAdd('l_wxshop_unread');badges();inNotice({app:'微信',ic:'💬',name:'商城到货通知',av:SHOP_ICON,text:T[1],go:()=>openWxShopMsgs()});try{if(activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite()}catch(e){}}
 else inNotice({app:'商城',ic:'🛍',name:T[0],av:SHOP_ICON,text:T[1],go:()=>openRefundDetail(o.id)});
-try{if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')new Notification('商城 · '+T[0],{body:T[1]})}catch(e){}
+try{if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')syShowNotif('商城 · '+T[0],{body:T[1]})}catch(e){}
 try{navBadges()}catch(e){}
 }
 /* 退款到账：零钱支付 → 回零钱；亲属卡支付 → 回亲属卡额度 */
@@ -16411,7 +16429,7 @@ hideMenu();
 const x=thread.find(v=>v.id===id);if(!x)return;
 const m=document.createElement('div');m.id='msgMenu';m.className='msg-menu';
 const add=(l,f)=>{const b=document.createElement('button');b.textContent=l;b.onclick=ev=>{ev.stopPropagation();hideMenu();f()};m.append(b)};
-if(x.k!=='s')add('复制',()=>{try{navigator.clipboard.writeText(x.t)}catch{};toast('已复制')});
+if(x.k!=='s')add('复制',()=>{syCopy(x.t)});
 add('收藏',()=>addFavoriteFromItem('wb',{id:x.id,m:x.from==='me'?1:0,k:x.k==='s'?'s':'t',t:x.t,sid:x.sid,ts:x.ts}));
 add('引用',()=>{wbDmQuote={w:x.from==='me'?'me':contactId,t:x.k==='s'?'[表情包]':String(x.t).slice(0,40),id:x.id};renderWeibo();setTimeout(()=>{const i=document.getElementById('wbDmInput');if(i)i.focus()},50)});
 add('多选',()=>syBatchStart(document.querySelector('.wb-dm-thread'),'.dm-row,.chat-sys',ids=>{for(let i=thread.length-1;i>=0;i--)if(ids.has(thread[i].id))thread.splice(i,1);saveWbDms();renderWeibo()}));
@@ -16848,7 +16866,7 @@ if(activeScreen==='weiboScreen')renderWeibo();
 if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted'){
 const who=wbNotifActor(actor).name;
 const tx={at:'@了你',cm:'评论了你',lk:'赞了你的微博',rp:'转发了你的微博',fo:'关注了你'}[type]||'有新通知';
-try{new Notification(who+' '+tx,{body:text||'',icon:DEF_AV})}catch(e){}
+try{syShowNotif(who+' '+tx,{body:text||'',icon:DEF_AV})}catch(e){}
 }
 }
 function wbNotifActor(a){
@@ -17397,7 +17415,7 @@ left.append(dl);
 const sb=mel('button','wbc-set','设置');sb.onclick=ev=>{ev.stopPropagation();wbCmSettings(t,!rep,autoHot,()=>{saveWb();renderWeibo()})};left.append(sb)}
 const ops=mel('div','ops');
 wbCmAct(ops,WBC_ICO.face,'','',()=>toast('已收到你的反馈'));
-wbCmAct(ops,WBC_ICO.share,'','',()=>{try{navigator.clipboard.writeText(t.t||'')}catch(e){}toast('已复制评论')});
+wbCmAct(ops,WBC_ICO.share,'','',()=>{syCopy(t.t||'','已复制评论')});
 wbCmAct(ops,WBC_ICO.cmt,'','',()=>wbReplyModal(post,c,rep));
 wbCmAct(ops,WBC_ICO.like,t.liked?'on':'',(t.likes||0)>0?String(t.likes):'',()=>wbToggleLike(t,post));
 ft.append(left,ops);main.append(ft);
@@ -18253,7 +18271,7 @@ const x=IM.find(v=>v.id===id);
 if(!x)return;
 const m=document.createElement('div');m.id='msgMenu';m.className='msg-menu';
 const add=(l,fn)=>{const b=document.createElement('button');b.textContent=l;b.onclick=ev=>{ev.stopPropagation();hideMenu();fn()};m.append(b)};
-if(x.k!=='s'&&x.k!=='v')add('复制',()=>{try{navigator.clipboard.writeText(x.t||'')}catch{};toast('已复制')});
+if(x.k!=='s'&&x.k!=='v')add('复制',()=>{syCopy(x.t||'')});
 if(x.k==='v'&&x.vl)add('转文字',()=>vlToggleTr(el,x));
 add('收藏',()=>addFavoriteFromItem('im',x));
 add('引用',()=>setImQuote(x));
@@ -18850,7 +18868,7 @@ toast(cName(_ic)+' 邀请你一起听歌');
 muSend({m:0,ev:'invite',song},_ic.id);
 try{if(activeScreen==='musicScreen'&&!document.hidden)showMusicInvite()}catch(e){}
 if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted'){
-new Notification(cName(_ic),{body:'邀请你一起听'+(song&&song.n?'《'+song.n+'》':''),icon:DEF_AV});
+syShowNotif(cName(_ic),{body:'邀请你一起听'+(song&&song.n?'《'+song.n+'》':''),icon:DEF_AV});
 }
 },60000);
 }catch(__e){__rep(__e,9189)}
@@ -19497,7 +19515,7 @@ if(activeScreen==='igScreen')renderIg();
 if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted'){
 const who=igNotifActor(actor).name;
 const tx={sl:'赞了你的限时动态',pl:'赞了你的贴文',sc:'评论了你的限时动态',pc:'评论了你的贴文',rc:'回复了你的留言',cl:'赞了你的留言'}[type]||'有新通知';
-try{new Notification(who+' '+tx,{body:text||'',icon:DEF_AV})}catch(e){}
+try{syShowNotif(who+' '+tx,{body:text||'',icon:DEF_AV})}catch(e){}
 }
 }
 function igNotifGroups(){
@@ -20622,7 +20640,7 @@ if(src){const cl=src.cloneNode(true);cl.style.maxWidth='88%';col.append(cl)}
 const m=mel('div','ig-mmenu');
 const add=(ic,l,f,cls)=>{const b=mel('button',cls||'');b.append(mel('i','',ic),document.createTextNode(l));b.onclick=ev=>{ev.stopPropagation();closeIgMenu();f()};m.append(b)};
 if(x.k!=='sys')add('↩','回复',()=>{igQuote={w:x.m?'me':igCharKey(),t:x.k==='s'?'[表情包]':String(x.t||'[限时动态]').slice(0,40),id:x.id};$('igQt').textContent='回复：'+igQuote.t;$('igQb').classList.remove('hidden');$('igInput').focus()});
-if(x.k==='t')add('⧉','复制',()=>{try{navigator.clipboard.writeText(x.t)}catch{};toast('已复制')});
+if(x.k==='t')add('⧉','复制',()=>{syCopy(x.t)});
 if(x.k==='v'&&x.vl)add('文','转文字',()=>vlToggleTr(document.querySelector('#igCBody .ig-row[data-id="'+id+'"]'),x));
 if(x.k!=='sys')add('☆','收藏',()=>addFavoriteFromItem('ig',x));
 if(x.k!=='sys')add('📌',x.pin?'取消钉选':'钉选',()=>{if(x.pin)delete x.pin;else x.pin=Date.now();saveIg();renderIgChat()});
@@ -20791,14 +20809,14 @@ IG.notes=IG.notes.filter(n=>n.w!==_w);
 IG.notes.push({id:uid(),w:_w,text,color:pick(IG_NOTE_COLORS),loc:'',ts:Date.now()});
 saveIg();
 if(activeScreen==='igScreen')renderIg();
-if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')new Notification(igName(_w)+' 发布了便利贴',{body:text,icon:DEF_AV});
+if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')syShowNotif(igName(_w)+' 发布了便利贴',{body:text,icon:DEF_AV});
 }
 function igLPostStory(w){
 const _w=w||petPostW();
 if(igActive(_w).length>=5)return;
 const n=randInt(cfg('igStNMin',charKeyOf(_w)),cfg('igStNMax',charKeyOf(_w)));
 igPostStory(_w,joinCards(n),'',pick(IG_BGS.slice(1)),null,true);
-if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')new Notification(igName(_w)+' 发布了限时动态',{body:'点开看看吧',icon:DEF_AV});
+if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')syShowNotif(igName(_w)+' 发布了限时动态',{body:'点开看看吧',icon:DEF_AV});
 }
 /* 梦角回复我的便利贴 */
 function igLNoteReply(n){
@@ -22219,7 +22237,7 @@ if(!x)return;
 if(x.k==='sys')window.__lpMenuAt=Date.now();
 const m=document.createElement('div');m.id='moruMsgMenu';m.className='msg-menu';
 const add=(l,fn)=>{const b=document.createElement('button');b.textContent=l;b.onclick=ev=>{ev.stopPropagation();hideMoruMsgMenu();fn()};m.append(b)};
-if(x.k==='t'||x.k==='sys')add('复制',()=>{try{navigator.clipboard.writeText(x.t||'')}catch(e){}toast('已复制')});
+if(x.k==='t'||x.k==='sys')add('复制',()=>{syCopy(x.t||'')});
 if(x.k==='v'&&x.vl)add('转文字',()=>vlToggleTr(el,x));
 if(x.k!=='sys'){add('引用',()=>setMoruQuote(x));
 if(x.m&&['t','s','v'].includes(x.k))add('撤回',()=>{if(confirm('确定撤回这条消息？'))recallMoruMsg(id)});}
@@ -22587,7 +22605,7 @@ repostBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2.
 repostBtn.onclick=e=>{e.stopPropagation();thSetQuote(x)};
 const shareBtn=mel('button','th-act th-share');shareBtn.title='分享';shareBtn.setAttribute('aria-label','分享');
 shareBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.2 13.8"></path><path d="M21 3l-6.8 18-3.4-7.2L3.6 10.4 21 3z"></path></svg>';
-shareBtn.onclick=e=>{e.stopPropagation();try{navigator.clipboard.writeText(thQuoteText(x))}catch(_){}toast('已复制')};
+shareBtn.onclick=e=>{e.stopPropagation();syCopy(thQuoteText(x))};
 const bmBtn=mel('button','th-act th-bookmark'+(x.bm?' saved':''));bmBtn.title='收藏';bmBtn.setAttribute('aria-label','收藏');
 bmBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"></path></svg>';
 bmBtn.onclick=e=>{e.stopPropagation();x.bm=!x.bm;saveTh();bmBtn.classList.toggle('saved',!!x.bm)};
@@ -22612,7 +22630,7 @@ hideMenu();
 const m=document.createElement('div');m.id='msgMenu';m.className='msg-menu th-msg-menu';
 const add=(l,f)=>{const b=document.createElement('button');b.textContent=l.replace(/^[↩⧉♥♡☑🗑] /,'');if(l.includes('删除'))b.className='danger';b.onclick=ev=>{ev.stopPropagation();hideMenu();f()};m.append(b)};
 if(x.k!=='sys')add('↩ 引用回复',()=>thSetQuote(x));
-if(x.k==='t'||x.k==='sys')add('⧉ 复制',()=>{try{navigator.clipboard.writeText(x.t)}catch(e){}toast('已复制')});
+if(x.k==='t'||x.k==='sys')add('⧉ 复制',()=>{syCopy(x.t)});
 if(x.k==='v'&&x.vl)add('文 转文字',()=>vlToggleTr(document.querySelector('#thBody .th-post[data-id="'+id+'"]'),x));
 if(x.k!=='sys')add(x.lk&&x.lk.me?'♥ 取消按赞':'♡ 按赞',()=>{
 x.lk=x.lk||{};
@@ -23316,7 +23334,7 @@ try{
 if(typeof MediaRecorder==='undefined'||!MediaRecorder.isTypeSupported)return '';
 const list=syIsIOS()
 ?['audio/mp4','audio/aac','audio/x-m4a','audio/mpeg','audio/wav']
-:['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/mp4','audio/aac'];
+:['audio/mp4','audio/aac','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
 for(const t of list){try{if(MediaRecorder.isTypeSupported(t))return t}catch(e){}}
 }catch(e){}
 return '';
@@ -23898,14 +23916,15 @@ try{$('cxStClose').onclick=()=>$('cxStickerPanel').classList.add('hidden')}catch
 $('cxPlusHeart').onclick=()=>{addCxMsg(1,'♡');$('cxPlusPanel').classList.remove('show');cxScheduleReply(CX_CHAR)};
 /* 长按消息：复制 / 转文字（语音）/ 引用 / 删除 */
 let cxPressT=null;
+let cxPressXY=null;
 $('cxBody').addEventListener('pointerdown',e=>{
-const row=e.target.closest('.cx-row,.chat-sys');if(!row)return;
+const row=e.target.closest('.cx-row,.chat-sys');if(!row)return;cxPressXY=[e.clientX,e.clientY];
 cxPressT=setTimeout(()=>{
 const id=row.dataset.id,item=CX.find(v=>v.id===id);if(!item)return;
 hideMenu();
 const m=document.createElement('div');m.id='msgMenu';m.className='msg-menu cx-msg-menu';
 const mk=(t,fn,cls)=>{const b=document.createElement('button');if(cls)b.className=cls;b.textContent=t;b.onclick=ev=>{ev.stopPropagation();hideMenu();fn()};m.append(b)};
-if(item.t)mk('复制',()=>{try{navigator.clipboard.writeText(item.t)}catch(e){}toast('已复制')});
+if(item.t)mk('复制',()=>{syCopy(item.t)});
 if(item.k==='v'&&item.vl)mk('转文字',()=>vlToggleTr(row,item));
 if(item.k!=='sys')mk('引用',()=>{cxQuoteRef={w:item.m?'me':'pet',t:cxPreview(item).slice(0,40),id:item.id};$('cxQuoteText').textContent='引用：'+cxQuoteRef.t;$('cxQuoteBar').classList.remove('hidden');$('cxInput').focus()});
 mk('删除',()=>{CX=CX.filter(v=>v.id!==id);S(cxLogKey(CX_CHAR),CX);renderCx()},'danger');
@@ -23914,7 +23933,8 @@ syPlaceMsgMenu(m,row.querySelector('.cx-bubble,.cx-photo,.cx-sticker')||row);
 menuOpenAt=Date.now();
 },520);
 });
-['pointerup','pointercancel','pointermove'].forEach(ev=>$('cxBody').addEventListener(ev,()=>clearTimeout(cxPressT)));
+['pointerup','pointercancel'].forEach(ev=>$('cxBody').addEventListener(ev,()=>clearTimeout(cxPressT)));
+$('cxBody').addEventListener('pointermove',e=>{if(cxPressXY&&Math.hypot(e.clientX-cxPressXY[0],e.clientY-cxPressXY[1])>10)clearTimeout(cxPressT)});
 $('cxQuoteCancel').onclick=()=>{cxQuoteRef=null;$('cxQuoteBar').classList.add('hidden')};
 }catch(__e){__rep(__e,12112)}
 
@@ -24322,7 +24342,7 @@ try{
 
   function pdNotify(title,bodyText){
     try{if(typeof inNotice==='function')inNotice({app:'小月历',ic:'☽',name:'小月历',text:bodyText,go:function(){if(typeof setScreen==='function')setScreen('periodScreen')}});}catch(e){}
-    try{if('Notification' in window&&Notification.permission==='granted')new Notification(title,{body:bodyText});}catch(e){}
+    try{if('Notification' in window&&Notification.permission==='granted')syShowNotif(title,{body:bodyText});}catch(e){}
   }
   function pdCheckReminders(){
     today=startOfDay(new Date());
@@ -26326,7 +26346,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-11*/
+/*SY_MAIN_END_20261225-12*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26402,7 +26422,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-11',SY_SW_VER=170;
+var SY_VERSION='20261225-12',SY_SW_VER=171;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -26763,7 +26783,7 @@ item('table','横线与格线',()=>dlg('横线与格线',[['空白',''],['横线
 item('att','附件显示方式',()=>dlg('附件显示方式',[['大',0],['小',1]].map(([a,v])=>[a,()=>{n.small=v;save();$('ntEd').classList.toggle('sm',!!v)}]))));
 const tb=$('ntEd').querySelector('table:last-of-type');if(tb)m.append(item('table','表格加一行',()=>{const r=tb.insertRow();[...tb.rows[0].cells].forEach(()=>r.insertCell().innerHTML='<br>');sync()}),item('table','表格加一列',()=>{[...tb.rows].forEach(r=>r.insertCell().innerHTML='<br>');sync()}));
 m.append(item('trash','删除',()=>{n.del=1;leave()},'red'));o.append(m);S.append(o)}
-function share(){const t=text(cur.h).join('\n');if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard.writeText(t).then(()=>toast('已拷贝'))}
+function share(){const t=text(cur.h).join('\n');if(navigator.share)navigator.share({text:t}).catch(e=>{if(!e||e.name!=='AbortError')syCopy(t,'已拷贝')});else syCopy(t,'已拷贝')}
 const P={back:'M15 4 7 12l8 8',go:'M9 5l7 7-7 7',more:'M5 12v.01M12 12v.01M19 12v.01',drop:'M14 5l5 5M16 3a2.8 2.8 0 014 4l-3 3-4-4zM13 8l-9 9v3h3l9-9',scan:'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9 7h4l2 2v8H9z',pin:'M8 3h8l-1 7 3 4H6l3-4zM12 14v7',lock:'M6 11h12v10H6zM8 11V7a4 4 0 018 0v4',clock:'M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5H8',eq:'M12 3a9 9 0 100 18 9 9 0 000-18M8 10h8M8 14h8',att:'M3 4h8v6H3zM3 14h8v6H3zM14 4h7v16h-7z',share:'M8 9H6v12h12V9h-2M12 15V3m-4 4 4-4 4 4',ok:'M4 13l5 5L20 6',undo:'M9 5 4 10l5 5M4 10h11a5 5 0 010 10h-3',folder:'M3 19V5h6l2 3h10v11zM3 11h18',newf:'M13 6h-2L9 4H3v15h17v-7M3 10h10M18 2v7m-3.500-3.500h7',trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',find:'M10 3a7 7 0 100 14 7 7 0 000-14m5 12 6 6',mic:'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v4m-4 0h8',pen:'M12 4H5v16h15v-7M9 15l1-4 9-9 3 3-9 9z',check:'M5 3a3 3 0 100 6 3 3 0 000-6M4 6l1 1 2-2M5 15a3 3 0 100 6 3 3 0 000-6M12 6h9M12 18h9',table:'M3 5h18v14H3zM3 10h18M3 14.5h18M9 5v14',clip:'M20 11l-9 9a5 5 0 01-7-7l9-9a3.500 3.500 0 015 5l-9 9a1.500 1.500 0 01-2-2l8-8',mark:'M12 2a10 10 0 100 20 10 10 0 000-20M8 20l3-12h2l3 12M9 16h6',out:'M4 5h14M4 10h9M4 15h9M4 20h10M21 9l-4 3.500 4 3.500z',inn:'M6 5h14M11 10h9M11 15h9M6 20h10M3 9l4 3.500L3 16z',up:'M5 3h14M12 21V7m-6 6 6-6 6 6',down:'M5 21h14M12 3v14m-6-6 6 6 6-6',quote:'M5 4v16M10 6h10v12H10z',list:'M4 6h.01M4 12h.01M4 18h.01M9 6h12M9 12h12M9 18h12',pencil:'M5 15 16 4l4 4L9 19H5zM4 22h16',link:'M10 14a4 4 0 006 0l4-4a4 4 0 00-6-6l-2 2m2 4a4 4 0 00-6 0l-4 4a4 4 0 006 6l2-2'};
 const svg=k=>'<svg viewBox="0 0 24 24"><path '+(k==='more'?'style="stroke-width:3.8" ':'')+'d="'+P[k]+'"/></svg>';
 const I=(k,f,c)=>{const b=B('',f,c);b.innerHTML=svg(k);return b};
@@ -30154,7 +30174,7 @@ av:cAvatar(charById(cid)),
 text:'邀请你一起看《'+(item.title||defTitle(item))+'》',
 go:()=>{setScreen('cinemaScreen');showView('home');ensureHomeBanner()}})}catch(e){}
 try{if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')
-new Notification(cnName(cid),{body:'邀请你一起看《'+(item.title||'')+'》'})}catch(e){}
+syShowNotif(cnName(cid),{body:'邀请你一起看《'+(item.title||'')+'》'})}catch(e){}
 return true;
 }
 function acceptHisInvite(){
@@ -31097,7 +31117,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     （siyu:// 命令拦截 + console 命令），绝不再把安卓版误判成网页。 */
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
- function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
+ function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||(/Android/i.test(ua)&&/;\s*wv\)/.test(ua));}
  function callNative(m,v){
   var b=bridge();
   try{if(b&&typeof b[m]==='function'){b[m](v);return true;}}catch(e){}
@@ -31125,12 +31145,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     try{localStorage.setItem('sy_float_bubble',sw.checked?'1':'0');}catch(e){}
     if(callNative('setFloatingEnabled',sw.checked)){
      if(sw.checked&&nativeBool('overlayGranted')===false){}
-    }else if(sw.checked){
-     if(/Android/i.test(ua)){
-      try{console.log('SIYU_CMD:setFloatingEnabled:1');}catch(e){}
-      try{var f=document.createElement('iframe');f.style.display='none';f.src='siyu://cmd?m=setFloatingEnabled&v=1';document.body.appendChild(f);setTimeout(function(){try{f.remove()}catch(e){}},800);}catch(e){}
-     }else{sw.checked=false;try{localStorage.setItem('sy_float_bubble','0');}catch(e){}
-      alert('悬浮窗请在安卓版 App 里开启');}
+    }else if(sw.checked){sw.checked=false;try{localStorage.setItem('sy_float_bubble','0');}catch(e){}
+      alert('悬浮窗是安卓版 App 的功能，网页版开不了。要用悬浮窗请装安卓版。');
     }
    });}
   var nb=nativeBool('floatingEnabled');
@@ -31140,10 +31156,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    if(!ka.__syBound){ka.__syBound=true;
     ka.addEventListener('change',function(){
      try{localStorage.setItem('sy_keep_alive',ka.checked?'1':'0');}catch(e){}
-     if(!callNative('setKeepAliveEnabled',ka.checked)){
-      if(/Android/i.test(ua)){try{console.log('SIYU_CMD:setKeepAliveEnabled:'+(ka.checked?'1':'0'));}catch(e){}
-       try{var f=document.createElement('iframe');f.style.display='none';f.src='siyu://cmd?m=setKeepAliveEnabled&v='+(ka.checked?'1':'0');document.body.appendChild(f);setTimeout(function(){try{f.remove()}catch(e){}},800);}catch(e){}}
-      else if(!ka.checked){ka.checked=true;alert('后台保持运行请在安卓版 App 里设置');}}
+     if(!callNative('setKeepAliveEnabled',ka.checked)){ka.checked=!ka.checked;try{localStorage.setItem('sy_keep_alive',ka.checked?'1':'0');}catch(e){}
+      alert('后台保活是安卓版 App 的功能，网页版请用上面的静音音频保活，并保持页面打开。');}
     });}
    var kb=nativeBool('keepAliveEnabled');
    try{var kp=localStorage.getItem('sy_keep_alive');
@@ -31154,9 +31168,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(bb&&!bb.__syBound){bb.__syBound=true;
    bb.addEventListener('click',function(){
     if(callNative('requestBatteryExemption'))setTimeout(refreshBattery,1500);
-    else if(/Android/i.test(ua)){try{console.log('SIYU_CMD:requestBatteryExemption:');}catch(e){}
-     try{var f=document.createElement('iframe');f.style.display='none';f.src='siyu://cmd?m=requestBatteryExemption&v=';document.body.appendChild(f);setTimeout(function(){try{f.remove()}catch(e){}},800);}catch(e){}setTimeout(refreshBattery,1500);}
-    else alert('电池白名单请在安卓版 App 里设置');
+    else alert('电池白名单是安卓版 App 的设置，网页版没有这一项。');
    });}
   refreshBattery();syncPrefs();
  }
@@ -31516,10 +31528,10 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER='20261225-11';
+ var WEB_VER='20261225-12';
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
- function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||/Android/i.test(ua);}
+ function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||(/Android/i.test(ua)&&/;\s*wv\)/.test(ua));}
  function parseVer(str){var m=String(str||'').match(/SiyuApp\/([\d.-]+)\s*\((\d+)\)/);if(m)return{name:m[1],code:+m[2]};
    m=String(str||'').match(/^\s*([\d]+\.[\d]+)\s*\((\d+)\)\s*$/);if(m)return{name:m[1],code:+m[2]};return null;}
  function appVer(){var v=null;
@@ -31779,7 +31791,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
  }
  /* 安卓多路判定：同 isApp，再加 Android WebView 的 wv/Version 标记。
     华为等旧壳桥注入失败/方法不可见/晚到时，也绝不能掉到浏览器分支。 */
- function isAndroid(){return isApp()||(/Android/i.test(ua)&&(/;\s*wv\)/.test(ua)||/\bwv\b/.test(ua)||/Version\/[\d.]+/.test(ua)));}
+ function isAndroid(){return isApp();}
  /* 备用通道：console SIYU_CMD + siyu://cmd（原生 handleNativeCmd 两条都处理
     showTestNotification）。不用 callNative 本体：它 1.2 秒后还会 location 跳
     siyu:// 并弹「没能跳到系统授权页」，用在测试通知上会重复发、话也对不上。 */
@@ -31810,7 +31822,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
      if(!ok)sendCmd('showTestNotification');
      tn.textContent='6秒后发，现在回桌面或锁屏等';
      if(hint)hint.textContent='已安排：6秒后发测试通知，现在按Home键回桌面或锁屏等横幅。没看到横幅但通知栏里有，是第2步的通知横幅没开；通知栏里也没有，依次查第1步总开关、第3步自启动、第4步后台运行。如果连「6秒后发」的系统提示都没出现，说明安卓版太旧，先更新到最新安卓版再测，资料都在。';
-    }else if(window.Notification){new Notification('私屿',{body:'测试通知：能看到这条，通知就是通的'});tn.textContent='已发送，看通知栏有没有';}
+    }else if(window.Notification){syShowNotif('私屿',{body:'测试通知：能看到这条，通知就是通的'});tn.textContent='已发送，看通知栏有没有';}
     else tn.textContent='这个浏览器不支持通知，装安卓版再试';
    }catch(err){tn.textContent=isAndroid()?'发送失败，先查第1步通知总开关，还不行就更新安卓版再测':'发送失败，先点「去开」允许通知';}
    setTimeout(function(){tn.textContent='发送测试通知';},9000);});
