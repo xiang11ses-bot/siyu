@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-47">
+<meta name="sy-version" content="20261226-48">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -8297,7 +8297,7 @@ window.__s=816;const DEF_MEANINGFUL_TEXT='520，1314，3344，5200，9999';
 window.__s=817;const CFG_DEF={vlWx:8,vlIm:8,vlMoru:8,vlCx:8,cxQuote:5,cxPat:5,cxSticker:5,cxRecall:3,vlIg:8,vlTh:8,moruQuote:5,moruPat:5,moruSticker:5,moruRecall:3,moruRp:3,moruTf:3,thSticker:10,thQuote:15,thLike:60,cinemaProb:35,cinemaGapMin:2,cinemaGapMax:5,cinemaAccept:70,cinemaInvite:20,cinemaInviteTick:240,
 cardProb:100,
 proactive:30,proactiveMin:30,msgMin:1,msgMax:2,gapMin:1,gapMax:4,rdMin:1,rdMax:4,
-cardMix:30,mixMin:2,mixMax:3,punctTail:25,punctSolo:6,sticker:5,pat:5,quote:5,imQuote:5,wbQuote:5,igQuote:5,callRefuse:10,vcRefuse:10,recall:3,
+cardMix:30,mixMin:2,mixMax:3,punctTail:25,punctSolo:6,kaoTail:12,kaoSolo:3,emoTail:12,emoSolo:3,sticker:5,pat:5,quote:5,imQuote:5,wbQuote:5,igQuote:5,callRefuse:10,vcRefuse:10,recall:3,
 cg:5,cgTick:60,cgRefuse:30,rp:3,tf:3,tfRefuse:10,rpRefuse:10,tfMin:1,rpMin:1,meaningfulProb:10,vid:5,kinMin:100,kinMax:500,kinSpecial:20,kinGift:8,kinReq:20,kinPetUse:70,kinAgree:70,kinTick:30,
 momPost:20,momGapMin:30,momGapMax:180,momNMin:2,momNMax:4,momLike:60,momCm:30,
 letter:15,letGapMin:6,letGapMax:24,letNMin:1,letterReply:70,letReadMin:2,letReadMax:8,letWriteMin:5,letWriteMax:25,
@@ -8388,6 +8388,10 @@ window.__s=850;const PROB_UI=[
 {t:'prob',k:'cardMix',l:'字卡拼接概率'},
 {t:'prob',k:'punctTail',l:'【标点字卡】梦角发文字字卡时在句尾搭配一个标点的概率（标点在「字卡管理 → 标点符号」里编辑）'},
 {t:'prob',k:'punctSolo',l:'【标点字卡】梦角单独发一条纯标点消息的概率（例如只回一个「？」或「～」）'},
+{t:'prob',k:'kaoTail',l:'【颜文字】梦角发文字字卡时在句尾搭配一个颜文字的概率（只从你自己加入「字卡管理 → 颜文字」的里面抽，没加入的预置不会发）'},
+{t:'prob',k:'kaoSolo',l:'【颜文字】梦角单独发一条纯颜文字消息的概率（只从你自己加入的颜文字里抽，空的就不发）'},
+{t:'prob',k:'emoTail',l:'【emoji】梦角发文字字卡时在句尾搭配一个 emoji 的概率（只从你自己加入「字卡管理 → emoji」的里面抽，没加入的预置不会发）'},
+{t:'prob',k:'emoSolo',l:'【emoji】梦角单独发一条纯 emoji 消息的概率（只从你自己加入的 emoji 里抽，空的就不发）'},
 {t:'range',k:['mixMin','mixMax'],l:'每次拼接的字卡数量',min:2,max:10},
 {t:'prob',k:'sticker',l:'梦角随机发送表情包概率'},
 {t:'prob',k:'pat',l:'梦角随机拍一拍概率'},
@@ -8773,7 +8777,10 @@ function punctCfg(){const x=J('l_punct',null);if(x&&Array.isArray(x.list))return
 function punctSave(c){lsSet('l_punct',JSON.stringify(c))}
 function punctPick(){const c=punctCfg();return c.on&&c.list.length?pick(c.list):null}
 function punctTailText(t,c){t=String(t==null?'':t);if(!t.trim()||!chance(cfg('punctTail',c)))return t;const p=punctPick();if(!p)return t;const end=t.replace(/\s+$/,'');if(/[！？!?～~…^]$/.test(end))return t;if(/[。.]$/.test(end))return p==='。'?t:end.slice(0,-1)+p;return end.replace(/[，、；,;]+$/,'')+p}
-function makeCardTextRaw(c){if(chance(cfg('punctSolo',c))){const p=punctPick();if(p)return p}return punctTailText(makeCardTextRaw(c),c)}
+function kaoEmoPool(kind){const prefix=kind==='kao'?'颜文字·':'Emoji·',store=kind==='kao'?'l_kaomoji_v1':'l_emoji_v1';const out=[];try{(CL.cards||[]).forEach(x=>{if(String(x.c||'').startsWith(prefix)&&x.t&&!out.includes(x.t))out.push(x.t)})}catch(e){}try{const o=kaoOwn(store);Object.values(o).forEach(a=>{if(Array.isArray(a))a.forEach(t=>{if(t&&!out.includes(t))out.push(t)})})}catch(e){}return out}
+function kaoEmoSolo(c){if(chance(cfg('kaoSolo',c))){const a=kaoEmoPool('kao');if(a.length)return pick(a)}if(chance(cfg('emoSolo',c))){const a=kaoEmoPool('emo');if(a.length)return pick(a)}return null}
+function kaoEmoTail(t,c){t=String(t==null?'':t);if(!t.trim())return t;if(chance(cfg('kaoTail',c))){const a=kaoEmoPool('kao');if(a.length){const k=pick(a);if(!t.endsWith(k))t=t.replace(/\s+$/,'')+' '+k}}if(chance(cfg('emoTail',c))){const a=kaoEmoPool('emo');if(a.length){const k=pick(a);if(!t.endsWith(k))t=t.replace(/\s+$/,'')+' '+k}}return t}
+window.__kaoEmo={pool:kaoEmoPool,solo:kaoEmoSolo,tail:kaoEmoTail};
 function punctRender(){const box=$('punctList');if(!box)return;const c=punctCfg();const sw=$('punctOn');if(sw)sw.checked=c.on;box.replaceChildren();if(!c.list.length){box.innerHTML='<span class="subnote">还没有标点</span>';return}c.list.forEach(p=>{const d=document.createElement('div');d.className='chip';d.append(document.createTextNode(p));const x=document.createElement('button');x.textContent='✕';x.onclick=()=>{const cc=punctCfg();cc.list=cc.list.filter(v=>v!==p);punctSave(cc);punctRender()};d.append(x);box.append(d)})}
 function punctBind(){const sw=$('punctOn');if(sw)sw.onchange=()=>{const c=punctCfg();c.on=sw.checked;punctSave(c);toast(c.on?'标点字卡已开启':'标点字卡已关闭')};const add=$('punctAdd');if(add)add.onclick=()=>{const inp=$('punctNew');const v=(inp.value||'').trim();if(!v)return toast('先输入标点');const c=punctCfg();if(c.list.includes(v))return toast('这个标点已经有了');c.list.push(v);punctSave(c);inp.value='';punctRender()};const def=$('punctDef');if(def)def.onclick=()=>{const c=punctCfg();c.list=PUNCT_DEF.slice();punctSave(c);punctRender();toast('已恢复默认标点')};punctRender()}
 
@@ -9533,10 +9540,12 @@ if(!qFlash(id&&findRow(id)))toast('找不到被引用的消息（可能已被删
 };
 }
 function makeCardText(c){
+const solo=kaoEmoSolo(c);if(solo)return solo;
+if(chance(cfg('punctSolo',c))){const p=punctPick();if(p)return p}
 let t='';
 if(chance(cfg('cardProb',c))&&getCards(c).length>=2&&chance(cfg('cardMix',c)))t=joinCards(randInt(cfg('mixMin',c),cfg('mixMax',c)),c);
 if(!syVisibleText(t))t=randomCard(c);
-return syVisibleText(t)?t:'';
+return syVisibleText(t)?kaoEmoTail(punctTailText(t,c),c):'';
 }
 async function lRespond(opts={}){
 const rc=opts.charId||WX_CHAR;if(!rc)return;
@@ -26697,7 +26706,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-47*/
+/*SY_MAIN_END_20261226-48*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26773,18 +26782,21 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-47',SY_SW_VER=206;
+var SY_VERSION='20261226-48',SY_SW_VER=207;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
 function inReturn(){return Date.now()<returnUntil}
 var userTouched=false;
-['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(){userTouched=true},{capture:true,passive:true})});
-function canApply(manual){/* 20261225-43：手动随时；自动只在刚打开25秒内且用户还没碰过、
-   或切后台45秒以上回来且没碰过时换一次新版（-41改成只能手动后旧版永远升不上去）。
-   使用中碰过就只记待更新，绝不中途刷新打断。 */
+var lastTouchAt=0;function markTouched(){userTouched=true;lastTouchAt=Date.now()}['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){document.addEventListener(ev,markTouched,{capture:true,passive:true})});
+function activeScreenId(){try{var el=document.querySelector('.screen.active');return el?el.id:''}catch(e){return ''}}
+function canApply(manual){/* 20261226-48 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
+   且不在设置等使用中页面时；判定后等待期间一旦碰/滚/打字也取消（doReload前复检）。 */
  if(manual)return true;
  if(userTouched)return false;
+ if(Date.now()-lastTouchAt<30000)return false;
+ var sid=activeScreenId();
+ if(sid&&sid!=='lockScreen'&&sid!=='homeScreen'&&sid!=='desktopScreen')return false;
  return inBoot()||inReturn()}
 function verNewer(a,b){var pa=String(a||'').match(/^(\d+)-(\d+)$/),pb=String(b||'').match(/^(\d+)-(\d+)$/);if(!pa||!pb)return String(a)!==String(b);return (+pa[1]>+pb[1])||(+pa[1]===+pb[1]&&+pa[2]>+pb[2])}
 function editableBusy(){
@@ -26877,7 +26889,7 @@ function maybeReload(v,opts){
   clearTimeout(updTimer);updTimer=setTimeout(function(){maybeReload(pendingVer,{manual:manual})},15000);return;
  }
  var target=v;pendingVer=null;pendingSince=0;
- waitSw().then(function(){doReload(target,manual)});
+ waitSw().then(function(){if(!manual&&!canApply(false)){pendingVer=target;pendingSince=Date.now();return}if(!manual&&editableBusy()){pendingVer=target;return}doReload(target,manual)});
 }
 function fetchT(url,asJson,ms){
  var ctl=(typeof AbortController==='function')?new AbortController():null;
@@ -26900,14 +26912,14 @@ function showApkBar(j,manual){
   bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2147483647;background:rgba(255,255,255,.98);border:1px solid rgba(0,0,0,.08);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.22);padding:14px 16px;font-family:sans-serif;color:#222';
   bar.innerHTML='<div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600">安卓版有新版本 '+(j.versionName||'')+'</div><div style="font-size:12px;color:#888;margin-top:2px">你现在是安卓版 '+(appInfo().name||'旧版')+'。点右边复制链接，粘贴到浏览器打开下载，覆盖安装资料都在，不要卸载。</div></div><button id="syApkCopyBtn" style="background:#222;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:14px;white-space:nowrap">复制下载链接</button><button id="syApkBarClose" aria-label="关闭" style="background:none;border:0;color:#999;font-size:18px;padding:4px">×</button></div><div id="syApkUrlTxt" style="font-size:11px;color:#999;margin-top:8px;word-break:break-all;-webkit-user-select:text;user-select:text">'+url+'</div>';
   document.body.appendChild(bar);
-  document.getElementById('syApkBarClose').onclick=function(){bar.remove()};
+  var snooze=function(){try{var td=new Date();localStorage.setItem('sy_apk_update_snooze_v2',JSON.stringify({day:td.getFullYear()+'-'+(td.getMonth()+1)+'-'+td.getDate(),code:(+j.versionCode||0)}))}catch(e){}};document.getElementById('syApkBarClose').onclick=function(){snooze();bar.remove()};
   document.getElementById('syApkCopyBtn').onclick=function(){
    var btn=this,sub=document.getElementById('syApkUrlTxt');
    var done=function(ok){btn.textContent=ok?'链接已复制':'长按下面链接复制';if(sub)sub.textContent=url+'（粘贴到浏览器打开下载，覆盖安装）'};
    try{var ta=document.createElement('textarea');ta.value=url;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();if(ok){done(true);return}}catch(e){}
    try{navigator.clipboard.writeText(url).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
   };
-  if(!manual)setTimeout(function(){try{bar.remove()}catch(e){}},30000);
+  if(!manual)setTimeout(function(){snooze();try{bar.remove()}catch(e){}},30000);
  }catch(e){}
 }
 function checkUpdate(manual,force){
@@ -26924,7 +26936,7 @@ function checkUpdate(manual,force){
   var webNew=(v&&v>SY_SW_VER)||(j&&j.webVersion&&verNewer(j.webVersion,SY_VERSION));
   var apkNew=apkNewer(j);
   if(apkNew&&manual){showApkBar(j,true);try{toast('安卓版有新版本 '+(j.versionName||'')+'，点下面复制链接更新')}catch(_){}}
-  else if(apkNew&&!webNew){try{var _sn=JSON.parse(localStorage.getItem('sy_apk_update_snooze_v2')||'null');var _td=new Date();var _day=_td.getFullYear()+'-'+(_td.getMonth()+1)+'-'+_td.getDate();if(!(_sn&&_sn.day===_day&&_sn.code>=(+j.versionCode||0)))showApkBar(j,false)}catch(e){showApkBar(j,false)}}
+  else if(apkNew&&!webNew&&!userTouched){try{var _sn=JSON.parse(localStorage.getItem('sy_apk_update_snooze_v2')||'null');var _td=new Date();var _day=_td.getFullYear()+'-'+(_td.getMonth()+1)+'-'+_td.getDate();if(!(_sn&&_sn.day===_day&&_sn.code>=(+j.versionCode||0)))showApkBar(j,false)}catch(e){showApkBar(j,false)}}
   if(manual&&webNew&&!apkNew)forceUpdate();
   else if(!manual&&v&&v>SY_SW_VER)maybeReload('sw'+v,{manual:false});
   else if(!manual&&j&&j.webVersion&&verNewer(j.webVersion,SY_VERSION))maybeReload('web'+j.webVersion,{manual:false});
@@ -26988,7 +27000,7 @@ document.addEventListener('visibilitychange',function(){
  if(document.hidden){hiddenAt=Date.now();return}
  /* 切到后台45秒以上再回来才算「重新打开」，短暂切出去回消息不打断 */
  if(hiddenAt&&Date.now()-hiddenAt>=45000){
-  returnUntil=Date.now()+20000;
+  userTouched=false;lastTouchAt=0;returnUntil=Date.now()+20000;
   if(pendingVer)maybeReload(pendingVer);
   checkUpdate(false,true);
  }else{
