@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-48">
+<meta name="sy-version" content="20261226-49">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -65,7 +65,7 @@ function showRescue(){/* 20261225-36：去掉救援卡误报源头。载入失�
  var hint=el('syBootHint');if(hint)hint.remove();
  if(window.__syBooted||uiVisible()||window.__syAutoRecovering)return;
  var stage=0;try{stage=+sessionStorage.getItem('sy_auto_recover')||0}catch(_){}
- if(stage>=2)return; /* 已自动恢复两次仍不行就停在开屏/载入字，不循环、不弹窗 */
+ if(stage>=2){/* 20261226-49：不再永久停住，重置计数让硬超时/点封面能再恢复 */try{sessionStorage.setItem('sy_auto_recover','0')}catch(_){}return}
  window.__syAutoRecovering=1;
  try{sessionStorage.setItem('sy_auto_recover',String(stage+1))}catch(_){}
  /* 20261225-44：绝不导航 ?syfresh=（连不上原站就落到原生没能载入页），
@@ -99,6 +99,16 @@ function tick(){try{
  /* 读取超时自动放行：开屏停留超 20 秒且主程序未就绪，直接关开屏到登录/锁屏，不卡死 */
  if(Date.now()-t0>12000&&!window.__appReady&&uiVisible()){hideSplash();setTimeout(tick,500);return;}
  if(Date.now()-t0>15000&&!window.__appReady){showRescue();}
+ /* 20261226-49 卡载入根治：硬超时绝不无限等。25秒还没进站，
+    只要登录门/锁屏/桌面任一已在 DOM 就撤开屏进站；都没有就自动
+    直拉新版一次（不受 stage 上限卡死），仍不行停在可点封面重试。 */
+ if(Date.now()-t0>25000&&!window.__syBooted){
+   var anyUi=el('syGate')||el('lockScreen')||el('homeScreen');
+   if(anyUi){window.__syBooted=1;try{document.documentElement.classList.add('sy-ready')}catch(_){}
+     var spx=el('sySplash');if(spx){spx.style.display='none';spx.style.pointerEvents='none'}
+     var hx=el('syBootHint');if(hx)hx.style.display='none';setTimeout(tick,500);return;}
+   if(!window.__syHardRetried){window.__syHardRetried=1;try{sessionStorage.removeItem('sy_auto_recover')}catch(_){}window.__syRepairLoad();}
+ }
  /* 进度兜底：只增不减，上限 92%，不覆盖开屏脚本/完整性提示 */
  if(!window.__syHintLock){
   var lh=el('syLoadHint'),fill=el('syBarFill');
@@ -26706,7 +26716,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-48*/
+/*SY_MAIN_END_20261226-49*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26782,7 +26792,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-48',SY_SW_VER=207;
+var SY_VERSION='20261226-49',SY_SW_VER=208;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -26790,7 +26800,7 @@ function inReturn(){return Date.now()<returnUntil}
 var userTouched=false;
 var lastTouchAt=0;function markTouched(){userTouched=true;lastTouchAt=Date.now()}['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){document.addEventListener(ev,markTouched,{capture:true,passive:true})});
 function activeScreenId(){try{var el=document.querySelector('.screen.active');return el?el.id:''}catch(e){return ''}}
-function canApply(manual){/* 20261226-48 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
+function canApply(manual){/* 20261226-49 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
    且不在设置等使用中页面时；判定后等待期间一旦碰/滚/打字也取消（doReload前复检）。 */
  if(manual)return true;
  if(userTouched)return false;
