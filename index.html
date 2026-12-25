@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-32">
+<meta name="sy-version" content="20261225-33">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -38,7 +38,7 @@ try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message
 /* SW 注册在页尾（20261225-28 恢复版：head 早期注册在 APP WebView/慢设备上会干扰启动，已撤） */
 /* 修复载入：注销 SW+只清程序外壳缓存后直拉新版。梦角/聊天在
    localStorage/IndexedDB，不受影响；绝不清网站数据。 */
-window.__syRepairLoad=function(){var SRC=['https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/index.html','https://gh-proxy.com/https://raw.githubusercontent.com/xiang11ses-bot/siyu/main/index.html','https://raw.githubusercontent.com/xiang11ses-bot/siyu/main/index.html','./index.html?syfresh='+Date.now()];var i=0;function next(){if(i>=SRC.length){location.replace(location.pathname+'?syfresh='+Date.now());return}fetch(SRC[i++],{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(!t||t.length<500000||t.indexOf('mainApp')<0)throw 0;if(t.indexOf('<base')<0)t=t.replace(/<head[^>]*>/i,'$&<base href="'+location.origin+location.pathname.replace(/[^/]*$/,'')+'">');document.open();document.write(t);document.close()}).catch(next)}next()};
+window.__syRepairLoad=function(){/* 一条线路：载入只走 jsDelivr，不再多线路换来换去 */fetch('https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/index.html',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(!t||t.length<500000||t.indexOf('mainApp')<0)throw 0;if(t.indexOf('<base')<0)t=t.replace(/<head[^>]*>/i,'$&<base href="'+location.origin+location.pathname.replace(/[^/]*$/,'')+'">');document.open();document.write(t);document.close()}).catch(function(){var h=document.getElementById('syBootHint');if(h)h.style.display='';try{toast('没连上，换 Wi-Fi/流量后再点修复载入')}catch(_){}})};
 function uiVisible(){var g=el('syGate');if(vis(g)&&!g.classList.contains('sy-gate-hide'))return true;var l=el('lockScreen');if(vis(l)&&!l.classList.contains('hidden')&&!l.classList.contains('booting'))return true;var h=el('homeScreen');if(window.__appReady&&vis(h))return true;return false}
 function showRescue(){var hint=el('syBootHint');if(!document.body)return;
  if(!hint||!el('syBootRepair')){if(hint)hint.remove();hint=document.createElement('div');hint.id='syBootHint';
@@ -26562,7 +26562,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-32*/
+/*SY_MAIN_END_20261225-33*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26638,7 +26638,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-32',SY_SW_VER=191;
+var SY_VERSION='20261225-33',SY_SW_VER=192;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -26781,8 +26781,10 @@ function forceUpdate(){
     资料在 localStorage/IndexedDB 不受影响；拉不到才走跳转兜底。 */
  var writeFresh=function(){
   if(went)return Promise.resolve(false);
-  return fetchT('./index.html?syfresh='+Date.now(),false,30000).then(function(t){
+  return fetchT('https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/index.html',false,30000).then(function(t){
    if(went||!t||t.length<500000||t.indexOf('SY_MAIN_END')<0||t.indexOf('id="mainApp"')<0)return false;
+   var _m=t.match(/SY_VERSION='(\d{8})-(\d+)'/),_c=SY_VERSION.match(/(\d{8})-(\d+)/);
+   if(_m&&_c&&(+_m[1]*1000+ +_m[2])<(+_c[1]*1000+ +_c[2]))return false; /* 不降级 */
    went=true;
    try{document.open();document.write(t);document.close();return true}catch(e){went=false;return false}
   }).catch(function(){return false});
@@ -31482,7 +31484,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    document.body.appendChild(bar);
    var lk=document.getElementById('syApkUpdateLink');
    if(lk){var fired=false;var go=function(e){if(e){e.preventDefault();e.stopPropagation();}if(fired)return;fired=true;snooze(latest||0);lk.textContent='正在打开下载…';var url=lk.href;
-     var sub=bar.querySelector('div div+div');if(sub)sub.textContent='如果没开始下载，等一下会自动换一种方式打开';
+     var sub=bar.querySelector('div div+div');if(sub)sub.textContent='如果没开始下载，点下面复制链接到浏览器打开';
      var done=function(){fired=false;lk.textContent='更新安卓版';if(sub)sub.innerHTML='还没下载？<u>点这里复制下载链接</u>，粘贴到浏览器打开';};
      var opened=false;
      try{if(window.SiyuNative&&SiyuNative.openExternalUrl){SiyuNative.openExternalUrl(url);opened=true;}}catch(err){}
@@ -31796,7 +31798,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER=(function(){try{if(window.__syUpdate&&window.__syUpdate.version)return window.__syUpdate.version;var m=document.querySelector('meta[name="sy-version"]');if(m&&m.content)return m.content;}catch(e){}return '20261225-32';})();
+ var WEB_VER=(function(){try{if(window.__syUpdate&&window.__syUpdate.version)return window.__syUpdate.version;var m=document.querySelector('meta[name="sy-version"]');if(m&&m.content)return m.content;}catch(e){}return '20261225-33';})();
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||(/Android/i.test(ua)&&/;\s*wv\)/.test(ua));}
@@ -31957,7 +31959,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   window.__sySelfChecking=Date.now();
   var list=document.getElementById('sySelfCheckList');if(!list)return;
   var __tok=(window.__syCheckTok=(window.__syCheckTok||0)+1);
-  list.innerHTML='<p class="subnote">检测中…正在检查更新（第1/3次）</p>';
+  list.innerHTML='<p class="subnote">检测中…正在检查更新</p>';
   setTimeout(function(){
    if(window.__syCheckTok===__tok&&list.innerHTML.indexOf('检测中')>=0){
     list.innerHTML='<p class="subnote">检测超时了，网络或系统响应慢。点「开始自检」再测一次，还不行先换 Wi-Fi/流量。</p>';
@@ -31965,18 +31967,18 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
   },30000);
   var items=[],latest=null,netOk=null,netMs=null,netTries=0;
   var t0=Date.now();
-  var __srcs=['app/version.json','https://xiang11ses-bot.github.io/siyu/app/version.json','https://raw.githubusercontent.com/xiang11ses-bot/siyu/main/app/version.json'];
-  for(var __try=0;__try<3&&!latest;__try++){
+  var __srcs=['app/version.json'];
+  for(var __try=0;__try<2&&!latest;__try++){
    netTries=__try+1;
    if(__try>0){
-    list.innerHTML='<p class="subnote">检测中…更新检查第'+(__try+1)+'/3次（换一条线路重试）</p>';
+    list.innerHTML='<p class="subnote">检测中…正在检查更新</p>';
     await new Promise(function(res){setTimeout(res,800*__try);});
    }
    try{
     var __ctl=(typeof AbortController!=='undefined')?new AbortController():null;
     var __ft=setTimeout(function(){try{if(__ctl)__ctl.abort();}catch(e){}},6000);
     var r=await Promise.race([
-     fetch(__srcs[__try]+'?t='+Date.now(),{cache:'no-store',signal:__ctl?__ctl.signal:undefined}),
+     fetch(__srcs[0]+'?t='+Date.now(),{cache:'no-store',signal:__ctl?__ctl.signal:undefined}),
      new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},6500);})
     ]);
     clearTimeout(__ft);
@@ -31989,7 +31991,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
    var latestCode=latest?+latest.versionCode||0:0;
    var uni=(latest&&(latest.versionName||latest.webVersion))||WEB_VER;
    items.push({name:'版本',ok:av?(latestCode?av.code>=latestCode:true):false,
-    detail:!latest?('更新检查失败（已自动重试'+netTries+'次、换过线路），多半是网络慢或被拦，不代表没有新版。换 Wi-Fi/流量后点「开始自检」再测，或完全关掉私屿再打开看更新提示。当前网页版本：私屿 '+WEB_VER):(av?((latestCode&&av.code<latestCode)?('网页版本：私屿 '+uni+'（最新）｜安卓版本：'+(av.name||av.code)+'（旧版），点「去更新」覆盖安装，资料都在'):('网页版本：私屿 '+uni+'｜安卓版本：'+(av.name||uni)+'，都是最新')):('网页版本：私屿 '+uni+'（最新）｜安卓版本：读不到，说明安卓版还是旧版，点「去更新」覆盖安装，资料都在')),
+    detail:!latest?('更新检查失败，多半是网络慢或被拦，不代表没有新版。换 Wi-Fi/流量后点「开始自检」再测，或完全关掉私屿再打开看更新提示。当前网页版本：私屿 '+WEB_VER):(av?((latestCode&&av.code<latestCode)?('网页版本：私屿 '+uni+'（最新）｜安卓版本：'+(av.name||av.code)+'（旧版），点「去更新」覆盖安装，资料都在'):('网页版本：私屿 '+uni+'｜安卓版本：'+(av.name||uni)+'，都是最新')):('网页版本：私屿 '+uni+'（最新）｜安卓版本：读不到，说明安卓版还是旧版，点「去更新」覆盖安装，资料都在')),
     act:(!av||(latestCode&&av.code<latestCode))?goUpdate:null,actLabel:'去更新'});
   }else{
    var latestWeb=latest&&latest.webVersion;
