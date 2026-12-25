@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-50">
+<meta name="sy-version" content="20261226-51">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -65,7 +65,7 @@ function showRescue(){/* 20261225-36：去掉救援卡误报源头。载入失�
  var hint=el('syBootHint');if(hint)hint.remove();
  if(window.__syBooted||uiVisible()||window.__syAutoRecovering)return;
  var stage=0;try{stage=+sessionStorage.getItem('sy_auto_recover')||0}catch(_){}
- if(stage>=2){/* 20261226-50：不再永久停住，重置计数让硬超时/点封面能再恢复 */try{sessionStorage.setItem('sy_auto_recover','0')}catch(_){}return}
+ if(stage>=2){/* 20261226-51：不再永久停住，重置计数让硬超时/点封面能再恢复 */try{sessionStorage.setItem('sy_auto_recover','0')}catch(_){}return}
  window.__syAutoRecovering=1;
  try{sessionStorage.setItem('sy_auto_recover',String(stage+1))}catch(_){}
  /* 20261225-44：绝不导航 ?syfresh=（连不上原站就落到原生没能载入页），
@@ -99,7 +99,7 @@ function tick(){try{
  /* 读取超时自动放行：开屏停留超 20 秒且主程序未就绪，直接关开屏到登录/锁屏，不卡死 */
  if(Date.now()-t0>12000&&!window.__appReady&&uiVisible()){hideSplash();setTimeout(tick,500);return;}
  if(Date.now()-t0>15000&&!window.__appReady){showRescue();}
- /* 20261226-50 卡载入根治：硬超时绝不无限等。25秒还没进站，
+ /* 20261226-51 卡载入根治：硬超时绝不无限等。25秒还没进站，
     只要登录门/锁屏/桌面任一已在 DOM 就撤开屏进站；都没有就自动
     直拉新版一次（不受 stage 上限卡死），仍不行停在可点封面重试。 */
  if(Date.now()-t0>25000&&!window.__syBooted){
@@ -7058,7 +7058,7 @@ function migrateAppsToPage2(){
 let __free=null;
 function freeLoad(){
  if(__free)return __free;
- /* 20261226-50 布局保全：更新绝不重排用户布局。旧版每次载入都 freeCompact
+ /* 20261226-51 布局保全：更新绝不重排用户布局。旧版每次载入都 freeCompact
     （顶部有空位就整页收紧）+migrate+deoverlap+normalizeOverflow（按当下量到的
     行数把图标挤到下一页）再 freePersist 覆盖——用户故意留的空位/位置就这样被改掉。
     现在：原样保留保存的页/位置（含空位），不迁移不收紧不挤页；只补新版新增的
@@ -26720,7 +26720,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-50*/
+/*SY_MAIN_END_20261226-51*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26796,7 +26796,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-50',SY_SW_VER=209;
+var SY_VERSION='20261226-51',SY_SW_VER=210;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -26804,7 +26804,7 @@ function inReturn(){return Date.now()<returnUntil}
 var userTouched=false;
 var lastTouchAt=0;function markTouched(){userTouched=true;lastTouchAt=Date.now()}['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){document.addEventListener(ev,markTouched,{capture:true,passive:true})});
 function activeScreenId(){try{var el=document.querySelector('.screen.active');return el?el.id:''}catch(e){return ''}}
-function canApply(manual){/* 20261226-50 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
+function canApply(manual){/* 20261226-51 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
    且不在设置等使用中页面时；判定后等待期间一旦碰/滚/打字也取消（doReload前复检）。 */
  if(manual)return true;
  if(userTouched)return false;
@@ -31357,6 +31357,10 @@ async function applyAll(payload){
  var LSX=window.LSX,old=collectStorage();
  var merged=syMergeChatStorage(old,payload.storage);
  if(!merged['pc_characters_v1']&&old['pc_characters_v1'])merged['pc_characters_v1']=old['pc_characters_v1'];
+ try{var _oc=JSON.parse(old['pc_characters_v1']||'[]'),_nc=JSON.parse(merged['pc_characters_v1']||'[]');
+  if(Array.isArray(_oc)&&_oc.length&&(!Array.isArray(_nc)||!_nc.length))merged['pc_characters_v1']=old['pc_characters_v1']}catch(e){}
+ if(old['l_free_layout_bak_v1']&&!merged['l_free_layout_bak_v1'])merged['l_free_layout_bak_v1']=old['l_free_layout_bak_v1'];
+ if(old['l_free_layout_v1']&&!merged['l_free_layout_v1'])merged['l_free_layout_v1']=old['l_free_layout_v1'];
  for(var k in old)LSX.removeItem(k);
  for(var k2 in merged){if(!secret(k2))LSX.setItem(k2,merged[k2])}
  if(LSX.flush)await LSX.flush();
@@ -31431,6 +31435,13 @@ async function fetchRemoteMeta(uid){
  return Array.isArray(r.json)&&r.json.length?r.json[0]:null;
 }
 async function download(uid,remote){
+ /* 20261226-51 刷新循环根治：同一份云端数据下载过就不再重复下载+重载。
+    旧版梦角名单为空时 upload 转 download、download 后重载、名单还是空、
+    又 upload 转 download……页面就 splash→桌面→splash 无限循环。 */
+ try{var _dk='sy_dl_'+(remote.hash||remote.updated_at||'');
+  if(sessionStorage.getItem(_dk)){var _m=meta();_m.user_id=uid;_m.lastSyncedAt=Date.parse(remote.updated_at)||Date.now();_m.lastHash=remote.hash;_m.dirtyAt=0;setMeta(_m);
+   say('云端数据已同步过，不再重复载入；梦角没恢复的话先别清除数据，到设置点「恢复覆盖前备份」');return}
+  sessionStorage.setItem(_dk,'1')}catch(e){}
  var parts=[];
  for(var i=0;i<remote.chunks;i++){
   say('正在下载云端数据 '+(i+1)+'/'+remote.chunks+'…');
@@ -31450,7 +31461,7 @@ async function download(uid,remote){
 }
 async function upload(uid,manual){
  try{var _st=collectStorage();var _chars=[];try{_chars=JSON.parse(_st['pc_characters_v1']||'[]')}catch(e){}
-  var _m=meta();if((!Array.isArray(_chars)||!_chars.length)&&(_m.lastHash||_m.lastSyncedAt)){
+  var _m=meta();if(!Array.isArray(_chars)||!_chars.length){ /* 空名单永不上传覆盖云端（清过数据/新装先从云端恢复） */
    say('本机梦角名单是空的，已暂停上传避免覆盖云端；正在从云端恢复…');
    var _remote=await fetchRemoteMeta(uid);if(_remote){await download(uid,_remote);return}
    say('本机梦角名单是空的，云端也没有数据，已暂停上传');return}}catch(e){if(e&&/云端/.test(e.message||''))throw e}
@@ -31516,6 +31527,7 @@ async function syncNow(manual){
   var remoteAt=Date.parse(remote.updated_at)||0;
   var sig=await signature();
   var localChanged=dirty||(m.lastHash&&sig!==lastSig&&lastSig!=='')||(m.lastSig&&sig!==m.lastSig)||!!m.dirtyAt;
+  if(m.lastHash&&remote.hash===m.lastHash&&remoteAt<=(m.lastSyncedAt||0)+1000){say('已同步 · '+fmtTime(m.lastSyncedAt||remoteAt));return}
   if(!localHasData()){await download(s.user_id,remote);return}
   if(remoteAt>(m.lastSyncedAt||0)+1000){
    var localAt=m.dirtyAt||0;
