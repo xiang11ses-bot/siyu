@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-39">
+<meta name="sy-version" content="20261225-40">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -24318,7 +24318,7 @@ try{
     var first = new Date(viewYear, viewMonth, 1);
     var gridStart = addDays(first, -first.getDay());
     var html = "";
-    for(var i=0;i<42;i++){
+    for(var i=0;i<14;i++){
       var d = addDays(gridStart, i);
       var cls = ["day"];
       if(d.getMonth() !== viewMonth) cls.push("other");
@@ -26560,7 +26560,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-39*/
+/*SY_MAIN_END_20261225-40*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26636,7 +26636,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-39',SY_SW_VER=198;
+var SY_VERSION='20261225-40',SY_SW_VER=199;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -31796,7 +31796,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 
 <script id="sy-selfcheck">
 (function(){
- var WEB_VER=(function(){try{if(window.__syUpdate&&window.__syUpdate.version)return window.__syUpdate.version;var m=document.querySelector('meta[name="sy-version"]');if(m&&m.content)return m.content;}catch(e){}return '20261225-39';})();
+ var WEB_VER=(function(){try{if(window.__syUpdate&&window.__syUpdate.version)return window.__syUpdate.version;var m=document.querySelector('meta[name="sy-version"]');if(m&&m.content)return m.content;}catch(e){}return '20261225-40';})();
  var ua=navigator.userAgent||'';
  function bridge(){try{return window.SiyuNative||null}catch(e){return null}}
  function isApp(){return !!window.__syIsApp||/SiyuApp\//.test(ua)||!!bridge()||(/Android/i.test(ua)&&/;\s*wv\)/.test(ua));}
@@ -32138,15 +32138,15 @@ html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
 <!-- ===== 私屿 · 圣诞弹窗（只在 2026-12-24 当天，进站后弹；旧开屏 sySplash 不动）=====
      视觉独立模块：换样子只改 #sy-xmas-style 与下面 cardHTML，触发/日期门逻辑不用动。 -->
 <style id="sy-xmas-style">
-#syXmas{position:fixed;inset:0;z-index:9985;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(90% 60% at 82% 8%,rgba(240,220,170,.22),rgba(240,220,170,0) 42%),radial-gradient(120% 90% at 50% 110%,rgba(122,92,140,.28),rgba(122,92,140,0) 55%),linear-gradient(180deg,rgba(43,38,62,.72),rgba(26,24,42,.82));opacity:0;transition:opacity .38s ease;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;-webkit-tap-highlight-color:transparent}
+#syXmas{position:fixed;inset:0;z-index:9985;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(90% 60% at 82% 8%,rgba(240,220,170,.22),rgba(240,220,170,0) 42%),radial-gradient(120% 90% at 50% 110%,rgba(122,92,140,.28),rgba(122,92,140,0) 55%),linear-gradient(180deg,rgba(43,38,62,.88),rgba(26,24,42,.94));opacity:1;transition:none;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;-webkit-tap-highlight-color:transparent}
 #syXmas.sy-xmas-on{opacity:1}
 #syXmas.sy-xmas-off{opacity:0;pointer-events:none!important}
 #syXmas .sy-xmas-moon{position:absolute;top:34px;right:30px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffbe9,#f3dfae 62%,#e3c98d);box-shadow:0 0 34px 10px rgba(243,223,174,.42);pointer-events:none}
 #syXmas .sy-xmas-lights{position:absolute;top:0;left:0;width:100%;height:96px;pointer-events:none}
 #syXmas .sy-xmas-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-#syXmas .sy-xmas-flake{position:absolute;top:-4vh;border-radius:50%;background:#fff;opacity:0;will-change:transform,opacity;animation:syXmasFall linear infinite}
+#syXmas .sy-xmas-flake{position:absolute;top:-4vh;border-radius:50%;background:#fff;opacity:0;animation:syXmasFall linear infinite}
 @keyframes syXmasFall{0%{transform:translate3d(0,-4vh,0);opacity:0}10%{opacity:var(--o,.8)}88%{opacity:var(--o,.8)}100%{transform:translate3d(var(--sway,10px),108vh,0);opacity:0}}
-#syXmas .sy-xmas-card{position:relative;width:min(100%,336px);box-sizing:border-box;background:linear-gradient(180deg,#fffdf7,#fbf3e2);border:1px solid rgba(190,158,92,.8);border-radius:28px;padding:34px 26px 22px;text-align:center;color:#2b2f2c;box-shadow:0 26px 64px rgba(8,8,20,.5),inset 0 1px 0 #fff;transform:translateY(14px) scale(.97);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.25,1),opacity .38s ease}
+#syXmas .sy-xmas-card{position:relative;width:min(100%,336px);box-sizing:border-box;background:linear-gradient(180deg,#fffdf7,#fbf3e2);border:1px solid rgba(190,158,92,.8);border-radius:28px;padding:34px 26px 22px;text-align:center;color:#2b2f2c;box-shadow:0 26px 64px rgba(8,8,20,.5),inset 0 1px 0 #fff;transform:none;opacity:1;transition:none}
 #syXmas.sy-xmas-on .sy-xmas-card{transform:translateY(0) scale(1);opacity:1}
 #syXmas .sy-xmas-card:before{content:"";position:absolute;inset:7px;border:1px solid rgba(190,158,92,.42);border-radius:22px;pointer-events:none}
 #syXmas .sy-xmas-bow{position:absolute;top:-17px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 4px 8px rgba(110,26,42,.35))}
@@ -32194,10 +32194,8 @@ function close(){
   closed=true;
   var ov=el('syXmas');
   if(!ov)return;
-  ov.classList.add('sy-xmas-off');
-  ov.classList.remove('sy-xmas-on');
-  ov.style.pointerEvents='none';
-  setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov)},420);
+  ov.style.display='none';ov.style.pointerEvents='none';
+  if(ov.parentNode)ov.parentNode.removeChild(ov);
 }
 function cardHTML(){
   var lights='<svg class="sy-xmas-lights" viewBox="0 0 390 96" preserveAspectRatio="xMidYMin slice" aria-hidden="true">'+
@@ -32263,6 +32261,7 @@ function show(){
   shown=true;
   var ov=document.createElement('div');
   ov.id='syXmas';
+  ov.style.opacity='1';ov.style.transition='none';
   ov.innerHTML=cardHTML();
   document.body.appendChild(ov);
   var snow=ov.querySelector('.sy-xmas-snow');
@@ -32283,19 +32282,19 @@ function show(){
   var btn=el('syXmasBtn');
   if(btn)btn.addEventListener('click',function(e){e.stopPropagation();close()});
   ov.addEventListener('click',function(){close()});
-  /* 20261225-39 OPPO 首次启动圣诞弹窗淡入卡在低透明度盖住界面长时间加载不出：
-     不依赖 transition/rAF，强制不透明；18 秒自动关，点任意处关，绝不卡人。 */
+  /* 20261225-40 网页首次进入卡圣诞白屏：CSS 淡入源头已拆（默认不透明、无 transition），
+     关闭立即移除不留淡白层；10 秒自动关，点任意处关，绝不卡人。 */
   ov.classList.add('sy-xmas-on');ov.style.opacity='1';
   var card=ov.querySelector('.sy-xmas-card');
   if(card){card.style.opacity='1';card.style.transform='translateY(0) scale(1)'}
-  setTimeout(function(){if(!closed)close()},18000);
+  setTimeout(function(){if(!closed)close()},10000);
 }
 function tick(){
   if(shown||closed){if(timer)clearInterval(timer);return}
   if(!isXmasDay()){if(timer)clearInterval(timer);return}
   if(canShow()){
     if(!readySince)readySince=Date.now();
-    if(Date.now()-readySince>=650){show();if(timer)clearInterval(timer)}
+    if(Date.now()-readySince>=1200&&document.readyState==='complete'){show();if(timer)clearInterval(timer)}
   }else readySince=0;
 }
 window.__syXmas={isXmasDay:isXmasDay,canShow:canShow,show:show,close:close,
