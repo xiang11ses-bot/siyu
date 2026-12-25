@@ -7183,8 +7183,8 @@ function fillHomeWidgets(){
 }
 function saveLayout(){freeLoad();freePersist()}
 function curPage(){return Math.max(0,Math.min(deskPageCount()-1,Math.round(pager.scrollLeft/Math.max(1,pager.clientWidth))))}
-function goPage(i,smooth=true){
-i=Math.max(0,Math.min(deskPageCount()-1,i));
+let __deskIntent=0;function goPage(i,smooth=true){
+i=Math.max(0,Math.min(deskPageCount()-1,i));__deskIntent=i;
 if(pager.scrollTo)pager.scrollTo({left:i*pager.clientWidth,behavior:smooth?'smooth':'auto'});else pager.scrollLeft=i*pager.clientWidth;
 }
 function renderDots(){
@@ -7204,7 +7204,7 @@ let __syP1Last=-1;function __syP1Sync(){const hs=$('homeScreen');if(!hs)return;c
 function __syCaptureStandee(){const hs=$('homeScreen');if(!hs||hs.classList.contains('paging-full'))return;const pet=hs.querySelector('.pet-stage'),hw=hs.querySelector('.home-widgets');if(pet&&pet.offsetHeight>0){hs.style.setProperty('--sy-pet-top',pet.offsetTop+'px');hs.style.setProperty('--sy-pet-h',pet.offsetHeight+'px')}if(hw&&hw.offsetHeight>0){hs.style.setProperty('--sy-hw-top',hw.offsetTop+'px');hs.style.setProperty('--sy-hw-h',hw.offsetHeight+'px')}}
 function applyDeskPageClass(force){const p=curPage(),hs=$('homeScreen');paintDots(p);__syP1Sync();if(hs){__deskClsPage=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());if(p>0)hs.classList.add('paging-full');else if(pager.scrollLeft<4){hs.classList.remove('paging-full');requestAnimationFrame(__syCaptureStandee)}hs.dataset.page=p}}
 function updateDots(){applyDeskPageClass()}
-try{let __pgRaf=0,__pgSettle=0;let __pgTries=0;const __pgDone=()=>{try{$('homeScreen').classList.remove('paging')}catch(_){}clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>8&&__pgTries<2){__pgTries++;goPage(curPage());__pgSettle=setTimeout(__pgDone,380);return}__pgTries=0;applyDeskPageClass(true)};const __pgScroll=()=>{__pgTries=0;if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;try{$('homeScreen').classList.add('paging')}catch(_){}if(pager.scrollLeft>4)$('homeScreen').classList.add('paging-full');__syP1Sync();applyDeskPageClass()});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,220)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('touchstart',()=>{clearTimeout(__pgSettle);__pgTries=0;__syCaptureStandee();if(curPage()>0||pager.scrollLeft>4)$('homeScreen').classList.add('paging-full');__syP1Sync()},{passive:true});requestAnimationFrame(__syCaptureStandee);pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,60)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
+try{let __pgRaf=0,__pgSettle=0;let __pgTries=0;const __pgDone=()=>{try{$('homeScreen').classList.remove('paging')}catch(_){}clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>8&&__pgTries<2){__pgTries++;goPage(curPage(),false);__pgSettle=setTimeout(__pgDone,380);return}__pgTries=0;applyDeskPageClass(true)};const __pgScroll=()=>{__pgTries=0;if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;try{$('homeScreen').classList.add('paging')}catch(_){}if(pager.scrollLeft>4)$('homeScreen').classList.add('paging-full');__syP1Sync();applyDeskPageClass()});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,220)};pager.addEventListener('scroll',__pgScroll,{passive:true});pager.addEventListener('touchstart',()=>{clearTimeout(__pgSettle);__pgTries=0;__syCaptureStandee();if(curPage()>0||pager.scrollLeft>4)$('homeScreen').classList.add('paging-full');__syP1Sync()},{passive:true});requestAnimationFrame(__syCaptureStandee);pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,60)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
 /* 小组件/立绘区不在 pager 里：在整页任意空白处左右滑都跟手换页，纵向仍交给小组件滚动 */
 let __sw=null;const __hs=$('homeScreen');
 __hs.addEventListener('touchstart',e=>{__sw=null;if((typeof drag!=='undefined'&&drag)||(typeof editing!=='undefined'&&editing)||e.touches.length!==1)return;if(e.target.closest('#pager,#editBar,input,textarea,select'))return;const t=e.touches[0];__sw={x:t.clientX,y:t.clientY,dx:0,left:pager.scrollLeft,page:curPage(),lock:0,w:Math.max(1,pager.clientWidth)}},{passive:true});
@@ -7213,7 +7213,7 @@ const __swEnd=()=>{if(!__sw)return;const sw=__sw;__sw=null;pager.classList.remov
 __hs.addEventListener('touchend',__swEnd,{passive:true});__hs.addEventListener('touchcancel',__swEnd,{passive:true});
 __hs.addEventListener('click',e=>{if(window.__sySwipeAt&&Date.now()-window.__sySwipeAt<350){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()}},true);
 }catch(__e){__rep(__e,391)}
-try{window.addEventListener('resize',()=>{goPage(curPage(),false);clampMiniCall()});
+try{let __rzT=0,__rzW=0;window.addEventListener('resize',()=>{clampMiniCall();clearTimeout(__rzT);__rzT=setTimeout(()=>{const w=pager.clientWidth;if(Math.abs(w-__rzW)<2)return;__rzW=w;goPage(__deskIntent,false)},250)});
 }catch(__e){__rep(__e,392)}
 
 window.__s=394;let editing=false,press=null,drag=null,lastTouch=0,edgeT=null,dragJustEndedAt=0;
