@@ -6,7 +6,7 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v192';
+const VERSION='v193';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -19,7 +19,7 @@ function shellVer(t){const m=/SY_VERSION='(\d{8})-(\d+)'/.exec(t||'');return m?p
 function verNum(v){const m=/^(\d{8})-(\d+)$/.exec(String(v||''));return m?parseInt(m[1],10)*1000+parseInt(m[2],10):0}
 function race(p,ms,fallback){return Promise.race([Promise.resolve(p).catch(()=>fallback),new Promise(r=>setTimeout(()=>r(fallback),ms))])}
 async function validShell(res){if(!res)return false;return race(res.clone().text().then(t=>shellComplete(t)),9000,false)}
-const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:30vh 24px 0;color:#4a4066;background:#f6f7f9"><div id="m">正在载入私屿…<br><span style="font-size:13px;color:#8a81a3">资料不会丢，不要清除网站数据。</span></div><br><button id="b" onclick="syFix()" style="margin:18px 6px 0;border:0;border-radius:999px;padding:11px 26px;font-size:15px;color:#fff;background:linear-gradient(135deg,#9a8ab5,#7d6ba3)">修复载入</button><script>var SRC=["https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/index.html"];function ok(t){return t&&t.length>500000&&t.indexOf("mainApp")>0&&t.indexOf("__appReady")>0}function enter(t){if(t.indexOf("<base")<0)t=t.replace(/<head[^>]*>/i,"$&<base href=\""+location.origin+location.pathname.replace(/[^/]*$/,"")+"\">");document.open();document.write(t);document.close()}function syFix(){var m=document.getElementById("m"),i=0;document.getElementById("b").disabled=true;function next(){if(i>=SRC.length){m.innerHTML="没连上，换 Wi-Fi/流量后再点修复载入。<br><span style=\"font-size:13px;color:#8a81a3\">资料都在，不要清除网站数据。</span>";document.getElementById("b").disabled=false;return}m.textContent="正在载入私屿…";fetch(SRC[i++],{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(!ok(t))throw 0;enter(t)}).catch(next)}next()}syFix();<\/script></body>';
+const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:30vh 24px 0;color:#4a4066;background:#f6f7f9"><div id="m">正在载入私屿…<br><span style="font-size:13px;color:#8a81a3">资料不会丢，不要清除网站数据。</span></div><br><button id="b" onclick="syFix()" style="margin:18px 6px 0;border:0;border-radius:999px;padding:11px 26px;font-size:15px;color:#fff;background:linear-gradient(135deg,#9a8ab5,#7d6ba3)">修复载入</button><script>var SRC="https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/index.html",RUN=0;function ok(t){return t&&t.length>500000&&t.indexOf("mainApp")>0&&t.indexOf("__appReady")>0}function enter(t){if(t.indexOf("<base")<0)t=t.replace(/<head[^>]*>/i,"$&<base href=\""+location.origin+location.pathname.replace(/[^/]*$/,"")+"\">");document.open();document.write(t);document.close()}function syFix(){var m=document.getElementById("m"),run=++RUN,tries=0;function fail(){if(run!==RUN)return;m.innerHTML="没连上，换 Wi-Fi/流量后再点修复载入。<br><span style=\"font-size:13px;color:#8a81a3\">资料都在，不要清除网站数据。</span>"}function attempt(){if(run!==RUN)return;if(++tries>3){fail();return}m.innerHTML="正在载入私屿…"+(tries>1?"（第 "+tries+" 次）":"")+"<br><span style=\"font-size:13px;color:#8a81a3\">资料不会丢，不要清除网站数据。</span>";var ctl=null;try{ctl=new AbortController()}catch(e){}var stall=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},45000);function arm(){clearTimeout(stall);stall=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},15000)}fetch(SRC,{cache:"no-store",signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;arm();if(r.body&&r.body.getReader&&window.TextDecoder){var rd=r.body.getReader(),dec=new TextDecoder(),parts=[],got=0;function step(){return rd.read().then(function(x){if(x.done)return parts.join("");arm();got+=x.value.length;parts.push(dec.decode(x.value,{stream:true}));if(run===RUN)m.innerHTML="正在载入私屿…已载入 "+(got/1048576).toFixed(1)+" MB<br><span style=\"font-size:13px;color:#8a81a3\">资料不会丢，不要清除网站数据。</span>";return step()})}return step()}return r.text()}).then(function(t){clearTimeout(stall);if(run!==RUN)return;if(!ok(t))throw 0;enter(t)}).catch(function(){clearTimeout(stall);if(run!==RUN)return;setTimeout(attempt,800)})}attempt()}syFix();<\/script></body>';
 function offlineRes(){return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;charset=utf-8'}})}
 
 /* 一条线路拉外壳（20261225-33）：只走 jsDelivr，不再多线路竞速/换线路。
@@ -129,12 +129,12 @@ const ownVer0=await cachedMetaVer(cache0);
 const cachedOk=!!cached; /* 有缓存先给缓存进站，绝不因缺校验标记删掉再靠网络重拉 */
 if(!recovering&&cachedOk){event.waitUntil(updateShell());return cached.res}
 if(recovering){
- const res=await fetchShellOne(ownVer0||0,cachedOk?12000:45000);
+ const res=await fetchShellOne(ownVer0||0,cachedOk?8000:12000);
  if(res){event.waitUntil(cacheShell(res.clone()));return res}
  if(cachedOk)return cached.res;
  return offlineRes();
 }
-const res=await fetchShellOne(0,45000);
+const res=await fetchShellOne(0,12000); /* 无缓存最多等12秒，超时给带进度/重试的修复页，不再卡在载入 */
 if(res){event.waitUntil(cacheShell(res.clone()));return res}
 return offlineRes();
 }
