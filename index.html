@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-36">
+<meta name="sy-version" content="20261225-37">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -38,7 +38,7 @@ try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message
 /* SW 注册在页尾（20261225-28 恢复版：head 早期注册在 APP WebView/慢设备上会干扰启动，已撤） */
 /* 修复载入：注销 SW+只清程序外壳缓存后直拉新版。梦角/聊天在
    localStorage/IndexedDB，不受影响；绝不清网站数据。 */
-window.__syRepairLoad=function(){/* 一条线路 jsDelivr；带超时+同线路重试，绝不卡死在载入（20261225-35） */if(window.__syRepairing)return;window.__syRepairing=1;var tries=0;function done(){window.__syRepairing=0}function attempt(){if(++tries>3){done();setTimeout(function(){if(!window.__appReady)window.__syRepairLoad()},15000);return}var ctl=null;try{ctl=new AbortController()}catch(e){}var to=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},30000);fetch('https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/index.html',{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){clearTimeout(to);if(!t||t.length<500000||t.indexOf('mainApp')<0)throw 0;if(t.indexOf('<base')<0)t=t.replace(/<head[^>]*>/i,'$&<base href="'+location.origin+location.pathname.replace(/[^/]*$/,'')+'">');document.open();document.write(t);document.close()}).catch(function(){clearTimeout(to);setTimeout(attempt,800)})}attempt()};
+window.__syRepairLoad=function(){/* 一条线路 jsDelivr；带超时+同线路重试，绝不卡死在载入（20261225-35） */if(window.__syRepairing)return;window.__syRepairing=1;var tries=0;function done(){window.__syRepairing=0}function attempt(){if(++tries>3){done();setTimeout(function(){if(!window.__appReady)window.__syRepairLoad()},15000);return}var ctl=null;try{ctl=new AbortController()}catch(e){}var to=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},30000);fetch('./index.html?__vcheck='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){clearTimeout(to);if(!t||t.length<500000||t.indexOf('mainApp')<0)throw 0;if(t.indexOf('<base')<0)t=t.replace(/<head[^>]*>/i,'$&<base href="'+location.origin+location.pathname.replace(/[^/]*$/,'')+'">');document.open();document.write(t);document.close()}).catch(function(){clearTimeout(to);setTimeout(attempt,800)})}attempt()};
 function uiVisible(){var g=el('syGate');if(vis(g)&&!g.classList.contains('sy-gate-hide'))return true;var l=el('lockScreen');if(vis(l)&&!l.classList.contains('hidden')&&!l.classList.contains('booting'))return true;if(window.__appReady){/* 使用中绝不误报（20261225-35）：进任何 APP 后桌面会隐藏，
    只认 homeScreen 会把正常使用误判成没载入。任一 *Screen 可见都算界面已出来。 */
   try{var ss=document.querySelectorAll('[id$="Screen"]');for(var i=0;i<ss.length;i++){if(ss[i].id!=='lockScreen'&&vis(ss[i]))return true}}catch(_){}}
@@ -26560,7 +26560,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-36*/
+/*SY_MAIN_END_20261225-37*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26636,7 +26636,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-36',SY_SW_VER=195;
+var SY_VERSION='20261225-37',SY_SW_VER=196;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -26779,7 +26779,7 @@ function forceUpdate(){
     资料在 localStorage/IndexedDB 不受影响；拉不到才走跳转兜底。 */
  var writeFresh=function(){
   if(went)return Promise.resolve(false);
-  return fetchT('https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/index.html',false,30000).then(function(t){
+  return fetchT('./index.html?__vcheck='+Date.now(),false,30000).then(function(t){
    if(went||!t||t.length<500000||t.indexOf('SY_MAIN_END')<0||t.indexOf('id="mainApp"')<0)return false;
    var _m=t.match(/SY_VERSION='(\d{8})-(\d+)'/),_c=SY_VERSION.match(/(\d{8})-(\d+)/);
    if(_m&&_c&&(+_m[1]*1000+ +_m[2])<(+_c[1]*1000+ +_c[2]))return false; /* 不降级 */
