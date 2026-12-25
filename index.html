@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-24">
+<meta name="sy-version" content="20261225-25">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,27 +29,38 @@ try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message
    本脚本在 head 最早执行：兜底推进 Loading 进度；开屏停留超过 3.5 秒无条件显示进入/重新载入，
    不依赖登录门（新装/未登录/登录请求卡住也要能进登录页或重载），绝不卡死在开屏。 */
 (function(){var t0=Date.now();
+/* SW 尽早注册/更新（20261225-25）：旧版等整页 load 完+1.2 秒才注册，
+   白屏/启动失败时永远发现不了新版 SW，旧缓存自救不了。现在 head 里
+   就注册并主动 update，白屏的宝宝下次打开就能换上新 SW。 */
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){try{var p=r.update();if(p&&p.catch)p.catch(function(){})}catch(e){}try{if(r.waiting)r.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}).catch(function(){})}}catch(e){}
+/* 修复载入：注销 SW+只清程序外壳缓存后直拉新版。梦角/聊天在
+   localStorage/IndexedDB，不受影响；绝不清网站数据。 */
+window.__syRepairLoad=function(){var go=function(){location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''))};var jobs=[];try{if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}try{if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('pocket-companion-')===0||k.indexOf('l-companion-')===0}).map(function(k){return caches.delete(k)}))}))}catch(e){}if(!jobs.length){go();return}Promise.all(jobs).then(go,go);setTimeout(go,3000)};
+function vis(x){if(!x)return false;try{var cs=getComputedStyle(x);if(cs.display==='none'||cs.visibility==='hidden'||cs.opacity==='0')return false;var r=x.getBoundingClientRect();return r.width>0&&r.height>0}catch(e){return false}}
 function el(id){return document.getElementById(id)}
 function hideSplash(){var x=el('sySplash');if(x){x.classList.add('sy-fade');x.style.pointerEvents='none';setTimeout(function(){x.style.display='none';window.__xzSplashPending=false},520)}var h=el('syBootHint');if(h)h.style.display='none'}
 /* 进入按钮 head 早期委托绑定：开屏脚本/主程序还没下载到、华为 WebView click 不灵时，touchend/pointerup 也能无条件关开屏 */
 ['click','touchend','pointerup'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;while(t&&t!==document){if(t.id==='syEnterBtn'||t.id==='syEnterBtn2'||t.id==='syBootEnter'){hideSplash();return}t=t.parentNode}},true)});
 function tick(){try{
  var sp=el('sySplash'),hint=el('syBootHint');
- var gate=el('syGate');var gateVisible=gate&&gate.style.display!=='none'&&gate.offsetParent!==null;
+ var gate=el('syGate');var gateVisible=vis(gate)&&!gate.classList.contains('sy-gate-hide');
  if(gateVisible||window.__appReady){if(hint)hint.style.display='none';if(window.__appReady&&sp&&!window.__syHintLock){var lh2=el('syLoadHint'),fl2=el('syBarFill');if(lh2)lh2.textContent='✦ Loading... 100% ✦';if(fl2){fl2.style.animation='none';fl2.style.transform='scaleX(1)'}if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(Date.now()-window.__syReadyAt>10000)hideSplash()}if(sp&&gateVisible)hideSplash();setTimeout(tick,500);return;}
  var splashVisible=sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade');
  if(!splashVisible){
   /* iOS 白屏兜底：开屏已关但主程序迟迟未就绪、登录/锁屏也没出现时，
      不留白屏——先自动直拉新版一次，还不行显示重新载入卡。 */
-  var lock=el('lockScreen'),lockVisible=lock&&lock.style.display!=='none'&&!lock.classList.contains('hidden')&&lock.offsetParent!==null;
+  var lock=el('lockScreen'),lockVisible=vis(lock)&&!lock.classList.contains('hidden');
   if(!window.__appReady&&!lockVisible&&Date.now()-t0>9000&&document.body){
-   var tried=0;try{tried=sessionStorage.getItem('sy_white_retry')==='1'}catch(_){}
+   var tried=0,repaired=0;try{tried=sessionStorage.getItem('sy_white_retry')==='1';repaired=sessionStorage.getItem('sy_white_repair')==='1'}catch(_){}
    if(!tried){try{sessionStorage.setItem('sy_white_retry','1')}catch(_){}location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''));return;}
+   /* 直拉新版还是白屏 = 旧 SW/外壳缓存坏了，自动修复载入一次（只清外壳缓存） */
+   if(!repaired){try{sessionStorage.setItem('sy_white_repair','1')}catch(_){}window.__syRepairLoad();return;}
    if(!hint){hint=document.createElement('div');hint.id='syBootHint';
     hint.style.cssText='position:fixed;left:24px;right:24px;bottom:11%;z-index:100001;background:rgba(255,255,255,.95);color:#4a4066;border-radius:18px;padding:16px 18px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;font-size:15px;line-height:1.6;box-shadow:0 14px 40px rgba(30,20,60,.35)';
-    hint.innerHTML='没能载入私屿<br><span style="font-size:12px;color:#8a81a3">检查一下网络，再点重新载入，资料不会丢。不要清除网站数据。</span><br><button type="button" id="syBootRetry" style="margin:12px 6px 0;border:0;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,#9a8ab5,#7d6ba3)">重新载入</button>';
+    hint.innerHTML='没能载入私屿<br><span style="font-size:12px;color:#8a81a3">检查一下网络，再点重新载入，资料不会丢。一直白屏点修复载入，只清程序缓存，不删梦角和聊天。不要清除网站数据。</span><br><button type="button" id="syBootRetry" style="margin:12px 6px 0;border:0;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,#9a8ab5,#7d6ba3)">重新载入</button><button type="button" id="syBootRepair" style="margin:12px 6px 0;border:0;border-radius:999px;padding:10px 22px;font-size:14px;color:#6a5f8c;background:#f1edf6">修复载入</button>';
     document.body.appendChild(hint);
-    el('syBootRetry').onclick=function(){try{sessionStorage.removeItem('sy_white_retry');sessionStorage.removeItem('sy_boot_retry')}catch(_){}location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''))};
+    el('syBootRetry').onclick=function(){try{sessionStorage.removeItem('sy_white_retry');sessionStorage.removeItem('sy_white_repair');sessionStorage.removeItem('sy_boot_retry')}catch(_){}location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''))};
+    var rp=el('syBootRepair');if(rp)rp.onclick=function(){try{sessionStorage.removeItem('sy_white_retry');sessionStorage.removeItem('sy_boot_retry')}catch(_){}window.__syRepairLoad()};
    }else hint.style.display='';
   }else if(hint&&hint.style.display!=='none')hint.style.display='none';
   setTimeout(tick,500);return;}
@@ -5935,7 +5946,7 @@ if(!syMainComplete(src)){
 started=true;window.__lsxStarted=1;window.__lsxStartTime=Date.now();
 window.LSX=shim||real||memShim();
 try{var sc=document.createElement('script');sc.textContent=src;document.body.append(sc);{
-  if(window.__appReady){window.__syHintLock=0;try{sessionStorage.removeItem('sy_boot_retry');sessionStorage.removeItem('sy_white_retry')}catch(_){}}
+  if(window.__appReady){window.__syHintLock=0;try{sessionStorage.removeItem('sy_boot_retry');sessionStorage.removeItem('sy_white_retry');sessionStorage.removeItem('sy_white_repair')}catch(_){}}
   else setTimeout(function(){if(!window.__appReady)syBootRecover(window.__bootErr||'启动未完成')},3000);
  }}catch(e){syBootRecover(String(e&&e.message||e))}
 var l=document.getElementById('lockScreen');if(l&&window.__appReady)l.classList.remove('booting');
@@ -26545,7 +26556,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-24*/
+/*SY_MAIN_END_20261225-25*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26621,7 +26632,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-24',SY_SW_VER=183;
+var SY_VERSION='20261225-25',SY_SW_VER=184;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
