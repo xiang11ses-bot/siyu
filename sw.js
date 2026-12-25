@@ -1,6 +1,6 @@
 /* Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v169';
+const VERSION='v170';
 const CACHE='pocket-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='pocket-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
@@ -14,31 +14,55 @@ function shellComplete(t){return typeof t==='string'&&t.length>500000&&t.include
 async function validShell(res){try{return shellComplete(await res.clone().text())}catch(_){return false}}
 const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>离线</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:40vh 24px 0;color:#555">当前离线，且尚未缓存 APP。<br>请联网打开一次后再离线使用。</body>';
 
-/* ---------- 安装：把新版本完整缓存好；失败则放弃本次更新，旧版本继续可用 ---------- */
+/* ---------- 安装：轻量安装，绝不因大文件外壳卡死更新 ----------
+ * 20261225-11（潘寒 iPhone12 网页版卡在 20261225-1）：旧版安装时要先把
+ * 4.2MB 的 index.html 拉下来完整校验、还往缓存里存两份，iOS 上拉取慢/
+ * 写缓存失败（Cache Storage 配额）就整次放弃更新，永远卡在旧版。
+ * 现在安装只预缓存小文件就立即接管；外壳在打开页面时从网络拉新版，
+ * 写缓存失败也照样把新版给页面（见 handleNavigate），不再退回旧版。 */
 self.addEventListener('install',event=>{
 event.waitUntil((async()=>{
-/* 先确认新版 index 真的拉得到且完整；拉不到/截断才放弃，旧版继续可用 */
-const res=await fetch('./index.html',{cache:'no-store'});
-if(!res.ok||!(await validShell(res)))throw new Error('index.html 预缓存不完整，放弃本次更新');
 try{
 const cache=await caches.open(CACHE);
-await cache.put('./index.html',res.clone());
-await cache.put('./',res);
 for(const f of CORE.slice(1)){try{await cache.add(new Request(f,{cache:'reload'}))}catch(_){}}
-}catch(err){
-/* 新版明明拉到了，只是写缓存失败（容量不足等）：不要放弃更新卡死在旧版
-   （潘寒网页版卡在旧版多次更新还是旧版）。照样接管，激活时清旧缓存，
-   下一次打开直接从网络拉新版。 */
-}
-await self.skipWaiting(); /* 新版就绪立即接管；页面只在打开/切回/手动检查时刷新一次 */
+}catch(_){}
+await self.skipWaiting(); /* 立即接管；页面在打开/切回/手动检查时刷新一次 */
 })());
 });
 
-/* ---------- 激活：新版缓存就绪后才清理旧缓存 ---------- */
-self.addEventListener('activate',event=>{
-event.waitUntil((async()=>{
+/* 把新外壳写进本版缓存（只存一份，不再 './' 与 './index.html' 双份占配额）。
+ * 写失败多半是旧版本缓存堆积占满配额：清掉旧外壳缓存后重试一次。
+ * 返回是否写成功；失败也不影响把新版返回给页面。 */
+async function cacheShell(res){
+try{
+const cache=await caches.open(CACHE);
+await cache.put('./index.html',res.clone());
+await cleanupOldShellCaches();
+return true;
+}catch(_){
+try{
+await cleanupOldShellCaches();
+const cache=await caches.open(CACHE);
+await cache.put('./index.html',res.clone());
+return true;
+}catch(__){return false}
+}
+}
+async function cleanupOldShellCaches(){
+try{
 const keys=await caches.keys();
 await Promise.all(keys.filter(k=>(k.startsWith('l-companion-')||k.startsWith('pocket-companion-'))&&!KEEP.includes(k)).map(k=>caches.delete(k)));
+}catch(_){}
+}
+
+/* ---------- 激活：接管并通知页面；本版外壳已缓存才清旧缓存 ----------
+ * 本版外壳还没缓存时保留旧缓存作离线兜底，cacheShell 写成功后会清掉。 */
+self.addEventListener('activate',event=>{
+event.waitUntil((async()=>{
+try{
+const cache=await caches.open(CACHE);
+if(await cache.match('./index.html'))await cleanupOldShellCaches();
+}catch(_){}
 await self.clients.claim();
 const cs=await self.clients.matchAll({type:'window'});
 cs.forEach(c=>c.postMessage({type:'SW_UPDATED',version:VERSION}));
@@ -68,28 +92,31 @@ event.respondWith(handleAsset(event,req,sameOrigin));
 
 const isCore=url=>CORE.some(f=>new URL(f,self.location).href===url)||url===new URL('./',self.location).href;
 
-/* 打开页面：外壳优先读缓存，同时后台检查更新 */
+/* 打开页面：本版外壳优先读缓存，同时后台检查更新 */
 async function handleNavigate(event){
-const cached=(await caches.match('./index.html'))||(await caches.match('./'));
+const cache=await caches.open(CACHE).catch(()=>null);
+const own=cache?await cache.match('./index.html'):null;
 const recovering=new URL(event.request.url).searchParams.has('syboot')||new URL(event.request.url).searchParams.has('syfresh');
-if(cached&&!recovering&&(await validShell(cached))){event.waitUntil(updateShell());return cached}
-/* 无缓存 / 缓存已被截断污染 / 页面要求重新读取：绕过 HTTP 缓存抓一份完整的并修复缓存 */
+if(own&&!recovering&&(await validShell(own))){event.waitUntil(updateShell());return own}
+const anyCached=own||(await caches.match('./index.html'))||(await caches.match('./'));
+if(anyCached&&!recovering&&(await validShell(anyCached))){event.waitUntil(updateShell());return anyCached}
+/* 无缓存 / 只有旧版缓存 / 页面要求更新：绕过 HTTP 缓存抓新版。
+ * 关键兜底（iOS）：抓到完整新版就直接返回给页面，写缓存失败
+ * （配额等）绝不再退回旧版——旧版就是这样卡死的。 */
 try{
 let res=await fetch('./index.html?syfresh='+Date.now(),{cache:'no-store'});
 if(!res||!res.ok||!(await validShell(res))){
- /* 大文件偶发截断/失败时再试一次，别直接退回旧缓存让人以为更新没用 */
  try{res=await fetch('./index.html?syfresh='+Date.now()+'r',{cache:'reload'})}catch(_){}
 }
 if(res&&res.ok&&(await validShell(res))){
- const cache=await caches.open(CACHE);
- await cache.put('./index.html',res.clone());await cache.put('./',res.clone());
+ event.waitUntil(cacheShell(res.clone()));
  return res;
 }
-if(cached)return cached;
+if(anyCached)return anyCached;
 if(res&&res.ok)return res;
 throw new Error('shell fetch failed');
 }catch(_){
-if(cached)return cached;
+if(anyCached)return anyCached;
 return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;charset=utf-8'}});
 }
 }
@@ -109,8 +136,7 @@ const h=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
 nh=await h(nb);changed=nh!==(await h(ob));
 }
 if(!changed)return;
-await cache.put('./index.html',res.clone());
-await cache.put('./',res);
+await cacheShell(res.clone()); /* 写缓存失败也通知页面：刷新时会直拉网络新版 */
 const cs=await self.clients.matchAll({type:'window'});
 cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION,shellChanged:true,hash:nh.slice(0,16)}));
 }catch(_){/* 网络不可用：保持现有缓存 */}
