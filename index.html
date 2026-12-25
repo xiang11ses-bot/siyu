@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-46">
+<meta name="sy-version" content="20261225-47">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4257,6 +4257,57 @@ padding:17px 0;font-size:16px;font-weight:600;letter-spacing:.14em;text-indent:.
 .msg-menu.cx-msg-menu button.danger,.msg-menu.th-msg-menu button.danger{color:#e5484d}
 </style>
 
+
+<style id="qsv-css">
+/* 问卷 · 白色韩系 Ins（20261225） */
+#surveyScreen{background:#f6f6f7!important;color:#222}
+#surveyScreen .app-body{padding:14px 16px calc(28px + env(safe-area-inset-bottom));overflow-y:auto}
+.qsv-wrap{max-width:340px;margin:0 auto}
+#surveyScreen .qsv-wrap{padding:14px 16px calc(28px + env(safe-area-inset-bottom))}
+.qsv-new{display:inline-flex;margin:2px 0 14px;border:0;background:#222;color:#fff;border-radius:999px;padding:9px 18px;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.14);cursor:pointer}
+.qsv-card{background:#fff;border:1px solid #f0f0f1;border-radius:24px;padding:16px 17px;margin-top:14px;box-shadow:0 12px 32px rgba(0,0,0,.06);color:#222;text-align:left}
+.qsv-head{display:flex;align-items:center;gap:9px}
+.qsv-av{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#e8e8e8;flex:none}
+.qsv-name{font-weight:600;font-size:14px;line-height:1.25}
+.qsv-sub{color:#aaa;font-size:11px;margin-top:2px}
+.qsv-dots{margin-left:auto;color:#ccc;letter-spacing:2px}
+.qsv-title{font-weight:600;font-size:15px;line-height:1.55;margin-top:13px;word-break:break-word}
+.qsv-meta{color:#aaa;font-size:12px;margin-top:7px}
+.qsv-actions{display:flex;gap:9px;margin-top:14px}
+.qsv-actions button{flex:1;border-radius:999px;padding:10px;font-size:13px;cursor:pointer}
+.qsv-pri{border:0;background:#222;color:#fff}
+.qsv-ghost{border:1px solid #eee;background:#fff;color:#999}
+.qsv-icons{margin-top:14px;color:#bbb;letter-spacing:7px;font-size:16px}
+.qsv-empty{color:#aaa;font-size:13px;text-align:center;padding:26px 0}
+/* 聊天室里的小卡片回复 */
+.qsv-msg{width:min(300px,78vw);background:#fff;border:1px solid #f0f0f1;border-radius:22px;padding:15px 16px;box-shadow:0 8px 28px rgba(0,0,0,.08);color:#222;text-align:left;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.qsv-msg .qsv-av{width:36px;height:36px}
+.qsv-msg .qsv-name{font-size:15px}
+.qsv-q{color:#888;font-size:13px;margin-top:13px;line-height:1.5;word-break:break-word}
+.qsv-a{font-size:16px;line-height:1.55;margin-top:6px;word-break:break-word;white-space:pre-wrap}
+.qsv-opt{border:1px solid #eee;border-radius:14px;padding:9px 12px;margin-top:8px;color:#aaa;font-size:14px;word-break:break-word}
+.qsv-opt.on{border:1.5px solid #111;color:#111;font-weight:600}
+.qsv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qsv-chip{border:1px solid #eee;color:#aaa;border-radius:999px;padding:6px 12px;font-size:13px}
+.qsv-chip.on{border:1.5px solid #111;color:#111;font-weight:600}
+/* 建立/编辑页 */
+#qsvEdit{background:#f6f6f7;color:#222}
+#qsvEdit .app-body{padding:16px 16px calc(40px + env(safe-area-inset-bottom));overflow-y:auto}
+.qsv-eyebrow{color:#bbb;font-size:11px;letter-spacing:.18em}
+.qsv-h{font-weight:600;font-size:19px;margin-top:6px}
+.qsv-types{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.qsv-types button{border:0;background:#f3f3f4;color:#888;border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
+.qsv-types button.on{background:#222;color:#fff}
+.qsv-in{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #e5e5e7;background:transparent;padding:11px 2px;font-size:16px;outline:0;color:#222}
+.qsv-optrow{display:flex;gap:8px;align-items:center;margin-top:10px}
+.qsv-optrow .qsv-dot{color:#bbb;flex:none}
+.qsv-optrow input{flex:1;min-width:0;border:1px solid #eee;border-radius:14px;padding:10px 12px;font-size:15px;outline:0;background:#fff;color:#222}
+.qsv-x{border:0;background:none;color:#aaa;font-size:17px;cursor:pointer;flex:none;padding:4px}
+.qsv-addopt{margin-top:12px;border:0;background:#f3f3f4;color:#555;border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer}
+.qsv-note{margin-top:16px;background:#fafafa;border:1px solid #f0f0f1;border-radius:18px;padding:14px;color:#aaa;font-size:13px;line-height:1.6}
+.qsv-foot{display:flex;gap:9px;margin-top:16px}
+.qsv-foot button{flex:1;border-radius:999px;padding:10px;font-size:13px;cursor:pointer}
+</style>
 </head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -5147,6 +5198,11 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <h3 id="probCardTitle">互动与主动行为概率</h3>
 <div id="probList"></div>
 <p>0% 永不触发，100% 在满足条件时必定触发。每一项都是独立的。</p>
+</div>
+<div class="settings-card hidden" data-pg="survey">
+<h3>问卷 · 回复时长</h3>
+<p>对方收到问卷后，会在这个时间范围内随机填完，回答会以小卡片发到聊天室。改完自动保存。</p>
+<div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px">最短 <input id="qsvDelayMin" type="number" min="0" step="0.5" style="width:76px;text-align:center"> 秒 ～ 最长 <input id="qsvDelayMax" type="number" min="0" step="0.5" style="width:76px;text-align:center"> 秒</div>
 </div>
 <div class="settings-card hidden" data-pg="ig">
 <h3>Instagram · 梦角的 emoji 回应库</h3>
@@ -8427,6 +8483,7 @@ const i=document.createElement('input');i.type='number';i.min=min;i.max=max;i.va
 window.__s=924;const PROB_GROUPS=[
 ['notes','📝','备忘录','梦角写字画图、互相请求查看'],
 ['common','💬','通用 · 聊天回复','各聊天 App 私信共用'],
+['survey','☰','问卷','问卷回复时长（最短～最长秒数）'],
 ['wechat','🟢','微信 · 聊天互动'],
 ['pay','🧧','微信 · 转账 / 红包'],
 ['kin','💳','微信 · 亲属卡'],
@@ -9156,7 +9213,7 @@ setImg(av,x.m?meAv():petAv(wxChar()));
 
 const colWrap=document.createElement('div');
 let body;
-if(x.k==='rp'||x.k==='tf'||x.k==='tfr'){try{body=moneyCard(x)}catch(err){body=document.createElement('div');body.className='chat-bubble';body.textContent='[转账/红包显示异常]'}}else if(x.k==='logi'){body=logiCard(x)}else if(x.k==='tg'){body=tgCard(x)}else if(x.k==='mu'){body=muCard(x)}else if(x.k==='cg'){
+if(x.k==='sv'){body=qsvCardEl(x)}else if(x.k==='rp'||x.k==='tf'||x.k==='tfr'){try{body=moneyCard(x)}catch(err){body=document.createElement('div');body.className='chat-bubble';body.textContent='[转账/红包显示异常]'}}else if(x.k==='logi'){body=logiCard(x)}else if(x.k==='tg'){body=tgCard(x)}else if(x.k==='mu'){body=muCard(x)}else if(x.k==='cg'){
 body=document.createElement('div');body.className='chat-cg';
 const gi=document.createElement(x.src?'img':'div');if(x.src){gi.src=x.src;gi.onclick=()=>chatImgView(x.src)}else{gi.textContent='🖼 照片数据缺失（可用「合并旧备份」补回）';gi.style.cssText='padding:18px 12px;font-size:12px;color:#94969e;text-align:center'}
 body.append(mel('div','cgh','📍 '+(x.nm||'查岗')+' · 查岗回传'),mel('div','cgp',x.ph||''),gi,mel('div','cgf','现场拍摄 · '+fmtClockOnly(x.ts||Date.now())));
@@ -9292,10 +9349,10 @@ const x=LOG.find(v=>v.id===id);
 if(!x)return;
 const m=document.createElement('div');m.id='msgMenu';m.className='msg-menu';
 const add=(l,fn)=>{const b=document.createElement('button');b.textContent=l;b.onclick=ev=>{ev.stopPropagation();hideMenu();fn()};m.append(b)};
-if(x.k==='t'||x.k==='sys')add('复制',()=>{syCopy(x.t||'')});
+if(x.k==='t'||x.k==='sys'||x.k==='sv')add('复制',()=>{syCopy(x.t||'')});
 if(x.k==='v'&&x.vl)add('转文字',()=>vlToggleTr(el,x));
-if(x.k!=='sys'){add('收藏',()=>addFavoriteFromItem('wx',x));add('引用',()=>setQuote(x));}
-if(x.m&&x.k!=='sys')add('撤回',()=>{if(confirm('确定撤回这条消息？'))recallMsg(id)});
+if(x.k!=='sys'&&x.k!=='sv'){add('收藏',()=>addFavoriteFromItem('wx',x));add('引用',()=>setQuote(x));}
+if(x.m&&x.k!=='sys'&&x.k!=='sv')add('撤回',()=>{if(confirm('确定撤回这条消息？'))recallMsg(id)});
 add('多选',()=>syBatchStart($('messages'),'.chat-message,.chat-sys',ids=>{LOG=LOG.filter(v=>!ids.has(v.id));saveLog();renderLog()}));
 add('删除',()=>{if(confirm('确定删除这条消息？'))deleteMsg(id)});
 document.body.append(m);
@@ -9310,7 +9367,7 @@ if(!e.target.closest('#plusMenu')&&!e.target.closest('#plusBtn'))$('plusMenu').c
 }catch(__e){__rep(__e,1272)}
 window.__s=1277;let lp=null;
 function lpStart(e){
-const el=e.target.closest('.chat-bubble,.chat-sticker,.chat-money,.chat-img,.chat-cg,.mu-card,.tg-card,.o6-lc,.chat-sys');
+const el=e.target.closest('.chat-bubble,.chat-sticker,.chat-money,.chat-img,.chat-cg,.mu-card,.tg-card,.o6-lc,.chat-sys,.qsv-msg');
 if(!el)return;
 const row=el.closest('.chat-message')||el;
 const pt=e.touches?e.touches[0]:e;
@@ -9339,7 +9396,7 @@ try{msgBox.addEventListener('mousemove',lpMove);
 try{msgBox.addEventListener('mouseup',lpEnd);
 }catch(__e){__rep(__e,1298)}
 try{msgBox.addEventListener('contextmenu',e=>{
-const el=e.target.closest('.chat-bubble,.chat-sticker,.chat-money,.chat-img,.chat-cg,.mu-card,.tg-card,.o6-lc,.chat-sys');
+const el=e.target.closest('.chat-bubble,.chat-sticker,.chat-money,.chat-img,.chat-cg,.mu-card,.tg-card,.o6-lc,.chat-sys,.qsv-msg');
 if(!el)return;
 e.preventDefault();
 showMsgMenu((el.closest('.chat-message')||el).dataset.id,el);
@@ -15825,74 +15882,141 @@ try{setInterval(checkPendingLetters,5000);
 let SUR;try{SUR=J('l_sur',[])
 }catch(__e){__rep(__e,6493)}
 window.__s=6494;if(!Array.isArray(SUR))SUR=[];
-window.__s=6495;const saveSur=()=>S('l_sur',SUR);
+window.__s=6495;
+/* ===== 问卷小卡片（20261225）：回答以 Ins 风小卡片进聊天室，长按删除 ===== */
+function qsvName(cid){try{return cName(charById(cid))}catch(e){return '梦角'}}
+function qsvAv(cid){try{return cAvatar(charById(cid))}catch(e){return ''}}
+function qsvTime(ts){try{return fmtTime(ts)}catch(e){return ''}}
+function qsvCardEl(x){
+ const sv=(x&&x.sv)||{};const cid=sv.cid||x.cid||null;
+ const card=mel('div','qsv-msg');
+ const head=mel('div','qsv-head');
+ const av=mel('img','qsv-av');av.alt='';const src=qsvAv(cid);if(src)av.src=src;
+ const nm=mel('div');nm.append(mel('div','qsv-name',qsvName(cid)),mel('div','qsv-sub','问卷回答 · '+qsvTime(x.ts||Date.now())));
+ head.append(av,nm);card.append(head);
+ if(sv.title)card.append(mel('div','qsv-meta','「'+sv.title+'」'));
+ (sv.items||[]).forEach(it=>{
+  card.append(mel('div','qsv-q',it.q||''));
+  const ans=it.answer;
+  if(it.type==='multi'){
+   const chips=mel('div','qsv-chips');
+   (it.options||[]).forEach(o=>{const on=Array.isArray(ans)&&ans.includes(o);chips.append(mel('span','qsv-chip'+(on?' on':''),o+(on?' ✓':'')))});
+   if(!(it.options||[]).length)chips.append(mel('span','qsv-chip on',(Array.isArray(ans)?ans.join('、'):String(ans||''))+' ✓'));
+   card.append(chips);
+  }else if(it.type==='single'||it.type==='yesno'){
+   const opts=(it.options&&it.options.length)?it.options:['是','否'];
+   opts.forEach(o=>{const on=String(ans)===String(o);card.append(mel('div','qsv-opt'+(on?' on':''),o+(on?' ✓':'')))});
+  }else{
+   card.append(mel('div','qsv-a',Array.isArray(ans)?ans.join('、'):String(ans==null?'':ans)));
+  }
+ });
+ card.append(mel('div','qsv-icons','♡ ◯ ↗'));
+ return card;
+}
+function qsvPayload(target,answers){
+ return {title:target.title||'',cid:target.cid||null,items:(target.qs||[]).map((q,i)=>({q:q.q,type:q.type,options:(q.options||[]).slice(),answer:answers[i]?answers[i].answer:''}))};
+}
+const saveSur=()=>S('l_sur',SUR);
+try{(function(){
+ const fill=()=>{try{const v=JSON.parse(ls('l_survey_delay')||'null');const a=document.getElementById('qsvDelayMin'),b=document.getElementById('qsvDelayMax');if(!a||!b)return;if(document.activeElement!==a)a.value=(v&&isFinite(v.min))?v.min:4.5;if(document.activeElement!==b)b.value=(v&&isFinite(v.max))?v.max:11}catch(e){}};
+ const save=()=>{const a=document.getElementById('qsvDelayMin'),b=document.getElementById('qsvDelayMax');if(!a||!b)return;let x=parseFloat(a.value),y=parseFloat(b.value);if(!isFinite(x))x=4.5;if(!isFinite(y))y=11;x=Math.max(0,Math.min(3600,x));y=Math.max(0,Math.min(3600,y));if(x>y)[x,y]=[y,x];try{lsSet('l_survey_delay',JSON.stringify({min:x,max:y}))}catch(e){try{S('l_survey_delay',{min:x,max:y})}catch(e2){}}};
+ const bind=()=>{const a=document.getElementById('qsvDelayMin'),b=document.getElementById('qsvDelayMax');if(!a||!b||a.dataset.qsv)return;a.dataset.qsv='1';a.addEventListener('input',save);b.addEventListener('input',save);a.addEventListener('change',()=>{save();fill()});b.addEventListener('change',()=>{save();fill()});fill()};
+ bind();setInterval(()=>{bind();fill()},1500);
+})()}catch(e){}
+
 function surveyDelaySetting(){let v=J('l_survey_delay',null);let min=v&&isFinite(+v.min)?+v.min:4.5,max=v&&isFinite(+v.max)?+v.max:11;min=Math.max(0,min);max=Math.max(0,max);if(max<min)[min,max]=[max,min];return{min,max}}
 function surveyDelayMs(){const d=surveyDelaySetting();return Math.round((d.min+Math.random()*(d.max-d.min))*1000)}
 try{buildSub('surveyScreen','问卷',b=>{
- const pad=mel('div','feature-panel');
- const dc=mel('div','feature-card');dc.append(mel('b','','回复时长'),mel('div','feature-meta','梦角收到问卷后，会在这个时间范围内随机填完（秒）'));
- const dr=mel('div','row');dr.style.cssText='display:flex;align-items:center;gap:8px;margin-top:8px';
- const dcur=surveyDelaySetting();
- const dmin=mel('input');dmin.type='number';dmin.min='0';dmin.step='0.5';dmin.value=dcur.min;dmin.setAttribute('aria-label','最短回复秒数');
- const dmax=mel('input');dmax.type='number';dmax.min='0';dmax.step='0.5';dmax.value=dcur.max;dmax.setAttribute('aria-label','最长回复秒数');
- const saveDelay=()=>{let min=parseFloat(dmin.value),max=parseFloat(dmax.value);if(!isFinite(min))min=4.5;if(!isFinite(max))max=11;min=Math.max(0,min);max=Math.max(0,max);if(max<min)[min,max]=[max,min];dmin.value=min;dmax.value=max;S('l_survey_delay',{min,max});toast('问卷回复时长已保存：'+min+'～'+max+' 秒')};
- dmin.onchange=saveDelay;dmax.onchange=saveDelay;
- dr.append(dmin,mel('span','','～'),dmax,mel('span','','秒'));dc.append(dr);pad.append(dc);
- pad.append(btn('+ 新建问卷',()=>openSurveyForm(),'pri'));
- if(!SUR.length)pad.append(mel('div','empty-tip','还没有问卷，点上方「+ 新建问卷」创建'));
+ const wrap=mel('div','qsv-wrap');
+ const nb=btn('＋ 新建问卷',()=>openSurveyForm(),'qsv-new');wrap.append(nb);
+ if(!SUR.length)wrap.append(mel('div','qsv-empty','还没有问卷，点上方「＋ 新建问卷」创建'));
  SUR.slice().sort((a,z)=>(z.ts||0)-(a.ts||0)).forEach(s=>{
-  const c=mel('div','feature-card');
-  const state=s.status==='completed'?'已完成':s.status==='sent'?'等待 '+cName(charById(s.cid))+' 填写':'草稿';
-  c.append(mel('b','',s.title||'未命名问卷'),mel('span','feature-tag',state));
-  c.append(mel('div','feature-meta',(s.qs||[]).length+' 道题 · '+fmtTime(s.ts)));
-  if(s.sentAt)c.append(mel('div','feature-meta','发送：'+fmtTime(s.sentAt)+(s.completedAt?' · 完成：'+fmtTime(s.completedAt):'')));
-  const r=mel('div','feature-actions');
-  r.append(btn(s.status==='completed'?'查看结果':s.status==='sent'?'查看进度':'编辑问卷',()=>s.status==='draft'?openSurveyForm(s.id):openSurvey(s.id),'pri'));
-  if(s.status==='draft')r.append(btn('发送给梦角',()=>chooseSurveyChannel(s.id)));
-  r.append(btn('删除',()=>{if(confirm('确定删除这份问卷？')){SUR=SUR.filter(v=>v.id!==s.id);saveSur();RENDER.surveyScreen()}}));
-  c.append(r);pad.append(c);
+  const c=mel('div','qsv-card');
+  const state=s.status==='completed'?'已完成':s.status==='sent'?'等待填写':'草稿';
+  const head=mel('div','qsv-head');
+  const av=mel('img','qsv-av');av.alt='';const _src=qsvAv(s.cid);if(_src)av.src=_src;
+  const nm=mel('div');nm.append(mel('div','qsv-name',qsvName(s.cid)),mel('div','qsv-sub',state+' · '+qsvTime(s.completedAt||s.sentAt||s.ts)));
+  head.append(av,nm,mel('span','qsv-dots','···'));c.append(head);
+  c.append(mel('div','qsv-title',s.title||'未命名问卷'));
+  c.append(mel('div','qsv-meta',(s.qs||[]).length+' 道题'+(s.sentAt?' · 发送：'+qsvTime(s.sentAt):'')+(s.completedAt?' · 完成：'+qsvTime(s.completedAt):'')));
+  const r=mel('div','qsv-actions');
+  r.append(btn(s.status==='completed'?'查看结果':s.status==='sent'?'查看进度':'编辑问卷',()=>s.status==='draft'?openSurveyForm(s.id):openSurvey(s.id),'qsv-pri'));
+  if(s.status==='draft')r.append(btn('发送给梦角',()=>chooseSurveyChannel(s.id),'qsv-ghost'));
+  r.append(btn('删除',()=>{if(confirm('确定删除这份问卷？')){SUR=SUR.filter(v=>v.id!==s.id);saveSur();RENDER.surveyScreen()}},'qsv-ghost'));
+  c.append(r,mel('div','qsv-icons','♡ ◯ ↗'));wrap.append(c);
  });
- b.append(pad);
+ b.append(wrap);
 });
 }catch(__e){__rep(__e,6496)}
+let qsvEditState=null;
+function qsvEnsureEdit(){
+ let sc=document.getElementById('qsvEdit');if(sc)return sc;
+ sc=mel('section','screen app-screen');sc.id='qsvEdit';
+ const hd=mel('header','appbar'),bd=mel('div','app-body');bd.id='qsvEditBody';
+ hd.append(btn('‹ 返回',()=>setScreen('surveyScreen')),mel('strong','','问卷'),mel('span'));
+ sc.append(hd,bd);$('phone').append(sc);return sc;
+}
 function openSurveyForm(editId){
  const old=editId?SUR.find(v=>v.id===editId):null;
  if(old&&old.status!=='draft')return toast('问卷发送后不能修改，请保留原问卷记录');
- let qs=old?JSON.parse(JSON.stringify(old.qs||[])):[{q:'',type:'yesno',options:[],required:true}];
- showModal(c=>{
-  c.append(mel('h3','',old?'编辑问卷':'新建问卷'));
-  const ti=mel('input');ti.placeholder='问卷标题';ti.value=(old&&old.title)||'';c.append(ti);
-  const list=mel('div');c.append(list);
-  const draw=()=>{
-   list.innerHTML='';
-   qs.forEach((item,i)=>{
-    if(!item.type||item.type==='text')item.type='card';
-    const box=mel('div','question-editor');
-    const qi=mel('input');qi.placeholder='第 '+(i+1)+' 题';qi.value=item.q||'';qi.oninput=()=>item.q=qi.value;box.append(qi);
-    const type=mel('select');
-    [['yesno','是／否'],['single','自定义选项（单选）'],['multi','自定义选项（多选）'],['card','字卡回复']].forEach(([v,t])=>{const o=mel('option','',t);o.value=v;type.append(o)});
-    type.value=item.type;type.onchange=()=>{item.type=type.value;draw()};box.append(type);
-    if(item.type==='single'||item.type==='multi'){
-     const op=mel('textarea');op.placeholder='每行一个选项';op.value=(item.options||[]).join('\n');op.oninput=()=>item.options=op.value.split(/\n/).map(v=>v.trim()).filter(Boolean);box.append(op);
-    }
-    const req=mel('label');req.style.cssText='display:flex;align-items:center;gap:7px;font-size:12px;margin-top:6px';
-    const ck=mel('input');ck.type='checkbox';ck.checked=item.required!==false;ck.style.width='auto';ck.onchange=()=>item.required=ck.checked;req.append(ck,document.createTextNode('必填题目'));box.append(req);
-    if(qs.length>1)box.append(btn('删除此题',()=>{if(!confirm('确定删除这道题？'))return;qs.splice(i,1);draw()}));
-    list.append(box);
+ const key=editId||'new';
+ if(!qsvEditState||qsvEditState.key!==key){
+  qsvEditState={key,title:(old&&old.title)||'',qs:old?JSON.parse(JSON.stringify(old.qs||[])):[{q:'',type:'single',options:['',''],required:true}]};
+ }
+ qsvEnsureEdit();setScreen('qsvEdit');qsvDrawEdit();
+}
+function qsvDrawEdit(){
+ const bd=document.getElementById('qsvEditBody');if(!bd||!qsvEditState)return;
+ const D=qsvEditState;const top=bd.scrollTop;bd.replaceChildren();
+ const wrap=mel('div','qsv-wrap');
+ wrap.append(mel('div','qsv-eyebrow','QUESTION'),mel('div','qsv-h',D.key==='new'?'新建问卷':'编辑问卷'));
+ const card=mel('div','qsv-card');
+ const ti=mel('input','qsv-in');ti.placeholder='给问卷起个标题';ti.value=D.title;ti.oninput=()=>D.title=ti.value;card.append(ti);
+ wrap.append(card);
+ D.qs.forEach((q,qi)=>{
+  if(!q.type||q.type==='text')q.type='card';
+  if(q.type==='yesno'){q.type='single';if(!q.options||!q.options.length)q.options=['是','否']}
+  if(!Array.isArray(q.options))q.options=[];
+  const c=mel('div','qsv-card');
+  const types=mel('div','qsv-types');
+  [['single','单选'],['multi','多选'],['card','字卡回答']].forEach(([v,n])=>{
+   const b=btn(n,()=>{q.type=v;if((v==='single'||v==='multi')&&q.options.length<2)q.options=q.options.concat(['','']).slice(0,Math.max(2,q.options.length));qsvDrawEdit()},q.type===v?'on':'');
+   types.append(b);
+  });
+  c.append(types);
+  const inp=mel('input','qsv-in');inp.placeholder='想问什么？';inp.value=q.q||'';inp.oninput=()=>q.q=inp.value;c.append(inp);
+  if(q.type==='single'||q.type==='multi'){
+   q.options.forEach((o,oi)=>{
+    const row=mel('div','qsv-optrow');
+    row.append(mel('span','qsv-dot',q.type==='multi'?'☐':'○'));
+    const oi2=mel('input');oi2.placeholder='选项 '+(oi+1);oi2.value=o;oi2.oninput=()=>q.options[oi]=oi2.value;row.append(oi2);
+    if(q.options.length>2)row.append(btn('×',()=>{q.options.splice(oi,1);qsvDrawEdit()},'qsv-x'));
+    c.append(row);
    });
-  };
-  draw();c.append(btn('+ 添加题目',()=>{qs.push({q:'',type:'yesno',options:[],required:true});draw()}));
-  const r=mel('div','row');
-  r.append(btn('取消',closeModal),btn('保存问卷',()=>{
-   const valid=qs.filter(x=>String(x.q||'').trim()).map(x=>({...x,q:String(x.q).trim(),options:Array.isArray(x.options)?x.options:[]}));
-   if(!ti.value.trim()||!valid.length)return toast('请填写标题和至少一道题目');
-   for(const q of valid)if((q.type==='single'||q.type==='multi')&&q.options.length<2)return toast('自定义选项题至少需要两个选项');
-   if(old){old.title=ti.value.trim();old.qs=valid;old.updatedAt=Date.now()}
-   else SUR.unshift({id:uid(),title:ti.value.trim(),qs:valid,ts:Date.now(),status:'draft',channel:null,answers:null});
-   saveSur();closeModal();RENDER.surveyScreen();
-  },'pri'));
-  c.append(r);
+   c.append(btn('＋ 添加选项',()=>{q.options.push('');qsvDrawEdit()},'qsv-addopt'));
+  }else{
+   c.append(mel('div','qsv-note','对方会从自己的字卡库里抽一张回答，不用填选项'));
+  }
+  const foot=mel('div','qsv-foot');
+  foot.append(btn(q.required!==false?'✓ 必填':'选填',()=>{q.required=q.required===false;qsvDrawEdit()},'qsv-ghost'));
+  if(D.qs.length>1)foot.append(btn('删除此题',()=>{if(confirm('确定删除这道题？')){D.qs.splice(qi,1);qsvDrawEdit()}},'qsv-ghost'));
+  c.append(foot);wrap.append(c);
  });
+ const add=btn('＋ 添加题目',()=>{D.qs.push({q:'',type:'single',options:['',''],required:true});qsvDrawEdit()},'qsv-addopt');wrap.append(add);
+ const saveRow=mel('div','qsv-foot');
+ saveRow.append(btn('取消',()=>{qsvEditState=null;setScreen('surveyScreen')},'qsv-ghost'),
+  btn('保存问卷',()=>{
+   const title=D.title.trim();
+   const qs=D.qs.filter(q=>String(q.q||'').trim()).map(q=>({q:String(q.q).trim(),type:q.type,options:(q.options||[]).map(s=>String(s).trim()).filter(Boolean),required:q.required!==false}));
+   if(!title||!qs.length)return toast('请填写标题和至少一道题目');
+   if(qs.some(q=>(q.type==='single'||q.type==='multi')&&q.options.length<2))return toast('单选／多选题至少两个选项');
+   const old=SUR.find(v=>v.id===D.key);
+   if(old)Object.assign(old,{title,qs,updatedAt:Date.now()});
+   else SUR.unshift({id:uid(),title,qs,ts:Date.now(),status:'draft',channel:null,answers:null});
+   saveSur();qsvEditState=null;setScreen('surveyScreen');if(RENDER.surveyScreen)RENDER.surveyScreen();
+  },'qsv-pri'));
+ wrap.append(saveRow,mel('div','qsv-icons','♡ ◯ ↗'));
+ bd.append(wrap);bd.scrollTop=top;
 }
 function chooseSurveyChannel(id){
  pickChar('发给哪位梦角填写？',c=>{
@@ -15942,8 +16066,10 @@ function sendSurvey(id,channel,cid){
   });
   target.answers=answers;target.status='completed';target.completedAt=Date.now();saveSur();
   const notice=cName(charById(target.cid))+' 已完成你的问卷「'+target.title+'」';
-  if(target.channel==='moru'){try{addMoruMsg(0,'',{k:'sys',t:notice,go:'survey:'+id,charId:target.cid});if(target.cid&&(MORU_CHAR!==target.cid||activeScreen!=='moruChatScreen'||document.hidden)){unreadAdd('l_moru_unread_'+target.cid);badges();inNotice({app:'moru',ic:'🫧',name:cName(target.cid),av:cAvatar(charById(target.cid)),text:notice,go:()=>openMoruThread(target.cid)})}}catch(e){}}else if(target.channel==='imessage')addImMsg(0,notice,{go:'survey:'+id,charId:target.cid});
-  else{addMsg({m:0,k:'sys',t:notice,go:'survey:'+id},{charId:target.cid});if(target.cid&&(WX_CHAR!==target.cid||document.hidden)){unreadAdd(wxUnreadKey(target.cid));badges();}}
+  const sv=qsvPayload(target,answers);
+  if(target.channel==='moru'){try{addMoruMsg(0,notice,{k:'sv',t:notice,sv:sv,go:'survey:'+id,charId:target.cid})}catch(e){}}
+  else if(target.channel==='imessage')addImMsg(0,notice,{k:'sv',sv:sv,go:'survey:'+id,charId:target.cid});
+  else addMsg({m:0,k:'sv',t:notice,sv:sv,go:'survey:'+id},{charId:target.cid});
   if(activeScreen==='surveyScreen')RENDER.surveyScreen();
  },delay);
 }
@@ -18478,8 +18604,7 @@ const m=document.createElement('div');m.id='msgMenu';m.className='msg-menu';
 const add=(l,fn)=>{const b=document.createElement('button');b.textContent=l;b.onclick=ev=>{ev.stopPropagation();hideMenu();fn()};m.append(b)};
 if(x.k!=='s'&&x.k!=='v')add('复制',()=>{syCopy(x.t||'')});
 if(x.k==='v'&&x.vl)add('转文字',()=>vlToggleTr(el,x));
-add('收藏',()=>addFavoriteFromItem('im',x));
-add('引用',()=>setImQuote(x));
+if(x.k!=='sv'){add('收藏',()=>addFavoriteFromItem('im',x));add('引用',()=>setImQuote(x));}
 add('多选',()=>syBatchStart($('imBody'),'.im-row,.chat-sys',ids=>{IM=IM.filter(v=>!ids.has(v.id));saveIm();renderIm()}));
 add('删除',()=>{if(confirm('确定删除这条消息？'))deleteImMsg(id)});
 document.body.append(m);
@@ -18491,7 +18616,7 @@ window.__s=8766;let imLp=null;
 let imBodyEl;try{imBodyEl=$('imBody')
 }catch(__e){__rep(__e,8767)}
 try{imBodyEl.addEventListener('touchstart',e=>{
-const el=e.target.closest('.im-b,.im-sticker');
+const el=e.target.closest('.im-b,.im-sticker,.qsv-msg');
 if(!el)return;
 const row=el.closest('.im-row');
 const pt=e.touches[0];
@@ -18510,7 +18635,7 @@ try{imBodyEl.addEventListener('touchend',imLpEnd);
 try{imBodyEl.addEventListener('touchcancel',imLpEnd);
 }catch(__e){__rep(__e,8782)}
 try{imBodyEl.addEventListener('mousedown',e=>{
-const el=e.target.closest('.im-b,.im-sticker');
+const el=e.target.closest('.im-b,.im-sticker,.qsv-msg');
 if(!el)return;
 imLp={x:e.clientX,y:e.clientY,t:setTimeout(()=>{imLp=null;showImMsgMenu(el.closest('.im-row').dataset.id,el)},450)};
 });
@@ -18520,7 +18645,7 @@ try{imBodyEl.addEventListener('mousemove',e=>{if(imLp&&Math.hypot(e.clientX-imLp
 try{imBodyEl.addEventListener('mouseup',imLpEnd);
 }catch(__e){__rep(__e,8789)}
 try{imBodyEl.addEventListener('contextmenu',e=>{
-const el=e.target.closest('.im-b,.im-sticker');
+const el=e.target.closest('.im-b,.im-sticker,.qsv-msg');
 if(!el)return;
 e.preventDefault();
 showImMsgMenu(el.closest('.im-row').dataset.id,el);
@@ -18542,7 +18667,7 @@ const d=dayStr(x.ts||Date.now());
 if(d!==prevDay){prevDay=d;b.append(mel('div','im-time',d))}
 const r=mel('div','im-row'+(x.m?' mine':''));
 r.dataset.id=x.id;syRefBadge(r,x);
-if(x.k==='s'){
+if(x.k==='sv'){r.append(qsvCardEl(x))}else if(x.k==='s'){
 const st=stickerById(x.sid);
 let sb;
 if(st){sb=mel('img','im-sticker');sb.loading='lazy';sb.decoding='async';sb.src=st.src}else{sb=mel('div','im-sticker-gone','[表情包已删除]')}
@@ -18574,7 +18699,7 @@ try{RENDER.imsgScreen=renderIm;
 }catch(__e){__rep(__e,8828)}
 
 function addImMsg(m,text,extra={}){
-const item={id:uid(),m,k:extra.k||'t',t:text||'',sid:extra.sid,vl:extra.vl||null,u:extra.u||null,dur:extra.dur||0,vt:extra.vt||'',q:extra.q||null,refused:extra.refused||undefined,ts:Date.now()};if(syIsEmptyMsg(item))return null;
+const item={id:uid(),m,k:extra.k||'t',sv:extra.sv||null,go:extra.go||null,t:text||'',sid:extra.sid,vl:extra.vl||null,u:extra.u||null,dur:extra.dur||0,vt:extra.vt||'',q:extra.q||null,refused:extra.refused||undefined,ts:Date.now()};if(syIsEmptyMsg(item))return null;
 const cid=extra.charId||IM_CHAR||(firstChar()&&firstChar().id);
 const ch=charById(cid);
 if(!cid)return item;
@@ -22253,7 +22378,7 @@ b.append(gh);
 const r=mel('div','moru-row'+(x.m?' mine':''));
 r.dataset.id=x.id;syRefBadge(r,x);
 const col=mel('div','moru-col');
-if(x.k==='s'){
+if(x.k==='sv'){col.append(qsvCardEl(x))}else if(x.k==='s'){
 const st=stickerById(x.sid);
 if(st){const im=mel('img','moru-sticker');im.loading='lazy';im.decoding='async';im.src=st.src;col.append(im)}
 else col.append(mel('div','moru-sticker-gone','[表情包已删除]'));
@@ -22288,7 +22413,7 @@ try{RENDER.moruChatScreen=renderMoru}catch(__e){__rep(__e,12101)}
 function addMoruMsg(m,text,extra={}){
 const cid=extra.charId||MORU_CHAR;
 if(!cid||!charById(cid))return null;
-const item={id:uid(),m,k:extra.k||'t',t:extra.t||text||'',sid:extra.sid||null,vl:extra.vl||null,q:extra.q||null,go:extra.go||null,tid:extra.tid||null,u:extra.u||null,dur:extra.dur||0,vt:extra.vt||'',ev:extra.ev||null,song:extra.song||null,sec:extra.sec||0,songs:extra.songs||0,abn:extra.abn||null,oid:extra.oid||null,refused:extra.refused||undefined,ts:extra.ts||Date.now()};if(syIsEmptyMsg(item))return null;
+const item={id:uid(),m,k:extra.k||'t',sv:extra.sv||null,t:extra.t||text||'',sid:extra.sid||null,vl:extra.vl||null,q:extra.q||null,go:extra.go||null,tid:extra.tid||null,u:extra.u||null,dur:extra.dur||0,vt:extra.vt||'',ev:extra.ev||null,song:extra.song||null,sec:extra.sec||0,songs:extra.songs||0,abn:extra.abn||null,oid:extra.oid||null,refused:extra.refused||undefined,ts:extra.ts||Date.now()};if(syIsEmptyMsg(item))return null;
 const focus=cid===MORU_CHAR;
 const arr=focus?MORU:loadMoruLog(cid);
 if(m)item.rd=0;else rdAll(()=>arr,v=>v.m,()=>S(moruLogKey(cid),arr));
@@ -22442,9 +22567,9 @@ if(!x)return;
 if(x.k==='sys')window.__lpMenuAt=Date.now();
 const m=document.createElement('div');m.id='moruMsgMenu';m.className='msg-menu';
 const add=(l,fn)=>{const b=document.createElement('button');b.textContent=l;b.onclick=ev=>{ev.stopPropagation();hideMoruMsgMenu();fn()};m.append(b)};
-if(x.k==='t'||x.k==='sys')add('复制',()=>{syCopy(x.t||'')});
+if(x.k==='t'||x.k==='sys'||x.k==='sv')add('复制',()=>{syCopy(x.t||'')});
 if(x.k==='v'&&x.vl)add('转文字',()=>vlToggleTr(el,x));
-if(x.k!=='sys'){add('引用',()=>setMoruQuote(x));
+if(x.k!=='sys'&&x.k!=='sv'){add('引用',()=>setMoruQuote(x));
 if(x.m&&['t','s','v'].includes(x.k))add('撤回',()=>{if(confirm('确定撤回这条消息？'))recallMoruMsg(id)});}
 add('多选',()=>syBatchStart($('moruBody'),'.moru-row,.chat-sys',ids=>{MORU=MORU.filter(v=>!ids.has(v.id));saveMoru();renderMoru()}));
 add('删除',()=>{if(confirm('确定删除这条消息？'))deleteMoruMsg(id)});
@@ -22453,7 +22578,7 @@ syPlaceMsgMenu(m,el);
 }
 let moruLp=null;
 function moruLpStart(e){
-const el=e.target.closest('.moru-b,.moru-sticker,.moru-money-b,.moru-card-b,.chat-money,.mu-card,.tg-card,.o6-lc,.chat-sys');
+const el=e.target.closest('.moru-b,.moru-sticker,.moru-money-b,.moru-card-b,.chat-money,.mu-card,.tg-card,.o6-lc,.chat-sys,.qsv-msg');
 if(!el)return;
 const row=el.closest('.moru-row')||el;
 const pt=e.touches?e.touches[0]:e;
@@ -22474,7 +22599,7 @@ mb.addEventListener('mousedown',moruLpStart);
 mb.addEventListener('mousemove',moruLpMove);
 mb.addEventListener('mouseup',moruLpEnd);
 mb.addEventListener('click',e=>{const mc=e.target.closest('.chat-money');if(mc&&mc.dataset.tid&&!$('moruMsgMenu'))openTxDetail(mc.dataset.tid)});
-mb.addEventListener('contextmenu',e=>{const el=e.target.closest('.moru-b,.moru-sticker,.moru-money-b,.moru-card-b,.chat-money,.mu-card,.tg-card,.o6-lc,.chat-sys');if(!el)return;e.preventDefault();const row=el.closest('.moru-row')||el;showMoruMsgMenu(row.dataset.id,el)});
+mb.addEventListener('contextmenu',e=>{const el=e.target.closest('.moru-b,.moru-sticker,.moru-money-b,.moru-card-b,.chat-money,.mu-card,.tg-card,.o6-lc,.chat-sys,.qsv-msg');if(!el)return;e.preventDefault();const row=el.closest('.moru-row')||el;showMoruMsgMenu(row.dataset.id,el)});
 }catch(__e){__rep(__e,12120)}
 try{$('moruBack').onclick=()=>setScreen('moruContactsScreen')}catch(__e){__rep(__e,12102)}
 try{$('moruMore').onclick=e=>{e.stopPropagation();$('moruMenu').classList.toggle('hidden')}}catch(__e){__rep(__e,12103)}
@@ -24037,7 +24162,7 @@ winScroll('__winCx',b);
 try{RENDER.chuanxunChatScreen=renderCx}catch(__e){__rep(__e,12111)}
 function addCxMsg(m,text,extra={}){
 const cid=extra.charId||CX_CHAR;if(!cid||!charById(cid))return null;
-const item={id:uid(),m,k:extra.k||'t',t:extra.t||text||'',sid:extra.sid||null,src:extra.src||null,vl:extra.vl||null,u:extra.u||null,q:extra.q||null,dur:extra.dur||0,vt:extra.vt||'',refused:extra.refused||undefined,ts:extra.ts||Date.now()};if(syIsEmptyMsg(item))return null;
+const item={id:uid(),m,k:extra.k||'t',sv:extra.sv||null,t:extra.t||text||'',sid:extra.sid||null,src:extra.src||null,vl:extra.vl||null,u:extra.u||null,q:extra.q||null,dur:extra.dur||0,vt:extra.vt||'',refused:extra.refused||undefined,ts:extra.ts||Date.now()};if(syIsEmptyMsg(item))return null;
 const focus=cid===CX_CHAR,arr=focus?CX:loadCxLog(cid);
 if(m)item.rd=0;else rdAll(()=>arr,v=>v.m,()=>S(cxLogKey(cid),arr));
 arr.push(item);S(cxLogKey(cid),arr);
@@ -26572,7 +26697,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-46*/
+/*SY_MAIN_END_20261225-47*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26648,7 +26773,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-46',SY_SW_VER=205;
+var SY_VERSION='20261225-47',SY_SW_VER=206;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
