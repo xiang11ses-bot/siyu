@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-53">
+<meta name="sy-version" content="20261226-54">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26720,7 +26720,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-53*/
+/*SY_MAIN_END_20261226-54*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26796,7 +26796,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-53',SY_SW_VER=210;
+var SY_VERSION='20261226-54',SY_SW_VER=213;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -26807,11 +26807,10 @@ function activeScreenId(){try{var el=document.querySelector('.screen.active');re
 function canApply(manual){/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
    且不在设置等使用中页面时；判定后等待期间一旦碰/滚/打字也取消（doReload前复检）。 */
  if(manual)return true;
- if(userTouched)return false;
- if(Date.now()-lastTouchAt<30000)return false;
  var sid=activeScreenId();
  if(sid&&sid!=='lockScreen'&&sid!=='homeScreen'&&sid!=='desktopScreen')return false;
- return inBoot()||inReturn()}
+ if(!userTouched)return inBoot()||inReturn();
+ return Date.now()-lastTouchAt>=20000}
 function verNewer(a,b){var pa=String(a||'').match(/^(\d+)-(\d+)$/),pb=String(b||'').match(/^(\d+)-(\d+)$/);if(!pa||!pb)return String(a)!==String(b);return (+pa[1]>+pb[1])||(+pa[1]===+pb[1]&&+pa[2]>+pb[2])}
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -26892,8 +26891,8 @@ function maybeReload(v,opts){
  if(!pendingSince)pendingSince=Date.now();
  pendingVer=v;
  if(suppressed&&!manual)return;
- /* 使用中：只记待更新，不刷新、不弹提示；等下次打开/切回/手动检查再刷 */
- if(!canApply(manual))return;
+ /* 使用中：小药丸提示+闲置20秒后自动更新，不打断打字/聊天/设置 */
+ if(!canApply(manual)){if(!manual){showUpdPill();clearTimeout(updTimer);updTimer=setTimeout(function(){if(pendingVer&&!reloading)maybeReload(pendingVer,{manual:false})},21000)}return}
  if(!manual&&guard().n>=2)return; /* 30分钟内已自动刷2次还没升上去：停手，不循环 */
  try{
   var lastAuto=Number(localStorage.getItem('sy_last_auto_reload')||0);
@@ -27001,11 +27000,11 @@ function showUpdPill(){
  try{
   if(document.getElementById('syUpdPill'))return;
   var b=document.createElement('button');b.id='syUpdPill';b.type='button';
-  b.textContent='新版已下好，点这里更新';
-  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:2147483000;background:#2b2d33;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.25);cursor:pointer';
+  b.textContent='新版已下好 · 点这里更新';
+  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:2147483000;background:#2b2d33;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-size:12px;white-space:nowrap;width:max-content;max-width:92vw;box-shadow:0 6px 24px rgba(0,0,0,.25);cursor:pointer';
   b.onclick=function(){try{b.remove()}catch(e){}forceUpdate()};
   document.body.appendChild(b);
-  setTimeout(function(){try{b.remove()}catch(e){}},60000);
+  setTimeout(function(){try{b.remove()}catch(e){}},6000);
  }catch(e){}
 }
 try{['syRescue','sy-rescue','rescueCard'].forEach(function(id){var el=document.getElementById(id);if(el)el.remove()})}catch(e){}
