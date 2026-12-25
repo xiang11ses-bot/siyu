@@ -38,7 +38,21 @@ function tick(){try{
  var gate=el('syGate');var gateVisible=gate&&gate.style.display!=='none'&&gate.offsetParent!==null;
  if(gateVisible||window.__appReady){if(hint)hint.style.display='none';if(window.__appReady&&sp&&!window.__syHintLock){var lh2=el('syLoadHint'),fl2=el('syBarFill');if(lh2)lh2.textContent='✦ Loading... 100% ✦';if(fl2){fl2.style.animation='none';fl2.style.transform='scaleX(1)'}if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(Date.now()-window.__syReadyAt>10000)hideSplash()}if(sp&&gateVisible)hideSplash();setTimeout(tick,500);return;}
  var splashVisible=sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade');
- if(!splashVisible){if(hint&&hint.style.display!=='none')hint.style.display='none';setTimeout(tick,500);return;}
+ if(!splashVisible){
+  /* iOS 白屏兜底：开屏已关但主程序迟迟未就绪、登录/锁屏也没出现时，
+     不留白屏——先自动直拉新版一次，还不行显示重新载入卡。 */
+  var lock=el('lockScreen'),lockVisible=lock&&lock.style.display!=='none'&&!lock.classList.contains('hidden')&&lock.offsetParent!==null;
+  if(!window.__appReady&&!lockVisible&&Date.now()-t0>9000&&document.body){
+   var tried=0;try{tried=sessionStorage.getItem('sy_white_retry')==='1'}catch(_){}
+   if(!tried){try{sessionStorage.setItem('sy_white_retry','1')}catch(_){}location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''));return;}
+   if(!hint){hint=document.createElement('div');hint.id='syBootHint';
+    hint.style.cssText='position:fixed;left:24px;right:24px;bottom:11%;z-index:100001;background:rgba(255,255,255,.95);color:#4a4066;border-radius:18px;padding:16px 18px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;font-size:15px;line-height:1.6;box-shadow:0 14px 40px rgba(30,20,60,.35)';
+    hint.innerHTML='没能载入私屿<br><span style="font-size:12px;color:#8a81a3">检查一下网络，再点重新载入，资料不会丢。不要清除网站数据。</span><br><button type="button" id="syBootRetry" style="margin:12px 6px 0;border:0;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,#9a8ab5,#7d6ba3)">重新载入</button>';
+    document.body.appendChild(hint);
+    el('syBootRetry').onclick=function(){try{sessionStorage.removeItem('sy_white_retry');sessionStorage.removeItem('sy_boot_retry')}catch(_){}location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''))};
+   }else hint.style.display='';
+  }else if(hint&&hint.style.display!=='none')hint.style.display='none';
+  setTimeout(tick,500);return;}
  /* 读取超时自动放行：开屏停留超 20 秒且主程序未就绪，直接关开屏到登录/锁屏，不卡死 */
  if(Date.now()-t0>12000&&!window.__appReady&&(el('lockScreen')||el('syGate'))){hideSplash();setTimeout(tick,500);return;}
  /* 进度兜底：只增不减，上限 92%，不覆盖开屏脚本/完整性提示 */
@@ -5921,7 +5935,7 @@ if(!syMainComplete(src)){
 started=true;window.__lsxStarted=1;window.__lsxStartTime=Date.now();
 window.LSX=shim||real||memShim();
 try{var sc=document.createElement('script');sc.textContent=src;document.body.append(sc);{
-  if(window.__appReady){window.__syHintLock=0;try{sessionStorage.removeItem('sy_boot_retry')}catch(_){}}
+  if(window.__appReady){window.__syHintLock=0;try{sessionStorage.removeItem('sy_boot_retry');sessionStorage.removeItem('sy_white_retry')}catch(_){}}
   else setTimeout(function(){if(!window.__appReady)syBootRecover(window.__bootErr||'启动未完成')},3000);
  }}catch(e){syBootRecover(String(e&&e.message||e))}
 var l=document.getElementById('lockScreen');if(l&&window.__appReady)l.classList.remove('booting');
