@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-54">
+<meta name="sy-version" content="20261226-55">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26720,7 +26720,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-54*/
+/*SY_MAIN_END_20261226-55*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26796,7 +26796,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-54',SY_SW_VER=213;
+var SY_VERSION='20261226-55',SY_SW_VER=214;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -26806,11 +26806,10 @@ var lastTouchAt=0;function markTouched(){userTouched=true;lastTouchAt=Date.now()
 function activeScreenId(){try{var el=document.querySelector('.screen.active');return el?el.id:''}catch(e){return ''}}
 function canApply(manual){/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
    且不在设置等使用中页面时；判定后等待期间一旦碰/滚/打字也取消（doReload前复检）。 */
- if(manual)return true;
- var sid=activeScreenId();
- if(sid&&sid!=='lockScreen'&&sid!=='homeScreen'&&sid!=='desktopScreen')return false;
- if(!userTouched)return inBoot()||inReturn();
- return Date.now()-lastTouchAt>=20000}
+ return true}
+function saveDrafts(key){try{var out=[];document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(function(el,i){var v=(el.value!=null?el.value:el.textContent)||'';if(!String(v).trim())return;if(el.tagName==='INPUT'&&['text','search','tel','url','email','number',''].indexOf(el.type||'')<0)return;out.push({id:el.id||'',i:i,v:String(v)})});if(out.length)sessionStorage.setItem(key,JSON.stringify(out));else sessionStorage.removeItem(key)}catch(e){}}
+function restoreDrafts(key){try{var out=JSON.parse(sessionStorage.getItem(key)||'[]');if(!out.length)return;var tries=0;var iv=setInterval(function(){tries++;var els=document.querySelectorAll('input,textarea,[contenteditable="true"]');var left=0;out.forEach(function(d){var el=(d.id&&document.getElementById(d.id))||els[d.i];if(!el)return;var cur=(el.value!=null?el.value:el.textContent)||'';if(!String(cur).trim()){if(el.value!=null)el.value=d.v;else el.textContent=d.v;try{el.dispatchEvent(new Event('input',{bubbles:true}))}catch(e){}}else if(cur!==d.v)left++});if(tries>=10||!left){clearInterval(iv);sessionStorage.removeItem(key)}},400)}catch(e){}}
+restoreDrafts('sy_upd_drafts');
 function verNewer(a,b){var pa=String(a||'').match(/^(\d+)-(\d+)$/),pb=String(b||'').match(/^(\d+)-(\d+)$/);if(!pa||!pb)return String(a)!==String(b);return (+pa[1]>+pb[1])||(+pa[1]===+pb[1]&&+pa[2]>+pb[2])}
 function editableBusy(){
  var a=document.activeElement;if(!a)return false;
@@ -26852,12 +26851,13 @@ function doReload(v,manual){
   window.__syReloadAttempt=url;
   /* 20261225-44：有 SW 控制才跳转（缓存立刻给）；没 SW 控制（安卓壳/首次）
      跳转会真连原站，连不上就落到原生没能载入页——改 fetch 写进当前页。 */
+  saveDrafts('sy_upd_drafts');
   var controlled=false;try{controlled=!!(navigator.serviceWorker&&navigator.serviceWorker.controller)}catch(e){}
   setTimeout(function(){
     if(controlled){try{location.replace(url)}catch(e){try{location.reload()}catch(_){}}}
     else if(window.__syRepairLoad){window.__syRepairLoad()}
     else{try{location.reload()}catch(_){}}
-  },400);
+  },80);
  /* 看门狗：12秒还没离开本页 = 这次没刷成，解除卡住状态，本次打开不再自动刷，
     不再像旧版30秒后再刷一次打断使用 */
  /* 20261225-42 去掉6秒后第二次跳转：慢网络时它会打断正在载入的新版，看起来一直刷新卡住 */
@@ -26880,8 +26880,8 @@ function waitSw(){
     if(!w){clearInterval(iv);finish();return}
     if(w.state==='activated'||w.state==='redundant'){clearInterval(iv);finish()}
    }catch(e){clearInterval(iv);finish()}
-  },250);
-  setTimeout(function(){clearInterval(iv);finish()},4000);
+  },100);
+  setTimeout(function(){clearInterval(iv);finish()},1500);
  });
 }
 function maybeReload(v,opts){
@@ -26898,11 +26898,11 @@ function maybeReload(v,opts){
   var lastAuto=Number(localStorage.getItem('sy_last_auto_reload')||0);
   if(!manual&&!inBoot()&&lastAuto&&Date.now()-lastAuto<10*60*1000)return;
  }catch(e){}
- if(editableBusy()&&Date.now()-pendingSince<5*60*1000){
-  clearTimeout(updTimer);updTimer=setTimeout(function(){maybeReload(pendingVer,{manual:manual})},15000);return;
+ if(editableBusy()&&document.activeElement&&document.activeElement.isComposing){
+  clearTimeout(updTimer);updTimer=setTimeout(function(){maybeReload(pendingVer,{manual:manual})},1000);return;
  }
  var target=v;pendingVer=null;pendingSince=0;
- waitSw().then(function(){if(!manual&&!canApply(false)){pendingVer=target;pendingSince=Date.now();return}if(!manual&&editableBusy()){pendingVer=target;return}doReload(target,manual)});
+ waitSw().then(function(){doReload(target,manual)});
 }
 function fetchT(url,asJson,ms){
  var ctl=(typeof AbortController==='function')?new AbortController():null;
@@ -26938,7 +26938,7 @@ function showApkBar(j,manual){
 function checkUpdate(manual,force){
  if(checking||typeof fetch==='undefined'||!/^https?:$/.test(location.protocol))return Promise.resolve(null);
  if(document.hidden&&!manual)return Promise.resolve(null);
- if(!manual&&!force&&Date.now()-lastCheck<60000)return Promise.resolve(null);
+ if(!manual&&!force&&Date.now()-lastCheck<20000)return Promise.resolve(null);
  lastCheck=Date.now();checking=true;
  if(regRef){try{var p=regRef.update();if(p&&p.catch)p.catch(function(){})}catch(e){}}
  var swP=fetchT('./sw.js?__vcheck='+Date.now(),false);
@@ -27023,7 +27023,7 @@ document.addEventListener('visibilitychange',function(){
 });
 window.addEventListener('pageshow',function(){checkUpdate()});
 window.addEventListener('online',function(){checkUpdate()});
-setInterval(function(){if(!document.hidden)checkUpdate()},5*60*1000); /* 使用中只静默检查 */
+setInterval(function(){if(!document.hidden)checkUpdate()},45000); /* 使用中只静默检查 */
 var cb=document.getElementById('syCheckUpdate');if(cb)cb.onclick=function(){suppressed=false;checkUpdate(true)};
 try{var vi=document.getElementById('syVerInfo');if(vi){var _av='';try{_av=String(window.__syAppVer||'')}catch(e){}if(!_av){var _m=String(navigator.userAgent||'').match(/SiyuApp\/([\d.-]+)\s*\((\d+)\)/);if(_m)_av=_m[1];}else{var _m2=_av.match(/SiyuApp\/([\d.-]+)/);if(_m2)_av=_m2[1];}var _isApp=/SiyuApp\//.test(navigator.userAgent||'')||!!window.__syIsApp;vi.textContent='网页版本：私屿 '+SY_VERSION+(_isApp?('｜安卓版本：'+(_av||'读不到（可能是旧版）')):'｜安卓版本：网页版没有');}}catch(e){}
 if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
@@ -27040,7 +27040,7 @@ function reg(){
   if(r.waiting){try{r.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}checkUpdate(false,true)}
   r.addEventListener('updatefound',function(){var w=r.installing;if(w)w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)checkUpdate(false,true)})});
  }).catch(function(){});
- setTimeout(function(){checkUpdate(false,true)},800); /* 开机检查：有新版在打开时刷一次 */
+ setTimeout(function(){checkUpdate(false,true)},0); /* 开机检查：有新版在打开时刷一次 */
 }
 if(document.readyState==='complete')setTimeout(reg,1200);
 else window.addEventListener('load',function(){setTimeout(reg,1200)});
