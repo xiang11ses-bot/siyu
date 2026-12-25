@@ -1,6 +1,6 @@
 /* Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v173';
+const VERSION='v174';
 const CACHE='pocket-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='pocket-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
@@ -104,9 +104,13 @@ if(anyCached&&!recovering&&(await validShell(anyCached))){event.waitUntil(update
  * 关键兜底（iOS）：抓到完整新版就直接返回给页面，写缓存失败
  * （配额等）绝不再退回旧版——旧版就是这样卡死的。 */
 try{
-let res=await fetch('./index.html?syfresh='+Date.now(),{cache:'no-store'});
+const fetchT=(u,ms)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(u,{cache:'no-store',signal:c.signal}).finally(()=>clearTimeout(t))};
+let res=null;
+try{res=await fetchT('./index.html?syfresh='+Date.now(),15000)}catch(_){}
 if(!res||!res.ok||!(await validShell(res))){
- try{res=await fetch('./index.html?syfresh='+Date.now()+'r',{cache:'reload'})}catch(_){}
+ /* 有完整旧缓存就先用旧的进站，不为等新版空白十几秒；后台再更新 */
+ if(anyCached&&(await validShell(anyCached))){event.waitUntil(updateShell());return anyCached}
+ try{res=await fetchT('./index.html?syfresh='+Date.now()+'r',20000)}catch(_){}
 }
 if(res&&res.ok&&(await validShell(res))){
  event.waitUntil(cacheShell(res.clone()));
