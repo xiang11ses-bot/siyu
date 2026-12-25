@@ -1,6 +1,6 @@
 /* Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v171';
+const VERSION='v172';
 const CACHE='pocket-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='pocket-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
@@ -12,7 +12,7 @@ const NO_CACHE=/^\/(api|v1|ai|chat|completions?)(\/|$)/i;
 /* 完整性校验：截断的 index.html 绝不写进缓存（旧缓存继续可用），避免开屏读到半个文件 */
 function shellComplete(t){return typeof t==='string'&&t.length>500000&&t.includes('id="mainApp"')&&t.includes('window.__appReady=1')&&/SY_MAIN_END_\d{8}/.test(t) /* 带日期的尾部标记只在 mainApp 末尾，启动脚本里的字面量骗不过 */&&/<\/html>\s*$/.test(t)}
 async function validShell(res){try{return shellComplete(await res.clone().text())}catch(_){return false}}
-const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>离线</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:40vh 24px 0;color:#555">当前离线，且尚未缓存 APP。<br>请联网打开一次后再离线使用。</body>';
+const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:36vh 24px 0;color:#4a4066;background:#f6f7f9">没能载入私屿<br><span style="font-size:13px;color:#8a81a3">检查一下网络，再点重新载入，资料不会丢。</span><br><button onclick="location.replace(location.pathname+\'?syfresh=\'+Date.now())" style="margin-top:18px;border:0;border-radius:999px;padding:11px 26px;font-size:15px;color:#fff;background:linear-gradient(135deg,#9a8ab5,#7d6ba3)">重新载入</button></body>';
 
 /* ---------- 安装：轻量安装，绝不因大文件外壳卡死更新 ----------
  * 20261225-11（潘寒 iPhone12 网页版卡在 20261225-1）：旧版安装时要先把
@@ -112,11 +112,12 @@ if(res&&res.ok&&(await validShell(res))){
  event.waitUntil(cacheShell(res.clone()));
  return res;
 }
-if(anyCached)return anyCached;
-if(res&&res.ok)return res;
+/* 截断/不完整的外壳绝不返回给页面（会白屏且重新载入还是同一份坏缓存）：
+ * 只退回完整旧缓存，没有就给带重新载入按钮的失败页，不白屏。 */
+if(anyCached&&(await validShell(anyCached)))return anyCached;
 throw new Error('shell fetch failed');
 }catch(_){
-if(anyCached)return anyCached;
+if(anyCached&&(await validShell(anyCached)))return anyCached;
 return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;charset=utf-8'}});
 }
 }
