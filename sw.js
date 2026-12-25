@@ -33,6 +33,7 @@ if(!res||!res.ok)throw new Error('bad');
 const text=await res.text();
 if(!shellComplete(text))throw new Error('incomplete');
 if(minVer&&shellVer(text)<minVer)throw new Error('stale');
+if(minVer&&i>0&&shellVer(text)<=minVer)throw new Error('mirror not newer');
 return text;
 }finally{clearTimeout(t)}
 })()});
