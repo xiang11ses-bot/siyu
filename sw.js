@@ -6,7 +6,7 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v184';
+const VERSION='v185';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -63,7 +63,7 @@ async function cachedMetaVer(cache){
  }catch(_){}
  return 0;
 }
-async function anyCachedShell(){
+async function anyCachedShell(){if(!self.caches)return null;
  const own=await race(caches.open(CACHE).then(c=>c.match('./index.html')),2500,null);
  if(own)return{res:own,own:true};
  const any=await race(caches.match('./index.html'),2500,null)||await race(caches.match('./'),2500,null);
@@ -119,6 +119,7 @@ if(d.type==='GET_VERSION'&&event.source)event.source.postMessage({type:'SW_VERSI
 });
 
 self.addEventListener('fetch',event=>{
+if(!self.caches||typeof fetch!=='function')return; /* 老平板浏览器缺 API 就不拦截，页面直连网络，不白屏 */
 const req=event.request;
 if(req.method!=='GET')return;
 if(req.headers.has('range'))return;

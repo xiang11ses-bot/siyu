@@ -3,9 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261225-25">
+<meta name="sy-version" content="20261225-26">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
+<style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
+   平板两侧也不再是白边；主程序/登录门就绪后自动撤掉。 */
+html{background:linear-gradient(165deg,#f7f3ee 0%,#efe9f2 45%,#e3dcea 100%)}
+body{background:linear-gradient(165deg,#f7f3ee 0%,#efe9f2 45%,#e3dcea 100%)}
+body::before{content:"私屿载入中…";position:fixed;left:0;right:0;top:46%;z-index:0;text-align:center;color:#8a81a3;font-size:15px;letter-spacing:.18em;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;pointer-events:none}
+html.sy-ready body::before{display:none}</style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.json">
@@ -44,13 +50,13 @@ function hideSplash(){var x=el('sySplash');if(x){x.classList.add('sy-fade');x.st
 function tick(){try{
  var sp=el('sySplash'),hint=el('syBootHint');
  var gate=el('syGate');var gateVisible=vis(gate)&&!gate.classList.contains('sy-gate-hide');
- if(gateVisible||window.__appReady){if(hint)hint.style.display='none';if(window.__appReady&&sp&&!window.__syHintLock){var lh2=el('syLoadHint'),fl2=el('syBarFill');if(lh2)lh2.textContent='✦ Loading... 100% ✦';if(fl2){fl2.style.animation='none';fl2.style.transform='scaleX(1)'}if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(Date.now()-window.__syReadyAt>10000)hideSplash()}if(sp&&gateVisible)hideSplash();setTimeout(tick,500);return;}
+ if(gateVisible||window.__appReady){try{document.documentElement.classList.add('sy-ready')}catch(_){}if(hint)hint.style.display='none';if(window.__appReady&&sp&&!window.__syHintLock){var lh2=el('syLoadHint'),fl2=el('syBarFill');if(lh2)lh2.textContent='✦ Loading... 100% ✦';if(fl2){fl2.style.animation='none';fl2.style.transform='scaleX(1)'}if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(Date.now()-window.__syReadyAt>10000)hideSplash()}if(sp&&gateVisible)hideSplash();setTimeout(tick,500);return;}
  var splashVisible=sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade');
  if(!splashVisible){
   /* iOS 白屏兜底：开屏已关但主程序迟迟未就绪、登录/锁屏也没出现时，
      不留白屏——先自动直拉新版一次，还不行显示重新载入卡。 */
   var lock=el('lockScreen'),lockVisible=vis(lock)&&!lock.classList.contains('hidden');
-  if(!window.__appReady&&!lockVisible&&Date.now()-t0>9000&&document.body){
+  if(!window.__appReady&&Date.now()-t0>(lockVisible?25000:9000)&&document.body){
    var tried=0,repaired=0;try{tried=sessionStorage.getItem('sy_white_retry')==='1';repaired=sessionStorage.getItem('sy_white_repair')==='1'}catch(_){}
    if(!tried){try{sessionStorage.setItem('sy_white_retry','1')}catch(_){}location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''));return;}
    /* 直拉新版还是白屏 = 旧 SW/外壳缓存坏了，自动修复载入一次（只清外壳缓存） */
@@ -5916,6 +5922,8 @@ function syBootRecover(reason){
   setTimeout(function(){try{location.replace(url)}catch(_){try{location.reload()}catch(__){}}},900+n*700);
   return true;
  }
+ var rp=0;try{rp=sessionStorage.getItem('sy_white_repair')==='1'}catch(_){}
+ if(!rp&&window.__syRepairLoad){try{sessionStorage.setItem('sy_white_repair','1')}catch(_){}syHint('正在修复载入，只清程序缓存，资料不会丢…');setTimeout(function(){window.__syRepairLoad()},800);return false}
  syHint('文件没读完整，点这里重新读取');
  try{var sp=document.getElementById('sySplash');if(sp){sp.style.display='';sp.classList.remove('sy-fade');
   sp.onclick=function(){try{sessionStorage.removeItem('sy_boot_retry')}catch(_){}location.replace(location.pathname+'?syfresh='+Date.now()+(location.hash||''))}}}catch(_){}
@@ -26556,7 +26564,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261225-25*/
+/*SY_MAIN_END_20261225-26*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26632,7 +26640,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261225-25',SY_SW_VER=184;
+var SY_VERSION='20261225-26',SY_SW_VER=185;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
