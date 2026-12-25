@@ -1,6 +1,6 @@
 /* Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v179';
+const VERSION='v180';
 const CACHE='pocket-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='pocket-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
@@ -13,6 +13,36 @@ const NO_CACHE=/^\/(api|v1|ai|chat|completions?)(\/|$)/i;
 function shellComplete(t){return typeof t==='string'&&t.length>500000&&t.includes('id="mainApp"')&&t.includes('window.__appReady=1')&&/SY_MAIN_END_\d{8}/.test(t) /* 带日期的尾部标记只在 mainApp 末尾，启动脚本里的字面量骗不过 */&&/<\/html>\s*$/.test(t)}
 async function validShell(res){try{return shellComplete(await res.clone().text())}catch(_){return false}}
 const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:36vh 24px 0;color:#4a4066;background:#f6f7f9">没能载入私屿<br><span style="font-size:13px;color:#8a81a3">检查一下网络，再点重新载入，资料不会丢。</span><br><button onclick="location.replace(location.pathname+\'?syfresh=\'+Date.now())" style="margin-top:18px;border:0;border-radius:999px;padding:11px 26px;font-size:15px;color:#fff;background:linear-gradient(135deg,#9a8ab5,#7d6ba3)">重新载入</button></body>';
+
+
+/* 多源拉外壳（20261225-21，潘寒 iPhone WiFi 路由到 github.io 不通、流量才快）：
+ * 同源 + jsDelivr + raw + gh-proxy 并行竞速，谁先返回完整外壳用谁，其余中止；
+ * 镜像若是旧缓存（版本比本机缓存还旧）不用，绝不降级。 */
+function shellVer(t){const m=/SY_VERSION='(\d{8})-(\d+)'/.exec(t||'');return m?parseInt(m[1],10)*1000+parseInt(m[2],10):0}
+async function fetchShellMulti(minVer,ms){
+const srcs=['./index.html?syfresh='+Date.now(),
+'https://cdn.jsdelivr.net/gh/xiang11ses-bot/siyu@main/index.html',
+'https://raw.githubusercontent.com/xiang11ses-bot/siyu/main/index.html',
+'https://gh-proxy.com/https://raw.githubusercontent.com/xiang11ses-bot/siyu/main/index.html'];
+const ctrls=srcs.map(()=>new AbortController());
+const jobs=srcs.map((u,i)=>{(async()=>{
+const t=setTimeout(()=>ctrls[i].abort(),ms);
+try{
+const res=await fetch(u,{cache:'no-store',signal:ctrls[i].signal});
+if(!res||!res.ok)throw new Error('bad');
+const text=await res.text();
+if(!shellComplete(text))throw new Error('incomplete');
+if(minVer&&shellVer(text)<minVer)throw new Error('stale');
+return text;
+}finally{clearTimeout(t)}
+})()});
+try{
+const text=await Promise.any(jobs);
+ctrls.forEach(c=>{try{c.abort()}catch(_){}});
+return new Response(text,{status:200,headers:{'Content-Type':'text/html;charset=utf-8'}});
+}catch(_){return null}
+}
+async function cachedVer(res){try{return res?shellVer(await res.clone().text()):0}catch(_){return 0}}
 
 /* ---------- 安装：轻量安装，绝不因大文件外壳卡死更新 ----------
  * 20261225-11（潘寒 iPhone12 网页版卡在 20261225-1）：旧版安装时要先把
@@ -101,12 +131,9 @@ const recovering=new URL(event.request.url).searchParams.has('syboot')||new URL(
    照样把本版旧缓存喂回页面，iOS 网页版点多少次更新都升不上去（潘寒卡 -12）。
    拉不到完整新版才退回缓存进站，不白屏。 */
 if(recovering){
-try{
-const c=new AbortController();const t=setTimeout(()=>c.abort(),20000);
-const res=await fetch('./index.html?syfresh='+Date.now(),{cache:'no-store',signal:c.signal}).finally(()=>clearTimeout(t));
-if(res&&res.ok&&(await validShell(res))){event.waitUntil(cacheShell(res.clone()));return res}
-}catch(_){}
 const fb=own||(await caches.match('./index.html'))||(await caches.match('./'));
+const res=await fetchShellMulti(await cachedVer(fb),fb?9000:20000);
+if(res){event.waitUntil(cacheShell(res.clone()));return res}
 if(fb&&(await validShell(fb)))return fb;
 return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;charset=utf-8'}});
 }
@@ -117,15 +144,9 @@ if(anyCached&&(await validShell(anyCached))){event.waitUntil(updateShell());retu
  * 关键兜底（iOS）：抓到完整新版就直接返回给页面，写缓存失败
  * （配额等）绝不再退回旧版——旧版就是这样卡死的。 */
 try{
-const fetchT=(u,ms)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(u,{cache:'no-store',signal:c.signal}).finally(()=>clearTimeout(t))};
-let res=null;
-try{res=await fetchT('./index.html?syfresh='+Date.now(),15000)}catch(_){}
-if(!res||!res.ok||!(await validShell(res))){
- /* 有完整旧缓存就先用旧的进站，不为等新版空白十几秒；后台再更新 */
- if(anyCached&&(await validShell(anyCached))){event.waitUntil(updateShell());return anyCached}
- try{res=await fetchT('./index.html?syfresh='+Date.now()+'r',20000)}catch(_){}
-}
-if(res&&res.ok&&(await validShell(res))){
+let res=await fetchShellMulti(await cachedVer(anyCached),anyCached?9000:20000);
+if(!res&&anyCached&&(await validShell(anyCached))){event.waitUntil(updateShell());return anyCached}
+if(res){
  event.waitUntil(cacheShell(res.clone()));
  return res;
 }
@@ -142,9 +163,9 @@ return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;
 /* 后台更新外壳；内容真的变了才通知页面「新版本已下载」 */
 async function updateShell(){
 try{
-const res=await fetch('./index.html?__shell='+Date.now(),{cache:'no-store'}); /* 带时间戳绕 CDN 缓存，不然后台永远拉到旧外壳 */
-if(!res.ok||!(res.headers.get('content-type')||'').includes('text/html'))return;   // 防止把断网认证页等写进缓存
-if(!(await validShell(res)))return;   // 截断文件不进缓存，旧版继续可用
+const cache0=await caches.open(CACHE).catch(()=>null);
+const res=await fetchShellMulti(await cachedVer(cache0?await cache0.match('./index.html'):null),20000);
+if(!res)return;   // 多源都拉不到完整外壳：保持现有缓存，不写坏文件
 const cache=await caches.open(CACHE);
 const oldRes=await cache.match('./index.html');
 const [nb,ob]=await Promise.all([res.clone().arrayBuffer(),oldRes?oldRes.arrayBuffer():Promise.resolve(null)]);
