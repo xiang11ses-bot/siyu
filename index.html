@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-93">
+<meta name="sy-version" content="20261226-94">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26966,7 +26966,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-93*/
+/*SY_MAIN_END_20261226-94*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27042,7 +27042,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-93',SY_SW_VER=252;
+var SY_VERSION='20261226-94',SY_SW_VER=253;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -32570,11 +32570,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
-<!--SY_MAIN_END_20261226-93-->
-<!--SY_MAIN_END_20261226-93-->
-<!--SY_MAIN_END_20261226-93-->
-<!--SY_MAIN_END_20261226-93-->
-<!--SY_MAIN_END_20261226-93-->
+<!--SY_MAIN_END_20261226-94-->
+<!--SY_MAIN_END_20261226-94-->
+<!--SY_MAIN_END_20261226-94-->
+<!--SY_MAIN_END_20261226-94-->
+<!--SY_MAIN_END_20261226-94-->
 <!--NA-BEGIN-->
 
 <style id="naIconFix">
@@ -39394,7 +39394,7 @@ na_boot();
 
 </script>
 <!--NA-END-->
-<!--SY_MAIN_END_20261226-93-->
+<!--SY_MAIN_END_20261226-94-->
 <style id="naScaleFix">
 /* 真小红书/抖音比例：整体缩小，不像老人机 */
 .na-root .xhs-top{padding:10px 13px 7px;gap:10px}
@@ -40278,5 +40278,192 @@ window.na_renderFaces=function(){
 if(typeof na_renderEmo==='function'){try{na_renderEmo()}catch(e){}}
 })();
 </script>
+<script id="naFix94">
+(function(){
+/* 商城 APP 更新真生效：每 APP 有版本/更新日志，更新列表置顶+红点，点更新真进度，自动更新开关真生效 */
+var LATEST={chat:'1.1',douyin:'1.1',na_xhs:'1.1',loc:'1.1',wx:'1.1',check:'1.1',emo:'1.1',cook:'1.1',mix:'1.1',album:'1.1',food:'1.1',settings:'1.1',tarot:'1.1',cinema:'1.1',netease:'1.1',calendar:'1.1',insync:'1.1',letter:'1.1',wechat:'1.1',ig:'1.1',desktop:'1.1',storeapp:'1.1'};
+var LOGS={douyin:'私信全部按键修好，他发白底黑字字卡配 BGM，点头像进他主页',na_xhs:'页面比例缩小到真版式，私信蓝气泡，点赞收藏评论分享都修好',loc:'他在城市里随机走动，偶尔来你身边，钉子不瞬移',wx:'真天气，他那边的天气跟着他现在的位置走',check:'查照片查地点可以选，话术和照片池自己填',emo:'九条情绪线，他的头像可以更换',cook:'切菜搅拌手势更宽容，他做给你吃',mix:'颜料可以连加很多坨，一次加 x1/x2/x3/x5',album:'聊天截图按日期收好，他截的也存进来',food:'微信支付结算，他帮你点、一起拼单',storeapp:'每个 APP 有自己的版本，更新在商城里点，自动更新可选',chat:'回复延迟概率可设置，表情包接你的贴图库',wechat:'输入栏有字时表情加号消失，发送在旁边',ig:'私信和限动回复，资料保留'};
+function st(){if(!window.na_state)na_state={chars:{}};if(!na_state.appVers)na_state.appVers={};return na_state}
+window.na_appLatest=function(a){return LATEST[a.id]||'1.1'};
+window.na_appVer=function(a){return st().appVers[a.id]||'1.0'};
+window.na_appHasUpdate=function(a){return !!a.na_installed&&na_appVer(a)!==na_appLatest(a)};
+window.na_updateCount=function(){return na_STORE_APPS.filter(na_appHasUpdate).length};
+var updating={};
+window.na_appUpdate=function(i){
+ var a=na_STORE_APPS[i];if(!a||!na_appHasUpdate(a)||updating[a.id])return;
+ updating[a.id]=true;var p=0;
+ var iv=setInterval(function(){
+  p=Math.min(100,p+Math.ceil(Math.random()*16)+8);
+  document.querySelectorAll('[data-na-upd="'+a.id+'"]').forEach(function(b){b.textContent='更新中 '+p+'%';b.disabled=true});
+  if(p>=100){clearInterval(iv);delete updating[a.id];
+   st().appVers[a.id]=na_appLatest(a);if(typeof na_save==='function')na_save();
+   if(typeof na_renderStore==='function')na_renderStore();
+   if(window.NA_HOST&&NA_HOST.storeBadge)NA_HOST.storeBadge(na_updateCount());
+   na_toast('storeToast',a.na_name+' 已更新到 '+na_appLatest(a)+'，资料都在');}
+ },110);
+};
+window.na_updateAll=function(){na_STORE_APPS.forEach(function(a,i){if(na_appHasUpdate(a))na_appUpdate(i)})};
+window.na_runAutoUpdate=window.na_updateAll;
+window.na_autoUpdateToggle=function(on){
+ st().autoUpdate=!!on;if(typeof na_save==='function')na_save();
+ if(on){na_toast('storeToast','自动更新已打开');na_updateAll()}
+ else na_toast('storeToast','自动更新已关闭，有新版在商城里点更新');
+ if(typeof na_renderStore==='function')na_renderStore();
+};
+function updSection(){
+ var ups=na_STORE_APPS.map(function(a,i){return{a:a,i:i}}).filter(function(x){return na_appHasUpdate(x.a)});
+ var sec=document.createElement('div');sec.id='naUpdSec';
+ sec.style.cssText='margin:4px 0 18px;padding:16px;background:#fff;border:1px solid #eee;border-radius:20px';
+ sec.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:16px">可用更新'+(ups.length?'（'+ups.length+'）':'')+'</b>'
+ +(ups.length>1?'<button onclick="na_updateAll()" style="background:#f0f0f5;color:#007aff;font-weight:700;border-radius:999px;padding:7px 16px;font-size:13px;border:0">全部更新</button>':'')
+ +'<label style="font-size:12px;color:#888;display:flex;gap:6px;align-items:center"><input type="checkbox" '+(st().autoUpdate?'checked':'')+' onchange="na_autoUpdateToggle(this.checked)">自动更新</label></div>'
+ +(ups.length?ups.map(function(x){return '<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f4f4f4">'
+   +'<span style="width:44px;height:44px;flex:0 0 auto;position:relative">'+na_appIcon(x.a.id)+'<span style="position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:#ff2442"></span></span>'
+   +'<div style="flex:1;min-width:0"><b style="font-size:14px">'+x.a.na_name+'</b>'
+   +'<div style="color:#999;font-size:12px;line-height:1.6">版本 '+na_appVer(x.a)+' → '+na_appLatest(x.a)+' · '+na_esc(LOGS[x.a.id]||'修复与新功能，资料保留')+'</div></div>'
+   +'<button data-na-upd="'+x.a.id+'" onclick="na_appUpdate('+x.i+')" style="background:#f0f0f5;color:#007aff;font-weight:700;border-radius:999px;padding:7px 16px;font-size:13px;border:0;flex:0 0 auto">更新</button></div>'}).join('')
+  :'<p style="color:#999;font-size:13px;margin:10px 0 0">全部 APP 都是最新版</p>');
+ return sec;
+}
+var prevRender=window.na_renderStore;
+if(prevRender)window.na_renderStore=function(){
+ prevRender();
+ try{
+  var sc=document.getElementById('storeScroll'),body=document.getElementById('storeBody');
+  if(sc)[].slice.call(sc.children).forEach(function(el){if(el!==body&&/可用更新/.test(el.textContent||''))el.remove()});
+  if(body){var old=document.getElementById('naUpdSec');if(old)old.remove();body.insertBefore(updSection(),body.firstChild)}
+  /* 每行显示版本，有新版加红点和更新按钮 */
+  document.querySelectorAll('#storeBody .store-row').forEach(function(row,i){
+   var a=na_STORE_APPS[i];if(!a)return;
+   var grow=row.querySelector('.grow');
+   if(grow&&!row.querySelector('.na-ver-line')){
+    var v=document.createElement('span');v.className='na-ver-line';
+    v.style.cssText='display:block;font-size:11.5px;margin-top:2px;color:'+(na_appHasUpdate(a)?'#ff2442':'#bbb');
+    v.textContent=na_appHasUpdate(a)?('版本 '+na_appVer(a)+' · 有新版 '+na_appLatest(a)+' ●'):('版本 '+(a.na_installed?na_appVer(a):na_appLatest(a))+(a.na_installed?' · 最新':''));
+    grow.appendChild(v);
+   }
+   if(na_appHasUpdate(a)&&!row.querySelector('[data-na-upd]')){
+    var b=document.createElement('button');b.setAttribute('data-na-upd',a.id);
+    b.textContent='更新';
+    b.style.cssText='background:#f0f0f5;color:#007aff;font-weight:700;border-radius:999px;padding:7px 16px;font-size:13px;border:0;flex:0 0 auto;margin-left:8px';
+    b.onclick=function(e){e.stopPropagation();na_appUpdate(i)};
+    row.appendChild(b);
+   }
+  });
+  if(window.NA_HOST&&NA_HOST.storeBadge)NA_HOST.storeBadge(na_updateCount());
+ }catch(e){}
+};
+var prevDetail=window.na_renderStoreDetail;
+if(prevDetail)window.na_renderStoreDetail=function(i){
+ prevDetail(i);
+ try{
+  var a=na_STORE_APPS[i],box=document.querySelector('#storeDetail .mkt-pbody');if(!a||!box)return;
+  var sec=document.createElement('div');sec.className='sd-sec';
+  sec.innerHTML='<h4>版本</h4><p>当前版本 '+(a.na_installed?na_appVer(a):'未安装')+' · 最新版本 '+na_appLatest(a)+'</p>'
+   +'<p style="color:#999">'+na_appLatest(a)+' 更新：'+na_esc(LOGS[a.id]||'修复与新功能，资料保留')+'</p>'
+   +(na_appHasUpdate(a)?'<button data-na-upd="'+a.id+'" onclick="na_appUpdate('+i+')" style="background:#f0f0f5;color:#007aff;font-weight:700;border-radius:999px;padding:8px 22px;font-size:14px;border:0">更新到 '+na_appLatest(a)+'</button>':'');
+  box.appendChild(sec);
+ }catch(e){}
+};
+/* 新装/装回直接是最新版，不用再点一次更新 */
+var prevGet=window.na_getApp;
+if(prevGet)window.na_getApp=function(i){
+ prevGet(i);var a=na_STORE_APPS[i];if(!a)return;var n=0;
+ var iv=setInterval(function(){n++;
+  if(a.na_installed){clearInterval(iv);st().appVers[a.id]=na_appLatest(a);if(typeof na_save==='function')na_save();
+   if(typeof na_renderStore==='function')na_renderStore()}
+  else if(n>200)clearInterval(iv);
+ },300);
+};
+/* 开机：桌面商城红点 + 自动更新真生效（不用先打开商城） */
+setTimeout(function(){try{
+ if(window.NA_HOST&&NA_HOST.storeBadge)NA_HOST.storeBadge(na_updateCount());
+ if(st().autoUpdate&&na_updateCount())na_updateAll();
+}catch(e){}},1800);
+})();
+</script>
+<style id="naFix94bCss">
+/* 地点：地图容器真尺寸（原 CSS 写 #map，元素 id 是 na_map，容器没高度所以一片空白） */
+.na-root #na_map{position:absolute;inset:0;z-index:0;background:#edf0ea}
+.na-root #na_map.leaflet-container{position:absolute;inset:0;background:#edf0ea;font:inherit}
+.na-root #na_map .leaflet-tile{filter:grayscale(.55) brightness(1.05) contrast(.92)}
+.na-root .loc-view .pin{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.na-root .loc-view .pin>div{width:40px;height:40px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.28);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}
+/* 顶栏让开返回键(左36)和齿轮(右34)，不重叠 */
+.na-root .loc-top{top:calc(env(safe-area-inset-top,0px) + 8px);left:54px;right:52px;z-index:15}
+.na-root .loc-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.na-root .loc-top .pill{flex:0 0 auto;white-space:nowrap}
+.na-root .loc-tools{top:calc(env(safe-area-inset-top,0px) + 62px);right:12px;z-index:15}
+.na-root .loc-capsule{z-index:16}
+.na-root .loc-sheet2{z-index:20}
+.na-root .loc-credit{z-index:14}
+</style>
+<script id="naFix94b">
+(function(){
+/* 地图：失败可重试、尺寸变化重算、两 pin 保证在视野内 */
+var prevInit=window.na_initMap;
+if(prevInit)window.na_initMap=function(){
+ try{
+  if(window.na_map){na_map.invalidateSize();return}
+  if(window.na_mapFailed&&typeof L!=='undefined'){
+   na_mapFailed=false;
+   var m=document.getElementById('na_map');if(m)m.innerHTML='';
+  }
+ }catch(e){}
+ prevInit();
+ try{if(window.na_map)setTimeout(function(){na_map.invalidateSize();
+  if(window.na_mePos&&window.na_himCur)na_map.fitBounds([na_mePos,na_himCur],{padding:[80,80]})},160)}catch(e){}
+};
+/* 布局保全：恢复只补缺不重排。原 setInstalled 每次都把图标从原位摘掉重插到第2页底部，
+   开机恢复又对每个已装 APP 调三次，更新完布局就变了。已在桌面任何位置的图标原地不动。 */
+if(window.NA_HOST&&NA_HOST.setInstalled){
+ var HOST2={na_xhs:'naxhs'};
+ NA_HOST.setInstalled=function(storeId,v){
+  var h=HOST2[storeId]||(typeof NA_STORE2HOST!=='undefined'?NA_STORE2HOST[storeId]:null);
+  if(!h||h==='settings')return;
+  try{
+   var a=naUninstalled().filter(function(x){return x!==h});
+   if(!v)a.push(h);
+   naSetUninstalled(a);
+  }catch(e){}
+  try{
+   if(typeof freeLoad!=='function')return;
+   var fl=freeLoad(),placed=false;
+   fl.pages.forEach(function(pg){pg.forEach(function(it){if(it.k==='app:'+h)placed=true})});
+   if(v&&placed)return; /* 已在桌面：位置/页/壁纸/小组件全不动 */
+   if(v&&!placed&&typeof freeInsert==='function'){
+    freeInsert(1,{k:'app:'+h,x:0,y:99,w:1,h:1}); /* 只补缺，找空位 */
+    if(typeof freePersist==='function')freePersist();
+    if(typeof renderPager==='function')renderPager();
+   }
+   if(!v&&placed){
+    fl.pages.forEach(function(pg,i){fl.pages[i]=pg.filter(function(it){return it.k!=='app:'+h})});
+    if(typeof freePersist==='function')freePersist();
+    if(typeof renderPager==='function')renderPager();
+   }
+  }catch(e){}
+ };
+}
+})();
+</script>
+<style id="naFix94cCss">
+/* 顶部安全区：返回/齿轮落在留白顶栏，11 APP 内容下移不被浮层遮 */
+.na-back{top:6px;top:calc(env(safe-area-inset-top,0px) + 6px);width:34px;height:34px}
+.na-css-gear{top:6px;top:calc(env(safe-area-inset-top,0px) + 6px)}
+.na-root .na_view>.scroll{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.na-root #v-album .alb-head{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.na-root #v-food .fd-head{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.na-root #v-douyin .dy-top{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.na-root #v-douyin .dy-msg-head{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.na-root #v-douyin .dy-prof-head .inner{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.na-root #v-xhs .xhs-top{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.na-root #v-xhs .xhs-msg-head{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.na-root #v-xhs .xhs-prof-head .inner{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.na-root #v-xhs .mkt-head{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.na-root .pp-head{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.na-root .mkt-phead{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.na-root .fd-phead{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.na-root .dt-head{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+</style>
 </body>
 </html>
