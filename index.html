@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-67">
+<meta name="sy-version" content="20261226-68">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26933,7 +26933,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-67*/
+/*SY_MAIN_END_20261226-68*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27009,7 +27009,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-67',SY_SW_VER=226;
+var SY_VERSION='20261226-68',SY_SW_VER=227;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -31524,8 +31524,26 @@ function syMergeMsgs(a,b){
  out.sort(function(x,y){return (x.ts||0)-(y.ts||0)});
  return out;
 }
+function syEmptyVal(v){if(v===undefined||v===null||v==='')return true;var t=String(v).trim();return t===''||t==='[]'||t==='{}'||t==='null'}
 function syMergeChatStorage(oldSt,newSt){
  var out={};for(var k in newSt)out[k]=newSt[k];
+ /* 20261226-68 菟姒子布局/壁纸/字卡/聊天不见：远端空值（新设备/清过数据上传的空壳）
+    永不覆盖本机有内容的值；本机独有的 key 也保留。 */
+ Object.keys(oldSt).forEach(function(k){
+  if(syEmptyVal(out[k])&&!syEmptyVal(oldSt[k]))out[k]=oldSt[k];
+  else if(!(k in out))out[k]=oldSt[k];
+ });
+ /* 字卡库并集：两边都有就合并去重，不互相覆盖 */
+ ['l_reply_cards','l_cardlib'].forEach(function(k){
+  try{var a=JSON.parse(oldSt[k]||'null'),b=JSON.parse(out[k]||'null');
+   var arrA=Array.isArray(a)?a:(a&&Array.isArray(a.cards)?a.cards:null);
+   var arrB=Array.isArray(b)?b:(b&&Array.isArray(b.cards)?b.cards:null);
+   if(arrA&&arrA.length&&arrB){
+    var seen={},merged=[];
+    arrB.concat(arrA).forEach(function(c){var id=(c&&(c.id||c.t||c.text))||JSON.stringify(c);if(seen[id])return;seen[id]=1;merged.push(c)});
+    if(Array.isArray(b))out[k]=JSON.stringify(merged);else{b.cards=merged;out[k]=JSON.stringify(b)}
+   }}catch(e){}
+ });
  var logRe=/^(l_chat_log_|l_imsg_log_|l_moru_|l_threads_posts_|l_cx_)/;
  Object.keys(oldSt).forEach(function(k){
   try{
@@ -31651,7 +31669,7 @@ async function download(uid,remote){
     旧版梦角名单为空时 upload 转 download、download 后重载、名单还是空、
     又 upload 转 download……页面就 splash→桌面→splash 无限循环。 */
  try{var _dk='sy_dl_'+(remote.hash||remote.updated_at||'');
-  if(sessionStorage.getItem(_dk)){var _m=meta();_m.user_id=uid;_m.lastSyncedAt=Date.parse(remote.updated_at)||Date.now();_m.lastHash=remote.hash;_m.dirtyAt=0;setMeta(_m);
+  if(sessionStorage.getItem(_dk)&&localHasData()){var _m=meta();_m.user_id=uid;_m.lastSyncedAt=Date.parse(remote.updated_at)||Date.now();_m.lastHash=remote.hash;_m.dirtyAt=0;setMeta(_m);
    say('云端数据已同步过，不再重复载入；梦角没恢复的话先别清除数据，到设置点「恢复覆盖前备份」');return}
   sessionStorage.setItem(_dk,'1')}catch(e){}
  var parts=[];
@@ -31673,7 +31691,11 @@ async function download(uid,remote){
 }
 async function upload(uid,manual){
  try{var _st=collectStorage();var _chars=[];try{_chars=JSON.parse(_st['pc_characters_v1']||'[]')}catch(e){}
-  var _m=meta();if(!Array.isArray(_chars)||!_chars.length){ /* 空名单永不上传覆盖云端（清过数据/新装先从云端恢复） */
+  var _m=meta();
+  /* 本机只剩空壳（无布局/壁纸/字卡/聊天）时不上传覆盖云端，先下载恢复 */
+  var _rich=['l_free_layout_v1','l_home_wall','l_lock_wall','l_reply_cards','l_cardlib'].some(function(k){return _st[k]&&String(_st[k]).length>20})||Object.keys(_st).some(function(k){return /_log_|l_cx_|l_moru_/.test(k)&&String(_st[k]).length>20});
+  if(_m.lastHash&&!_rich){say('本机数据不完整，已暂停上传避免覆盖云端；正在从云端恢复…');var _r2=await fetchRemoteMeta(uid);if(_r2){await download(uid,_r2);return}say('本机数据不完整，云端也没有数据，已暂停上传');return}
+  if(!Array.isArray(_chars)||!_chars.length){ /* 空名单永不上传覆盖云端（清过数据/新装先从云端恢复） */
    say('本机梦角名单是空的，已暂停上传避免覆盖云端；正在从云端恢复…');
    var _remote=await fetchRemoteMeta(uid);if(_remote){await download(uid,_remote);return}
    say('本机梦角名单是空的，云端也没有数据，已暂停上传');return}}catch(e){if(e&&/云端/.test(e.message||''))throw e}
