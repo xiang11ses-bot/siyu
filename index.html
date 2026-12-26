@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-68">
+<meta name="sy-version" content="20261226-69">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -9861,6 +9861,7 @@ window.__s=1489;const hasPin=()=>!!ls('l_lock_pin_hash');
 function unlock(){$('lockScreen').classList.add('hidden');try{sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}}
 /* ---- iOS 风格锁屏（v9，只改锁屏） ---- */
 function attemptUnlock(){
+try{var __ua3=Number(sessionStorage.getItem('sy_unlocked_at')||0);if(__ua3&&Date.now()-__ua3<30*60*1000){$('pinEntry').classList.add('hidden');unlock();return}}catch(e){}
 if(!$('pinEntry').classList.contains('hidden'))return;
 if(hasPin()){pinBuf='';renderDots2();$('pinEntry').classList.remove('hidden')}
 else unlock();
@@ -26933,7 +26934,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-68*/
+/*SY_MAIN_END_20261226-69*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27009,7 +27010,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-68',SY_SW_VER=227;
+var SY_VERSION='20261226-69',SY_SW_VER=228;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -27017,7 +27018,7 @@ function inReturn(){return Date.now()<returnUntil}
 var userTouched=false;
 var lastTouchAt=0;function markTouched(){userTouched=true;lastTouchAt=Date.now()}['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){document.addEventListener(ev,markTouched,{capture:true,passive:true})});
 function activeScreenId(){try{var el=document.querySelector('.screen.active');return el?el.id:''}catch(e){return ''}}
-function canApply(manual){try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(_ca&&_ca.started)return false;var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
+function canApply(manual){try{if(!manual){var _lk=document.getElementById('lockScreen');if(_lk&&!_lk.classList.contains('hidden'))return false}}catch(e){}try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(_ca&&_ca.started)return false;var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
    且不在设置等使用中页面时；判定后等待期间一旦碰/滚/打字也取消（doReload前复检）。 */
  return true}
 function saveDrafts(key){try{var out=[];document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(function(el,i){var v=(el.value!=null?el.value:el.textContent)||'';if(!String(v).trim())return;if(el.tagName==='INPUT'&&['text','search','tel','url','email','number',''].indexOf(el.type||'')<0)return;out.push({id:el.id||'',i:i,v:String(v)})});if(out.length)sessionStorage.setItem(key,JSON.stringify(out));else sessionStorage.removeItem(key)}catch(e){}}
@@ -31527,7 +31528,7 @@ function syMergeMsgs(a,b){
 function syEmptyVal(v){if(v===undefined||v===null||v==='')return true;var t=String(v).trim();return t===''||t==='[]'||t==='{}'||t==='null'}
 function syMergeChatStorage(oldSt,newSt){
  var out={};for(var k in newSt)out[k]=newSt[k];
- /* 20261226-68 菟姒子布局/壁纸/字卡/聊天不见：远端空值（新设备/清过数据上传的空壳）
+ /* 20261226-69 菟姒子布局/壁纸/字卡/聊天不见：远端空值（新设备/清过数据上传的空壳）
     永不覆盖本机有内容的值；本机独有的 key 也保留。 */
  Object.keys(oldSt).forEach(function(k){
   if(syEmptyVal(out[k])&&!syEmptyVal(oldSt[k]))out[k]=oldSt[k];
@@ -32193,7 +32194,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
    var at=Number(sessionStorage.getItem('sy_unlocked_at')||0);
    var resume=Number(sessionStorage.getItem('sy_resume_until')||0);
    if(!(resume>Date.now()||(at&&Date.now()-at<30*60*1000)))return;
-   var l=document.getElementById('lockScreen');if(l)l.classList.add('hidden');
+   var l=document.getElementById('lockScreen');if(l)l.classList.add('hidden');var _pe=document.getElementById('pinEntry');if(_pe)_pe.classList.add('hidden');try{sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}
    if(!window.__appReady){setTimeout(tryRestore,400);return}
    var scr=sessionStorage.getItem('sy_screen')||'homeScreen';
    /* 切屏回来保持原页：页面没被系统回收时当前页就是原页，什么都不动（旧版把聊天页映射回消息列表，就是切屏跳列表的来源） */
@@ -32214,8 +32215,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
    else tryRestore();
   }catch(e){}
  });
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(tryRestore,600)});
- else setTimeout(tryRestore,600);
+ tryRestore();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){tryRestore()});
 })();
 </script>
 <script id="enter-send-toggle">
