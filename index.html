@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-76">
+<meta name="sy-version" content="20261226-77">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4392,6 +4392,14 @@ padding:17px 0;font-size:16px;font-weight:600;letter-spacing:.14em;text-indent:.
 .qsv-note{margin-top:16px;background:#fafafa;border:1px solid #f0f0f1;border-radius:18px;padding:14px;color:#aaa;font-size:13px;line-height:1.6}
 .qsv-foot{display:flex;gap:9px;margin-top:16px}
 .qsv-foot button{flex:1;border-radius:999px;padding:10px;font-size:13px;cursor:pointer}
+</style>
+<style id="syStickerCapV77">
+/* 表情包尺寸守卫：聊天容器 img{max-width:100%} 與自訂 CSS 不能把表情包撐大。
+   传讯(cx) 130px，其餘聊天 App 112px；保持比例，GIF 照常動。 */
+.cx-row img.cx-sticker,.cx-col img.cx-sticker,img.cx-sticker{width:auto!important;height:auto!important;max-width:min(130px,38vw)!important;max-height:130px!important;object-fit:contain!important;flex:none!important}
+.chat-sticker img,.im-row img.im-sticker,.ig-row img.im-sticker,.dm-row img.im-sticker,.moru-row img.moru-sticker,img.im-sticker,img.moru-sticker,img.th-sticker{width:auto!important;height:auto!important;max-width:min(112px,34vw)!important;max-height:112px!important;object-fit:contain!important;flex:none!important}
+.chat-sticker,.im-stkcol,.dm-stkcol{max-width:min(112px,34vw)!important}
+.cx-col:has(>img.cx-sticker){max-width:min(130px,38vw)!important}
 </style>
 </head>
 <body>
@@ -26947,7 +26955,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-76*/
+/*SY_MAIN_END_20261226-77*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27023,7 +27031,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-76',SY_SW_VER=235;
+var SY_VERSION='20261226-77',SY_SW_VER=236;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
