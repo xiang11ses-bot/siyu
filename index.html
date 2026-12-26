@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-66">
+<meta name="sy-version" content="20261226-67">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4296,6 +4296,46 @@ padding:17px 0;font-size:16px;font-weight:600;letter-spacing:.14em;text-indent:.
 </style>
 
 
+<style>/* 自用 iOS 通话 UI 原样搬入 */
+/* 20261223-13 视讯韩系：干净白/浅色、圆角、细字、立绘放大 */
+.vcall{background:linear-gradient(180deg,#fdfdfe,#f2f4f7)!important;color:#2b2f36!important;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 14px)!important}
+.vc-top{padding:8px 2px}
+.vc-top b{font-size:17px;font-weight:500;color:#2b2f36;letter-spacing:.02em}
+.vc-clock{font-size:12.5px;color:#9aa1ab;opacity:1;margin-top:3px;font-weight:300}
+.vc-min-btn{background:#fff!important;color:#6b7280!important;border:1px solid #e7eaef!important;border-radius:999px!important;padding:6px 13px!important;font-size:12px;box-shadow:0 2px 10px rgba(60,70,90,.05)}
+.vc-stage{inset:0;padding:calc(env(safe-area-inset-top) + 64px) 0 calc(env(safe-area-inset-bottom) + 76px);align-items:flex-end}
+.vc-stage img{max-height:100%;max-width:96%;filter:drop-shadow(0 14px 28px rgba(80,90,110,.16))}
+.vc-box{height:60px;margin-top:8px;border:1px solid rgba(233,237,242,.7);border-radius:18px;background:rgba(255,255,255,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:8px 14px 8px 46px;box-shadow:0 4px 18px rgba(60,70,90,.05)}
+#vcPet{margin-top:auto}
+.vc-box.me{background:rgba(244,247,251,.55)}
+.vc-tag{left:14px;top:10px;font-size:11px;color:#a3abb6;opacity:1;font-weight:300}
+.vc-msgs{font-size:13.5px;line-height:1.5;color:#3a4048;font-weight:300}
+.vc-input{gap:9px;padding-top:10px;margin-top:8px}
+.vc-input textarea.chat-enter-input{border:1px solid #e7eaef!important;border-radius:999px!important;padding:10px 16px!important;background:#fff!important;color:#2b2f36!important;min-height:44px;box-shadow:0 4px 18px rgba(60,70,90,.05)}
+.vc-input button{width:44px;height:44px;border-radius:50%;background:#2f333a;color:#fff;box-shadow:0 4px 14px rgba(60,70,90,.14)}
+.vc-input button.red{background:#f2604d}
+.ios-call{background:linear-gradient(180deg,#fdfdfe,#f0f2f6)!important;color:#2b2f36!important}
+.ios-call .ic-bg{opacity:1}
+.ios-call .ic-bg::after{background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(255,255,255,.28))}
+.ios-call .ic-status{color:#6f7784;font-weight:300;text-shadow:0 1px 8px rgba(255,255,255,.85)}
+.ios-call .ic-name{color:#2b2f36;font-weight:500;font-size:22px;text-shadow:0 1px 10px rgba(255,255,255,.85)}
+.ios-call .ic-av{width:128px;height:128px;margin-top:26px;box-shadow:0 14px 34px rgba(80,90,110,.18);border:4px solid #fff}
+.ios-call .ic-b{color:#8a919c;font-weight:300}
+.ios-call .ic-b button{background:#fff;color:#4a5058;border:1px solid #e7eaef;box-shadow:0 6px 18px rgba(60,70,90,.08);backdrop-filter:none}
+.ios-call .ic-b button.on{background:#e8e8ec;color:#5a5a5e;border-color:#d8d8de}
+.ios-call .ic-b button.red{background:#f2604d;color:#fff;border-color:#f2604d}
+.ios-call .ic-b button.green{background:#3fbf72;color:#fff;border-color:#3fbf72}
+.ios-call .ic-min button{background:#fff;color:#6b7280;border:1px solid #e7eaef;border-radius:999px;box-shadow:0 2px 10px rgba(60,70,90,.05)}
+</style>
+<style>
+/* 真前置镜头小窗（只在本机显示，不上传不录制） */
+.vc-self{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 64px);width:104px;height:140px;border-radius:18px;overflow:hidden;z-index:3;background:#e8eaef;border:2px solid #fff;box-shadow:0 10px 26px rgba(60,70,90,.18)}
+.vc-self video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.vc-self.back video{transform:none}
+.vc-self .vc-self-off{position:absolute;inset:0;display:grid;place-items:center;color:#9aa1ab;font-size:12px;background:linear-gradient(180deg,#fdfdfe,#eef0f4)}
+.vc-cam-btns{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 212px);z-index:3;display:flex;gap:6px}
+.vc-cam-btns button{border:1px solid #e7eaef;background:#fff;color:#6b7280;border-radius:999px;padding:5px 10px;font-size:12px;box-shadow:0 2px 10px rgba(60,70,90,.06)}
+</style>
 <style id="qsv-css">
 /* 问卷 · 白色韩系 Ins（20261225） */
 #surveyScreen{background:#f6f6f7!important;color:#222}
@@ -5979,7 +6019,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <img class="ic-av" id="callAvatar" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23e9ebf0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%2244%22%20fill%3D%22%23b9bec9%22%2F%3E%3Cpath%20d%3D%22M40%20240c0-52%2036-84%2080-84s80%2032%2080%2084z%22%20fill%3D%22%23b9bec9%22%2F%3E%3C%2Fsvg%3E" alt="">
 <div class="ic-grid">
 <div class="ic-b"><button data-t="1" aria-label="音讯" aria-pressed="false"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg></button><span>音讯</span></div>
-<div class="ic-b dim"><button>🎥</button><span>FaceTime</span></div>
+<div class="ic-b"><button id="switchVideoCall" aria-label="切换视讯">🎥</button><span>FaceTime</span></div>
 <div class="ic-b"><button data-t="1" class="mic-btn" aria-label="静音" aria-pressed="false"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/><path class="mic-slash" d="M4.5 4.5l15 15"/></svg></button><span>静音</span></div>
 <div class="ic-b"><button>⋯</button><span>更多</span></div>
 <div class="ic-b"><button class="red" id="hangupCall">✆</button><span id="hangText">结束</span></div>
@@ -5995,7 +6035,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <!-- 视讯通话 -->
 <div class="vcall hidden" id="videoCall">
 <div class="vc-top"><span style="width:52px"></span><div class="vc-top-mid"><b class="cname">梦角</b><div class="vc-clock" id="vcClock">正在呼叫…</div></div><button class="vc-min-btn" id="minimizeVideoCall">⤢ 缩小</button></div>
-<div class="vc-stage"><img id="vcPortrait" src="" alt="立绘"></div>
+<div class="vc-stage"><img id="vcPortrait" src="" alt="立绘"></div><div class="vc-self hidden" id="vcSelf"><video id="vcSelfVideo" autoplay playsinline muted></video><div class="vc-self-off hidden" id="vcSelfOff">镜头已关</div></div><div class="vc-cam-btns hidden" id="vcCamBtns"><button id="vcCamToggle">关镜头</button><button id="vcCamFlip">翻转</button></div>
 <div class="vc-box" id="vcPet"><span class="vc-tag cname">梦角</span><div class="vc-msgs" id="vcPetMsgs"></div></div>
 <div class="vc-box me" id="vcMe"><span class="vc-tag">你</span><div class="vc-msgs" id="vcMeMsgs"></div></div>
 <div class="vc-input"><textarea rows="1" class="chat-enter-input" id="vcInput" placeholder="说点什么…" maxlength="200" disabled></textarea><button id="vcSend" disabled>↑</button><button class="red" id="vcHang">✆</button></div>
@@ -10047,13 +10087,16 @@ return callState==='dialing'?'正在呼叫…':'通话中';
 /* 通话保活：把进行中的通话存起来，关掉后台再打开也继续计时 */
 /* 本脚本块里用的落盘小工具（原 fl 在另一个脚本块里，这里读不到） */
 function lsFlush(){try{if(window.LSX&&LSX.flush)LSX.flush()}catch(e){}}
-function saveActiveCall(){try{lsSet('l_call_active',JSON.stringify({kind:callKind,dir:callDir,started:callStarted}));lsFlush()}catch(e){}}
-function clearActiveCall(){try{LSX.removeItem('l_call_active');lsFlush()}catch(e){}}
+function saveActiveCall(){try{if(callState!=='active'||!callStarted)return;lsSet('l_call_active',JSON.stringify({kind:callKind,dir:callDir,started:callStarted,cid:(typeof CALL_CHAR!=='undefined'?CALL_CHAR:null),updatedAt:Date.now()}));try{localStorage.setItem('l_call_active',ls('l_call_active'))}catch(e){}lsFlush()}catch(e){}}
+function persistedActiveCall(){try{let d=null;try{d=JSON.parse(localStorage.getItem('l_call_active')||'null')}catch(e){}if(!d)d=J('l_call_active',null);if(!d||!d.started)return null;return d}catch(e){return null}}
+function callBusy(){return !!callState||!!persistedActiveCall()}
+function clearActiveCall(){try{LSX.removeItem('l_call_active');try{localStorage.removeItem('l_call_active')}catch(e){}lsFlush()}catch(e){}}
 function startTimer(resume){
 clearInterval(callTimer);
 if(!resume)callStarted=Date.now();
 saveActiveCall();
-const tick=()=>{
+let _saveTick=0;const tick=()=>{
+if(callState==='active'&&++_saveTick%15===0)saveActiveCall();
 const t=currentCallClockText();
 if(callKind==='video')$('vcClock').textContent=t;
 else $('callStatus').textContent=t;
@@ -10092,6 +10135,7 @@ $('vcClock').textContent=currentCallClockText();
 $('vcClock').textContent=currentCallClockText();
 }
 showOverlay('videoCall',true);
+if(callState==='active')startCam();
 }
 function vcSend(){
 if(callState!=='active'||callKind!=='video')return;
@@ -10110,6 +10154,23 @@ try{$('vcSend').onclick=vcSend;
 try{$('vcInput').addEventListener('keydown',e=>{if(e.key==='Enter')vcSend()});
 }catch(__e){__rep(__e,1671)}
 
+
+let camStream=null,camFacing='user',camOn=true,camStarting=false;
+async function startCam(){
+if(camStream||camStarting||!camOn)return;
+if(callState!=='active'||callKind!=='video'||$('videoCall').classList.contains('hidden'))return;
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('这个浏览器开不了镜头，先用立绘通话');return}
+camStarting=true;
+try{
+camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:false});
+if(callState!=='active'||callKind!=='video'||$('videoCall').classList.contains('hidden')||!camOn){stopCam();return}
+const v=$('vcSelfVideo');v.srcObject=camStream;$('vcSelf').classList.toggle('back',camFacing!=='user');$('vcSelf').classList.remove('hidden');$('vcCamBtns').classList.remove('hidden');$('vcSelfOff').classList.add('hidden');$('vcCamToggle').textContent='关镜头';
+try{await v.play()}catch(e){}
+}catch(e){camStream=null;$('vcSelf').classList.remove('hidden');$('vcCamBtns').classList.remove('hidden');$('vcSelfOff').classList.remove('hidden');$('vcSelfOff').textContent='镜头未允许';$('vcCamToggle').textContent='开镜头';toast('镜头没开成：去系统设置允许相机，通话照常')}
+camStarting=false;
+}
+function stopCam(){try{if(camStream)camStream.getTracks().forEach(t=>t.stop())}catch(e){}camStream=null;try{$('vcSelfVideo').srcObject=null}catch(e){}}
+function hideCam(){stopCam();$('vcSelf').classList.add('hidden');$('vcCamBtns').classList.add('hidden')}
 function syncMiniMeta(){
 $('miniLabel').textContent=(callKind==='video'?'视讯 · ':'语音 · ')+callNm();
 $('miniDuration').textContent=currentCallClockText();
@@ -10117,6 +10178,7 @@ $('miniDuration').textContent=currentCallClockText();
 
 function minimizeCurrentCall(){
 if(!callState)return;
+saveActiveCall();hideCam();
 showOverlay('fullCall',false);
 showOverlay('videoCall',false);
 syncMiniMeta();
@@ -10137,6 +10199,12 @@ showOverlay('fullCall',true);
 }
 }
 
+function switchCallKind(kind){
+if(callState!=='active'||callKind===kind)return;
+callKind=kind;saveActiveCall();
+if(kind==='video'){showOverlay('fullCall',false);openVideo(false);setVcInput(true);if(!$('miniCall').classList.contains('hidden')){showOverlay('videoCall',false);syncMiniMeta()}}
+else{hideCam();showOverlay('videoCall',false);applyCallSkin();$('callStatus').textContent=currentCallClockText();$('minWrap').classList.remove('hidden');if($('miniCall').classList.contains('hidden'))showOverlay('fullCall',true);else syncMiniMeta()}
+}
 function startOutgoing(kind='voice',charId){
 if(callState)return toast('正在通话中');
 const ch=charById(charId);
@@ -10187,7 +10255,8 @@ function callRingSec(){const v=Number(ls('l_call_ring_sec'));return ls('l_call_r
 function stopRingFx(){clearInterval(ringVibrateTimer);ringVibrateTimer=null;clearTimeout(ringFallbackTimer);ringFallbackTimer=null;ringNative=false;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}try{window.SiyuNative&&SiyuNative.stopIncomingCall&&SiyuNative.stopIncomingCall(ringCallId)}catch(e){}try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.getNotifications&&r.getNotifications({tag:'sy-incoming-call'})).then(ns=>ns&&ns.forEach(n=>n.close())).catch(()=>{})}catch(e){}}
 window.__syCallAction=function(act,id){if(id&&ringCallId&&id!==ringCallId)return;if(callState!=='ringing')return;hideInc();if(act==='accept')$('acceptCall').onclick();else if(act==='decline')$('declineCall').onclick();else if(act==='missed'){clearTimeout(ringTimeout);stopRingFx();hideInc();callState=null;logCall('missed',0);toast(cName(callChar())+' 的未接来电');if(activeScreen==='callScreen')renderRecents()}};
 function showIncoming(kind='voice',charId){
-if(callState)return;
+if(callState)return false;
+if(persistedActiveCall()){restoreActiveCall();return false}
 const _ic=charId?charById(charId):randomChar();if(!_ic)return;
 CALL_CHAR=_ic.id;
 callKind=kind;
@@ -10250,7 +10319,7 @@ if(activeScreen==='callScreen')renderRecents();
 };
 }catch(__e){__rep(__e,1760)}
 function endCall(){
-clearActiveCall();
+hideCam();clearActiveCall();
 clearInterval(callTimer);callTimer=null;
 clearTimeout(dialTimer);
 vcTimers.forEach(clearTimeout);vcTimers=[];
@@ -10266,22 +10335,29 @@ if(activeScreen==='callScreen')renderRecents();
 }
 function restoreActiveCall(){
 try{
-if(callState)return;
-const d=J('l_call_active',null);
-if(!d||!d.started)return;
-if(Date.now()-Number(d.started)>6*3600*1000){clearActiveCall();return}
+if(callState==='active'){try{applyCallSkin()}catch(e){}if($('fullCall').classList.contains('hidden')&&$('videoCall').classList.contains('hidden'))minimizeCurrentCall();return true}
+const d=persistedActiveCall();
+if(!d)return false;
+if(callState==='ringing'){clearTimeout(ringTimeout);stopRingFx();hideInc();callState=null}
+else if(callState)return false;
+if(d.cid&&charById(d.cid))CALL_CHAR=d.cid;
 callDir=d.dir||'out';
 callKind=d.kind==='video'?'video':'voice';
 callStarted=Math.min(Number(d.started)||Date.now(),Date.now());
 callState='active';
+try{applyCallSkin()}catch(e){}
 if(callKind==='video'){pickPortrait();setVcInput(true);$('vcClock').textContent=currentCallClockText()}
 else $('minWrap').classList.remove('hidden');
 startTimer(true);
 minimizeCurrentCall();
-}catch(e){}
+return true;
+}catch(e){return false}
 }
-setTimeout(restoreActiveCall,600);
-try{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&callState==='active')syncMiniMeta()})}catch(e){}
+restoreActiveCall();let _rcTries=0;const _rcIv=setInterval(()=>{if((callState==='active'&&!$('miniCall').classList.contains('hidden'))||++_rcTries>20){clearInterval(_rcIv);return}restoreActiveCall()},500);
+try{document.addEventListener('visibilitychange',()=>{if(callState==='active'){saveActiveCall();if(document.visibilityState==='visible'){syncMiniMeta();if(callKind==='video'&&!$('videoCall').classList.contains('hidden'))startCam()}else stopCam()}});window.addEventListener('pagehide',()=>{if(callState==='active')saveActiveCall()})}catch(e){}
+try{$('switchVideoCall').onclick=()=>switchCallKind('video')}catch(e){}
+try{$('vcCamToggle').onclick=()=>{camOn=!camOn;if(camOn){$('vcSelfOff').classList.add('hidden');startCam()}else{stopCam();$('vcSelf').classList.remove('hidden');$('vcSelfOff').classList.remove('hidden');$('vcSelfOff').textContent='镜头已关';$('vcCamToggle').textContent='开镜头'}}}catch(e){}
+try{$('vcCamFlip').onclick=()=>{camFacing=camFacing==='user'?'environment':'user';stopCam();camOn=true;startCam()}}catch(e){}
 try{$('hangupCall').onclick=endCall;
 }catch(__e){__rep(__e,1784)}
 try{$('vcHang').onclick=endCall;
@@ -10406,6 +10482,7 @@ function scheduleIncoming(){
 clearInterval(callCheckTimer);
 callCheckTimer=setInterval(()=>{
 if(callState)return;
+if(persistedActiveCall()){restoreActiveCall();return}
 if(!$('lockScreen').classList.contains('hidden'))return;
 const list=loadCharacters();if(!list.length)return;
 for(const ch of list){
@@ -26856,7 +26933,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-66*/
+/*SY_MAIN_END_20261226-67*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26932,7 +27009,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-66',SY_SW_VER=225;
+var SY_VERSION='20261226-67',SY_SW_VER=226;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -26940,7 +27017,7 @@ function inReturn(){return Date.now()<returnUntil}
 var userTouched=false;
 var lastTouchAt=0;function markTouched(){userTouched=true;lastTouchAt=Date.now()}['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){document.addEventListener(ev,markTouched,{capture:true,passive:true})});
 function activeScreenId(){try{var el=document.querySelector('.screen.active');return el?el.id:''}catch(e){return ''}}
-function canApply(manual){/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
+function canApply(manual){try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(_ca&&_ca.started)return false;var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
    且不在设置等使用中页面时；判定后等待期间一旦碰/滚/打字也取消（doReload前复检）。 */
  return true}
 function saveDrafts(key){try{var out=[];document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(function(el,i){var v=(el.value!=null?el.value:el.textContent)||'';if(!String(v).trim())return;if(el.tagName==='INPUT'&&['text','search','tel','url','email','number',''].indexOf(el.type||'')<0)return;out.push({id:el.id||'',i:i,v:String(v)})});if(out.length)sessionStorage.setItem(key,JSON.stringify(out));else sessionStorage.removeItem(key)}catch(e){}}
