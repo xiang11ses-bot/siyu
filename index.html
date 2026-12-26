@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-82">
+<meta name="sy-version" content="20261226-83">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -96,7 +96,7 @@ function showCover(){try{document.documentElement.classList.remove('sy-ready');v
 window.__syShowCover=showCover;
 function showRescue(){/* 20261226-63：无救援卡；界面没真出来就恢复封面并自动直拉完整版，绝不裸白。 */
  var hint=el('syBootHint');if(hint)hint.remove();
- if(window.__syBooted||uiVisible()||window.__syAutoRecovering)return;
+ if(uiVisible()||window.__syAutoRecovering)return; /* -83: 已白屏舊殼自動恢復，碰過/曾進站不退場 */
  showCover();
  var stage=0;try{stage=+sessionStorage.getItem('sy_auto_recover')||0}catch(_){}
  if(stage>=2){var lh=el('syLoadHint');if(lh)lh.textContent='载入还没成功，点封面重新载入';var sp2=el('sySplash');if(sp2)sp2.onclick=function(){try{sessionStorage.removeItem('sy_auto_recover');sessionStorage.removeItem('sy_repair_ver')}catch(_){}window.__syRepairLoad&&window.__syRepairLoad()};return}
@@ -118,7 +118,7 @@ function tick(){try{
  var sp=el('sySplash'),hint=el('syBootHint');
  var gate=el('syGate');var gateVisible=vis(gate)&&!gate.classList.contains('sy-gate-hide');
  if(uiVisible()){window.__syBooted=1;try{sessionStorage.removeItem('sy_auto_recover');sessionStorage.removeItem('sy_white_retry')}catch(_){}try{document.documentElement.classList.add('sy-ready')}catch(_){}if(hint)hint.style.display='none';if(window.__appReady&&sp&&!window.__syHintLock){var lh2=el('syLoadHint'),fl2=el('syBarFill');if(lh2)lh2.textContent='✦ Loading... 100% ✦';if(fl2){fl2.style.animation='none';fl2.style.transform='scaleX(1)'}if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(window.__syEnterPending||Date.now()-window.__syReadyAt>10000){window.__syEnterPending=0;hideSplash()}}if(sp&&gateVisible)hideSplash();setTimeout(tick,500);return;}
- if(window.__appReady&&!uiVisible()){if(window.__syBooted){setTimeout(tick,2000);return}if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(Date.now()-window.__syReadyAt>8000)showRescue();setTimeout(tick,500);return;}
+ if(window.__appReady&&!uiVisible()){if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(Date.now()-window.__syReadyAt>8000)showRescue();setTimeout(tick,500);return;}
  if(!window.__appReady&&!gateVisible&&(!sp||sp.style.display==='none'||sp.classList.contains('sy-fade')))showCover();
  var splashVisible=sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade');
  if(!splashVisible){
@@ -26964,7 +26964,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-82*/
+/*SY_MAIN_END_20261226-83*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27040,7 +27040,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-82',SY_SW_VER=241;
+var SY_VERSION='20261226-83',SY_SW_VER=242;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -27099,8 +27099,7 @@ function doReload(v,manual){
   var controlled=false;try{controlled=!!(navigator.serviceWorker&&navigator.serviceWorker.controller)}catch(e){}
   setTimeout(function(){
     if(controlled){try{location.replace(url)}catch(e){try{location.reload()}catch(_){}}}
-    else if(window.__syRepairLoad){window.__syRepairLoad()}
-    else{try{location.reload()}catch(_){}}
+    else{try{location.reload()}catch(_){}} /* -83: 不硬寫殼，原地重載 */
   },80);
  /* 看门狗：12秒还没离开本页 = 这次没刷成，解除卡住状态，本次打开不再自动刷，
     不再像旧版30秒后再刷一次打断使用 */
@@ -27193,13 +27192,11 @@ function checkUpdate(manual,force){
   var t=rs[0],j=rs[1],m=t?t.match(/VERSION\s*=\s*'v(\d+)'/):null,v=m?Number(m[1]):null;
   var webNew=(v&&v>SY_SW_VER)||(j&&j.webVersion&&verNewer(j.webVersion,SY_VERSION));
   var apkNew=apkNewer(j);
-  if(apkNew&&manual){showApkBar(j,true);try{toast('安卓版有新版本 '+(j.versionName||'')+'，点下面复制链接更新')}catch(_){}}
+  if(manual&&(apkNew||webNew)){forceUpdate()}
   else if(apkNew&&!webNew&&!userTouched){try{var _sn=JSON.parse(localStorage.getItem('sy_apk_update_snooze_v2')||'null');var _td=new Date();var _day=_td.getFullYear()+'-'+(_td.getMonth()+1)+'-'+_td.getDate();if(!(_sn&&_sn.day===_day&&_sn.code>=(+j.versionCode||0)))showApkBar(j,false)}catch(e){showApkBar(j,false)}}
-  if(manual&&webNew&&!apkNew)forceUpdate();
-  else if(!manual&&v&&v>SY_SW_VER)maybeReload('sw'+v,{manual:false});
+  if(!manual&&v&&v>SY_SW_VER)maybeReload('sw'+v,{manual:false});
   else if(!manual&&j&&j.webVersion&&verNewer(j.webVersion,SY_VERSION))maybeReload('web'+j.webVersion,{manual:false});
   else if(manual&&!apkNew&&!webNew){try{toast((t||j)?'已经是最新版了':'检查更新失败，请确认网络后再试')}catch(_){}}
-  else if(manual&&webNew&&apkNew){try{toast('网页和安卓都有新版，先点下面更新安卓版')}catch(_){}}
   return v;
  }).catch(function(){checking=false;if(manual){try{toast('检查更新失败，请确认网络后再试')}catch(_){}}return null});
 }
@@ -27207,39 +27204,39 @@ function checkUpdate(manual,force){
    永远升不上去。注销 SW + 清外壳缓存（不动 localStorage/IndexedDB，
    梦角聊天都在）+ syfresh 直拉新版，绕开一切旧缓存。 */
 var forcing=false;
+/* -83 安全更新：藥丸/手動檢查共用。APK 有新安卓版走原生站內下載覆蓋安裝
+   （無橋顯示更新條複製連結）；只有網頁新版就把驗證完整的新外殼寫進
+   新 SW 快取、等 SW 激活後原地重載。不註銷 SW、不刪快取、不硬寫當前頁，
+   舊版硬寫進 WebView 正是點更新進空白佔位桌面的根因。 */
 function forceUpdate(){
- if(forcing)return;
- try{var _lf=+sessionStorage.getItem('sy_force_at')||0;
-  if(_lf&&Date.now()-_lf<120000){try{toast('更新已在进行，先继续用，完全关掉再打开就会是新版')}catch(_){}return}
-  sessionStorage.setItem('sy_force_at',String(Date.now()));}catch(e){}
- forcing=true;
+ if(forcing)return;forcing=true;
  try{toast('发现新版本，正在更新…')}catch(_){}
- var went=false;
- /* iOS：注销 SW 后当前页仍被旧 SW 控制，跳转还会被喂旧缓存。
-    直接 fetch 新版外壳（带 syfresh 参数绕缓存）写进当前页，新版立刻生效，
-    资料在 localStorage/IndexedDB 不受影响；拉不到才走跳转兜底。 */
- var writeFresh=function(){
-  if(went)return Promise.resolve(false);
-  return fetchT('./index.html?__vcheck='+Date.now(),false,90000).then(function(t){
-   if(went||!t||t.length<500000||t.indexOf('SY_MAIN_END')<0||t.indexOf('id="mainApp"')<0)return false;
-   var _m=t.match(/SY_VERSION='(\d{8})-(\d+)'/),_c=SY_VERSION.match(/(\d{8})-(\d+)/);
-   if(_m&&_c&&(+_m[1]*1000+ +_m[2])<=(+_c[1]*1000+ +_c[2]))return false; /* 20261225-42 同版/旧版外壳不重写，避免写完又查又刷的循环 */
-   went=true;
-   try{document.open();document.write(t);document.close();return true}catch(e){went=false;return false}
-  }).catch(function(){return false});
- };
- var jobs=[];
- try{
-  if('serviceWorker' in navigator)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));
- }catch(e){}
- try{
-  if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('pocket-companion-')===0||k.indexOf('l-companion-')===0}).map(function(k){return caches.delete(k)}))}));
- }catch(e){}
- /* 20261225-42 不清防循环计数，清了就会一遍遍刷 */
- var finish=function(){writeFresh().then(function(ok){if(!ok){forcing=false;try{sessionStorage.removeItem('sy_force_at')}catch(e){}try{toast('新版还没完全上线，先继续用，完全关掉再打开会自动更新')}catch(_){}}})};
- if(!jobs.length){finish();return}
- Promise.all(jobs).then(finish,finish);
- setTimeout(finish,3000); /* 清理卡住也照样更新，不等死 */
+ var fail=function(msg){forcing=false;try{toast(msg||'新版还没完全上线，先继续用，完全关掉再打开会自动更新')}catch(_){}};
+ Promise.all([fetchT('./app/version.json?t='+Date.now(),true),fetchT('./sw.js?__vcheck='+Date.now(),false)]).then(function(rs){
+  var j=rs[0],t=rs[1];
+  if(apkNewer(j)){forcing=false;showApkBar(j,true);return}
+  var m=t?t.match(/VERSION\s*=\s*'v(\d+)'/):null,targetSw=m?Number(m[1]):SY_SW_VER;
+  var webNew=(targetSw>SY_SW_VER)||(j&&j.webVersion&&verNewer(j.webVersion,SY_VERSION));
+  if(!webNew){fail((t||j)?'已经是最新版了':'检查更新失败，请确认网络后再试');return}
+  if(regRef){try{var rp=regRef.update();if(rp&&rp.catch)rp.catch(function(){})}catch(e){}}
+  fetchT('./index.html?__vcheck='+Date.now(),false,90000).then(function(html){
+   var vm=html?html.match(/SY_VERSION='(\d{8})-(\d+)'/):null;
+   var ok=html&&html.length>500000&&html.indexOf('id="mainApp"')>=0&&html.indexOf('window.__appReady=1')>=0&&/SY_MAIN_END_\d{8}/.test(html)&&/<\/html>\s*$/.test(html)&&vm&&verNewer(vm[1]+'-'+vm[2],SY_VERSION);
+   if(!ok){fail();return}
+   var ver=vm[1]+'-'+vm[2],num=+vm[1]*1000+ +vm[2];
+   var cacheShell=function(){
+    if(!window.caches)return Promise.resolve(false);
+    return caches.open('pocket-companion-v'+targetSw).then(function(c){
+     return c.put('./index.html',new Response(html,{headers:{'Content-Type':'text/html;charset=utf-8'}})).then(function(){
+      return c.put('./__sy_shell_ver',new Response(JSON.stringify({ver:num,ok:1})));
+     }).then(function(){return true});
+    }).catch(function(){return false});
+   };
+   cacheShell().then(function(){return waitSw()}).then(function(){
+    forcing=false;doReload('web'+ver,true);
+   });
+  }).catch(function(){fail()});
+ }).catch(function(){fail('检查更新失败，请确认网络后再试')});
 }
 function showUpdPill(){
  try{

@@ -6,7 +6,8 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v241';
+const VERSION='v242';
+const SHELL_VER='20261226-83';const SHELL_NUM=20261226083;
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -127,6 +128,7 @@ if(cache&&await race(cache.match('./index.html'),2000,null)&&await cachedMetaVer
 }catch(_){}
 try{const cs=await self.clients.matchAll({type:'window'});
 cs.forEach(c=>c.postMessage({type:'SW_UPDATED',version:VERSION}));}catch(_){}
+try{await updateShell()}catch(_){} /* -83: 新 SW 激活就修殼，白屏舊殼不用等下次導航 */
 })());
 });
 
@@ -191,8 +193,9 @@ try{
  if(r&&r.ok){const j=await r.json();latest=verNum(j&&j.webVersion)}
 }catch(_){}
 if(to)clearTimeout(to);
-if(latest&&ownVer&&latest<=ownVer)return; /* ownVer=0（无 meta/外壳坏）必须直拉修复，不许跳过 */
-const res=await fetchShellOne(latest>ownVer?latest:(ownVer||0),0);
+const target=Math.max(latest||0,SHELL_NUM);
+if(ownVer&&ownVer>=target)return; /* ownVer=0（无 meta/外壳坏）必须直拉修复，不许跳过；version.json 滯後也不擋新殼 */
+const res=await fetchShellOne(target,0);
 if(!res)return;
 const newVer=parseInt(res.headers.get('x-sy-ver')||'0',10)||0;
 if(ownVer&&newVer<ownVer)return;
@@ -201,7 +204,12 @@ if(!saved)return;
 if(ownVer&&newVer<=ownVer)return; /* 同版不通知，避免页面无意义重载闪白 */
 const cs=await self.clients.matchAll({type:'window'});
 cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION,shellChanged:true,hash:String(newVer)}));
-}catch(_){}
+/* -83 已白屏舊殼自動恢復：快取無完整性 meta（ownVer=0）代表舊殼壞/缺，
+   新殼驗證寫入後把窗口原地導到新殼一次；meta 已寫，下次不再導，不循環。
+   正常使用中（ownVer>0）只通知頁面彈藥丸，不打斷。不清用戶數據。 */
+if(!ownVer){for(const c of cs){try{await c.navigate(c.url)}catch(_){}}}
+return newVer;
+}catch(_){return 0}
 }
 
 async function handleAsset(event,req,sameOrigin){
