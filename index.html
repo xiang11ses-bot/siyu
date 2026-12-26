@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-91">
+<meta name="sy-version" content="20261226-92">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26966,7 +26966,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-91*/
+/*SY_MAIN_END_20261226-92*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27042,7 +27042,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-91',SY_SW_VER=250;
+var SY_VERSION='20261226-92',SY_SW_VER=251;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -32570,11 +32570,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
-<!--SY_MAIN_END_20261226-91-->
-<!--SY_MAIN_END_20261226-91-->
-<!--SY_MAIN_END_20261226-91-->
-<!--SY_MAIN_END_20261226-91-->
-<!--SY_MAIN_END_20261226-91-->
+<!--SY_MAIN_END_20261226-92-->
+<!--SY_MAIN_END_20261226-92-->
+<!--SY_MAIN_END_20261226-92-->
+<!--SY_MAIN_END_20261226-92-->
+<!--SY_MAIN_END_20261226-92-->
 <!--NA-BEGIN-->
 
 <style id="naIconFix">
@@ -35687,7 +35687,7 @@ function na_wxRemind(){var box=document.getElementById('wxRemindBox');if(!box)re
 /* check */
 function na_checkMode(){var i=document.getElementById('swImg').classList.contains('on'),l=document.getElementById('swLoc').classList.contains('on');
  document.getElementById('checkModeTx').textContent=i&&l?'两个都开：随机抽一种查，偶尔两个一起要。那种时候，是真的吃醋了。':i?'只开图片：他只查照片。':l?'只开地点：他只查位置卡。':'两个都关：他不查岗。'}
-function na_addChat(h){var b=document.getElementById('chatBox');b.insertAdjacentHTML('beforeend',h);b.scrollIntoView({block:'end'})}
+function na_addChat(h){var b=document.getElementById('chatBox');b.insertAdjacentHTML('beforeend',h);try{b.scrollIntoView({block:'end'})}catch(e){}}
 function na_locCard(who){
  var isHim=who==='L';
  var place=isHim?na_himPlace:(na_myCity?na_myCity.na_name:'你这里');
@@ -35707,7 +35707,7 @@ function na_ckSay(na_cat,me){var t=na_ckPick(na_cat);
  if(t)na_addChat('<div class="bub'+(me?' me':'')+'">'+na_esc(t)+'</div>');
  else na_addChat('<div class="bub ph'+(me?' me':'')+'">预览占位：这句你自己填，没填就不发。</div>')}
 function na_toggleCkPool(){var el=document.getElementById('ckPool');var open=el.style.display==='none';
- el.style.display=open?'':'none';if(open){na_renderCkPool();el.scrollIntoView({block:'nearest'})}}
+ el.style.display=open?'':'none';if(open){na_renderCkPool();try{el.scrollIntoView({block:'nearest'})}catch(e){}}}
 function na_renderCkPool(){var el=document.getElementById('ckPool');if(!el)return;
  var cats=Object.keys(na_CK_POOLS).map(function(k){
   return '<button class="'+(k===na_CK_CAT?'on':'')+'" onclick="na_CK_CAT=\''+k+'\';na_CK_EDIT=-1;na_renderCkPool()">'+na_CK_POOLS[k].label+' · '+na_CK_POOLS[k].na_lines.length+'</button>'}).join('');
@@ -38695,12 +38695,12 @@ function na_fdHeOrders(){var i=Math.floor(Math.random()*na_FD_SHOPS.length),s=na
 var na_FD_STEPS=['商家接单','备餐','骑手取餐','配送','送达'];
 var na_FD_ROUTE=[[10,80],[32,80],[32,54],[56,54],[56,30],[84,30]];
 function na_fdRiderPos(p){var segs=[],total=0;
- for(var i=0;i<na_FD_ROUTE.length-1;i++){var dx=na_FD_ROUTE[i+1][0]-FD_ROUTE[i][0],dy=na_FD_ROUTE[i+1][1]-FD_ROUTE[i][1];
+ for(var i=0;i<na_FD_ROUTE.length-1;i++){var dx=na_FD_ROUTE[i+1][0]-na_FD_ROUTE[i][0],dy=na_FD_ROUTE[i+1][1]-na_FD_ROUTE[i][1];
   var len=Math.sqrt(dx*dx+dy*dy);segs.push(len);total+=len}
  var d=p*total;
  for(var j=0;j<segs.length;j++){if(d<=segs[j]){var r=segs[j]?d/segs[j]:0;
-   return [na_FD_ROUTE[j][0]+(na_FD_ROUTE[j+1][0]-FD_ROUTE[j][0])*r,
-           na_FD_ROUTE[j][1]+(na_FD_ROUTE[j+1][1]-FD_ROUTE[j][1])*r]}
+   return [na_FD_ROUTE[j][0]+(na_FD_ROUTE[j+1][0]-na_FD_ROUTE[j][0])*r,
+           na_FD_ROUTE[j][1]+(na_FD_ROUTE[j+1][1]-na_FD_ROUTE[j][1])*r]}
   d-=segs[j]}
  return na_FD_ROUTE[na_FD_ROUTE.length-1]}
 function na_fdStartTrack(o){if(o.timer)clearInterval(o.timer);
@@ -39074,7 +39074,7 @@ window.NA={open:function(view,cid){if(cid)na_curCid=cid;
  albumAdd:function(item,cid){if(cid)na_curCid=cid;var cs=na_cstate();if(!cs.album)cs.album=[];cs.album.unshift(item);na_save()},
  emoBump:function(k,cid){if(cid)na_curCid=cid;na_syncChar();na_bumpEmo(k)}};
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.na-root'))na_save()},true);
-na_addChat=function(h){var b=document.getElementById('chatBox');if(!b)return;b.insertAdjacentHTML('beforeend',h);try{b.scrollIntoView({block:'end'})}catch(e){}};
+na_addChat=function(h){var b=document.getElementById('chatBox');if(!b)return;b.insertAdjacentHTML('beforeend',h);try{try{b.scrollIntoView({block:'end'})}catch(e){}}catch(e){}};
 /* 查岗结果同步进聊天 */
 var na__origICheckGo=na_iCheckGo;
 na_iCheckGo=function(k){na__origICheckGo(k);
@@ -39394,7 +39394,7 @@ na_boot();
 
 </script>
 <!--NA-END-->
-<!--SY_MAIN_END_20261226-91-->
+<!--SY_MAIN_END_20261226-92-->
 <style id="naScaleFix">
 /* 真小红书/抖音比例：整体缩小，不像老人机 */
 .na-root .xhs-top{padding:10px 13px 7px;gap:10px}
@@ -40149,6 +40149,88 @@ if(origRender)window.na_renderDyFeed=function(){
   }
  });
 };
+})();
+</script>
+<script id="naFix92">
+(function(){
+function stickers(){try{var a=JSON.parse(localStorage.getItem('l_stickers')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function sendSticker(app,src){
+ var s=na_soc(),list=app==='dy'?s.dyDM:s.xhsDM;
+ list.push({me:1,img:src,read:false});
+ if(typeof na_save==='function')na_save();
+ var d=document.getElementById('naDM'),body=d&&d.querySelector('#naDMBody');
+ if(body){
+  var row=document.createElement('div');
+  row.style.cssText='display:flex;justify-content:flex-end;align-items:flex-start;gap:8px';
+  row.innerHTML='<div><div class="na-dm-bub" style="width:fit-content;max-width:min(72vw,420px);background:'+(app==='xhs'?'#3b82f6':'#fe2c55')+';padding:9px 13px;border-radius:16px 4px 16px 16px"><img src="'+src+'" style="max-width:200px;max-height:240px;border-radius:12px;display:block"></div><div class="na-dm-read">未读</div></div>'+na_av('a-me','我',36);
+  body.appendChild(row);body.scrollTop=body.scrollHeight;
+ }
+ setTimeout(function(){list.forEach(function(x){if(x.me)x.read=true});if(typeof na_save==='function')na_save();
+  var dd=document.getElementById('naDM');if(dd){dd.querySelectorAll('.na-dm-read').forEach(function(e){e.textContent='已读'})}},900);
+ if(window.na_dmReplyLater)window.na_dmReplyLater(app);
+}
+var origOpen=window.na_openDM;
+if(origOpen)window.na_openDM=function(app,cid){
+ origOpen(app,cid);
+ var d=document.getElementById('naDM');if(!d)return;
+ var em=d.querySelector('#naDMEmoji');if(!em)return;
+ em.setAttribute('aria-label','表情包');
+ em.onclick=function(){
+  var p=d.querySelector('#naDMPanel');
+  if(p.style.display==='block'&&p.dataset.kind==='stk'){p.style.display='none';return}
+  p.dataset.kind='stk';p.style.display='block';
+  var list=stickers();
+  if(!list.length){
+   p.innerHTML='<p style="color:#999;text-align:center;font-size:13.5px;line-height:1.8;padding:8px 0">还没有表情包<br>去设置 → 表情包库导入，这里就能发</p>';
+   return;
+  }
+  p.innerHTML='<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-height:260px;overflow-y:auto">'
+   +list.map(function(s,i){return '<button class="na-dm-stk" data-i="'+i+'" style="padding:2px;border-radius:12px"><img src="'+s.src+'" style="width:100%;aspect-ratio:1;object-fit:contain;display:block" loading="lazy"></button>'}).join('')
+   +'</div><p style="color:#bbb;text-align:center;font-size:11.5px;margin-top:8px">点一个发一个，面板不收起可以连发</p>';
+  p.querySelectorAll('.na-dm-stk').forEach(function(b){
+   b.onclick=function(){var s=list[+b.dataset.i];if(s&&s.src)sendSticker(app,s.src)};
+  });
+ };
+};
+})();
+</script>
+<style id="naFix92Css">
+.na-root .dy-stats .st{width:auto!important;height:auto!important;display:flex!important;flex-direction:column;background:none!important;border-radius:0!important;place-items:initial!important}
+.na-root .dy-stats .st b{display:block;line-height:1.25}
+.na-root .dy-stats .st span{display:block;line-height:1.35}
+</style>
+<script id="naFix92b">
+(function(){
+/* 更新後安裝狀態保留：商城存檔說已安裝，桌面就自動補回圖標 */
+function restoreInstalled(){
+ try{
+  if(typeof na_state==='undefined'||!na_state||!na_state.store)return;
+  na_state.store.forEach(function(s){
+   var a=na_STORE_APPS.filter(function(x){return x.id===s.id})[0];if(!a)return;
+   if(s.installed&&!a.na_installed){a.na_installed=true}
+   if(s.installed&&window.NA_HOST&&NA_HOST.setInstalled)NA_HOST.setInstalled(s.id,true);
+   if(s.paid)a.paid=true;
+  });
+  if(typeof na_renderStore==='function')na_renderStore();
+ }catch(e){}
+}
+setTimeout(restoreInstalled,600);setTimeout(restoreInstalled,2000);setTimeout(restoreInstalled,4500);
+/* 小紅書編輯頁 id 對齊（na_xhsEditPage 不存在，實際是 xhsEditPage） */
+var origEdit=window.na_openProfEdit;
+if(origEdit)window.na_openProfEdit=function(app){
+ if(app==='na_xhs'&&!document.getElementById('na_xhsEditPage')){
+  var el=document.getElementById('xhsEditPage');if(el)el.id='na_xhsEditPage';
+ }
+ origEdit(app);
+};
+var origSave=window.na_saveProf;
+if(origSave)window.na_saveProf=function(app){
+ origSave(app);
+ try{na_applyProf(app)}catch(e){}
+ try{na_renderDyProfiles();na_renderXhsProfiles()}catch(e){}
+ if(typeof na_save==='function')na_save();
+};
+setTimeout(function(){try{na_applyProf('dy');na_applyProf('na_xhs')}catch(e){}},900);
 })();
 </script>
 </body>
