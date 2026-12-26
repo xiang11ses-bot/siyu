@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-106">
+<meta name="sy-version" content="20261226-107">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -6019,12 +6019,12 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 </section>
 
 <!-- 来电中 -->
-<div class="inc-banner hidden" id="incBanner"><div class="ib-main" id="ibTap"><img id="ibAv" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23e9ebf0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%2244%22%20fill%3D%22%23b9bec9%22%2F%3E%3Cpath%20d%3D%22M40%20240c0-52%2036-84%2080-84s80%2032%2080%2084z%22%20fill%3D%22%23b9bec9%22%2F%3E%3C%2Fsvg%3E" alt=""><div class="ib-t"><b id="ibName">梦角</b><small id="ibKind">语音通话</small></div></div><button class="red" id="ibDecline">✆</button><button class="green" id="ibAccept">✆</button></div>
+<div class="inc-banner hidden" id="incBanner"><div class="ib-main" id="ibTap"><img id="ibAv" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23e9ebf0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%2244%22%20fill%3D%22%23b9bec9%22%2F%3E%3Cpath%20d%3D%22M40%20240c0-52%2036-84%2080-84s80%2032%2080%2084z%22%20fill%3D%22%23b9bec9%22%2F%3E%3C%2Fsvg%3E" alt=""><div class="ib-t"><b id="ibName">梦角</b><small id="ibKind">语音通话</small></div></div><button class="green" id="ibAccept"><svg class="call-ic call-ic-up" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button><button class="red" id="ibDecline"><svg class="call-ic call-ic-down" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(135 12 12)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button></div>
 <div class="full-call ios-call ringing hidden" id="incomingCall">
 <div class="ic-bg"></div>
 <div class="ic-top"><div class="ic-status" id="incKind"></div><div class="ic-name" id="incName">梦角</div><div class="ic-status" id="incStatus" style="font-size:12px;opacity:.7">来电中…</div></div>
 <img class="ic-av" id="incAvatar" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23e9ebf0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%2244%22%20fill%3D%22%23b9bec9%22%2F%3E%3Cpath%20d%3D%22M40%20240c0-52%2036-84%2080-84s80%2032%2080%2084z%22%20fill%3D%22%23b9bec9%22%2F%3E%3C%2Fsvg%3E" alt="">
-<div class="ic-2"><div class="ic-b"><button class="red" id="declineCall">✆</button><span>拒绝</span></div><div class="ic-b"><button class="green" id="acceptCall">✆</button><span>接听</span></div></div>
+<div class="ic-2"><div class="ic-b"><button class="green" id="acceptCall"><svg class="call-ic call-ic-up" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button><span>接听</span></div><div class="ic-b"><button class="red" id="declineCall"><svg class="call-ic call-ic-down" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(135 12 12)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button><span>拒绝</span></div></div>
 </div>
 
 <!-- 拨出 / 语音通话中 -->
@@ -6038,7 +6038,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="ic-b"><button id="switchVideoCall" aria-label="切换视讯">🎥</button><span>切视频</span></div>
 <div class="ic-b"><button data-t="1" class="mic-btn" aria-label="静音" aria-pressed="false"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/><path class="mic-slash" d="M4.5 4.5l15 15"/></svg></button><span>静音</span></div>
 <div class="ic-b"><button>⋯</button><span>更多</span></div>
-<div class="ic-b"><button class="red" id="hangupCall">✆</button><span id="hangText">结束</span></div>
+<div class="ic-b"><button class="red" id="hangupCall"><svg class="call-ic call-ic-down" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(135 12 12)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button><span id="hangText">结束</span></div>
 <div class="ic-b"><button>⌗</button><span>数字键盘</span></div>
 </div>
 </div>
@@ -6054,7 +6054,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="vc-stage"><img id="vcPortrait" src="" alt="立绘"></div><div class="vc-self hidden" id="vcSelf"><video id="vcSelfVideo" autoplay playsinline muted></video><div class="vc-self-off hidden" id="vcSelfOff">镜头已关</div></div><div class="vc-cam-btns hidden" id="vcCamBtns"><button id="vcCamToggle">关镜头</button><button id="vcCamFlip">翻转</button></div>
 <div class="vc-box" id="vcPet"><span class="vc-tag cname">梦角</span><div class="vc-msgs" id="vcPetMsgs"></div></div>
 <div class="vc-box me" id="vcMe"><span class="vc-tag">你</span><div class="vc-msgs" id="vcMeMsgs"></div></div>
-<div class="vc-input"><textarea rows="1" class="chat-enter-input" id="vcInput" placeholder="说点什么…" maxlength="200" disabled></textarea><button id="vcSend" disabled>↑</button><button class="red" id="vcHang">✆</button></div>
+<div class="vc-input"><textarea rows="1" class="chat-enter-input" id="vcInput" placeholder="说点什么…" maxlength="200" disabled></textarea><button id="vcSend" disabled>↑</button><button class="red" id="vcHang"><svg class="call-ic call-ic-down" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(135 12 12)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button></div>
 </div>
 
 <div class="modal hidden" id="modal"><div class="modal-card" id="modalCard"></div></div>
@@ -27047,7 +27047,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-106',SY_SW_VER=265;
+var SY_VERSION='20261226-107',SY_SW_VER=266;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -42134,6 +42134,27 @@ window.__na104={sync:function(){sync104(true)},custom:custom104};
 #naDM #naDMInp{border:0!important;outline:none!important;box-shadow:none!important}
 </style>
 <!--NA106-END-->
-<!--SY_MAIN_END_20261226-106-->
+
+<style>
+/* 20261226-107/-86 來電圖標方向：接聽話筒朝上，拒絕/掛斷話筒朝下橫置；拒絕接聽左右對調 */
+#declineCall,#acceptCall,#hangupCall,#ibDecline,#ibAccept,#vcHang{display:inline-flex!important;align-items:center;justify-content:center}
+.call-ic{width:28px;height:28px;display:block;flex:0 0 auto;pointer-events:none}
+#ibDecline .call-ic,#ibAccept .call-ic,#vcHang .call-ic{width:22px;height:22px}
+</style>
+
+<style id="naFix107Css">
+/* 抖音私信照真版比例縮小：氣泡/頭像/字都小一點（只抖音私信，不動小紅書） */
+#naDM[data-app="dy"] #naDMBody{padding:12px 10px 10px!important;gap:12px!important}
+#naDM[data-app="dy"] #naDMBody .avatar{width:36px!important;height:36px!important}
+#naDM[data-app="dy"] .na-dm-ava .avatar{width:38px!important;height:38px!important}
+#naDM[data-app="dy"] .na-dm-name b{font-size:16px!important}
+#naDM[data-app="dy"] .na-dm-bub{font-size:15px!important;line-height:1.4!important;padding:8px 12px!important;border-radius:11px!important;max-width:min(65vw,400px)!important}
+#naDM[data-app="dy"] .na-dm-bub *{font-size:inherit!important;line-height:inherit!important}
+#naDM[data-app="dy"] .na103-quote{font-size:13px!important;line-height:1.4!important;padding:6px 10px!important;border-radius:9px!important;max-width:min(65vw,400px)!important}
+#naDM[data-app="dy"] .na103-col{max-width:min(70vw,436px)!important;gap:4px!important}
+#naDM[data-app="dy"] #naDMInp{font-size:15px!important;padding:8px 6px!important}
+</style>
+<!--NA107-END-->
+<!--SY_MAIN_END_20261226-107-->
 </body>
 </html>
