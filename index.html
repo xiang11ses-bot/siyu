@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-80">
+<meta name="sy-version" content="20261226-81">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26964,7 +26964,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-80*/
+/*SY_MAIN_END_20261226-81*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27040,7 +27040,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-80',SY_SW_VER=239;
+var SY_VERSION='20261226-81',SY_SW_VER=240;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -32572,6 +32572,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <!--NA-BEGIN-->
 
+<style id="naIconFix">
+#chatScreen .chat-compose button.emo,#chatScreen .chat-compose button.plus,#groupChatScreen .chat-compose button.emo,#groupChatScreen .chat-compose button.plus{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+#chatScreen .wx-voice-btn,#groupChatScreen .wx-voice-btn{background:transparent!important;box-shadow:none!important}
+.moru-round-btn{background:transparent!important;border:0!important;box-shadow:none!important}
+.cx-plus{box-shadow:none!important}
+.im-compose button.im-emoji,.im-compose button.poke-btn{box-shadow:none!important}
+</style>
 <script id="naHostAdapter">
 (function(){
 var NA_APPS=[['nadouyin','仿抖音','douyin'],['naxhs','仿小红书','xhs'],['naloc','地点','loc'],['nawx','天气','wx'],['nacheck','双向查岗','check'],['naemo','情绪条','emo'],['nacook','一起下厨','cook'],['namix','一起调色','mix'],['naalbum','相簿','album'],['nafood','外卖','food'],['nastore','商城','store']];
@@ -39083,8 +39090,24 @@ na_iCheckGo=function(k){na__origICheckGo(k);
  if(NA_HOST.onCheck)setTimeout(function(){var cs=na_cstate();
   var src=(k==='img'||k==='both')?(cs.photoPool&&cs.photoPool.length?cs.photoPool[Math.floor(Math.random()*cs.photoPool.length)]:(cs.photoFallback?(na_char().standing||na_char().avatar):'')):'';
   NA_HOST.onCheck(na_char().id,k,src,na_himPlace)},Math.min((na_cstate().ckDelay||3)*1000,15000)+100)};
+/* 零錢與站內錢包共用 l_wallet（分） */
+function na_walletSync(){try{
+ var raw=na_lsGet('l_wallet');if(!raw)return;
+ var W=JSON.parse(raw);if(!W||!W.bal)return;
+ na_coins=Math.floor((W.bal.me||0)/100);
+}catch(e){}}
+var na__origSave=na_save;
+na_save=function(){na__origSave();clearTimeout(na_saveT);na_saveT=setTimeout(function(){
+ try{var raw=na_lsGet('l_wallet');var W=raw?JSON.parse(raw):{bal:{me:100000},tx:[],kin:[]};
+  if(!W.bal)W.bal={me:100000};
+  W.bal.me=Math.round(na_coins*100);
+  na_lsSet('l_wallet',JSON.stringify(W));
+  if(typeof loadWallet==='function')try{loadWallet()}catch(e){}
+ }catch(e){}
+ na__origSave();
+},450)};
 
-function na_boot(){var fresh=na_load();
+function na_boot(){var fresh=na_load();na_walletSync();
  na_checkMode();na_resetChat();na_renderCkPool();na_renderEmo();na_renderMarket();na_renderCook();na_mixInit();na_renderAlbum();na_renderFood();na_renderStore();na_mountWxPickers();na_renderAnchors();na_updDist();na_renderWxPack();
  na_syncChar(fresh);}
 NA.close=function(){var r=document.querySelector('.na-root');if(r)r.style.display='none';na_save();if(NA_HOST.onClose)NA_HOST.onClose()};
