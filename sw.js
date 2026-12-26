@@ -6,9 +6,10 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v269';
-const SHELL_VER='20261226-110';const SHELL_NUM=20261226110;
-const BAD_SHELLS=[20261226108]; /* -108 開站即無限遞迴崩潰，絕不再餵給頁面，走救援頁直拉新殼 */
+const VERSION='v270';
+const SHELL_VER='20261226-111';const SHELL_NUM=20261226111;
+const RESCUE_MIN=20261226110; /* 救援至少要進已修遞迴的 -110，Pages 未同步到 -111 時不卡死等 */
+const BAD_SHELLS=[20261226108,20261226109]; /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -18,6 +19,15 @@ const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 const NO_CACHE=/^\/(api|v1|ai|chat|completions?)(\/|$)/i;
 function shellComplete(t){return typeof t==='string'&&t.length>500000&&t.includes('id="mainApp"')&&t.includes('window.__appReady=1')&&/SY_MAIN_END_\d{8}/.test(t)&&/<\/html>\s*$/.test(t)}
 function shellVer(t){const m=/SY_VERSION='(\d{8})-(\d+)'/.exec(t||'');return m?parseInt(m[1],10)*1000+parseInt(m[2],10):0}
+function shellVerHead(t){const m=/sy-version" content="(\d{8})-(\d+)"/.exec(t||'');return m?parseInt(m[1],10)*1000+parseInt(m[2],10):shellVer(t)}
+async function actualShellVer(res){try{
+ if(res.body&&res.body.getReader&&typeof TextDecoder!=='undefined'){
+  const rd=res.body.getReader(),dec=new TextDecoder();let t='';
+  while(t.length<131072){const x=await rd.read();if(x.done)break;t+=dec.decode(x.value,{stream:true});const v=shellVerHead(t);if(v){try{rd.cancel()}catch(_){}return v}}
+  try{rd.cancel()}catch(_){}return shellVerHead(t);
+ }
+ const t=await race(res.text(),9000,'');return shellVerHead(t);
+}catch(_){return 0}}
 function verNum(v){const m=/^(\d{8})-(\d+)$/.exec(String(v||''));return m?parseInt(m[1],10)*1000+parseInt(m[2],10):0}
 function race(p,ms,fallback){return Promise.race([Promise.resolve(p).catch(()=>fallback),new Promise(r=>setTimeout(()=>r(fallback),ms))])}
 async function validShell(res){if(!res)return false;return race(res.clone().text().then(t=>shellComplete(t)),9000,false)}
@@ -52,7 +62,7 @@ async function fetchShellRaw(){
    parts.push(dec.decode());text=parts.join('');
   }else{text=await res.text()}
   if(!shellComplete(text))return null;
-  return{text,ver:shellVer(text)};
+  return{text,ver:shellVerHead(text)};
  }catch(_){return null}finally{if(stall)clearTimeout(stall)}
 }
 async function cachedMetaVer(cache){
@@ -80,8 +90,15 @@ async function anyCachedShell(){if(!self.caches)return null;
  const cache=await race(caches.open(CACHE),2500,null);
  const own=cache?await race(cache.match('./index.html'),2500,null):null;
  if(own){
-  const mv=await cachedMetaVer(cache);
-  if(mv>0)return{res:own,own:true,ver:mv};
+  /* -111 救殼根治：絕不只信 meta。meta 說新版、殼其實是崩版時，
+     舊版直接餵崩殼且 updateShell 以為已最新永遠不修（自用是實測殼版本才救回）。
+     讀殼頭 meta 實測版本，meta 不符就按實測走並修回 meta。 */
+  const av=await actualShellVer(own.clone());
+  if(av>0){
+   const mv=await cachedMetaVer(cache);
+   if(mv!==av){try{await cache.put('./__sy_shell_ver',new Response(JSON.stringify({ver:av,ok:1})))}catch(_){}}
+   return{res:own,own:true,ver:av};
+  }
   const ot=await race(own.clone().text(),9000,'');
   if(ot&&shellComplete(ot)){
    try{await cache.put('./__sy_shell_ver',new Response(JSON.stringify({ver:shellVer(ot),ok:1})))}catch(_){}
@@ -91,7 +108,7 @@ async function anyCachedShell(){if(!self.caches)return null;
   return null;
  }
  const any=await race(caches.match('./index.html'),2500,null)||await race(caches.match('./'),2500,null);
- if(any){const at=await race(any.clone().text(),9000,'');if(at&&shellComplete(at))return{res:any,own:false,ver:shellVer(at)}}
+ if(any){const av=await actualShellVer(any.clone());if(av>0)return{res:any,own:false,ver:av};const at=await race(any.clone().text(),9000,'');if(at&&shellComplete(at))return{res:any,own:false,ver:shellVer(at)}}
  return null;
 }
 
@@ -109,7 +126,7 @@ const put=async()=>{
  const cache=await caches.open(CACHE);
  await cache.put('./index.html',res.clone());
  const back=await cache.match('./index.html');
- if(!back||!await validShell(back)){await cache.delete('./index.html');await cache.delete('./__sy_shell_ver');throw new Error('shell readback invalid')}
+ if(!back||!await validShell(back)||(ver&&await actualShellVer(back.clone())!==parseInt(ver,10))){await cache.delete('./index.html');await cache.delete('./__sy_shell_ver');throw new Error('shell readback invalid')}
  if(ver)await cache.put('./__sy_shell_ver',new Response(JSON.stringify({ver:parseInt(ver,10)||0,ok:1})));
 };
 /* 不用 race 掐写入：掐了写入还在后台跑、旧缓存又被清掉，
@@ -155,8 +172,9 @@ const url=new URL(req.url);
 const sameOrigin=url.origin===self.location.origin;
 if(!sameOrigin&&!FONT_HOSTS.includes(url.hostname))return;
 if(sameOrigin&&NO_CACHE.test(url.pathname))return;
-if(sameOrigin&&url.searchParams.has('__syrescue')){event.respondWith((async()=>{const res=await fetchShellOne(0,0);if(res&&!BAD_SHELLS.includes(parseInt(res.headers.get('x-sy-ver')||'0',10))){event.waitUntil(cacheShell(res.clone()));return res}return new Response('',{status:503,statusText:'Rescue pending'})})());return}
+if(sameOrigin&&url.searchParams.has('__syrescue')){event.respondWith((async()=>{const res=await fetchShellOne(RESCUE_MIN,0);if(res){event.waitUntil(cacheShell(res.clone()));return res}return new Response('',{status:503,statusText:'Rescue pending'})})());return}
 if(sameOrigin&&(url.pathname.endsWith('/sw.js')||url.pathname.endsWith('/app/version.json')||url.searchParams.has('__vcheck')))return;
+if(sameOrigin&&url.pathname.endsWith('/index.html'))return; /* -111：資產路徑絕不覆寫外殼快取，避免 CDN 滯後舊殼蓋掉新殼、meta 卻說新版 */
 if(req.mode==='navigate'){event.respondWith(handleNavigate(event).catch(()=>offlineRes()));return}
 event.respondWith(handleAsset(event,req,sameOrigin).catch(()=>new Response('',{status:504,statusText:'Offline'})));
 });
@@ -179,11 +197,11 @@ const cachedOk=!!cached;
 if(cachedOk&&BAD_SHELLS.includes(cached.ver)){event.waitUntil(updateShell());return offlineRes()}
 if(cachedOk){event.waitUntil(updateShell());return cached.res}
 if(recovering){
- const res=await fetchShellOne(0,0);
+ const res=await fetchShellOne(RESCUE_MIN,0);
  if(res){event.waitUntil(cacheShell(res.clone()));return res}
  return offlineRes();
 }
-const res=await fetchShellOne(0,0); /* 无缓存：停滞超时拉取，拉不到给自救页自动重试 */
+const res=await fetchShellOne(RESCUE_MIN,0); /* 无缓存：停滞超时拉取，拉不到给自救页自动重试 */
 if(res){event.waitUntil(cacheShell(res.clone()));return res}
 return offlineRes();
 }
@@ -194,7 +212,7 @@ try{
 if(Date.now()-lastShellCheck<15*1000)return;
 lastShellCheck=Date.now();
 const cache=await race(caches.open(CACHE),3000,null);
-const ownVer=await anyMetaVer();
+const cachedNow=await anyCachedShell();const ownVer=cachedNow?cachedNow.ver:0; /* 實測殼版本，不信任任一快取 meta 的最大值 */
 const ctl=(()=>{try{return new AbortController()}catch(_){return null}})();
 const to=ctl?setTimeout(()=>{try{ctl.abort()}catch(_){}},6000):null;
 let latest=0;
@@ -205,7 +223,8 @@ try{
 if(to)clearTimeout(to);
 const target=Math.max(latest||0,SHELL_NUM);
 if(ownVer&&ownVer>=target)return; /* ownVer=0（无 meta/外壳坏）必须直拉修复，不许跳过；version.json 滯後也不擋新殼 */
-const res=await fetchShellOne(target,0);
+let res=await fetchShellOne(target,0);
+if(!res&&(!ownVer||BAD_SHELLS.includes(ownVer)))res=await fetchShellOne(RESCUE_MIN,0); /* Pages 未同步到最新時先用已修版替掉崩殼 */
 if(!res)return;
 const newVer=parseInt(res.headers.get('x-sy-ver')||'0',10)||0;
 if(ownVer&&newVer<ownVer)return;

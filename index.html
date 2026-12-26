@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-110">
+<meta name="sy-version" content="20261226-111">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27048,7 +27048,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-110',SY_SW_VER=269;
+var SY_VERSION='20261226-111',SY_SW_VER=270;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -41016,16 +41016,8 @@ function evidence(){
 }
 function cleanIds(ids,dl){
  ids=(ids||[]).filter(function(x,i,a){return a.indexOf(x)===i});
- var newIds=NEWAPPS.map(function(p){return p[0]}).filter(function(id){return !CORE[id]});
- var allNew=newIds.every(function(id){return ids.indexOf(id)>=0});
- if(allNew){ /* 全部新 APP 都已安裝 = 更新污染，不是用戶一個個下載的 */
-  var ev=evidence();
-  ids=ids.filter(function(id){
-   if(CORE[id])return true;
-   if(newIds.indexOf(id)>=0)return !!ev[id]||!!(dl&&dl[id]); /* 有真下載時間戳的保留，污染沒有 */
-   return true; /* 舊 APP 不動 */
-  });
- }
+ /* -111：移除「全部新 APP 已安裝=污染」判定——真把 11 個全下載的人
+    被誤刪到只剩有證據的。安裝只認明確清單+商城獲取寫入，不再猜。 */
  Object.keys(CORE).forEach(function(id){if(ids.indexOf(id)<0)ids.push(id)});
  return ids;
 }
@@ -43586,6 +43578,73 @@ window.__na108Perf={standee:applyStandeeEarly,pinBusy:pinBusy,loc:refreshLocAvat
 })();
 </script>
 <!--NA108PERF-END-->
-<!--SY_MAIN_END_20261226-110-->
+<!--NA111RECOVER-BEGIN-->
+<script id="naFix111Recover">
+(function(){
+/* 新 APP 全不見救回：舊 cleanIds 把「全部新 APP 都下載過」判成污染，
+   只留有使用證據的，其餘從安裝清單+桌面佈局刪掉（資料 l_newapps_v1 還在）。
+   本模組一次性依佈局/卸載名單/使用證據把新 APP 全裝回，位置盡量照備份佈局，
+   不動任何資料；cleanIds 的全裝判定已移除，不會再刪。商城渲染加防崩。 */
+var NEWAPPS=[['douyin','nadouyin'],['na_xhs','naxhs'],['loc','naloc'],['wx','nawx'],['check','nacheck'],['emo','naemo'],['cook','nacook'],['mix','namix'],['album','naalbum'],['food','nafood'],['storeapp','nastore']];
+function lsGet(k){try{var v=(window.LSX&&LSX.getItem(k));if(v!=null)return v}catch(e){}try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{if(window.LSX)LSX.setItem(k,v)}catch(e){}try{localStorage.setItem(k,v)}catch(e){}}
+function readJson(k,d){try{var v=JSON.parse(lsGet(k)||'null');return v==null?d:v}catch(e){return d}}
+function layoutNaIcons(lay){var out={};try{(lay&&lay.pages||[]).forEach(function(pg,pi){(pg||[]).forEach(function(it){if(it&&typeof it.k==='string'&&it.k.indexOf('app:na')===0)out[it.k]={page:pi,x:it.x|0,y:it.y|0}})})}catch(e){}return out}
+function recover(){
+ try{
+  if(lsGet('l_na_recover_111'))return;
+  var rec=readJson('l_installed_apps_v3',null)||{ids:[],dl:{}};
+  var ids=Array.isArray(rec.ids)?rec.ids.slice():[];
+  var missing=NEWAPPS.filter(function(p){return ids.indexOf(p[0])<0});
+  if(!missing.length){lsSet('l_na_recover_111','1');return}
+  var layIcons=layoutNaIcons(readJson('l_free_layout_v1',null));
+  var bakIcons=layoutNaIcons(readJson('l_free_layout_bak_v1',null));
+  var un=readJson('l_uninstalled_apps',[]);if(!Array.isArray(un))un=[];
+  var unNa=NEWAPPS.filter(function(p){return un.indexOf(p[1])>=0}).length;
+  var st=readJson('l_newapps_v1',{})||{};
+  var hasData=!!(st.chars&&Object.keys(st.chars).length)||!!(st.fdOrders&&st.fdOrders.length)||!!(st.cookBook&&st.cookBook.length)||!!st.myCity;
+  var iconCount=Object.keys(layIcons).length+Object.keys(bakIcons).length;
+  if(!(iconCount>=2||unNa>=3||hasData))return; /* 真沒下載過的人不硬裝，等商城獲取 */
+  var dl=Object.assign({},rec.dl||{});
+  NEWAPPS.forEach(function(p){if(ids.indexOf(p[0])<0)ids.push(p[0]);if(!dl[p[0]])dl[p[0]]=Date.now()});
+  ['settings','desktop'].forEach(function(id){if(ids.indexOf(id)<0)ids.push(id)});
+  lsSet('l_installed_apps_v3',JSON.stringify({v:3,ids:ids,dl:dl}));
+  lsSet('l_installed_apps_v2',JSON.stringify({v:2,ids:ids}));
+  lsSet('l_uninstalled_apps',JSON.stringify(un.filter(function(h){return !NEWAPPS.some(function(p){return p[1]===h})})));
+  lsSet('l_na_recover_111','1');
+  /* 圖標放回：備份佈局有舊位置且空位就照舊，否則 freeInsert 找空位，不搬既有圖標 */
+  try{
+   if(typeof freeLoad==='function'){
+    var fl=freeLoad(),seen={};
+    fl.pages.forEach(function(pg){pg.forEach(function(it){seen[it.k]=1})});
+    NEWAPPS.forEach(function(p){
+     var k='app:'+p[1];if(seen[k])return;
+     var pos=bakIcons[k]||layIcons[k],placed=false;
+     if(pos&&fl.pages[pos.page]){
+      var clash=fl.pages[pos.page].some(function(it){return it.x===pos.x&&it.y===pos.y});
+      if(!clash){fl.pages[pos.page].push({k:k,x:pos.x,y:pos.y,w:1,h:1});placed=true}
+     }
+     if(!placed&&typeof freeInsert==='function')freeInsert(1,{k:k,x:0,y:99,w:1,h:1});
+    });
+    if(typeof freePersist==='function')freePersist();
+    if(typeof renderPager==='function')renderPager();
+   }
+  }catch(e){}
+  if(window.__na98&&__na98.reconcile)__na98.reconcile(true);
+ }catch(e){}
+}
+/* 商城不許再崩站：渲染/開啟任何錯誤都吞掉，不拖垮整站 */
+['na_renderStore','na_openStore'].forEach(function(fn){
+ var orig=window[fn];if(!orig||orig.__na111)return;
+ var wrapped=function(){try{return orig.apply(this,arguments)}catch(e){try{console.warn(fn,e)}catch(_){}return null}};
+ wrapped.__na111=1;window[fn]=wrapped;
+});
+recover();
+[400,1600,4200].forEach(function(ms){setTimeout(function(){recover();if(window.__na98&&__na98.reconcile)__na98.reconcile(true)},ms)});
+window.__na111Recover=recover;
+})();
+</script>
+<!--NA111RECOVER-END-->
+<!--SY_MAIN_END_20261226-111-->
 </body>
 </html>
