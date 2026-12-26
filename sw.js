@@ -6,8 +6,9 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v268';
-const SHELL_VER='20261226-109';const SHELL_NUM=20261226109;
+const VERSION='v269';
+const SHELL_VER='20261226-110';const SHELL_NUM=20261226110;
+const BAD_SHELLS=[20261226108]; /* -108 開站即無限遞迴崩潰，絕不再餵給頁面，走救援頁直拉新殼 */
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -20,12 +21,19 @@ function shellVer(t){const m=/SY_VERSION='(\d{8})-(\d+)'/.exec(t||'');return m?p
 function verNum(v){const m=/^(\d{8})-(\d+)$/.exec(String(v||''));return m?parseInt(m[1],10)*1000+parseInt(m[2],10):0}
 function race(p,ms,fallback){return Promise.race([Promise.resolve(p).catch(()=>fallback),new Promise(r=>setTimeout(()=>r(fallback),ms))])}
 async function validShell(res){if(!res)return false;return race(res.clone().text().then(t=>shellComplete(t)),9000,false)}
-const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:30vh 24px 0;color:#4a4066;background:#f6f7f9"><div id="m">正在载入私屿…<br><span style="font-size:13px;color:#8a81a3">资料不会丢，不要清除网站数据。</span></div><script>var SRC="./index.html?__vcheck="+Date.now(),RUN=0;function ok(t){return t&&t.length>500000&&t.indexOf("mainApp")>0&&t.indexOf("__appReady")>0}function enter(t){if(t.indexOf("<base")<0)t=t.replace(/<head[^>]*>/i,"$&<base href=\""+location.origin+location.pathname.replace(/[^/]*$/,"")+"\">");document.open();document.write(t);document.close()}function syFix(){var m=document.getElementById("m"),run=++RUN,tries=0;function fail(){if(run!==RUN)return;if(RUN>=3){m.innerHTML="载入还没成功，网络可能不稳。<br><span style=\"font-size:13px;color:#8a81a3\">资料都在，不要清除网站数据。完全关掉私屿再打开试一次。</span>";return}m.innerHTML="正在自动恢复载入…<br><span style=\"font-size:13px;color:#8a81a3\">资料都在，不要清除网站数据。</span>";setTimeout(syFix,4000)}function attempt(){if(run!==RUN)return;if(++tries>3){fail();return}m.innerHTML="正在载入私屿…"+(tries>1?"（第 "+tries+" 次）":"")+"<br><span style=\"font-size:13px;color:#8a81a3\">资料不会丢，不要清除网站数据。</span>";var ctl=null;try{ctl=new AbortController()}catch(e){}var stall=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},45000);function arm(){clearTimeout(stall);stall=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},15000)}fetch(SRC,{cache:"no-store",signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;arm();if(r.body&&r.body.getReader&&window.TextDecoder){var rd=r.body.getReader(),dec=new TextDecoder(),parts=[],got=0;function step(){return rd.read().then(function(x){if(x.done)return parts.join("");arm();got+=x.value.length;parts.push(dec.decode(x.value,{stream:true}));if(run===RUN)m.innerHTML="正在载入私屿…已载入 "+(got/1048576).toFixed(1)+" MB<br><span style=\"font-size:13px;color:#8a81a3\">资料不会丢，不要清除网站数据。</span>";return step()})}return step()}return r.text()}).then(function(t){clearTimeout(stall);if(run!==RUN)return;if(!ok(t))throw 0;enter(t)}).catch(function(){clearTimeout(stall);if(run!==RUN)return;setTimeout(attempt,800)})}attempt()}syFix();<\/script></body>';
+const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:30vh 24px 0;color:#4a4066;background:#f6f7f9"><div id="m">正在载入私屿…<br><span style="font-size:13px;color:#8a81a3">资料不会丢，不要清除网站数据。</span></div><script>var SRC="./index.html?__syrescue="+Date.now(),RUN=0;function ok(t){return t&&t.length>500000&&t.indexOf("mainApp")>0&&t.indexOf("__appReady")>0}function enter(t){if(t.indexOf("<base")<0)t=t.replace(/<head[^>]*>/i,"$&<base href=\""+location.origin+location.pathname.replace(/[^/]*$/,"")+"\">");document.open();document.write(t);document.close()}function syFix(){var m=document.getElementById("m"),run=++RUN,tries=0;function fail(){if(run!==RUN)return;if(RUN>=3){m.innerHTML="载入还没成功，网络可能不稳。<br><span style=\"font-size:13px;color:#8a81a3\">资料都在，不要清除网站数据。完全关掉私屿再打开试一次。</span><br><br><button onclick="syFix()" style="font-size:15px;padding:10px 26px;border-radius:20px;border:0;background:#4a4066;color:#fff">重新载入</button>";return}m.innerHTML="正在自动恢复载入…<br><span style=\"font-size:13px;color:#8a81a3\">资料都在，不要清除网站数据。</span>";setTimeout(syFix,4000)}function attempt(){if(run!==RUN)return;if(++tries>3){fail();return}m.innerHTML="正在载入私屿…"+(tries>1?"（第 "+tries+" 次）":"")+"<br><span style=\"font-size:13px;color:#8a81a3\">资料不会丢，不要清除网站数据。</span>";var ctl=null;try{ctl=new AbortController()}catch(e){}var stall=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},45000);function arm(){clearTimeout(stall);stall=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},15000)}fetch(SRC,{cache:"no-store",signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;arm();if(r.body&&r.body.getReader&&window.TextDecoder){var rd=r.body.getReader(),dec=new TextDecoder(),parts=[],got=0;function step(){return rd.read().then(function(x){if(x.done)return parts.join("");arm();got+=x.value.length;parts.push(dec.decode(x.value,{stream:true}));if(run===RUN)m.innerHTML="正在载入私屿…已载入 "+(got/1048576).toFixed(1)+" MB<br><span style=\"font-size:13px;color:#8a81a3\">资料不会丢，不要清除网站数据。</span>";return step()})}return step()}return r.text()}).then(function(t){clearTimeout(stall);if(run!==RUN)return;if(!ok(t))throw 0;enter(t)}).catch(function(){clearTimeout(stall);if(run!==RUN)return;setTimeout(attempt,800)})}attempt()}syFix();<\/script></body>';
 function offlineRes(){return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;charset=utf-8'}})}
 
 /* 一条线路拉外壳（20261225-33）：只走 jsDelivr，不再多线路竞速/换线路。
  * 镜像若比本机缓存旧就不用，绝不降级；拉不到退回缓存/自救页。 */
+let __shellP=null;
+function fetchShellShared(){if(!__shellP){__shellP=fetchShellRaw().finally(()=>{__shellP=null})}return __shellP}
 async function fetchShellOne(minVer,ms){
+ const r=await fetchShellShared();if(!r)return null;
+ if(minVer&&r.ver<minVer)return null;
+ return new Response(r.text,{status:200,headers:{'Content-Type':'text/html;charset=utf-8','x-sy-ver':String(r.ver)}});
+}
+async function fetchShellRaw(){
  /* 20261225-43 根治升不上去：旧版用总时长超时，4.2MB 外壳在慢网络下
     还没下完就被掐断、每次从零重下，永远升不上去。改成停滞超时：
     只要还在下就不掐，20 秒没数据才断。 */
@@ -44,8 +52,7 @@ async function fetchShellOne(minVer,ms){
    parts.push(dec.decode());text=parts.join('');
   }else{text=await res.text()}
   if(!shellComplete(text))return null;
-  if(minVer&&shellVer(text)<minVer)return null;
-  return new Response(text,{status:200,headers:{'Content-Type':'text/html;charset=utf-8','x-sy-ver':String(shellVer(text))}});
+  return{text,ver:shellVer(text)};
  }catch(_){return null}finally{if(stall)clearTimeout(stall)}
 }
 async function cachedMetaVer(cache){
@@ -74,16 +81,17 @@ async function anyCachedShell(){if(!self.caches)return null;
  const own=cache?await race(cache.match('./index.html'),2500,null):null;
  if(own){
   const mv=await cachedMetaVer(cache);
-  if(mv>0)return{res:own,own:true};
-  if(await validShell(own)){
-   try{const t=await race(own.clone().text(),9000,'');await cache.put('./__sy_shell_ver',new Response(JSON.stringify({ver:shellVer(t),ok:1})))}catch(_){}
-   return{res:own,own:true};
+  if(mv>0)return{res:own,own:true,ver:mv};
+  const ot=await race(own.clone().text(),9000,'');
+  if(ot&&shellComplete(ot)){
+   try{await cache.put('./__sy_shell_ver',new Response(JSON.stringify({ver:shellVer(ot),ok:1})))}catch(_){}
+   return{res:own,own:true,ver:shellVer(ot)};
   }
   try{await cache.delete('./index.html');await cache.delete('./__sy_shell_ver')}catch(_){}
   return null;
  }
  const any=await race(caches.match('./index.html'),2500,null)||await race(caches.match('./'),2500,null);
- if(any&&await validShell(any))return{res:any,own:false};
+ if(any){const at=await race(any.clone().text(),9000,'');if(at&&shellComplete(at))return{res:any,own:false,ver:shellVer(at)}}
  return null;
 }
 
@@ -147,6 +155,7 @@ const url=new URL(req.url);
 const sameOrigin=url.origin===self.location.origin;
 if(!sameOrigin&&!FONT_HOSTS.includes(url.hostname))return;
 if(sameOrigin&&NO_CACHE.test(url.pathname))return;
+if(sameOrigin&&url.searchParams.has('__syrescue')){event.respondWith((async()=>{const res=await fetchShellOne(0,0);if(res&&!BAD_SHELLS.includes(parseInt(res.headers.get('x-sy-ver')||'0',10))){event.waitUntil(cacheShell(res.clone()));return res}return new Response('',{status:503,statusText:'Rescue pending'})})());return}
 if(sameOrigin&&(url.pathname.endsWith('/sw.js')||url.pathname.endsWith('/app/version.json')||url.searchParams.has('__vcheck')))return;
 if(req.mode==='navigate'){event.respondWith(handleNavigate(event).catch(()=>offlineRes()));return}
 event.respondWith(handleAsset(event,req,sameOrigin).catch(()=>new Response('',{status:504,statusText:'Offline'})));
@@ -167,6 +176,7 @@ const cachedOk=!!cached;
    页面收到通知后在开机窗口自动换上，或弹可点的小提示。 */
 /* 20261225-44：有缓存一律立刻进站（包括 syboot/syfresh 恢复跳转），
    绝不先等网络拉新版——等不到就白屏/落到原生没能载入页。新版后台下。 */
+if(cachedOk&&BAD_SHELLS.includes(cached.ver)){event.waitUntil(updateShell());return offlineRes()}
 if(cachedOk){event.waitUntil(updateShell());return cached.res}
 if(recovering){
  const res=await fetchShellOne(0,0);
@@ -207,7 +217,7 @@ cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION,shellChanged:t
 /* -83 已白屏舊殼自動恢復：快取無完整性 meta（ownVer=0）代表舊殼壞/缺，
    新殼驗證寫入後把窗口原地導到新殼一次；meta 已寫，下次不再導，不循環。
    正常使用中（ownVer>0）只通知頁面彈藥丸，不打斷。不清用戶數據。 */
-if(!ownVer){for(const c of cs){try{await c.navigate(c.url)}catch(_){}}}
+if(!ownVer||BAD_SHELLS.includes(ownVer)){for(const c of cs){try{await c.navigate(c.url)}catch(_){}}}
 return newVer;
 }catch(_){return 0}
 }
