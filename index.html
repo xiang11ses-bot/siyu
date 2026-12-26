@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-101">
+<meta name="sy-version" content="20261226-102">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26971,7 +26971,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-101*/
+/*SY_MAIN_END_20261226-102*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27047,7 +27047,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-101',SY_SW_VER=260;
+var SY_VERSION='20261226-102',SY_SW_VER=261;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -32621,11 +32621,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
-<!--SY_MAIN_END_20261226-101-->
-<!--SY_MAIN_END_20261226-101-->
-<!--SY_MAIN_END_20261226-101-->
-<!--SY_MAIN_END_20261226-101-->
-<!--SY_MAIN_END_20261226-101-->
+<!--SY_MAIN_END_20261226-102-->
+<!--SY_MAIN_END_20261226-102-->
+<!--SY_MAIN_END_20261226-102-->
+<!--SY_MAIN_END_20261226-102-->
+<!--SY_MAIN_END_20261226-102-->
 <!--NA-BEGIN-->
 
 <style id="naIconFix">
@@ -39446,7 +39446,7 @@ na_boot();
 
 </script>
 <!--NA-END-->
-<!--SY_MAIN_END_20261226-101-->
+<!--SY_MAIN_END_20261226-102-->
 <style id="naScaleFix">
 /* 真小红书/抖音比例：整体缩小，不像老人机 */
 .na-root .xhs-top{padding:10px 13px 7px;gap:10px}
@@ -41370,6 +41370,253 @@ window.__na80={sync:fix};
 .home-screen .wg-empty{background:rgba(255,255,255,.4);border-color:rgba(255,255,255,.8);color:#6a6e7c}
 </style>
 <!--NA101-END-->
-<!--SY_MAIN_END_20261226-101-->
+
+<style id="naFix102Css">
+.avatar,.av-role img,#homeMeAv,#homePetAv{-webkit-touch-callout:none}
+.dual-capsule .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#na102Sheet{position:fixed;inset:0;z-index:2147483006;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;font-family:"Noto Sans SC","Noto Sans TC",sans-serif}
+#na102Sheet .na102-card{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:78vh;overflow:auto}
+#na102Sheet h4{margin:0 0 4px;font-size:16px;color:#222}
+#na102Sheet p{margin:0 0 12px;font-size:12.5px;color:#999;line-height:1.7}
+#na102Sheet .na102-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#f7f7f5;border:0;border-radius:14px;padding:10px 12px;margin:8px 0;cursor:pointer;font:inherit}
+#na102Sheet .na102-row b{flex:1;font-size:14.5px;color:#222}
+#na102Sheet .na102-row small{color:#aaa;font-size:12px}
+#na102Sheet .na102-close{width:100%;background:#222;color:#fff;border:0;border-radius:12px;padding:12px 0;font-size:14px;font-weight:700;margin-top:8px;cursor:pointer}
+</style>
+<script id="naFix102">
+(function(){
+/* 头像自己设置：商城双人胶囊用自己梦角名+自己设置的头像（没设显示他名字首字，不再写死 L/Load）；
+   旧+新 APP 任何头像长按都能换（我的/每位梦角），换好全站同步；
+   新 APP 里写死的 L/葙/梦角二三/她家地址学校一并清掉，改当前梦角与自己。 */
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lsGet(k){try{return (typeof ls==='function')?ls(k):localStorage.getItem(k)}catch(e){return null}}
+function lsSet2(k,v){try{if(typeof lsSet==='function')lsSet(k,v);else localStorage.setItem(k,v)}catch(e){}}
+function chars(){try{if(typeof loadCharacters==='function'){var a=loadCharacters();if(a&&a.length)return a}}catch(e){}
+ try{if(window.NA_HOST&&NA_HOST.chars)return NA_HOST.chars()}catch(e){} return []}
+function curChar(){try{if(typeof na_char==='function'){var c=na_char();if(c&&c.name)return c}}catch(e){}
+ var cs=chars();return cs[0]||{id:'',name:'他',avatar:''}}
+function rawChar(id){var cs=chars();for(var i=0;i<cs.length;i++)if(cs[i].id===id)return cs[i];return null}
+function isPh(src){return !src||/^data:image\/svg\+xml/.test(String(src))}
+function hisAvatar(c){
+ if(c&&c.id&&c.id===curChar().id){
+  try{var cs=(typeof na_cstate==='function')?na_cstate():null;
+   if(cs){if(cs.emoAvatar)return cs.emoAvatar;
+    var hp=cs.soc&&cs.soc.hisProf;
+    if(hp){if(hp.dy&&hp.dy.avatar)return hp.dy.avatar;if(hp.xhs&&hp.xhs.avatar)return hp.xhs.avatar;if(hp.na_xhs&&hp.na_xhs.avatar)return hp.na_xhs.avatar}}
+  }catch(e){}
+ }
+ var r=c&&rawChar(c.id);if(r&&r.avatar&&!isPh(r.avatar))return r.avatar;
+ var lp=lsGet('l_chat_pet');if(lp&&!isPh(lp)&&(c.id==='load'||!r))return lp;
+ if(c&&c.avatar&&!isPh(c.avatar))return c.avatar;
+ return ''}
+function myName(){return lsGet('l_name_user')||'我'}
+function myAvatar(){var v=lsGet('l_chat_me');if(v&&!isPh(v))return v;
+ try{if(typeof na_prof!=='undefined'&&na_prof){if(na_prof.dy&&na_prof.dy.avatar)return na_prof.dy.avatar;
+  if(na_prof.na_xhs&&na_prof.na_xhs.avatar)return na_prof.na_xhs.avatar}}catch(e){}
+ return ''}
+function ini(name,fb){name=String(name||'').trim();return name?name.slice(0,1):fb}
+function avHtml(src,cls,letter,size){
+ if(src)return '<span class="avatar '+cls+'" style="width:'+size+'px;height:'+size+'px"><img src="'+esc(src)+'" alt=""></span>';
+ return '<span class="avatar '+cls+'" style="width:'+size+'px;height:'+size+'px">'+esc(letter)+'</span>'}
+function toast102(t){try{if(typeof toast==='function'){toast(t);return}}catch(e){}
+ try{if(typeof na_toast==='function')na_toast('dyToast',t)}catch(e){}}
+
+/* ---- 商城/首页双人胶囊：我和<自己梦角>，头像自己设置的 ---- */
+function patchCapsule(){
+ var c=curChar(),hn=c.name||'他',ha=hisAvatar(c),ma=myAvatar(),mn=myName();
+ document.querySelectorAll('.dual-capsule').forEach(function(b){
+  var sig=mn+'|'+(ma?'1':'0')+'|'+hn+'|'+(ha?'1':'0')+'|'+(ha?ha.length:0)+'|'+(ma?ma.length:0);
+  if(b.dataset.na102===sig)return;b.dataset.na102=sig;
+  var chev=b.querySelector('svg');
+  b.innerHTML=avHtml(ma,'a-me',ini(mn,'我'),32)+avHtml(ha,'a-load',ini(hn,'他'),32)
+   +'<span>我和 '+esc(hn)+'</span>'+(chev?chev.outerHTML:'');
+  b.title='长按头像可以换头像';
+ });
+ document.querySelectorAll('.capsule-menu').forEach(function(m){
+  if(m.querySelector('.na102-avbtn'))return;
+  var b1=document.createElement('button');b1.className='na102-avbtn';b1.textContent='换我的头像';
+  b1.onclick=function(){pickAvatar('me')};
+  var b2=document.createElement('button');b2.className='na102-avbtn';b2.textContent='换他的头像';
+  b2.onclick=function(){pickAvatar(curChar().id)};
+  m.appendChild(b1);m.appendChild(b2);
+ });
+}
+
+/* ---- 新 APP 写死清理：L/葙 字母头像、Load/梦角二三、她家地址学校 ---- */
+function patchNa(){
+ var root=document.querySelector('.na-root');if(!root)return;
+ var c=curChar(),hn=c.name||'他',ha=hisAvatar(c),ma=myAvatar(),mn=myName();
+ root.querySelectorAll('.avatar.a-load,.avatar.a-b,.avatar.a-c').forEach(function(el){
+  if(el.querySelector('img'))return;
+  var t=(el.textContent||'').trim();
+  if(t==='L'||t==='二'||t==='三'){
+   if(ha)el.innerHTML='<img src="'+esc(ha)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">';
+   else el.textContent=ini(hn,'他');
+  }});
+ root.querySelectorAll('.avatar.a-me').forEach(function(el){
+  if(el.querySelector('img'))return;
+  var t=(el.textContent||'').trim();
+  if(t==='我'||t==='葙'){
+   if(ma)el.innerHTML='<img src="'+esc(ma)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">';
+   else el.textContent=ini(mn,'我');
+  }});
+ /* 假梦角按钮（抖音/小红书故事与列表里没被真实列表盖掉时）直接藏掉，不留梦角二三 */
+ root.querySelectorAll('.dy-story,.dy-chat,.xhs-chat').forEach(function(el){
+  var t=el.textContent||'';
+  if(t.indexOf('梦角二')>=0||t.indexOf('梦角三')>=0)el.style.display='none';
+ });
+ /* 文案里的写死名字/地址（跳过用户自己的字卡/气泡/笔记内容） */
+ var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){
+  var v=n.nodeValue;if(!v)return;
+  if(v.indexOf('Load')<0&&v.indexOf('永康')<0&&v.indexOf('家齐')<0&&v.indexOf('梦角二')<0&&v.indexOf('梦角三')<0)return;
+  var p=n.parentElement;
+  if(p&&p.closest('.bub2,.bubble,.chat-bubble,.cap,.note,.xhs-note-body,textarea,input,[contenteditable]'))return;
+  var nv=v.replace(/送到 · 家 · 永康区中华路/g,'送到 · 家')
+          .replace(/家 · 永康区中华路/g,'家')
+          .replace(/学校 · 家齐高中校门口/g,'学校');
+  if(hn!=='Load')nv=nv.split('Load').join(hn);
+  nv=nv.split('梦角二').join(hn).split('梦角三').join(hn);
+  if(nv!==v)n.nodeValue=nv;
+ });
+ root.querySelectorAll('[aria-label*="Load"]').forEach(function(el){
+  if(hn!=='Load')el.setAttribute('aria-label',el.getAttribute('aria-label').split('Load').join(hn));
+ });
+}
+
+/* ---- 头像中心补新 APP 行（设置→头像） ---- */
+function patchAvHub(){
+ var box=document.getElementById('avOther');if(!box)return;
+ if(box.querySelector('#na102AvHub'))return;
+ var c=curChar(),hn=c.name||'他';
+ var wrap=document.createElement('div');wrap.id='na102AvHub';
+ var h=document.createElement('h3');h.textContent='新 APP 头像';wrap.appendChild(h);
+ var tip=document.createElement('p');tip.className='av-tip';
+ tip.textContent='商城双人胶囊、仿抖音、仿小红书、地点、情绪条、双向查岗、一起下厨、一起调色、相簿、外卖、天气里出现的头像，都用这里设置的。任何头像长按也能直接换。';
+ wrap.appendChild(tip);
+ [['me','我的头像（新 APP）',myAvatar(),ini(myName(),'我')],
+  [c.id,hn+' 的头像（新 APP）',hisAvatar(c),ini(hn,'他')]].forEach(function(r){
+  var row=document.createElement('div');row.className='avh-row';
+  row.innerHTML=avHtml(r[2],'a-load',r[3],44)+'<div class="nm"><b>'+esc(r[1])+'</b><small>点头像或更换，自己设置</small></div>';
+  var btn=document.createElement('button');btn.textContent='更换';
+  btn.onclick=function(){pickAvatar(r[0])};
+  row.querySelector('.avatar').onclick=function(){pickAvatar(r[0])};
+  row.appendChild(btn);wrap.appendChild(row);
+ });
+ box.appendChild(wrap);
+}
+
+/* ---- 换头像：保存 + 全站同步 ---- */
+function shrink(src,cb){
+ var img=new Image();
+ img.onload=function(){try{
+  var S=420,cv=document.createElement('canvas');cv.width=S;cv.height=S;
+  var x=cv.getContext('2d'),m=Math.min(img.width,img.height);
+  x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);
+  cb(cv.toDataURL('image/jpeg',0.88));
+ }catch(e){cb(src)}};
+ img.onerror=function(){cb(src)};
+ img.src=src;
+}
+function saveAvatar(who,src){
+ if(who==='me'){
+  lsSet2('l_chat_me',src);lsSet2('l_custom_avatar_you',src);
+  try{if(typeof na_prof!=='undefined'&&na_prof){na_prof.dy.avatar=src;na_prof.na_xhs.avatar=src}}catch(e){}
+ }else{
+  try{var list=(typeof loadCharacters==='function')?loadCharacters():[];
+   var ch=null;list.forEach(function(x){if(x.id===who)ch=x});
+   if(ch){ch.avatar=src;if(typeof charUpsert==='function')charUpsert(ch)}
+   if(who==='load'||!ch){lsSet2('l_chat_pet',src);lsSet2('l_custom_avatar_pet',src)}
+  }catch(e){}
+  if(who===curChar().id){
+   try{var cs=(typeof na_cstate==='function')?na_cstate():null;
+    if(cs){cs.emoAvatar=src;if(!cs.soc)cs.soc={dyDM:[],xhsDM:[],dyFol:true,xhsFol:true};
+     if(!cs.soc.hisProf)cs.soc.hisProf={};
+     ['dy','xhs','na_xhs'].forEach(function(k){if(!cs.soc.hisProf[k])cs.soc.hisProf[k]={avatar:null,bg:null};cs.soc.hisProf[k].avatar=src})}
+   }catch(e){}
+  }
+ }
+ try{if(typeof na_save==='function')na_save()}catch(e){}
+ try{if(typeof refreshAll==='function')refreshAll()}catch(e){}
+ try{if(typeof refreshAvatars==='function')refreshAvatars()}catch(e){}
+ try{if(typeof na_syncChar==='function')na_syncChar()}catch(e){}
+ try{if(typeof na_renderDyProfiles==='function')na_renderDyProfiles()}catch(e){}
+ try{if(typeof na_renderDyLists==='function')na_renderDyLists()}catch(e){}
+ try{if(typeof na_renderXhsProfiles==='function')na_renderXhsProfiles()}catch(e){}
+ try{if(typeof na_renderXhsLists==='function')na_renderXhsLists()}catch(e){}
+ try{if(typeof renderAvHub==='function')renderAvHub()}catch(e){}
+ var sheet=document.getElementById('na102Sheet');if(sheet)sheet.remove();
+ patchAll();
+ toast102('头像已更新');
+}
+function pickAvatar(who){
+ var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+ inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(){shrink(r.result,function(src){saveAvatar(who,src)})};
+  r.readAsDataURL(f)};
+ inp.click();
+}
+window.na102PickAvatar=pickAvatar;
+
+/* ---- 长按任何头像换头像（旧+新 APP） ---- */
+function openAvatarSheet(){
+ var old=document.getElementById('na102Sheet');if(old)old.remove();
+ var d=document.createElement('div');d.id='na102Sheet';
+ var rows='<button class="na102-row" data-who="me">'+avHtml(myAvatar(),'a-me',ini(myName(),'我'),44)
+  +'<b>我的头像</b><small>'+esc(myName())+'</small></button>';
+ chars().forEach(function(ch){
+  rows+='<button class="na102-row" data-who="'+esc(ch.id)+'">'
+   +avHtml(hisAvatar(ch),'a-load',ini(ch.name,'他'),44)
+   +'<b>'+esc(ch.name||'他')+' 的头像</b><small>梦角</small></button>';
+ });
+ if(!chars().length)rows+='<p>还没有梦角，先去梦角管理新增一位，就能给他设头像。</p>';
+ d.innerHTML='<div class="na102-card"><h4>换头像</h4><p>选要换谁的头像。换好之后，旧 APP 和新 APP 里他的头像都会一起更新。</p>'
+  +rows+'<button class="na102-close">取消</button></div>';
+ document.body.appendChild(d);
+ d.onclick=function(e){if(e.target===d)d.remove()};
+ d.querySelector('.na102-close').onclick=function(){d.remove()};
+ d.querySelectorAll('.na102-row').forEach(function(b){
+  b.onclick=function(){pickAvatar(b.dataset.who)};
+ });
+}
+window.na102AvatarSheet=openAvatarSheet;
+var pressT=null,pressX=0,pressY=0,longPressed=false;
+function avatarEl(t){
+ if(!t||!t.closest)return null;
+ return t.closest('.avatar,#homeMeAv,#homePetAv,.av-role img,.mm-av,.wx-av,.im-av,.moru-av,.th-av,.ig-av,.wb-av,.na-dm-ava,.friend-ava,img[id$="Avatar"],img[id$="Av"]');
+}
+document.addEventListener('pointerdown',function(e){
+ var a=avatarEl(e.target);if(!a)return;
+ pressX=e.clientX;pressY=e.clientY;longPressed=false;
+ clearTimeout(pressT);
+ pressT=setTimeout(function(){longPressed=true;openAvatarSheet()},550);
+},true);
+document.addEventListener('pointermove',function(e){
+ if(Math.abs(e.clientX-pressX)>12||Math.abs(e.clientY-pressY)>12)clearTimeout(pressT);
+},true);
+['pointerup','pointercancel'].forEach(function(ev){
+ document.addEventListener(ev,function(){clearTimeout(pressT)},true);
+});
+document.addEventListener('click',function(e){
+ if(longPressed&&avatarEl(e.target)){e.preventDefault();e.stopPropagation();longPressed=false}
+},true);
+document.addEventListener('contextmenu',function(e){
+ if(avatarEl(e.target)){e.preventDefault();openAvatarSheet()}
+},true);
+
+function patchAll(){try{patchCapsule()}catch(e){}try{patchNa()}catch(e){}try{patchAvHub()}catch(e){}}
+var t=null;function soon(){clearTimeout(t);t=setTimeout(patchAll,60)}
+try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){}
+document.addEventListener('click',function(){setTimeout(patchAll,80);setTimeout(patchAll,350)},true);
+setInterval(patchAll,2500);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',patchAll);else patchAll();
+setTimeout(patchAll,400);setTimeout(patchAll,1500);
+window.__na102={sync:patchAll,pick:pickAvatar,sheet:openAvatarSheet};
+})();
+</script>
+
+<!--NA102-END-->
+<!--SY_MAIN_END_20261226-102-->
 </body>
 </html>
