@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-117">
+<meta name="sy-version" content="20261226-119">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27048,7 +27048,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-117',SY_SW_VER=276;
+var SY_VERSION='20261226-119',SY_SW_VER=278;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -35906,13 +35906,13 @@ function na_wxPayXhs(){var total=na_cartTotal();if(!total)return;
  var first=na_PRODUCTS[Object.keys(na_cart)[0]];
  na_wxPay({merchant:'小红书市集 · 精选小店',amount:total,onDone:function(m){na_payOrder(m)}})}
 function na_payOrder(method){var total=na_cartTotal();if(!total)return;
- if(method!=='card')na_coins-=total;na_lastOrder=Object.keys(na_cart).map(function(k){return +k});na_cart={};na_renderMarket();
+ if(method==='balance')na_coins-=total;na_lastOrder=Object.keys(na_cart).map(function(k){return +k});na_cart={};na_renderMarket();
  var pr=na_PRODUCTS[na_lastOrder[0]];
  document.getElementById('mktCheckout').innerHTML=
  '<div class="mkt-phead"><span style="width:34px"></span><b>买好了</b><span style="width:34px"></span></div>'
  +'<div class="mkt-pbody"><div class="gift-wrap">'
  +'<div style="font-size:15px;color:#07c160;font-weight:700">微信支付成功 · ¥'+na_fmt(total)+'</div>'
- +'<p class="sub" style="margin:9px 0 18px">'+(method==='card'?'银行卡支付，零钱没动':'零钱还剩 ¥'+na_fmt(na_coins))+'。现在把礼物送给他？</p>'
+ +'<p class="sub" style="margin:9px 0 18px">'+(method==='card'?'银行卡支付，零钱没动':method==='kin'?'亲属卡支付，零钱没动':'零钱还剩 ¥'+na_fmt(na_coins))+'。现在把礼物送给他？</p>'
  +'<div class="gift-card"><div class="gift-art">'+na_illu(pr.na_art)+'</div><div class="tx">'
  +'<b style="font-size:16px">'+pr.na_name+'</b><div class="sub" style="margin-top:5px">送给 Load · 附你的心意</div></div></div>'
  +'</div></div><div class="mkt-bar"><button class="ghost" onclick="na_closeMktPages()">先收著</button>'
@@ -35979,7 +35979,7 @@ function na_renderWxPay(){var st=na_wxPayState;if(!st)return;
    +'<div class="pwd-merch">'+st.merchant+' · '+(st.method==='balance'?'零钱支付':'银行卡支付')+'</div>'
    +'<div class="dots">'+[0,1,2,3,4,5].map(function(i){
       return '<i class="'+(st.pwd.length>i?'f':'')+'"><b></b></i>'}).join('')+'</div>'
-   +'<div class="pwd-amt">¥'+na_wxMoney(st.amount)+'<span style="color:#bbb;font-size:12.5px"> · 随便输 6 位，模拟密码，别输真的</span></div>'
+   +'<div class="pwd-amt">¥'+na_wxMoney(st.amount)+'<span style="color:#bbb;font-size:12.5px"> · 输入微信里设置的支付密码</span></div>'
    +'<div class="keys">'
    +[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ']]
      .map(function(k){return '<button onclick="na_wxKey(\''+k[0]+'\')">'+k[0]+'<small>'+k[1]+'</small></button>'}).join('')
@@ -38721,7 +38721,7 @@ function na_fdMakeOrder(shopIdx,na_items,total,mode,modeTx,addrIdx){
 function na_wxPayFood(){var s=na_FD_SHOPS[na_fdShop],c=na_fdCalc();if(c.pay<=0)return;
  na_wxPay({merchant:'外卖 · '+s.na_name,amount:c.pay,onDone:function(m){na_fdPay(m)}})}
 function na_fdPay(method){var s=na_FD_SHOPS[na_fdShop],c=na_fdCalc();if(c.pay<=0)return;
- if(method!=='card')na_coins-=c.pay;na_fdSyncCoins();
+ if(method==='balance')na_coins-=c.pay;na_fdSyncCoins();
  if(na_fdCouponSel>=0)na_fdCoupons[na_fdCouponSel].used=true;
  var na_items=Object.keys(na_fdCart).map(function(k){return {na_name:s.na_menu[k][0],qty:na_fdCart[k],na_price:s.na_menu[k][1],who:'我'}})
   .concat(Object.keys(na_fdHis).map(function(k){return {na_name:s.na_menu[k][0],qty:na_fdHis[k],na_price:s.na_menu[k][1],who:'他'}}));
@@ -38913,7 +38913,7 @@ function na_renderStore(){var el=document.getElementById('storeBody');if(!el)ret
  +'</div><p class="note-line" style="margin-top:14px">设置、桌面、商城是核心，不能卸载。其他全部 APP（包括聊天）都能卸载：卸载只是图标消失，资料全部留着，重新下载装回来记录、设置、进度原样还在。聊天类卸载期间，他的主动消息不会往已卸载的软件发。桌面长按进编辑模式有“已卸载”列表，双人头像胶囊也能进商城。</p>'}
 function na_getApp(i){var a=na_STORE_APPS[i];if(a.na_installed||na_storeDl[a.id]!==undefined)return;
  if(a.na_price&&!a.paid){na_wxPay({merchant:'站内商城 · '+a.na_name,amount:a.na_price,
-  onDone:function(m){a.paid=true;if(m!=='card'){na_coins-=a.na_price;na_fdSyncCoins();na_renderMarket()}
+  onDone:function(m){a.paid=true;if(m==='balance'){na_coins-=a.na_price;na_fdSyncCoins();na_renderMarket()}
    na_toast('storeToast',a.na_name+' 微信支付成功 ¥'+a.na_price);na_startDl(i)}});return}
  na_startDl(i)}
 function na_startDl(i){var a=na_STORE_APPS[i];if(a.na_installed||na_storeDl[a.id]!==undefined)return;
@@ -39908,15 +39908,16 @@ var origPush=null;
 window.na_dmReplyLater=function(app){
  var c=cfg(app);
  if(Math.random()*100>=(+c.prob||0))return;
+ if(window.__na118Typing)__na118Typing(app,true);
  var lo=Math.max(0,+c.delayMin||0),hi=Math.max(lo,+c.delayMax||lo);
  var wait=(lo+Math.random()*(hi-lo))*1000;
  setTimeout(function(){
   var n=1+Math.floor(Math.random()*Math.max(1,+c.burst||1));
   var sent=0;
   (function next(){
-   if(sent>=n)return;
+   if(sent>=n){if(window.__na118Typing)__na118Typing(app,false);return}
    var card=(typeof na_card==='function')?na_card():'';
-   if(!card)return;
+   if(!card){if(window.__na118Typing)__na118Typing(app,false);return}
    var s=na_soc(),list=app==='dy'?s.dyDM:s.xhsDM;
    list.push({me:0,t:card});sent++;
    if(typeof na_save==='function')na_save();
@@ -44734,6 +44735,416 @@ html body #naDM #naDMInp{padding:6px 5px!important;line-height:1.35!important}
 html body .quote-bar,html body .im-quote-bar,html body .moru-quote-bar{padding-top:5px!important;padding-bottom:5px!important;font-size:11.5px!important}
 </style>
 <!--NA117-END-->
-<!--SY_MAIN_END_20261226-117-->
+<!--NA118-START-->
+<script id="naFix118">
+(function(){
+/* 支付全站統一：外賣/小紅書市集/站內商城的微信支付面板
+   1) 密碼校驗微信裡設置的支付密碼(l_pay_pin_hash，與微信轉賬/紅包 plAskPay 同一把)，不再隨便輸 6 位；
+      未設置先引導設置(同微信流程)，設置好回來繼續付款；輸錯清空重輸，不扣款不下單。
+   2) 付款方式加親屬卡：讀微信錢包 l_wallet 裡我持有的親屬卡(本月)，顯示贈卡人+剩餘額度，
+      不足不可選；零錢不夠時預設親屬卡。親屬卡付款扣額度並記錢包流水，零錢不動。
+   3) 外賣付完進訂單：關確認頁/店鋪頁，進訂單追蹤，中途出錯也不卡確認頁。 */
+function rawGet(k){try{if(window.LSX&&LSX.getItem)return LSX.getItem(k)}catch(e){}try{return localStorage.getItem(k)}catch(e){return null}}
+function rawSet(k,v){try{if(window.LSX&&LSX.setItem){LSX.setItem(k,v);return}}catch(e){}try{localStorage.setItem(k,v)}catch(e){}}
+function stored(){return rawGet('l_pay_pin_hash')}
+function hash(p){var s='pay:'+p,h=2166136261;for(var i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(16)}
+function has(){return !!stored()}
+function toast118(t){try{if(typeof toast==='function'){toast(t);return}}catch(e){}}
+function wallet(){try{var w=JSON.parse(rawGet('l_wallet')||'null');return w&&typeof w==='object'?w:null}catch(e){return null}}
+function kinMonth(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)}
+function kinCards(){var w=wallet();if(!w||!Array.isArray(w.kin))return[];
+  return w.kin.filter(function(c){return c&&c.holder==='me'&&c.month===kinMonth()})}
+function kinRemain(c){return Math.max(0,(c.limit||0)-(c.used||0))}
+function kinById(id){var cs=kinCards();for(var i=0;i<cs.length;i++)if(String(cs[i].id)===String(id))return cs[i];return null}
+function kinName(c){try{if(typeof wlName==='function')return wlName(c.giver||'pet')}catch(e){}return '他'}
+function money(cents){return '¥'+(Math.floor(cents/100))+'.'+('0'+(cents%100)).slice(-2)}
+function isKin(st){return st&&typeof st.method==='string'&&st.method.indexOf('kin:')===0}
+function kinId(st){return isKin(st)?st.method.slice(4):null}
+try{var stl=document.createElement('style');stl.id='naFix118Css';
+stl.textContent='.pl-layer{z-index:9999!important}.na-root .wxpay .pwd-err{color:#e5484d;font-size:12.5px;margin-top:6px}.na-root .wxpay .dots.shake{animation:na118shake .35s}@keyframes na118shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}.na-root #fdTrackPage{z-index:16!important}.na-root .wxpay .mrow .kin-ic{background:linear-gradient(135deg,#dcae58,#b8860b);color:#fff}';
+document.head.appendChild(stl)}catch(e){}
+var errMsg='';
+function patchText(){
+  try{var sheet=document.getElementById('wxPaySheet');if(!sheet)return;
+  var st=null;try{st=na_wxPayState}catch(e){st=window.na_wxPayState}
+  var amt=sheet.querySelector('.pwd-amt');
+  if(amt){var span=amt.querySelector('span');if(span)span.textContent=' · 输入微信里设置的支付密码';
+    if(errMsg&&!amt.querySelector('.pwd-err')){var d=document.createElement('div');d.className='pwd-err';d.textContent=errMsg;amt.appendChild(d)}}
+  if(st&&isKin(st)){
+    var c=kinById(kinId(st));
+    var label='亲属卡'+(c?'（'+kinName(c)+' · 剩余 '+money(kinRemain(c))+'）':'');
+    sheet.querySelectorAll('.pwd-merch,.ok p,.mrow .r').forEach(function(el){
+      el.innerHTML=el.innerHTML.replace('零钱支付','亲属卡支付').replace('银行卡支付','亲属卡支付')
+        .replace(/零钱（余额[^）]*）/,label).replace('银行卡（尾号 1234）',label);
+    });
+  }
+  /* 付款方式列表加親屬卡行 */
+  if(st&&st.step==='pay'&&st.showMethods&&!sheet.querySelector('[data-na118-kin]')){
+    var rows=sheet.querySelectorAll('.mrow');
+    var anchor=rows.length?rows[rows.length-1]:null;
+    kinCards().forEach(function(c){
+      var lack=kinRemain(c)<Math.round(st.amount*100);
+      var sel=isKin(st)&&String(kinId(st))===String(c.id);
+      var b=document.createElement('button');
+      b.className='mrow'+(sel?' sel':'')+(lack?' dis':'');
+      b.setAttribute('data-na118-kin',String(c.id));
+      b.innerHTML='<span class="ic kin-ic">亲</span><span>亲属卡<span class="sub2">'
+        +kinName(c)+'赠送 · 剩余 '+money(kinRemain(c))+(lack?' · 额度不足':'')
+        +'</span></span><span class="r"><span class="tick">'+(sel?'✓':'')+'</span></span>';
+      b.onclick=function(){if(lack){toast118('亲属卡额度不足');return}
+        if(typeof na_wxPayMethod==='function')na_wxPayMethod('kin:'+c.id)};
+      if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(b,anchor.nextSibling);
+      anchor=b;
+    });
+  }
+  }catch(e){}
+}
+function guideSet(opts){
+  toast118('请先设置支付密码');
+  try{if(typeof plPinFlow==='function'){plPinFlow('pay',function(){if(opts)window.na_wxPay(opts)});return true}}catch(e){}
+  return false;
+}
+function deductKin(st){
+  var w=wallet();if(!w||!Array.isArray(w.kin))return false;
+  var cents=Math.round(st.amount*100),card=null;
+  for(var i=0;i<w.kin.length;i++)if(String(w.kin[i].id)===String(kinId(st)))card=w.kin[i];
+  if(!card||kinRemain(card)<cents)return false;
+  card.used=(card.used||0)+cents;
+  if(!Array.isArray(w.tx))w.tx=[];
+  w.tx.unshift({id:'na118'+Date.now()+Math.floor(Math.random()*9999),type:'adj',from:'me',to:'shop',
+    amt:cents,note:st.merchant||'微信支付',ts:Date.now(),st:'received',at:Date.now(),src:'kin',kid:card.id});
+  rawSet('l_wallet',JSON.stringify(w));
+  try{if(typeof loadWallet==='function')loadWallet()}catch(e){}
+  return true;
+}
+function wrap(){
+  if(typeof window.na_wxKey!=='function'||window.na_wxKey.__na118)return false;
+  var origKey=window.na_wxKey,origRender=window.na_renderWxPay,origPay=window.na_wxPay,origFinish=window.na_wxPayFinish;
+  if(typeof origRender==='function'&&!origRender.__na118){
+    window.na_renderWxPay=function(){var r=origRender.apply(this,arguments);patchText();return r};
+    window.na_renderWxPay.__na118=1;
+  }
+  if(typeof origPay==='function'&&!origPay.__na118){
+    window.na_wxPay=function(opts){errMsg='';
+      if(!has()){guideSet(opts);return}
+      var r=origPay.apply(this,arguments);
+      /* 零錢不夠、親屬卡夠 -> 預設親屬卡(同微信商城結算) */
+      try{var st=null;try{st=na_wxPayState}catch(e){st=window.na_wxPayState}
+        if(st&&st.method==='card'){
+          var cs=kinCards().filter(function(c){return kinRemain(c)>=Math.round(st.amount*100)});
+          if(cs.length){st.method='kin:'+cs[0].id;
+            if(typeof window.na_renderWxPay==='function')window.na_renderWxPay()}
+        }}catch(e){}
+      return r};
+    window.na_wxPay.__na118=1;
+  }
+  if(typeof origFinish==='function'&&!origFinish.__na118){
+    window.na_wxPayFinish=function(){
+      var st=null;try{st=na_wxPayState}catch(e){st=window.na_wxPayState}
+      if(st&&isKin(st)&&!st.done){
+        if(!deductKin(st)){toast118('亲属卡额度不足，请换付款方式');
+          st.step='pay';st.showMethods=true;st.pwd='';
+          if(typeof window.na_renderWxPay==='function')window.na_renderWxPay();return}
+        var cb=st.onDone;st.onDone=function(){if(cb)cb('kin')};
+      }
+      return origFinish.apply(this,arguments)};
+    window.na_wxPayFinish.__na118=1;
+  }
+  window.na_wxKey=function(k){
+    var st=null;try{st=na_wxPayState}catch(e){st=window.na_wxPayState}
+    if(!st||st.step!=='pwd')return origKey(k);
+    if(k!=='del'&&st.pwd.length===5){
+      var cand=st.pwd+k;
+      if(!has()){
+        var opts={merchant:st.merchant,amount:st.amount,onDone:st.onDone};
+        try{if(typeof na_wxPayClose==='function')na_wxPayClose()}catch(e){}
+        guideSet(opts);return;
+      }
+      if(isKin(st)){var c=kinById(kinId(st));
+        if(!c||kinRemain(c)<Math.round(st.amount*100)){
+          errMsg='亲属卡额度不足，请换付款方式';st.pwd='';
+          if(typeof window.na_renderWxPay==='function')window.na_renderWxPay();return}}
+      if(hash(cand)!==stored()){
+        errMsg='支付密码错误，请重新输入';st.pwd='';
+        if(typeof window.na_renderWxPay==='function')window.na_renderWxPay();
+        try{var dots=document.querySelector('#wxPaySheet .dots');
+          if(dots){dots.classList.remove('shake');void dots.offsetWidth;dots.classList.add('shake')}}catch(e){}
+        try{if(navigator.vibrate)navigator.vibrate(120)}catch(e){}
+        return;
+      }
+      errMsg='';
+    }
+    if(k==='del')errMsg='';
+    return origKey(k);
+  };
+  window.na_wxKey.__na118=1;
+  /* 外賣付完進訂單，不卡確認頁 */
+  if(typeof window.na_fdPay==='function'&&!window.na_fdPay.__na118){
+    var origFdPay=window.na_fdPay;
+    window.na_fdPay=function(method){
+      var before=0;try{before=(na_fdOrders||[]).length}catch(e){}
+      try{return origFdPay.apply(this,arguments)}
+      catch(e){}
+      finally{
+        try{var ck=document.getElementById('fdCkPage');if(ck)ck.classList.remove('on')}catch(e){}
+        try{var sp=document.getElementById('fdShopPage');if(sp)sp.classList.remove('on')}catch(e){}
+        try{var n=0;try{n=(na_fdOrders||[]).length}catch(e){}
+          if(n>0){
+            try{if(typeof na_fdTabSet==='function')na_fdTabSet('orders')}catch(e){}
+            try{if(typeof na_fdOpenTrack==='function')na_fdOpenTrack(0)}catch(e){}
+          }}catch(e){}
+      }
+    };
+    window.na_fdPay.__na118=1;
+  }
+  return true;
+}
+if(!wrap()){var n=0,t=setInterval(function(){if(wrap()||++n>40)clearInterval(t)},500)}
+window.__na118={has:has,hash:hash,wrap:wrap,kinCards:kinCards};
+})();
+</script>
+<script id="naFix118b">
+(function(){
+/* 全局：每聊天 APP 頂欄正在輸入 + 我頭像發完不閃 + 介面簡體字
+   已有輸入中：微信/iMessage/moru/傳訊/IG；補 Threads/微博/抖音/小紅書私信。
+   頭像閃：每次重渲染換新 img 重新解碼 -> 預載+保留解碼圖、同步解碼、禁動畫過渡。
+   簡體：只轉介面文字，聊天內容/名字/輸入框不動。 */
+try{var stl=document.createElement('style');stl.id='naFix118bCss';
+stl.textContent='.na118-typing{position:absolute;top:calc(env(safe-area-inset-top,0px) + 54px);left:50%;transform:translateX(-50%);z-index:9998;background:rgba(20,20,24,.74);color:#fff;font-size:12px;line-height:1;padding:7px 12px;border-radius:999px;pointer-events:none;white-space:nowrap}'
++'img.avatar,img.ava,img.na-dm-ava,.dm-row img,.wb-dm-head-user img,.th-rail img,.chat-row img,.cx-row img,.im-row img,.moru-row img,.ig-row img{animation:none!important;transition:none!important;background:#e9e9e9}';
+document.head.appendChild(stl)}catch(e){}
+/* ---- 正在輸入 ---- */
+var typingState={};
+function typingHost(key){
+  if(key==='dy'||key==='xhs')return document.getElementById('naDM');
+  if(key==='th')return document.getElementById('threadsScreen');
+  if(key==='wb')return document.getElementById('weiboScreen');
+  return null;
+}
+function paintTyping(key){
+  var host=typingHost(key);if(!host)return;
+  var pill=host.querySelector(':scope > .na118-typing');
+  if(typingState[key]){
+    if(!pill){pill=document.createElement('div');pill.className='na118-typing';pill.textContent='正在输入…';host.appendChild(pill)}
+  }else if(pill)pill.remove();
+}
+window.__na118Typing=function(key,on){
+  typingState[key]=!!on;paintTyping(key);
+  if(on){clearTimeout(typingState[key+'_t']);
+    typingState[key+'_t']=setTimeout(function(){typingState[key]=false;paintTyping(key)},180000)}
+};
+function wrapTyping(){
+  var done=true;
+  function wrapFn(name,before,after){
+    var fn=window[name];
+    if(typeof fn!=='function'){done=false;return}
+    if(fn.__na118b)return;
+    window[name]=function(){
+      if(before)try{before.apply(this,arguments)}catch(e){}
+      var r=fn.apply(this,arguments);
+      if(after){
+        if(r&&typeof r.then==='function')r.then(function(){try{after()}catch(e){}},function(){try{after()}catch(e){}});
+        else try{after()}catch(e){}
+      }
+      return r;
+    };
+    window[name].__na118b=1;
+  }
+  wrapFn('thScheduleReply',function(){window.__na118Typing('th',true)});
+  wrapFn('thDoReply',function(){window.__na118Typing('th',true)},function(){window.__na118Typing('th',false)});
+  wrapFn('wbDmReply',function(){window.__na118Typing('wb',true)});
+  wrapFn('wbDoReply',function(){window.__na118Typing('wb',true)},function(){window.__na118Typing('wb',false)});
+  wrapFn('renderThreads',null,function(){paintTyping('th')});
+  wrapFn('renderWeibo',null,function(){paintTyping('wb')});
+  wrapFn('na_openDM',null,function(app){paintTyping(app);fixAvatars(document.getElementById('naDM'))});
+  return done;
+}
+/* ---- 頭像不閃 ---- */
+var avCache={};
+function preload(src){
+  if(!src||avCache[src])return;
+  var im=new Image();im.decoding='sync';im.src=src;avCache[src]=im;
+  if(im.decode)im.decode().catch(function(){});
+}
+var AV_SEL='img.avatar,img.ava,img.na-dm-ava,.dm-row img,.wb-dm-head-user img,.th-rail img,.chat-row img,.cx-row img,.im-row img,.moru-row img,.ig-row img,img[class*="ava"]';
+function fixAvatars(root){
+  try{
+    var scope=root&&root.querySelectorAll?root:document;
+    scope.querySelectorAll(AV_SEL).forEach(function(img){
+      img.decoding='sync';img.loading='eager';
+      try{img.fetchPriority='high'}catch(e){}
+      if(img.src)preload(img.src);
+    });
+  }catch(e){}
+}
+/* ---- 介面簡體 ---- */
+var PHRASES=[['設定','设置'],['儲存','保存'],['訊息','消息'],['傳訊','传讯'],['頭像','头像'],['訂單','订单'],
+['親屬卡','亲属卡'],['支付密碼','支付密码'],['正在輸入','正在输入'],['刪除','删除'],['編輯','编辑'],
+['選擇','选择'],['圖片','图片'],['語音','语音'],['視頻','视频'],['記錄','记录'],['這裡','这里'],
+['什麼','什么'],['搜尋','搜索'],['關閉','关闭'],['開啟','开启'],['確認','确认'],['資料','资料'],
+['通訊錄','通讯录'],['朋友圈','朋友圈'],['發送','发送'],['輸入','输入'],['顯示','显示'],['隱藏','隐藏'],
+['開啟','开启'],['關閉','关闭'],['預覽','预览'],['下載','下载'],['上傳','上传'],['備份','备份'],
+['匯入','导入'],['匯出','导出'],['帳號','账号'],['密碼','密码'],['驗證','验证'],['通知','通知']];
+var CHARS={'設':'设','訊':'讯','輸':'输','傳':'传','頭':'头','訂':'订','親':'亲','屬':'属','刪':'删','編':'编','輯':'辑','選':'选','擇':'择','儲':'储','圖':'图','語':'语','錄':'录','線':'线','遠':'远','關':'关','閉':'闭','開':'开','還':'还','這':'这','裡':'里','麼':'么','為':'为','與':'与','個':'个','們':'们','來':'来','時':'时','會':'会','點':'点','頁':'页','確':'确','認':'认','視':'视','頻':'频','話':'话','歷':'历','鐘':'钟','鬧':'闹','鈴':'铃','響':'响','應':'应','該':'该','進':'进','邊':'边','達':'达','連':'连','週':'周','萬':'万','億':'亿','兩':'两','腦':'脑','臉':'脸','書':'书','寫':'写','讀':'读','聽':'听','說':'说','詞':'词','證':'证','識':'识','變':'变','讓':'让','給':'给','結':'结','絕':'绝','續':'续','緣':'缘','練':'练','總':'总','維':'维','網':'网','羅':'罗','罰':'罚','義':'义','藝':'艺','節':'节','範':'范','築':'筑','簡':'简','類':'类','糧':'粮','紀':'纪','約':'约','紅':'红','紋':'纹','納':'纳','紙':'纸','級':'级','紛':'纷','紐':'纽','純':'纯','紗':'纱','綱':'纲','縱':'纵','績':'绩','織':'织','繪':'绘','繫':'系','纏':'缠','纖':'纤','纜':'缆','顯':'显','隱':'隐','預':'预','覽':'览','匯':'汇','帳':'账','驗':'验','搜':'搜','尋':'寻','麼':'么','麼':'么'};
+function toSimp(t){
+  if(!t)return t;var out=t;
+  for(var i=0;i<PHRASES.length;i++)if(out.indexOf(PHRASES[i][0])>=0)out=out.split(PHRASES[i][0]).join(PHRASES[i][1]);
+  out=out.replace(/[\u4e00-\u9fff]/g,function(c){return CHARS[c]||c});
+  return out;
+}
+var EXCLUDE='.chat-bubble,.cx-bubble,.im-bubble,.moru-bubble,.ig-bub,.dm-bub,.na-dm-bub,.th-post,.wb-post,.quote-block,.chat-quote,.cx-quote,.im-quote,.moru-quote,.na-dm-quote,.th-pname,.na-dm-name,#chatTitle,#imName,#moruName,#cxName,script,style,textarea,input,[contenteditable="true"]';
+function simpNode(node){
+  try{
+    if(!node)return;
+    if(node.nodeType===3){
+      var p=node.parentElement;
+      if(p&&!p.closest(EXCLUDE)){var v=toSimp(node.nodeValue);if(v!==node.nodeValue)node.nodeValue=v}
+      return;
+    }
+    if(node.nodeType!==1)return;
+    if(node.matches&&node.matches(EXCLUDE))return;
+    ['placeholder','title','aria-label'].forEach(function(a){
+      var v=node.getAttribute&&node.getAttribute(a);
+      if(v){var s=toSimp(v);if(s!==v)node.setAttribute(a,s)}
+    });
+    var walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+    var list=[],n;while((n=walker.nextNode()))list.push(n);
+    list.forEach(simpNode);
+    node.querySelectorAll&&node.querySelectorAll('[placeholder],[title],[aria-label]').forEach(function(el){
+      if(el.closest(EXCLUDE))return;
+      ['placeholder','title','aria-label'].forEach(function(a){
+        var v=el.getAttribute(a);if(v){var s=toSimp(v);if(s!==v)el.setAttribute(a,s)}
+      });
+    });
+  }catch(e){}
+}
+var simpTimer=null,simpQueue=[];
+function simpSoon(){
+  if(simpTimer)return;
+  simpTimer=setTimeout(function(){
+    simpTimer=null;
+    var q=simpQueue;simpQueue=[];
+    q.forEach(function(n){if(n.isConnected){fixAvatars(n);simpNode(n)}});
+    if(simpQueue.length)simpSoon();
+  },400);
+}
+try{
+  var mo=new MutationObserver(function(muts){
+    var queued=false;
+    muts.forEach(function(m){
+      m.addedNodes&&m.addedNodes.forEach(function(n){
+        if(n.nodeType===1&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'){
+          if(simpQueue.length<80)simpQueue.push(n);queued=true;
+        }
+      });
+    });
+    if(queued)simpSoon();
+    if(typingState.dy)paintTyping('dy');
+    if(typingState.xhs)paintTyping('xhs');
+    if(typingState.th)paintTyping('th');
+    if(typingState.wb)paintTyping('wb');
+  });
+  mo.observe(document.documentElement,{childList:true,subtree:true});
+}catch(e){}
+function boot118b(){
+  wrapTyping();fixAvatars(document);
+}
+boot118b();
+var tries=0,t118b=setInterval(function(){
+  tries++;var ok=wrapTyping();fixAvatars(document);
+  if(tries===6)simpNode(document.body);
+  if((ok&&tries>6)||tries>40)clearInterval(t118b);
+},700);
+window.__na118b={typing:window.__na118Typing,fixAvatars:fixAvatars,toSimp:toSimp};
+})();
+</script>
+<!--NA118-END-->
+<!--NA119-START-->
+<script id="naFix119">
+(function(){
+/* 抖音/小紅書私信持久：原本只在 l_newapps_v1 整包裡延遲存，雲端舊快照覆寫/關頁太快就消失。
+   改獨立鍵 l_na_dm_v1 即時存(按夢角+APP分開)，重進先合併回來，空的永不覆寫有的。 */
+var KEY='l_na_dm_v1';
+function rawGet(k){try{if(window.LSX&&LSX.getItem)return LSX.getItem(k)}catch(e){}try{return localStorage.getItem(k)}catch(e){return null}}
+function rawSet(k,v){try{if(window.LSX&&LSX.setItem){LSX.setItem(k,v);return}}catch(e){}try{localStorage.setItem(k,v)}catch(e){}}
+function store(){try{var s=JSON.parse(rawGet(KEY)||'null');return s&&typeof s==='object'?s:{}}catch(e){return{}}}
+function cid(){try{return String(na_char().id)}catch(e){return 'default'}}
+function soc(){try{return na_soc()}catch(e){return null}}
+function sig(m){
+  if(!m)return '';
+  return JSON.stringify([m.me?1:0,m.t||'',m.img||'',m.audio||'',m.loc||'',
+    typeof m.quote==='string'?m.quote:JSON.stringify(m.quote||'')]);
+}
+function mergeList(cur,saved){
+  if(!Array.isArray(saved)||!saved.length)return cur;
+  var counts={};
+  cur.forEach(function(m){var s=sig(m);counts[s]=(counts[s]||0)+1});
+  saved.forEach(function(m){
+    var s=sig(m);
+    if(counts[s]>0){counts[s]--;return}
+    cur.push(m);
+  });
+  return cur;
+}
+function merge(){
+  var s=soc();if(!s)return false;
+  if(!Array.isArray(s.dyDM))s.dyDM=[];
+  if(!Array.isArray(s.xhsDM))s.xhsDM=[];
+  var all=store(),mine=all[cid()]||{};
+  var before=s.dyDM.length+s.xhsDM.length;
+  mergeList(s.dyDM,mine.dy);
+  mergeList(s.xhsDM,mine.xhs);
+  return (s.dyDM.length+s.xhsDM.length)!==before;
+}
+var lastSig='';
+function persist(){
+  var s=soc();if(!s)return;
+  if(!Array.isArray(s.dyDM))s.dyDM=[];
+  if(!Array.isArray(s.xhsDM))s.xhsDM=[];
+  var all=store(),id=cid(),mine=all[id]||{dy:[],xhs:[]};
+  /* 先合併再存：當前被覆寫變空/變少時，獨立鍵裡的舊訊息不會被空的沖掉 */
+  var dy=mergeList(s.dyDM.slice(),mine.dy).slice(-300);
+  var xhs=mergeList(s.xhsDM.slice(),mine.xhs).slice(-300);
+  var next=JSON.stringify([id,dy.length,xhs.length,dy.length?sig(dy[dy.length-1]):'',xhs.length?sig(xhs[xhs.length-1]):'']);
+  if(next===lastSig)return;
+  lastSig=next;
+  all[id]={dy:dy,xhs:xhs};
+  rawSet(KEY,JSON.stringify(all));
+}
+function sync(){try{merge();persist()}catch(e){}}
+function wrap(){
+  var done=true;
+  function wrapFn(name,before,after){
+    var fn=window[name];
+    if(typeof fn!=='function'){done=false;return}
+    if(fn.__na119)return;
+    window[name]=function(){
+      if(before)try{before.apply(this,arguments)}catch(e){}
+      var r=fn.apply(this,arguments);
+      if(after)try{after.apply(this,arguments)}catch(e){}
+      return r;
+    };
+    window[name].__na119=1;
+  }
+  wrapFn('na_openDM',function(){merge()},function(){persist()});
+  wrapFn('na_sendDM',null,function(){persist();setTimeout(persist,1000);setTimeout(persist,3500)});
+  wrapFn('na_dmReplyLater',null,function(){setTimeout(persist,1000)});
+  wrapFn('na_syncChar',function(){persist()},function(){sync()});
+  return done;
+}
+sync();
+var tries=0,t=setInterval(function(){
+  tries++;var ok=wrap();sync();
+  if((ok&&tries>6)||tries>40)clearInterval(t);
+},700);
+/* 回覆/貼圖/語音等任何私信變化，1.5 秒內即時落獨立鍵 */
+setInterval(function(){try{persist()}catch(e){}},1500);
+window.addEventListener('pagehide',function(){try{persist()}catch(e){}});
+document.addEventListener('visibilitychange',function(){if(document.hidden)try{persist()}catch(e){}});
+window.__na119={merge:merge,persist:persist,store:store};
+})();
+</script>
+<!--NA119-END-->
+<!--SY_MAIN_END_20261226-119-->
 </body>
 </html>
