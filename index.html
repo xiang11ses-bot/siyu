@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-95">
+<meta name="sy-version" content="20261226-96">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26966,7 +26966,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-95*/
+/*SY_MAIN_END_20261226-96*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27042,7 +27042,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-95',SY_SW_VER=254;
+var SY_VERSION='20261226-96',SY_SW_VER=255;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -32570,11 +32570,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
-<!--SY_MAIN_END_20261226-95-->
-<!--SY_MAIN_END_20261226-95-->
-<!--SY_MAIN_END_20261226-95-->
-<!--SY_MAIN_END_20261226-95-->
-<!--SY_MAIN_END_20261226-95-->
+<!--SY_MAIN_END_20261226-96-->
+<!--SY_MAIN_END_20261226-96-->
+<!--SY_MAIN_END_20261226-96-->
+<!--SY_MAIN_END_20261226-96-->
+<!--SY_MAIN_END_20261226-96-->
 <!--NA-BEGIN-->
 
 <style id="naIconFix">
@@ -39394,7 +39394,7 @@ na_boot();
 
 </script>
 <!--NA-END-->
-<!--SY_MAIN_END_20261226-95-->
+<!--SY_MAIN_END_20261226-96-->
 <style id="naScaleFix">
 /* 真小红书/抖音比例：整体缩小，不像老人机 */
 .na-root .xhs-top{padding:10px 13px 7px;gap:10px}
@@ -40667,6 +40667,27 @@ document.addEventListener('touchend',function(e){
  var dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);
  if(dx>70&&dy<60)na_edgeBack95(); /* 上下刷 dy 大，不误触 */
 },{passive:true,capture:true});
+})();
+</script>
+<style id="naFix96Css">
+/* 小组件尺寸回原设定：自由格子行高固定 80px（同私屿），不许 1fr 拉伸把小组件撑大；
+   新 APP 的 CSS 不许污染桌面格子。布局位置/页/壁纸全不动，只回尺寸。 */
+.pager .page .app-grid.free{grid-template-rows:repeat(var(--desk-rows,7),80px)!important;grid-auto-rows:80px!important;align-content:start!important}
+</style>
+<script id="naFix96">
+(function(){
+/* 布局恢复原位：只重渲染一次让固定行高生效，不改任何存档位置 */
+setTimeout(function(){try{if(typeof renderPager==='function')renderPager()}catch(e){}},900);
+/* 商城详情返回：浮动返回键先回上一层（详情→商城列表），不再直回桌面 */
+var fb=document.querySelector('.na-back');
+if(fb){fb.removeAttribute('onclick');fb.setAttribute('aria-label','返回上一层');
+ fb.onclick=function(e){e.preventDefault();e.stopPropagation();
+  if(window.na_edgeBack95)na_edgeBack95();else if(window.NA)NA.close()};}
+/* 右滑去重：95 的 capture 处理器已回一层，拦住旧 89 bubble 处理器再回一层直达桌面 */
+var sx=0,sy=0,tr=false;
+document.addEventListener('touchstart',function(e){var t=e.touches&&e.touches[0];if(!t)return;tr=t.clientX<28;sx=t.clientX;sy=t.clientY},{passive:true,capture:true});
+document.addEventListener('touchend',function(e){if(!tr)return;tr=false;var t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+ if(t.clientX-sx>70&&Math.abs(t.clientY-sy)<60)e.stopPropagation()},{passive:true,capture:true});
 })();
 </script>
 </body>
