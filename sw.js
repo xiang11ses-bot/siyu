@@ -6,7 +6,7 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v221';
+const VERSION='v222';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -65,10 +65,25 @@ async function anyMetaVer(){
  }catch(_){return 0}
 }
 async function anyCachedShell(){if(!self.caches)return null;
- const own=await race(caches.open(CACHE).then(c=>c.match('./index.html')),2500,null);
- if(own)return{res:own,own:true};
+ /* 20261226-63 白屏根治：缓存外壳必须有完整性 meta 才直接给。
+    旧版任何缓存（包括写入被系统掐断的截断外壳）都直接喂页面，
+    meta 又写着最新版，后台更新就永远不修，白屏重开多少次都在。
+    无 meta 的缓存先校验一次：完整才补 meta 给页面，不完整就丢弃直拉。 */
+ const cache=await race(caches.open(CACHE),2500,null);
+ const own=cache?await race(cache.match('./index.html'),2500,null):null;
+ if(own){
+  const mv=await cachedMetaVer(cache);
+  if(mv>0)return{res:own,own:true};
+  if(await validShell(own)){
+   try{const t=await race(own.clone().text(),9000,'');await cache.put('./__sy_shell_ver',new Response(JSON.stringify({ver:shellVer(t),ok:1})))}catch(_){}
+   return{res:own,own:true};
+  }
+  try{await cache.delete('./index.html');await cache.delete('./__sy_shell_ver')}catch(_){}
+  return null;
+ }
  const any=await race(caches.match('./index.html'),2500,null)||await race(caches.match('./'),2500,null);
- return any?{res:any,own:false}:null;
+ if(any&&await validShell(any))return{res:any,own:false};
+ return null;
 }
 
 self.addEventListener('install',event=>{
@@ -88,9 +103,11 @@ const put=async()=>{
  if(!back||!await validShell(back)){await cache.delete('./index.html');await cache.delete('./__sy_shell_ver');throw new Error('shell readback invalid')}
  if(ver)await cache.put('./__sy_shell_ver',new Response(JSON.stringify({ver:parseInt(ver,10)||0,ok:1})));
 };
-try{await race(put(),8000,null);await cleanupOldShellCaches();return true}
+/* 不用 race 掐写入：掐了写入还在后台跑、旧缓存又被清掉，
+   iOS 上就留下没 meta/截断的外壳。等写完+读回校验才清旧缓存。 */
+try{await put();await cleanupOldShellCaches();return true}
 catch(_){
- try{await cleanupOldShellCaches();await race(put(),8000,null);return true}
+ try{await cleanupOldShellCaches();await put();return true}
  catch(__){return false}
 }
 }
@@ -106,7 +123,7 @@ event.waitUntil((async()=>{
 await self.clients.claim();
 try{
 const cache=await race(caches.open(CACHE),3000,null);
-if(cache&&await race(cache.match('./index.html'),2000,null))await cleanupOldShellCaches();
+if(cache&&await race(cache.match('./index.html'),2000,null)&&await cachedMetaVer(cache)>0)await cleanupOldShellCaches();
 }catch(_){}
 try{const cs=await self.clients.matchAll({type:'window'});
 cs.forEach(c=>c.postMessage({type:'SW_UPDATED',version:VERSION}));}catch(_){}
@@ -174,12 +191,14 @@ try{
  if(r&&r.ok){const j=await r.json();latest=verNum(j&&j.webVersion)}
 }catch(_){}
 if(to)clearTimeout(to);
-if(latest&&ownVer&&latest<=ownVer)return;
+if(latest&&ownVer&&latest<=ownVer)return; /* ownVer=0（无 meta/外壳坏）必须直拉修复，不许跳过 */
 const res=await fetchShellOne(latest>ownVer?latest:(ownVer||0),0);
 if(!res)return;
 const newVer=parseInt(res.headers.get('x-sy-ver')||'0',10)||0;
 if(ownVer&&newVer<ownVer)return;
-await cacheShell(res.clone());
+const saved=await cacheShell(res.clone());
+if(!saved)return;
+if(ownVer&&newVer<=ownVer)return; /* 同版不通知，避免页面无意义重载闪白 */
 const cs=await self.clients.matchAll({type:'window'});
 cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION,shellChanged:true,hash:String(newVer)}));
 }catch(_){}
