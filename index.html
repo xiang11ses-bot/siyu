@@ -32540,7 +32540,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    把短气泡压成一字宽。守卫只管排版方向与宽度，颜色/圆角/字体仍跟自定义 CSS；
    语音条(.voice-b)宽度按时长，不动。 */
 .bubble:not(.voice-b),.chat-bubble:not(.voice-b),.cx-bubble:not(.voice-b),.ig-b:not(.voice-b),.im-b:not(.voice-b),.moru-b:not(.voice-b),.msg-bubble,.cnm-bubble,.dm-bub:not(.voice-b),.grp-bub:not(.voice-b),.dm-row .t,.wb-dm-thread .t{
- width:fit-content!important;min-width:2.8em!important;max-width:min(76vw,calc(100vw - 96px))!important;
+ width:max-content!important;min-width:2.8em!important;max-width:min(76vw,calc(100vw - 96px))!important;
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;
  word-break:normal!important;overflow-wrap:anywhere!important;line-break:auto!important;white-space:pre-wrap!important;
  flex:0 1 auto!important}
