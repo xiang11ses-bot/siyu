@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-94">
+<meta name="sy-version" content="20261226-95">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26966,7 +26966,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-94*/
+/*SY_MAIN_END_20261226-95*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27042,7 +27042,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-94',SY_SW_VER=253;
+var SY_VERSION='20261226-95',SY_SW_VER=254;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -32570,11 +32570,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
-<!--SY_MAIN_END_20261226-94-->
-<!--SY_MAIN_END_20261226-94-->
-<!--SY_MAIN_END_20261226-94-->
-<!--SY_MAIN_END_20261226-94-->
-<!--SY_MAIN_END_20261226-94-->
+<!--SY_MAIN_END_20261226-95-->
+<!--SY_MAIN_END_20261226-95-->
+<!--SY_MAIN_END_20261226-95-->
+<!--SY_MAIN_END_20261226-95-->
+<!--SY_MAIN_END_20261226-95-->
 <!--NA-BEGIN-->
 
 <style id="naIconFix">
@@ -39394,7 +39394,7 @@ na_boot();
 
 </script>
 <!--NA-END-->
-<!--SY_MAIN_END_20261226-94-->
+<!--SY_MAIN_END_20261226-95-->
 <style id="naScaleFix">
 /* 真小红书/抖音比例：整体缩小，不像老人机 */
 .na-root .xhs-top{padding:10px 13px 7px;gap:10px}
@@ -40465,5 +40465,209 @@ if(window.NA_HOST&&NA_HOST.setInstalled){
 .na-root .fd-phead{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 .na-root .dt-head{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 </style>
+<style id="naFix95Css">
+/* 新 APP 不做自定义 CSS（只有聊天气泡有）：删掉抖音/小红书设置里的 CSS 行 */
+.na-css-row{display:none!important}
+</style>
+<script id="naFix95">
+(function(){
+/* ===== 安装状态只认用户真下载 =====
+   根因：installed 原先 = 不在卸载名单里；名单一旦为空/被同步覆盖，
+   全部 APP 被判已安装，桌面恢复又把图标全插进去，布局跟着变。
+   改明确安装清单 l_installed_apps_v2，只有商城点获取才写入。 */
+var NEWAPPS=[['douyin','nadouyin'],['na_xhs','naxhs'],['loc','naloc'],['wx','nawx'],['check','nacheck'],['emo','naemo'],['cook','nacook'],['mix','namix'],['album','naalbum'],['food','nafood'],['storeapp','nastore']];
+var OLDAPPS=[['chat','wechat'],['wechat','wechat'],['ig','instagram'],['tarot','tarot'],['cinema','cinema'],['netease','music'],['calendar','period'],['insync','tongpin'],['letter','letter'],['settings','settings'],['desktop','desktop']];
+var ALL=NEWAPPS.concat(OLDAPPS);
+var CORE={settings:1,desktop:1,storeapp:1};
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function readJson(k,d){try{var v=JSON.parse(lsGet(k)||'null');return v==null?d:v}catch(e){return d}}
+function evidence(){
+ var st=readJson('l_newapps_v1',{})||{},ev={};
+ var chars=st.chars||{};
+ Object.keys(chars).forEach(function(cid){var c=chars[cid]||{},soc=c.soc||{};
+  if((c.dyWorks&&c.dyWorks.length)||(soc.dyDM&&soc.dyDM.length))ev.douyin=1;
+  if((c.xhsNotes&&c.xhsNotes.length)||(soc.xhsDM&&soc.xhsDM.length))ev.na_xhs=1;
+  if(c.album&&c.album.length)ev.album=1;
+  if(c.emoLog&&c.emoLog.length)ev.emo=1;
+  if((c.photoPool&&c.photoPool.length)||(c.ckPools&&Object.keys(c.ckPools).some(function(k){return c.ckPools[k]&&c.ckPools[k].length})))ev.check=1;
+  if(c.anchors&&c.anchors.length)ev.loc=1;
+ });
+ if(st.fdOrders&&st.fdOrders.length)ev.food=1;
+ if(st.cookBook&&st.cookBook.length)ev.cook=1;
+ if((st.mixBook&&st.mixBook.length)||(st.mixBest&&Object.keys(st.mixBest).length))ev.mix=1;
+ if(st.myCity)ev.wx=1;
+ (st.store||[]).forEach(function(s){if(s&&s.paid)ev[s.id]=1});
+ return ev;
+}
+var rec=readJson('l_installed_apps_v2',null);
+if(!rec||!Array.isArray(rec.ids)){
+ var un=readJson('l_uninstalled_apps',[]);if(!Array.isArray(un))un=[];
+ var ev=evidence(),ids=[];
+ var polluted=NEWAPPS.every(function(p){return p[0]==='storeapp'||un.indexOf(p[1])<0}); /* 全部被判已安装=自动装的，只认使用证据 */
+ ALL.forEach(function(p){
+  var sid=p[0],host=p[1];
+  if(CORE[sid]){ids.push(sid);return}
+  var isNew=NEWAPPS.some(function(x){return x[0]===sid});
+  if(!isNew){ if(un.indexOf(host)<0)ids.push(sid); return }
+  if(un.length&&!polluted){ if(un.indexOf(host)<0)ids.push(sid) }
+  else if(ev[sid]) ids.push(sid);
+  /* 名单为空且无使用证据 = 没下载过，不自动装 */
+ });
+ rec={v:2,ids:ids};
+ lsSet('l_installed_apps_v2',JSON.stringify(rec));
+}
+function installedSet(){var r=readJson('l_installed_apps_v2',rec);return (r&&r.ids)||rec.ids}
+function saveSet(ids){rec={v:2,ids:ids};lsSet('l_installed_apps_v2',JSON.stringify(rec));syncUninstalled();syncStore()}
+function isInstalled(sid){return !!CORE[sid]||installedSet().indexOf(sid)>=0}
+function syncUninstalled(){
+ var un=[];
+ ALL.forEach(function(p){if(!isInstalled(p[0])&&un.indexOf(p[1])<0)un.push(p[1])});
+ lsSet('l_uninstalled_apps',JSON.stringify(un));
+}
+function syncStore(){
+ try{if(window.na_STORE_APPS){na_STORE_APPS.forEach(function(a){a.na_installed=isInstalled(a.id)});
+  if(typeof na_renderStore==='function')na_renderStore()}}catch(e){}
+}
+syncUninstalled();
+/* 桌面：只移除没下载的新 APP 图标、只补已下载缺失的；已有图标位置/页/壁纸/小组件全不动 */
+function fixDesktop(){
+ try{
+  if(typeof freeLoad!=='function')return;
+  var fl=freeLoad(),changed=false,seen={};
+  fl.pages.forEach(function(pg,i){
+   var before=pg.length;
+   fl.pages[i]=pg.filter(function(it){
+    var p=NEWAPPS.filter(function(x){return it.k==='app:'+x[1]})[0];
+    return !p||isInstalled(p[0]);
+   });
+   if(fl.pages[i].length!==before)changed=true;
+  });
+  fl.pages.forEach(function(pg){pg.forEach(function(it){seen[it.k]=1})});
+  NEWAPPS.forEach(function(p){
+   if(isInstalled(p[0])&&!seen['app:'+p[1]]&&typeof freeInsert==='function'){
+    freeInsert(1,{k:'app:'+p[1],x:0,y:99,w:1,h:1});changed=true;
+   }
+  });
+  if(changed){if(typeof freePersist==='function')freePersist();if(typeof renderPager==='function')renderPager()}
+ }catch(e){}
+}
+if(window.NA_HOST){
+ NA_HOST.installed=function(storeId){
+  var p=ALL.filter(function(x){return x[0]===storeId})[0];
+  if(!p)return null;
+  return isInstalled(storeId);
+ };
+ NA_HOST.setInstalled=function(storeId,v){
+  /* 开机恢复循环会拿旧存档逐个 setInstalled(true)，那不是用户下载，不认 */
+  if(v&&!CORE[storeId]&&!isInstalled(storeId)&&!(window.__naUserDl&&window.__naUserDl[storeId]))return;
+  var ids=installedSet().filter(function(x){return x!==storeId});
+  if(v||CORE[storeId])ids.push(storeId);
+  saveSet(ids);fixDesktop();
+  if(typeof na_save==='function')na_save();
+ };
+ NA_HOST.ensureDesktop=function(){syncStore();fixDesktop()};
+}
+/* 用户真下载才标记：商城点获取/下载 */
+window.__naUserDl={};
+['na_startDl','na_getApp'].forEach(function(fn){
+ var orig=window[fn];if(!orig)return;
+ window[fn]=function(i){try{var a=na_STORE_APPS[i];if(a)window.__naUserDl[a.id]=1}catch(e){}return orig(i)};
+});
+setTimeout(function(){syncStore();fixDesktop()},700);
+setTimeout(function(){syncStore();fixDesktop()},2600);
+
+/* ===== 齿轮开该 APP 正常设置（新 APP 无自定义 CSS 面板） ===== */
+var NAMES={douyin:'仿抖音',xhs:'仿小红书',loc:'地点',wx:'天气',check:'双向查岗',emo:'情绪条',cook:'一起下厨',mix:'一起调色',album:'相簿',food:'外卖',store:'商城'};
+function row(title,sub,fn){
+ return '<button class="na-set-row" data-fn="'+fn+'" style="display:flex;width:100%;align-items:center;justify-content:space-between;background:#fff;border:1px solid #f0f0f0;border-radius:14px;padding:15px 16px;margin-top:12px;font-size:14.5px;text-align:left"><span><b>'+title+'</b><span style="display:block;color:#999;font-size:12.5px;margin-top:3px">'+sub+'</span></span><span style="color:#bbb;font-size:20px">›</span></button>';
+}
+window.na_openAppSettings=function(app){
+ var old=document.getElementById('naAppSettings');if(old)old.remove();
+ var rows='';
+ if(app==='douyin'||app==='xhs'){
+  rows+=row('编辑主页','头像、背景、名字、简介','edit');
+  rows+=row('回复延迟 / 概率','私信不秒回，延迟、概率、连发自己填','dmcfg');
+  rows+=row('开屏图设置','开屏图可以换成自己的','splash');
+ }else if(app==='loc'){
+  rows+=row('查他现在在哪','看他现在的位置','checkloc');
+  rows+=row('双向查岗','图片和地点分开开','check');
+ }else if(app==='check'){
+  rows+=row('查岗他','查照片、查地点、两个都要','checkhim');
+ }else if(app==='store'){
+  rows+=row('可用更新','每个 APP 的版本和更新都在商城顶部','updates');
+ }else if(app==='food'){
+  rows+=row('他帮我点','他随机挑一家帮你点','fdhis');
+ }else if(app==='album'){
+  rows+=row('收藏','收藏的照片在这里','albfav');
+ }
+ if(!rows)rows='<p style="color:#999;font-size:13px;line-height:1.8;margin-top:14px">这个 APP 的设置都在页面里，点页面上的按钮就能改。</p>';
+ var d=document.createElement('div');d.id='naAppSettings';
+ d.style.cssText='position:absolute;inset:0;z-index:2147483004;background:#f7f7f5;display:flex;flex-direction:column';
+ d.innerHTML='<div style="padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 6px;display:flex;align-items:center;gap:10px">'
+  +'<button id="naSetBack" aria-label="返回" style="width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);font-size:18px">‹</button>'
+  +'<b style="font-size:17px">'+(NAMES[app]||app)+'设置</b></div>'
+  +'<div style="padding:6px 16px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto">'+rows+'</div>';
+ (document.querySelector('.na-root')||document.body).appendChild(d);
+ d.querySelector('#naSetBack').onclick=function(){d.remove()};
+ d.querySelectorAll('.na-set-row').forEach(function(b){
+  b.onclick=function(){
+   var fn=b.dataset.fn;d.remove();
+   try{
+    if(fn==='edit'&&window.na_openProfEdit)na_openProfEdit(app==='douyin'?'dy':'xhs');
+    else if(fn==='dmcfg'&&window.na_openDmCfg)na_openDmCfg(app==='douyin'?'dy':'xhs');
+    else if(fn==='splash'&&window.na_openProfSettings)na_openProfSettings(app==='douyin'?'dy':'xhs');
+    else if(fn==='checkloc'||fn==='check')na_show('check');
+    else if(fn==='checkhim'){na_show('check');setTimeout(function(){if(window.NA)NA.checkHim()},120)}
+    else if(fn==='updates')na_show('store');
+    else if(fn==='fdhis'&&window.na_fdHeOrders)na_fdHeOrders();
+    else if(fn==='albfav'&&window.na_albOpenCat)na_albOpenCat('收藏');
+   }catch(e){}
+  };
+ });
+};
+document.addEventListener('click',function(e){
+ var g=e.target.closest&&e.target.closest('.na-css-gear');
+ if(!g)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ var v=g.closest('.na_view');
+ na_openAppSettings(v?v.id.replace('v-',''):'store');
+},true);
+
+/* ===== 左缘右滑返回上一层（11 APP + 商城） =====
+   旧版条件 root.offsetParent!==null，na-root 是 fixed 永远为 null，右滑被挡死。 */
+function layerBack(){
+ var ids=['naAppSettings','naCssSheet','naDmCfgSheet','naShareSheet','naCkSheet','naDM'];
+ for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el){el.remove();return true}}
+ var menu=document.querySelector('.prof-menu.on');if(menu){menu.classList.remove('on');return true}
+ var page=document.querySelector('.prof-page.on');if(page){page.classList.remove('on');return true}
+ var onIds=['dySheet','dyDreamPanel','xhsDreamPanel','xhsDetail','storeDetail','mktDetail','mktCart','mktCheckout','fdShopPage','fdCkPage','fdTrackPage','albViewer','dyEditPage','xhsEditPage','dySettingsPage','xhsSettingsPage'];
+ for(var j=0;j<onIds.length;j++){var p=document.getElementById(onIds[j]);
+  if(p&&(p.classList.contains('on')||p.style.display==='block')){p.classList.remove('on');if(p.style)p.style.display='';return true}}
+ var sheets=['albSheet','fdAddrSheet','wxPaySheet','locSheet'];
+ for(var k=0;k<sheets.length;k++){var s=document.getElementById(sheets[k]);
+  if(s&&(s.classList.contains('on')||s.style.display==='block')){s.classList.remove('on');if(s.style)s.style.display='';return true}}
+ return false;
+}
+window.na_edgeBack95=function(){
+ var root=document.querySelector('.na-root');
+ if(!root||root.style.display==='none')return false;
+ if(layerBack())return true;
+ if(window.NA&&NA.close){NA.close();return true}
+ return false;
+};
+var sx=0,sy=0,tracking=false;
+document.addEventListener('touchstart',function(e){
+ var t=e.touches&&e.touches[0];if(!t)return;
+ tracking=t.clientX<28;sx=t.clientX;sy=t.clientY;
+},{passive:true,capture:true});
+document.addEventListener('touchend',function(e){
+ if(!tracking)return;tracking=false;
+ var t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+ var dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);
+ if(dx>70&&dy<60)na_edgeBack95(); /* 上下刷 dy 大，不误触 */
+},{passive:true,capture:true});
+})();
+</script>
 </body>
 </html>
