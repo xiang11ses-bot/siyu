@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-102">
+<meta name="sy-version" content="20261226-103">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26971,7 +26971,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-102*/
+/*SY_MAIN_END_20261226-103*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27047,7 +27047,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-102',SY_SW_VER=261;
+var SY_VERSION='20261226-103',SY_SW_VER=262;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -32621,11 +32621,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
-<!--SY_MAIN_END_20261226-102-->
-<!--SY_MAIN_END_20261226-102-->
-<!--SY_MAIN_END_20261226-102-->
-<!--SY_MAIN_END_20261226-102-->
-<!--SY_MAIN_END_20261226-102-->
+<!--SY_MAIN_END_20261226-103-->
+<!--SY_MAIN_END_20261226-103-->
+<!--SY_MAIN_END_20261226-103-->
+<!--SY_MAIN_END_20261226-103-->
+<!--SY_MAIN_END_20261226-103-->
 <!--NA-BEGIN-->
 
 <style id="naIconFix">
@@ -35905,7 +35905,7 @@ function na_wxPayXhs(){var total=na_cartTotal();if(!total)return;
  var first=na_PRODUCTS[Object.keys(na_cart)[0]];
  na_wxPay({merchant:'小红书市集 · 精选小店',amount:total,onDone:function(m){na_payOrder(m)}})}
 function na_payOrder(method){var total=na_cartTotal();if(!total)return;
- if(method!=='card')coins-=total;na_lastOrder=Object.keys(na_cart).map(function(k){return +k});na_cart={};na_renderMarket();
+ if(method!=='card')na_coins-=total;na_lastOrder=Object.keys(na_cart).map(function(k){return +k});na_cart={};na_renderMarket();
  var pr=na_PRODUCTS[na_lastOrder[0]];
  document.getElementById('mktCheckout').innerHTML=
  '<div class="mkt-phead"><span style="width:34px"></span><b>买好了</b><span style="width:34px"></span></div>'
@@ -38716,11 +38716,11 @@ function na_fdMakeOrder(shopIdx,na_items,total,mode,modeTx,addrIdx){
  var o={no:++na_fdOrderNo,shop:shopIdx,shopName:na_FD_SHOPS[shopIdx].na_name,na_items:na_items,total:total,
   mode:mode,modeTx:modeTx,addrName:na_FD_ADDRS[addrIdx].tag,step:0,
   eta:na_FD_SHOPS[shopIdx].na_time,when:'今天 · 刚下单',timer:null};
- na_fdOrders.unshift(o);na_fdStartTrack(o);return o}
+ na_fdOrders.unshift(o);try{na_save()}catch(e){}na_fdStartTrack(o);return o}
 function na_wxPayFood(){var s=na_FD_SHOPS[na_fdShop],c=na_fdCalc();if(c.pay<=0)return;
  na_wxPay({merchant:'外卖 · '+s.na_name,amount:c.pay,onDone:function(m){na_fdPay(m)}})}
 function na_fdPay(method){var s=na_FD_SHOPS[na_fdShop],c=na_fdCalc();if(c.pay<=0)return;
- if(method!=='card')coins-=c.pay;na_fdSyncCoins();
+ if(method!=='card')na_coins-=c.pay;na_fdSyncCoins();
  if(na_fdCouponSel>=0)na_fdCoupons[na_fdCouponSel].used=true;
  var na_items=Object.keys(na_fdCart).map(function(k){return {na_name:s.na_menu[k][0],qty:na_fdCart[k],na_price:s.na_menu[k][1],who:'我'}})
   .concat(Object.keys(na_fdHis).map(function(k){return {na_name:s.na_menu[k][0],qty:na_fdHis[k],na_price:s.na_menu[k][1],who:'他'}}));
@@ -38912,7 +38912,7 @@ function na_renderStore(){var el=document.getElementById('storeBody');if(!el)ret
  +'</div><p class="note-line" style="margin-top:14px">设置、桌面、商城是核心，不能卸载。其他全部 APP（包括聊天）都能卸载：卸载只是图标消失，资料全部留着，重新下载装回来记录、设置、进度原样还在。聊天类卸载期间，他的主动消息不会往已卸载的软件发。桌面长按进编辑模式有“已卸载”列表，双人头像胶囊也能进商城。</p>'}
 function na_getApp(i){var a=na_STORE_APPS[i];if(a.na_installed||na_storeDl[a.id]!==undefined)return;
  if(a.na_price&&!a.paid){na_wxPay({merchant:'站内商城 · '+a.na_name,amount:a.na_price,
-  onDone:function(m){a.paid=true;if(m!=='card'){coins-=a.na_price;na_fdSyncCoins();na_renderMarket()}
+  onDone:function(m){a.paid=true;if(m!=='card'){na_coins-=a.na_price;na_fdSyncCoins();na_renderMarket()}
    na_toast('storeToast',a.na_name+' 微信支付成功 ¥'+a.na_price);na_startDl(i)}});return}
  na_startDl(i)}
 function na_startDl(i){var a=na_STORE_APPS[i];if(a.na_installed||na_storeDl[a.id]!==undefined)return;
@@ -39446,7 +39446,7 @@ na_boot();
 
 </script>
 <!--NA-END-->
-<!--SY_MAIN_END_20261226-102-->
+<!--SY_MAIN_END_20261226-103-->
 <style id="naScaleFix">
 /* 真小红书/抖音比例：整体缩小，不像老人机 */
 .na-root .xhs-top{padding:10px 13px 7px;gap:10px}
@@ -41617,6 +41617,368 @@ window.__na102={sync:patchAll,pick:pickAvatar,sheet:openAvatarSheet};
 </script>
 
 <!--NA102-END-->
-<!--SY_MAIN_END_20261226-102-->
+
+<style id="naFix103Css">
+/* APP 里不再放回复延迟/概率（移总设置→机率设置） */
+.na-dmcfg-row,#naDMCfgBtn,.na-set-row[data-fn="dmcfg"]{display:none!important}
+/* 抖音私信仿真版式 */
+#naDM[data-app="dy"]{background:#f2f2f4!important}
+#naDM[data-app="dy"] .na103-head{background:#fff;border-bottom:1px solid #ececee!important;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px!important;gap:9px!important}
+#naDM[data-app="dy"] #naDMBack{font-size:26px!important;color:#161823;padding:0 2px!important}
+#naDM[data-app="dy"] .na-dm-ava .avatar{width:42px!important;height:42px!important}
+#naDM[data-app="dy"] .na-dm-name{flex:none!important;display:flex;align-items:center;gap:7px}
+#naDM[data-app="dy"] .na-dm-name b{font-size:17px;color:#161823}
+#naDM[data-app="dy"] .na-dm-name>span:last-child{display:none!important}
+#naDM[data-app="dy"] #naDMFlame{margin:0!important}
+.na103-flame{display:inline-flex;align-items:center;gap:3px;background:#f0f0f2;color:#8a8b93;border-radius:999px;padding:3px 9px 3px 6px;font-size:12.5px;font-weight:600;line-height:1.2;white-space:nowrap}
+.na103-flame svg{width:14px;height:14px;flex:none}
+.na103-flame.lit{background:#fff1e6;color:#ff7a1a}
+.na103-flame.lit svg{color:#ff7a1a}
+.na103-flame:not(.lit) svg{color:#b9bac0}
+#naDM[data-app="dy"] .na103-headbtn{flex:none;width:38px;height:38px;display:grid;place-items:center;color:#161823;padding:0}
+#naDM[data-app="dy"] .na103-headbtn svg{width:24px;height:24px}
+#naDM[data-app="dy"] #naDMMore{font-size:19px!important;letter-spacing:1px;color:#161823}
+#naDM[data-app="dy"] #naDMBody{padding:16px 12px 12px!important;gap:16px!important}
+#naDM[data-app="dy"] .na-dm-bub{font-size:16.5px!important;line-height:1.45!important;padding:10px 14px!important;border-radius:12px!important;max-width:min(68vw,420px)!important;box-shadow:none!important}
+#naDM[data-app="dy"] .na103-me .na-dm-bub{background:linear-gradient(180deg,#4a8dff,#2f6bff)!important;color:#fff!important}
+#naDM[data-app="dy"] .na103-him .na-dm-bub{background:#fff!important;color:#161823!important}
+#naDM[data-app="dy"] .na-dm-read{display:none!important}
+#naDM[data-app="dy"] .na103-quote{width:fit-content;max-width:min(68vw,420px);background:#e9e9ec;color:#7d7e85;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:break-word}
+#naDM[data-app="dy"] .na103-col{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:calc(100% - 52px)}
+#naDM[data-app="dy"] .na103-me .na103-col{align-items:flex-end}
+#naDM[data-app="dy"] .na103-him .na103-col{align-items:flex-start}
+#naDM[data-app="dy"] .avatar{width:42px!important;height:42px!important;flex:none}
+#naDM[data-app="dy"] .na103-bar{background:#fff!important;border:0!important;border-radius:14px;margin:6px 10px calc(8px + env(safe-area-inset-bottom,0px));padding:5px 6px!important;gap:2px!important;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+#naDM[data-app="dy"] #naDMInp{background:transparent!important;padding:10px 6px!important;font-size:16px!important;color:#161823}
+#naDM[data-app="dy"] #naDMInp::placeholder{color:#a8a9b0}
+#naDM[data-app="dy"] .l79-voice{order:1!important}
+#naDM[data-app="dy"] .l79-emoji{order:2!important}
+#naDM[data-app="dy"] .l79-plus{order:3!important}
+#naDM[data-app="dy"] .na103-grid{order:-3;flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;color:#161823;padding:0}
+#naDM[data-app="dy"] .na103-grid svg{width:25px;height:25px}
+#naDM[data-app="dy"] #naDMSend{background:#2f6bff!important;border-radius:999px!important;padding:0 16px!important;height:38px;font-size:14.5px!important}
+#naDM[data-app="dy"] #naDMPanel{background:#fff;border-top:1px solid #ececee!important}
+#naDM[data-app="dy"] .na103-more-row{display:flex;width:100%;align-items:center;gap:12px;background:#fff;border:0;border-bottom:1px solid #f2f2f4;padding:15px 4px;font-size:15.5px;color:#161823;text-align:left}
+#naDM[data-app="dy"] .na103-more-row:last-child{border-bottom:0}
+#naDM[data-app="dy"] .na103-more-row.red{color:#fe2c55;justify-content:center}
+.na103-prob-card h3{margin-bottom:2px}
+.na103-prob-card h4{margin:16px 0 2px;font-size:14.5px}
+.na103-frow{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+.na103-frow span{flex:1}
+.na103-frow input{width:76px;border:1px solid #eee;border-radius:10px;padding:9px 10px;font:inherit;text-align:center;outline:none}
+.na103-frow small{color:#999;width:28px}
+</style>
+<script id="naFix103">
+(function(){
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast103(t){try{if(typeof toast==='function'){toast(t);return}}catch(e){}
+ try{if(typeof na_toast==='function')na_toast('dyToast',t)}catch(e){}}
+function myName(){try{var v=(typeof ls==='function')?ls('l_name_user'):localStorage.getItem('l_name_user');if(v)return v}catch(e){}return '我'}
+function save(){try{if(typeof na_save==='function')na_save()}catch(e){}}
+
+/* ---------- 抖音火花：点亮中 进度/天数 ---------- */
+function flameCfg(){
+ try{if(typeof na_state!=='undefined'&&na_state){if(!na_state.dyFlameCfg)na_state.dyFlameCfg={show:true,need:3};
+  var c=na_state.dyFlameCfg;if(c.show==null)c.show=true;if(!c.need)c.need=3;return c}}catch(e){}
+ return {show:true,need:3};
+}
+function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function flameSt(){
+ var soc=null;try{soc=na_soc()}catch(e){}
+ if(!soc)return {days:0,lastLit:'',date:'',me:0,him:0};
+ if(!soc.dyFlame){
+  var old=(soc.flame&&soc.flame.dy)||0;
+  soc.dyFlame={days:old,lastLit:'',date:dayKey(),me:0,him:0};
+ }
+ var s=soc.dyFlame,today=dayKey();
+ if(s.date!==today){s.date=today;s.me=0;s.him=0}
+ return s;
+}
+function flameInfo(){
+ var s=flameSt(),cfg=flameCfg(),need=Math.max(1,+cfg.need||3),today=dayKey();
+ var total=(s.me||0)+(s.him||0);
+ var lit=s.lastLit===today;
+ var prog=lit?need:Math.min(total,need);
+ if(!lit&&(s.me===0||s.him===0))prog=Math.min(prog,Math.max(0,need-1));
+ if(need===1)prog=lit?1:0;
+ return {s:s,need:need,lit:lit,prog:prog,days:s.days||0,show:cfg.show!==false};
+}
+function flameCount(me){
+ var s=flameSt(),cfg=flameCfg(),need=Math.max(1,+cfg.need||3),today=dayKey();
+ if(me)s.me=(s.me||0)+1;else s.him=(s.him||0)+1;
+ var total=s.me+s.him;
+ if(s.lastLit!==today&&s.me>=1&&s.him>=1&&total>=need){
+  var y=new Date();y.setDate(y.getDate()-1);
+  if(s.lastLit===dayKey(y))s.days=(s.days||0)+1;
+  else if(!s.lastLit)s.days=Math.max(1,s.days||0);
+  else s.days=1;
+  s.lastLit=today;
+  setTimeout(function(){toast103('火花点亮了 · '+s.days+' 天')},350);
+ }
+ save();
+}
+var FLAME_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c.6 3.2-.7 4.9-2 6.4C8.7 10.5 7.6 11.9 7.6 14a4.4 4.4 0 0 0 8.8 0c0-1.4-.6-2.5-1.3-3.6-.3 1-.9 1.7-1.8 2.2.5-2.9-.1-6.6-1.3-10zM12 21.6a6.9 6.9 0 0 1-6.9-6.9c0-2.4 1.2-4.3 2.6-6C9.2 6.9 10.7 5 10.9 2.4c2.9 2.2 4.4 5.4 4.2 8.7.7-.7 1.2-1.6 1.5-2.7 1.7 1.8 2.8 3.9 2.8 6.3A6.9 6.9 0 0 1 12 21.6z"/></svg>';
+function flamePillHtml(){
+ var f=flameInfo();if(!f.show)return '';
+ if(f.lit)return '<span class="na103-flame lit">'+FLAME_SVG+f.days+'</span>';
+ return '<span class="na103-flame">'+FLAME_SVG+'点亮中 '+f.prog+'/'+f.need+'</span>';
+}
+
+/* ---------- 抖音私信仿真版式 ---------- */
+var prevDyLen=null,prevDyCid=null;
+function countNewDy(){
+ try{
+  var soc=na_soc(),list=soc.dyDM||[],cid=na_char().id;
+  if(prevDyCid!==cid||prevDyLen===null||list.length<prevDyLen){prevDyCid=cid;prevDyLen=list.length;return}
+  if(list.length>prevDyLen){
+   var added=list.slice(prevDyLen);
+   prevDyLen=list.length;
+   added.forEach(function(m){flameCount(!!m.me)});
+  }
+ }catch(e){}
+}
+function openHisProfile(){
+ if(window.na_dyDream){na_dyDream();return}
+ var p=document.getElementById('dyDreamPanel');
+ if(p){var dm=document.getElementById('naDM');if(dm)dm.remove();p.classList.add('on');p.style.zIndex='80';p.style.display='block'}
+}
+function openMyProfile(){
+ var dm=document.getElementById('naDM');if(dm)dm.remove();
+ try{if(window.NA&&na_char())NA.open('douyin',na_char().id)}catch(e){}
+ setTimeout(function(){
+  var b=document.querySelector('[data-dy="me"]');if(b)b.click();
+ },80);
+}
+function dyTransform(d){
+ if(!d||d.dataset.app!=='dy')return;
+ d.classList.add('na103-dy');
+ var c=null;try{c=na_char()}catch(e){}
+ var hisName=(c&&c.name)||'他';
+ /* 头部 */
+ var head=d.firstElementChild;
+ if(head&&!head.classList.contains('na103-head')){
+  head.classList.add('na103-head');
+  var nameBtn=d.querySelector('.na-dm-name');
+  if(nameBtn){
+   var flame=d.querySelector('#naDMFlame');
+   nameBtn.innerHTML='<b>'+esc(hisName)+'</b>'+(flame?'<span id="naDMFlame">'+flamePillHtml()+'</span>':'');
+   nameBtn.onclick=function(e){
+    if(e.target.closest&&e.target.closest('#naDMFlame')){
+     var f=flameInfo();
+     toast103(f.lit?('火花已点亮 · 连续 '+f.days+' 天'):('今天互发满 '+f.need+' 条点亮火花 · 现在 '+f.prog+'/'+f.need));
+     return;
+    }
+    openHisProfile();
+   };
+  }
+  var more=d.querySelector('#naDMMore');
+  if(more&&!d.querySelector('.na103-phone')){
+   var ph=document.createElement('button');
+   ph.className='na103-headbtn na103-phone';ph.setAttribute('aria-label','语音通话');
+   ph.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a1.6 1.6 0 0 1-1.8 1.6C10.6 19.7 4.3 13.4 3.4 5.8A1.6 1.6 0 0 1 5 4z"/></svg>';
+   ph.onclick=function(){toast103('语音通话去微信里打')};
+   more.parentNode.insertBefore(ph,more);
+   var sp=document.createElement('span');sp.style.flex='1';
+   more.parentNode.insertBefore(sp,ph);
+  }
+  /* 更多：照真抖音列表，不要回复延迟/概率 */
+  if(more){
+   more.onclick=function(){
+    var p=d.querySelector('#naDMPanel');
+    if(p.style.display==='block'&&p.dataset.kind==='more103'){p.style.display='none';return}
+    p.dataset.kind='more103';p.style.display='block';p.style.padding='2px 14px 10px';
+    p.innerHTML='<button class="na103-more-row" id="na103Prof">查看主页</button>'
+     +'<button class="na103-more-row" id="na103FlameSet">火花 · '+(flameInfo().lit?('已点亮 '+flameInfo().days+' 天'):('点亮中 '+flameInfo().prog+'/'+flameInfo().need))+'</button>'
+     +'<button class="na103-more-row red" id="na103Clear">清空聊天记录</button>';
+    p.querySelector('#na103Prof').onclick=openHisProfile;
+    p.querySelector('#na103FlameSet').onclick=function(){
+     var f=flameInfo();
+     toast103('抖音火花在 设置 → 续火花 里设置 · 今天 '+f.prog+'/'+f.need);
+    };
+    p.querySelector('#na103Clear').onclick=function(){
+     try{var soc=na_soc();soc.dyDM.length=0;prevDyLen=0;save()}catch(e){}
+     window.na_openDM('dy',true);toast103('聊天记录已清空');
+    };
+   };
+  }
+ }
+ /* 头像点头像进主页（他的进他的，我的进我的） */
+ d.querySelectorAll('.na-dm-ava').forEach(function(b){b.onclick=function(e){e.stopPropagation();openHisProfile()}});
+ /* 气泡 + 引用条移到气泡下方 */
+ var body=d.querySelector('#naDMBody');
+ if(body){
+  var list=[];try{list=na_soc().dyDM||[]}catch(e){}
+  var rows=[].slice.call(body.children);
+  rows.forEach(function(row,idx){
+   var bub=row.querySelector&&row.querySelector('.na-dm-bub');
+   if(!bub)return;
+   var m=list[+bub.dataset.i]||list[idx]||{};
+   var me=!!m.me;
+   row.classList.add(me?'na103-me':'na103-him');
+   row.style.gap='9px';
+   var col=row.querySelector('.na103-col');
+   if(!col){
+    col=document.createElement('div');col.className='na103-col';
+    bub.parentNode.insertBefore(col,bub);col.appendChild(bub);
+    var read=row.querySelector('.na-dm-read');if(read)read.remove();
+   }
+   var q=bub.querySelector('.na-dm-quote');
+   if(q){
+    var qd=document.createElement('div');qd.className='na103-quote';
+    var who=me?hisName:myName();
+    qd.textContent=who+'：'+(q.textContent||'').replace(/^引用[:：]\s*/,'');
+    q.remove();col.appendChild(qd);
+   }
+   /* 我的头像点进我的主页 */
+   if(me){
+    var av=row.querySelector('.avatar');
+    if(av&&!av.dataset.na103){av.dataset.na103='1';av.style.cursor='pointer';
+     av.addEventListener('click',function(e){e.stopPropagation();openMyProfile()})}
+   }
+  });
+ }
+ /* 输入框：整条白框，左四格，右语音/表情/加号 */
+ var inp=d.querySelector('#naDMInp');
+ if(inp){
+  inp.placeholder='发消息或按住说话...';
+  var bar=inp.parentElement;
+  if(bar&&!bar.classList.contains('na103-bar')){
+   bar.classList.add('na103-bar');
+   var grid=document.createElement('button');
+   grid.className='na103-grid';grid.setAttribute('aria-label','更多功能');
+   grid.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="3.5"/><rect x="4" y="13" width="7" height="7" rx="3.5"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>';
+   grid.onclick=function(){var pl=d.querySelector('#naDMPlus');if(pl)pl.click()};
+   bar.insertBefore(grid,bar.firstChild);
+  }
+ }
+ var cfgBtn=d.querySelector('#naDMCfgBtn');if(cfgBtn)cfgBtn.remove();
+}
+var origOpenDM=window.na_openDM;
+if(origOpenDM)window.na_openDM=function(app,cid){
+ origOpenDM(app,cid);
+ if(app==='dy'){countNewDy();dyTransform(document.getElementById('naDM'))}
+ else{
+  var d=document.getElementById('naDM');
+  if(d){var b=d.querySelector('#naDMCfgBtn');if(b)b.remove()}
+ }
+};
+/* 表情包连发 append 的新行也要套版式 + 计火花 */
+setInterval(function(){
+ var d=document.getElementById('naDM');
+ if(d&&d.dataset.app==='dy'){
+  var before=prevDyLen;
+  countNewDy();
+  if(prevDyLen!==before)dyTransform(d);
+ }
+},900);
+
+/* ---------- 回复延迟/概率：总设置 → 机率设置 ---------- */
+function dmCfg(app){
+ if(window.na_dmCfg)return na_dmCfg(app);
+ try{if(typeof na_state!=='undefined'&&na_state){if(!na_state.dmCfg)na_state.dmCfg={};
+  if(!na_state.dmCfg[app])na_state.dmCfg[app]={delayMin:3,delayMax:12,prob:85,burst:2};
+  return na_state.dmCfg[app]}}catch(e){}
+ return {delayMin:3,delayMax:12,prob:85,burst:2};
+}
+function probCardHtml(){
+ function rows(app,title){
+  var c=dmCfg(app);
+  function r(lab,key,val,unit){
+   return '<div class="na103-frow"><span>'+lab+'</span>'
+    +'<input type="number" min="0" data-app="'+app+'" data-key="'+key+'" value="'+val+'"><small>'+unit+'</small></div>';
+  }
+  return '<h4>'+title+'</h4>'
+   +r('回复延迟最少','delayMin',c.delayMin,'秒')
+   +r('回复延迟最多','delayMax',c.delayMax,'秒')
+   +r('回复概率','prob',c.prob,'%')
+   +r('连发最多','burst',c.burst,'条');
+ }
+ return '<h3>抖音 / 小红书私信 · 回复延迟与概率</h3>'
+  +'<p>他不会秒回。延迟秒数自己填，概率和连发条数也自己定，改完自动保存。APP 里面不再放这个设置。</p>'
+  +rows('dy','抖音私信')+rows('xhs','小红书私信');
+}
+function injectProbCard(){
+ var sec=document.getElementById('sec-probs');if(!sec)return;
+ var card=document.getElementById('na103ProbCard');
+ if(!card){
+  card=document.createElement('div');
+  card.id='na103ProbCard';card.className='settings-card na103-prob-card';
+  card.setAttribute('data-pg','');
+  card.style.marginTop='12px';
+  sec.appendChild(card);
+ }
+ var menu=document.getElementById('probMenu');
+ if(menu&&!menu.classList.contains('hidden')&&!menu.querySelector('.na103-prob-row')){
+  var b=document.createElement('button');b.className='nav-row na103-prob-row';
+  b.innerHTML='<span class="i">♪</span><span>抖音 / 小红书私信<small style="color:#9b9ea8;font-size:11px;margin-left:6px"> · 回复延迟、概率、连发</small></span>';
+  b.onclick=function(){card.scrollIntoView({behavior:'smooth',block:'start'})};
+  menu.appendChild(b);
+ }
+ if(card.contains(document.activeElement))return;
+ var sig=JSON.stringify([dmCfg('dy'),dmCfg('xhs')]);
+ if(card.dataset.sig===sig&&card.innerHTML)return;
+ card.dataset.sig=sig;
+ card.innerHTML=probCardHtml();
+ card.querySelectorAll('input[data-app]').forEach(function(inp){
+  inp.onchange=function(){
+   var c=dmCfg(inp.dataset.app),k=inp.dataset.key,v=Math.max(0,+inp.value||0);
+   if(k==='prob')v=Math.min(100,v);
+   if(k==='burst')v=Math.max(1,v);
+   c[k]=v;
+   if(c.delayMax<c.delayMin)c.delayMax=c.delayMin;
+   inp.value=c[k];save();
+   card.dataset.sig='';
+   toast103('已保存');
+  };
+ });
+}
+
+/* ---------- 抖音火花设置：设置 → 续火花 ---------- */
+function injectFlameSettings(){
+ var box=document.getElementById('sparkSetBox')||document.getElementById('sec-huohua');
+ if(!box||!box.children.length)return;
+ if(box.querySelector('#na103FlameCard'))return;
+ var cfg=flameCfg(),f=flameInfo();
+ var card=document.createElement('div');
+ card.className='settings-card';card.id='na103FlameCard';card.style.marginTop='12px';
+ card.innerHTML='<h3>抖音火花</h3>'
+  +'<p>抖音私信顶部的火花。每天和他互发满条数就点亮，照真抖音显示「点亮中 进度/条数」，点亮后显示连续天数。</p>'
+  +'<div class="na103-frow"><span>显示抖音火花</span><label class="pin-sw"><input type="checkbox" id="na103FlameShow" '+(cfg.show!==false?'checked':'')+'><i></i></label></div>'
+  +'<div class="na103-frow"><span>每天点亮需要互发</span><input type="number" min="1" max="20" id="na103FlameNeed" value="'+f.need+'"><small>条</small></div>'
+  +'<div class="na103-frow"><span>当前连续天数（可改）</span><input type="number" min="0" id="na103FlameDays" value="'+f.days+'"><small>天</small></div>'
+  +'<p class="subnote" style="margin-top:10px">今天：'+(f.lit?('已点亮 · 连续 '+f.days+' 天'):('点亮中 '+f.prog+'/'+f.need))+'。每位梦角的抖音火花分开算。</p>';
+ box.appendChild(card);
+ card.querySelector('#na103FlameShow').onchange=function(){
+  flameCfg().show=this.checked;save();toast103(this.checked?'抖音火花打开了':'抖音火花藏起来了');
+ };
+ card.querySelector('#na103FlameNeed').onchange=function(){
+  flameCfg().need=Math.max(1,Math.min(20,+this.value||3));this.value=flameCfg().need;save();toast103('已保存');
+ };
+ card.querySelector('#na103FlameDays').onchange=function(){
+  var s=flameSt();s.days=Math.max(0,+this.value||0);
+  if(s.days>0&&!s.lastLit)s.lastLit=dayKey();
+  this.value=s.days;save();toast103('天数已保存');
+ };
+}
+var origAppSettings=window.na_openAppSettings;
+if(origAppSettings)window.na_openAppSettings=function(app){
+ origAppSettings(app);
+ document.querySelectorAll('.na-set-row[data-fn="dmcfg"],.na-dmcfg-row').forEach(function(e){e.remove()});
+};
+function injectAll(){
+ try{injectProbCard()}catch(e){}
+ try{injectFlameSettings()}catch(e){}
+ document.querySelectorAll('.na-dmcfg-row,#naDMCfgBtn,.na-set-row[data-fn="dmcfg"]').forEach(function(e){e.remove()});
+}
+setInterval(injectAll,1200);
+document.addEventListener('click',function(){setTimeout(injectAll,120);setTimeout(injectAll,450)},true);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',injectAll);else injectAll();
+setTimeout(injectAll,600);setTimeout(injectAll,1800);
+window.__na103={sync:injectAll,flame:flameInfo,transform:dyTransform};
+})();
+</script>
+
+<!--NA103-END-->
+<!--SY_MAIN_END_20261226-103-->
 </body>
 </html>
