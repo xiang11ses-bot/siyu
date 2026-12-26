@@ -6,8 +6,8 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v257';
-const SHELL_VER='20261226-98';const SHELL_NUM=2026122698;
+const VERSION='v258';
+const SHELL_VER='20261226-99';const SHELL_NUM=2026122699;
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
