@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-55">
+<meta name="sy-version" content="20261226-56">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -9662,9 +9662,9 @@ try{$('homePet').onclick=()=>speech(randomCard(petChar()),petChar());
 }catch(__e){__rep(__e,1459)}
 try{$('clearChat').onclick=()=>{pickChar('清空哪位梦角的微信聊天记录？',c=>{if(!confirm('确定清空和 '+c.name+' 的微信聊天记录？其他梦角的记录不会动。'))return;lsSet(wxLogKey(c.id),'[]');lsSet(wxUnreadKey(c.id),'0');if(LOG_CHAR===c.id||WX_CHAR===c.id){LOG=[];try{renderLog()}catch(_){}}try{if(activeScreen==='wechatScreen')renderWechatSuite()}catch(_){}badges();toast('已清空和 '+c.name+' 的微信记录')})};}catch(__e){__rep(__e,1460)}
 try{$('clearIm').onclick=()=>{pickChar('清空哪位梦角的 iMessage 聊天记录？',c=>{if(!confirm('确定清空和 '+c.name+' 的 iMessage 聊天记录？其他梦角的记录不会动。'))return;lsSet(imLogKey(c.id),'[]');lsSet(imUnreadKey(c.id),'0');if(IM_LOG_CHAR===c.id||IM_CHAR===c.id){IM=[];try{renderIm()}catch(_){}}try{if(activeScreen==='imsgContactsScreen')renderImContacts()}catch(_){}badges();toast('已清空和 '+c.name+' 的 iMessage 记录')})};}catch(__e){__rep(__e,1465)}
-try{$('patUser').onchange=()=>{lsSet('l_pat_user',$('patUser').value.replace(/\r/g,'').split('\n').map(s=>s.trim()).filter(Boolean).join('\n'))};
+try{$('patUser').oninput=$('patUser').onchange=()=>{lsSet('l_pat_user',$('patUser').value.replace(/\r/g,'').split('\n').map(s=>s.trim()).filter(Boolean).join('\n'))};
 }catch(__e){__rep(__e,1466)}
-try{$('patL').onchange=()=>{pcSet('l_pat_l',patSetChar,$('patL').value)};
+try{$('patL').oninput=$('patL').onchange=()=>{pcSet('l_pat_l',patSetChar,$('patL').value)};
 }catch(__e){__rep(__e,1467)}
 
 function touchActive(){lsSet('l_last_active',String(Date.now()))}
@@ -10532,11 +10532,11 @@ $('callInterval').value=String(callInterval(callSetChar));
 if(![...$('callInterval').options].some(o=>o.value===$('callInterval').value))$('callInterval').value='60';
 $('swapAvatars').checked=ls('l_swap_avatars')==='1';
 {const _ds=$('duoCharSel');if(_ds){const _list=loadCharacters();const _cur=_ds.value;_ds.replaceChildren();_list.forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent=ch.name;_ds.append(o)});const _def=(duoCharObj()||{}).id;_ds.value=_list.some(ch=>ch.id===_cur)?_cur:(_list.some(ch=>ch.id===_def)?_def:(_list.length?_list[0].id:''));_ds.dataset.prev=_ds.value;if(!_ds.dataset.bound){_ds.dataset.bound='1';_ds.onchange=()=>{const _p=_ds.dataset.prev;if(_p&&_p!==_ds.value)duoSaveNames(_p,$('duoCharNameInput').value,$('duoMeNameInput').value);fillSettings()}}const _dc=charById(_ds.value);const _ci=$('duoCharNameInput'),_mi=$('duoMeNameInput');if(_ci){_ci.value=_dc?(ls('l_duo_name_char_'+_dc.id)||''):'';_ci.placeholder=_dc?('留空用「'+_dc.name+'」'):'先新增一位梦角';_ci.disabled=!_dc}if(_mi){_mi.value=ls('l_duo_name_me')||'';_mi.placeholder='留空用「'+(ls('l_name_user')||'我')+'」'}}}
-$('patUser').value=ls('l_pat_user')||'';
+if(document.activeElement!==$('patUser'))$('patUser').value=ls('l_pat_user')||'';
 if(document.activeElement!==$('nameUser'))$('nameUser').value=ls('l_name_user')||'';const _sel=$('nameCharSel');if(_sel){const _list=loadCharacters();const _cur=_sel.value;_sel.replaceChildren();_list.forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent=ch.name;_sel.append(o)});if(_list.length)_sel.value=_list.some(ch=>ch.id===_cur)?_cur:_list[0].id;if(!_sel.dataset.bound){_sel.dataset.bound='1';_sel.onchange=()=>{fillSettings()}}}const _ac=charById(_sel&&_sel.value)||firstChar();$('nameL').value=_ac?(_ac.name||''):'';$('nameWx').value=_ac?(_ac.wxName||''):'';$('nameIm').value=_ac?(_ac.imName||''):'';
 $('vidProb').value=cfg('vid',callSetChar);$('vidProbVal').textContent=cfg('vid',callSetChar)+'%';
 {const _ps=$('patCharSel');if(_ps){const _list=loadCharacters();const _cur=_ps.value;_ps.replaceChildren();_list.forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent=ch.name;_ps.append(o)});if(_list.length)_ps.value=_list.some(ch=>ch.id===_cur)?_cur:_list[0].id;if(!_ps.dataset.bound){_ps.dataset.bound='1';_ps.onchange=()=>{patSetChar=_ps.value;$('patL').value=pcGetOwn('l_pat_l',patSetChar)||''}}patSetChar=_ps.value||null}}
-$('patL').value=pcGetOwn('l_pat_l',patSetChar)||'';
+if(document.activeElement!==$('patL'))$('patL').value=pcGetOwn('l_pat_l',patSetChar)||'';
 renderPreviews();
 markDirty();
 }
@@ -10580,6 +10580,7 @@ try{duoSaveNames(($('duoCharSel')||{}).value||null,($('duoCharNameInput')||{}).v
 const mInp=document.querySelector('#sec-probs input[type="text"]');
 if(mInp)setMeaningfulRaw(mInp.value);
 }catch{fail=true}
+try{lsSet('l_pat_user',$('patUser').value.replace(/\r/g,'').split('\n').map(s=>s.trim()).filter(Boolean).join('\n'));pcSet('l_pat_l',patSetChar,$('patL').value)}catch(e){}
 applyStored();
 scheduleIncoming();
 fillSettings();
@@ -23679,7 +23680,7 @@ try{bubApplyAll()}catch(__e){__rep(__e,12002)}
 
 /* ===== 私屿：自己发语音（微信/IG，照自用站）＋ 锁手机 ＋ 拉黑 ===== */
 function syRefBadge(row,msg){try{if(msg&&msg.refused){row.style.position='relative';const b=document.createElement('span');b.className='sy-ref-badge';b.textContent='!';b.title='消息已发出，但被对方拒收了';row.append(b)}}catch(e){}}
-let __syRec=null,__syRecDown=false,__syRecCancel=false,__syRecSy=0,__syRecDone=null,__syRecUi=null,__syRecDownAt=0,__syRecLatched=false,__syRecBtn=null;
+let __syRec=null,__syRecT0=0,__syRecDown=false,__syRecCancel=false,__syRecSy=0,__syRecDone=null,__syRecUi=null,__syRecDownAt=0,__syRecLatched=false,__syRecBtn=null;
 function syMicSvg(){return '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>'}
 function syIsIOS(){try{return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}catch(e){return false}}
 function syPickMime(){
@@ -23752,7 +23753,7 @@ if(!__syRecDown&&Date.now()-__syRecDownAt<600){stream.getTracks().forEach(t=>{tr
 /* 等麦克风权限时已经松手(iOS 首次授权最常见):改为锁存录音,点一下发送,不再把这条语音丢掉 */
 if(!__syRecDown)__syRecLatched=true;
 let rec;try{rec=syMakeRecorder(stream)}catch(err){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});__syRecDone=null;syRecUiStop();toast('这个浏览器不支持录音，请用 Safari 或 Chrome 打开');return}
-const chunks=[];const t0=Date.now();
+const chunks=[];const t0=Date.now();__syRecT0=t0;
 const tick=setInterval(()=>syRecShow(Math.floor((Date.now()-t0)/1000)),300);
 syRecShow(0);
 rec.ondataavailable=ev=>{if(ev.data&&ev.data.size)chunks.push(ev.data)};
@@ -23762,7 +23763,7 @@ try{syRecStart(rec)}catch(err){clearInterval(tick);stream.getTracks().forEach(t=
 __syRec={rec,timer:setTimeout(()=>{if(__syRec){const r=__syRec;__syRec=null;__syRecLatched=false;try{r.rec.stop()}catch(x){}}},60000)};
 }).catch(err=>{__syRecDone=null;__syRecDown=false;syRecUiStop();toast(syRecErrText(err))});
 });
-btn.addEventListener('pointermove',e=>{if(!__syRecDown||__syRecLatched)return;__syRecCancel=((e.clientY||0)-__syRecSy)<=-60;syRecShow(0);const h=$('wxHoldBtn');if(h&&__syRecUi&&btn===h)h.textContent=__syRecCancel?'松开 取消':'松开 发送';const gh=$('grpWxHoldBtn');if(gh&&btn===gh)gh.textContent=__syRecCancel?'松开 取消':'松开 发送'});
+btn.addEventListener('pointermove',e=>{if(!__syRecDown||__syRecLatched)return;__syRecCancel=((e.clientY||0)-__syRecSy)<=-60;syRecShow(__syRecT0?Math.floor((Date.now()-__syRecT0)/1000):0);const h=$('wxHoldBtn');if(h&&__syRecUi&&btn===h)h.textContent=__syRecCancel?'松开 取消':'松开 发送';const gh=$('grpWxHoldBtn');if(gh&&btn===gh)gh.textContent=__syRecCancel?'松开 取消':'松开 发送'});
 const up=()=>{if(__syRecLatched)return;if(!__syRecDown)return;__syRecDown=false;if(__syRec){const r=__syRec;__syRec=null;clearTimeout(r.timer);try{r.rec.stop()}catch(x){}}/* 麦克风还没打开:等权限回来再决定锁存或提示,不关界面 */};
 btn.addEventListener('pointerup',up);
 btn.addEventListener('pointercancel',()=>{if(__syRecLatched)return;__syRecCancel=true;up();if(!__syRec)syRecUiStop()});
@@ -26720,7 +26721,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-55*/
+/*SY_MAIN_END_20261226-56*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26796,7 +26797,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-55',SY_SW_VER=214;
+var SY_VERSION='20261226-56',SY_SW_VER=215;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
