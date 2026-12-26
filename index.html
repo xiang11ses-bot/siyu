@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-119">
+<meta name="sy-version" content="20261226-120">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27048,7 +27048,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-119',SY_SW_VER=278;
+var SY_VERSION='20261226-120',SY_SW_VER=279;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -38782,7 +38782,7 @@ function na_renderFdTrack(){var o=na_fdOrders[na_fdTrackIdx];if(!o)return;
  var routePts=na_FD_ROUTE.map(function(pt){return (pt[0]*3.62)+','+(pt[1]*3)}).join(' ');
  el.innerHTML='<div class="fd-phead"><button class="back" onclick="na_fdCloseTrack()" aria-label="返回">'+na_ico('chevL')+'</button>'
   +'<b>'+(done?'已送达':'订单追踪')+'</b><span style="width:34px"></span></div>'
-  +'<div class="fd-pbody"><div class="fd-na_map"><div class="streets"></div>'
+  +'<div class="fd-pbody"><div class="fd-map"><div class="streets"></div>'
   +'<svg class="route" viewBox="0 0 362 300" preserveAspectRatio="none">'
   +'<polyline points="'+routePts+'" fill="none" stroke="#f3c6d3" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/></svg>'
   +'<div class="fd-pin" style="left:10%;top:80%"><span class="dot" style="background:#e8a2b8">店</span><br><span class="lab">'+o.shopName+'</span></div>'
@@ -45145,6 +45145,212 @@ window.__na119={merge:merge,persist:persist,store:store};
 })();
 </script>
 <!--NA119-END-->
-<!--SY_MAIN_END_20261226-119-->
+<style id="naFix120FoodMap">
+/* 外卖追踪：店家/我固定在路线两端，骑手只在地图框内沿虚线移动 */
+.na-root .fd-map{position:relative!important;height:300px!important;overflow:hidden!important;contain:layout paint;isolation:isolate}
+.na-root .fd-map>.streets,.na-root .fd-map>svg.route{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.na-root .fd-map>.fd-pin,.na-root .fd-map>.fd-rider{position:absolute!important;pointer-events:none}
+.na-root .fd-map>.fd-pin{transform:translate(-50%,-100%)!important;z-index:3}
+.na-root .fd-map>.fd-rider{transform:translate(-50%,-50%)!important;z-index:4;transition:none!important;will-change:left,top}
+</style>
+<script id="naFix120">
+(function(){
+/* 骑手沿虚线平滑移动：原版每步整页重绘，骑手元素被重建、CSS transition 不生效，
+   看起来一跳一跳；重绘还会把追踪页滚动位置清零，图标像在页面上乱跑。
+   这里保留滚动位置，骑手按路线弧长用 rAF 从上一步位置平滑走到当前步，
+   店家(10%,80%)与我(84%,30%)固定在虚线两端不动。 */
+var ROUTE=[[10,80],[32,80],[32,54],[56,54],[56,30],[84,30]];
+var curP=null,raf=0,lastKey=null;
+function pos(p){
+ try{if(typeof na_fdRiderPos==='function')return na_fdRiderPos(p)}catch(e){}
+ var segs=[],total=0,i;
+ for(i=0;i<ROUTE.length-1;i++){var dx=ROUTE[i+1][0]-ROUTE[i][0],dy=ROUTE[i+1][1]-ROUTE[i][1];
+  var len=Math.sqrt(dx*dx+dy*dy);segs.push(len);total+=len}
+ var d=Math.max(0,Math.min(1,p))*total;
+ for(i=0;i<segs.length;i++){if(d<=segs[i]){var r=segs[i]?d/segs[i]:0;
+  return [ROUTE[i][0]+(ROUTE[i+1][0]-ROUTE[i][0])*r,ROUTE[i][1]+(ROUTE[i+1][1]-ROUTE[i][1])*r]}
+  d-=segs[i]}
+ return ROUTE[ROUTE.length-1];
+}
+function order(){
+ try{
+  if(typeof na_fdOrders!=='undefined'&&typeof na_fdTrackIdx!=='undefined'&&na_fdTrackIdx>=0)
+   return na_fdOrders[na_fdTrackIdx]||null;
+ }catch(e){}
+ return null;
+}
+function targetP(o){
+ if(!o)return 0;
+ return o.step>=4?1:(o.step/4*0.92+0.04);
+}
+function setRider(el,p){
+ var xy=pos(p);
+ el.style.left=xy[0]+'%';el.style.top=xy[1]+'%';
+}
+function animate(el,from,to){
+ if(raf)cancelAnimationFrame(raf);raf=0;
+ setRider(el,from);curP=from;
+ if(Math.abs(to-from)<0.001){setRider(el,to);curP=to;return}
+ var dur=Math.max(900,Math.min(2600,Math.abs(to-from)*9000));
+ var t0=null;
+ function frame(ts){
+  if(!el.isConnected){raf=0;return}
+  if(t0==null)t0=ts;
+  var t=Math.min(1,(ts-t0)/dur);
+  var p=from+(to-from)*t;
+  setRider(el,p);curP=p;
+  if(t<1)raf=requestAnimationFrame(frame);
+  else{raf=0;curP=to;setRider(el,to)}
+ }
+ raf=requestAnimationFrame(frame);
+}
+function fixMap(){
+ var page=document.getElementById('fdTrackPage');if(!page)return;
+ var map=page.querySelector('.fd-map');if(!map)return;
+ var pins=map.querySelectorAll(':scope>.fd-pin');
+ if(pins[0]){pins[0].style.left='10%';pins[0].style.top='80%'}
+ if(pins[1]){pins[1].style.left='84%';pins[1].style.top='30%'}
+ var rider=map.querySelector(':scope>.fd-rider');
+ if(!rider)return;
+ var o=order(),to=targetP(o);
+ var key=o?String(o.no)+'/'+String(o.shop):'';
+ var from;
+ if(curP==null||key!==lastKey)from=Math.max(0,to-0.23);
+ else from=curP;
+ lastKey=key;
+ animate(rider,from,to);
+}
+function wrap(){
+ var done=true;
+ if(typeof window.na_renderFdTrack==='function'){
+  if(!window.na_renderFdTrack.__na120){
+   var orig=window.na_renderFdTrack;
+   window.na_renderFdTrack=function(){
+    var page=document.getElementById('fdTrackPage');
+    var body=page?page.querySelector('.fd-pbody'):null;
+    var top=body?body.scrollTop:0;
+    var r=orig.apply(this,arguments);
+    try{
+     var nb=page?page.querySelector('.fd-pbody'):null;
+     if(nb&&top)nb.scrollTop=top;
+     fixMap();
+    }catch(e){}
+    return r;
+   };
+   window.na_renderFdTrack.__na120=1;
+  }
+ }else done=false;
+ if(typeof window.na_fdCloseTrack==='function'){
+  if(!window.na_fdCloseTrack.__na120){
+   var origClose=window.na_fdCloseTrack;
+   window.na_fdCloseTrack=function(){
+    if(raf)cancelAnimationFrame(raf);raf=0;curP=null;lastKey=null;
+    return origClose.apply(this,arguments);
+   };
+   window.na_fdCloseTrack.__na120=1;
+  }
+ }else done=false;
+ return done;
+}
+var tries=0,t=setInterval(function(){
+ tries++;
+ if(wrap()||tries>40)clearInterval(t);
+},700);
+window.__na120={fixMap:fixMap,pos:pos,get curP(){return curP}};
+})();
+</script>
+<!--NA120-END-->
+<style id="naFix120DeskCss">
+/* 私屿桌面：pager 必须能横滑翻页（只私屿，自用不動） */
+#homeScreen .pager{overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x!important;scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch}
+#homeScreen .pager .page{flex:0 0 100%!important;width:100%!important;min-width:100%!important;max-width:100%!important;scroll-snap-align:start;scroll-snap-stop:always}
+</style>
+<script id="naFix120Desk">
+(function(){
+/* 私屿桌面第一页划不动兜底：原生横滑若被上层手势/状态吞掉，
+   这里跟手拖动 pager 并吸附到相邻页；原生能滑时不插手，不双重翻页。
+   只私屿注入，自用桌面没问题不动。 */
+function pager(){return document.getElementById('pager')}
+function hs(){return document.getElementById('homeScreen')}
+function pageCount(p){return Math.max(1,p?p.children.length:1)}
+function cur(p){
+ var w=Math.max(1,p.clientWidth);
+ return Math.max(0,Math.min(pageCount(p)-1,Math.round(p.scrollLeft/w)));
+}
+function go(p,i){
+ i=Math.max(0,Math.min(pageCount(p)-1,i));
+ var left=i*Math.max(1,p.clientWidth);
+ try{p.scrollTo({left:left,behavior:'smooth'})}catch(e){p.scrollLeft=left}
+}
+function heal(){
+ try{
+  var p=pager(),h=hs();if(!p||!h)return;
+  if(p.children.length<3&&typeof window.renderPager==='function')window.renderPager();
+  var bar=document.getElementById('editBar');
+  if(h.classList.contains('editing')&&bar&&bar.classList.contains('hidden')){
+   h.classList.remove('editing');
+   try{editing=false}catch(e){}
+  }
+  if(p.scrollLeft<4)h.classList.remove('paging-full');
+ }catch(e){}
+}
+var sw=null;
+function onStart(e){
+ sw=null;
+ var h=hs(),p=pager();
+ if(!h||!p||!h.classList.contains('active'))return;
+ if(h.classList.contains('editing'))return;
+ if(!e.touches||e.touches.length!==1)return;
+ if(e.target&&e.target.closest&&e.target.closest('#editBar,.dock,.dots,input,textarea,select'))return;
+ heal();
+ var t=e.touches[0];
+ sw={x:t.clientX,y:t.clientY,dx:0,left:p.scrollLeft,page:cur(p),take:false,dead:false};
+}
+function onMove(e){
+ if(!sw||!e.touches||e.touches.length!==1)return;
+ var p=pager();if(!p){sw=null;return}
+ var t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+ sw.dx=dx;
+ if(sw.dead)return;
+ if(!sw.take){
+  if(Math.abs(dx)<28)return;
+  if(Math.abs(dy)>Math.abs(dx)){sw.dead=true;return}
+  /* 原生滚动已动起来就交还原生，避免双重翻页 */
+  if(Math.abs(p.scrollLeft-sw.left)>6){sw.dead=true;return}
+  sw.take=true;
+  p.style.scrollSnapType='none';
+ }
+ e.preventDefault();
+ var max=Math.max(1,p.clientWidth)*(pageCount(p)-1);
+ p.scrollLeft=Math.max(0,Math.min(max,sw.left-dx));
+}
+function onEnd(){
+ if(!sw)return;
+ var s=sw;sw=null;
+ if(!s.take)return;
+ var p=pager();if(!p)return;
+ var target=s.page+(s.dx<-40?1:(s.dx>40?-1:0));
+ go(p,target);
+ setTimeout(function(){try{p.style.scrollSnapType=''}catch(e){}},400);
+}
+function bind(){
+ var h=hs();if(!h||h.__na120Desk)return !!h;
+ h.__na120Desk=1;
+ h.addEventListener('touchstart',onStart,{passive:true});
+ h.addEventListener('touchmove',onMove,{passive:false});
+ h.addEventListener('touchend',onEnd,{passive:true});
+ h.addEventListener('touchcancel',onEnd,{passive:true});
+ return true;
+}
+var tries=0,t=setInterval(function(){
+ tries++;heal();
+ if(bind()||tries>40)clearInterval(t);
+},700);
+setTimeout(heal,1600);
+window.__na120Desk={heal:heal,go:function(i){var p=pager();if(p)go(p,i)}};
+})();
+</script>
+<!--NA120DESK-END-->
+<!--SY_MAIN_END_20261226-120-->
 </body>
 </html>
