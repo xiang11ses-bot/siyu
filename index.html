@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-97">
+<meta name="sy-version" content="20261226-98">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26966,7 +26966,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-97*/
+/*SY_MAIN_END_20261226-98*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27042,7 +27042,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-97',SY_SW_VER=256;
+var SY_VERSION='20261226-98',SY_SW_VER=257;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -27050,7 +27050,7 @@ function inReturn(){return Date.now()<returnUntil}
 var userTouched=false;
 var lastTouchAt=0;function markTouched(){userTouched=true;lastTouchAt=Date.now()}['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){document.addEventListener(ev,markTouched,{capture:true,passive:true})});
 function activeScreenId(){try{var el=document.querySelector('.screen.active');return el?el.id:''}catch(e){return ''}}
-function canApply(manual){try{if(!manual){var _lk=document.getElementById('lockScreen');if(_lk&&!_lk.classList.contains('hidden'))return false}}catch(e){}try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(!manual&&_ca&&_ca.started&&Date.now()-_ca.started<12*3600*1000)return false;if(_ca&&_ca.started&&Date.now()-_ca.started>=12*3600*1000){try{localStorage.removeItem('l_call_active')}catch(_e){}}var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
+function canApply(manual){if(manual)return true;try{if(userTouched)return false;if(window.__xzSplashPending===false)return false;var _sp=document.getElementById('sySplash');if(_sp&&(_sp.style.display==='none'||_sp.classList.contains('sy-fade')))return false;var _lk=document.getElementById('lockScreen');if(_lk&&!_lk.classList.contains('hidden'))return false}catch(e){}try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(!manual&&_ca&&_ca.started&&Date.now()-_ca.started<12*3600*1000)return false;if(_ca&&_ca.started&&Date.now()-_ca.started>=12*3600*1000){try{localStorage.removeItem('l_call_active')}catch(_e){}}var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
    且不在设置等使用中页面时；判定后等待期间一旦碰/滚/打字也取消（doReload前复检）。 */
  return true}
 function saveDrafts(key){try{var out=[];document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(function(el,i){var v=(el.value!=null?el.value:el.textContent)||'';if(!String(v).trim())return;if(el.tagName==='INPUT'&&['text','search','tel','url','email','number',''].indexOf(el.type||'')<0)return;out.push({id:el.id||'',i:i,v:String(v)})});if(out.length)sessionStorage.setItem(key,JSON.stringify(out));else sessionStorage.removeItem(key)}catch(e){}}
@@ -27126,7 +27126,7 @@ function waitSw(){
     if(w.state==='activated'||w.state==='redundant'){clearInterval(iv);finish()}
    }catch(e){clearInterval(iv);finish()}
   },100);
-  setTimeout(function(){clearInterval(iv);finish()},1500);
+  setTimeout(function(){clearInterval(iv);finish()},20000);
  });
 }
 function maybeReload(v,opts){
@@ -27138,10 +27138,10 @@ function maybeReload(v,opts){
  if(suppressed&&!manual)return;
  /* 使用中：小药丸提示+闲置20秒后自动更新，不打断打字/聊天/设置 */
  if(!canApply(manual)){if(!manual){showUpdPill();clearTimeout(updTimer);updTimer=setTimeout(function(){if(pendingVer&&!reloading)maybeReload(pendingVer,{manual:false})},21000)}return}
- if(!manual&&!inBoot()&&guard().n>=2)return; /* 30分钟内已自动刷2次还没升上去：停手，不循环 */
+ if(!manual&&guard().n>=1){showUpdPill();return} /* -98: 30分钟只自动刷一次，刷回旧版停手，不循环退开屏 */
  try{
   var lastAuto=Number(localStorage.getItem('sy_last_auto_reload')||0);
-  if(!manual&&!inBoot()&&lastAuto&&Date.now()-lastAuto<10*60*1000)return;
+  if(!manual&&lastAuto&&Date.now()-lastAuto<30*60*1000){showUpdPill();return}
  }catch(e){}
  if(editableBusy()&&document.activeElement&&document.activeElement.isComposing){
   clearTimeout(updTimer);updTimer=setTimeout(function(){maybeReload(pendingVer,{manual:manual})},1000);return;
@@ -27234,9 +27234,7 @@ function forceUpdate(){
      }).then(function(){return true});
     }).catch(function(){return false});
    };
-   cacheShell().then(function(){return waitSw()}).then(function(){
-    forcing=false;doReload('web'+ver,true);
-   });
+   cacheShell().then(function(okCache){if(!okCache){fail();return}return waitSw().then(function(){forcing=false;doReload('web'+ver,true)})});
   }).catch(function(){fail()});
  }).catch(function(){fail('检查更新失败，请确认网络后再试')});
 }
@@ -32239,7 +32237,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
    var at=Number(sessionStorage.getItem('sy_unlocked_at')||0);
    var resume=Number(sessionStorage.getItem('sy_resume_until')||0);
    if(!(resume>Date.now()||(at&&Date.now()-at<30*60*1000)))return;
-   var l=document.getElementById('lockScreen');if(l)l.classList.add('hidden');var _pe=document.getElementById('pinEntry');if(_pe)_pe.classList.add('hidden');try{sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}
+   var l=document.getElementById('lockScreen');if(l)l.classList.add('hidden');var _pe=document.getElementById('pinEntry');if(_pe)_pe.classList.add('hidden');try{sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}try{var _sp=document.getElementById('sySplash');if(_sp){_sp.classList.add('sy-fade');_sp.style.pointerEvents='none';_sp.style.display='none'}window.__xzSplashPending=false;document.documentElement.classList.add('sy-ready')}catch(e){}
    if(!window.__appReady){setTimeout(tryRestore,400);return}
    var scr=sessionStorage.getItem('sy_screen')||'homeScreen';
    /* 切屏回来保持原页：页面没被系统回收时当前页就是原页，什么都不动（旧版把聊天页映射回消息列表，就是切屏跳列表的来源） */
@@ -32570,11 +32568,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
-<!--SY_MAIN_END_20261226-97-->
-<!--SY_MAIN_END_20261226-97-->
-<!--SY_MAIN_END_20261226-97-->
-<!--SY_MAIN_END_20261226-97-->
-<!--SY_MAIN_END_20261226-97-->
+<!--SY_MAIN_END_20261226-98-->
+<!--SY_MAIN_END_20261226-98-->
+<!--SY_MAIN_END_20261226-98-->
+<!--SY_MAIN_END_20261226-98-->
+<!--SY_MAIN_END_20261226-98-->
 <!--NA-BEGIN-->
 
 <style id="naIconFix">
@@ -32605,7 +32603,7 @@ window.NA_HOST={
    return pool.length?pool[Math.floor(Math.random()*pool.length)]:'';
  }catch(e){return ''}},
  musicSearch:function(q){return Promise.reject(new Error('use upload'))},
- installed:function(storeId){var h=NA_STORE2HOST[storeId];if(!h)return null;return naUninstalled().indexOf(h)<0},
+ installed:function(storeId){if(window.__na98)return window.__na98.isInstalled(storeId);var h=NA_STORE2HOST[storeId];if(!h)return null;return naUninstalled().indexOf(h)<0},
  setInstalled:function(storeId,v){var h=NA_STORE2HOST[storeId];if(!h||h==='settings')return;
    var a=naUninstalled().filter(function(x){return x!==h});if(!v)a.push(h);naSetUninstalled(a);
    try{
@@ -32643,7 +32641,7 @@ function naRegister(){
   if(typeof freeLoad==='function'){var fl=freeLoad(),un=naUninstalled();
     fl.pages.forEach(function(pg,i){fl.pages[i]=pg.filter(function(it){return !(it.k&&it.k.indexOf('app:')===0&&un.indexOf(it.k.slice(4))>=0)})});
     var seen={};fl.pages.forEach(function(pg){pg.forEach(function(it){seen[it.k]=1})});
-    NA_APPS.forEach(function(a){if(un.indexOf(a[0])<0&&!seen['app:'+a[0]]&&typeof freeInsert==='function')freeInsert(1,{k:'app:'+a[0],x:0,y:99,w:1,h:1})});
+    NA_APPS.forEach(function(a){if(un.indexOf(a[0])<0&&(typeof window.__na98HostInstalled!=='function'||window.__na98HostInstalled(a[0]))&&!seen['app:'+a[0]]&&typeof freeInsert==='function')freeInsert(1,{k:'app:'+a[0],x:0,y:99,w:1,h:1})});
     if(typeof freePersist==='function')freePersist();
     if(typeof renderPager==='function')renderPager();}
   /* 图标换银灰套 + 点击开启 */
@@ -32663,7 +32661,7 @@ function naRegister(){
   window.NA_HOST.ensureDesktop=function(){try{
     if(typeof freeLoad!=='function')return;var fl=freeLoad(),un=naUninstalled(),seen={},changed=false;
     fl.pages.forEach(function(pg){pg.forEach(function(it){seen[it.k]=1})});
-    NA_APPS.forEach(function(a){if(un.indexOf(a[0])<0&&!seen['app:'+a[0]]&&typeof freeInsert==='function'){freeInsert(1,{k:'app:'+a[0],x:0,y:99,w:1,h:1});changed=true}});
+    NA_APPS.forEach(function(a){if(un.indexOf(a[0])<0&&(typeof window.__na98HostInstalled!=='function'||window.__na98HostInstalled(a[0]))&&!seen['app:'+a[0]]&&typeof freeInsert==='function'){freeInsert(1,{k:'app:'+a[0],x:0,y:99,w:1,h:1});changed=true}});
     if(changed){if(typeof freePersist==='function')freePersist();if(typeof renderPager==='function')renderPager();naPaintIcons()}
   }catch(e){}};
   try{if(window.na_STORE_APPS){na_STORE_APPS.forEach(function(a){var v=window.NA_HOST.installed(a.id);if(v!=null)a.na_installed=v});
@@ -39394,7 +39392,7 @@ na_boot();
 
 </script>
 <!--NA-END-->
-<!--SY_MAIN_END_20261226-97-->
+<!--SY_MAIN_END_20261226-98-->
 <style id="naScaleFix">
 /* 真小红书/抖音比例：整体缩小，不像老人机 */
 .na-root .xhs-top{padding:10px 13px 7px;gap:10px}
@@ -40692,8 +40690,8 @@ document.addEventListener('touchend',function(e){if(!tr)return;tr=false;var t=e.
 </script>
 <style id="naFix97Css">
 /* 小组件拖动尺寸锁定：ghost 不放大，宽高就是原尺寸 */
-.ghost{transform:scale(1)!important;box-sizing:border-box!important}
-.wg-ghost{transform:scale(1)!important}
+.ghost{box-sizing:border-box!important}
+.wg-ghost{box-sizing:border-box!important}
 .ghost.free-item{height:auto}
 </style>
 <script id="naFix97">
@@ -40925,5 +40923,177 @@ function fix97(){
 setInterval(fix97,1500);setTimeout(fix97,600);
 })();
 </script>
-</body>
+<script id="naFix98">
+(function(){
+/* ===== 安裝只認真下載（-98 根治每次更新全裝）=====
+   根因：安裝狀態有三份（l_uninstalled_apps / l_installed_apps_v2 /
+   l_newapps_v1.store），開機恢復（naRegister）只看卸載名單，名單被雲端
+   同步或舊存檔覆蓋成空時就把全部圖標插回桌面並存成已安裝，-95 的收回
+   定時器又跑在主程式註冊之前，收完又被插回來。
+   -98：唯一權威 l_installed_apps_v3；全裝=污染，只認使用證據自動收回；
+   開機後持續對帳 90 秒，恢復迴圈插多少收多少；只有商城點獲取才寫入。 */
+var NEWAPPS=[['douyin','nadouyin'],['na_xhs','naxhs'],['loc','naloc'],['wx','nawx'],['check','nacheck'],['emo','naemo'],['cook','nacook'],['mix','namix'],['album','naalbum'],['food','nafood'],['storeapp','nastore']];
+var OLDAPPS=[['chat','wechat'],['wechat','wechat'],['ig','instagram'],['tarot','tarot'],['cinema','cinema'],['netease','music'],['calendar','period'],['insync','tongpin'],['letter','letter'],['settings','settings'],['desktop','desktop']];
+var ALL=NEWAPPS.concat(OLDAPPS);
+var CORE={settings:1,desktop:1,storeapp:1};
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function readJson(k,d){try{var v=JSON.parse(lsGet(k)||'null');return v==null?d:v}catch(e){return d}}
+function evidence(){
+ var st=readJson('l_newapps_v1',{})||{},ev={};
+ var chars=st.chars||{};
+ Object.keys(chars).forEach(function(cid){var c=chars[cid]||{},soc=c.soc||{};
+  if((c.dyWorks&&c.dyWorks.length)||(soc.dyDM&&soc.dyDM.length))ev.douyin=1;
+  if((c.xhsNotes&&c.xhsNotes.length)||(soc.xhsDM&&soc.xhsDM.length))ev.na_xhs=1;
+  if(c.album&&c.album.length)ev.album=1;
+  if(c.emoLog&&c.emoLog.length)ev.emo=1;
+  if((c.photoPool&&c.photoPool.length)||(c.ckPools&&Object.keys(c.ckPools).some(function(k){return c.ckPools[k]&&c.ckPools[k].length})))ev.check=1;
+  if(c.anchors&&c.anchors.length)ev.loc=1;
+ });
+ if(st.fdOrders&&st.fdOrders.length)ev.food=1;
+ if(st.cookBook&&st.cookBook.length)ev.cook=1;
+ if((st.mixBook&&st.mixBook.length)||(st.mixBest&&Object.keys(st.mixBest).length))ev.mix=1;
+ if(st.myCity)ev.wx=1;
+ (st.store||[]).forEach(function(s){if(s&&s.paid)ev[s.id]=1});
+ return ev;
+}
+function cleanIds(ids,dl){
+ ids=(ids||[]).filter(function(x,i,a){return a.indexOf(x)===i});
+ var newIds=NEWAPPS.map(function(p){return p[0]}).filter(function(id){return !CORE[id]});
+ var allNew=newIds.every(function(id){return ids.indexOf(id)>=0});
+ if(allNew){ /* 全部新 APP 都已安裝 = 更新污染，不是用戶一個個下載的 */
+  var ev=evidence();
+  ids=ids.filter(function(id){
+   if(CORE[id])return true;
+   if(newIds.indexOf(id)>=0)return !!ev[id]||!!(dl&&dl[id]); /* 有真下載時間戳的保留，污染沒有 */
+   return true; /* 舊 APP 不動 */
+  });
+ }
+ Object.keys(CORE).forEach(function(id){if(ids.indexOf(id)<0)ids.push(id)});
+ return ids;
+}
+var rec=readJson('l_installed_apps_v3',null);
+if(!rec||!Array.isArray(rec.ids)){
+ var v2=readJson('l_installed_apps_v2',null);
+ var ids;
+ if(v2&&Array.isArray(v2.ids))ids=v2.ids.slice();
+ else{
+  var un=readJson('l_uninstalled_apps',[]);if(!Array.isArray(un))un=[];
+  ids=ALL.filter(function(p){return CORE[p[0]]||un.indexOf(p[1])<0}).map(function(p){return p[0]});
+ }
+ rec={v:3,ids:cleanIds(ids,{}),dl:{}};
+ lsSet('l_installed_apps_v3',JSON.stringify(rec));
+}else{
+ var cleaned=cleanIds(rec.ids,rec.dl);
+ if(cleaned.length!==rec.ids.length){rec={v:3,ids:cleaned,dl:rec.dl||{}};lsSet('l_installed_apps_v3',JSON.stringify(rec))}
+}
+function installedSet(){
+ var r=readJson('l_installed_apps_v3',null);
+ if(r&&Array.isArray(r.ids)){
+  var c=cleanIds(r.ids,r.dl);
+  if(c.length!==r.ids.length){r={v:3,ids:c,dl:r.dl||{}};lsSet('l_installed_apps_v3',JSON.stringify(r))}
+  rec=r;return r.ids;
+ }
+ return rec.ids;
+}
+function isInstalled(sid){return !!CORE[sid]||installedSet().indexOf(sid)>=0}
+window.__na98HostInstalled=function(host){
+ var p=ALL.filter(function(x){return x[1]===host})[0];
+ if(!p)return true; /* 非新 APP 圖標不攔 */
+ return isInstalled(p[0]);
+};
+function persistAll(){
+ var ids=installedSet();
+ lsSet('l_installed_apps_v3',JSON.stringify({v:3,ids:ids,dl:rec.dl||{}}));
+ lsSet('l_installed_apps_v2',JSON.stringify({v:2,ids:ids}));
+ var un=[];
+ ALL.forEach(function(p){if(!isInstalled(p[0])&&un.indexOf(p[1])<0)un.push(p[1])});
+ lsSet('l_uninstalled_apps',JSON.stringify(un));
+ try{if(window.na_STORE_APPS)na_STORE_APPS.forEach(function(a){if(window.__naUserDl&&window.__naUserDl[a.id]&&!isInstalled(a.id))return;a.na_installed=isInstalled(a.id)})}catch(e){}
+}
+function reconcile(){
+ try{
+  persistAll();
+  if(typeof freeLoad==='function'){
+   var fl=freeLoad(),changed=false,seen={};
+   fl.pages.forEach(function(pg,i){
+    var before=pg.length;
+    fl.pages[i]=pg.filter(function(it){
+     var p=NEWAPPS.filter(function(x){return it.k==='app:'+x[1]})[0];
+     return !p||isInstalled(p[0]);
+    });
+    if(fl.pages[i].length!==before)changed=true;
+   });
+   fl.pages.forEach(function(pg){pg.forEach(function(it){seen[it.k]=1})});
+   NEWAPPS.forEach(function(p){
+    if(isInstalled(p[0])&&!seen['app:'+p[1]]&&typeof freeInsert==='function'){
+     freeInsert(1,{k:'app:'+p[1],x:0,y:99,w:1,h:1});changed=true;
+    }
+   });
+   if(changed){if(typeof freePersist==='function')freePersist();if(typeof renderPager==='function')renderPager()}
+  }
+  if(typeof na_renderStore==='function'&&document.querySelector('.na-root')&&document.querySelector('.na-root').style.display==='block')na_renderStore();
+ }catch(e){}
+}
+function saveSet(ids,dlId){
+ var dl=Object.assign({},rec.dl||{});if(dlId)dl[dlId]=Date.now();
+ rec={v:3,ids:cleanIds(ids,dl),dl:dl};
+ lsSet('l_installed_apps_v3',JSON.stringify(rec));
+ persistAll();reconcile();
+ if(typeof na_save==='function')na_save();
+}
+if(window.NA_HOST){
+ NA_HOST.installed=function(storeId){
+  var p=ALL.filter(function(x){return x[0]===storeId})[0];
+  if(!p)return null;
+  return isInstalled(storeId);
+ };
+ NA_HOST.setInstalled=function(storeId,v){
+  if(v&&!CORE[storeId]&&!isInstalled(storeId)&&!(window.__naUserDl&&window.__naUserDl[storeId]))return;
+  var ids=installedSet().filter(function(x){return x!==storeId});
+  if(v||CORE[storeId])ids.push(storeId);
+  saveSet(ids,v?storeId:null);
+ };
+ NA_HOST.ensureDesktop=function(){reconcile()};
+}
+/* na_save 寫 store 前先把安裝旗標拉回權威清單，污染存不進去 */
+if(typeof na_save==='function'){
+ var origSave98=na_save;
+ na_save=function(){try{persistAll()}catch(e){}return origSave98.apply(this,arguments)};
+}
+window.__naUserDl=window.__naUserDl||{};
+['na_startDl','na_getApp'].forEach(function(fn){
+ var orig=window[fn];if(!orig||orig.__na98)return;
+ var wrapped=function(i){
+  try{var a=na_STORE_APPS[i];if(a)window.__naUserDl[a.id]=1}catch(e){}
+  var r=orig(i);
+  try{var a2=na_STORE_APPS[i];if(a2){var n=0;var iv=setInterval(function(){n++;
+   if(a2.na_installed){clearInterval(iv);
+    if(!isInstalled(a2.id)){var ids=installedSet().slice();ids.push(a2.id);saveSet(ids,a2.id)}
+    else reconcile();
+   }else if(n>200)clearInterval(iv);
+  },300)}}catch(e){}
+  return r;
+ };
+ wrapped.__na98=1;window[fn]=wrapped;
+});
+if(typeof na_confirmUninstall==='function'&&!na_confirmUninstall.__na98){
+ var origUn98=na_confirmUninstall;
+ var wrappedUn=function(i){
+  var r=origUn98(i);
+  try{var a=na_STORE_APPS[i];if(a&&!CORE[a.id])saveSet(installedSet().filter(function(x){return x!==a.id}))}catch(e){}
+  return r;
+ };
+ wrappedUn.__na98=1;window.na_confirmUninstall=wrappedUn;
+}
+/* 開機對帳：主程式註冊/雲端同步可能晚到，持續 90 秒把污染收回 */
+reconcile();
+var ticks98=0;
+var iv98=setInterval(function(){ticks98++;reconcile();if(ticks98>=150)clearInterval(iv98)},600);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)reconcile()});
+window.addEventListener('pageshow',function(){reconcile()});
+window.__na98={isInstalled:isInstalled,reconcile:reconcile,ids:function(){return installedSet().slice()}};
+})();
+</script>
+<style id="naFix98Css">/* 小组件尺寸锁死：格子行高固定，更新/移动/编辑都不放大；内容填满格子不撑格 */.pager .page .app-grid.free{grid-template-rows:repeat(var(--desk-rows,7),80px)!important;grid-auto-rows:80px!important;gap:10px!important;align-content:start!important}.pager .page .app-grid:not(.free){grid-auto-rows:78px!important}.pager .page .free-item{min-height:0!important;max-height:100%!important}.pager .page .free-item>.wg,.pager .page .free-item>.hb-card,.pager .page .free-item>.widget{height:100%!important;min-height:0!important;max-height:100%!important;box-sizing:border-box!important}body>.ghost{box-sizing:border-box!important;max-width:none!important;max-height:none!important}body>.ghost>.wg,body>.ghost>.hb-card,body>.ghost>.widget{height:100%!important;min-height:0!important;max-height:100%!important;box-sizing:border-box!important}</style></body>
 </html>
