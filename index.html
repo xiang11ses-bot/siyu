@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-103">
+<meta name="sy-version" content="20261226-106">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27047,7 +27047,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-103',SY_SW_VER=262;
+var SY_VERSION='20261226-106',SY_SW_VER=265;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -32621,11 +32621,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
-<!--SY_MAIN_END_20261226-103-->
-<!--SY_MAIN_END_20261226-103-->
-<!--SY_MAIN_END_20261226-103-->
-<!--SY_MAIN_END_20261226-103-->
-<!--SY_MAIN_END_20261226-103-->
+<!--SY_MAIN_END_20261226-106-->
+<!--SY_MAIN_END_20261226-106-->
+<!--SY_MAIN_END_20261226-106-->
+<!--SY_MAIN_END_20261226-106-->
+<!--SY_MAIN_END_20261226-106-->
 <!--NA-BEGIN-->
 
 <style id="naIconFix">
@@ -39446,7 +39446,7 @@ na_boot();
 
 </script>
 <!--NA-END-->
-<!--SY_MAIN_END_20261226-103-->
+<!--SY_MAIN_END_20261226-106-->
 <style id="naScaleFix">
 /* 真小红书/抖音比例：整体缩小，不像老人机 */
 .na-root .xhs-top{padding:10px 13px 7px;gap:10px}
@@ -41979,6 +41979,161 @@ window.__na103={sync:injectAll,flame:flameInfo,transform:dyTransform};
 </script>
 
 <!--NA103-END-->
-<!--SY_MAIN_END_20261226-103-->
+<!--NA104-BEGIN-->
+<style id="naFix104Css">
+/* 主頁統計：數字上、標籤下，不重疊（主站 .st b 的 absolute 紅圓定位要清掉） */
+.na-root .dy-stats{display:flex!important;align-items:flex-start!important}
+.na-root .dy-stats .st{position:static!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;width:auto!important;height:auto!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin-right:18px!important;place-items:initial!important}
+.na-root .dy-stats .st b{position:static!important;display:block!important;width:auto!important;height:auto!important;background:none!important;border-radius:0!important;color:#161823!important;font-size:18px!important;font-weight:800!important;line-height:1.25!important}
+.na-root .dy-stats .st span{position:static!important;display:block!important;color:#8a8b93!important;font-size:12.5px!important;line-height:1.35!important;margin-top:3px!important;background:none!important}
+.na-root .dy-stats .dy-edit{align-self:center!important;margin-left:auto!important}
+/* 他抖音主頁統計列（inline 排版）也改數字上標籤下 */
+#dyDreamPanel .dy-sheet>div:first-child{align-items:flex-start!important}
+#dyDreamPanel .dy-sheet>div:first-child>span{display:flex!important;flex-direction:column!important;align-items:flex-start!important;white-space:nowrap}
+#dyDreamPanel .dy-sheet>div:first-child>span b{position:static!important;display:block!important;margin-right:0!important;line-height:1.25!important}
+/* 小紅書我的/他主頁統計同樣數字上標籤下 */
+.na-root .xhs-stats{display:flex!important;gap:18px!important;align-items:flex-start!important}
+.na-root .xhs-stats>span{position:static!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;white-space:nowrap;background:none!important;width:auto!important;height:auto!important;padding:0!important}
+.na-root .xhs-stats>span b{position:static!important;display:block!important;margin-right:0!important;line-height:1.25!important;background:none!important;width:auto!important;height:auto!important}
+/* 抖音私信輸入欄照真版：左四格，右語音/表情/加號各一個 */
+#naDM[data-app="dy"] .na103-bar{display:flex!important;align-items:center!important}
+#naDM[data-app="dy"] .na103-grid{order:-3!important;flex:0 0 40px!important;width:40px!important;height:40px!important;display:grid!important;place-items:center!important;background:none!important;border:0!important;box-shadow:none!important}
+#naDM[data-app="dy"] #naDMInp{order:0!important;flex:1!important;min-width:0!important}
+#naDM[data-app="dy"] #naDMVoice{order:1!important}
+#naDM[data-app="dy"] #naDMEmoji{order:2!important}
+#naDM[data-app="dy"] #naDMPlus{order:3!important}
+#naDM[data-app="dy"] #naDMSend{order:4!important}
+</style>
+<script id="naFix104">
+/* 新 APP 自訂圖標：設定裡換的圖標（l_app_icons）優先於預設銀灰圖標。
+   桌面原本 renderPager 有套自訂圖，但 naPaintIcons 每 5 秒把預設圖標畫回去蓋掉；
+   商城（列表/詳情/卸載/更新）則完全沒讀自訂圖。這裡統一攔截。 */
+(function(){
+var S2H={douyin:'nadouyin',xhs:'naxhs',loc:'naloc',wx:'nawx',check:'nacheck',emo:'naemo',cook:'nacook',mix:'namix',album:'naalbum',food:'nafood',storeapp:'nastore',chat:'wechat',wechat:'wechat',ig:'instagram',tarot:'tarot',cinema:'cinema',netease:'music',calendar:'period',insync:'tongpin',letter:'letter',settings:'settings'};
+var H2S={};Object.keys(S2H).forEach(function(k){if(!H2S[S2H[k]])H2S[S2H[k]]=k});
+function iconMap104(){
+ try{if(typeof J==='function'){var m=J('l_app_icons',{});if(m&&typeof m==='object')return m}}catch(e){}
+ try{var m2=JSON.parse(localStorage.getItem('l_app_icons')||'{}');return m2&&typeof m2==='object'?m2:{}}catch(e){return{}}
+}
+function custom104(id){
+ if(!id)return '';
+ var m=iconMap104();
+ return m[id]||m[S2H[id]]||m[H2S[id]]||'';
+}
+function sig104(u){return u?('c'+u.length+':'+u.slice(-24)):''}
+var origIcon=null;
+function wrapIcon(){
+ if(origIcon)return true;
+ var cur=null;
+ try{cur=(typeof na_appIcon==='function')?na_appIcon:null}catch(e){}
+ if(!cur&&typeof window.na_appIcon==='function')cur=window.na_appIcon;
+ if(!cur)return false;
+ origIcon=cur;
+ var wrapped=function(id){
+  var u=custom104(id);
+  if(u)return '<img src="'+String(u).replace(/"/g,'&quot;')+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit">';
+  return origIcon(id);
+ };
+ try{na_appIcon=wrapped}catch(e){}
+ try{window.na_appIcon=wrapped}catch(e){}
+ return true;
+}
+function paintDesktop(){
+ document.querySelectorAll('.app-icon[data-app] .glyph').forEach(function(g){
+  var el=g.closest('.app-icon');if(!el)return;
+  var id=el.dataset.app,u=custom104(id),sig=sig104(u);
+  if(u){
+   if(g.dataset.na104===sig&&g.classList.contains('custom'))return;
+   g.innerHTML='';g.classList.add('custom');
+   g.style.background='url("'+u+'") center/cover no-repeat';
+   g.dataset.naPainted='1';g.dataset.na104=sig;
+  }else if(g.dataset.na104){
+   /* 還原：清掉自訂，預設圖標畫回來 */
+   delete g.dataset.na104;g.classList.remove('custom');g.style.background='';
+   if(H2S[id]&&origIcon){g.innerHTML=origIcon(H2S[id]);g.dataset.naPainted='1'}
+   else delete g.dataset.naPainted;
+  }
+ });
+}
+var lastSig=null;
+function mapSig(){try{return JSON.stringify(Object.keys(iconMap104()).sort().map(function(k){return k+':'+sig104(iconMap104()[k])}))}catch(e){return ''}}
+function refreshStore(){
+ try{
+  var sc=document.getElementById('storeScroll'),top=sc?sc.scrollTop:0;
+  if(typeof na_renderStore==='function'&&document.getElementById('storeBody'))na_renderStore();
+  if(sc)sc.scrollTop=top;
+  var det=document.getElementById('storeDetail');
+  if(det&&det.classList.contains('on')&&typeof na_storeDetailIdx!=='undefined'&&na_storeDetailIdx>=0&&typeof na_renderStoreDetail==='function')na_renderStoreDetail(na_storeDetailIdx);
+ }catch(e){}
+}
+
+var GRID_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="3.5"/><rect x="4" y="13" width="7" height="7" rx="3.5"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>';
+function fixDyBar(){
+ var d=document.getElementById('naDM');
+ if(!d||d.dataset.app!=='dy')return;
+ var inp=d.querySelector('#naDMInp');if(!inp)return;
+ inp.placeholder='发消息或按住说话...';
+ var bar=inp.parentElement;if(!bar)return;
+ /* 四格被輸入欄模組誤判成加號（aria-label 含「更多」）：改名＋還原四格圖標 */
+ var grid=bar.querySelector('.na103-grid');
+ if(grid){
+  grid.setAttribute('aria-label','功能');
+  grid.classList.remove('l79-btn','l79-plus','l79-emoji','l79-voice','hidden');
+  grid.dataset.l79='g';grid.style.display='';
+  if(grid.querySelectorAll('rect').length<4)grid.innerHTML=GRID_SVG;
+  if(bar.firstChild!==grid)bar.insertBefore(grid,bar.firstChild);
+ }
+ /* 刪多餘加號：只留 #naDMPlus 一個 */
+ bar.querySelectorAll('button.l79-plus').forEach(function(b){
+  if(b.id!=='naDMPlus'&&!b.classList.contains('na103-grid'))b.remove();
+ });
+}
+function sync104(force){
+ wrapIcon();paintDesktop();fixDyBar();
+ var s=mapSig();
+ if(force||s!==lastSig){var first=lastSig===null;lastSig=s;if(!first)refreshStore()}
+}
+var deb=null;
+function queue(){if(deb)return;deb=setTimeout(function(){deb=null;sync104(false)},60)}
+try{new MutationObserver(queue).observe(document.body,{childList:true,subtree:true})}catch(e){}
+setInterval(function(){sync104(false)},1500);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){sync104(true)});
+else sync104(true);
+setTimeout(function(){sync104(true)},600);
+setTimeout(function(){sync104(true)},1800);
+window.__na104={sync:function(){sync104(true)},custom:custom104};
+})();
+</script>
+<!--NA104-END-->
+
+<style id="naFix105Css">
+/* 私信气泡横排：一字一行竖排修复（抖音+小红书私信，我的/他的都管） */
+#naDM .na-dm-bub{
+ width:max-content!important;min-width:2.8em!important;max-width:min(68vw,420px)!important;
+ writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+ word-break:normal!important;overflow-wrap:anywhere!important;line-break:auto!important;
+ white-space:pre-wrap!important;flex:0 0 auto!important;box-sizing:border-box!important}
+#naDM .na-dm-bub *{
+ writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+ word-break:normal!important}
+#naDM .na103-quote{
+ width:max-content!important;min-width:2.8em!important;max-width:min(68vw,420px)!important;
+ writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+ word-break:normal!important;overflow-wrap:anywhere!important;white-space:pre-wrap!important;
+ flex:0 0 auto!important;box-sizing:border-box!important}
+#naDM .na103-col{flex:0 1 auto!important;width:max-content!important;max-width:min(72vw,452px)!important}
+</style>
+<!--NA105-END-->
+
+<style id="naFix106Css">
+/* 输入框多出来的白线：输入栏上方的分隔线全部删掉 */
+.chat-compose,.im-compose,.moru-compose,.cx-inputbar,.th-compose,.dm-bar,.grp-compose,.cnm-compose,.igc-bottom{
+ border-top:0!important;box-shadow:none!important}
+#naDM .na103-bar{border:0!important;border-top:0!important;box-shadow:none!important}
+#naDM>div:last-child{border-top:0!important;box-shadow:none!important}
+#naDM #naDMInp{border:0!important;outline:none!important;box-shadow:none!important}
+</style>
+<!--NA106-END-->
+<!--SY_MAIN_END_20261226-106-->
 </body>
 </html>
