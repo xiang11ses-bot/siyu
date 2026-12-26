@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-70">
+<meta name="sy-version" content="20261226-71">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -22912,15 +22912,15 @@ const bar=$('moruRecBar');if(bar)bar.classList.remove('hidden');
 const hint0=document.querySelector('.moru-rec-hint');if(hint0)hint0.textContent='正在打开麦克风…';
 try{
 const stream=await syGetMic();
-if(moruRecCancel){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});moruRecDown=false;moruRecUiOff();toast('已取消发送');return}
-if(!moruRecDown&&Date.now()-moruRecDownAt<600){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});moruRecUiOff();toast('按住说话，松开发送');return}
+if(moruRecCancel){syReleaseMic(stream);moruRecDown=false;moruRecUiOff();toast('已取消发送');return}
+if(!moruRecDown&&Date.now()-moruRecDownAt<600){syReleaseMic(stream);moruRecUiOff();toast('按住说话，松开发送');return}
 if(!moruRecDown)moruRecLatched=true;
 moruRecChunks=[];moruRecStart=Date.now();
 moruRec=syMakeRecorder(stream);
 moruRec.ondataavailable=ev=>{if(ev.data&&ev.data.size)moruRecChunks.push(ev.data)};
-moruRec.onerror=()=>{syStopMicStream(stream);moruRecDown=false;moruRecUiOff();toast('录音出错，请再试一次')};
+moruRec.onerror=()=>{syReleaseMic(stream);moruRecDown=false;moruRecUiOff();toast('录音出错，请再试一次')};
 moruRec.onstop=()=>{
-stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});
+syReleaseMic(stream);
 moruRecUiOff();moruRecDown=false;moruRecLatched=false;
 const dur=(Date.now()-moruRecStart)/1000;
 if(moruRecCancel){moruRecCancel=false;toast('已取消发送');return}
@@ -22932,7 +22932,7 @@ rd.onload=()=>{const cid=MORU_CHAR;addMoruMsg(1,'',{k:'v',u:rd.result,dur:Math.m
 rd.onerror=()=>toast('语音保存失败，请再试一次');
 rd.readAsDataURL(blob);
 };
-try{syRecStart(moruRec)}catch(err){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});moruRecDown=false;moruRecUiOff();toast('无法开始录音，请再试一次');return}
+try{syRecStart(moruRec)}catch(err){syReleaseMic(stream);moruRecDown=false;moruRecUiOff();toast('无法开始录音，请再试一次');return}
 moruRecPaint();moruRecTimer=setInterval(moruRecPaint,200);
 moruRecCap=setTimeout(()=>{if(moruRec&&moruRec.state==='recording'){moruRecLatched=false;try{moruRec.stop()}catch(x){}}},60000);
 }catch(err){moruRecDown=false;moruRecUiOff();toast(syRecErrText(err))}
@@ -23922,18 +23922,23 @@ if(n==='OverconstrainedError'||n==='ConstraintNotSatisfiedError')return '麦克�
 if(n==='SecurityError')return '这个页面不能用麦克风，请用 https 在 Safari 或 Chrome 打开';
 return '无法使用麦克风'+(n?'（'+n+'）':'')+'，请检查麦克风权限后重试';
 }
-let __syMicStream=null;
+let __syMicStream=null,__syMicIdle=null,__syMicGranted=false;
 function syStopMicStream(st){const t=st||__syMicStream;if(t){try{t.getTracks().forEach(x=>{try{x.stop()}catch(e){}})}catch(e){}if(__syMicStream===t)__syMicStream=null}}
+/* 录完不立刻停轨道:iOS 每停一次下次 getUserMedia 就再弹一次权限。
+   会话内保留同一条 stream、轨道先 disable(不收音),10 分钟没再录才真停;切后台/关页立刻停。 */
+function syReleaseMic(st){const t=st||__syMicStream;if(!t)return;try{t.getTracks().forEach(x=>{try{x.enabled=false}catch(e){}})}catch(e){}clearTimeout(__syMicIdle);__syMicIdle=setTimeout(()=>syStopMicStream(t),600000)}
+try{document.addEventListener('visibilitychange',()=>{if(document.hidden)syStopMicStream()});window.addEventListener('pagehide',()=>syStopMicStream())}catch(e){}
 async function syGetMic(){
 /* 上一条录音的轨道没释放干净、或语音正在播放占着音频通道时,安卓会误报 NotReadable(被占用)。
    先停旧轨道+暂停播放,再带重试打开;权限被拒不重试,直接报权限。 */
-syStopMicStream();
+if(__syMicStream&&__syMicStream.getAudioTracks&&__syMicStream.getAudioTracks().some(t=>t.readyState==='live')){clearTimeout(__syMicIdle);try{__syMicStream.getTracks().forEach(t=>{try{t.enabled=true}catch(e){}})}catch(e){}return __syMicStream}
+__syMicStream=null;
 try{if(window.__voiceAudio&&!window.__voiceAudio.paused)window.__voiceAudio.pause()}catch(e){}
 const tries=[{audio:{echoCancellation:true,noiseSuppression:true}},{audio:true},{audio:true}];
 let lastErr=null;
 for(let i=0;i<tries.length;i++){
 if(i)await new Promise(r=>setTimeout(r,i===1?350:800));
-try{const st=await navigator.mediaDevices.getUserMedia(tries[i]);__syMicStream=st;return st}catch(err){
+try{const st=await navigator.mediaDevices.getUserMedia(tries[i]);__syMicStream=st;__syMicGranted=true;try{localStorage.setItem('sy_mic_granted','1')}catch(e){}return st}catch(err){
 lastErr=err;const n=err&&err.name?err.name:'';
 if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='NotFoundError'||n==='DevicesNotFoundError'||n==='SecurityError')throw err;
 }
@@ -23958,18 +23963,18 @@ __syRecDown=true;__syRecCancel=false;__syRecLatched=false;__syRecSy=e.clientY||0
 try{if(e.pointerId!==undefined&&btn.setPointerCapture)btn.setPointerCapture(e.pointerId)}catch(err){}
 if(__syRecUi)__syRecUi(true);syRecShow(0);
 syGetMic().then(stream=>{
-if(__syRecCancel){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});__syRecDone=null;syRecUiStop();toast('已取消发送');return}
-if(!__syRecDown&&Date.now()-__syRecDownAt<600){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});__syRecDone=null;syRecUiStop();toast('按住说话，松开发送');return}
+if(__syRecCancel){syReleaseMic(stream);__syRecDone=null;syRecUiStop();toast('已取消发送');return}
+if(!__syRecDown&&Date.now()-__syRecDownAt<600){syReleaseMic(stream);__syRecDone=null;syRecUiStop();toast('按住说话，松开发送');return}
 /* 等麦克风权限时已经松手(iOS 首次授权最常见):改为锁存录音,点一下发送,不再把这条语音丢掉 */
 if(!__syRecDown)__syRecLatched=true;
-let rec;try{rec=syMakeRecorder(stream)}catch(err){stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});__syRecDone=null;syRecUiStop();toast('这个浏览器不支持录音，请用 Safari 或 Chrome 打开');return}
+let rec;try{rec=syMakeRecorder(stream)}catch(err){syReleaseMic(stream);__syRecDone=null;syRecUiStop();toast('这个浏览器不支持录音，请用 Safari 或 Chrome 打开');return}
 const chunks=[];const t0=Date.now();__syRecT0=t0;
 const tick=setInterval(()=>syRecShow(Math.floor((Date.now()-t0)/1000)),300);
 syRecShow(0);
 rec.ondataavailable=ev=>{if(ev.data&&ev.data.size)chunks.push(ev.data)};
-rec.onerror=()=>{syStopMicStream(stream);toast('录音出错，请再试一次')};
-rec.onstop=()=>{clearInterval(tick);stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});const dur=(Date.now()-t0)/1000;const done=__syRecDone;const disc=__syRecCancel;__syRecDone=null;__syRec=null;syRecUiStop();if(disc){toast('已取消发送');return}const blob=new Blob(chunks,{type:rec.mimeType||syBlobType()});if(!blob.size){toast('没有录到声音，请再试一次');return}if(dur<0.6){toast('说话时间太短');return}const rd=new FileReader();rd.onload=()=>{if(done)done(rd.result,Math.max(1,Math.round(dur)))};rd.onerror=()=>toast('语音保存失败，请再试一次');rd.readAsDataURL(blob)};
-try{syRecStart(rec)}catch(err){clearInterval(tick);stream.getTracks().forEach(t=>{try{t.stop()}catch(x){}});__syRecDone=null;syRecUiStop();toast('无法开始录音，请再试一次');return}
+rec.onerror=()=>{syReleaseMic(stream);toast('录音出错，请再试一次')};
+rec.onstop=()=>{clearInterval(tick);syReleaseMic(stream);const dur=(Date.now()-t0)/1000;const done=__syRecDone;const disc=__syRecCancel;__syRecDone=null;__syRec=null;syRecUiStop();if(disc){toast('已取消发送');return}const blob=new Blob(chunks,{type:rec.mimeType||syBlobType()});if(!blob.size){toast('没有录到声音，请再试一次');return}if(dur<0.6){toast('说话时间太短');return}const rd=new FileReader();rd.onload=()=>{if(done)done(rd.result,Math.max(1,Math.round(dur)))};rd.onerror=()=>toast('语音保存失败，请再试一次');rd.readAsDataURL(blob)};
+try{syRecStart(rec)}catch(err){clearInterval(tick);syReleaseMic(stream);__syRecDone=null;syRecUiStop();toast('无法开始录音，请再试一次');return}
 __syRec={rec,timer:setTimeout(()=>{if(__syRec){const r=__syRec;__syRec=null;__syRecLatched=false;try{r.rec.stop()}catch(x){}}},60000)};
 }).catch(err=>{__syRecDone=null;__syRecDown=false;syRecUiStop();toast(syRecErrText(err))});
 });
@@ -26935,7 +26940,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-70*/
+/*SY_MAIN_END_20261226-71*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27011,7 +27016,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-70',SY_SW_VER=229;
+var SY_VERSION='20261226-71',SY_SW_VER=230;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -31529,7 +31534,7 @@ function syMergeMsgs(a,b){
 function syEmptyVal(v){if(v===undefined||v===null||v==='')return true;var t=String(v).trim();return t===''||t==='[]'||t==='{}'||t==='null'}
 function syMergeChatStorage(oldSt,newSt){
  var out={};for(var k in newSt)out[k]=newSt[k];
- /* 20261226-70 菟姒子布局/壁纸/字卡/聊天不见：远端空值（新设备/清过数据上传的空壳）
+ /* 20261226-71 菟姒子布局/壁纸/字卡/聊天不见：远端空值（新设备/清过数据上传的空壳）
     永不覆盖本机有内容的值；本机独有的 key 也保留。 */
  Object.keys(oldSt).forEach(function(k){
   if(syEmptyVal(out[k])&&!syEmptyVal(oldSt[k]))out[k]=oldSt[k];
@@ -32439,5 +32444,41 @@ if(isXmasDay()){
 .hh-pill .hh-flame-live,.hh-pill .hh-flame-live svg{animation:none!important;filter:none!important}
 .spark-head svg{filter:none!important}
 </style>
+
+<style id="syComposeV71">
+.chat-compose,.im-compose,.moru-compose,.cx-inputbar,.th-compose,.dm-bar,.grp-compose{background:#f2f2f2!important;border-top:1px solid #e6e6e6!important;display:flex!important;align-items:center!important;gap:8px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important}
+.chat-compose textarea,.im-compose textarea,.moru-compose textarea,.cx-inputbar textarea,.th-compose textarea,.dm-bar textarea,.grp-compose textarea,.ig-bar textarea{background:#fff!important;border:0!important;border-radius:12px!important;min-height:42px!important;padding:10px 14px!important;box-shadow:none!important;color:#222!important;flex:1!important;min-width:0!important}
+.chat-compose textarea::placeholder,.im-compose textarea::placeholder,.moru-compose textarea::placeholder,.cx-inputbar textarea::placeholder,.th-compose textarea::placeholder,.dm-bar textarea::placeholder,.grp-compose textarea::placeholder{color:#9a9a9a!important}
+.moru-input-pill,.ig-bar{background:transparent!important;border:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;gap:8px!important;flex:1!important;min-width:0!important;padding:0!important}
+.sy-cbtn{flex:none!important;width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%!important;border:1.6px solid #222!important;background:transparent!important;color:#222!important;display:grid!important;place-items:center!important;padding:0!important;font-size:18px!important;line-height:1!important}
+.sy-cbtn svg{width:21px!important;height:21px!important;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sy-cbtn svg .f{fill:currentColor;stroke:none}
+#chatScreen.wx-dark .chat-compose,#groupChatScreen.wx-dark .chat-compose{background:#1a1a1a!important}
+#chatScreen.wx-dark .chat-compose textarea,#groupChatScreen.wx-dark .chat-compose textarea{background:#2a2a2a!important;color:#eee!important}
+#chatScreen.wx-dark .sy-cbtn,#groupChatScreen.wx-dark .sy-cbtn{border-color:#ddd!important;color:#ddd!important}
+</style>
+<script>
+(function(){var SM='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg>';
+var VO='<svg viewBox="0 0 24 24"><circle class="f" cx="7" cy="12" r="1.6"/><path d="M11 8.5a5 5 0 0 1 0 7M14.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+var PL='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>';
+function norm(){document.querySelectorAll('.chat-compose,.im-compose,.moru-compose,.cx-inputbar,.th-compose,.dm-bar,.grp-compose').forEach(function(c){
+ c.querySelectorAll('textarea').forEach(function(t){if(t.placeholder&&!/按住|转文字/.test(t.placeholder)&&t.placeholder!=='发送消息...')t.placeholder='发送消息...'});
+ c.querySelectorAll('button').forEach(function(b){var ti=(b.title||'')+(b.getAttribute('aria-label')||''),tx=(b.textContent||'').trim();
+  if(/发送|发布|↑|按住|松开/.test(tx)||b.classList.contains('hidden')&&/Send|send/.test(b.id))return;
+  var kind=null;
+  if(/语音|麦克风/.test(ti)||b.id==='moruWaveBtn'||/mic|Mic|Wave/.test(b.id))kind='v';
+  else if(/表情/.test(ti)||tx==='☺'||b.id==='cxEmojiBtn'||b.id==='imEmojiBtn')kind='e';
+  else if(/更多/.test(ti)||tx==='＋'||tx==='+'||/Plus|plus/.test(b.id))kind='p';
+  else if(b.classList.contains('poke-btn'))kind='k';
+  if(!kind)return;b.classList.add('sy-cbtn');
+  b.style.order=kind==='v'?'-1':kind==='e'?'2':kind==='p'?'3':'5';
+  if(kind==='e'&&!b.querySelector('svg'))b.innerHTML=SM;
+  if(kind==='p'&&!b.querySelector('svg'))b.innerHTML=PL;
+  if(kind==='v'&&b.dataset.syVo!=='1'){b.dataset.syVo='1';b.innerHTML=VO}
+ });});}
+var t=null;function soon(){clearTimeout(t);t=setTimeout(norm,60)}
+try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',norm);else norm();setTimeout(norm,800);setTimeout(norm,2500);})();
+</script>
 </body>
 </html>
