@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-99">
+<meta name="sy-version" content="20261226-100">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -9354,9 +9354,13 @@ function syBatchStart(container,itemSel,delFn){
 }
 
 /* ================= 微信聊天室与消息 ================= */
+/* 删一条只删那条：旧存档/云合并可能让相邻消息共用同一个 id（或没 id），
+   按 id 全滤会把下一条一起删掉。载入时把重复/缺失 id 拆成各自唯一。 */
+function syDedupeMsgIds(a){const seen=new Set();a.forEach(x=>{if(!x||typeof x!=='object')return;if(!x.id||seen.has(x.id))x.id=uid();seen.add(x.id)});return a}
+function syDelOne(arr,id){const i=arr.findIndex(v=>v&&v.id===id);if(i>=0)arr.splice(i,1);return arr}
 function loadLog(id){
 const a=J(id?wxLogKey(id):'l_chat_log',[]);
-return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object'&&!syIsEmptyMsg(x)).map(x=>Object.assign({},x,{id:x.id||uid(),m:x.m?1:0,k:x.k||'t',t:x.t==null?'':x.t,q:x.q||null,ts:x.ts||0}));
+return syDedupeMsgIds((Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object'&&!syIsEmptyMsg(x)).map(x=>Object.assign({},x,{id:x.id||uid(),m:x.m?1:0,k:x.k||'t',t:x.t==null?'':x.t,q:x.q||null,ts:x.ts||0})));
 }
 let LOG=[],LOG_CHAR=null;
 function saveLog(){
@@ -9483,7 +9487,7 @@ x.t=(x.m?'你':wechatName())+' 撤回了一条消息';
 x.k='sys';x.q=null;
 saveLog();renderLog();
 }
-function deleteMsg(id){LOG=LOG.filter(v=>v.id!==id);saveLog();renderLog()}
+function deleteMsg(id){syDelOne(LOG,id);saveLog();renderLog()}
 
 window.__s=1243;let quoteRef=null;
 function setQuote(x){
@@ -18752,7 +18756,7 @@ let IM_BUBBLE_STYLES;try{IM_BUBBLE_STYLES=BUB.map(t=>({id:t.id,name:t.name}))
 
 function loadImLog(id){
 const a=J(id?imLogKey(id):'l_imsg_log',[]);
-return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object'&&!syIsEmptyMsg(x)).map(x=>Object.assign({},x,{id:x.id||uid(),m:x.m?1:0,k:x.k||'t',t:x.t==null?'':x.t,q:x.q||null,ts:x.ts||0}));
+return syDedupeMsgIds((Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object'&&!syIsEmptyMsg(x)).map(x=>Object.assign({},x,{id:x.id||uid(),m:x.m?1:0,k:x.k||'t',t:x.t==null?'':x.t,q:x.q||null,ts:x.ts||0})));
 }
 let IM=[],IM_LOG_CHAR=null;
 window.__s=8668;const saveIm=()=>{const _id=IM_CHAR||IM_LOG_CHAR;if(_id)S(imLogKey(_id),IM)};
@@ -18842,7 +18846,7 @@ try{$('imQuoteCancel').onclick=clearImQuote;
 }catch(__e){__rep(__e,8742)}
 
 function deleteImMsg(id){
-IM=IM.filter(v=>v.id!==id);
+syDelOne(IM,id);
 saveIm();renderIm();
 }
 
@@ -20030,7 +20034,7 @@ window.__s=9429;const saveIg=()=>S('l_ig',IG);
 let IG_CHAR=null;
 function igCharKey(){return IG_CHAR&&isValidChar(IG_CHAR)?IG_CHAR:(firstChar()?('c:'+firstChar().id):'pet')}
 function igChar(){return charById(charKeyOf(igCharKey()))||firstChar()}
-function igThread(k){const key=k||igCharKey();if(!IG.chats||typeof IG.chats!=='object')IG.chats={};if(!Array.isArray(IG.chats[key]))IG.chats[key]=[];IG.chats[key]=IG.chats[key].filter(x=>!syIsEmptyMsg(x));return IG.chats[key]}
+function igThread(k){const key=k||igCharKey();if(!IG.chats||typeof IG.chats!=='object')IG.chats={};if(!Array.isArray(IG.chats[key]))IG.chats[key]=[];IG.chats[key]=syDedupeMsgIds(IG.chats[key].filter(x=>!syIsEmptyMsg(x)));return IG.chats[key]}
 function igUnreadKey(k){return 'l_ig_unread_'+(k||igCharKey())}
 function igUnreadTotal(){let n=unreadN('l_ig_unread');loadCharacters().forEach(c=>{n+=unreadN(igUnreadKey('c:'+c.id))});return n}
 function igMigrateLegacy(){
@@ -21225,7 +21229,7 @@ if(x.k==='v'&&x.vl)add('文','转文字',()=>vlToggleTr(document.querySelector('
 if(x.k!=='sys')add('☆','收藏',()=>addFavoriteFromItem('ig',x));
 if(x.k!=='sys')add('📌',x.pin?'取消钉选':'钉选',()=>{if(x.pin)delete x.pin;else x.pin=Date.now();saveIg();renderIgChat()});
 add('☑','多选',()=>syBatchStart($('igCBody'),'.ig-row,.chat-sys',ids=>{const _k=igCharKey();IG.chats[_k]=igThread(_k).filter(v=>!ids.has(v.id));saveIg();renderIgChat()}));
-add('🗑','对你删除',()=>{if(!confirm('确定删除这条消息？'))return;const _k=igCharKey();IG.chats[_k]=igThread(_k).filter(v=>v.id!==id);saveIg();renderIgChat()},'danger');
+add('🗑','对你删除',()=>{if(!confirm('确定删除这条消息？'))return;const _k=igCharKey();syDelOne(igThread(_k),id);saveIg();renderIgChat()},'danger');
 col.append(m);ov.append(col);document.body.append(ov);
 if(src){const r=src.getBoundingClientRect();const vv=window.visualViewport;const vTop=vv?vv.offsetTop:0,vH=vv?vv.height:innerHeight;
 let top=r.top-(x.m?0:54);const chh=col.offsetHeight||300;
@@ -22522,7 +22526,7 @@ try{rdSweep();
 let MORU=[];
 const moruLogKey=id=>'l_moru_'+id;
 const moruUnreadKey=id=>'l_moru_unread_'+id;
-function loadMoruLog(id){const a=J(moruLogKey(id),[]);return Array.isArray(a)?a.filter(x=>!syIsEmptyMsg(x)):[]}
+function loadMoruLog(id){const a=J(moruLogKey(id),[]);return Array.isArray(a)?syDedupeMsgIds(a.filter(x=>!syIsEmptyMsg(x))):[]}
 function saveMoruLog(id){if(id)S(moruLogKey(id),id===MORU_CHAR?MORU:loadMoruLog(id))}
 const saveMoru=()=>saveMoruLog(MORU_CHAR);
 const moruMeAv=()=>ls('l_moru_me')||meAv();
@@ -22803,7 +22807,7 @@ $('moruInput').focus();
 }
 function clearMoruQuote(){moruQuoteRef=null;const b=$('moruQuoteBar');if(b)b.classList.add('hidden')}
 try{$('moruQuoteCancel').onclick=clearMoruQuote}catch(__e){__rep(__e,12119)}
-function deleteMoruMsg(id){MORU=MORU.filter(v=>v.id!==id);saveMoru();renderMoru()}
+function deleteMoruMsg(id){syDelOne(MORU,id);saveMoru();renderMoru()}
 function recallMoruMsg(id){
 const x=MORU.find(v=>v.id===id);if(!x)return;
 x.k='sys';x.t='你撤回了一条消息';x.q=null;x.sid=null;x.u=null;x.dur=0;x.vt='';x.go=null;x.ev=null;x.song=null;x.oid=null;x.tid=null;
@@ -22979,7 +22983,7 @@ wb.addEventListener('mouseleave',moruRecEnd);
 let TH=[];
 const thLogKey=id=>'l_threads_posts_'+id;
 const thUnreadKey=id=>'l_threads_unread_'+id;
-function loadThLog(id){const a=J(thLogKey(id),[]);return Array.isArray(a)?a.filter(x=>!syIsEmptyMsg(x)):[]}
+function loadThLog(id){const a=J(thLogKey(id),[]);return Array.isArray(a)?syDedupeMsgIds(a.filter(x=>!syIsEmptyMsg(x))):[]}
 const saveTh=()=>{if(TH_CHAR)S(thLogKey(TH_CHAR),TH)};
 let thQuote=null,thShow=60;
 function thUnreadTotal(){return loadCharacters().reduce((n,c)=>n+unreadN(thUnreadKey(c.id)),0)}
@@ -23220,7 +23224,7 @@ saveTh();renderThreads(false);
 add('☑ 多选删除',()=>syBatchStart($('thBody'),'.th-post,.chat-sys',ids=>{TH=TH.filter(v=>!ids.has(v.id));saveTh();renderThreads(false)}));
 add('🗑 删除这条串文',()=>{
 if(!confirm('确定删除这条串文？'))return;
-TH=TH.filter(v=>v.id!==id);saveTh();renderThreads(false);
+syDelOne(TH,id);saveTh();renderThreads(false);
 });
 document.body.append(m);
 const postEl=document.querySelector('#thBody .th-post[data-id="'+id+'"],#thBody .chat-sys[data-id="'+id+'"]');
@@ -24345,7 +24349,7 @@ const cxLogKey=id=>'l_cx_'+id,cxUnreadKey=id=>'l_cx_unread_'+id,cxCfgKey=id=>'l_
 const CX_DEF={nav:'chuanxun',bg:'#ffffff',bgImage:'',frame:'circle',font:'default',input:'capsule',css:'',cssOn:true,glassT:45,glassBlur:18,quoteFollow:true};
 function cxCfgOf(id){const v=J(cxCfgKey(id),null);return Object.assign({},CX_DEF,(v&&typeof v==='object')?v:{})}
 function cxCfgSave(id,p){S(cxCfgKey(id),Object.assign(cxCfgOf(id),p));if(id===CX_CHAR)renderCx()}
-function loadCxLog(id){const a=J(cxLogKey(id),[]);return Array.isArray(a)?a.filter(x=>!syIsEmptyMsg(x)):[]}
+function loadCxLog(id){const a=J(cxLogKey(id),[]);return Array.isArray(a)?syDedupeMsgIds(a.filter(x=>!syIsEmptyMsg(x))):[]}
 function cxUnreadTotal(){return loadCharacters().reduce((n,c)=>n+unreadN(cxUnreadKey(c.id)),0)}
 function cxPreview(x){if(!x)return '';if(x.k==='s')return '[表情包]';if(x.k==='v')return '[语音消息]';if(x.k==='img')return '[照片]';return String(x.t||'')}
 function cxFrameCls(f){return f==='ring'?' cx-frame-ring':f==='square'?' cx-frame-square':f==='line'?' cx-frame-line':''}
@@ -24548,7 +24552,7 @@ const mk=(t,fn,cls)=>{const b=document.createElement('button');if(cls)b.classNam
 if(item.t)mk('复制',()=>{syCopy(item.t)});
 if(item.k==='v'&&item.vl)mk('转文字',()=>vlToggleTr(row,item));
 if(item.k!=='sys')mk('引用',()=>{cxQuoteRef={w:item.m?'me':'pet',t:cxPreview(item).slice(0,40),id:item.id};$('cxQuoteText').textContent='引用：'+cxQuoteRef.t;$('cxQuoteBar').classList.remove('hidden');$('cxInput').focus()});
-mk('删除',()=>{CX=CX.filter(v=>v.id!==id);S(cxLogKey(CX_CHAR),CX);renderCx()},'danger');
+mk('删除',()=>{syDelOne(CX,id);S(cxLogKey(CX_CHAR),CX);renderCx()},'danger');
 document.body.append(m);
 syPlaceMsgMenu(m,row.querySelector('.cx-bubble,.cx-photo,.cx-sticker')||row);
 menuOpenAt=Date.now();
@@ -26967,7 +26971,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-99*/
+/*SY_MAIN_END_20261226-100*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27043,7 +27047,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-99',SY_SW_VER=258;
+var SY_VERSION='20261226-100',SY_SW_VER=259;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -32617,11 +32621,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
-<!--SY_MAIN_END_20261226-99-->
-<!--SY_MAIN_END_20261226-99-->
-<!--SY_MAIN_END_20261226-99-->
-<!--SY_MAIN_END_20261226-99-->
-<!--SY_MAIN_END_20261226-99-->
+<!--SY_MAIN_END_20261226-100-->
+<!--SY_MAIN_END_20261226-100-->
+<!--SY_MAIN_END_20261226-100-->
+<!--SY_MAIN_END_20261226-100-->
+<!--SY_MAIN_END_20261226-100-->
 <!--NA-BEGIN-->
 
 <style id="naIconFix">
@@ -39442,7 +39446,7 @@ na_boot();
 
 </script>
 <!--NA-END-->
-<!--SY_MAIN_END_20261226-99-->
+<!--SY_MAIN_END_20261226-100-->
 <style id="naScaleFix">
 /* 真小红书/抖音比例：整体缩小，不像老人机 */
 .na-root .xhs-top{padding:10px 13px 7px;gap:10px}
@@ -41228,5 +41232,6 @@ window.__na99={lockWidgets:lockWidgets,measure:lockWidgets};
 })();
 </script>
 <style id="naFix99Css">.pager .page .free-item>.wg,.pager .page .free-item>.hb-card,.pager .page .free-item>.widget{overflow:hidden!important}.pager .page .free-item .hb-in{height:100%!important;max-height:100%!important;overflow:hidden!important;box-sizing:border-box!important}</style>
+<!--SY_MAIN_END_20261226-100-->
 </body>
 </html>
