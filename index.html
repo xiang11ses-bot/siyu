@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-112">
+<meta name="sy-version" content="20261226-113">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27048,7 +27048,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-112',SY_SW_VER=271;
+var SY_VERSION='20261226-113',SY_SW_VER=272;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -42432,7 +42432,7 @@ function mainBack108(){
 }
 function back108(){
  var now=Date.now();
- if(now-lastBack108<650)return true; /* 同一次右滑多個處理器只回一層 */
+ if(now-lastBack108<200)return true; /* 同一次右滑多個處理器只回一層 */
  lastBack108=now;
  var root=document.querySelector('.na-root');
  if(root&&root.style.display!=='none'&&root.style.display!=='')return naBack108();
@@ -42450,12 +42450,12 @@ if(fb){fb.removeAttribute('onclick');fb.setAttribute('aria-label','返回上一�
 var sx108=0,sy108=0,tr108=false;
 window.addEventListener('touchstart',function(e){
  var t=e.touches&&e.touches[0];if(!t||e.touches.length!==1){tr108=false;return}
- tr108=t.clientX<28;sx108=t.clientX;sy108=t.clientY;
+ tr108=t.clientX<48;sx108=t.clientX;sy108=t.clientY;
 },{passive:true,capture:true});
 window.addEventListener('touchend',function(e){
  if(!tr108)return;tr108=false;
  var t=e.changedTouches&&e.changedTouches[0];if(!t)return;
- if(t.clientX-sx108<=70||Math.abs(t.clientY-sy108)>=60)return;
+ if(t.clientX-sx108<=36||Math.abs(t.clientY-sy108)>=(t.clientX-sx108)+50)return;
  var cur=(typeof activeScreen!=='undefined')?activeScreen:null;
  var root=document.querySelector('.na-root');
  var inNA=root&&root.style.display!=='none'&&root.style.display!=='';
@@ -43870,6 +43870,157 @@ window.__na112={album:albumPick,pick:pickFiles,shrink:shrinkFile};
 })();
 </script>
 <!--NA112-END-->
-<!--SY_MAIN_END_20261226-112-->
+<script id="naFix113">
+(function(){
+/* 右滑靈敏補強：快速輕掃（位移小但快）與 touchcancel（系統接管手勢）也回一層。
+   主判定在 naFix108（邊緣48/位移36）；這裡只補它漏掉的兩種，不重複觸發：
+   touchend 位移>36 時 108 已處理，本模組直接跳過。 */
+var st=null;
+function busy(){
+ try{
+  var lk=document.getElementById('lockScreen');
+  if(lk&&!lk.classList.contains('hidden'))return true;
+  var ids=['modal','fullCall','incomingCall','videoCall'];
+  for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);
+   if(el&&!el.classList.contains('hidden'))return true}
+ }catch(e){}
+ return false;
+}
+function inScope(){
+ var root=document.querySelector('.na-root');
+ if(root&&root.style.display!=='none'&&root.style.display!=='')return true;
+ var cur=(typeof activeScreen!=='undefined')?activeScreen:null;
+ return !!(cur&&cur!=='homeScreen'&&cur!=='lockScreen');
+}
+function fire(){
+ document.querySelectorAll('.screen.active').forEach(function(s){s.style.transform=''});
+ var ind=document.getElementById('edgeBackIndicator');
+ if(ind){ind.style.transform='translate3d(-100%,-50%,0)';ind.style.opacity='0'}
+ if(window.na108Back)na108Back();
+}
+window.addEventListener('touchstart',function(e){
+ var t=e.touches&&e.touches[0];
+ if(!t||e.touches.length!==1||t.clientX>=48){st=null;return}
+ st={id:t.identifier,x:t.clientX,y:t.clientY,mx:t.clientX,my:t.clientY,t0:Date.now()};
+},{passive:true,capture:true});
+window.addEventListener('touchmove',function(e){
+ if(!st)return;
+ for(var i=0;i<e.touches.length;i++){var t=e.touches[i];
+  if(t.identifier===st.id){st.mx=t.clientX;st.my=t.clientY;break}}
+},{passive:true,capture:true});
+window.addEventListener('touchend',function(e){
+ if(!st)return;
+ var t=null;
+ for(var i=0;i<e.changedTouches.length;i++)
+  if(e.changedTouches[i].identifier===st.id)t=e.changedTouches[i];
+ var s=st;st=null;
+ if(!t)return;
+ var dx=t.clientX-s.x,dy=Math.abs(t.clientY-s.y),dt=Date.now()-s.t0;
+ if(dx>36)return; /* 108 已回一層 */
+ if(dx>=22&&dt<280&&dy<dx+40&&inScope()&&!busy())fire(); /* 快速輕掃 */
+},{passive:true,capture:true});
+window.addEventListener('touchcancel',function(e){
+ if(!st)return;
+ var s=st;st=null;
+ var dx=s.mx-s.x,dy=Math.abs(s.my-s.y);
+ if(dx>=36&&dy<dx+50&&inScope()&&!busy())fire(); /* 系統接管取消時用最後位置判定 */
+},{passive:true,capture:true});
+window.__na113={fire:fire};
+})();
+</script>
+<!--NA113-END-->
+<script id="naFix113Loc">
+(function(){
+/* 地點預設不回北京：他的城市按夢角存檔；沒設定就圍著你身邊漫遊，不預設任何城市。 */
+var setCity=null,applied=false;
+function cs(){try{return na_cstate()}catch(e){return null}}
+function myName(){try{return (na_myCity&&na_myCity.na_name)||'你身边'}catch(e){return '你身边'}}
+function placeHim(center,rKm,label){
+ try{
+  na_himCur=na_randomNear(center,rKm);
+  na_himPlace=label;
+  na_himNearMe=na_distKm(na_mePos,na_himCur)<1.2;
+  na_himComing=false;na_himState=na_himNearMe?'就在你附近停留':'停留中';
+  if(na_himPin)na_himPin.setLatLng(na_himCur);
+  if(typeof na_updDist==='function')na_updDist();
+ }catch(e){}
+}
+function anchors(){
+ try{
+  var el=document.getElementById('locAnchors');if(!el)return;
+  if(setCity){if(typeof na_renderAnchors==='function')na_renderAnchors();return}
+  el.innerHTML='<div class="place"><span>他的城市</span><b>还没设定</b></div>'
+   +'<div class="place"><span>现在在哪</span><b>先在你身边附近走走</b></div>'
+   +'<div class="place"><span>想让他住别处</span><b>在下面帮他选城市</b></div>';
+ }catch(e){}
+}
+function apply(){
+ try{
+  var c=cs();setCity=(c&&c.himCity)?c.himCity:null;
+  /* 你的城市存檔套回你的位置（以前只存城市、位置還停在預設上海） */
+  if(typeof na_myCity!=='undefined'&&na_myCity&&na_myCity.lat!=null){
+   na_mePos=[na_myCity.lat,na_myCity.lon];
+   if(na_mePin)na_mePin.setLatLng(na_mePos);
+  }
+  if(setCity){
+   na_hisCity=setCity;
+   if(na_distKm([setCity.lat,setCity.lon],na_himCur)>60&&na_distKm(na_mePos,na_himCur)>=1.2)
+    placeHim([setCity.lat,setCity.lon],3,setCity.na_name+' · 家附近');
+  }else{
+   na_hisCity=null;
+   /* 還停在舊預設（離你很遠）就拉回你身邊附近，不莫名在北京 */
+   if(na_distKm(na_mePos,na_himCur)>60)
+    placeHim(na_mePos,2.5,myName()+' · 你身边附近');
+  }
+  anchors();
+  if(typeof na_updDist==='function')na_updDist();
+  applied=true;
+ }catch(e){}
+}
+/* 設定他的城市：存檔（以前沒存，重開就回北京） */
+if(typeof na_setHisCityObj==='function'){
+ var origSetHis=na_setHisCityObj;
+ na_setHisCityObj=function(c){
+  setCity=c||null;
+  var s=cs();if(s)s.himCity=setCity;
+  origSetHis(c);
+  if(!c){na_hisCity=null;placeHim(na_mePos,2.5,myName()+' · 你身边附近')}
+  anchors();
+  if(typeof na_save==='function')na_save();
+ };
+}
+/* 天氣載入會把 na_hisCity 覆寫成他當前位置，載入後還原設定城市，漫遊才圍著設定城市 */
+if(typeof na_loadWx==='function'){
+ var origWx=na_loadWx;
+ na_loadWx=function(){var r=origWx.apply(this,arguments);
+  setTimeout(function(){na_hisCity=setCity;anchors()},0);return r};
+}
+/* 漫遊：沒設定城市就圍著你身邊；有設定就圍著設定城市（原邏輯），絕不回北京 */
+if(typeof na_pickRoam==='function'){
+ var origRoam=na_pickRoam;
+ na_pickRoam=function(forceNear){
+  if(!applied)apply();
+  if(setCity){na_hisCity=setCity;return origRoam(forceNear)}
+  na_hisCity=null;
+  if(forceNear||(!na_himNearMe&&Math.random()<0.3)){
+   na_travelTo(na_randomNear(na_mePos,0.45),'你身边 · 楼下附近',true);return;
+  }
+  var spots=(typeof na_ROAM_SPOTS!=='undefined')?na_ROAM_SPOTS:['公园附近'];
+  na_travelTo(na_randomNear(na_mePos,0.8+Math.random()*3.5),
+   myName()+' · '+spots[Math.floor(Math.random()*spots.length)],false);
+ };
+}
+/* 切夢角：套該夢角自己的設定城市 */
+if(typeof na_syncChar==='function'){
+ var origSync=na_syncChar;
+ na_syncChar=function(){var r=origSync.apply(this,arguments);applied=false;setTimeout(apply,60);return r};
+}
+setTimeout(apply,900);
+setTimeout(apply,2200);
+window.__na113Loc={apply:apply,get setCity(){return setCity}};
+})();
+</script>
+<!--NA113LOC-END-->
+<!--SY_MAIN_END_20261226-113-->
 </body>
 </html>
