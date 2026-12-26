@@ -7,7 +7,7 @@
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
 const VERSION='v260';
-const SHELL_VER='20261226-101';const SHELL_NUM=20261226100;
+const SHELL_VER='20261226-101';const SHELL_NUM=20261226101;
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];

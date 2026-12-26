@@ -23722,7 +23722,7 @@ return out;
 function bubCssText(){
 let css='';
 Object.keys(BUB_APPS).forEach(a=>{try{const e=bubEff(a);
-if(bubSaved(a).quoteFollow===false){const QS={wx:'body .chat-message .chat-quote.chat-quote',im:'body .im-row .im-quote.im-quote',wb:'body .dm-row .im-quote.im-quote,body .dm-row .quote-block.quote-block',ig:'body .ig-row .ig-qb.ig-qb,body .ig-row .im-quote.im-quote',moru:'body .moru-row .moru-quote-b.moru-quote-b,body .moru-row .moru-quote.moru-quote'}[a];
+if(bubSaved(a).quoteFollow===false){const QS={wx:'.chat-message .chat-quote',im:'.im-row .im-quote',wb:'.dm-row .im-quote,.dm-row .quote-block',ig:'.ig-row .ig-qb,.ig-row .im-quote',moru:'.moru-row .moru-quote-b,.moru-row .moru-quote'}[a];
 if(QS)css+=QS+'{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}\n';}
 if(e.on&&e.css.trim()){const A=BUB_APPS[a],rs=':where('+A.me+','+A.him+')';
 css+=rs+'::before,'+rs+'::after{content:none!important;position:static!important;display:inline!important;width:auto!important;height:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;border:0 none!important;background:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;filter:none!important}\n';
@@ -24376,9 +24376,9 @@ function cxApplyCss(id){
    照自用版机制借用同一套解析/守卫（方向分开、gallery 类名折叠、版面属性不拉坏气泡），
    修一贴就字和气泡消失，不跟其他 APP 共用。 */
 let st=$('cxCustomCss');
-if(!st){st=document.createElement('style');st.id='cxCustomCss';(document.body||document.head).append(st)}
+if(!st){st=document.createElement('style');st.id='cxCustomCss';document.head.append(st)}
 const cfg=cxCfgOf(id);
-if(cfg.cssOn===false||!(cfg.css||'').trim()){st.textContent=cfg.quoteFollow===false?'body .cx-row .cx-quote.cx-quote{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}':'';return}
+if(cfg.cssOn===false||!(cfg.css||'').trim()){st.textContent=cfg.quoteFollow===false?'.cx-row .cx-quote{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}':'';return}
 const A={me:'.cx-row.mine .cx-bubble,.cx-row .cx-quote.cx-q-me',him:'.cx-row:not(.mine) .cx-bubble,.cx-row .cx-quote.cx-q-pet'};
 const rs=':where('+A.me+','+A.him+')',sp=':is('+A.me+','+A.him+')';
 let css=rs+'::before,'+rs+'::after{content:none!important;position:static!important;display:inline!important;width:auto!important;height:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;border:0 none!important;background:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;filter:none!important}\n';
@@ -24391,7 +24391,7 @@ css+=sp+'.voice-b>.v-bars{flex:none!important;width:var(--sy-vw,16px)!important;
 css+=sp+'.voice-b>.v-dur{flex:none!important;height:auto!important;min-height:0!important;white-space:nowrap!important;margin:0!important;padding:0!important;order:2!important;position:static!important;transform:none!important}\n';
 css+=sp+'.voice-b>.vl-tr{flex:1 1 100%!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important}\n';
 css+=sp+'.cx-quote{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;width:fit-content!important;min-width:0!important;max-width:100%!important;margin:0 0 4px!important;position:static!important;transform:none!important;text-align:left!important;box-sizing:border-box!important}\n';
-if(cfg.quoteFollow===false)css+='body .cx-row .cx-quote.cx-quote{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}\n';
+if(cfg.quoteFollow===false)css+='.cx-row .cx-quote{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}\n';
 st.textContent=css;
 }
 function renderCx(){
@@ -32621,11 +32621,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
-<!--SY_MAIN_END_20261226-100-->
-<!--SY_MAIN_END_20261226-100-->
-<!--SY_MAIN_END_20261226-100-->
-<!--SY_MAIN_END_20261226-100-->
-<!--SY_MAIN_END_20261226-100-->
+<!--SY_MAIN_END_20261226-101-->
+<!--SY_MAIN_END_20261226-101-->
+<!--SY_MAIN_END_20261226-101-->
+<!--SY_MAIN_END_20261226-101-->
+<!--SY_MAIN_END_20261226-101-->
 <!--NA-BEGIN-->
 
 <style id="naIconFix">
@@ -39446,7 +39446,7 @@ na_boot();
 
 </script>
 <!--NA-END-->
-<!--SY_MAIN_END_20261226-100-->
+<!--SY_MAIN_END_20261226-101-->
 <style id="naScaleFix">
 /* 真小红书/抖音比例：整体缩小，不像老人机 */
 .na-root .xhs-top{padding:10px 13px 7px;gap:10px}
@@ -41232,6 +41232,144 @@ window.__na99={lockWidgets:lockWidgets,measure:lockWidgets};
 })();
 </script>
 <style id="naFix99Css">.pager .page .free-item>.wg,.pager .page .free-item>.hb-card,.pager .page .free-item>.widget{overflow:hidden!important}.pager .page .free-item .hb-in{height:100%!important;max-height:100%!important;overflow:hidden!important;box-sizing:border-box!important}</style>
+
+<!--NA101-BEGIN 输入栏更新（自用-79/-80同款）：单圆不变量、表情加号放大、有字消失输入变长发送在右、长句字号统一换行、加号右边、iMessage加号 -->
+<style id="naFix101a">
+/* -79 每聊天APP輸入欄：單圓不變形，表情/加號放大，有字消失、輸入變長、發送在最右 */
+.l79-bar{align-items:center!important}
+.l79-bar textarea,.l79-bar input[type="text"],.l79-bar input:not([type]){flex:1 1 auto!important;min-width:0!important}
+.l79-bar .moru-input-pill,.l79-bar.ig-bar,.l79-bar .ig-bar{flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important;gap:6px!important}
+.l79-btn{flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;min-height:40px!important;max-height:40px!important;aspect-ratio:1/1!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:50%!important;display:grid!important;place-items:center!important;color:inherit!important;box-sizing:border-box!important}
+.l79-btn svg{width:33px!important;height:33px!important;min-width:33px!important;flex:none!important;display:block!important;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.l79-btn svg .f{fill:currentColor;stroke:none}
+.l79-voice{order:-2!important}
+#moruPlusBtn.l79-plus{order:-3!important}
+.l79-emoji{order:2!important}
+.l79-plus{order:3!important}
+.l79-extra{order:4!important}
+.l79-poke{order:-3!important;border:1.6px solid currentColor!important;font-size:17px!important;line-height:1!important}
+#imPokeBtn.l79-poke{order:4!important}
+.l79-cam{order:-4!important;background:linear-gradient(135deg,#7c5cff,#4b5bff)!important;color:#fff!important}
+.l79-cam svg{width:22px!important;height:22px!important;min-width:22px!important}
+.l79-send{order:10!important;flex:none!important;height:40px!important;min-height:40px!important;display:grid!important;place-items:center!important;box-sizing:border-box!important}
+.l79-send.l79-arrow{flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;aspect-ratio:1/1!important;border-radius:50%!important;padding:0!important;font-size:18px!important}
+.l79-send.l79-text{width:auto!important;min-width:58px!important;border-radius:999px!important;padding:0 16px!important}
+#messageSend.l79-send,#cxSendBtn.l79-text{border-radius:8px!important}
+.l79-has .l79-emoji,.l79-has .l79-plus,.l79-has .l79-extra,.l79-has #imPokeBtn{display:none!important}
+.l79-empty .l79-send{display:none!important}
+.l79-has .l79-send{display:grid!important}
+#naDM .l79-btn{color:#222!important}
+</style>
+<script>/*naFix101a*/
+(function(){
+var SM='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg>';
+var PL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>';
+var VO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><circle class="f" cx="8.6" cy="12" r="1.25"/><path d="M12 8.8a4.6 4.6 0 0 1 0 6.4M15.2 6.4a8 8 0 0 1 0 11.2"/></svg>';
+var BARSEL='.chat-compose,.im-compose,.moru-compose,.cx-inputbar,.th-compose,.dm-bar,.grp-compose,.cnm-compose';
+function kind(b){
+ var id=b.id||'',ti=(b.title||'')+' '+(b.getAttribute('aria-label')||''),tx=(b.textContent||'').trim(),cl=b.className||'';
+ if(/^(messageSend|imSend|moruSendBtn|cxSendBtn|naDMSend)$/.test(id)||/(^|\s)(ig-send|th-send|cx-send|moru-send)(\s|$)/.test(cl)||tx==='发送'||tx==='发布')return'send';
+ if(id==='naDMEmoji'||/表情/.test(ti)||/(^|\s)(emo|im-emoji|th-stk-btn)(\s|$)/.test(cl)||tx==='☺')return'emoji';
+ if(id==='naDMPlus'||/更多/.test(ti)||id==='moruPlusBtn'||id==='cxPlusBtn'||id==='plusBtn'||/(^|\s)plus(\s|$)/.test(cl)||tx==='＋'||tx==='+')return'plus';
+ if(/语音|麦克风/.test(ti)||/^(wxVoiceBtn|moruWaveBtn|naDMVoice)$/.test(id)||/(mic|Mic|Wave)/.test(id)||/(^|\s)ig-mic(\s|$)/.test(cl))return'voice';
+ if(/(^|\s)ig-cam(\s|$)/.test(cl))return'cam';
+ if(/(^|\s)poke-btn(\s|$)/.test(cl))return'poke';
+ if(/图片/.test(ti))return'extra';
+ return null;
+}
+function prepBar(bar){
+ bar.classList.add('l79-bar');
+ var inp=bar.querySelector('textarea,input#naDMInp,input[type="text"],input:not([type])');
+ if(!inp)return;
+ bar.querySelectorAll('button').forEach(function(b){
+  var k=kind(b);if(!k)return;
+  if(k==='send'){b.classList.add('l79-send');var tx=(b.textContent||'').trim();b.classList.toggle('l79-text',tx.length>1);b.classList.toggle('l79-arrow',tx.length<=1);return}
+  b.classList.add('l79-btn','l79-'+k);
+  if(k==='emoji'&&b.dataset.l79!=='e'){b.dataset.l79='e';b.innerHTML=SM}
+  if(k==='plus'&&b.dataset.l79!=='p'){b.dataset.l79='p';b.innerHTML=PL}
+  if(k==='voice'&&b.dataset.l79!=='v'){b.dataset.l79='v';b.innerHTML=VO}
+ });
+ if(!inp.dataset.l79){inp.dataset.l79='1';inp.addEventListener('input',function(){syncBar(bar)})}
+ syncBar(bar);
+}
+function syncBar(bar){
+ var inp=bar.querySelector('textarea,input#naDMInp,input[type="text"],input:not([type])');
+ if(!inp)return;
+ var has=!!(inp.value||'').trim();
+ bar.classList.toggle('l79-has',has);bar.classList.toggle('l79-empty',!has);
+ bar.querySelectorAll('.l79-emoji,.l79-plus,.l79-extra').forEach(function(b){b.classList.toggle('hidden',has)});
+ bar.querySelectorAll('.l79-send').forEach(function(b){b.classList.toggle('hidden',!has)});
+ var wv=bar.querySelector('#moruWaveBtn,.ig-mic');if(wv)wv.classList.toggle('hidden',has);
+ if(bar.id==='naDM'||bar.querySelector('#naDMInp')){var em=bar.querySelector('#naDMEmoji'),pl=bar.querySelector('#naDMPlus'),sd=bar.querySelector('#naDMSend');
+  if(em)em.style.display=has?'none':'';if(pl)pl.style.display=has?'none':'';if(sd)sd.style.display=has?'':'none'}
+}
+function all(){
+ document.querySelectorAll(BARSEL).forEach(prepBar);
+ var dm=document.getElementById('naDM');
+ if(dm){var inp=dm.querySelector('#naDMInp');if(inp){var bar=inp.parentElement;if(bar)prepBar(bar)}}
+}
+var t=null;function soon(){clearTimeout(t);t=setTimeout(all,40)}
+try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){}
+document.addEventListener('input',soon,true);
+document.addEventListener('click',function(){setTimeout(all,30);setTimeout(all,180)},true);
+setInterval(all,900);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
+setTimeout(all,300);setTimeout(all,1200);
+window.__na79={sync:all};
+})();
+</script>
+<style id="naFix101b">
+/* -80 長句氣泡字號統一換行不溢出；加號一律右邊；iMessage三個點改加號同款 */
+.bubble,.chat-bubble,.wx-bubble,.cx-bubble,.ig-b,.msg-bubble,.cnm-bubble,.dm-row .t,.wb-dm-thread .t,.grp-msg .bubble,.th-post .t{
+ font-size:15px!important;line-height:1.45!important;letter-spacing:normal!important;text-indent:0!important;
+ max-width:min(76%,calc(100vw - 96px))!important;width:fit-content!important;min-width:0!important;
+ white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important;
+ overflow-x:hidden!important;box-sizing:border-box!important;transform:none!important}
+.bubble *:not(.chat-quote,.chat-quote *,.cx-quote,.cx-quote *,.im-quote,.im-quote *,.moru-quote,.moru-quote *,.moru-quote-b,.moru-quote-b *,.ig-qb,.ig-qb *,.th-quote,.th-quote *,.quote-block,.quote-block *),
+.chat-bubble *:not(.chat-quote,.chat-quote *,.quote-block,.quote-block *),
+.cx-bubble *:not(.cx-quote,.cx-quote *,.quote-block,.quote-block *),
+.ig-b *:not(.ig-qb,.ig-qb *,.quote-block,.quote-block *),
+.msg-bubble *,.cnm-bubble *{font-size:inherit!important;line-height:inherit!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important;max-width:100%!important}
+.l79-bar .l79-plus,#moruPlusBtn.l79-plus{order:3!important}
+#imPokeBtn.l79-poke{order:3!important;border:0!important;background:transparent!important}
+</style>
+<script>/*naFix101b*/
+(function(){
+var PL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>';
+function fix(){var b=document.getElementById('imPokeBtn');if(!b)return;
+ b.classList.add('l79-btn','l79-plus');
+ if(b.dataset.l80!=='p'){b.dataset.l80='p';b.innerHTML=PL}
+ var bar=b.closest('.im-compose'),inp=bar&&bar.querySelector('textarea,input');
+ if(inp)b.classList.toggle('hidden',!!(inp.value||'').trim());}
+var t=null;function soon(){clearTimeout(t);t=setTimeout(fix,40)}
+try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){}
+document.addEventListener('input',soon,true);
+setInterval(fix,900);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+setTimeout(fix,300);setTimeout(fix,1200);
+window.__na80={sync:fix};
+})();
+</script>
+<style id="naFix101c">
+/* 小組件微透明（跟自用一樣）：半透明玻璃底透出壁紙，深字保證可讀，無 backdrop blur 避免滑頁卡頓 */
+.home-screen .widget,.home-screen .wg,.home-screen .hb-in{background:linear-gradient(160deg,rgba(255,255,255,.68),rgba(255,255,255,.42) 55%,rgba(255,255,255,.34));border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 20px rgba(58,63,84,.14);color:#2b2d33;text-shadow:0 1px 2px rgba(255,255,255,.65);backdrop-filter:none;-webkit-backdrop-filter:none}
+.home-screen .widget small,.home-screen .wg small{color:#7a7e8a}
+.home-screen .wg-clock{background:linear-gradient(160deg,#404144,#242527);color:#f2f2f5;text-shadow:none}
+.home-screen .wg-clock small{color:rgba(255,255,255,.75)}
+.home-screen .hb-text{color:#555659}
+.home-screen .hb-foot,.home-screen .hb-times{color:#8a8d96}
+.home-screen .hb-base{stroke:#d8dade}
+.home-screen .hb-bar{background:rgba(58,63,84,.14)}
+.home-screen .hb-bar i{background:#353639}
+.home-screen .wg-cal .g b{color:#9fa1aa}
+.home-screen .wg-cal .g i.sun{color:#c4585a}
+.home-screen .wg-cal .g i.today{background:#c98f86;color:#fff}
+.home-screen .wg-todo .it{border-bottom-color:rgba(58,63,84,.14)}
+.home-screen .wg-todo .ck{border-color:#b9bcc6}
+.home-screen .wg-todo .it.d .ck{background:#7b86a3;color:#fff}
+.home-screen .wg-empty{background:rgba(255,255,255,.4);border-color:rgba(255,255,255,.8);color:#6a6e7c}
+</style>
+<!--NA101-END-->
 <!--SY_MAIN_END_20261226-101-->
 </body>
 </html>
