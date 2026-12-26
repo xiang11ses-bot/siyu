@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-111">
+<meta name="sy-version" content="20261226-112">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27048,7 +27048,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-111',SY_SW_VER=270;
+var SY_VERSION='20261226-112',SY_SW_VER=271;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -43645,6 +43645,231 @@ window.__na111Recover=recover;
 })();
 </script>
 <!--NA111RECOVER-END-->
-<!--SY_MAIN_END_20261226-111-->
+<!--NA112-BEGIN-->
+<style id="naFix112Css">
+/* -112 編輯主頁打不開根因：.dy-panel z-index:30 蓋住 .prof-page z-index:27，
+   編輯頁其實開了、只是被「我」面板壓在下面，看起來毫無反應。
+   編輯/設定全屏頁一律拉到面板之上（相機/發布頁 z 更高，不受影響）。 */
+.na-root .prof-page{z-index:45!important}
+#dyEditPage,#dySettingsPage,#xhsEditPage,#xhsSettingsPage{z-index:45!important}
+</style>
+<script id="naFix112">
+(function(){
+function toast(t){try{if(typeof na_toast==='function'){na_toast('dyToast',t);return}}catch(e){}try{if(typeof toast==='function')toast(t)}catch(e){}}
+/* ---------- 穩健選檔：input 必須掛在 DOM 上 ----------
+   iOS Safari 對未掛 DOM 的 detached file input，change 事件不可靠：
+   選完照片回相機頁、什麼都不發生（-111 真機錄影）。掛 DOM + change/input
+   雙事件 + once 守衛 + 用完移除；取消選檔也要清掉。 */
+function pickFiles(accept,multiple,cb){
+ var old=document.getElementById('na112File');if(old)old.remove();
+ var inp=document.createElement('input');
+ inp.id='na112File';inp.type='file';inp.accept=accept;inp.multiple=!!multiple;
+ inp.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1';
+ document.body.appendChild(inp);
+ var done=false;
+ function finish(files){
+  if(done)return;done=true;
+  setTimeout(function(){try{inp.remove()}catch(e){}},300);
+  cb(files||[]);
+ }
+ inp.addEventListener('change',function(){finish([].slice.call(inp.files||[]))});
+ inp.addEventListener('input',function(){finish([].slice.call(inp.files||[]))});
+ inp.addEventListener('cancel',function(){finish([])});
+ inp.click();
+}
+/* 圖片縮成 dataURL：createImageBitmap 優先（省記憶體、HEIC 在 iOS 可解），
+   失敗退 Image+objectURL，再失敗退 FileReader 原圖；每步有逾時，絕不靜默卡死。 */
+function shrinkFile(file,cb){
+ var done=false;
+ function fin(src){if(!done){done=true;cb(src||null)}}
+ function viaReader(){
+  try{
+   var r=new FileReader();
+   r.onload=function(){fin(r.result)};
+   r.onerror=function(){fin(null)};
+   r.readAsDataURL(file);
+  }catch(e){fin(null)}
+ }
+ function viaImage(url){
+  var im=new Image(),t=setTimeout(function(){viaReader()},5000);
+  im.onload=function(){
+   clearTimeout(t);
+   try{
+    var m=1080,s=Math.min(1,m/Math.max(im.naturalWidth||im.width,im.naturalHeight||im.height));
+    var cv=document.createElement('canvas');
+    cv.width=Math.max(1,Math.round((im.naturalWidth||im.width)*s));
+    cv.height=Math.max(1,Math.round((im.naturalHeight||im.height)*s));
+    cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+    fin(cv.toDataURL('image/jpeg',.85));
+   }catch(e){viaReader()}
+  };
+  im.onerror=function(){clearTimeout(t);viaReader()};
+  im.src=url;
+ }
+ try{
+  if(window.createImageBitmap){
+   var bt=setTimeout(function(){viaImage(URL.createObjectURL(file))},5000);
+   createImageBitmap(file).then(function(bmp){
+    clearTimeout(bt);
+    try{
+     var m=1080,s=Math.min(1,m/Math.max(bmp.width,bmp.height));
+     var cv=document.createElement('canvas');
+     cv.width=Math.max(1,Math.round(bmp.width*s));cv.height=Math.max(1,Math.round(bmp.height*s));
+     cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+     if(bmp.close)bmp.close();
+     fin(cv.toDataURL('image/jpeg',.85));
+    }catch(e){viaImage(URL.createObjectURL(file))}
+   }).catch(function(){clearTimeout(bt);viaImage(URL.createObjectURL(file))});
+   return;
+  }
+ }catch(e){}
+ viaImage(URL.createObjectURL(file));
+}
+function isVideo(f){return /^video\//.test(f.type||'')||/\.(mp4|mov|m4v|webm)$/i.test(f.name||'')}
+function isImage(f){return /^image\//.test(f.type||'')||/\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i.test(f.name||'')||!f.type}
+/* ---------- 抖音相冊選作品：先進發布頁，再背景縮圖 ---------- */
+function albumPick(){
+ pickFiles('image/*,video/*',true,function(files){
+  if(!files.length)return;
+  var vids=files.filter(isVideo),imgs=files.filter(function(f){return !isVideo(f)&&isImage(f)});
+  if(!vids.length&&!imgs.length){toast('这张读不了，换一张试试');return}
+  if(!window.__na108Dy||typeof __na108Dy.publish!=='function'){toast('发布页没接上，重新打开抖音再试');return}
+  function gate(media,ready){
+   /* 資料還沒轉好前先進發布頁看預覽，發布鍵載入中不可按，避免存到 blob: 假地址 */
+   __na108Dy.publish(media);
+   var pub=document.getElementById('naDyPub');
+   var go=pub&&pub.querySelector('.pub-go');
+   if(go){go.disabled=true;go.style.opacity='.55';go.textContent='载入中…'}
+   ready(function(ok){
+    if(!ok){
+     if(go){go.disabled=true;go.textContent='读不了'}
+     toast('这张图读不了，返回换一张试试');
+     return;
+    }
+    var p2=document.getElementById('naDyPub'),g2=p2&&p2.querySelector('.pub-go');
+    if(g2){g2.disabled=false;g2.style.opacity='';g2.textContent='发布'}
+    var pv=p2&&p2.querySelector('.pub-preview img');
+    if(pv&&media.img&&pv.getAttribute('src')!==media.img)pv.src=media.img;
+   });
+  }
+  if(vids.length){
+   var vf=vids[0];
+   if(vf.size>25*1024*1024){toast('视频太大了，选 25MB 以内的');return}
+   var vmedia={video:URL.createObjectURL(vf),img:'__video__'};
+   gate(vmedia,function(done){
+    var r=new FileReader();
+    r.onload=function(){vmedia.video=r.result;done(true)};
+    r.onerror=function(){done(false)};
+    r.readAsDataURL(vf);
+   });
+   return;
+  }
+  if(imgs.length===1){
+   var media={img:URL.createObjectURL(imgs[0])};
+   gate(media,function(done){
+    shrinkFile(imgs[0],function(src){
+     if(src)media.img=src;
+     done(!!src);
+    });
+   });
+   return;
+  }
+  var list=imgs.slice(0,9);
+  var mmedia={img:URL.createObjectURL(list[0]),imgs:[]};
+  gate(mmedia,function(done){
+   var out=[],left=list.length,any=false;
+   list.forEach(function(f,i){
+    shrinkFile(f,function(src){
+     out[i]=src||null;if(src)any=true;
+     if(--left===0){
+      mmedia.imgs=out.filter(Boolean);
+      if(mmedia.imgs.length)mmedia.img=mmedia.imgs[0];
+      done(any);
+     }
+    });
+   });
+  });
+ });
+}
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest&&e.target.closest('#naDyCam .cam-album');
+ if(!b)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ albumPick();
+},true);
+/* ---------- 編輯主頁：確保在最上層 + 頭像/封面穩健選圖 ---------- */
+var prevOpenEdit=window.na_openProfEdit;
+if(prevOpenEdit&&!prevOpenEdit.__na112){
+ var wrappedEdit=function(app){
+  var r=prevOpenEdit(app);
+  try{
+   var id=app==='dy'?'dyEditPage':(app==='na_xhs'||app==='xhs')?'xhsEditPage':null;
+   var el=id&&document.getElementById(id);
+   if(el){el.style.zIndex='45';el.classList.add('on');var bd=el.querySelector('.pp-body');if(bd)bd.scrollTop=0}
+  }catch(e){}
+  return r;
+ };
+ wrappedEdit.__na112=1;
+ window.na_openProfEdit=wrappedEdit;
+}
+/* 頭像/封面/背景：原 pick 用 detached input，iOS 可能選完沒反應。
+   攔截改穩健選檔；draft 在原模組閉包裡，存 pending，保存後再套回並存檔。 */
+var pending={dy:{},na_xhs:{}};
+document.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ var hit=null,app=null,kind=null;
+ if(t.closest('#dy108Ava')){hit=1;app='dy';kind='avatar'}
+ else if(t.closest('#dy108Cover')){hit=1;app='dy';kind='na_bg'}
+ else if(t.closest('#x108Ava')){hit=1;app='na_xhs';kind='avatar'}
+ else if(t.closest('#x108Bg')){hit=1;app='na_xhs';kind='na_bg'}
+ if(!hit)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ pickFiles('image/*',false,function(files){
+  if(!files.length)return;
+  shrinkFile(files[0],function(src){
+   if(!src){toast('这张图读不了，换一张试试');return}
+   pending[app][kind]=src;
+   try{
+    if(app==='dy'){
+     if(kind==='avatar'){var a=document.getElementById('dy108Ava');if(a)a.innerHTML='<img src="'+src+'" alt=""><span class="cam">✎</span>'}
+     else{var c=document.getElementById('dy108Cover');if(c)c.innerHTML='<img src="'+src+'" alt=""><span class="veil"></span><span class="change">更换封面</span>'}
+    }else{
+     if(kind==='avatar'){var a2=document.getElementById('x108Ava');if(a2)a2.innerHTML='<img src="'+src+'" alt=""><span class="cam">✎</span>'}
+     else{var c2=document.getElementById('x108Bg');if(c2)c2.innerHTML='<img src="'+src+'" alt=""><span class="change">更换背景</span>'}
+    }
+   }catch(err){}
+  });
+ });
+},true);
+document.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ var app=t.closest('#dy108Save')?'dy':(t.closest('#x108Save')?'na_xhs':null);
+ if(!app)return;
+ var p=pending[app];
+ if(!p.avatar&&!p.na_bg)return;
+ setTimeout(function(){
+  try{
+   if(!window.na_prof)return;
+   if(!na_prof[app])na_prof[app]={};
+   if(p.avatar)na_prof[app].avatar=p.avatar;
+   if(p.na_bg)na_prof[app].na_bg=p.na_bg;
+   if(app==='dy'&&p.avatar){
+    try{if(na_prof.na_xhs)na_prof.na_xhs.avatar=p.avatar}catch(e2){}
+    try{
+     if(typeof lsSet==='function'){lsSet('l_chat_me',p.avatar);lsSet('l_custom_avatar_you',p.avatar)}
+     if(typeof refreshAvatars==='function')refreshAvatars();
+    }catch(e3){}
+   }
+   if(typeof na_applyProf==='function')na_applyProf(app);
+   if(typeof na_save==='function')na_save();
+   pending[app]={};
+  }catch(err){}
+ },60);
+},true);
+window.__na112={album:albumPick,pick:pickFiles,shrink:shrinkFile};
+})();
+</script>
+<!--NA112-END-->
+<!--SY_MAIN_END_20261226-112-->
 </body>
 </html>
