@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-74">
+<meta name="sy-version" content="20261226-75">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26940,7 +26940,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-74*/
+/*SY_MAIN_END_20261226-75*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27016,7 +27016,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-74',SY_SW_VER=233;
+var SY_VERSION='20261226-75',SY_SW_VER=234;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -31534,7 +31534,7 @@ function syMergeMsgs(a,b){
 function syEmptyVal(v){if(v===undefined||v===null||v==='')return true;var t=String(v).trim();return t===''||t==='[]'||t==='{}'||t==='null'}
 function syMergeChatStorage(oldSt,newSt){
  var out={};for(var k in newSt)out[k]=newSt[k];
- /* 20261226-74 菟姒子布局/壁纸/字卡/聊天不见：远端空值（新设备/清过数据上传的空壳）
+ /* 20261226-75 菟姒子布局/壁纸/字卡/聊天不见：远端空值（新设备/清过数据上传的空壳）
     永不覆盖本机有内容的值；本机独有的 key 也保留。 */
  Object.keys(oldSt).forEach(function(k){
   if(syEmptyVal(out[k])&&!syEmptyVal(oldSt[k]))out[k]=oldSt[k];
@@ -32506,6 +32506,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .chat-message>*:not(.av),.im-row>*:not(img),.moru-row>*:not(img),.cx-row>*:not(img),.ig-row>*:not(img){min-width:0!important}
 .chat-message .chat-bubble,.im-row .bubble,.moru-row .bubble,.cx-bubble,.ig-b{margin-left:0!important;margin-right:0!important}
 .chat-message.mine .chat-bubble,.im-row.mine .bubble,.moru-row.mine .bubble{margin-left:auto!important}
+</style>
+
+<style id="syQuoteGuardV75">
+.chat-quote,.cx-quote,.im-quote,.moru-quote,.moru-quote-b,.th-quote,.quote-block{max-width:100%!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;background:rgba(0,0,0,.06)!important;color:#555!important;font-size:12px!important;line-height:1.5!important;padding:4px 10px!important;border-radius:10px!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;text-indent:0!important;letter-spacing:normal!important;opacity:1!important;visibility:visible!important}
+.chat-quote *,.cx-quote *,.im-quote *,.moru-quote *,.moru-quote-b *,.th-quote *{color:inherit!important;background:transparent!important;font-size:inherit!important;line-height:inherit!important;opacity:1!important;visibility:visible!important}
+.chat-quote:before,.chat-quote:after,.cx-quote:before,.cx-quote:after,.im-quote:before,.im-quote:after,.moru-quote:before,.moru-quote:after,.moru-quote-b:before,.moru-quote-b:after{content:none!important;display:none!important}
 </style>
 </body>
 </html>
