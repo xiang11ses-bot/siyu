@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-100">
+<meta name="sy-version" content="20261226-101">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -23722,7 +23722,7 @@ return out;
 function bubCssText(){
 let css='';
 Object.keys(BUB_APPS).forEach(a=>{try{const e=bubEff(a);
-if(bubSaved(a).quoteFollow===false){const QS={wx:'.chat-message .chat-quote',im:'.im-row .im-quote',wb:'.dm-row .im-quote,.dm-row .quote-block',ig:'.ig-row .ig-qb,.ig-row .im-quote',moru:'.moru-row .moru-quote-b,.moru-row .moru-quote'}[a];
+if(bubSaved(a).quoteFollow===false){const QS={wx:'body .chat-message .chat-quote.chat-quote',im:'body .im-row .im-quote.im-quote',wb:'body .dm-row .im-quote.im-quote,body .dm-row .quote-block.quote-block',ig:'body .ig-row .ig-qb.ig-qb,body .ig-row .im-quote.im-quote',moru:'body .moru-row .moru-quote-b.moru-quote-b,body .moru-row .moru-quote.moru-quote'}[a];
 if(QS)css+=QS+'{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}\n';}
 if(e.on&&e.css.trim()){const A=BUB_APPS[a],rs=':where('+A.me+','+A.him+')';
 css+=rs+'::before,'+rs+'::after{content:none!important;position:static!important;display:inline!important;width:auto!important;height:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;border:0 none!important;background:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;filter:none!important}\n';
@@ -24376,9 +24376,9 @@ function cxApplyCss(id){
    照自用版机制借用同一套解析/守卫（方向分开、gallery 类名折叠、版面属性不拉坏气泡），
    修一贴就字和气泡消失，不跟其他 APP 共用。 */
 let st=$('cxCustomCss');
-if(!st){st=document.createElement('style');st.id='cxCustomCss';document.head.append(st)}
+if(!st){st=document.createElement('style');st.id='cxCustomCss';(document.body||document.head).append(st)}
 const cfg=cxCfgOf(id);
-if(cfg.cssOn===false||!(cfg.css||'').trim()){st.textContent=cfg.quoteFollow===false?'.cx-row .cx-quote{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}':'';return}
+if(cfg.cssOn===false||!(cfg.css||'').trim()){st.textContent=cfg.quoteFollow===false?'body .cx-row .cx-quote.cx-quote{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}':'';return}
 const A={me:'.cx-row.mine .cx-bubble,.cx-row .cx-quote.cx-q-me',him:'.cx-row:not(.mine) .cx-bubble,.cx-row .cx-quote.cx-q-pet'};
 const rs=':where('+A.me+','+A.him+')',sp=':is('+A.me+','+A.him+')';
 let css=rs+'::before,'+rs+'::after{content:none!important;position:static!important;display:inline!important;width:auto!important;height:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;border:0 none!important;background:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;filter:none!important}\n';
@@ -24391,7 +24391,7 @@ css+=sp+'.voice-b>.v-bars{flex:none!important;width:var(--sy-vw,16px)!important;
 css+=sp+'.voice-b>.v-dur{flex:none!important;height:auto!important;min-height:0!important;white-space:nowrap!important;margin:0!important;padding:0!important;order:2!important;position:static!important;transform:none!important}\n';
 css+=sp+'.voice-b>.vl-tr{flex:1 1 100%!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important}\n';
 css+=sp+'.cx-quote{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;width:fit-content!important;min-width:0!important;max-width:100%!important;margin:0 0 4px!important;position:static!important;transform:none!important;text-align:left!important;box-sizing:border-box!important}\n';
-if(cfg.quoteFollow===false)css+='.cx-row .cx-quote{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}\n';
+if(cfg.quoteFollow===false)css+='body .cx-row .cx-quote.cx-quote{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}\n';
 st.textContent=css;
 }
 function renderCx(){
@@ -26971,7 +26971,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-100*/
+/*SY_MAIN_END_20261226-101*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27047,7 +27047,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-100',SY_SW_VER=259;
+var SY_VERSION='20261226-101',SY_SW_VER=260;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -41232,6 +41232,6 @@ window.__na99={lockWidgets:lockWidgets,measure:lockWidgets};
 })();
 </script>
 <style id="naFix99Css">.pager .page .free-item>.wg,.pager .page .free-item>.hb-card,.pager .page .free-item>.widget{overflow:hidden!important}.pager .page .free-item .hb-in{height:100%!important;max-height:100%!important;overflow:hidden!important;box-sizing:border-box!important}</style>
-<!--SY_MAIN_END_20261226-100-->
+<!--SY_MAIN_END_20261226-101-->
 </body>
 </html>
