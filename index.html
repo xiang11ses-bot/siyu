@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-62">
+<meta name="sy-version" content="20261226-63">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -35,7 +35,7 @@ html.sy-ready body::before{display:none}
 <script>/* 安装提示尽早捕获：浏览器只发一次，错过就没按钮了 */window.__syInstallPrompt=null;window.addEventListener('beforeinstallprompt',function(e){try{e.preventDefault()}catch(_){}window.__syInstallPrompt=e;try{window.dispatchEvent(new Event('sy-install-available'))}catch(_){}});window.addEventListener('appinstalled',function(){window.__syInstallPrompt=null;window.__syInstalled=1;try{localStorage.setItem('sy_installed','1')}catch(_){}try{window.dispatchEvent(new Event('sy-install-available'))}catch(_){}});</script>
 <script>/* 网页版通知/复制兜底：安卓Chrome/iOS PWA 必须走 SW showNotification；复制失败不假报 */
 window.syShowNotif=function(title,opts){opts=opts||{};var o={body:opts.body||'',icon:opts.icon||'./icon-192.png',badge:'./icon-192.png',data:opts.data||{},tag:opts.tag||undefined,requireInteraction:!!opts.requireInteraction,renotify:!!opts.renotify,vibrate:opts.vibrate||undefined};
-/* 20261226-62 无尽夏切屏弹窗没了：APK 里先走 SW showNotification 会绕过原生横幅/悬浮窗，
+/* 20261226-63 无尽夏切屏弹窗没了：APK 里先走 SW showNotification 会绕过原生横幅/悬浮窗，
    华为 WebView 的 SW 通知不弹横幅。APK 一律直走原生桥（旧 APK 用 showMessage 也行），
    带 app/key 让点通知直达对应聊天；来电已有原生全屏页，不再重复发消息通知。 */
 try{if(window.SiyuNative){if(o.data&&o.data.call&&SiyuNative.showIncomingCall)return{};
@@ -76,7 +76,8 @@ if(r.body&&r.body.getReader&&window.TextDecoder){var rd=r.body.getReader(),dec=n
 function step(){return rd.read().then(function(x){if(x.done){parts.push(dec.decode());return parts.join('')}arm();got+=x.value.length;parts.push(dec.decode(x.value,{stream:true}));hint('正在载入私屿…已载入 '+(got/1048576).toFixed(1)+' MB');return step()})}
 return step()}
 return r.text()}).then(function(t){if(stall)clearTimeout(stall);
-if(!t||t.length<500000||t.indexOf('mainApp')<0||t.indexOf('SY_MAIN_END')<0)throw 0;
+if(!t||t.length<500000||t.indexOf('mainApp')<0||t.indexOf('SY_MAIN_END')<0||!/<\/html>\s*$/.test(t))throw 0;
+var _vm=t.match(/SY_VERSION='([0-9-]+)'/),_rv=_vm?_vm[1]:'';try{if(_rv&&sessionStorage.getItem('sy_repair_ver')===_rv&&window.__appReady!==1&&document.getElementById('mainApp')){done();hint('载入还没成功，点封面重新载入');if(window.__syShowCover)window.__syShowCover();return}if(_rv)sessionStorage.setItem('sy_repair_ver',_rv)}catch(_){}
 if(t.indexOf('<base')<0)t=t.replace(/<head[^>]*>/i,'$&<base href="'+location.origin+location.pathname.replace(/[^/]*$/,'')+'">');
 document.open();document.write(t);document.close()}).catch(function(){if(stall)clearTimeout(stall);setTimeout(attempt,800)})}
 attempt()};
@@ -84,11 +85,14 @@ function uiVisible(){var g=el('syGate');if(vis(g)&&!g.classList.contains('sy-gat
    只认 homeScreen 会把正常使用误判成没载入。任一 *Screen 可见都算界面已出来。 */
   try{var ss=document.querySelectorAll('[id$="Screen"]');for(var i=0;i<ss.length;i++){if(ss[i].id!=='lockScreen'&&vis(ss[i]))return true}}catch(_){}}
  return false}
-function showRescue(){/* 20261225-36：去掉救援卡误报源头。载入失败自动恢复，绝不弹窗卡人、没有点不动的按钮。 */
+function showCover(){try{document.documentElement.classList.remove('sy-ready');var sp=el('sySplash');if(sp){sp.style.display='';sp.classList.remove('sy-fade');sp.style.pointerEvents='';window.__xzSplashPending=true}}catch(_){}}
+window.__syShowCover=showCover;
+function showRescue(){/* 20261226-63：无救援卡；界面没真出来就恢复封面并自动直拉完整版，绝不裸白。 */
  var hint=el('syBootHint');if(hint)hint.remove();
  if(window.__syBooted||uiVisible()||window.__syAutoRecovering)return;
+ showCover();
  var stage=0;try{stage=+sessionStorage.getItem('sy_auto_recover')||0}catch(_){}
- if(stage>=2){/* 20261226-53：不再永久停住，重置计数让硬超时/点封面能再恢复 */try{sessionStorage.setItem('sy_auto_recover','0')}catch(_){}return}
+ if(stage>=2){var lh=el('syLoadHint');if(lh)lh.textContent='载入还没成功，点封面重新载入';var sp2=el('sySplash');if(sp2)sp2.onclick=function(){try{sessionStorage.removeItem('sy_auto_recover');sessionStorage.removeItem('sy_repair_ver')}catch(_){}window.__syRepairLoad&&window.__syRepairLoad()};return}
  window.__syAutoRecovering=1;
  try{sessionStorage.setItem('sy_auto_recover',String(stage+1))}catch(_){}
  /* 20261225-44：绝不导航 ?syfresh=（连不上原站就落到原生没能载入页），
@@ -108,6 +112,7 @@ function tick(){try{
  var gate=el('syGate');var gateVisible=vis(gate)&&!gate.classList.contains('sy-gate-hide');
  if(uiVisible()){window.__syBooted=1;try{sessionStorage.removeItem('sy_auto_recover');sessionStorage.removeItem('sy_white_retry')}catch(_){}try{document.documentElement.classList.add('sy-ready')}catch(_){}if(hint)hint.style.display='none';if(window.__appReady&&sp&&!window.__syHintLock){var lh2=el('syLoadHint'),fl2=el('syBarFill');if(lh2)lh2.textContent='✦ Loading... 100% ✦';if(fl2){fl2.style.animation='none';fl2.style.transform='scaleX(1)'}if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(window.__syEnterPending||Date.now()-window.__syReadyAt>10000){window.__syEnterPending=0;hideSplash()}}if(sp&&gateVisible)hideSplash();setTimeout(tick,500);return;}
  if(window.__appReady&&!uiVisible()){if(window.__syBooted){setTimeout(tick,2000);return}if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(Date.now()-window.__syReadyAt>8000)showRescue();setTimeout(tick,500);return;}
+ if(!window.__appReady&&!gateVisible&&(!sp||sp.style.display==='none'||sp.classList.contains('sy-fade')))showCover();
  var splashVisible=sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade');
  if(!splashVisible){
   /* iOS 白屏兜底：开屏已关但主程序迟迟未就绪、登录/锁屏也没出现时，
@@ -126,11 +131,11 @@ function tick(){try{
     只要登录门/锁屏/桌面任一已在 DOM 就撤开屏进站；都没有就自动
     直拉新版一次（不受 stage 上限卡死），仍不行停在可点封面重试。 */
  if(Date.now()-t0>25000&&!window.__syBooted){
-   var anyUi=el('syGate')||el('lockScreen')||el('homeScreen');
-   if(anyUi){window.__syBooted=1;try{document.documentElement.classList.add('sy-ready')}catch(_){}
-     var spx=el('sySplash');if(spx){spx.style.display='none';spx.style.pointerEvents='none'}
-     var hx=el('syBootHint');if(hx)hx.style.display='none';setTimeout(tick,500);return;}
-   if(!window.__syHardRetried){window.__syHardRetried=1;try{sessionStorage.removeItem('sy_auto_recover')}catch(_){}window.__syRepairLoad();}
+   /* 20261226-63：DOM 里有元素不等于看得见。旧版在这里撤封面+撤载入字，
+      主程序没起来就只剩裸白（潘寒）。没真可见就留封面并自动恢复。 */
+   if(uiVisible()){window.__syBooted=1;try{document.documentElement.classList.add('sy-ready')}catch(_){}hideSplash();setTimeout(tick,500);return;}
+   showCover();
+   if(!window.__syHardRetried){window.__syHardRetried=1;try{sessionStorage.removeItem('sy_auto_recover')}catch(_){}showRescue();}
  }
  /* 进度兜底：只增不减，上限 92%，不覆盖开屏脚本/完整性提示 */
  if(!window.__syHintLock){
@@ -4394,7 +4399,7 @@ if(!gate||!body)return;
 function lsGet(){try{var s=window.localStorage.getItem(LS_KEY);return s?JSON.parse(s):null}catch(e){return null}}
 function lsSet(v){try{if(v)window.localStorage.setItem(LS_KEY,JSON.stringify(v));else window.localStorage.removeItem(LS_KEY)}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-var __entered=false;function enter(){if(__entered)return;__entered=true;gate.classList.add('sy-gate-hide');window.__syGatePassed=true;mountAccountRow()}
+var __entered=false;function enter(){if(__entered)return;__entered=true;gate.classList.add('sy-gate-hide');window.__syGatePassed=true;if(!window.__appReady&&window.__syShowCover)window.__syShowCover();mountAccountRow()}
 function mountAccountRow(){
   function tryMount(){
     var menu=document.getElementById('setMenu');
@@ -4674,7 +4679,7 @@ function enterIsland(){
 enterBtn.addEventListener('click',enterIsland);enterBtn.addEventListener('touchend',enterIsland);enterBtn.addEventListener('pointerup',enterIsland);
 if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 }catch(e){
-  try{window.__xzSplashPending=false;var s=document.getElementById('sySplash');if(s)s.style.display='none';}catch(_){}
+  try{window.__xzSplashPending=true;var s=document.getElementById('sySplash');if(s){s.style.display='';s.classList.remove('sy-fade')}}catch(_){}
 }
 })();
 </script>
@@ -6021,7 +6026,7 @@ function syBootRecover(reason){
   setTimeout(function(){if(window.__syRepairLoad)window.__syRepairLoad()},900+n*700);
   return true;
  }
- syHint('文件没读完整，点这里重新读取');
+ if(window.__syShowCover)window.__syShowCover();syHint('文件没读完整，点这里重新读取');
  try{var sp=document.getElementById('sySplash');if(sp){sp.style.display='';sp.classList.remove('sy-fade');
   sp.onclick=function(){try{sessionStorage.removeItem('sy_boot_retry')}catch(_){}if(window.__syRepairLoad)window.__syRepairLoad()}}}catch(_){}
  if(window.__showFail)window.__showFail();
@@ -6171,12 +6176,17 @@ function insScan(root){
  try{(root||document).querySelectorAll('button,.nav-row,.nb-set-row,[role=button]').forEach(insSwapBtn)}catch(e){}
 }
 try{
- insScan(document);
- var __insT=null;
+ /* 20261226-63：旧版开机全站扫描+每次 DOM 变动全站重扫，iPhone12 上和
+    主程序抢主线程。改成主程序就绪后空闲扫一次，之后只扫新增节点。 */
+ var __insQ=[],__insT=null;
+ function __insFlush(){__insT=null;var q=__insQ;__insQ=[];q.forEach(function(n){try{if(n.nodeType===1){if(n.matches&&n.matches('button,.nav-row,.nb-set-row,[role=button]'))insSwapBtn(n);insScan(n)}}catch(e){}})}
  new MutationObserver(function(ms){
-   if(__insT)return;
-   __insT=setTimeout(function(){__insT=null;insScan(document)},120);
+   ms.forEach(function(m){m.addedNodes&&m.addedNodes.forEach(function(n){if(n.nodeType===1)__insQ.push(n)})});
+   if(__insQ.length>80)__insQ=__insQ.slice(-80);
+   if(!__insT)__insT=setTimeout(__insFlush,300);
  }).observe(document.body,{childList:true,subtree:true});
+ var __insIv=setInterval(function(){if(window.__appReady){clearInterval(__insIv);setTimeout(function(){insScan(document)},900)}},400);
+ setTimeout(function(){clearInterval(__insIv)},30000);
 }catch(e){}
 window.__errs=window.__errs||[];function __rep(e,l){try{window.__errs.push({l:l,m:String(e&&e.message||e),s:String(e&&e.stack||'').split('\n').slice(0,3).join(' | ')});if(window.__showWarn)window.__showWarn()}catch(x){}}
 
@@ -26828,7 +26838,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-62*/
+/*SY_MAIN_END_20261226-63*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26904,7 +26914,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-62',SY_SW_VER=221;
+var SY_VERSION='20261226-63',SY_SW_VER=222;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -27138,7 +27148,7 @@ if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
 navigator.serviceWorker.addEventListener('message',function(e){
  var d=e.data||{};
  /* 后台下载好新版只记待更新，使用中不立刻刷新 */
- if(d.type==='SHELL_UPDATED'&&(d.shellChanged||d.hash)){var _v='shell-'+(d.hash||d.version||'new');if(canApply(false))maybeReload(_v);else{pendingVer=_v;showUpdPill()}}
+ if(d.type==='SHELL_UPDATED'&&(d.shellChanged||d.hash)){var _hn=parseInt(d.hash||'0',10)||0,_cn=(function(){var m=SY_VERSION.match(/^(\d+)-(\d+)$/);return m?+m[1]*1000+ +m[2]:0})();if(_hn&&_cn&&_hn<=_cn)return;var _v='shell-'+(d.hash||d.version||'new');if(canApply(false))maybeReload(_v);else{pendingVer=_v;showUpdPill()}}
  else if((d.type==='SHELL_UPDATED'||d.type==='SW_UPDATED')&&d.version&&d.version!==SY_VERSION&&d.version!==('v'+SY_SW_VER))maybeReload('shell-'+d.version);
 });
 navigator.serviceWorker.addEventListener('controllerchange',function(){checkUpdate(false,true)});
