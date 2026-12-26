@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-63">
+<meta name="sy-version" content="20261226-64">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -38,7 +38,7 @@ window.syShowNotif=function(title,opts){opts=opts||{};var o={body:opts.body||'',
 /* 20261226-63 无尽夏切屏弹窗没了：APK 里先走 SW showNotification 会绕过原生横幅/悬浮窗，
    华为 WebView 的 SW 通知不弹横幅。APK 一律直走原生桥（旧 APK 用 showMessage 也行），
    带 app/key 让点通知直达对应聊天；来电已有原生全屏页，不再重复发消息通知。 */
-try{if(window.SiyuNative){if(o.data&&o.data.call&&SiyuNative.showIncomingCall)return{};
+try{if(window.SiyuNative){if(o.data&&o.data.call&&o.data.native&&SiyuNative.showIncomingCall)return{};
 if(SiyuNative.showMessage2){SiyuNative.showMessage2(String(title||'私屿'),String(o.body||''),String((o.data&&o.data.app)||''),String((o.data&&o.data.key)||''));return{}}
 if(SiyuNative.showMessage){SiyuNative.showMessage(String(title||'私屿'),String(o.body||''),String(o.icon||''));return{}}}}catch(e){}
  try{if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){return r.showNotification(title,o)}).catch(function(){try{new Notification(title,o)}catch(e){}});return{}} }catch(e){}
@@ -10173,11 +10173,11 @@ $('minWrap').classList.remove('hidden');
 startTimer();
 }
 
-let ringVibrateTimer=null,ringCallId='';
+let ringVibrateTimer=null,ringCallId='',ringNative=false,ringFallbackTimer=null;
 function callForceOn(){try{return ls('l_call_force')!=='0'}catch(e){return true}}
 function callRingSec(){const v=Number(ls('l_call_ring_sec'));return ls('l_call_ring_sec')===null||isNaN(v)||v<0?0:v}
-function stopRingFx(){clearInterval(ringVibrateTimer);ringVibrateTimer=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}try{window.SiyuNative&&SiyuNative.stopIncomingCall&&SiyuNative.stopIncomingCall(ringCallId)}catch(e){}try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.getNotifications&&r.getNotifications({tag:'sy-incoming-call'})).then(ns=>ns&&ns.forEach(n=>n.close())).catch(()=>{})}catch(e){}}
-window.__syCallAction=function(act,id){if(id&&ringCallId&&id!==ringCallId)return;if(callState!=='ringing')return;if(act==='accept')$('acceptCall').onclick();else if(act==='decline')$('declineCall').onclick();else if(act==='missed'){clearTimeout(ringTimeout);stopRingFx();hideInc();callState=null;logCall('missed',0);toast(cName(callChar())+' 的未接来电');if(activeScreen==='callScreen')renderRecents()}};
+function stopRingFx(){clearInterval(ringVibrateTimer);ringVibrateTimer=null;clearTimeout(ringFallbackTimer);ringFallbackTimer=null;ringNative=false;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}try{window.SiyuNative&&SiyuNative.stopIncomingCall&&SiyuNative.stopIncomingCall(ringCallId)}catch(e){}try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.getNotifications&&r.getNotifications({tag:'sy-incoming-call'})).then(ns=>ns&&ns.forEach(n=>n.close())).catch(()=>{})}catch(e){}}
+window.__syCallAction=function(act,id){if(id&&ringCallId&&id!==ringCallId)return;if(callState!=='ringing')return;hideInc();if(act==='accept')$('acceptCall').onclick();else if(act==='decline')$('declineCall').onclick();else if(act==='missed'){clearTimeout(ringTimeout);stopRingFx();hideInc();callState=null;logCall('missed',0);toast(cName(callChar())+' 的未接来电');if(activeScreen==='callScreen')renderRecents()}};
 function showIncoming(kind='voice',charId){
 if(callState)return;
 const _ic=charId?charById(charId):randomChar();if(!_ic)return;
@@ -10189,13 +10189,20 @@ $('incStatus').textContent=kind==='video'?callNm()+' 正在呼叫你':'来电中
 $('incKind').textContent=kind==='video'?'视讯通话':'语音通话';
 $('ibKind').textContent=kind==='video'?'视讯通话':'语音通话';
 ringCallId='c'+Date.now();
-if(callForceOn()){showOverlay('incBanner',false);showOverlay('incomingCall',true)}else showOverlay('incBanner',true);
-if(navigator.vibrate)navigator.vibrate([400,250,400,250,400]);
-clearInterval(ringVibrateTimer);ringVibrateTimer=setInterval(()=>{if(callState!=='ringing'){stopRingFx();return}try{navigator.vibrate&&navigator.vibrate([400,250,400])}catch(e){}},3000);
+/* 20261226-64 菟姒子打电话出现两个界面：APK 里网页全屏来电页和原生全屏来电页
+   同时开，挂掉原生后底下网页那个还在响，闪出第二个。安卓版强制来电只留原生
+   一个界面，网页不再同时开；原生没弹出来（页面还看得见）才用网页界面兜底。 */
+ringNative=!!((callForceOn()||document.hidden)&&window.__syIsApp&&window.SiyuNative&&SiyuNative.showIncomingCall);
+if(ringNative){hideInc();
+clearTimeout(ringFallbackTimer);ringFallbackTimer=setTimeout(()=>{if(callState==='ringing'&&ringNative&&!document.hidden){ringNative=false;showOverlay('incBanner',false);showOverlay('incomingCall',true)}},2500);
+}else if(callForceOn()){showOverlay('incBanner',false);showOverlay('incomingCall',true)}else showOverlay('incBanner',true);
+if(!ringNative&&navigator.vibrate)navigator.vibrate([400,250,400,250,400]);
+clearInterval(ringVibrateTimer);if(!ringNative)ringVibrateTimer=setInterval(()=>{if(callState!=='ringing'){stopRingFx();return}try{navigator.vibrate&&navigator.vibrate([400,250,400])}catch(e){}},3000);
 if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted'){
-syShowNotif(cName(callChar())+(kind==='video'?' 视讯来电':' 来电'),{body:cName(callChar())+' 正在呼叫你，点一下接听',icon:DEF_AV,tag:'sy-incoming-call',requireInteraction:true,renotify:true,vibrate:[400,250,400],data:{call:1,callId:ringCallId}});
+syShowNotif(cName(callChar())+(kind==='video'?' 视讯来电':' 来电'),{body:cName(callChar())+' 正在呼叫你，点一下接听',icon:DEF_AV,tag:'sy-incoming-call',requireInteraction:true,renotify:true,vibrate:[400,250,400],data:{call:1,callId:ringCallId,native:ringNative?1:0}});
 }
-try{if(window.__syIsApp&&window.SiyuNative&&SiyuNative.showIncomingCall)SiyuNative.showIncomingCall(cName(callChar()),kind,callRingSec(),ringCallId)}catch(e){}
+try{if(ringNative){let _av='',_bg='';try{_av=String(callImg(callChar())||'');if(_av.length>900000)_av=''}catch(e){}try{_bg=String(pcGetOwn('l_call_bg',(callChar()||{}).id)||'');if(_bg.length>1400000)_bg=''}catch(e){}
+try{SiyuNative.showIncomingCall(cName(callChar()),kind,callRingSec(),ringCallId,_av,_bg)}catch(e){SiyuNative.showIncomingCall(cName(callChar()),kind,callRingSec(),ringCallId)}}}catch(e){ringNative=false;if(callState==='ringing'){showOverlay('incBanner',false);showOverlay('incomingCall',true)}}
 clearTimeout(ringTimeout);
 if(callRingSec()>0)ringTimeout=setTimeout(()=>{
 if(callState!=='ringing')return;
@@ -26838,7 +26845,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-63*/
+/*SY_MAIN_END_20261226-64*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26914,7 +26921,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-63',SY_SW_VER=222;
+var SY_VERSION='20261226-64',SY_SW_VER=223;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
