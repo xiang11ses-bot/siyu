@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-61">
+<meta name="sy-version" content="20261226-62">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -34,7 +34,13 @@ html.sy-ready body::before{display:none}
 <link rel="manifest" href="./manifest.json">
 <script>/* 安装提示尽早捕获：浏览器只发一次，错过就没按钮了 */window.__syInstallPrompt=null;window.addEventListener('beforeinstallprompt',function(e){try{e.preventDefault()}catch(_){}window.__syInstallPrompt=e;try{window.dispatchEvent(new Event('sy-install-available'))}catch(_){}});window.addEventListener('appinstalled',function(){window.__syInstallPrompt=null;window.__syInstalled=1;try{localStorage.setItem('sy_installed','1')}catch(_){}try{window.dispatchEvent(new Event('sy-install-available'))}catch(_){}});</script>
 <script>/* 网页版通知/复制兜底：安卓Chrome/iOS PWA 必须走 SW showNotification；复制失败不假报 */
-window.syShowNotif=function(title,opts){opts=opts||{};var o={body:opts.body||'',icon:'./icon-192.png',badge:'./icon-192.png',data:opts.data||{},tag:opts.tag||undefined,requireInteraction:!!opts.requireInteraction,renotify:!!opts.renotify,vibrate:opts.vibrate||undefined};
+window.syShowNotif=function(title,opts){opts=opts||{};var o={body:opts.body||'',icon:opts.icon||'./icon-192.png',badge:'./icon-192.png',data:opts.data||{},tag:opts.tag||undefined,requireInteraction:!!opts.requireInteraction,renotify:!!opts.renotify,vibrate:opts.vibrate||undefined};
+/* 20261226-62 无尽夏切屏弹窗没了：APK 里先走 SW showNotification 会绕过原生横幅/悬浮窗，
+   华为 WebView 的 SW 通知不弹横幅。APK 一律直走原生桥（旧 APK 用 showMessage 也行），
+   带 app/key 让点通知直达对应聊天；来电已有原生全屏页，不再重复发消息通知。 */
+try{if(window.SiyuNative){if(o.data&&o.data.call&&SiyuNative.showIncomingCall)return{};
+if(SiyuNative.showMessage2){SiyuNative.showMessage2(String(title||'私屿'),String(o.body||''),String((o.data&&o.data.app)||''),String((o.data&&o.data.key)||''));return{}}
+if(SiyuNative.showMessage){SiyuNative.showMessage(String(title||'私屿'),String(o.body||''),String(o.icon||''));return{}}}}catch(e){}
  try{if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){return r.showNotification(title,o)}).catch(function(){try{new Notification(title,o)}catch(e){}});return{}} }catch(e){}
  try{return new Notification(title,o)}catch(e){return{}}};
 window.syCopy=function(t,msg){t=String(t==null?'':t);
@@ -6603,7 +6609,7 @@ const SY_APP_LABEL={wx:'微信',im:'iMessage',moru:'moru',cx:'传讯',th:'Thread
 function sySysNotify(app,key,title,body){
 const _lb=SY_APP_LABEL[app];if(_lb&&String(title).indexOf('【'+_lb+'】')!==0)title='【'+_lb+'】'+title;
 const bg=document.hidden;
-if(bg){try{
+{try{
 lsSet('l_sy_last_notice',JSON.stringify({app:app,key:key,ts:Date.now()}));
 const _now=Date.now();let _in=syNoticeInbox().filter(o=>_now-o.ts<24*3600*1000);
 if(!_in.some(o=>o.app===app&&String(o.key)===String(key)&&o.body===String(body||'')&&_now-o.ts<8000)){
@@ -26822,7 +26828,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-61*/
+/*SY_MAIN_END_20261226-62*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26898,7 +26904,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-61',SY_SW_VER=220;
+var SY_VERSION='20261226-62',SY_SW_VER=221;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
