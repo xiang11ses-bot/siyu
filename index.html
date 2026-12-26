@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-59">
+<meta name="sy-version" content="20261226-60">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -23571,11 +23571,13 @@ css+=rs+'::before,'+rs+'::after{content:none!important;position:static!important
 css+=bubWalk(bubStrip(e.css),A);
 /* 语音条守卫：自定义气泡 CSS 只改美化，不许把语音条拉宽/拉成方块；宽度仍按时长 */
 const sp=a==='moru'?':is(.moru-row.mine .moru-b,.moru-row:not(.mine) .moru-b)':':is('+A.me+','+A.him+')';
-css+=sp+'.voice-b{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;width:fit-content!important;min-width:0!important;max-width:min(78vw,300px)!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;box-sizing:border-box!important;text-align:left!important;padding-top:5px!important;padding-bottom:5px!important;line-height:1!important}\n';
-css+=sp+'.voice-b>.v-play{flex:none!important;flex-shrink:0!important;width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;aspect-ratio:1/1!important;border-radius:50%!important;padding:0!important;box-sizing:border-box!important}\n';
-css+=sp+'.voice-b>.v-bars{flex:none!important;width:var(--sy-vw,16px)!important;min-width:0!important;height:18px!important;min-height:0!important;max-height:none!important;overflow:hidden!important}\n';
-css+=sp+'.voice-b>.v-dur{flex:none!important;height:auto!important;min-height:0!important;white-space:nowrap!important}\n';
+css+=sp+'.voice-b{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;width:fit-content!important;min-width:0!important;max-width:min(78vw,300px)!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;box-sizing:border-box!important;text-align:left!important;justify-content:flex-start!important;gap:7px!important;margin:0!important;align-self:flex-start!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;padding-top:5px!important;padding-bottom:5px!important;line-height:1!important}\n';
+css+=sp+'.voice-b>.v-play{flex:none!important;flex-shrink:0!important;width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;aspect-ratio:1/1!important;border-radius:50%!important;padding:0!important;margin:0!important;order:0!important;position:static!important;transform:none!important;box-sizing:border-box!important}\n';
+css+=sp+'.voice-b>.v-bars{flex:none!important;width:var(--sy-vw,16px)!important;min-width:0!important;height:18px!important;min-height:0!important;max-height:none!important;overflow:hidden!important;margin:0!important;padding:0!important;order:1!important;position:static!important;transform:none!important}\n';
+css+=sp+'.voice-b>.v-dur{flex:none!important;height:auto!important;min-height:0!important;white-space:nowrap!important;margin:0!important;padding:0!important;order:2!important;position:static!important;transform:none!important}\n';
 css+=sp+'.voice-b>.vl-tr,'+sp+'.voice-b>.im-quote{flex:1 1 100%!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important}\n';
+css+=sp+' .chat-quote,'+sp+' .im-quote,'+sp+' .ig-qb,'+sp+' .moru-quote-b{width:auto!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;position:static!important;transform:none!important;text-align:left!important;box-sizing:border-box!important}\n';
+css+=sp+' img{max-width:100%!important;height:auto!important;position:static!important;transform:none!important}\n';
 }}catch(er){}});
 return css;
 }
@@ -23729,7 +23731,7 @@ if(!ta.value.trim()){toast('先写点 CSS，或点上面的模板');return}
 bubSet(a,{on:true,css:ta.value});bubApplyAll();$('bubStatus').textContent='聊天里当前使用：自定义 CSS';toast('已应用到「'+A.n+'」聊天气泡');
 },'main'),
 btn('停用自定义',()=>{bubSet(a,{on:false});bubTab='preset';BUB_DRAFT=null;bubDraftChar=null;bubDrawEditor(a);bubApplyAll();toast('已切回预设气泡')}),
-btn('清空',()=>{ta.value='';ta.oninput()})
+btn('一键清除当前 CSS',()=>{if(!ta.value.trim()&&!bubSaved(a).css.trim()){toast('当前没有 CSS');return}if(!confirm('确定一键清除「'+A.n+'」当前的自定义 CSS？编辑框和已保存的都会删掉，聊天里立刻回默认气泡。'))return;ta.value='';bubSet(a,{on:false,css:''});BUB_DRAFT=null;bubDraftChar=null;bubApplyAll();const bs=$('bubStatus');if(bs)bs.textContent='聊天里当前使用：预设 · '+bubPresetName(a);toast('已清除当前 CSS，回默认气泡')})
 );
 card.append(row);
 ed.append(card);
@@ -24215,12 +24217,13 @@ const rs=':where('+A.me+','+A.him+')',sp=':is('+A.me+','+A.him+')';
 let css=rs+'::before,'+rs+'::after{content:none!important;position:static!important;display:inline!important;width:auto!important;height:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;border:0 none!important;background:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;filter:none!important}\n';
 let src=bubStrip(cfg.css);if(src.trim()&&!src.includes('{'))src='.all{'+src+'}';
 css+=bubWalk(src,A);
-css+=sp+'.voice-b{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;width:fit-content!important;min-width:0!important;max-width:min(74vw,320px)!important;padding:5px 12px!important;line-height:1!important;box-sizing:border-box!important;text-align:left!important}\n';
-css+=sp+'.voice-b>.v-play{flex:none!important;flex-shrink:0!important;width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;aspect-ratio:1/1!important;border-radius:50%!important;padding:0!important;box-sizing:border-box!important}\n';
-css+=sp+'.voice-b>.v-bars{flex:none!important;width:var(--sy-vw,16px)!important;min-width:0!important;height:18px!important;min-height:0!important;max-height:none!important;overflow:hidden!important}\n';
-css+=sp+'.voice-b>.v-dur{flex:none!important;height:auto!important;min-height:0!important;white-space:nowrap!important}\n';
+css+=sp+'.voice-b{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;width:fit-content!important;min-width:0!important;max-width:min(74vw,320px)!important;padding:5px 12px!important;line-height:1!important;box-sizing:border-box!important;text-align:left!important;justify-content:flex-start!important;gap:7px!important;margin:0!important;align-self:flex-start!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important}\n';
+css+=sp+'.voice-b::before,'+sp+'.voice-b::after{content:none!important;display:none!important;width:0!important;height:0!important;margin:0!important;padding:0!important;border:0 none!important;background:none!important;box-shadow:none!important}\n';
+css+=sp+'.voice-b>.v-play{flex:none!important;flex-shrink:0!important;width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;aspect-ratio:1/1!important;border-radius:50%!important;padding:0!important;margin:0!important;order:0!important;position:static!important;transform:none!important;box-sizing:border-box!important}\n';
+css+=sp+'.voice-b>.v-bars{flex:none!important;width:var(--sy-vw,16px)!important;min-width:0!important;height:18px!important;min-height:0!important;max-height:none!important;overflow:hidden!important;margin:0!important;padding:0!important;order:1!important;position:static!important;transform:none!important}\n';
+css+=sp+'.voice-b>.v-dur{flex:none!important;height:auto!important;min-height:0!important;white-space:nowrap!important;margin:0!important;padding:0!important;order:2!important;position:static!important;transform:none!important}\n';
 css+=sp+'.voice-b>.vl-tr{flex:1 1 100%!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important}\n';
-css+=sp+'.cx-quote{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}\n';
+css+=sp+'.cx-quote{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;width:fit-content!important;min-width:0!important;max-width:100%!important;margin:0 0 4px!important;position:static!important;transform:none!important;text-align:left!important;box-sizing:border-box!important}\n';
 st.textContent=css;
 }
 function renderCx(){
@@ -24343,6 +24346,7 @@ const ta=mel('textarea');ta.value=cfg.css||'';ta.placeholder='.him{background:#f
 const tp=mel('div','bub-tpls');BUB_TPLS.forEach(t=>{const b=mel('button','',t.n);b.onclick=()=>{ta.value=t.css};tp.append(b)});sheet.append(tp);
 const ap=mel('button','cx-apply','应用气泡 CSS');ap.onclick=()=>{if(!ta.value.trim()){toast('先写点 CSS，或点上面的模板');return}cxCfgSave(cid,{css:ta.value,cssOn:true});toast('已应用')};sheet.append(ap);
 const off=mel('button','cx-apply','停用自定义（回默认气泡）');off.style.background='#f2f2f0';off.style.color='#555';off.onclick=()=>{cxCfgSave(cid,{cssOn:false});toast('已切回传讯默认气泡，CSS 还留在这里')};sheet.append(off);
+const clrCss=mel('button','cx-apply','一键清除当前 CSS');clrCss.style.background='#f2f2f0';clrCss.style.color='#c0392b';clrCss.onclick=()=>{if(!ta.value.trim()&&!(cxCfgOf(cid).css||'').trim()){toast('当前没有 CSS');return}if(!confirm('确定一键清除传讯当前的自定义 CSS？编辑框和已保存的都会删掉，聊天里立刻回默认气泡。'))return;ta.value='';cxCfgSave(cid,{css:'',cssOn:false});toast('已清除当前 CSS，回默认气泡')};sheet.append(clrCss);
 const clr=mel('button','cx-apply','清空聊天记录');clr.style.background='#f2f2f0';clr.style.color='#c0392b';
 clr.onclick=()=>{if(confirm('确定清空这个聊天室的记录？')){CX=[];S(cxLogKey(cid),[]);renderCx();mask.classList.remove('show')}};
 sheet.append(clr);
@@ -26796,7 +26800,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-59*/
+/*SY_MAIN_END_20261226-60*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26872,7 +26876,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-59',SY_SW_VER=218;
+var SY_VERSION='20261226-60',SY_SW_VER=219;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
