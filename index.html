@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-65">
+<meta name="sy-version" content="20261226-66">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5643,9 +5643,11 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <input type="file" id="cxPhotoFile" accept="image/*" class="hidden">
 <div class="moru-quote-bar hidden" id="cxQuoteBar"><span id="cxQuoteText"></span><button id="cxQuoteCancel">✕</button></div>
 <div class="cx-inputbar" id="cxInputBar">
+<button id="cxMicBtn" type="button" title="按住发语音" aria-label="按住发语音" style="flex:none;width:36px;height:36px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0"></button>
+<textarea rows="1" class="cx-input chat-enter-input" id="cxInput" placeholder="发消息..."></textarea>
+<button class="cx-plus" id="cxEmojiBtn" type="button" title="表情" aria-label="表情">☺</button>
 <button class="cx-plus" id="cxPlusBtn">＋</button>
-<textarea rows="1" class="cx-input chat-enter-input" id="cxInput" placeholder="发消息..."></textarea> <button id="cxMicBtn" type="button" title="按住发语音" aria-label="按住发语音" style="flex:none;width:36px;height:36px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0"></button>
-<button class="cx-send" id="cxSendBtn">↑</button>
+<button class="cx-send hidden" id="cxSendBtn">↑</button>
 </div>
 <div class="cx-sheet-mask" id="cxSheetMask"><div class="cx-sheet" id="cxSheet"></div></div>
 </section>
@@ -7057,7 +7059,7 @@ function updateDeskPageInfo(){
  const n=deskPageCount(),info=$('deskPageInfo');
  if(info)info.textContent='桌面页面：'+n+' 页（最少 3 页）';
  const del=$('delDeskPage');if(del)del.disabled=n<=3;
- const del2=$('delPageBtn');if(del2)del2.disabled=n<=3;
+ const del2=$('delPageBtn');if(del2){const __p1=(typeof curPage==='function'?curPage():0)<=0;del2.disabled=n<=3||__p1;del2.style.display=__p1?'none':'';del2.title=__p1?'主页不能删除':''}
 }
 /* 20261225-1 小组件同款可重复添加：实例键 wg:<类型>#<id> / hb#<id>，第一个仍用原键 wg:<类型> / hb，
    设置存在原 l_wgt[<类型>#<id>] / l_hb.__inst[<id>]，跟原数据一起云同步，互不串台。 */
@@ -7223,15 +7225,18 @@ function addDeskPage(){
  freeLoad();__free.pages.push([]);freePersist();renderPager();goPage(__free.pages.length-1);
  toast('已新增第'+deskPageName(__free.pages.length)+'页');updateDeskPageInfo();
 }
+let __deskDangerLock=0;
 function deleteDeskPage(pg,opts){
+ const __now=Date.now();if(__now-__deskDangerLock<900)return false;__deskDangerLock=__now;
  freeLoad();opts=opts||{};
  if(__free.pages.length<=3){toast('桌面最少保留 3 页');return false}
  if(pg<=0){toast('第一页不能删除');return false}
  if(pg>=__free.pages.length)return false;
  const isLast=pg===__free.pages.length-1;
  const items0=__free.pages[pg];
- if(!opts.skipConfirm&&!confirm('删除第'+deskPageName(pg+1)+'页？'+(items0.length?(isLast?'这一页的图标和小组件会移到前面的页面。':'这一页的图标和小组件会移到后面的页面。'):'')))return false;
+ if(!opts.skipConfirm&&!confirm('确定删除第'+deskPageName(pg+1)+'页吗？\n\n主页（第一页）不能删除。删除后这一页会消失，图标和小组件会移到其他页面。手滑点错请点「取消」。'+''+(items0.length?(isLast?'这一页的图标和小组件会移到前面的页面。':'这一页的图标和小组件会移到后面的页面。'):'')))return false;
  const items=__free.pages[pg];
+ try{lsSet('l_free_layout_bak_v1',JSON.stringify(__free))}catch(e){}
  __free.pages.splice(pg,1);
  const maxPg=__free.pages.length-1;
  /* 最後一頁往前移、其他頁往後移；先找既有頁面的空位，真的全滿才溢到新頁，絕不因放不下擋刪除 */
@@ -7403,7 +7408,7 @@ let __deskClsPage=-1;
 let __syP1Last=-1;function __syP1Sync(){const hs=$('homeScreen');if(!hs)return;const w=Math.max(1,pager.clientWidth),x=Math.max(0,Math.min(w,pager.scrollLeft));if(Math.abs(x-__syP1Last)<0.5)return;__syP1Last=x;hs.style.setProperty('--sy-p1',String(1-x/w));hs.style.setProperty('--sy-p1x',(-x)+'px')}
 function __syCaptureStandee(){const hs=$('homeScreen');if(!hs||hs.classList.contains('paging-full'))return;const pet=hs.querySelector('.pet-stage'),hw=hs.querySelector('.home-widgets');if(pet&&pet.offsetHeight>0){hs.style.setProperty('--sy-pet-top',pet.offsetTop+'px');hs.style.setProperty('--sy-pet-h',pet.offsetHeight+'px')}if(hw&&hw.offsetHeight>0){hs.style.setProperty('--sy-hw-top',hw.offsetTop+'px');hs.style.setProperty('--sy-hw-h',hw.offsetHeight+'px')}}
 let __pgScrolling=false;
-function applyDeskPageClass(force){const p=curPage(),hs=$('homeScreen');paintDots(p);__syP1Sync();if(!hs)return;hs.dataset.page=p;if(__pgScrolling&&!force)return;__deskClsPage=p;__deskIntent=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());if(p>0)hs.classList.add('paging-full');else if(pager.scrollLeft<4){hs.classList.remove('paging-full');requestAnimationFrame(__syCaptureStandee)}}
+function applyDeskPageClass(force){const p=curPage(),hs=$('homeScreen');paintDots(p);__syP1Sync();if(!hs)return;hs.dataset.page=p;const __db=$('delPageBtn');if(__db){__db.disabled=deskPageCount()<=3||p<=0;__db.style.display=p<=0?'none':''}if(__pgScrolling&&!force)return;__deskClsPage=p;__deskIntent=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());if(p>0)hs.classList.add('paging-full');else if(pager.scrollLeft<4){hs.classList.remove('paging-full');requestAnimationFrame(__syCaptureStandee)}}
 function updateDots(){applyDeskPageClass(true)}
 try{let __pgRaf=0,__pgSettle=0,__pgAlignAt=0;
 const __pgDone=()=>{__pgScrolling=false;try{$('homeScreen').classList.remove('paging')}catch(_){}clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>8&&Date.now()-__pgAlignAt>600){__pgAlignAt=Date.now();pager.scrollLeft=target}applyDeskPageClass(true)};
@@ -7458,6 +7463,9 @@ toast('已确认位置');
 }catch(__e){__rep(__e,416)}
 
 function resetLayout(){
+const __now2=Date.now();if(__now2-__deskDangerLock<900)return;__deskDangerLock=__now2;
+if(!confirm('确定恢复默认桌面布局吗？\n\n现在的页面、图标和小组件位置会被默认布局覆盖。恢复前会自动备份当前布局。手滑点错请点「取消」。'))return;
+try{freeLoad();lsSet('l_free_layout_bak_v1',JSON.stringify(__free))}catch(e){}
 const st=freeLoad().standee;LSX.removeItem('l_layout');LSX.removeItem(FREE_KEY);
 try{const c=wgCfg();c.anniv.page=3;c.couple.page=3;c.polaroid.page=3;c.datewg.page=3;c.quote.page=3;c.tarot.page=3;c.card.page=3;c.mood.page=3;c.clock.page=2;c.cal.page=2;c.pola.page=2;c.todo.page=2;Object.keys(c).forEach(key=>{if(key.includes('#')){c[key].page=0;c[key].on=false}});S('l_wgt',c)}catch(e){}
 try{const hb=hbCfg();Object.values(hb.__inst||{}).forEach(v=>{v.page=0;v.on=false});S('l_hb',hb)}catch(e){}
@@ -23855,7 +23863,7 @@ if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='NotFoundError'||n===
 try{if(navigator.permissions&&navigator.permissions.query){const q=await navigator.permissions.query({name:'microphone'});if(q&&q.state==='denied'){const e=new Error('denied');e.name='NotAllowedError';throw e}}}catch(e){if(e&&e.name==='NotAllowedError')throw e}
 throw lastErr||new Error('mic');
 }
-function syRecShow(sec){let o=$('syRecOv');if(!o){o=document.createElement('div');o.id='syRecOv';o.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:999;color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;pointer-events:none;white-space:nowrap';document.body.append(o)}o.textContent=__syRecCancel?'● 松开取消':(__syRecLatched?'● 录音中 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · 点一下发送':'● 录音中 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · 松开发送');o.style.background=__syRecCancel?'rgba(180,40,45,.92)':'rgba(40,42,52,.88)';o.style.display='block'}
+function syRecShow(sec){let o=$('syRecOv');if(!o){o=document.createElement('div');o.id='syRecOv';o.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:999;color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;pointer-events:none;white-space:nowrap';document.body.append(o)}const __t=__syRecCancel?'● 松开取消':(__syRecLatched?'● 录音中 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · 点一下发送':'● 录音中 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · 松开发送');if(o.textContent!==__t)o.textContent=__t;o.style.background=__syRecCancel?'rgba(180,40,45,.92)':'rgba(40,42,52,.88)';o.style.display='block'}
 function syRecHide(){const o=$('syRecOv');if(o)o.style.display='none'}
 function syRecUiStop(){if(__syRecUi)__syRecUi(false);__syRecUi=null;__syRecCancel=false;__syRecLatched=false;__syRecBtn=null;syRecHide()}
 function ownVoiceHold(btn,getDone,ui){
@@ -23886,7 +23894,7 @@ try{syRecStart(rec)}catch(err){clearInterval(tick);stream.getTracks().forEach(t=
 __syRec={rec,timer:setTimeout(()=>{if(__syRec){const r=__syRec;__syRec=null;__syRecLatched=false;try{r.rec.stop()}catch(x){}}},60000)};
 }).catch(err=>{__syRecDone=null;__syRecDown=false;syRecUiStop();toast(syRecErrText(err))});
 });
-btn.addEventListener('pointermove',e=>{if(!__syRecDown||__syRecLatched)return;__syRecCancel=((e.clientY||0)-__syRecSy)<=-60;syRecShow(__syRecT0?Math.floor((Date.now()-__syRecT0)/1000):0);const h=$('wxHoldBtn');if(h&&__syRecUi&&btn===h)h.textContent=__syRecCancel?'松开 取消':'松开 发送';const gh=$('grpWxHoldBtn');if(gh&&btn===gh)gh.textContent=__syRecCancel?'松开 取消':'松开 发送'});
+btn.addEventListener('pointermove',e=>{if(!__syRecDown||__syRecLatched)return;const __c=((e.clientY||0)-__syRecSy)<=-60;if(__c===__syRecCancel)return;__syRecCancel=__c;syRecShow(__syRecT0?Math.floor((Date.now()-__syRecT0)/1000):0);const h=$('wxHoldBtn');if(h&&__syRecUi&&btn===h)h.textContent=__syRecCancel?'松开 取消':'松开 发送';const gh=$('grpWxHoldBtn');if(gh&&btn===gh)gh.textContent=__syRecCancel?'松开 取消':'松开 发送'});
 const up=()=>{if(__syRecLatched)return;if(!__syRecDown)return;__syRecDown=false;if(__syRec){const r=__syRec;__syRec=null;clearTimeout(r.timer);try{r.rec.stop()}catch(x){}}/* 麦克风还没打开:等权限回来再决定锁存或提示,不关界面 */};
 btn.addEventListener('pointerup',up);
 btn.addEventListener('pointercancel',()=>{if(__syRecLatched)return;__syRecCancel=true;up();if(!__syRec)syRecUiStop()});
@@ -24408,6 +24416,8 @@ $('cxSheetMask').onclick=e=>{if(e.target.id==='cxSheetMask')$('cxSheetMask').cla
 $('cxSendBtn').onclick=()=>sendCx();
 $('cxInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendCx()});
 $('cxPlusBtn').onclick=()=>$('cxPlusPanel').classList.toggle('show');
+try{$('cxEmojiBtn').onclick=()=>{renderCxStickers();$('cxPlusPanel').classList.remove('show');$('cxStickerPanel').classList.toggle('hidden')}}catch(e){}
+try{const __cxSyncSend=()=>{const has=!!$('cxInput').value.trim();$('cxSendBtn').classList.toggle('hidden',!has);$('cxPlusBtn').classList.toggle('hidden',has)};$('cxInput').addEventListener('input',__cxSyncSend);__cxSyncSend()}catch(e){}
 $('cxPlusPhoto').onclick=()=>$('cxPhotoFile').click();
 $('cxPhotoFile').onchange=e=>{const f=e.target.files[0];if(!f||!CX_CHAR)return;readImage(f,1200).then(v=>{addCxMsg(1,'',{k:'img',src:v});$('cxPlusPanel').classList.remove('show');cxScheduleReply(CX_CHAR)})};
 function renderCxStickers(){const g=$('cxStickerGrid');if(g)renderStickerGridInto(g,false,sid=>{addCxMsg(1,'',{k:'s',sid});cxScheduleReply(CX_CHAR)})}
@@ -26846,7 +26856,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-65*/
+/*SY_MAIN_END_20261226-66*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26922,7 +26932,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-65',SY_SW_VER=224;
+var SY_VERSION='20261226-66',SY_SW_VER=225;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
