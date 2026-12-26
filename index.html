@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-78">
+<meta name="sy-version" content="20261226-79">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -23609,7 +23609,7 @@ if(a==='wx')return (wxChar()||{}).id||null;
 return null;
 }
 function bubKey(a,cid){const id=cid||bubStyleCid(a);return 'l_bub_'+a+(id?'_'+id:'')}
-function bubSaved(a,cid){const id=cid||bubStyleCid(a);const v=a==='moru'?(id?J('l_bub_moru_'+id,null):null):pcGetObj('l_bub_'+a,id);return {on:!!(v&&v.on),css:(v&&typeof v.css==='string')?v.css:''}}
+function bubSaved(a,cid){const id=cid||bubStyleCid(a);const v=a==='moru'?(id?J('l_bub_moru_'+id,null):null):pcGetObj('l_bub_'+a,id);return {on:!!(v&&v.on),css:(v&&typeof v.css==='string')?v.css:'',quoteFollow:!(v&&v.quoteFollow===false)}}
 function bubSet(a,patch,cid){const id=cid||bubStyleCid(a);pcSetObj('l_bub_'+a,id,Object.assign(bubSaved(a,id),patch))}
 function bubEff(a,cid){const id=cid||bubStyleCid(a);const s=bubSaved(a,id);if(BUB_DRAFT===a&&(!bubDraftChar||bubDraftChar===id))return {on:true,css:s.css};return {on:s.on&&!!s.css.trim(),css:s.css}}
 function bubOn(a,cid){try{return bubEff(a,cid).on}catch(e){return false}}
@@ -23714,7 +23714,10 @@ return out;
 }
 function bubCssText(){
 let css='';
-Object.keys(BUB_APPS).forEach(a=>{try{const e=bubEff(a);if(e.on&&e.css.trim()){const A=BUB_APPS[a],rs=':where('+A.me+','+A.him+')';
+Object.keys(BUB_APPS).forEach(a=>{try{const e=bubEff(a);
+if(bubSaved(a).quoteFollow===false){const QS={wx:'.chat-message .chat-quote',im:'.im-row .im-quote',wb:'.dm-row .im-quote,.dm-row .quote-block',ig:'.ig-row .ig-qb,.ig-row .im-quote',moru:'.moru-row .moru-quote-b,.moru-row .moru-quote'}[a];
+if(QS)css+=QS+'{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}\n';}
+if(e.on&&e.css.trim()){const A=BUB_APPS[a],rs=':where('+A.me+','+A.him+')';
 css+=rs+'::before,'+rs+'::after{content:none!important;position:static!important;display:inline!important;width:auto!important;height:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;border:0 none!important;background:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;filter:none!important}\n';
 css+=bubWalk(bubStrip(e.css),A);
 /* 语音条守卫：自定义气泡 CSS 只改美化，不许把语音条拉宽/拉成方块；宽度仍按时长 */
@@ -23812,10 +23815,10 @@ const box=mel('div','bub-prev');box.id='bubPrevBox';
 if(a==='im'&&!bubOn('im'))box.classList.add('im-theme-'+imBubbleStyle());
 [['him','你好呀，今天过得怎么样？'],['me','很好～刚刚下班，好想你'],['him','那今晚一起看电影吧 ♡']].forEach(([w,t])=>{
 const me=w==='me';
-if(a==='wx'){const r=mel('div','chat-message'+(me?' mine':''));const av=mel('img','av');setImg(av,me?meAv():petAv());const col=mel('div');col.append(mel('div','chat-bubble',t));r.append(av,col);box.append(r)}
-else if(a==='im'){const r=mel('div','im-row'+(me?' mine':''));r.append(mel('div','im-b',t));box.append(r)}
+if(a==='wx'){const r=mel('div','chat-message'+(me?' mine':''));const av=mel('img','av');setImg(av,me?meAv():petAv());const col=mel('div');if(me)col.append(mel('div','chat-quote','引用他的消息'));col.append(mel('div','chat-bubble',t));r.append(av,col);box.append(r)}
+else if(a==='im'){const r=mel('div','im-row'+(me?' mine':''));const b=mel('div','im-b');if(me)b.append(mel('div','im-quote','引用他的消息'));b.append(document.createTextNode(t));r.append(b);box.append(r)}
 else if(a==='ig'){const r=mel('div','ig-row'+(me?' mine':''));const wp=mel('div','ig-wrap');if(me)wp.append(mel('div','ig-qb ig-qb-pet','引用他的消息'));wp.append(mel('div','ig-b',t));r.append(wp);box.append(r)}
-else if(a==='moru'){const r=mel('div','moru-row'+(me?' mine':''));const col=mel('div','moru-col');col.append(mel('div','moru-b',t));r.append(col);box.append(r)}
+else if(a==='moru'){const r=mel('div','moru-row'+(me?' mine':''));const col=mel('div','moru-col');if(me)col.append(mel('div','moru-quote-b moru-q-pet','引用他的消息'));col.append(mel('div','moru-b',t));r.append(col);box.append(r)}
 else{const r=mel('div','dm-row'+(me?' me':''));const av=mel('img');setImg(av,me?meAv():petAv());r.append(av,mel('div','dm-bub',t));box.append(r)}
 });
 return box;
@@ -23831,6 +23834,10 @@ seg.append(b);
 });
 const st=mel('div','bub-status',active?'聊天里当前使用：自定义 CSS':'聊天里当前使用：预设 · '+bubPresetName(a));st.id='bubStatus';
 ed.append(seg,st,bubPreview(a));
+const qcard=mel('div','settings-card');qcard.append(mel('h3','','引用样式'),mel('p','','跟随自定义：引用跟气泡的自定义/预设样式走；保持透明：引用不带实体底色，只留文字。按当前梦角和这个 APP 分开存。'));
+const qrow=mel('div','ig-style-pills');
+[[true,'跟随自定义'],[false,'保持透明']].forEach(([v,t])=>{const p=mel('button','im-style-pill'+(sv.quoteFollow===v?' on':''),t);p.onclick=()=>{bubSet(a,{quoteFollow:v});bubApplyAll();bubDrawEditor(a);toast(v?'引用跟随自定义':'引用保持透明')};qrow.append(p)});
+qcard.append(qrow);ed.append(qcard);
 if(bubTab==='preset')bubDrawPresets(a,ed);else bubDrawCss(a,ed);
 }
 function bubDrawPresets(a,ed){
@@ -24332,7 +24339,7 @@ window.__sy={lockCfg:syLockCfg,lockSave:syLockSave,blockCfg:syBlockCfg,blockSave
 /* ================= 传讯（每位梦角一个聊天室，美化各存一套） ================= */
 let CX=[],cxQuoteRef=null;
 const cxLogKey=id=>'l_cx_'+id,cxUnreadKey=id=>'l_cx_unread_'+id,cxCfgKey=id=>'l_cx_cfg_'+id;
-const CX_DEF={nav:'chuanxun',bg:'#ffffff',bgImage:'',frame:'circle',font:'default',input:'capsule',css:'',cssOn:true,glassT:45,glassBlur:18};
+const CX_DEF={nav:'chuanxun',bg:'#ffffff',bgImage:'',frame:'circle',font:'default',input:'capsule',css:'',cssOn:true,glassT:45,glassBlur:18,quoteFollow:true};
 function cxCfgOf(id){const v=J(cxCfgKey(id),null);return Object.assign({},CX_DEF,(v&&typeof v==='object')?v:{})}
 function cxCfgSave(id,p){S(cxCfgKey(id),Object.assign(cxCfgOf(id),p));if(id===CX_CHAR)renderCx()}
 function loadCxLog(id){const a=J(cxLogKey(id),[]);return Array.isArray(a)?a.filter(x=>!syIsEmptyMsg(x)):[]}
@@ -24364,7 +24371,7 @@ function cxApplyCss(id){
 let st=$('cxCustomCss');
 if(!st){st=document.createElement('style');st.id='cxCustomCss';document.head.append(st)}
 const cfg=cxCfgOf(id);
-if(cfg.cssOn===false||!(cfg.css||'').trim()){st.textContent='';return}
+if(cfg.cssOn===false||!(cfg.css||'').trim()){st.textContent=cfg.quoteFollow===false?'.cx-row .cx-quote{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}':'';return}
 const A={me:'.cx-row.mine .cx-bubble,.cx-row .cx-quote.cx-q-me',him:'.cx-row:not(.mine) .cx-bubble,.cx-row .cx-quote.cx-q-pet'};
 const rs=':where('+A.me+','+A.him+')',sp=':is('+A.me+','+A.him+')';
 let css=rs+'::before,'+rs+'::after{content:none!important;position:static!important;display:inline!important;width:auto!important;height:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;border:0 none!important;background:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;filter:none!important}\n';
@@ -24377,6 +24384,7 @@ css+=sp+'.voice-b>.v-bars{flex:none!important;width:var(--sy-vw,16px)!important;
 css+=sp+'.voice-b>.v-dur{flex:none!important;height:auto!important;min-height:0!important;white-space:nowrap!important;margin:0!important;padding:0!important;order:2!important;position:static!important;transform:none!important}\n';
 css+=sp+'.voice-b>.vl-tr{flex:1 1 100%!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important}\n';
 css+=sp+'.cx-quote{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;width:fit-content!important;min-width:0!important;max-width:100%!important;margin:0 0 4px!important;position:static!important;transform:none!important;text-align:left!important;box-sizing:border-box!important}\n';
+if(cfg.quoteFollow===false)css+='.cx-row .cx-quote{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}\n';
 st.textContent=css;
 }
 function renderCx(){
@@ -24494,6 +24502,7 @@ sheet.append(r);
 };
 slider('透明度','glassT',0,90);slider('毛玻璃程度','glassBlur',0,40);
 sheet.append(mel('h3','','气泡 CSS'));
+chips('引用样式','quoteFollow',[[true,'跟随自定义'],[false,'保持透明']]);
 sheet.append(mel('div','cx-note','这是传讯聊天室自己的气泡 CSS，只存在这里：.me 我发的、.him 他发的、.all 两边；gallery 的 .message-sent / .msg-in / .bubble 等类名也可以直接粘贴。只写属性也可以。'));
 const ta=mel('textarea');ta.value=cfg.css||'';ta.placeholder='.him{background:#fff;color:#333;border-radius:18px}\n.me{background:#111;color:#fff;border-radius:18px}';sheet.append(ta);
 const tp=mel('div','bub-tpls');BUB_TPLS.forEach(t=>{const b=mel('button','',t.n);b.onclick=()=>{ta.value=t.css};tp.append(b)});sheet.append(tp);
@@ -26955,7 +26964,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-78*/
+/*SY_MAIN_END_20261226-79*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27031,7 +27040,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-78',SY_SW_VER=237;
+var SY_VERSION='20261226-79',SY_SW_VER=238;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -32538,10 +32547,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .chat-message.mine .chat-bubble,.im-row.mine .bubble,.moru-row.mine .bubble{margin-left:auto!important}
 </style>
 
-<style id="syQuoteGuardV75">
-.chat-quote,.cx-quote,.im-quote,.moru-quote,.moru-quote-b,.th-quote,.quote-block{max-width:100%!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;background:rgba(0,0,0,.06)!important;color:#555!important;font-size:12px!important;line-height:1.5!important;padding:4px 10px!important;border-radius:10px!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;text-indent:0!important;letter-spacing:normal!important;opacity:1!important;visibility:visible!important}
-.chat-quote *,.cx-quote *,.im-quote *,.moru-quote *,.moru-quote-b *,.th-quote *{color:inherit!important;background:transparent!important;font-size:inherit!important;line-height:inherit!important;opacity:1!important;visibility:visible!important}
-.chat-quote:before,.chat-quote:after,.cx-quote:before,.cx-quote:after,.im-quote:before,.im-quote:after,.moru-quote:before,.moru-quote:after,.moru-quote-b:before,.moru-quote-b:after{content:none!important;display:none!important}
+<style id="syQuoteGuardV79">
+/* 20261226 断尾：自定义/预设气泡时引用变实体色，只有默认透明。
+   根因是旧守卫把所有引用强制 background:rgba(0,0,0,.06)+color:#555，
+   盖掉自定义/预设的透明与颜色。修法：守卫只管版面不塌；
+   本身是气泡的引用(.cx-quote/.moru-quote-b/.ig-qb)背景与字色完全跟自定义/预设/默认；
+   气泡内的引用只用 currentColor 的 8% 半透明 tint，永远不实体，字色跟气泡。 */
+.chat-quote,.cx-quote,.im-quote,.moru-quote,.moru-quote-b,.ig-qb,.th-quote,.quote-block{max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;font-size:12px!important;line-height:1.5!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;text-indent:0!important;letter-spacing:normal!important;opacity:1!important;visibility:visible!important;box-sizing:border-box!important}
+.chat-quote,.im-quote,.moru-quote,.th-quote,.quote-block{width:auto!important;padding:4px 10px!important;border-radius:10px!important;background:rgba(127,127,127,.12)!important;background:color-mix(in srgb,currentColor 8%,transparent)!important;color:inherit!important}
+.chat-quote *,.cx-quote *,.im-quote *,.moru-quote *,.moru-quote-b *,.ig-qb *,.th-quote *{color:inherit!important;background:transparent!important;font-size:inherit!important;line-height:inherit!important;opacity:1!important;visibility:visible!important}
+.chat-quote:before,.chat-quote:after,.im-quote:before,.im-quote:after,.moru-quote:before,.moru-quote:after,.th-quote:before,.th-quote:after{content:none!important;display:none!important}
 </style>
 <style id="syBubbleHorizonGuard">
 /* 20261226 断尾短气泡一字一行竖排：自定义 CSS 的 width/min-width/writing-mode/word-break
