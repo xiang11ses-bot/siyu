@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-108">
+<meta name="sy-version" content="20261226-109">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5563,7 +5563,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="settings-card">
 <h3>后台保活</h3>
 <div class="pin-row"><span>静音音频保活</span><label class="pin-sw"><input type="checkbox" id="kaSwitch"><i></i></label></div>
-<p>切到后台时循环播放一段听不见的声音（20kHz、音量近乎 0），让手机以为这个页面还在使用，从而在后台继续跑、少被冻结。比单纯申请系统后台权限更实在些，代价是多耗一点点电。回到前台会自动停。</p>
+<p>切到后台时循环播放一段人耳听不见的超声（21.5kHz、音量近乎 0），让手机以为这个页面还在使用，从而在后台继续跑、少被冻结。比单纯申请系统后台权限更实在些，代价是多耗一点点电。回到前台会自动停。</p>
 <p>后台保活开启时手机会弹出权限请求：通知、后台运行、屏幕常亮，请允许。</p>
 <p>静音音频保活已走媒体通道，不受手机静音键影响；正在放音乐时会自动让位，不抢音频会话。</p>
 <div class="subnote" id="kaStatus"></div>
@@ -11303,11 +11303,11 @@ const on=()=>ls(KEY)==='1';
 const musicPlaying=()=>{try{return !!audio&&!audio.paused&&!audio.ended}catch{return false}};
 const status=t=>{const e=$('kaStatus');if(e)e.textContent='状态：'+t};
 function mkWav(){
- const sr=48000,n=sr*5,amp=0.02*32767;
+ const sr=48000,n=sr*20,amp=0.001*32767;
  const buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
  const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
- for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.round(Math.sin(2*Math.PI*20000*i/sr)*amp),true);
+ for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.round(Math.sin(2*Math.PI*21500*i/sr)*amp),true);
  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
 }
 function el(){
@@ -27048,7 +27048,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-108',SY_SW_VER=267;
+var SY_VERSION='20261226-109',SY_SW_VER=268;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -43131,7 +43131,7 @@ function ageOf(birth){
 }
 function applyDyProfile(){
  var p=prof();
- if(typeof na_applyProf==='function')na_applyProf('dy');
+ if(typeof na_applyProf==='function'&&!window.__na108DyApplying){window.__na108DyApplying=true;try{na_applyProf('dy')}catch(e){}window.__na108DyApplying=false}
  var tags=document.getElementById('dyOwnTags');
  if(tags){
   var chips=[p.gender,ageOf(p.birthday),p.city,p.tag].filter(function(x){return x});
@@ -43586,6 +43586,6 @@ window.__na108Perf={standee:applyStandeeEarly,pinBusy:pinBusy,loc:refreshLocAvat
 })();
 </script>
 <!--NA108PERF-END-->
-<!--SY_MAIN_END_20261226-108-->
+<!--SY_MAIN_END_20261226-109-->
 </body>
 </html>
