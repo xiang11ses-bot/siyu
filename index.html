@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-75">
+<meta name="sy-version" content="20261226-76">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -38,11 +38,18 @@ window.syShowNotif=function(title,opts){opts=opts||{};var o={body:opts.body||'',
 /* 20261226-63 无尽夏切屏弹窗没了：APK 里先走 SW showNotification 会绕过原生横幅/悬浮窗，
    华为 WebView 的 SW 通知不弹横幅。APK 一律直走原生桥（旧 APK 用 showMessage 也行），
    带 app/key 让点通知直达对应聊天；来电已有原生全屏页，不再重复发消息通知。 */
-try{if(window.SiyuNative){if(o.data&&o.data.call&&o.data.native&&SiyuNative.showIncomingCall)return{};
-if(SiyuNative.showMessage2){SiyuNative.showMessage2(String(title||'私屿'),String(o.body||''),String((o.data&&o.data.app)||''),String((o.data&&o.data.key)||''));return{}}
-if(SiyuNative.showMessage){SiyuNative.showMessage(String(title||'私屿'),String(o.body||''),String(o.icon||''));return{}}}}catch(e){}
+try{var _isApp=!!window.__syIsApp||/SiyuApp\//.test(navigator.userAgent||'')||!!window.SiyuNative;
+if(_isApp){if(o.data&&o.data.call&&o.data.native&&window.SiyuNative&&SiyuNative.showIncomingCall)return{};
+if(window.SiyuNative&&SiyuNative.showMessage2){SiyuNative.showMessage2(String(title||'私屿'),String(o.body||''),String((o.data&&o.data.app)||''),String((o.data&&o.data.key)||''));return{}}
+if(window.SiyuNative&&SiyuNative.showMessage){SiyuNative.showMessage(String(title||'私屿'),String(o.body||''),String(o.icon||''));return{}}
+/* 20261226-76 更新重载后桥方法偶发不可见：走原生命令备用通道，绝不掉回 SW（华为 SW 不弹横幅） */
+var _payload=encodeURIComponent(JSON.stringify({title:String(title||'私屿'),body:String(o.body||''),app:String((o.data&&o.data.app)||''),key:String((o.data&&o.data.key)||'')}));
+try{console.log('SIYU_CMD:showMessage:'+_payload)}catch(_){}
+try{var _f=document.createElement('iframe');_f.style.display='none';_f.src='siyu://cmd?m=showMessage&v='+_payload;document.body.appendChild(_f);setTimeout(function(){try{_f.remove()}catch(_){}},800)}catch(_){}
+return{}}}catch(e){}
  try{if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){return r.showNotification(title,o)}).catch(function(){try{new Notification(title,o)}catch(e){}});return{}} }catch(e){}
  try{return new Notification(title,o)}catch(e){return{}}};
+window.syCanNotify=function(){try{if(window.__syIsApp||/SiyuApp\//.test(navigator.userAgent||'')||window.SiyuNative)return true;return ('Notification'in window)&&Notification.permission==='granted'}catch(e){return false}};
 window.syCopy=function(t,msg){t=String(t==null?'':t);
  function ok(){try{toast(msg||'已复制')}catch(e){}}
  function manual(){var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;left:12px;right:12px;top:20%;z-index:2147483647;height:90px;font-size:14px;padding:10px;border-radius:12px;border:1px solid #ddd';document.body.appendChild(ta);ta.focus();ta.select();
@@ -6668,8 +6675,8 @@ if(!_in.some(o=>o.app===app&&String(o.key)===String(key)&&o.body===String(body||
 _in.push({app:app,key:key,title:title,body:String(body||''),ts:_now});if(_in.length>60)_in=_in.slice(-60);
 lsSet('l_sy_notice_inbox',JSON.stringify(_in));}
 if(window.LSX&&LSX.flush)LSX.flush()}catch(e){}}
-if(!(bg||window.__syIsApp))return;
-if(!('Notification'in window)||Notification.permission!=='granted')return;
+if(!(bg||window.__syIsApp||window.SiyuNative))return;
+if(window.syCanNotify&&!syCanNotify())return;
 try{syShowNotif(title,{body:body,data:{app:app,key:key}})}catch(e){}
 }
 function syNoticeUnread(o){
@@ -10276,7 +10283,7 @@ clearTimeout(ringFallbackTimer);ringFallbackTimer=setTimeout(()=>{if(callState==
 }else if(callForceOn()){showOverlay('incBanner',false);showOverlay('incomingCall',true)}else showOverlay('incBanner',true);
 if(!ringNative&&navigator.vibrate)navigator.vibrate([400,250,400,250,400]);
 clearInterval(ringVibrateTimer);if(!ringNative)ringVibrateTimer=setInterval(()=>{if(callState!=='ringing'){stopRingFx();return}try{navigator.vibrate&&navigator.vibrate([400,250,400])}catch(e){}},3000);
-if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted'){
+if((document.hidden||window.__syIsApp||window.SiyuNative)&&(window.syCanNotify?syCanNotify():true)){
 syShowNotif(cName(callChar())+(kind==='video'?' 视讯来电':' 来电'),{body:cName(callChar())+' 正在呼叫你，点一下接听',icon:DEF_AV,tag:'sy-incoming-call',requireInteraction:true,renotify:true,vibrate:[400,250,400],data:{call:1,callId:ringCallId,native:ringNative?1:0}});
 }
 try{if(ringNative){let _av='',_bg='';try{_av=String(callImg(callChar())||'');if(_av.length>900000)_av=''}catch(e){}try{_bg=String(pcGetOwn('l_call_bg',(callChar()||{}).id)||'');if(_bg.length>1400000)_bg=''}catch(e){}
@@ -12298,7 +12305,7 @@ if(!wxViewing){unreadAdd('l_wxpay_unread')}
 badges();
 const text=wxPayText(m);
 inNotice({app:'微信',ic:'💬',name:'微信支付',av:WXPAY_ICON,text,go:()=>openWxPayMsgs()});
-try{if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')syShowNotif('微信支付',{body:text})}catch(e){}
+try{if((document.hidden||window.__syIsApp||window.SiyuNative)&&(window.syCanNotify?syCanNotify():true))syShowNotif('微信支付',{body:text})}catch(e){}
 if(wxViewing)plRefresh();
 if(activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite();
 return m;
@@ -13069,7 +13076,7 @@ addMsg({k:'sys',t:cName(ch)+' 赠送了你一张亲属卡（每月 ¥'+yuan(cent
 if(activeScreen!=='chatScreen'||document.hidden){unreadAdd(wxUnreadKey(ch.id));badges()}
 const text='赠送了你一张亲属卡，每月额度 ¥'+yuan(cents);
 inNotice({app:'微信',ic:'💬',name:cName(ch),av:cAvatar(ch),text,go:()=>{plWallet();plKin('me')}});
-try{if((document.hidden||window.__syIsApp)&&'Notification' in window&&Notification.permission==='granted')syShowNotif(cName(ch),{body:text})}catch(e){}
+try{if((document.hidden||window.__syIsApp||window.SiyuNative)&&(window.syCanNotify?syCanNotify():true))syShowNotif(cName(ch),{body:text})}catch(e){}
 refreshMoneyViews();
 }
 function kinAiTick(){
@@ -14918,7 +14925,7 @@ const m={id:uid(),ts:Date.now(),oid:o.id,type,title:T[0],text:T[1],rd:0,wx};
 SHOPMSG.push(m);saveShopMsg();
 if(wx){unreadAdd('l_wxshop_unread');badges();inNotice({app:'微信',ic:'💬',name:'商城到货通知',av:SHOP_ICON,text:T[1],go:()=>openWxShopMsgs()})}
 else inNotice({app:'商城',ic:'🛍',name:T[0],av:SHOP_ICON,text:T[1],go:()=>openOrderDetail(o.id)});
-try{if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')syShowNotif(wx?'商城到货通知':'商城 · '+T[0],{body:T[1]})}catch(e){}
+try{if((document.hidden||window.__syIsApp||window.SiyuNative)&&(window.syCanNotify?syCanNotify():true))syShowNotif(wx?'商城到货通知':'商城 · '+T[0],{body:T[1]})}catch(e){}
 try{if(wx&&activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite()}catch(e){}
 try{navBadges()}catch(e){}
 }
@@ -14997,7 +15004,7 @@ const m={id:uid(),ts:Date.now(),oid:o.id,type:'rf',title:T[0],text:T[1],rd:0,wx}
 SHOPMSG.push(m);saveShopMsg();
 if(wx){unreadAdd('l_wxshop_unread');badges();inNotice({app:'微信',ic:'💬',name:'商城到货通知',av:SHOP_ICON,text:T[1],go:()=>openWxShopMsgs()});try{if(activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite()}catch(e){}}
 else inNotice({app:'商城',ic:'🛍',name:T[0],av:SHOP_ICON,text:T[1],go:()=>openRefundDetail(o.id)});
-try{if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')syShowNotif('商城 · '+T[0],{body:T[1]})}catch(e){}
+try{if((document.hidden||window.__syIsApp||window.SiyuNative)&&(window.syCanNotify?syCanNotify():true))syShowNotif('商城 · '+T[0],{body:T[1]})}catch(e){}
 try{navBadges()}catch(e){}
 }
 /* 退款到账：零钱支付 → 回零钱；亲属卡支付 → 回亲属卡额度 */
@@ -17426,7 +17433,7 @@ if(wbNotifView===type&&activeScreen==='weiboScreen'&&wbTab==='dm'&&!document.hid
 saveWbNotifs();badges();
 if(!(wbNotifView===type&&activeScreen==='weiboScreen'&&wbTab==='dm')){const ac=wbNotifActor(actor);inNotice({app:'微博',ic:'🔴',name:ac.name,av:ac.av,text:({at:'@了你',cm:'评论了你',lk:'赞了你的微博',rp:'转发了你的微博',fo:'关注了你'}[type]||'有新通知')+(text?'：'+text:''),go:()=>{wbTab='dm';wbDmContact=null;wbNotifView=null;setScreen('weiboScreen');renderWeibo()}})}
 if(activeScreen==='weiboScreen')renderWeibo();
-if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted'){
+if((document.hidden||window.__syIsApp||window.SiyuNative)&&(window.syCanNotify?syCanNotify():true)){
 const who=wbNotifActor(actor).name;
 const tx={at:'@了你',cm:'评论了你',lk:'赞了你的微博',rp:'转发了你的微博',fo:'关注了你'}[type]||'有新通知';
 try{syShowNotif(who+' '+tx,{body:text||'',icon:DEF_AV})}catch(e){}
@@ -19429,7 +19436,7 @@ badges();
 toast(cName(_ic)+' 邀请你一起听歌');
 muSend({m:0,ev:'invite',song},_ic.id);
 try{if(activeScreen==='musicScreen'&&!document.hidden)showMusicInvite()}catch(e){}
-if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted'){
+if((document.hidden||window.__syIsApp||window.SiyuNative)&&(window.syCanNotify?syCanNotify():true)){
 syShowNotif(cName(_ic),{body:'邀请你一起听'+(song&&song.n?'《'+song.n+'》':''),icon:DEF_AV});
 }
 },60000);
@@ -20074,7 +20081,7 @@ if(IG.notifs.length>200)IG.notifs.length=200;
 saveIg();badges();
 {const ac=igNotifActor(actor);inNotice({app:'Instagram',ic:'📷',name:ac.name,av:ac.av,text:({sl:'赞了你的限时动态',pl:'赞了你的贴文',sc:'评论了你的限时动态',pc:'评论了你的贴文',rc:'回复了你的留言',cl:'赞了你的留言'}[type]||'有新通知')+(text?'：'+text:''),go:()=>setScreen('igScreen')})}
 if(activeScreen==='igScreen')renderIg();
-if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted'){
+if((document.hidden||window.__syIsApp||window.SiyuNative)&&(window.syCanNotify?syCanNotify():true)){
 const who=igNotifActor(actor).name;
 const tx={sl:'赞了你的限时动态',pl:'赞了你的贴文',sc:'评论了你的限时动态',pc:'评论了你的贴文',rc:'回复了你的留言',cl:'赞了你的留言'}[type]||'有新通知';
 try{syShowNotif(who+' '+tx,{body:text||'',icon:DEF_AV})}catch(e){}
@@ -21371,14 +21378,14 @@ IG.notes=IG.notes.filter(n=>n.w!==_w);
 IG.notes.push({id:uid(),w:_w,text,color:pick(IG_NOTE_COLORS),loc:'',ts:Date.now()});
 saveIg();
 if(activeScreen==='igScreen')renderIg();
-if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')syShowNotif(igName(_w)+' 发布了便利贴',{body:text,icon:DEF_AV});
+if((document.hidden||window.__syIsApp||window.SiyuNative)&&(window.syCanNotify?syCanNotify():true))syShowNotif(igName(_w)+' 发布了便利贴',{body:text,icon:DEF_AV});
 }
 function igLPostStory(w){
 const _w=w||petPostW();
 if(igActive(_w).length>=5)return;
 const n=randInt(cfg('igStNMin',charKeyOf(_w)),cfg('igStNMax',charKeyOf(_w)));
 igPostStory(_w,joinCards(n),'',pick(IG_BGS.slice(1)),null,true);
-if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')syShowNotif(igName(_w)+' 发布了限时动态',{body:'点开看看吧',icon:DEF_AV});
+if((document.hidden||window.__syIsApp||window.SiyuNative)&&(window.syCanNotify?syCanNotify():true))syShowNotif(igName(_w)+' 发布了限时动态',{body:'点开看看吧',icon:DEF_AV});
 }
 /* 梦角回复我的便利贴 */
 function igLNoteReply(n){
@@ -26940,7 +26947,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-75*/
+/*SY_MAIN_END_20261226-76*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27016,7 +27023,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-75',SY_SW_VER=234;
+var SY_VERSION='20261226-76',SY_SW_VER=235;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -30855,7 +30862,7 @@ try{if(typeof inNotice==='function')inNotice({app:'一起看',ic:'🎬',name:cnN
 av:cAvatar(charById(cid)),
 text:'邀请你一起看《'+(item.title||defTitle(item))+'》',
 go:()=>{setScreen('cinemaScreen');showView('home');ensureHomeBanner()}})}catch(e){}
-try{if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted')
+try{if((document.hidden||window.__syIsApp||window.SiyuNative)&&(window.syCanNotify?syCanNotify():true))
 syShowNotif(cnName(cid),{body:'邀请你一起看《'+(item.title||'')+'》'})}catch(e){}
 return true;
 }
@@ -31863,11 +31870,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  function nativeBool(m){var b=bridge();try{if(b&&typeof b[m]==='function')return !!b[m]();}catch(e){}return null;}
  function syncPrefs(){
-  /* 桥晚到时把已保存的开关状态同步给原生 */
+  /* 20261226-76 无尽夏每次更新后切屏弹窗掉：更新/重载/切回前台都把
+     悬浮窗+后台保活开关重新同步给原生，并让原生重注册渠道/保活服务。
+     本机显式开关优先；本机没存过就以原生为准写回本机，状态跨更新不丢。 */
   var b=bridge();if(!b)return;
-  try{var f=localStorage.getItem('sy_float_bubble');
-   if(f!==null&&typeof b.setFloatingEnabled==='function'&&nativeBool('floatingEnabled')!==(f==='1'))b.setFloatingEnabled(f==='1');}catch(e){}
+  try{var f=localStorage.getItem('sy_float_bubble'),nf=nativeBool('floatingEnabled');
+   if(f===null&&nf!==null){f=nf?'1':'0';localStorage.setItem('sy_float_bubble',f)}
+   if(f!==null&&typeof b.setFloatingEnabled==='function'&&nf!==(f==='1'))b.setFloatingEnabled(f==='1');}catch(e){}
+  try{var k=localStorage.getItem('sy_keep_alive'),nk=nativeBool('keepAliveEnabled');
+   if(k===null&&nk!==null){k=nk?'1':'0';localStorage.setItem('sy_keep_alive',k)}
+   if(k!==null&&typeof b.setKeepAliveEnabled==='function'&&nk!==(k==='1'))b.setKeepAliveEnabled(k==='1');}catch(e){}
+  try{if(typeof b.syncNotificationState==='function')b.syncNotificationState(localStorage.getItem('sy_float_bubble')==='1',localStorage.getItem('sy_keep_alive')!=='0');
+   else if(typeof b.ensureNotificationRuntime==='function')b.ensureNotificationRuntime();}catch(e){}
+  try{localStorage.setItem('sy_notif_runtime_version',String(window.SY_VERSION||''))}catch(e){}
  }
+ window.__sySyncNotifPrefs=syncPrefs;
  function init(){
   var sw=document.getElementById('floatSwitch');if(!sw)return;
   if(!sw.__syBound){sw.__syBound=true;
@@ -31905,7 +31922,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
  /* 桥注入晚 / 设置页后打开时再同步几次开关状态 */
  var tries=0;var iv=setInterval(function(){init();if(++tries>10)clearInterval(iv);},1500);
- document.addEventListener('visibilitychange',function(){if(!document.hidden)init();});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden){init();syncPrefs()}});
+ window.addEventListener('pageshow',function(){init();syncPrefs()});
+ window.addEventListener('focus',function(){syncPrefs()});
+ window.addEventListener('online',function(){syncPrefs()});
+ try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('controllerchange',function(){setTimeout(syncPrefs,300);setTimeout(syncPrefs,2000)})}catch(e){}
+ setTimeout(syncPrefs,800);setTimeout(syncPrefs,3000);
 })();
 </script>
 <script>
@@ -32512,6 +32534,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .chat-quote,.cx-quote,.im-quote,.moru-quote,.moru-quote-b,.th-quote,.quote-block{max-width:100%!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;background:rgba(0,0,0,.06)!important;color:#555!important;font-size:12px!important;line-height:1.5!important;padding:4px 10px!important;border-radius:10px!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;text-indent:0!important;letter-spacing:normal!important;opacity:1!important;visibility:visible!important}
 .chat-quote *,.cx-quote *,.im-quote *,.moru-quote *,.moru-quote-b *,.th-quote *{color:inherit!important;background:transparent!important;font-size:inherit!important;line-height:inherit!important;opacity:1!important;visibility:visible!important}
 .chat-quote:before,.chat-quote:after,.cx-quote:before,.cx-quote:after,.im-quote:before,.im-quote:after,.moru-quote:before,.moru-quote:after,.moru-quote-b:before,.moru-quote-b:after{content:none!important;display:none!important}
+</style>
+<style id="syBubbleHorizonGuard">
+/* 20261226 断尾短气泡一字一行竖排：自定义 CSS 的 width/min-width/writing-mode/word-break
+   把短气泡压成一字宽。守卫只管排版方向与宽度，颜色/圆角/字体仍跟自定义 CSS；
+   语音条(.voice-b)宽度按时长，不动。 */
+.bubble:not(.voice-b),.chat-bubble:not(.voice-b),.cx-bubble:not(.voice-b),.ig-b:not(.voice-b),.im-b:not(.voice-b),.moru-b:not(.voice-b),.msg-bubble,.cnm-bubble,.dm-bub:not(.voice-b),.grp-bub:not(.voice-b),.dm-row .t,.wb-dm-thread .t{
+ width:fit-content!important;min-width:2.8em!important;max-width:min(76vw,calc(100vw - 96px))!important;
+ writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+ word-break:normal!important;overflow-wrap:anywhere!important;line-break:auto!important;white-space:pre-wrap!important;
+ flex:0 1 auto!important}
+.bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
+ writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
 </body>
 </html>
