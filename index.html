@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-116">
+<meta name="sy-version" content="20261226-117">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27048,7 +27048,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-116',SY_SW_VER=275;
+var SY_VERSION='20261226-117',SY_SW_VER=276;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -44629,6 +44629,111 @@ window.__na116a={lines:lines,merge:merge,store:function(){return store}};
 })();
 </script>
 <!--NA116A-END-->
-<!--SY_MAIN_END_20261226-116-->
+<!--NA117-START-->
+<style id="naFix117QuoteCss">
+/* naFix117 Reply引用:先放寬到能一行放下,略超一行省略,太長才兩行(左對齊均衡,最多兩行省略) */
+html body .chat-message:has(.chat-quote){max-width:96%!important}
+html body .chat-message:has(.chat-quote) .chat-col{max-width:min(84vw,370px)!important}
+html body .chat-message:has(.chat-quote) .chat-bubble{max-width:min(74vw,340px)!important}
+html body .cx-row:has(.cx-quote) .cx-col{max-width:min(84vw,370px)!important}
+html body .cx-row:has(.cx-quote) .cx-bubble{max-width:min(74vw,340px)!important}
+html body .ig-row:has(.ig-qb) .ig-wrap{max-width:min(84vw,370px)!important}
+html body .ig-row:has(.ig-qb) .ig-b{max-width:min(74vw,340px)!important}
+html body .moru-row:has(.moru-quote-b) .moru-col{max-width:min(84vw,370px)!important}
+html body .moru-row:has(.moru-quote-b) .moru-b:not(.moru-quote-b){max-width:min(74vw,340px)!important}
+html body #naDM .na-dm-col:has(.na103-quote,.na108-quote){max-width:min(80vw,460px)!important}
+html body #naDM .na-dm-col:has(.na103-quote,.na108-quote) .na-dm-bub{max-width:min(68vw,420px)!important}
+html body .chat-quote.chat-quote,html body .cx-quote.cx-quote,html body .im-quote.im-quote,html body .moru-quote.moru-quote,html body .ig-qb.ig-qb,html body .th-quote.th-quote,html body .quote-block.quote-block,html body #naDM .na103-quote.na103-quote,html body #naDM .na108-quote.na108-quote{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:left!important;word-break:normal!important;overflow-wrap:normal!important;box-sizing:border-box!important}
+html body .chat-quote.chat-quote,html body .cx-quote.cx-quote,html body .ig-qb.ig-qb,html body .th-quote.th-quote,html body .im-quote.q-stk.q-stk,html body .moru-quote-b.moru-quote-b{width:fit-content!important;max-width:min(84vw,370px)!important}
+html body #naDM .na103-quote.na103-quote,html body #naDM .na108-quote.na108-quote{width:fit-content!important;max-width:min(78vw,440px)!important}
+html body .im-quote.im-quote:not(.q-stk),html body .moru-quote.moru-quote,html body .quote-block.quote-block{max-width:100%!important}
+html body .chat-quote.na117-two,html body .cx-quote.na117-two,html body .im-quote.na117-two,html body .moru-quote.na117-two,html body .ig-qb.na117-two,html body .th-quote.na117-two,html body .quote-block.na117-two,html body #naDM .na103-quote.na117-two,html body #naDM .na108-quote.na117-two{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2!important;white-space:normal!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:anywhere!important;word-break:break-word!important;text-align:left!important;text-wrap:balance}
+</style>
+<script>
+(function(){
+'use strict';
+var SEL='.chat-quote,.cx-quote,.im-quote,.moru-quote,.ig-qb,.th-quote,.quote-block,.na103-quote,.na108-quote';
+var timer=0;
+function scan(){
+ try{
+  var els=document.querySelectorAll(SEL);
+  for(var i=0;i<els.length;i++){
+   var el=els[i];
+   if(!el.clientWidth)continue;
+   var key=(el.textContent||'').length+':'+el.clientWidth;
+   if(el.__na117===key)continue;
+   el.classList.remove('na117-two');
+   /* 略超一行省略;超出太多(>56px)才准兩行 */
+   if(el.scrollWidth>el.clientWidth+56)el.classList.add('na117-two');
+   el.__na117=(el.textContent||'').length+':'+el.clientWidth;
+  }
+ }catch(e){}
+}
+function queue(){clearTimeout(timer);timer=setTimeout(scan,120)}
+try{
+ var mo=new MutationObserver(queue);
+ mo.observe(document.body,{childList:true,subtree:true});
+}catch(e){}
+window.addEventListener('resize',function(){
+ try{document.querySelectorAll(SEL).forEach(function(el){el.__na117=null})}catch(e){}
+ queue();
+});
+queue();setTimeout(scan,800);setTimeout(scan,2500);
+window.__na117={scan:scan};
+})();
+</script>
+<style id="naFix117InputCss">
+/* naFix117b 每APP輸入欄低細精緻:只壓高度/間距/圖標線條,各APP底色圓角風格不動;輸入字號不降避免iOS放大 */
+html body .l79-btn{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;min-height:34px!important;max-height:34px!important}
+html body .l79-btn svg{width:28px!important;height:28px!important;min-width:28px!important;stroke-width:1.5!important}
+html body .l79-cam svg{width:19px!important;height:19px!important;min-width:19px!important}
+html body .l79-send{height:34px!important;min-height:34px!important}
+html body .l79-send.l79-arrow{flex:0 0 34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;font-size:16px!important}
+html body .l79-send.l79-text{min-width:52px!important;padding:0 14px!important}
+/* 微信 */
+html body #chatScreen .chat-compose{padding:5px 9px calc(5px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body #chatScreen .chat-compose input{height:34px!important;padding:0 10px!important;line-height:34px!important}
+html body #chatScreen .chat-compose button.wx-hold-btn{height:34px!important}
+html body #chatScreen .chat-compose #messageSend{height:33px!important;padding:0 13px!important}
+/* iMessage */
+html body .im-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body .im-compose input{height:34px!important;padding:0 13px!important;line-height:34px!important;box-sizing:border-box!important}
+/* moru 玻璃膠囊保留 */
+html body .moru-compose{padding:5px 9px calc(6px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body .moru-input-pill{min-height:36px!important;padding:2px 4px 2px 12px!important}
+html body .moru-input-pill textarea,html body .moru-input-pill input{padding:5px 0!important;line-height:1.35!important;min-height:24px!important}
+html body .moru-input-pill .l79-btn{width:30px!important;height:30px!important;min-width:30px!important;max-width:30px!important;min-height:30px!important;max-height:30px!important}
+html body .moru-input-pill .l79-btn svg{width:25px!important;height:25px!important;min-width:25px!important}
+/* 传讯 */
+html body .cx-inputbar{padding:6px 12px calc(6px + env(safe-area-inset-bottom))!important;gap:7px!important}
+html body .cx-input{height:35px!important;min-height:35px!important;padding:7px 14px!important;line-height:20px!important;box-sizing:border-box!important}
+/* Instagram */
+html body #igChatScreen .chat-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body #igChatScreen .chat-compose input{height:34px!important;padding:0 12px!important;line-height:34px!important}
+html body #igChatScreen .chat-compose .ig-cam{width:36px!important;height:36px!important}
+html body #igChatScreen .chat-compose button.ig-icbtn svg{width:24px!important;height:24px!important}
+html body #igChatScreen .chat-compose button.ig-send{width:32px!important;height:32px!important}
+/* Threads */
+html body .th-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body .th-input{height:34px!important;padding:0 12px!important;line-height:34px!important}
+/* 微博私信 */
+html body .dm-bar{padding:6px 12px calc(6px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body .dm-bar input{height:34px!important;padding:0 12px!important;line-height:34px!important;box-sizing:border-box!important}
+/* 群聊 */
+html body .grp-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body .grp-compose textarea{min-height:34px!important;padding:7px 13px!important;line-height:20px!important;box-sizing:border-box!important}
+/* 一起看 */
+html body .cnm-compose{padding:6px 12px calc(6px + env(safe-area-inset-bottom))!important;gap:7px!important}
+html body .cnm-compose input{height:34px!important;padding:0 14px!important;line-height:34px!important;box-sizing:border-box!important}
+html body .cnm-send{height:34px!important;padding:0 15px!important}
+/* 抖音/小红书私信:各自白條/灰膠囊保留 */
+html body #naDM[data-app="dy"] .na103-bar{padding:4px 6px!important;margin:5px 10px calc(6px + env(safe-area-inset-bottom,0px))!important}
+html body #naDM[data-app="xhs"] .na108-bar{padding:4px 6px!important;margin:5px 10px calc(6px + env(safe-area-inset-bottom,0px))!important}
+html body #naDM #naDMInp{padding:6px 5px!important;line-height:1.35!important}
+/* 引用條(輸入欄上方)一併收細 */
+html body .quote-bar,html body .im-quote-bar,html body .moru-quote-bar{padding-top:5px!important;padding-bottom:5px!important;font-size:11.5px!important}
+</style>
+<!--NA117-END-->
+<!--SY_MAIN_END_20261226-117-->
 </body>
 </html>
