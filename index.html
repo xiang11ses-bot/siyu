@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-81">
+<meta name="sy-version" content="20261226-82">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26964,7 +26964,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-81*/
+/*SY_MAIN_END_20261226-82*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27040,7 +27040,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-81',SY_SW_VER=240;
+var SY_VERSION='20261226-82',SY_SW_VER=241;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -27167,11 +27167,12 @@ function showApkBar(j,manual){
   var url=(j&&(j.browserUrl||j.apkUrl))||'https://xiang11ses-bot.github.io/siyu/app/siyu.apk';
   var bar=document.createElement('div');bar.id='syApkUpdateBar';
   bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2147483647;background:rgba(255,255,255,.98);border:1px solid rgba(0,0,0,.08);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.22);padding:14px 16px;font-family:sans-serif;color:#222';
-  bar.innerHTML='<div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600">安卓版有新版本 '+(j.versionName||'')+'</div><div style="font-size:12px;color:#888;margin-top:2px">你现在是安卓版 '+(appInfo().name||'旧版')+'。点右边复制链接，粘贴到浏览器打开下载，覆盖安装资料都在，不要卸载。</div></div><button id="syApkCopyBtn" style="background:#222;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:14px;white-space:nowrap">复制下载链接</button><button id="syApkBarClose" aria-label="关闭" style="background:none;border:0;color:#999;font-size:18px;padding:4px">×</button></div><div id="syApkUrlTxt" style="font-size:11px;color:#999;margin-top:8px;word-break:break-all;-webkit-user-select:text;user-select:text">'+url+'</div>';
+  bar.innerHTML='<div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600">安卓版有新版本 '+(j.versionName||'')+'</div><div style="font-size:12px;color:#888;margin-top:2px">你现在是安卓版 '+(appInfo().name||'旧版')+'。点右边直接在私屿里下载更新，覆盖安装资料都在，不要卸载。</div></div><button id="syApkCopyBtn" style="background:#222;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:14px;white-space:nowrap">立即更新</button><button id="syApkBarClose" aria-label="关闭" style="background:none;border:0;color:#999;font-size:18px;padding:4px">×</button></div><div id="syApkUrlTxt" style="font-size:11px;color:#999;margin-top:8px;word-break:break-all;-webkit-user-select:text;user-select:text">'+url+'</div>';
   document.body.appendChild(bar);
   var snooze=function(){try{var td=new Date();localStorage.setItem('sy_apk_update_snooze_v2',JSON.stringify({day:td.getFullYear()+'-'+(td.getMonth()+1)+'-'+td.getDate(),code:(+j.versionCode||0)}))}catch(e){}};document.getElementById('syApkBarClose').onclick=function(){snooze();bar.remove()};
   document.getElementById('syApkCopyBtn').onclick=function(){
    var btn=this,sub=document.getElementById('syApkUrlTxt');
+   if(window.SiyuNative&&SiyuNative.startUpdate){btn.textContent='正在下载更新…';sub.textContent='在私屿里下载，下载完按提示覆盖安装，资料都在';try{SiyuNative.startUpdate()}catch(e){}return}
    var done=function(ok){btn.textContent=ok?'链接已复制':'长按下面链接复制';if(sub)sub.textContent=url+'（粘贴到浏览器打开下载，覆盖安装）'};
    try{var ta=document.createElement('textarea');ta.value=url;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();if(ok){done(true);return}}catch(e){}
    try{navigator.clipboard.writeText(url).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
