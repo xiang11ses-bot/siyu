@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-83">
+<meta name="sy-version" content="20261226-84">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -6905,6 +6905,7 @@ let edgeSwipe=null;
 
 function triggerSwipeBack(){
 if(window.__cgLock)return;
+try{var __nr=document.getElementById('naRoot');if(__nr&&__nr.style.display!=='none'&&window.NA&&NA.back){NA.back();return}}catch(e){}
 if(PL&&PL.stack&&PL.stack.length){plBack();return}
 if(activeScreen==='homeScreen')return;
 if(activeScreen==='moruChatScreen'){setScreen('moruContactsScreen');return}
@@ -9748,7 +9749,7 @@ setTyping(false,rc);
 }
 }
 function chatImgView(src){if(Date.now()-menuOpenAt<700)return;const v=document.createElement('div');v.className='img-view';const im=document.createElement('img');im.src=src;v.append(im);v.onclick=()=>v.remove();document.body.append(v)}
-function syncCompose(){const has=!!$('messageInput').value.trim();$('plusBtn').classList.toggle('hidden',has);$('messageSend').classList.toggle('hidden',!has)}
+function syncCompose(){const has=!!$('messageInput').value.trim();$('plusBtn').classList.remove('hidden');$('messageSend').classList.toggle('hidden',!has)}
 try{$('messageSend').onclick=()=>{sendMessage();syncCompose()};
 }catch(__e){__rep(__e,1414)}
 try{$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'){sendMessage();syncCompose()}});
@@ -25220,7 +25221,7 @@ function ensureGroupScreen(){
 }
 
 let grpComposeApp='';
-function gSyncWxCompose(){const inp=$('groupInput'),plus=$('grpWxPlus'),send=$('grpSendBtn');if(!inp||!plus||!send)return;const has=!!inp.value.trim();plus.classList.toggle('hidden',has);send.classList.toggle('hidden',!has)}
+function gSyncWxCompose(){const inp=$('groupInput'),plus=$('grpWxPlus'),send=$('grpSendBtn');if(!inp||!plus||!send)return;const has=!!inp.value.trim();plus.classList.remove('hidden');send.classList.toggle('hidden',!has)}
 function gEmojiPicker(){
  showModal(c=>{
   c.append(mel('h3','','表情'));
@@ -26964,7 +26965,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-83*/
+/*SY_MAIN_END_20261226-84*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27040,7 +27041,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-83',SY_SW_VER=242;
+var SY_VERSION='20261226-84',SY_SW_VER=243;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -32576,6 +32577,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .moru-round-btn{background:transparent!important;border:0!important;box-shadow:none!important}
 .cx-plus{box-shadow:none!important}
 .im-compose button.im-emoji,.im-compose button.poke-btn{box-shadow:none!important}
+
+/* 20261226-84 微信输入栏真尺寸+发送不挤图标+聚焦无黄框 */
+#chatScreen .chat-compose,#groupChatScreen .chat-compose{align-items:center;gap:6px}
+#chatScreen .wx-voice-btn,#groupChatScreen .wx-voice-btn{width:30px;height:30px;flex:none}
+#chatScreen .wx-voice-btn svg,#groupChatScreen .wx-voice-btn svg{width:19px;height:19px}
+#chatScreen .chat-compose button.emo,#chatScreen .chat-compose button.plus,#groupChatScreen .chat-compose button.emo,#groupChatScreen .chat-compose button.plus{width:32px;height:32px;min-width:32px;flex:none;padding:0;box-sizing:border-box}
+#chatScreen .chat-compose button.emo svg,#chatScreen .chat-compose button.plus svg,#groupChatScreen .chat-compose button.emo svg,#groupChatScreen .chat-compose button.plus svg{width:30px;height:30px}
+#chatScreen .chat-compose textarea.chat-enter-input,#groupChatScreen .chat-compose textarea.chat-enter-input{outline:none!important;border:0!important;box-shadow:none!important;min-width:0}
+#chatScreen .chat-compose textarea.chat-enter-input:focus,#groupChatScreen .chat-compose textarea.chat-enter-input:focus{outline:none!important;border:0!important;box-shadow:none!important}
+#chatScreen .chat-compose #messageSend,#groupChatScreen .chat-compose #grpSendBtn{flex:none;height:34px;border-radius:7px;padding:0 13px;background:#07c160;color:#fff;border:0;font-size:15px}
 </style>
 <script id="naHostAdapter">
 (function(){
@@ -32653,6 +32664,19 @@ function naRegister(){
       var g=el.querySelector('.glyph');if(g&&window.na_appIcon&&!g.dataset.naPainted){g.innerHTML=na_appIcon(a[2]==='store'?'storeapp':a[2]);g.dataset.naPainted='1'}
     })};
   naPaintIcons();setInterval(naPaintIcons,1500);
+  /* 已获取但桌面没图标的自动补上（新页或空位），长按编辑也能加回 */
+  window.NA_HOST.ensureDesktop=function(){try{
+    if(typeof freeLoad!=='function')return;var fl=freeLoad(),un=naUninstalled(),seen={},changed=false;
+    fl.pages.forEach(function(pg){pg.forEach(function(it){seen[it.k]=1})});
+    NA_APPS.forEach(function(a){if(un.indexOf(a[0])<0&&!seen['app:'+a[0]]&&typeof freeInsert==='function'){freeInsert(1,{k:'app:'+a[0],x:0,y:99,w:1,h:1});changed=true}});
+    if(changed){if(typeof freePersist==='function')freePersist();if(typeof renderPager==='function')renderPager();naPaintIcons()}
+  }catch(e){}};
+  /* 商城載入比註冊早會誤判全部已安裝：註冊後把安裝狀態同步回商城 */
+  try{if(window.na_STORE_APPS){na_STORE_APPS.forEach(function(a){var v=window.NA_HOST.installed(a.id);if(v!=null)a.na_installed=v});
+    if(typeof na_renderStore==='function')na_renderStore();if(typeof na_save==='function')na_save()}}catch(e){}
+  window.NA_HOST.ensureDesktop();
+  var __eb=document.getElementById('editBar');
+  if(__eb&&!document.getElementById('naEditAddBack')){var __bb=document.createElement('button');__bb.id='naEditAddBack';__bb.textContent='已卸载 · 加回';__bb.onclick=function(){if(window.NA){NA.open('store');if(window.na_capsuleUninstalled)na_capsuleUninstalled()}};__eb.insertBefore(__bb,__eb.lastElementChild)}
   /* 聊天加號菜單：查崗他 */
   ['plusMenu','moruPlus','cxPlusPanel'].forEach(function(id){
     var m=document.getElementById(id);if(!m||m.querySelector('.na-ck-entry'))return;
@@ -34232,7 +34256,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root #v-home{display:none!important}
 
 </style>
-<div class="na-root" id="naRoot" style="display:none"><div class="na_phone" id="na_phone"></div><button class="na-back" onclick="NA.close()" aria-label="返回桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+<div class="na-root" id="naRoot" style="display:none"><div class="na_phone" id="na_phone"></div><button class="na-back" onclick="NA.back()" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script id="naModule">
 
@@ -38905,11 +38929,11 @@ function na_closeStoreDetail(){na_storeDetailIdx=-1;
  document.getElementById('storeDetail').classList.remove('on')}
 function na_renderStoreDetail(i){var a=na_STORE_APPS[i];
  document.getElementById('storeDetail').innerHTML=
- '<div class="mkt-phead"><button class="back" onclick="na_closeStoreDetail()" aria-label="返回">'+na_ico('chevL')+'</button><b></b><span style="width:34px"></span></div>'
+ '<div class="mkt-phead"><button class="back" onclick="na_closeStoreDetail()" aria-label="返回商城">'+na_ico('chevL')+'</button><b>商城</b><span style="width:34px"></span></div>'
  +'<div class="mkt-pbody"><div class="sd-head"><span class="ic">'+na_appIcon(a.id)+'</span>'
   +'<div class="grow"><h3>'+a.na_name+'</h3>'
  +'<div class="sd-tagline">'+(a.na_core?'<span class="core-tag">核心 · 不可卸載</span>':a.na_installed?'<span class="inst-tag">已安裝</span>':'<span class="inst-tag" style="color:#aaa;background:#f4f4f2">未安裝</span>')+'</div>'
- +'<div class="sub">'+a.na_intro+'</div>'
+ +(a.na_installed?'<div class="sub" style="color:#2e8b57;font-weight:600">已添加到桌面 · 去桌面点图标打开</div>':'<div class="sub">获取后图标会加到桌面</div>')+'<div class="sub">'+a.na_intro+'</div>'
  +'<div class="sub" style="margin-top:3px">'+(a.na_price?(a.paid?'已購買 · 重新裝回不用再付':'<span class="wx-badge">'+na_wxLogo()+'微信支付 ¥'+a.na_price+'</span> · 模擬支付，零錢用站內金幣換算'):'免費')+'</div></div>'+na_storeBtn(a,i)+'</div>'
  +'<div class="sd-shots">'+a.na_shots.map(function(sh,j){
    return '<div class="sd-shot">'+na_storeShotArt(a,j)+'<span class="lab">'+sh+'</span></div>'}).join('')+'</div>'
@@ -39109,6 +39133,32 @@ function na_boot(){var fresh=na_load();na_walletSync();
  na_checkMode();na_resetChat();na_renderCkPool();na_renderEmo();na_renderMarket();na_renderCook();na_mixInit();na_renderAlbum();na_renderFood();na_renderStore();na_mountWxPickers();na_renderAnchors();na_updDist();na_renderWxPack();
  na_syncChar(fresh);}
 NA.close=function(){var r=document.querySelector('.na-root');if(r)r.style.display='none';na_save();if(NA_HOST.onClose)NA_HOST.onClose()};
+/* 返回棧：詳情/子頁先退回上一層，從哪進回哪，不亂跳桌面 */
+var na_viewStack=[],na_curView=null,na_entryView=null;
+var na__origShow=na_show;
+na_show=function(v){if(na_curView&&na_curView!==v&&na_viewStack[na_viewStack.length-1]!==na_curView)na_viewStack.push(na_curView);na_curView=v;na__origShow(v)};
+var na__origOpen=NA.open;
+NA.open=function(view,cid){na_entryView=view;na_viewStack=[];na_curView=null;na__origOpen(view,cid)};
+NA.back=function(){
+  var overlays=[['storeDetail',function(){na_closeStoreDetail()}],['xhsDetail',null],['mktCheckout',null],['mktCart',null],['mktDetail',null],['fdTrackPage',null],['fdCkPage',null],['fdShopPage',null],['albViewer',null],['dyDreamPanel',null],['xhsDreamPanel',null]];
+  for(var i=0;i<overlays.length;i++){var el=document.getElementById(overlays[i][0]);
+    if(el&&el.classList.contains('on')){if(overlays[i][1])overlays[i][1]();else el.classList.remove('on');return}}
+  var prof=document.querySelector('.na-root .prof-page.on');
+  if(prof){prof.classList.remove('on');return}
+  var sheet=document.querySelector('.na-root .sheet.on,.na-root .dy-sheet.on');
+  if(sheet){sheet.classList.remove('on');return}
+  if(na_viewStack.length){var prev=na_viewStack.pop();na_curView=prev;na__origShow(prev);return}
+  NA.close();
+};
+/* 左邊緣右滑返回同路徑 */
+(function(){var sx=null,sy=null;
+ document.addEventListener('touchstart',function(e){var r=document.getElementById('naRoot');
+  if(!r||r.style.display==='none'||e.touches.length!==1){sx=null;return}
+  var t=e.touches[0];if(t.clientX>28){sx=null;return}sx=t.clientX;sy=t.clientY},{passive:true});
+ document.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0];
+  var dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);sx=null;
+  if(dx>70&&dy<60&&window.NA)NA.back()},{passive:true});
+})();
 /* ckSay 正式版：空池不發，不顯示佔位 */
 na_ckSay=function(cat,me){var t=na_ckPick(cat);if(t)na_addChat('<div class="bub'+(me?' me':'')+'">'+na_esc(t)+'</div>')};
 na_resetChat=function(){document.getElementById('chatBox').innerHTML=''};
@@ -39237,5 +39287,6 @@ na_boot();
 
 </script>
 <!--NA-END-->
+<!--SY_MAIN_END_20261226-84-->
 </body>
 </html>
