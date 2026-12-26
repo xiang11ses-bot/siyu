@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-113">
+<meta name="sy-version" content="20261226-114">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27048,7 +27048,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-113',SY_SW_VER=272;
+var SY_VERSION='20261226-114',SY_SW_VER=273;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -44021,6 +44021,200 @@ window.__na113Loc={apply:apply,get setCity(){return setCity}};
 })();
 </script>
 <!--NA113LOC-END-->
-<!--SY_MAIN_END_20261226-113-->
+<script id="naFix114">
+(function(){
+/* 情緒頭像置中：提示列占滿整行，頭像不再被擠到左邊 */
+try{var st=document.createElement('style');st.id='naFix114Css';
+st.textContent='.na-root .faces{flex-wrap:wrap;justify-content:center}'
++'.na-root .faces>div{flex:0 0 100%;text-align:center}';
+document.head.appendChild(st)}catch(e){}
+
+/* 天氣跟他位置：設定城市（永康）就把他放到該城市，天氣不再抓北京舊位置 */
+function cs114(){try{return na_cstate()}catch(e){return null}}
+function snapHim(center,label){
+ try{
+  if(typeof na_himJourney!=='undefined'&&na_himJourney){clearInterval(na_himJourney);na_himJourney=null}
+  na_himCur=(typeof na_randomNear==='function')?na_randomNear(center,2):center.slice();
+  na_himPlace=label;na_himComing=false;
+  na_himNearMe=(typeof na_distKm==='function'&&typeof na_mePos!=='undefined')?na_distKm(na_mePos,na_himCur)<1.2:false;
+  na_himState=na_himNearMe?'就在你附近停留':'停留中';
+  if(typeof na_himPin!=='undefined'&&na_himPin)na_himPin.setLatLng(na_himCur);
+  if(typeof na_updDist==='function')na_updDist();
+ }catch(e){}
+}
+function syncHis114(){
+ try{
+  if(window.__na113Loc&&window.__na113Loc.apply)window.__na113Loc.apply();
+  var c=cs114(),set=(c&&c.himCity)?c.himCity:null;
+  if(set&&set.lat!=null){
+   var far=(typeof na_distKm==='function')?na_distKm([set.lat,set.lon],na_himCur)>60:false;
+   var nearMe=(typeof na_distKm==='function')?na_distKm(na_mePos,na_himCur)<1.2:false;
+   if(far&&!nearMe)snapHim([set.lat,set.lon],set.na_name+' · 家附近');
+   na_hisCity={na_name:(na_himPlace||set.na_name).split(' · ')[0],lat:na_himCur[0],lon:na_himCur[1]};
+  }
+ }catch(e){}
+}
+if(typeof na_loadWx==='function'){
+ var prevWx114=na_loadWx;
+ na_loadWx=function(){syncHis114();return prevWx114.apply(this,arguments)};
+}
+if(typeof na_setHisCityObj==='function'){
+ var prevSet114=na_setHisCityObj;
+ na_setHisCityObj=function(c){
+  var s=cs114();if(s)s.himCity=c||null; /* 先存檔，天氣載入才知道設定城市 */
+  var r=prevSet114.apply(this,arguments);
+  if(c&&c.lat!=null){snapHim([c.lat,c.lon],c.na_name+' · 家附近');
+   if(typeof na_loadWx==='function')na_loadWx();}
+  return r;
+ };
+}
+setTimeout(syncHis114,1200);
+
+/* 相簿截圖只截真聊天：讀各聊天 APP 真記錄；沒有就明說，不編造 */
+var FAKE114=[
+ [['me','今天有点想你'],['him','……截下来了。这句，我收著。']],
+ [['me','晚安，明天见'],['him','嗯。截好了，晚安。']],
+ [['him','雪停了'],['me','那一起走走'],['him','好。这段，我留着。']],
+ [['him','今天的雪，拍给你看。'],['me','好好看'],['him','……只发给你。别给别人看。']]
+];
+function purgeFake114(){
+ try{
+  if(typeof na_ALB_CHARS==='undefined')return;
+  var changed=false;
+  na_ALB_CHARS.forEach(function(ch){
+   if(!ch||!ch.na_items)return;
+   var before=ch.na_items.length;
+   ch.na_items=ch.na_items.filter(function(it){
+    if(!it||!it.na_lines)return true;
+    var key=JSON.stringify(it.na_lines);
+    return !FAKE114.some(function(f){return JSON.stringify(f)===key});
+   });
+   if(ch.na_items.length!==before)changed=true;
+  });
+  if(changed){if(typeof na_save==='function')na_save();
+   if(typeof na_renderAlbum==='function')na_renderAlbum();}
+ }catch(e){}
+}
+function realLines114(){
+ var cid='';try{cid=na_char().id}catch(e){}
+ var keys=[];
+ ['l_chat_log_','l_imsg_log_','l_moru_','l_cx_'].forEach(function(p){
+  if(cid)keys.push(p+cid);keys.push(p+'pet');});
+ keys.push('l_chat_log','l_imsg_log');
+ var seen={},out=[];
+ keys.forEach(function(k){
+  if(seen[k])return;seen[k]=1;
+  var raw=null;try{raw=(typeof na_lsGet==='function')?na_lsGet(k):localStorage.getItem(k)}catch(e){}
+  if(!raw)return;
+  var arr=null;try{arr=JSON.parse(raw)}catch(e){return}
+  if(!Array.isArray(arr))return;
+  arr.forEach(function(x){
+   if(!x||typeof x!=='object')return;
+   var kind=x.k||x.kind||'t';
+   if(kind!=='t'&&kind!=='text'&&kind!=='')return;
+   var tx=(x.t!=null?x.t:(x.text!=null?x.text:x.content));
+   if(tx==null||!String(tx).trim())return;
+   var mine=(x.m===1||x.m===true||x.from==='me'||x.who==='me');
+   out.push({who:mine?'me':'him',tx:String(tx),ts:+x.ts||0});
+  });
+ });
+ out.sort(function(a,b){return a.ts-b.ts});
+ /* 去掉跨 APP 重複的同一句 */
+ var ded=[],lastKey='';
+ out.forEach(function(l){var k=l.who+'|'+l.tx+'|'+l.ts;
+  if(k!==lastKey){ded.push(l);lastKey=k}});
+ return ded.slice(-6);
+}
+function saveShot114(by,favToo){
+ var lines=realLines114();
+ if(!lines.length){
+  if(typeof na_toast==='function')na_toast('albToast',
+   by==='him'?'还没有真的聊天记录，他没什么可截的':'还没有真的聊天记录，没什么可截的');
+  return null;
+ }
+ var np=(typeof na_albNowParts==='function')?na_albNowParts():
+  {date:new Date().toISOString().slice(0,10),na_time:''};
+ var myLast=null;lines.forEach(function(l){if(l.who==='me')myLast=l});
+ var title=(by==='him'&&myLast)?myLast.tx.slice(0,18):lines[lines.length-1].tx.slice(0,18);
+ var it=na_AI(np.date,np.na_time,'chat','聊天截图',title,
+  {by:by,fav:!!favToo,na_lines:lines.map(function(l){return[l.who,l.tx]})});
+ na_albCur().na_items.unshift(it);
+ if(typeof na_save==='function')na_save(); /* 真存檔，重開還在 */
+ if(typeof na_renderAlbum==='function')na_renderAlbum();
+ if(typeof na_albUpdateCount==='function')na_albUpdateCount();
+ if(typeof na_albFlashGo==='function')na_albFlashGo();
+ return it;
+}
+function downloadCard114(it){
+ try{
+  var cv=document.createElement('canvas');cv.width=750;
+  cv.height=220+it.na_lines.length*110;
+  var g=cv.getContext('2d');if(!g)return false;
+  g.fillStyle='#f5f5f5';g.fillRect(0,0,cv.width,cv.height);
+  g.font='30px sans-serif';
+  it.na_lines.forEach(function(l,i){
+   var y=90+i*110,mine=l[0]==='me';
+   g.fillStyle=mine?'#95ec69':'#ffffff';
+   var w=Math.min(520,60+g.measureText(l[1]).width);
+   var x=mine?cv.width-w-40:40;
+   g.beginPath();g.roundRect(x,y-48,w,76,18);g.fill();
+   g.fillStyle='#222';g.fillText(l[1].slice(0,22),x+24,y);
+  });
+  if(!cv.toBlob)return false;
+  cv.toBlob(function(b){
+   if(!b)return;
+   var a=document.createElement('a');
+   a.href=URL.createObjectURL(b);a.download='聊天截图.png';
+   document.body.appendChild(a);a.click();
+   setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},4000);
+  },'image/png');
+  return true;
+ }catch(e){return false}
+}
+window.na_albHisShot=function(){
+ purgeFake114();
+ var it=saveShot114('him',false);if(!it)return;
+ var card='';try{card=(typeof na_card==='function')?na_card():''}catch(e){}
+ var notify=document.getElementById('albNotify');
+ if(notify&&card&&typeof na_cookBubble==='function'){
+  notify.innerHTML=na_cookBubble(card);
+  notify.classList.remove('on');void notify.offsetWidth;notify.classList.add('on');
+ }
+ if(typeof na_toast==='function')
+  na_toast('albToast',na_albCur().n+' 截图了 · 已存进相簿（他截的）');
+ if(typeof na_albSavedNote==='function'){
+  var lb=na_albDateLabel(it.date);
+  na_albSavedNote('他截的这张在图库最上面，'+lb.main+'那一组，标了“他截的”。');
+ }
+};
+window.na_albUserShot=function(){
+ purgeFake114();
+ var it=saveShot114('me',false);if(!it)return;
+ var dl=downloadCard114(it);
+ if(typeof na_toast==='function')na_toast('albToast',
+  dl?'已存进站内相簿 · 图片也下载了，可存到手机相簿':'已存进站内相簿');
+ if(typeof na_albSavedNote==='function'){
+  var lb=na_albDateLabel(it.date);
+  na_albSavedNote('存好了：站内相簿一份，在图库最上面，'+lb.main+'那一组。');
+ }
+};
+window.na_albDoSave=function(kind,favToo){
+ if(typeof na_albSheetClose==='function')na_albSheetClose();
+ if(kind==='photo'){
+  if(typeof na_toast==='function')na_toast('albToast','没有真的照片可存，不编一张给你');
+  return;
+ }
+ purgeFake114();
+ var it=saveShot114('me',favToo);if(!it)return;
+ var dl=downloadCard114(it);
+ if(typeof na_toast==='function')na_toast('albToast',
+  dl?'已存进站内相簿 · 图片也下载了，可存到手机相簿':'已存进站内相簿');
+};
+setTimeout(purgeFake114,1500);
+window.__na114={realLines:realLines114,syncHis:syncHis114,purgeFake:purgeFake114};
+})();
+</script>
+<!--NA114-END-->
+<!--SY_MAIN_END_20261226-114-->
 </body>
 </html>
