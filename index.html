@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-69">
+<meta name="sy-version" content="20261226-70">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -6019,7 +6019,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <img class="ic-av" id="callAvatar" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23e9ebf0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%2244%22%20fill%3D%22%23b9bec9%22%2F%3E%3Cpath%20d%3D%22M40%20240c0-52%2036-84%2080-84s80%2032%2080%2084z%22%20fill%3D%22%23b9bec9%22%2F%3E%3C%2Fsvg%3E" alt="">
 <div class="ic-grid">
 <div class="ic-b"><button data-t="1" aria-label="音讯" aria-pressed="false"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg></button><span>音讯</span></div>
-<div class="ic-b"><button id="switchVideoCall" aria-label="切换视讯">🎥</button><span>FaceTime</span></div>
+<div class="ic-b"><button id="switchVideoCall" aria-label="切换视讯">🎥</button><span>切视频</span></div>
 <div class="ic-b"><button data-t="1" class="mic-btn" aria-label="静音" aria-pressed="false"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/><path class="mic-slash" d="M4.5 4.5l15 15"/></svg></button><span>静音</span></div>
 <div class="ic-b"><button>⋯</button><span>更多</span></div>
 <div class="ic-b"><button class="red" id="hangupCall">✆</button><span id="hangText">结束</span></div>
@@ -6034,7 +6034,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 
 <!-- 视讯通话 -->
 <div class="vcall hidden" id="videoCall">
-<div class="vc-top"><span style="width:52px"></span><div class="vc-top-mid"><b class="cname">梦角</b><div class="vc-clock" id="vcClock">正在呼叫…</div></div><button class="vc-min-btn" id="minimizeVideoCall">⤢ 缩小</button></div>
+<div class="vc-top"><button class="vc-min-btn" id="vcSwitchVoice">切语音</button><div class="vc-top-mid"><b class="cname">梦角</b><div class="vc-clock" id="vcClock">正在呼叫…</div></div><button class="vc-min-btn" id="minimizeVideoCall">⤢ 缩小</button></div>
 <div class="vc-stage"><img id="vcPortrait" src="" alt="立绘"></div><div class="vc-self hidden" id="vcSelf"><video id="vcSelfVideo" autoplay playsinline muted></video><div class="vc-self-off hidden" id="vcSelfOff">镜头已关</div></div><div class="vc-cam-btns hidden" id="vcCamBtns"><button id="vcCamToggle">关镜头</button><button id="vcCamFlip">翻转</button></div>
 <div class="vc-box" id="vcPet"><span class="vc-tag cname">梦角</span><div class="vc-msgs" id="vcPetMsgs"></div></div>
 <div class="vc-box me" id="vcMe"><span class="vc-tag">你</span><div class="vc-msgs" id="vcMeMsgs"></div></div>
@@ -10357,6 +10357,7 @@ return true;
 restoreActiveCall();let _rcTries=0;const _rcIv=setInterval(()=>{if((callState==='active'&&!$('miniCall').classList.contains('hidden'))||++_rcTries>20){clearInterval(_rcIv);return}restoreActiveCall()},500);
 try{document.addEventListener('visibilitychange',()=>{if(callState==='active'){saveActiveCall();if(document.visibilityState==='visible'){syncMiniMeta();if(callKind==='video'&&!$('videoCall').classList.contains('hidden'))startCam()}else stopCam()}});window.addEventListener('pagehide',()=>{if(callState==='active')saveActiveCall()})}catch(e){}
 try{$('switchVideoCall').onclick=()=>switchCallKind('video')}catch(e){}
+try{$('vcSwitchVoice').onclick=()=>switchCallKind('voice')}catch(e){}
 try{$('vcCamToggle').onclick=()=>{camOn=!camOn;if(camOn){$('vcSelfOff').classList.add('hidden');startCam()}else{stopCam();$('vcSelf').classList.remove('hidden');$('vcSelfOff').classList.remove('hidden');$('vcSelfOff').textContent='镜头已关';$('vcCamToggle').textContent='开镜头'}}}catch(e){}
 try{$('vcCamFlip').onclick=()=>{camFacing=camFacing==='user'?'environment':'user';stopCam();camOn=true;startCam()}}catch(e){}
 try{$('hangupCall').onclick=endCall;
@@ -26934,7 +26935,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-69*/
+/*SY_MAIN_END_20261226-70*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27010,7 +27011,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-69',SY_SW_VER=228;
+var SY_VERSION='20261226-70',SY_SW_VER=229;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -31528,7 +31529,7 @@ function syMergeMsgs(a,b){
 function syEmptyVal(v){if(v===undefined||v===null||v==='')return true;var t=String(v).trim();return t===''||t==='[]'||t==='{}'||t==='null'}
 function syMergeChatStorage(oldSt,newSt){
  var out={};for(var k in newSt)out[k]=newSt[k];
- /* 20261226-69 菟姒子布局/壁纸/字卡/聊天不见：远端空值（新设备/清过数据上传的空壳）
+ /* 20261226-70 菟姒子布局/壁纸/字卡/聊天不见：远端空值（新设备/清过数据上传的空壳）
     永不覆盖本机有内容的值；本机独有的 key 也保留。 */
  Object.keys(oldSt).forEach(function(k){
   if(syEmptyVal(out[k])&&!syEmptyVal(oldSt[k]))out[k]=oldSt[k];
