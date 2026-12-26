@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-60">
+<meta name="sy-version" content="20261226-61">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -34,7 +34,7 @@ html.sy-ready body::before{display:none}
 <link rel="manifest" href="./manifest.json">
 <script>/* 安装提示尽早捕获：浏览器只发一次，错过就没按钮了 */window.__syInstallPrompt=null;window.addEventListener('beforeinstallprompt',function(e){try{e.preventDefault()}catch(_){}window.__syInstallPrompt=e;try{window.dispatchEvent(new Event('sy-install-available'))}catch(_){}});window.addEventListener('appinstalled',function(){window.__syInstallPrompt=null;window.__syInstalled=1;try{localStorage.setItem('sy_installed','1')}catch(_){}try{window.dispatchEvent(new Event('sy-install-available'))}catch(_){}});</script>
 <script>/* 网页版通知/复制兜底：安卓Chrome/iOS PWA 必须走 SW showNotification；复制失败不假报 */
-window.syShowNotif=function(title,opts){opts=opts||{};var o={body:opts.body||'',icon:'./icon-192.png',badge:'./icon-192.png',data:opts.data||{}};
+window.syShowNotif=function(title,opts){opts=opts||{};var o={body:opts.body||'',icon:'./icon-192.png',badge:'./icon-192.png',data:opts.data||{},tag:opts.tag||undefined,requireInteraction:!!opts.requireInteraction,renotify:!!opts.renotify,vibrate:opts.vibrate||undefined};
  try{if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){return r.showNotification(title,o)}).catch(function(){try{new Notification(title,o)}catch(e){}});return{}} }catch(e){}
  try{return new Notification(title,o)}catch(e){return{}}};
 window.syCopy=function(t,msg){t=String(t==null?'':t);
@@ -5257,7 +5257,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <option value="7200">每 2 小时检测一次</option>
 </select>
 <div class="range-line" style="margin-top:12px"><span style="font-size:13px">主动视讯通话概率</span><input id="vidProb" type="range" min="0" max="100" step="1" value="5"><b id="vidProbVal">5%</b></div>
-<div class="row" style="margin-top:8px"><button id="testCall">测试语音来电</button><button id="testVideo">测试视讯来电</button></div>
+<div class="row" style="margin-top:8px"><button id="testCall">测试语音来电</button><button id="testVideo">测试视讯来电</button></div><div style="margin-top:14px;border-top:1px solid #eee;padding-top:12px"><div style="font-size:13px;font-weight:600">强制来电</div><label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px"><input type="checkbox" id="callForce" checked> 来电直接弹全屏来电页，不处理就一直挂着</label><div style="font-size:13px;margin-top:10px">响铃时长（秒，0 = 一直响到接听/挂断）</div><input id="callRingSec" type="number" min="0" step="1" value="0" inputmode="numeric" style="width:120px;padding:8px;border-radius:8px;border:1px solid #ddd;margin-top:6px"><div id="callPermBox" style="font-size:12px;color:#888;line-height:1.7;margin-top:10px"></div><div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px"><button id="callPermNotif">通知权限</button><button id="callPermFull">全屏来电权限</button><button id="callPermOverlay">悬浮窗</button><button id="callPermAuto">自启动</button><button id="callPermBg">后台不受限</button></div><div style="font-size:12px;color:#999;line-height:1.7;margin-top:8px">安卓版：上面五项都开，来电才能在后台/锁屏同时弹通知和全屏来电页；没开的会退回普通通知。网页版/iPhone：站内全屏来电页 + 系统通知（要先允许通知、最好加到主屏幕）；网页被系统完全关掉时没有服务器推送，弹不出来，这是系统限制。</div></div>
 </div>
 </div>
 
@@ -10156,6 +10156,12 @@ $('minWrap').classList.remove('hidden');
 }
 startTimer();
 }
+
+let ringVibrateTimer=null,ringCallId='';
+function callForceOn(){try{return ls('l_call_force')!=='0'}catch(e){return true}}
+function callRingSec(){const v=Number(ls('l_call_ring_sec'));return ls('l_call_ring_sec')===null||isNaN(v)||v<0?0:v}
+function stopRingFx(){clearInterval(ringVibrateTimer);ringVibrateTimer=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}try{window.SiyuNative&&SiyuNative.stopIncomingCall&&SiyuNative.stopIncomingCall(ringCallId)}catch(e){}try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.getNotifications&&r.getNotifications({tag:'sy-incoming-call'})).then(ns=>ns&&ns.forEach(n=>n.close())).catch(()=>{})}catch(e){}}
+window.__syCallAction=function(act,id){if(id&&ringCallId&&id!==ringCallId)return;if(callState!=='ringing')return;if(act==='accept')$('acceptCall').onclick();else if(act==='decline')$('declineCall').onclick();else if(act==='missed'){clearTimeout(ringTimeout);stopRingFx();hideInc();callState=null;logCall('missed',0);toast(cName(callChar())+' 的未接来电');if(activeScreen==='callScreen')renderRecents()}};
 function showIncoming(kind='voice',charId){
 if(callState)return;
 const _ic=charId?charById(charId):randomChar();if(!_ic)return;
@@ -10166,19 +10172,24 @@ applyCallSkin();
 $('incStatus').textContent=kind==='video'?callNm()+' 正在呼叫你':'来电中…';
 $('incKind').textContent=kind==='video'?'视讯通话':'语音通话';
 $('ibKind').textContent=kind==='video'?'视讯通话':'语音通话';
-showOverlay('incBanner',true);
-if(navigator.vibrate)navigator.vibrate([300,200,300,200,300]);
+ringCallId='c'+Date.now();
+if(callForceOn()){showOverlay('incBanner',false);showOverlay('incomingCall',true)}else showOverlay('incBanner',true);
+if(navigator.vibrate)navigator.vibrate([400,250,400,250,400]);
+clearInterval(ringVibrateTimer);ringVibrateTimer=setInterval(()=>{if(callState!=='ringing'){stopRingFx();return}try{navigator.vibrate&&navigator.vibrate([400,250,400])}catch(e){}},3000);
 if((document.hidden||window.__syIsApp)&&'Notification'in window&&Notification.permission==='granted'){
-syShowNotif(cName(callChar())+(kind==='video'?' 视讯来电':' 来电'),{body:cName(callChar())+' 正在呼叫你',icon:DEF_AV});
+syShowNotif(cName(callChar())+(kind==='video'?' 视讯来电':' 来电'),{body:cName(callChar())+' 正在呼叫你，点一下接听',icon:DEF_AV,tag:'sy-incoming-call',requireInteraction:true,renotify:true,vibrate:[400,250,400],data:{call:1,callId:ringCallId}});
 }
-ringTimeout=setTimeout(()=>{
+try{if(window.__syIsApp&&window.SiyuNative&&SiyuNative.showIncomingCall)SiyuNative.showIncomingCall(cName(callChar()),kind,callRingSec(),ringCallId)}catch(e){}
+clearTimeout(ringTimeout);
+if(callRingSec()>0)ringTimeout=setTimeout(()=>{
 if(callState!=='ringing')return;
+stopRingFx();
 hideInc();
 callState=null;
 logCall('missed',0);
 toast(cName(callChar())+' 的未接来电');
 if(activeScreen==='callScreen')renderRecents();
-},30000);
+},callRingSec()*1000);
 }
 function hideInc(){showOverlay('incomingCall',false);showOverlay('incBanner',false)}
 try{$('ibTap').onclick=()=>{showOverlay('incBanner',false);showOverlay('incomingCall',true)};
@@ -10191,7 +10202,7 @@ try{document.querySelectorAll('#fullCall .ic-b button[data-t]').forEach(b=>b.onc
 }catch(__e){__rep(__e,1751)}
 try{$('acceptCall').onclick=()=>{
 if(callState!=='ringing')return;
-clearTimeout(ringTimeout);
+clearTimeout(ringTimeout);stopRingFx();
 hideInc();
 callDir='in';
 if(callKind!=='video'){applyCallSkin();showOverlay('fullCall',true)}
@@ -10200,7 +10211,7 @@ connectCall();
 }catch(__e){__rep(__e,1752)}
 try{$('declineCall').onclick=()=>{
 if(callState!=='ringing')return;
-clearTimeout(ringTimeout);
+clearTimeout(ringTimeout);stopRingFx();
 hideInc();
 callState=null;
 logCall('declined',0);
@@ -10378,6 +10389,8 @@ if(callState)return;
 }
 },5000);
 }
+
+try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.type==='SY_CALL_CLICK'&&callState==='ringing'){showOverlay('incBanner',false);showOverlay('incomingCall',true)}})}catch(__e){}
 try{$('testCall').onclick=()=>{
 if(callState)return toast('正在通话中');
 setScreen('homeScreen');
@@ -10390,6 +10403,15 @@ setScreen('homeScreen');
 setTimeout(()=>showIncoming('video'),600);
 };
 }catch(__e){__rep(__e,1902)}
+
+try{const cf=$('callForce'),cr=$('callRingSec');if(cf){cf.checked=callForceOn();cf.onchange=()=>lsSet('l_call_force',cf.checked?'1':'0')}if(cr){cr.value=String(callRingSec());cr.onchange=()=>{let v=Math.max(0,Math.floor(Number(cr.value)||0));cr.value=String(v);lsSet('l_call_ring_sec',String(v))}}}catch(__e){}
+try{const permBtn=(id,fn,webMsg)=>{const b=$(id);if(b)b.onclick=async()=>{try{if(window.__syIsApp&&window.SiyuNative&&SiyuNative[fn]){SiyuNative[fn]();return}}catch(e){}if(fn==='requestNotificationPermission'&&'Notification'in window){const p=await Notification.requestPermission();toast(p==='granted'?'通知已允许':'通知未允许，去系统设置里打开');return}toast(webMsg)}};
+permBtn('callPermNotif','requestNotificationPermission','网页版在浏览器/主屏幕应用的通知设置里允许通知');
+permBtn('callPermFull','openFullScreenSettings','全屏来电权限是安卓版的，网页版没有这一项');
+permBtn('callPermOverlay','openOverlaySettings','悬浮窗是安卓版的，网页版没有这一项');
+permBtn('callPermAuto','openAutostartSettings','自启动是安卓版的，网页版没有这一项');
+permBtn('callPermBg','openBackgroundSettings','后台不受限是安卓版的，网页版没有这一项');
+const pb=$('callPermBox');if(pb){try{if(window.__syIsApp&&window.SiyuNative&&SiyuNative.notifState){const a=String(SiyuNative.notifState()).split('|');pb.textContent='当前状态：通知 '+(a[1]==='1'?'已开':'未开')+' · 全屏来电 '+(a[4]==='1'?'已允许':'未允许')+' · 电池不受限 '+(a[5]==='1'?'是':'否')+' · 悬浮窗 '+(a[6]==='1'?'已开':'未开')+' · 后台保活 '+(a[7]==='1'?'已开':'未开')}else if('Notification'in window)pb.textContent='当前状态：网页通知 '+(Notification.permission==='granted'?'已允许':Notification.permission==='denied'?'已拒绝，去系统设置打开':'还没问，点「通知权限」允许')}catch(e){}}}catch(__e){}
 try{$('callProb').oninput=()=>{$('callProbVal').textContent=$('callProb').value+'%'};
 }catch(__e){__rep(__e,1907)}
 try{$('vidProb').oninput=()=>{$('vidProbVal').textContent=$('vidProb').value+'%';setCfg('vid',Number($('vidProb').value))};
@@ -26800,7 +26822,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-60*/
+/*SY_MAIN_END_20261226-61*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -26876,7 +26898,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-60',SY_SW_VER=219;
+var SY_VERSION='20261226-61',SY_SW_VER=220;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}

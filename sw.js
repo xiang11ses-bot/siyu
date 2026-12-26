@@ -6,7 +6,7 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v219';
+const VERSION='v220';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -215,7 +215,7 @@ event.notification.close();
 const d=event.notification.data||{};
 event.waitUntil((async()=>{
 const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-for(const c of cs){try{await c.focus();c.postMessage({type:'SY_NOTICE_CLICK',app:d.app,key:d.key});return}catch(_){}}
+for(const c of cs){try{await c.focus();c.postMessage(d.call?{type:'SY_CALL_CLICK',callId:d.callId}:{type:'SY_NOTICE_CLICK',app:d.app,key:d.key});return}catch(_){}}
 await self.clients.openWindow('./');
 })());
 });
