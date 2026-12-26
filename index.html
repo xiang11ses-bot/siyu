@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-115">
+<meta name="sy-version" content="20261226-116">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27048,7 +27048,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-115',SY_SW_VER=274;
+var SY_VERSION='20261226-116',SY_SW_VER=275;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -44378,6 +44378,257 @@ if(!wrap()){var n=0,iv=setInterval(function(){n++;if(wrap()||n>40)clearInterval(
 })();
 </script>
 <!--NA115Q-END-->
-<!--SY_MAIN_END_20261226-115-->
+<!--NA116Q-BEGIN-->
+<script id="naFix116Quote">
+(function(){
+/* 保持透明真透明：自訂/預設 CSS 會把引用當氣泡套色，且選擇器權重比舊透明規則高，
+   所以選了保持透明仍是實體底。最後覆寫層用更高權重壓回全透明，各聊天 APP 同步。 */
+var SEL={
+ wx:'html body #chatScreen .chat-message .chat-quote.chat-quote,html body .bub-prev .chat-message .chat-quote.chat-quote',
+ im:'html body .im-row .im-quote.im-quote,html body .im-preview-row .im-quote.im-quote,html body .bub-prev .im-row .im-quote.im-quote',
+ wb:'html body .dm-row .im-quote.im-quote,html body .dm-row .quote-block.quote-block',
+ ig:'html body .ig-row .ig-qb.ig-qb-me.ig-qb-me,html body .ig-row .ig-qb.ig-qb-pet.ig-qb-pet,html body .ig-row .im-quote.im-quote,html body .bub-prev .ig-row .ig-qb.ig-qb',
+ moru:'html body .moru-row .moru-quote-b.moru-q-me.moru-q-me,html body .moru-row .moru-quote-b.moru-q-pet.moru-q-pet,html body .moru-row .moru-quote.moru-quote,html body .bub-prev .moru-row .moru-quote-b.moru-quote-b',
+ cx:'html body #chuanxunChatScreen .cx-row .cx-quote.cx-q-me.cx-q-me,html body #chuanxunChatScreen .cx-row .cx-quote.cx-q-pet.cx-q-pet'
+};
+var DECL='{background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;color:inherit!important}';
+var st=null,last='';
+function off(a){try{
+ if(a==='cx'){
+  if(typeof cxCfgOf==='function')return !!(window.CX_CHAR&&cxCfgOf(CX_CHAR).quoteFollow===false);
+  if(typeof cxCfg==='function')return cxCfg().quoteFollow===false;
+  return false;
+ }
+ return typeof bubSaved==='function'&&bubSaved(a).quoteFollow===false;
+}catch(e){return false}}
+function refresh(){
+ try{
+  var css='';
+  Object.keys(SEL).forEach(function(a){if(off(a))css+=SEL[a]+DECL+'\n'});
+  if(!st){st=document.getElementById('naFix116QuoteCss')||document.createElement('style');st.id='naFix116QuoteCss'}
+  if(css!==last){st.textContent=css;last=css}
+  if(document.head&&document.head.lastElementChild!==st)document.head.appendChild(st);
+ }catch(e){}
+}
+function wrap(name){
+ try{
+  var prev=window[name];
+  if(typeof prev!=='function'||prev.__na116q)return;
+  var fn=function(){var r=prev.apply(this,arguments);refresh();setTimeout(refresh,30);return r};
+  fn.__na116q=1;window[name]=fn;
+ }catch(e){}
+}
+function init(){
+ ['bubSet','bubApplyAll','cxCfgSave','cxApplyCss','renderCx'].forEach(wrap);
+ refresh();
+}
+init();
+var n=0,iv=setInterval(function(){n++;init();if(n>30)clearInterval(iv)},500);
+setInterval(refresh,900);
+document.addEventListener('click',function(){setTimeout(refresh,40)},true);
+window.__na116q={refresh:refresh};
+})();
+</script>
+<!--NA116Q-END-->
+<!--NA116A-BEGIN-->
+<script id="naFix116Album">
+(function(){
+/* 相簿截圖真修：舊版只讀四個鍵（自用鍵還對不上）、存檔延遲 400ms 且只進
+   l_newapps_v1，雲端舊快照一覆寫截圖就消失，看起來沒生效。
+   修：讀全部聊天 APP 真記錄（存檔+記憶體），截圖即時寫獨立鍵
+   l_album_shots_v1（LSX+localStorage），開相簿自動合併回來，不被覆寫沖掉。 */
+function lsGet(k){try{var v=(window.LSX&&LSX.getItem(k));if(v!=null)return v}catch(e){}try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{if(window.LSX)LSX.setItem(k,v)}catch(e){}try{localStorage.setItem(k,v)}catch(e){}}
+var store=null;
+try{store=JSON.parse(lsGet('l_album_shots_v1')||'null')}catch(e){store=null}
+if(!store||typeof store!=='object'||Array.isArray(store))store={};
+function persist(){lsSet('l_album_shots_v1',JSON.stringify(store));
+ if(window.__syMarkDirty)try{__syMarkDirty()}catch(e){}}
+function hosts(){try{var h=(window.NA_HOST&&NA_HOST.chars&&NA_HOST.chars())||[];if(h.length)return h}catch(e){}
+ try{return [na_char()]}catch(e){return [{id:'default',name:'他'}]}}
+function albCid(){var h=hosts();var i=(typeof na_albChar!=='undefined')?na_albChar:0;
+ return (h[i]&&h[i].id)||(h[0]&&h[0].id)||'default'}
+function itemKey(it){return [it.date,it.na_time,it.title,it.by||'',JSON.stringify(it.na_lines||[])].join('|')}
+function harvest(){
+ try{
+  if(typeof na_ALB_CHARS==='undefined')return;
+  var h=hosts(),changed=false;
+  na_ALB_CHARS.forEach(function(ch,i){
+   if(!ch||!ch.na_items)return;
+   var cid=(h[i]&&h[i].id)||albCid();
+   if(!store[cid])store[cid]=[];
+   var seen={};store[cid].forEach(function(it){seen[itemKey(it)]=1});
+   ch.na_items.forEach(function(it){
+    if(it&&it.type==='chat'&&(it.by==='me'||it.by==='him')&&!seen[itemKey(it)]){
+     store[cid].push(it);seen[itemKey(it)]=1;changed=true;
+    }});
+  });
+  if(changed)persist();
+ }catch(e){}
+}
+var merging=false;
+function merge(){
+ if(merging)return;merging=true;
+ try{
+  harvest();
+  if(typeof na_ALB_CHARS==='undefined')return;
+  var h=hosts(),changed=false;
+  na_ALB_CHARS.forEach(function(ch,i){
+   if(!ch)return;if(!ch.na_items)ch.na_items=[];
+   var cid=(h[i]&&h[i].id)||albCid(),list=store[cid]||[];
+   var seen={};ch.na_items.forEach(function(it){seen[itemKey(it)]=1});
+   var missing=list.filter(function(it){return !seen[itemKey(it)]});
+   if(missing.length){ch.na_items=missing.concat(ch.na_items);changed=true}
+   try{
+    if(typeof na_state!=='undefined'&&na_state&&na_state.chars){
+     if(!na_state.chars[cid])na_state.chars[cid]={};
+     na_state.chars[cid].album=ch.na_items;
+    }}catch(e){}
+  });
+  if(changed){
+   if(typeof na_renderAlbum==='function')na_renderAlbum();
+   if(typeof na_save==='function')na_save();
+  }
+ }catch(e){}finally{merging=false}
+}
+function parseArr(raw){try{var a=typeof raw==='string'?JSON.parse(raw):raw;return Array.isArray(a)?a:[]}catch(e){return[]}}
+function lines(){
+ var cid=albCid(),seq=0,out=[],seen={};
+ function addArr(arr){
+  parseArr(arr).forEach(function(x){
+   if(!x||typeof x!=='object')return;
+   var kind=x.k||x.kind||'t';
+   if(kind!=='t'&&kind!=='text')return;
+   var tx=x.t!=null?x.t:(x.text!=null?x.text:x.content);
+   if(tx==null||!String(tx).trim())return;
+   var mine=(x.m===1||x.m===true||x.from==='me'||x.who==='me');
+   var key=x.id?('id:'+x.id):(mine+'|'+tx+'|'+(x.ts||''));
+   if(seen[key])return;seen[key]=1;
+   out.push({who:mine?'me':'him',tx:String(tx),ts:+x.ts||0,seq:seq++});
+  });
+ }
+ var keys=[];
+ ['l_chat_log_','l_imsg_log_','l_moru_','l_cx_','l_threads_posts_'].forEach(function(p){
+  keys.push(p+cid,p+'pet',p.slice(0,-1));});
+ keys.forEach(function(k){addArr(lsGet(k))});
+ [['l_ig','chats'],['l_wb_dms',null]].forEach(function(pair){
+  try{
+   var o=JSON.parse(lsGet(pair[0])||'null');if(!o)return;
+   var box=pair[1]?o[pair[1]]:o;if(!box)return;
+   ['c:'+cid,cid,'pet','default'].forEach(function(k){if(box[k])addArr(box[k])});
+  }catch(e){}
+ });
+ ['LOG','IM','MORU','CX','TH'].forEach(function(n){
+  try{var v=eval('typeof '+n+"!=='undefined'?"+n+':null');if(Array.isArray(v))addArr(v)}catch(e){}
+ });
+ try{if(typeof IG!=='undefined'&&IG&&IG.chats){
+  ['c:'+cid,cid,'pet','default'].forEach(function(k){if(IG.chats[k])addArr(IG.chats[k])});
+ }}catch(e){}
+ try{if(typeof WB_DMS!=='undefined'&&WB_DMS){
+  ['c:'+cid,cid,'pet','default'].forEach(function(k){if(WB_DMS[k])addArr(WB_DMS[k])});
+ }}catch(e){}
+ out.sort(function(a,b){return (a.ts-b.ts)||(a.seq-b.seq)});
+ return out.slice(-6);
+}
+function download(it){
+ try{
+  var cv=document.createElement('canvas');cv.width=750;cv.height=220+it.na_lines.length*110;
+  var g=cv.getContext('2d');if(!g)return false;
+  g.fillStyle='#f5f5f5';g.fillRect(0,0,cv.width,cv.height);g.font='30px sans-serif';
+  it.na_lines.forEach(function(l,i){
+   var y=90+i*110,mine=l[0]==='me';
+   g.fillStyle=mine?'#95ec69':'#ffffff';
+   var w=Math.min(520,60+g.measureText(l[1]).width),x=mine?cv.width-w-40:40;
+   g.beginPath();if(g.roundRect)g.roundRect(x,y-48,w,76,18);else g.rect(x,y-48,w,76);g.fill();
+   g.fillStyle='#222';g.fillText(l[1].slice(0,22),x+24,y);
+  });
+  if(!cv.toBlob)return false;
+  cv.toBlob(function(b){if(!b)return;var a=document.createElement('a');
+   a.href=URL.createObjectURL(b);a.download='聊天截图.png';
+   document.body.appendChild(a);a.click();
+   setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},4000)},'image/png');
+  return true;
+ }catch(e){return false}
+}
+function save(by,favToo){
+ var ls=lines();
+ if(!ls.length){
+  if(typeof na_toast==='function')na_toast('albToast',
+   by==='him'?'还没有真的聊天记录，他没什么可截的':'还没有真的聊天记录，没什么可截的');
+  return null;
+ }
+ var now=new Date(),pad=function(n){return String(n).padStart(2,'0')};
+ var date=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+ var time=pad(now.getHours())+':'+pad(now.getMinutes());
+ var myLast=null;ls.forEach(function(l){if(l.who==='me')myLast=l});
+ var title=(by==='him'&&myLast)?myLast.tx.slice(0,18):ls[ls.length-1].tx.slice(0,18);
+ var it=na_AI(date,time,'chat','聊天截图',title,
+  {by:by,fav:!!favToo,na_lines:ls.map(function(l){return[l.who,l.tx]})});
+ var cid=albCid();
+ if(!store[cid])store[cid]=[];
+ store[cid].unshift(it);persist(); /* 即時獨立存檔，不等延遲、不怕覆寫 */
+ try{na_albCur().na_items.unshift(it)}catch(e){}
+ try{if(typeof na_state!=='undefined'&&na_state&&na_state.chars&&na_state.chars[cid])
+  na_state.chars[cid].album=na_albCur().na_items}catch(e){}
+ if(typeof na_save==='function')na_save();
+ if(typeof na_renderAlbum==='function')na_renderAlbum();
+ if(typeof na_albUpdateCount==='function')na_albUpdateCount();
+ if(typeof na_albFlashGo==='function')na_albFlashGo();
+ return it;
+}
+function note(it,by){
+ try{
+  if(typeof na_albSavedNote==='function'&&typeof na_albDateLabel==='function'){
+   var lb=na_albDateLabel(it.date);
+   na_albSavedNote((by==='him'?'他截的这张':'存好了：站内相簿一份')+
+    '在图库最上面，'+lb.main+'那一组'+(by==='him'?'，标了“他截的”。':'。'));
+  }}catch(e){}
+}
+window.na_albHisShot=function(){
+ var it=save('him',false);if(!it)return;
+ var card='';try{card=(typeof na_card==='function')?na_card():''}catch(e){}
+ var notify=document.getElementById('albNotify');
+ if(notify&&card&&typeof na_cookBubble==='function'){
+  notify.innerHTML=na_cookBubble(card);
+  notify.classList.remove('on');void notify.offsetWidth;notify.classList.add('on');
+ }
+ if(typeof na_toast==='function')
+  na_toast('albToast',na_albCur().n+' 截图了 · 已存进相簿（他截的）');
+ note(it,'him');
+};
+window.na_albUserShot=function(){
+ var it=save('me',false);if(!it)return;
+ var dl=download(it);
+ if(typeof na_toast==='function')na_toast('albToast',
+  dl?'已存进站内相簿 · 图片也下载了，可存到手机相簿':'已存进站内相簿');
+ note(it,'me');
+};
+window.na_albDoSave=function(kind,favToo){
+ if(typeof na_albSheetClose==='function')na_albSheetClose();
+ if(kind==='photo'){
+  if(typeof na_toast==='function')na_toast('albToast','没有真的照片可存，不编一张给你');
+  return;
+ }
+ var it=save('me',favToo);if(!it)return;
+ var dl=download(it);
+ if(typeof na_toast==='function')na_toast('albToast',
+  dl?'已存进站内相簿 · 图片也下载了，可存到手机相簿':'已存进站内相簿');
+};
+function wrapRender(){
+ try{
+  var prev=window.na_renderAlbum;
+  if(typeof prev==='function'&&!prev.__na116a){
+   var fn=function(){merge();return prev.apply(this,arguments)};
+   fn.__na116a=1;window.na_renderAlbum=fn;
+  }}catch(e){}
+}
+wrapRender();merge();
+setTimeout(function(){wrapRender();merge()},800);
+setTimeout(function(){wrapRender();merge()},2500);
+window.__na116a={lines:lines,merge:merge,store:function(){return store}};
+})();
+</script>
+<!--NA116A-END-->
+<!--SY_MAIN_END_20261226-116-->
 </body>
 </html>
