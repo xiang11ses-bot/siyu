@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-96">
+<meta name="sy-version" content="20261226-97">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -284,12 +284,12 @@ button{cursor:pointer}
 .bdg{position:absolute;top:-2px;right:6px;min-width:18px;height:18px;border-radius:9px;background:#ff3b30;color:#fff;font-size:11px;font-style:normal;display:grid;place-items:center;padding:0 5px;pointer-events:none}
 .bdg.dot{min-width:10px;width:10px;height:10px;padding:0;top:1px;right:12px;border-radius:50%}
 .editing .pager{overflow-x:hidden}
-.editing .app-icon{touch-action:none} .editing .wg,.editing .hb-card{touch-action:none!important;-webkit-touch-callout:none} .editing .wg{animation:jig .28s ease-in-out infinite alternate} .editing .wg:nth-child(2n){animation-delay:-.14s} .wg.dragging,.hb-card.dragging{opacity:.25!important;animation:none!important} .wg-ghost{position:fixed;z-index:100;pointer-events:none;opacity:.95;margin:0;transform:scale(1.03);box-shadow:0 18px 40px rgba(43,45,50,.28)} .wg img,.hb-card img{-webkit-user-drag:none;user-drag:none}
+.editing .app-icon{touch-action:none} .editing .wg,.editing .hb-card{touch-action:none!important;-webkit-touch-callout:none} .editing .wg{animation:jig .28s ease-in-out infinite alternate} .editing .wg:nth-child(2n){animation-delay:-.14s} .wg.dragging,.hb-card.dragging{opacity:.25!important;animation:none!important} .wg-ghost{position:fixed;z-index:100;pointer-events:none;opacity:.95;margin:0;transform:scale(1);box-shadow:0 18px 40px rgba(43,45,50,.28)} .wg img,.hb-card img{-webkit-user-drag:none;user-drag:none}
 .editing .app-icon .glyph{animation:jig .28s ease-in-out infinite alternate}
 .editing .app-icon:nth-child(2n) .glyph{animation-delay:-.14s}
 @keyframes jig{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
 .app-icon.dragging{opacity:.25}
-.ghost{position:fixed;z-index:100;pointer-events:none;transform:scale(1.18);opacity:.95;margin:0}
+.ghost{position:fixed;z-index:100;pointer-events:none;transform:scale(1);opacity:.95;margin:0}
 .dock{display:flex;justify-content:space-around;align-items:center;margin-top:auto;padding:12px;border-radius:25px;background:#ffffff3b;backdrop-filter:blur(22px);flex:none}
 .dock button{border:0;background:#ffffffe8;width:50px;height:50px;border-radius:16px;font-size:23px;padding:0}
 .app-screen{background:#fafafa}
@@ -5666,7 +5666,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <textarea rows="1" class="chat-enter-input" id="moruInput" placeholder="message..."></textarea>
 <div class="moru-rec-bar" id="moruRecBar"><span class="moru-rec-dot"></span><span class="moru-rec-time" id="moruRecTime">0:00</span><span class="moru-rec-hint">松开发送 · ↑ 上滑取消</span></div>
 <button class="moru-pill-btn" id="moruEmojiBtn" title="表情包"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.1" fill="currentColor"/><circle cx="15" cy="10" r="1.1" fill="currentColor"/><path d="M8 14.5c1.2 1.4 2.5 2 4 2s2.8-.6 4-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-<button class="moru-pill-btn" id="moruWaveBtn" title="语音讯息"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button class="moru-pill-btn" id="moruWaveBtn" title="语音消息"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <button class="moru-pill-btn moru-send hidden" id="moruSendBtn" title="发送">↑</button>
 </div>
 </div>
@@ -7555,7 +7555,7 @@ const r0=ic.getBoundingClientRect();
 const g=ic.cloneNode(true);
 g.classList.add('ghost');g.removeAttribute('data-free');
 g.style.width=r0.width+'px';g.style.height=r0.height+'px';
-g.style.transform='translate3d('+(x-(x-r0.left))+'px,'+(y-(y-r0.top))+'px,0) scale(1.06)';
+g.style.transform='translate3d('+(x-(x-r0.left))+'px,'+(y-(y-r0.top))+'px,0) scale(1)';
 document.body.append(g);
 ic.classList.add('dragging');
 $('homeScreen').classList.add('desk-dragging');
@@ -7642,7 +7642,7 @@ function scheduleEdgeTurn(){
 function dragFrame(){
  if(!drag)return;drag.raf=0;
  const x=drag.x,y=drag.y;
- drag.ghost.style.transform='translate3d('+(x-drag.gx)+'px,'+(y-drag.gy)+'px,0) scale(1.06)';
+ drag.ghost.style.transform='translate3d('+(x-drag.gx)+'px,'+(y-drag.gy)+'px,0) scale(1)';
  const r=pager.getBoundingClientRect();
  let edge=0;
  if(x<r.left+56)edge=-1;else if(x>r.right-56)edge=1;
@@ -15633,14 +15633,14 @@ const rf=o&&o.rf;
 card.append(mel('div','o6-wxn-h','退款成功'),mel('div','o6-wxn-p','亲爱的会员您好：\n您的商城订单已退款成功，款项已原路退回，请注意查收，谢谢。'));
 [['商品',o?ordName(o):'—'],['退款金额','¥'+yuan(rf?rf.amt:0)],['退回方式',rf&&rf.back?rf.back.txt.replace(' · 原路退回',''):'零钱'],['到账时间',fmtDetailTime(m.ts)],['备注','钱已回到'+(rf&&rf.back&&rf.back.t==='kin'?'亲属卡':'钱包')+'，可查看资金流水']].forEach(([a,b])=>{const r=mel('div','o6-wxn-r');r.append(mel('span','',a),mel('b','',b));card.append(r)});
 card.append(btn('查看退款详情',()=>{if(o&&o.rf)openRefundDetail(o.id)},'o6-wxn-b'));
-card.append(mel('div','o6-wxn-f','为什么会收到这个消息？\n您的商城账户已绑定微信，因此收到此通知型讯息。'));
+card.append(mel('div','o6-wxn-f','为什么会收到这个消息？\n您的商城账户已绑定微信，因此收到此通知型消息。'));
 row.append(av,card);body.append(row);return;
 }
 card.append(mel('div','o6-wxn-h','到货通知'),mel('div','o6-wxn-p','亲爱的会员您好：\n您订购的商城商品已送达，请查收，谢谢。'));
 const rows=[['商品',o?ordName(o):'—'],['收件人',o&&o.addr?(o.addr.name||userName()):userName()],['物流单号',o?(o.lid||''):''],['送达时间',fmtDetailTime(m.ts)],['备注',o&&o.buyer==='pet'?cName(charById(o.cid))+' 送你的礼物，注意查收':'请及时取件，妥善保管包裹']];
 rows.forEach(([a,b])=>{const r=mel('div','o6-wxn-r');r.append(mel('span','',a),mel('b','',b));card.append(r)});
 const bt=btn('查询订单明细',()=>{if(o)openOrderDetail(o.id)},'o6-wxn-b');card.append(bt);
-card.append(mel('div','o6-wxn-f','为什么会收到这个消息？\n您的商城账户已绑定微信，因此收到此通知型讯息。'));
+card.append(mel('div','o6-wxn-f','为什么会收到这个消息？\n您的商城账户已绑定微信，因此收到此通知型消息。'));
 row.append(av,card);body.append(row);
 });
 root.append(body);
@@ -15712,7 +15712,7 @@ gameSave();RENDER.miniScreen();
 if(!tttOver&&tttTurn==='pet')setTimeout(()=>{const empty=tttBoard.map((v,idx)=>v?'':idx).filter(v=>v!=='');if(empty.length)tttMove(pick(empty),'pet')},500);
 }
 window.__s=6228;let miniGame=null;
-/* v11 P1：小游戏对手按梦角分开（gameCharId；棋局/战绩都带 cid，结果讯息发进该梦角的对话） */
+/* v11 P1：小游戏对手按梦角分开（gameCharId；棋局/战绩都带 cid，结果消息发进该梦角的对话） */
 let gameCharId=null;
 window.__s=6229;const GM_N=15,GM_DIRS=[[1,0],[0,1],[1,1],[1,-1]];
 window.__s=6230;let gmB,gmTurn,gmOver,gmLast,gmWin,gmDraw;
@@ -21156,10 +21156,10 @@ const cp=mel('div','chat-compose ig-compose no-text');
 const cam=mel('button','ig-cam');cam.innerHTML=IG_ICONS.cam;cam.title='拍照';
 cam.onclick=()=>igSendImg();
 const bar=mel('div','ig-bar');
-const inp=mel('textarea','chat-enter-input');inp.rows=1;inp.id='igInput';inp.placeholder='发送讯息…';
+const inp=mel('textarea','chat-enter-input');inp.rows=1;inp.id='igInput';inp.placeholder='发送消息…';
 inp.addEventListener('keydown',e=>{if(e.key==='Enter')igSend()});
 inp.addEventListener('input',()=>{const has=!!inp.value.trim();cp.classList.toggle('has-text',has);cp.classList.toggle('no-text',!has)});
-const mic=mel('button','ig-icbtn ig-mic');mic.innerHTML=IG_ICONS.mic;mic.title='语音讯息';
+const mic=mel('button','ig-icbtn ig-mic');mic.innerHTML=IG_ICONS.mic;mic.title='语音消息';
 const rec=mel('div','ig-rec-bar');rec.append(mel('span','ig-rec-dot'),mel('span','ig-rec-hint','松开发送 · ↑ 上滑取消'));
 try{ownVoiceHold(mic,()=>{const key=igCharKey();const q=igQuote;return (u,d)=>{igQuote=null;const qb=$('igQb');if(qb)qb.classList.add('hidden');igAfterMine({id:uid(),m:1,k:'v',u,dur:d,q,ts:Date.now()},key)}},on=>{cp.classList.toggle('recording',on)})}catch(e){}
 const pic=mel('button','ig-icbtn');pic.innerHTML=IG_ICONS.img;pic.title='图片';
@@ -21295,7 +21295,7 @@ const rxs=x.rx?[x.rx.me,x.rx.pet].filter(Boolean):[];
 const w=mel('div','ig-wrap'+(rxs.length?' hasrx':''));
 if(x.nr)w.append(mel('div','ig-nrlab',x.m?'你回复了 '+igName(_ik)+' 的便利贴':igName(_ik)+' 回复了你的便利贴'));
 if(x.q){
-if(!x.nr)w.append(mel('div','ig-qlab'+(x.m?' mine':''),x.m?'你已回复':'回复了你的讯息'));
+if(!x.nr)w.append(mel('div','ig-qlab'+(x.m?' mine':''),x.m?'你已回复':'回复了你的消息'));
 const _qT=x.q.id?_thread.find(v=>v.id===x.q.id):null;const qb=mel('div','ig-qb '+(((x.q.w?x.q.w==='me':(_qT?!!_qT.m:!x.m)))?'ig-qb-me':'ig-qb-pet'),x.q.t);
 qBind(qb,x.q,_thread,v=>v.m,v=>v.k==='s'?'[表情包]':v.k==='img'?'[图片]':String(v.t||'[限时动态]').slice(0,40),id=>$('igCBody').querySelector('.ig-row[data-id="'+id+'"]'));
 w.append(qb);
@@ -21352,7 +21352,7 @@ rdAll(()=>igThread(_k),v=>v.m,saveIg);
 igThread(_k).push({id:uid(),m:0,ts:Date.now(),...m});saveIg();
 if(activeScreen==='igChatScreen'&&IG_CHAR===_k&&!document.hidden)renderIgChat();
 else{unreadAdd(igUnreadKey(_k));badges();inNotice({app:'Instagram',ic:'📷',name:igName(_k),av:igAv(_k),text:m.k==='s'?'[表情包]':m.t,go:()=>{IG_CHAR=_k;setScreen('igChatScreen')}});if(activeScreen==='igScreen')renderIg();if(activeScreen==='igChatScreen')renderIgChat()}
-sySysNotify('ig',_k,igName(_k)+' 发来讯息',m.k==='s'?'[表情包]':m.t);
+sySysNotify('ig',_k,igName(_k)+' 发来消息',m.k==='s'?'[表情包]':m.t);
 }
 function igScheduleReply(key){
 const _k=key||igCharKey();
@@ -21421,7 +21421,7 @@ const bd=$('igChatSetBody');bd.replaceChildren();
 const _ck=igCharKey();
 const h=mel('div','im-info-hero');const a=mel('img');a.src=igAv(_ck);h.append(a,mel('b','',igName(_ck)));bd.append(h);
 const row=mel('div','row');
-row.append(btn('👤 个人档案',()=>{igAcct=_ck;igTab='me';setScreen('igScreen')}),btn('🔍 搜寻',()=>toast('暂未开放')),btn('🔕 通知',()=>toast('暂未开放')));
+row.append(btn('👤 个人档案',()=>{igAcct=_ck;igTab='me';setScreen('igScreen')}),btn('🔍 搜索',()=>toast('暂未开放')),btn('🔕 通知',()=>toast('暂未开放')));
 bd.append(row);
 const g=mel('div','im-cell-group');g.style.marginTop='12px';
 const cell=(t,f,cls)=>{const b=mel('button','im-cell'+(cls?' '+cls:''));b.append(mel('span','',t),mel('span','','›'));b.onclick=f;g.append(b)};
@@ -26966,7 +26966,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefres
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
-/*SY_MAIN_END_20261226-96*/
+/*SY_MAIN_END_20261226-97*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -27042,7 +27042,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-96',SY_SW_VER=255;
+var SY_VERSION='20261226-97',SY_SW_VER=256;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -27512,7 +27512,7 @@ function groups(box){const a=inF(folder).filter(n=>text(n.h).join(' ').toLowerCa
 if(byTitle)a.sort((x,y)=>(text(x.h)[0]||'').localeCompare(text(y.h)[0]||'','zh'));
 a.sort((x,y)=>!!y.pin-!!x.pin).forEach(n=>{const d=Math.round((new Date().setHours(0,0,0,0)-new Date(n.t).setHours(0,0,0,0))/864e5),k=n.pin?'已钉选':d<1?'今天':d<2?'昨天':d<7?'过去 7 天':'更早';(g[k]=g[k]||[]).push(n)});
 box.replaceChildren();for(const k in g){const c=el('div','nt-card');g[k].forEach(n=>c.append(row(n)));box.append(el('h3','',k),c)}if(!a.length)box.append(el('h3','','没有备忘录'))}
-function footer(box){const f=el('div','nt-foot'),w=el('label','nt-find'),i=el('input');w.innerHTML=svg('find');i.placeholder='搜寻';i.value=q;
+function footer(box){const f=el('div','nt-foot'),w=el('label','nt-find'),i=el('input');w.innerHTML=svg('find');i.placeholder='搜索';i.value=q;
 i.oninput=()=>{q=i.value;if(view==='home'&&q){view='list';folder='all';render();const n=S.querySelector('.nt-find input');n.focus()}else groups(box)};
 w.append(i,I('mic',()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return i.focus();const r=new R();r.lang='zh-CN';r.onresult=e=>{i.value=e.results[0][0].transcript;i.oninput()};r.start()}));
 f.append(w,I('pen',create,'nt-pill'));return f}
@@ -31006,7 +31006,7 @@ let page='home';
 const laterItems=()=>{const a=J('l_cinema_later_items',[]);return Array.isArray(a)?a:[]};
 const later=()=>laterItems().map(v=>v.id);
 
-/* 顶部：头像 + 搜寻胶囊 */
+/* 顶部：头像 + 搜索胶囊 */
 const head=el('div','cb-head');
 const avBtn=el('button','cb-av');const avImg=el('img');avImg.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover';
 setImg(avImg,youMusicAv());avBtn.append(avImg);avBtn.title='我的';
@@ -32570,11 +32570,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
-<!--SY_MAIN_END_20261226-96-->
-<!--SY_MAIN_END_20261226-96-->
-<!--SY_MAIN_END_20261226-96-->
-<!--SY_MAIN_END_20261226-96-->
-<!--SY_MAIN_END_20261226-96-->
+<!--SY_MAIN_END_20261226-97-->
+<!--SY_MAIN_END_20261226-97-->
+<!--SY_MAIN_END_20261226-97-->
+<!--SY_MAIN_END_20261226-97-->
+<!--SY_MAIN_END_20261226-97-->
 <!--NA-BEGIN-->
 
 <style id="naIconFix">
@@ -33346,7 +33346,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .book-row:last-child{border-bottom:0}
 .na-root .book-row .dish-cover{width:44px;height:44px;border-radius:13px;font-size:17px}
 @media (prefers-reduced-motion:reduce){.na-root .loc-sheet2,.na-root .loc-capsule,.na-root .na_toast{transition:none}}
-.na-root /* ===== 修：小标签／城市搜寻／相遇卡 ===== */
+.na-root /* ===== 修：小标签／城市搜索／相遇卡 ===== */
 .inst-tag,.na-root .core-tag{display:inline-block;font-size:10.5px;line-height:1.5;color:#2e8b57;background:#eef6ee;border-radius:999px;padding:2px 9px;font-weight:600;vertical-align:middle;white-space:nowrap}
 .na-root .core-tag{color:#b8860b;background:#fff8ec}
 .na-root .sd-head .grow{min-width:0}
@@ -35110,19 +35110,19 @@ function na_xhsSheet(pinFirst){return '<div class="xhs-sheet"><div class="xhs-pt
 na_html+='<section class="na_view na_xhs" id="v-xhs">'+na_splashHtml('na_xhs')+''
  +'<div class="xhs-top"><button class="circle-ic" aria-label="更多">'+na_ico('circleO')+'</button>'
  +'<div class="tabs"><button class="upd" onclick="na_xhsNav(\'me\')" aria-label="我的主页">'+na_av('a-me','我',34)+'<em>更新</em></button><b>发现</b><span>上海</span></div>'
- +'<button class="search-ic" aria-label="搜寻">'+na_ico('search')+'</button></div>'
+ +'<button class="search-ic" aria-label="搜索">'+na_ico('search')+'</button></div>'
  +'<div class="xhs-cats"><b>推荐</b><span>影片</span><span>热点</span><span>直播</span><span>求助</span><span>足球</span><span class="chev">'+na_ico('chevD')+'</span></div>'
  +'<div class="xhs-feed"><div class="water">'+na_notes.map(function(n,i){return na_noteCard(n,i,false)}).join('')+'</div></div>'
  /* 市集 */
  +'<div class="xhs-panel" id="xhsPanel-market"><div class="mkt-head"><div class="mkt-searchrow">'
- +'<button class="mkt-search">'+na_ico('search')+'搜寻商品、店家</button>'
+ +'<button class="mkt-search">'+na_ico('search')+'搜索商品、店家</button>'
  +'<button class="mkt-cartbtn" onclick="na_openCart()" aria-label="购物车">'+na_ico('na_cart')+'<span class="bdg" id="cartBdg" style="display:none">0</span></button></div>'
- +'<div class="mkt-coins"><span class="wx-badge">'+na_wxLogo()+'微信零钱</span><b>¥<span id="coinBal">1,280</span></b><span>· 站内金币换算</span><button onclick="na_addCoins()">'+na_ico('plus')+'演示零钱</button></div></div>'
+ +'<div class="mkt-coins"><span class="wx-badge">'+na_wxLogo()+'微信零钱</span><b>¥<span id="coinBal">1,280</span></b><span>· 站内金币换算</span><button onclick="na_addCoins()">'+na_ico('plus')+'零钱</button></div></div>'
  +'<div class="mkt-cats" id="mktCats"></div>'
  +'<div class="p-scroll"><div class="water" id="mktGrid" style="padding:6px"></div>'
  +'<p class="note-line" style="text-align:center;padding:14px 20px 20px">市集结算走微信支付，跟微信商城一样：零钱／银行卡、输密码。模拟支付，零钱用站内金币换算，不花真钱。买好可以送给梦角。</p></div></div>'
- /* 讯息 */
- +'<div class="xhs-panel" id="xhsPanel-msg"><div class="xhs-msg-head"><div class="ttl">讯息</div><button class="grp">'+na_ico('personO')+'发现群聊</button></div>'
+ /* 消息 */
+ +'<div class="xhs-panel" id="xhsPanel-msg"><div class="xhs-msg-head"><div class="ttl">消息</div><button class="grp">'+na_ico('personO')+'发现群聊</button></div>'
  +'<div class="p-scroll"><div class="xhs-noti">'
  +'<button><span class="nic" style="background:#ffe9ec;color:#ff2442">'+na_ico('heart')+'<span class="bdg">2</span></span>赞和收藏</button>'
  +'<button><span class="nic" style="background:#e7f0fe;color:#2f7cf6">'+na_ico('person')+'<span class="bdg">1</span></span>新增追踪</button>'
@@ -35130,7 +35130,7 @@ na_html+='<section class="na_view na_xhs" id="v-xhs">'+na_splashHtml('na_xhs')+'
  +'<button class="xhs-chat" onclick="na_xhsDream()">'+na_av('a-load','L',57)+'<span><b>Load</b><span class="prev">只陪你一个。早点睡。</span></span><span class="rt"><na_time>下午 9:47</na_time><br><span class="unread">1</span></span></button>'
  +'<button class="xhs-chat">'+na_av('a-b','二',57)+'<span><b>梦角二</b><span class="prev">今天也想你</span></span><span class="rt"><na_time>下午 8:15</na_time></span></button>'
  +'<button class="xhs-chat">'+na_av('a-c','三',57)+'<span><b>梦角三</b><span class="prev">[图片]</span></span><span class="rt"><na_time>昨天</na_time><br><span class="unread">2</span></span></button>'
- +'<button class="xhs-chat"><span class="avatar" style="width:57px;height:57px;background:#ff5a5f;font-size:22px">'+na_ico('chat').replace('<svg','<svg width="27" height="27"')+'</span><span><b>陌生人讯息</b><span class="prev">有人想跟你打招呼</span></span><span class="rt"><na_time>昨天</na_time></span></button>'
+ +'<button class="xhs-chat"><span class="avatar" style="width:57px;height:57px;background:#ff5a5f;font-size:22px">'+na_ico('chat').replace('<svg','<svg width="27" height="27"')+'</span><span><b>陌生人消息</b><span class="prev">有人想跟你打招呼</span></span><span class="rt"><na_time>昨天</na_time></span></button>'
  +'</div></div>'
  /* 我：自己的主页 */
  +'<div class="xhs-panel" id="xhsPanel-me"><div class="p-scroll">'
@@ -35145,7 +35145,7 @@ na_html+='<section class="na_view na_xhs" id="v-xhs">'+na_splashHtml('na_xhs')+'
  +'<button data-xhs="home" class="on" onclick="na_xhsNav(\'home\')">首页</button>'
  +'<button data-xhs="market" onclick="na_xhsNav(\'market\')">市集</button>'
  +'<button class="xhs-plus" aria-label="发布">'+na_ico('plus')+'</button>'
- +'<button data-xhs="msg" onclick="na_xhsNav(\'msg\')">讯息<span class="bdg">3</span></button>'
+ +'<button data-xhs="msg" onclick="na_xhsNav(\'msg\')">消息<span class="bdg">3</span></button>'
  +'<button data-xhs="me" onclick="na_xhsNav(\'me\')">我</button></div>'
  +'</section>';
 
@@ -35179,7 +35179,7 @@ na_html+='<section class="na_view loc-view" id="v-loc">'
 na_html+='<section class="na_view" id="v-wx"><div class="scroll pad"><div class="row"><div class="grow"><div class="kicker">WEATHER</div><h2 class="title">天气</h2></div><button class="pill" onclick="na_wxGPS()">'+na_ico('target')+'精确定位</button></div>'
  +'<p class="sub" id="wxStatus">正在抓真天气…</p>'
  +'<div class="wx-ctrl" style="margin-top:14px">'
-  +'<div class="crow"><b>你的城市</b><div class="city-pick" id="myCityPick"></div><span class="src">搜寻／定位</span></div>'
+  +'<div class="crow"><b>你的城市</b><div class="city-pick" id="myCityPick"></div><span class="src">搜索／定位</span></div>'
  +'<div class="crow"><b>他的城市</b><div class="city-pick" id="hisCityPick"></div><span class="src">他地点设置里</span></div>'
  +'<p class="note-line" style="margin-top:9px">搜任意城市都行，大陆城市、台湾城市都能选，选了就抓那个城市的真天气。两个城市完全分开，你的城市不会复制给他；他没设置城市，就先让你帮他选。</p></div>'
  +'<div id="wxMyCard"></div><div id="wxHisCard"></div>'
@@ -35258,7 +35258,7 @@ na_html+='<section class="na_view album" id="v-album">'
  +'<div class="alb-head"><div class="kicker">PHOTOS</div><h2 class="title">相簿</h2>'
  +'<p class="sub" id="albCount"></p>'
  +'<div class="alb-chars" id="albChars"></div>'
- +'<label class="alb-search">'+na_ico('search')+'<input id="na_albQuery" type="text" placeholder="搜寻日期或关键字，例：12月25日、雪" oninput="na_albSearch(this.value)"></label>'
+ +'<label class="alb-search">'+na_ico('search')+'<input id="na_albQuery" type="text" placeholder="搜索日期或关键字，例：12月25日、雪" oninput="na_albSearch(this.value)"></label>'
  +'<div class="alb-seg"><button data-albtab="library" class="on" onclick="na_albTabSet(\'library\')">图库</button>'
  +'<button data-albtab="na_albums" onclick="na_albTabSet(\'na_albums\')">相簿分类</button>'
  +'<button data-albtab="save" onclick="na_albTabSet(\'save\')">聊天存入</button></div></div>'
@@ -35274,7 +35274,7 @@ na_html+='<section class="na_view food" id="v-food">'
  +na_ico('pin')
  +'<b id="fdLocTx">送到 · 家 · 永康区中华路</b><span class="chev">'+na_ico('chevD')+'</span></button>'
  +'<button class="fd-coin" id="fdCoinBtn" onclick="na_fdTabSet(\'mine\')">零钱 ¥1,280</button></div>'
- +'<label class="fd-search">'+na_ico('search')+'<input id="na_fdQuery" type="text" placeholder="搜寻店家、奶茶、卤肉饭…" oninput="na_fdQuerySet(this.value)"></label></div>'
+ +'<label class="fd-search">'+na_ico('search')+'<input id="na_fdQuery" type="text" placeholder="搜索店家、奶茶、卤肉饭…" oninput="na_fdQuerySet(this.value)"></label></div>'
  +'<div class="fd-scroll" id="fdBody"></div>'
  +'<nav class="fd-nav" id="fdNav"></nav>'
  +'<div class="fd-page" id="fdShopPage"></div>'
@@ -35780,7 +35780,7 @@ var na_PRODUCTS=[
  {na_name:'狗狗抱枕 · 软乎乎',na_price:450,na_sold:'1980',na_cat:'家居',na_art:'pillow',h:192,pos:'50% 85%',desc:'抱着睡刚好，耳朵可以捏，洗了也不塌。',na_reply:'抱枕？……我不在的时候，准你抱它。只准那时候。'}];
 var na_MKT_CATS=['全部','礼物送他','穿搭','美食','家居','美妆','日常'];
 var na_MKT_CAT_ICO={'全部':'grid','礼物送他':'gift','穿搭':'shirt','美食':'cloche','家居':'home','美妆':'sparkle','日常':'sun'};
-var na_mktCat='全部',na_coins=1280,na_cart={},na_mktIdx=0,na_mktQty=1,na_mktSpec='雪白',na_lastOrder=null;
+var na_mktCat='全部',na_coins=1000,na_cart={},na_mktIdx=0,na_mktQty=1,na_mktSpec='雪白',na_lastOrder=null;
 function na_fmt(n){return n.toLocaleString('en-US')}
 function na_cartCount(){var n=0;for(var k in na_cart)n+=na_cart[k];return n}
 function na_cartTotal(){var t=0;for(var k in na_cart)t+=na_PRODUCTS[k].na_price*na_cart[k];return t}
@@ -35797,7 +35797,7 @@ function na_renderMarket(){
   return '<button class="note" onclick="na_openProduct('+i+')"><span class="na_cover" style="height:'+pr.h+'px">'+na_illu(pr.na_art)+'</span>'
   +'<span class="tx"><b>'+pr.na_name+'</b><span class="meta"><span class="mkt-price"><small>¥</small>'+na_fmt(pr.na_price)+'</span>'
   +'<span class="mkt-sold">已售 '+pr.na_sold+'</span></span></span></button>'}).join('')}
-function na_addCoins(){na_coins+=500;na_renderMarket();na_toast('xhsToast','演示零钱 +¥500，不花真钱')}
+function na_addCoins(){na_coins+=500;na_renderMarket();na_toast('xhsToast','零钱 +¥500，不花真钱')}
 function na_openProduct(i){na_mktIdx=i;na_mktQty=1;na_mktSpec='雪白';na_renderProduct();
  document.getElementById('mktDetail').classList.add('on')}
 function na_renderProduct(){var pr=na_PRODUCTS[na_mktIdx];
@@ -35846,7 +35846,7 @@ function na_renderCheckout(){var total=na_cartTotal(),keys=Object.keys(na_cart);
  +'<span style="color:#ff2442;font-weight:700;font-size:13px">已选</span></div>'
  +rows
  +'<div class="ck-pay" style="border-color:#bfe6cf;background:#f2fbf5"><span class="wx-badge">'+na_wxLogo()+'微信支付</span><div style="color:#888;font-size:12.5px;margin-top:6px;line-height:1.65">零钱余额 ¥'+na_fmt(na_coins)+'（站内金币换算）· 本单 ¥'+na_fmt(total)+'<br>点付款弹微信支付面板，零钱／银行卡任选，输密码。模拟支付，不花真钱。</div></div>'
- +(total>na_coins?'<p class="note-line" style="padding:12px 16px 0;color:#07c160">零钱不够：付款时改用银行卡，或回市集点“演示零钱”。</p>':'')
+ +(total>na_coins?'<p class="note-line" style="padding:12px 16px 0;color:#07c160">零钱不够：付款时改用银行卡，或回市集点“零钱”。</p>':'')
  +'</div><div class="mkt-bar"><div class="mkt-total">应付 <b>¥'+na_fmt(total)+'</b></div>'
  +'<button class="solid" style="background:#07c160" '+(!keys.length?'disabled':'')+' onclick="na_wxPayXhs()">微信支付</button></div>'}
 function na_wxPayXhs(){var total=na_cartTotal();if(!total)return;
@@ -38009,7 +38009,7 @@ function na_renderAlbBody(){
  if(!list.length){
   h+='<div class="alb-empty">'+(na_albQuery
    ?'没有找到“'+na_albEsc(na_albQuery)+'”的照片。<br>换个日期试试，例：12月25日'
-   :'这里还空着。<br>去“聊天存入”长按一条讯息，存第一张进来。')+'</div>';
+   :'这里还空着。<br>去“聊天存入”长按一条消息，存第一张进来。')+'</div>';
  }else{
   h+=groups.map(function(g){
    var lb=na_albDateLabel(g.date);
@@ -38076,7 +38076,7 @@ function na_albSaveHtml(){
  +'<div><b>'+na_albEsc(c.n)+'</b><span>在线 · 只陪你一个</span></div>'
  +'<button class="alb-shotbtn" onclick="na_albUserShot()">截图</button></div>'
  +'<div class="cbody">'
- +'<div class="alb-msg" data-kind="chat">今天的雪，拍给你看。<small>长按这条讯息</small></div>'
+ +'<div class="alb-msg" data-kind="chat">今天的雪，拍给你看。<small>长按这条消息</small></div>'
  +'<div class="alb-msg photo" data-kind="photo">'+na_illu('rain')+'<small>长按这张图片</small></div>'
  +'<div class="alb-msg me" data-kind="chat">好好看</div>'
  +'<div class="alb-msg" data-kind="chat">……只发给你。别给别人看。</div>'
@@ -38453,7 +38453,7 @@ function na_fdSay(tx){na_fdZika={tx:tx,when:'刚刚 · 字卡'};var el=document.
  if(el){el.textContent=tx;document.getElementById('fdZikaWhen').textContent=na_fdZika.when}}
 function na_fdSyncCoins(){var b=document.getElementById('fdCoinBtn');if(b)b.textContent='零钱 ¥'+na_fmt(na_coins);
  var cb=document.getElementById('coinBal');if(cb)cb.textContent=na_fmt(na_coins)}
-function na_fdAddCoins(){na_coins+=500;na_fdSyncCoins();na_renderFood();na_toast('fdToast','演示零钱 +¥500，不花真钱')}
+function na_fdAddCoins(){na_coins+=500;na_fdSyncCoins();na_renderFood();na_toast('fdToast','零钱 +¥500，不花真钱')}
 function na_fdQuerySet(na_v){na_fdQuery=na_v.trim();na_renderFoodList()}
 function na_fdTabSet(t){na_fdTab=t;na_renderFood(true)}
 function na_fdCatSet(c){na_fdCat=c;na_renderFood()}
@@ -38537,7 +38537,7 @@ function na_fdMineHtml(){
   +'<div class="tx">微信零钱 <b style="color:#07c160">¥'+na_fmt(na_coins)+'</b> · 站内金币换算</div>'
   +'<div class="when">微信支付结算 · 模拟不花真钱 · 和市集共用余额</div></div></div>'
   +'<div class="fd-mine-card">'
-  +'<button class="fd-mine-row" onclick="na_fdAddCoins()">'+na_ico('wallet')+'演示零钱<span class="r">'+na_ico('plus')+'¥500 '+na_ico('chevR')+'</span></button>'
+  +'<button class="fd-mine-row" onclick="na_fdAddCoins()">'+na_ico('wallet')+'零钱<span class="r">'+na_ico('plus')+'¥500 '+na_ico('chevR')+'</span></button>'
   +'<button class="fd-mine-row" onclick="na_fdAddrOpen()">'
   +na_ico('pin')
   +'送达地址<span class="r">'+na_FD_ADDRS[na_fdAddr].tag+' '+na_ico('chevR')+'</span></button>'
@@ -38654,8 +38654,8 @@ function na_renderFdCk(keep){var s=na_FD_SHOPS[na_fdShop],el=document.getElement
   +'<div class="fd-ck-sec" style="margin-bottom:16px"><h4>付款方式</h4>'
   +'<div class="fd-ck-row"><span><span class="wx-badge">'+na_wxLogo()+'微信支付</span><br><span class="grey">零钱余额 ¥'+na_fmt(na_coins)+'（站内金币换算）· 银行卡也能选 · 模拟不花真钱</span></span>'
   +'<span class="r" style="color:#07c160;font-weight:700">¥'+na_fmt(c.pay)+'</span></div>'
-  +(c.pay>na_coins?'<p class="note-line" style="color:#07c160;margin-top:8px">零钱不够：付款时改用银行卡，或点下面加演示零钱。</p>'
-   +'<button class="pill" style="margin-top:9px" onclick="na_fdAddCoins();na_renderFdCk(true)">'+na_ico('plus')+'演示零钱 ¥500</button>':'')
+  +(c.pay>na_coins?'<p class="note-line" style="color:#07c160;margin-top:8px">零钱不够：付款时改用银行卡，或点下面加零钱。</p>'
+   +'<button class="pill" style="margin-top:9px" onclick="na_fdAddCoins();na_renderFdCk(true)">'+na_ico('plus')+'零钱 ¥500</button>':'')
   +'</div></div>'
   +'<div class="fd-paybar"><div class="amt">应付<b>¥'+na_fmt(c.pay)+'</b></div>'
   +'<button class="pay" style="background:#07c160;box-shadow:0 10px 24px rgba(7,193,96,.3)" onclick="na_wxPayFood()">微信支付</button></div>';
@@ -38762,7 +38762,7 @@ var na_STORE_APPS=[
   na_shots:['全屏上下滑','爱心评论收藏','他的主页'],na_feat:'照真抖音的版式，他发影片你刷到，点头像进他的主页。',
   na_full:['推荐流全屏上下滑，双击爱心','评论、收藏、分享都在右侧竖排','底部是我自己的主页，点他头像才是他的','开屏照真版式：黑底白字加音符标志，停留约 1.5 秒淡入，点一下跳过','开屏图可上传自己的图替换预设']},
  {id:'na_xhs',na_data:'笔记 6 篇 · 收藏 18 · 微信零钱余额还在',na_name:'仿小红书',na_intro:'双列瀑布流图文，还有市集',na_bg:'linear-gradient(145deg,#ff5a6e,#ff2442)',na_installed:false,na_view:'xhs',
-  na_shots:['发现瀑布流','市集买礼物','他的笔记'],na_feat:'照真小红书的版式，发现、市集、讯息、我都在。',
+  na_shots:['发现瀑布流','市集买礼物','他的笔记'],na_feat:'照真小红书的版式，发现、市集、消息、我都在。',
   na_full:['双列瀑布流，点开看图文和评论','市集结算走微信支付（零钱／银行卡、输密码），买好送给梦角他回字卡','底部是我自己的主页，点他头像才是他的','开屏照真版式：红底白字，停留约 1.5 秒进发现页，点一下跳过','开屏图可上传自己的图替换预设']},
  {id:'loc',na_data:'他的城市北京 · 锚点设好了 · 他会随机走动',na_name:'地点',na_intro:'真地图上看他在哪，偶尔来你身边',na_bg:'linear-gradient(145deg,#9db8a4,#5f7a68)',na_installed:true,na_view:'loc',
   na_shots:['全屏真地图','两个头像钉子','锁定他跟随'],na_feat:'他在他的城市里随机走动、随机停留，偶尔离开自己的城市来到你身边。钉子一步一步走，不瞬移。',
@@ -38784,10 +38784,10 @@ var na_STORE_APPS=[
   na_full:['一起调：你调色，他在旁边用字卡加油、吐槽你调偏了','轮流 PK：同一题你调完换他调，他的准度受当时情绪影响，赢的心动涨','季节筛选、洗牌、自选 HEX、每日挑战简单普通困难，色卡本和最佳成绩卸载了也留着','颜料连点加很多坨、一次加 x1/x2/x3/x5 坨，搅一次全化开；顺序和倒半时机影响结果，配方顺序倒半全对才 100%']},
  {id:'album',na_data:'照片 18 张 · 聊天截图 7 张 · 收藏 5 张 · 自建相簿 2 个',na_name:'相簿',na_intro:'聊天截图和他发的照片，按日期收好',na_bg:'linear-gradient(145deg,#f3c6d3,#a9c3d8)',na_installed:true,na_view:'album',
   na_shots:['按日期分组','他截的／我截的','全屏左右滑'],na_feat:'他随机截的、你截的、他发的照片都存进这里，像真手机相簿一样按年／月／日分组，右边时间轴一拉就到那个月。',
-  na_full:['他会随机截下聊天记录存进站内相簿，标“他截的”，截了用字卡通知你','你在站内截图照旧直接存手机相簿，同一张同时自动存一份进站内相簿，按日期分组','三列网格，点开全屏左右滑，双击放大拖着看','收藏爱心、自建相簿分类：聊天截图／他／一起／收藏，还能自己建','搜寻日期或关键字，例：12月25日','每个梦角的相簿分开，不串台','卸载只是图标消失，照片、收藏、分类全部留着，装回来原样还在']},
+  na_full:['他会随机截下聊天记录存进站内相簿，标“他截的”，截了用字卡通知你','你在站内截图照旧直接存手机相簿，同一张同时自动存一份进站内相簿，按日期分组','三列网格，点开全屏左右滑，双击放大拖着看','收藏爱心、自建相簿分类：聊天截图／他／一起／收藏，还能自己建','搜索日期或关键字，例：12月25日','每个梦角的相簿分开，不串台','卸载只是图标消失，照片、收藏、分类全部留着，装回来原样还在']},
  {id:'food',na_data:'订单 6 单 · 优惠券 2 张 · 收藏店家 3 家 · 微信零钱余额还在',na_name:'外卖',na_intro:'点奶茶夜宵，他帮你点、一起拼单',na_bg:'linear-gradient(145deg,#eda9be,#d96b8c)',na_installed:false,na_view:'food',
-  na_shots:['附近商家','进店点餐拼单','骑手地图追踪'],na_feat:'仿真外卖版式，韩系配色：定位、搜寻、分类、商家评分月售起送配送费、进店菜单购物车、优惠券、微信支付结算、骑手地图追踪，送达他发字卡。',
-  na_full:['分类：奶茶、甜品、快餐、夜宵，搜寻和排序都能用','他帮你点：他随机选店下单，字卡告诉你点了什么','点给他吃：送到他那里，他收到用字卡回你','一起拼单：他自己加一样，钱一人一半','他催你吃饭：到饭点他用字卡催，配送中也会提醒趁热吃','结算走微信支付，跟微信商城一样：零钱／银行卡、输密码、支付成功绿勾；模拟支付，零钱用站内金币换算，不花真钱','卸载只是图标消失，订单、优惠券、收藏店家全部留着，装回来原样还在']},
+  na_shots:['附近商家','进店点餐拼单','骑手地图追踪'],na_feat:'仿真外卖版式，韩系配色：定位、搜索、分类、商家评分月售起送配送费、进店菜单购物车、优惠券、微信支付结算、骑手地图追踪，送达他发字卡。',
+  na_full:['分类：奶茶、甜品、快餐、夜宵，搜索和排序都能用','他帮你点：他随机选店下单，字卡告诉你点了什么','点给他吃：送到他那里，他收到用字卡回你','一起拼单：他自己加一样，钱一人一半','他催你吃饭：到饭点他用字卡催，配送中也会提醒趁热吃','结算走微信支付，跟微信商城一样：零钱／银行卡、输密码、支付成功绿勾；模拟支付，零钱用站内金币换算，不花真钱','卸载只是图标消失，订单、优惠券、收藏店家全部留着，装回来原样还在']},
  {id:'settings',na_data:'几率和美化设置都在',na_name:'设置',na_intro:'几率、字卡库、美化都在这',na_bg:'linear-gradient(145deg,#c9c9c4,#8a8a84)',na_core:true,na_installed:true,na_view:null,
   na_shots:['几率设置','字卡库','美化'],na_feat:'所有开关和几率都在设置里。设置是核心，不能卸载。',
   na_full:['查岗、主动、回复几率自己填','字卡库、贴图库、语音库集中管理','字体和美化每个梦角分开','设置是核心，不可卸载']},
@@ -39184,7 +39184,7 @@ function na_bgmUpload(){var inp=document.createElement('input');inp.type='file';
   if(f.size>8*1024*1024){alert('音频太大了，选 8MB 以内的');return}
   var r=new FileReader();r.onload=function(){na_postCfg().bgm.push({name:f.name,src:r.result});na_save();na_openProfMenu('dy')};r.readAsDataURL(f)};inp.click()}
 function na_bgmSearch(){var q=prompt('搜歌名');if(!q)return;
- var box=document.getElementById('naBgmResults');if(box)box.innerHTML='<p style="color:#999">搜寻中…</p>';
+ var box=document.getElementById('naBgmResults');if(box)box.innerHTML='<p style="color:#999">搜索中…</p>';
  var done=function(list){if(!box)return;
   box.innerHTML=list.length?list.map(function(s,i){return '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f3f3f3"><span>'+na_esc(s.name)+' · '+na_esc(s.artist||'')+'</span><button onclick="na_bgmAddSearch('+i+')">加入</button></div>'}).join(''):'<p style="color:#999">没搜到，换个词或上传音频</p>';
   window._naBgmList=list};
@@ -39394,7 +39394,7 @@ na_boot();
 
 </script>
 <!--NA-END-->
-<!--SY_MAIN_END_20261226-96-->
+<!--SY_MAIN_END_20261226-97-->
 <style id="naScaleFix">
 /* 真小红书/抖音比例：整体缩小，不像老人机 */
 .na-root .xhs-top{padding:10px 13px 7px;gap:10px}
@@ -40688,6 +40688,241 @@ var sx=0,sy=0,tr=false;
 document.addEventListener('touchstart',function(e){var t=e.touches&&e.touches[0];if(!t)return;tr=t.clientX<28;sx=t.clientX;sy=t.clientY},{passive:true,capture:true});
 document.addEventListener('touchend',function(e){if(!tr)return;tr=false;var t=e.changedTouches&&e.changedTouches[0];if(!t)return;
  if(t.clientX-sx>70&&Math.abs(t.clientY-sy)<60)e.stopPropagation()},{passive:true,capture:true});
+})();
+</script>
+<style id="naFix97Css">
+/* 小组件拖动尺寸锁定：ghost 不放大，宽高就是原尺寸 */
+.ghost{transform:scale(1)!important;box-sizing:border-box!important}
+.wg-ghost{transform:scale(1)!important}
+.ghost.free-item{height:auto}
+</style>
+<script id="naFix97">
+(function(){
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast97(t){try{if(typeof toast==='function'){toast(t);return}}catch(e){}}
+
+/* ===== 1. 存档竞态：作品/笔记不再被空数组覆盖 =====
+   开机时梦角还没载入，na_save 定时器触发时当前梦角已切换，
+   空的 na_dyVids/na_notes 会把已存作品写成空。保存前先同步到当前梦角。 */
+var syncedCid=null;
+if(typeof na_syncChar==='function'){
+ var origSync97=na_syncChar;
+ na_syncChar=function(f){syncedCid=(typeof na_char==='function')?na_char().id:null;origSync97(f);syncedCid=(typeof na_char==='function')?na_char().id:null};
+}
+if(typeof na_save==='function'){
+ var origSave97=na_save;
+ na_save=function(){
+  try{
+   var cid=(typeof na_char==='function')?na_char().id:null;
+   if(cid&&syncedCid!==cid&&typeof na_syncChar==='function')na_syncChar();
+   /* 双保险：当前作品为空但存档里有，绝不覆盖 */
+   if(typeof na_cstate==='function'){
+    var cs=na_cstate();
+    if((!na_dyVids||!na_dyVids.length)&&cs.dyWorks&&cs.dyWorks.length)na_dyVids=cs.dyWorks;
+    if((!na_notes||!na_notes.length)&&cs.xhsNotes&&cs.xhsNotes.length)na_notes=cs.xhsNotes;
+   }
+  }catch(e){}
+  origSave97();
+ };
+}
+
+/* ===== 2. 全局右滑返回：主站逐页 + NA 子页 ===== */
+var hist97=[];
+if(typeof setScreen==='function'){
+ var origSet97=setScreen;
+ setScreen=function(id){
+  try{
+   var cur=(typeof activeScreen!=='undefined')?activeScreen:null;
+   if(cur&&id&&cur!==id&&!window.__na97Backing){
+    if(hist97[hist97.length-1]!==cur)hist97.push(cur);
+    if(hist97.length>30)hist97.shift();
+   }
+  }catch(e){}
+  return origSet97.apply(this,arguments);
+ };
+}
+window.na97MainBack=function(){
+ var cur=(typeof activeScreen!=='undefined')?activeScreen:null;
+ if(!cur||cur==='homeScreen'||cur==='lockScreen')return false;
+ if(cur==='callScreen')return false; /* 通话中不滑走 */
+ var prev=null;
+ while(hist97.length){var h=hist97.pop();if(h&&h!==cur&&document.getElementById(h)){prev=h;break}}
+ if(!prev){
+  var map={chatScreen:'wechatScreen',imsgScreen:'imsgContactsScreen',imsgInfoScreen:'imsgScreen',
+   moruChatScreen:'moruContactsScreen',chuanxunChatScreen:'chuanxunContactsScreen',
+   threadsScreen:'threadsContactsScreen',ordersScreen:'shopScreen',shopMeScreen:'shopScreen',
+   letterReadScreen:'lettersScreen',letterWriteScreen:'lettersScreen',
+   musicSetScreen:'musicScreen',musicTgScreen:'musicScreen'};
+  prev=map[cur]||'homeScreen';
+ }
+ window.__na97Backing=true;
+ try{setScreen(prev)}catch(e){}
+ window.__na97Backing=false;
+ return true;
+};
+var sx97=0,sy97=0,tr97=false;
+document.addEventListener('touchstart',function(e){
+ var t=e.touches&&e.touches[0];if(!t)return;
+ tr97=t.clientX<28;sx97=t.clientX;sy97=t.clientY;
+},{passive:true,capture:true});
+document.addEventListener('touchend',function(e){
+ if(!tr97)return;tr97=false;
+ var t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+ if(t.clientX-sx97<=70||Math.abs(t.clientY-sy97)>=60)return;
+ var root=document.querySelector('.na-root');
+ if(root&&root.style.display!=='none'&&root.style.display!=='')return; /* NA 自己的返回栈处理 */
+ na97MainBack();
+},{passive:true,capture:true});
+
+/* NA 返回栈先关 97 的 sheet */
+if(window.na_edgeBack95){
+ var origEdge97=window.na_edgeBack95;
+ window.na_edgeBack95=function(){
+  var s=document.getElementById('na97Sheet');if(s){s.remove();return true}
+  return origEdge97();
+ };
+}
+
+/* ===== 3. 通用 sheet（死按钮接真动作） ===== */
+window.na97Sheet=function(title,bodyHtml){
+ var old=document.getElementById('na97Sheet');if(old)old.remove();
+ var d=document.createElement('div');d.id='na97Sheet';
+ d.style.cssText='position:absolute;inset:0;z-index:2147483005;background:rgba(0,0,0,.35);display:flex;align-items:flex-end';
+ d.innerHTML='<div style="background:#fff;width:100%;max-height:82%;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))">'
+  +'<div style="display:flex;align-items:center;gap:10px"><b style="flex:1;font-size:16px">'+esc(title)+'</b>'
+  +'<button id="na97SheetX" aria-label="关闭" style="width:32px;height:32px;border-radius:50%;background:#f5f5f5;font-size:15px">✕</button></div>'
+  +'<div style="margin-top:12px">'+bodyHtml+'</div></div>';
+ d.onclick=function(e){if(e.target===d)d.remove()};
+ (document.querySelector('.na-root')||document.body).appendChild(d);
+ d.querySelector('#na97SheetX').onclick=function(){d.remove()};
+ return d;
+};
+function empty97(t){return '<p style="color:#999;text-align:center;font-size:13.5px;line-height:1.9;padding:26px 10px">'+esc(t)+'</p>'}
+function row97(label,sub,fn){return '<button class="na97-row" data-fn="'+fn+'" style="display:flex;width:100%;text-align:left;align-items:center;gap:10px;padding:14px 4px;border-bottom:1px solid #f3f3f3;background:none"><span style="flex:1"><b style="font-size:15px;display:block">'+esc(label)+'</b>'+(sub?'<span style="color:#999;font-size:12.5px">'+esc(sub)+'</span>':'')+'</span><span style="color:#ccc">›</span></button>'}
+function chars97(){try{return na_chars()}catch(e){return[]}}
+function charRows97(app){
+ return chars97().map(function(c){
+  return '<button class="na97-row" data-fn="dm:'+app+':'+c.id+'" style="display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #f3f3f3;background:none">'
+   +na_avaHtml(c,44)+'<b style="flex:1;font-size:15px">'+esc(c.name)+'</b><span style="color:#999;font-size:12.5px">发私信</span></button>';
+ }).join('')||empty97('还没有梦角');
+}
+function likes97(){
+ var out=[];
+ try{(na_dyVids||[]).forEach(function(v){if(v.liked)out.push('抖音作品：'+(v.cap||'图文作品'))});
+ (na_notes||[]).forEach(function(n){if(n.liked)out.push('小红书笔记：'+(n.title||'笔记'))})}catch(e){}
+ return out;
+}
+function cmts97(){
+ var out=[];
+ try{(na_dyVids||[]).forEach(function(v){(v.comments||[]).forEach(function(c){out.push((c.me?'我':na_char().name)+'：'+c.t)})});
+ (na_notes||[]).forEach(function(n){(n.comments||[]).forEach(function(c){out.push((c.me?'我':na_char().name)+'：'+c.t)})})}catch(e){}
+ return out;
+}
+window.na97Action=function(fn){
+ var s=document.getElementById('na97Sheet');if(s)s.remove();
+ try{
+  if(fn.indexOf('dm:')===0){var p=fn.split(':');na_openDM(p[1],p[2]);return}
+  if(fn==='dyUpload')na_dyUpload();
+  else if(fn==='dyHis')na_dyHisPost();
+  else if(fn==='xhsUpload')na_xhsUpload();
+  else if(fn==='xhsHis')na_xhsHisPost();
+  else if(fn==='dyMsg')na_dyNav('msg');
+  else if(fn==='xhsMsg')na_xhsNav('msg');
+  else if(fn==='market')na_xhsNav('market');
+  else if(fn==='dyMe')na_dyNav('me');
+  else if(fn==='xhsMe')na_xhsNav('me');
+ }catch(e){}
+};
+document.addEventListener('click',function(e){
+ var r=e.target.closest&&e.target.closest('.na97-row');
+ if(r){e.preventDefault();na97Action(r.dataset.fn);return}
+ var b=e.target.closest&&e.target.closest('#v-douyin button,#v-xhs button');
+ if(!b)return;
+ var tx=(b.textContent||'').replace(/\s+/g,'').trim();
+ var inDy=!!b.closest('#v-douyin');
+ var app=inDy?'dy':'xhs';
+ /* 发布加号 */
+ if(b.classList.contains('dy-plus')){e.preventDefault();e.stopPropagation();
+  na97Sheet('发布',row97('上传作品','从相册选图发一条','dyUpload')+row97('他发一条','他的图 + 你的字卡文案','dyHis'));return}
+ if(b.classList.contains('xhs-plus')){e.preventDefault();e.stopPropagation();
+  na97Sheet('发布笔记',row97('上传笔记','从相册选图发一篇','xhsUpload')+row97('他发一篇','他的图 + 你的字卡文案','xhsHis'));return}
+ /* 搜索 */
+ if(b.classList.contains('search-ic')||b.classList.contains('mkt-search')||b.getAttribute('aria-label')==='搜索'||b.getAttribute('aria-label')==='搜索'){
+  e.preventDefault();e.stopPropagation();
+  var d=na97Sheet('搜索','<input id="na97Q" placeholder="搜梦角、作品、笔记" style="width:100%;box-sizing:border-box;border:0;background:#f5f5f5;border-radius:999px;padding:12px 16px;font:inherit;outline:none"><div id="na97Res" style="margin-top:8px">'+charRows97(app)+'</div>');
+  var q=d.querySelector('#na97Q');
+  q.oninput=function(){
+   var v=q.value.trim(),res='';
+   chars97().filter(function(c){return !v||c.name.indexOf(v)>=0}).forEach(function(c){
+    res+='<button class="na97-row" data-fn="dm:'+app+':'+c.id+'" style="display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #f3f3f3;background:none">'+na_avaHtml(c,44)+'<b style="flex:1;font-size:15px">'+esc(c.name)+'</b></button>'});
+   try{(na_dyVids||[]).filter(function(x){return v&&(x.cap||'').indexOf(v)>=0}).forEach(function(x){res+=row97('抖音作品',x.cap,'dyMe')});
+   (na_notes||[]).filter(function(x){return v&&((x.title||'')+(x.body||'')).indexOf(v)>=0}).forEach(function(x){res+=row97('小红书笔记',x.title,'xhsMe')})}catch(err){}
+   d.querySelector('#na97Res').innerHTML=res||empty97('没搜到，换个词试试');
+  };
+  setTimeout(function(){q.focus()},60);return}
+ if(tx==='添加好友'){e.preventDefault();na97Sheet('添加好友',charRows97('dy'));return}
+ if(tx.indexOf('新访客')===0){e.preventDefault();na97Sheet('访客记录',empty97('还没有访客记录。他来看你的主页时会出现在这里。'));return}
+ if(tx.indexOf('互动消息')===0){e.preventDefault();
+  var lk=likes97(),cm=cmts97();
+  na97Sheet('互动消息',(lk.length||cm.length)
+   ?lk.map(function(x){return row97('赞',x,'dyMsg')}).join('')+cm.map(function(x){return row97('评论',x,'dyMsg')}).join('')
+   :empty97('还没有赞和评论。有人赞你的作品时会出现在这里。'));return}
+ if(tx.indexOf('限时日常')>=0){e.preventDefault();
+  na97Sheet('限时日常',row97('上传作品','发一条日常','dyUpload')+row97('他发一条','他的图 + 你的字卡文案','dyHis'));return}
+ if(tx==='我的订单'){e.preventDefault();na97Sheet('我的订单',empty97('还没有订单。在小红书市集或外卖下单后会出现在这里。'));return}
+ if(tx==='观看历史'){e.preventDefault();
+  var seen=[];try{(na_dyVids||[]).forEach(function(v){seen.push(v.cap||'图文作品')})}catch(err){}
+  na97Sheet('观看历史',seen.length?seen.map(function(x){return row97(x,'','dyMe')}).join(''):empty97('还没有看过的作品。'));return}
+ if(tx==='我的钱包'||tx.indexOf('钱包')===0){e.preventDefault();
+  var bal='';try{bal='零钱 ¥'+(typeof na_coins!=='undefined'?na_coins:0)}catch(err){}
+  na97Sheet('钱包',row97(bal,'站内零钱，市集和外卖结算用','market'));return}
+ if(tx==='我的预约'){e.preventDefault();na97Sheet('我的预约',empty97('还没有预约。'));return}
+ if(tx==='全部功能'){e.preventDefault();
+  na97Sheet('全部功能',row97('我的订单','','dyMe')+row97('观看历史','','dyMe')+row97('我的钱包','','dyMe')+row97('编辑主页','头像、背景、名字、简介','dyMe'));return}
+ if(tx==='发现群聊'){e.preventDefault();na97Sheet('群聊',charRows97('xhs'));return}
+ if(tx==='赞和收藏'){e.preventDefault();var l2=likes97();
+  na97Sheet('赞和收藏',l2.length?l2.map(function(x){return row97(x,'','xhsMsg')}).join(''):empty97('还没有赞和收藏。'));return}
+ if(tx==='新增关注'){e.preventDefault();na97Sheet('新增关注',charRows97('xhs'));return}
+ if(tx==='评论和@'||tx==='评论和 @'){e.preventDefault();var c2=cmts97();
+  na97Sheet('评论和 @',c2.length?c2.map(function(x){return row97(x,'','xhsMsg')}).join(''):empty97('还没有评论。'));return}
+ if(tx.indexOf('浏览记录')===0){e.preventDefault();
+  var sn=[];try{(na_notes||[]).forEach(function(n){sn.push(n.title||'笔记')})}catch(err){}
+  na97Sheet('浏览记录',sn.length?sn.map(function(x){return row97(x,'','xhsMe')}).join(''):empty97('还没有看过的笔记。'));return}
+ if(tx.indexOf('群组聊天')===0){e.preventDefault();na97Sheet('群组聊天',charRows97('xhs'));return}
+},true);
+
+/* ===== 4. 假数字/写死内容清理（渲染后修正） ===== */
+function fix97(){
+ try{
+  document.querySelectorAll('#v-douyin .bdg,#v-xhs .bdg').forEach(function(b){b.style.display='none'});
+  document.querySelectorAll('#v-douyin button').forEach(function(b){
+   if((b.textContent||'').indexOf('新访客')>=0)b.innerHTML=b.innerHTML.replace(/新访客\s*\d+/,'新访客');
+  });
+  var c=(typeof na_char==='function')?na_char():{name:'他',bio:''};
+  document.querySelectorAll('.dy-meta .na_name button').forEach(function(b){b.textContent='@'+c.name});
+  var did=document.querySelector('#dyDreamPanel .did');
+  if(did)did.textContent='抖音号：'+(c.dyId||'未设置');
+  var xid=document.querySelector('#xhsDreamPanel .xid');
+  if(xid)xid.innerHTML='小红书号：'+esc(c.xhsId||'未设置')+((typeof na_himPlace!=='undefined'&&na_himPlace)?'<br>IP：'+esc(String(na_himPlace).split(' · ')[0]):'');
+  document.querySelectorAll('#dyDreamPanel .dy-bio,#xhsDreamPanel .xhs-bio').forEach(function(p){
+   if(p.textContent.indexOf('雪、冰可可、桃子')>=0)p.textContent=c.bio||'';
+  });
+  document.querySelectorAll('#dyDreamPanel .dy-tags span').forEach(function(s){
+   if(s.textContent==='北京'||s.textContent==='上海')s.textContent=(typeof na_himPlace!=='undefined'&&na_himPlace)?String(na_himPlace).split(' · ')[0]:'';
+  });
+  document.querySelectorAll('#dyPanel-me .dy-tags span').forEach(function(s){
+   if(s.textContent==='只陪一个人')s.textContent='只陪你一个人';
+  });
+  /* 市集假销量/演示余额 */
+  document.querySelectorAll('#xhsPanel-market *').forEach(function(el){
+   if(el.children.length===0&&/已售/.test(el.textContent||''))el.textContent=el.textContent.replace(/已售\s*[\d.]+万?/g,'').trim();
+  });
+ }catch(e){}
+}
+['na_renderDyProfiles','na_renderXhsProfiles','na_renderDyLists','na_renderXhsLists','na_renderMarket'].forEach(function(fn){
+ if(typeof window[fn]==='function'){var o=window[fn];window[fn]=function(){var r=o.apply(this,arguments);fix97();return r}}
+});
+setInterval(fix97,1500);setTimeout(fix97,600);
 })();
 </script>
 </body>
