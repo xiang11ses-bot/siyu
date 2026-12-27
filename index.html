@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-168">
+<meta name="sy-version" content="20261226-169">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -957,7 +957,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
    壁紙閃:見上方CSS。
    雲同步:定點補丁改閒置同步,見patch168。 */
 (function(){try{
- var lastAct=0;
+ var lastAct=0,bootT0169=Date.now();
  ['pointerdown','pointermove','keydown','touchmove','wheel'].forEach(function(ev){
   document.addEventListener(ev,function(){lastAct=Date.now()},{passive:true,capture:true});
  });
@@ -968,7 +968,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
    if(typeof fn==='function'&&delay>=1500&&delay<=5000){
     var wrapped=function(){
      if(document.hidden)return;
-     if(Date.now()-lastAct<900)return; /* 操作中跳過本輪,不搶主線程 */
+     if(Date.now()-lastAct<900&&Date.now()-bootT0169>25000)return; /*169 開機期不跳過,操作期避開*/
      return fn.apply(this,arguments);
     };
     var id=null;
@@ -989,6 +989,51 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
 }catch(e){}})();
 </script>
 <!--NA168-END-->
+<!--NA169-START-->
+<script>/* na169 進站單一權威(衝突審計後)。
+   審計:封面同時被開屏腳本/na154 showCover/na159/na161-167/看門狗
+   多方開關,互相打架(撤了又被showCover拉回、點進入被enterIsland拒);
+   na168計時包裝把開機tick(1.5-5s)在操作中跳過,用戶越點越不撤封面;
+   IDB attempt每4-6秒再開一條全庫掃描,數據多的人三條並行掃描互搶。
+   本模組:封面只撤一次並閂鎖,任何模組拉回都被壓下;6秒必撤到
+   登入門/鎖屏(靜態DOM),不等主程式;點封面任意處即撤。
+   數據不動:只改封面可見性。 */
+(function(){try{
+ var t0=Date.now(),latched=0;
+ function $(id){return document.getElementById(id)}
+ function dismiss(){
+  var sp=$('sySplash');
+  if(sp){sp.classList.add('sy-fade');sp.style.pointerEvents='none';sp.style.display='none'}
+  window.__xzSplashPending=false;window.__na169Entered=1;latched=1;
+  try{var l=$('lockScreen');if(l&&!window.__earlyUnlocked)l.classList.remove('booting')}catch(e){}
+ }
+ function tick(){try{
+  try{console.log('SIYU_CMD:bootAlive169:1')}catch(e){}
+  var sp=$('sySplash'),gate=$('syGate');
+  var gateOn=gate&&!gate.classList.contains('sy-gate-hide')&&gate.style.display!=='none';
+  if(latched){ /* 閂鎖後封面不許任何模組拉回 */
+   if(sp&&sp.style.display!=='none'){sp.style.display='none';sp.style.pointerEvents='none'}
+   return;
+  }
+  if(window.__appReady||gateOn||Date.now()-t0>6000)dismiss();
+ }catch(e){}}
+ document.addEventListener('click',function(e){
+  try{var t=e.target;if(t&&t.closest&&t.closest('#sySplash'))dismiss()}catch(_){}
+ },true);
+ var iv=setInterval(tick,400);tick();
+ setTimeout(function(){clearInterval(iv);setInterval(tick,3000)},60000);
+ /* 新APP寫死Load名:na102清理只在進站初期跑,後建的下廚氣泡漏網;
+    可見且含Load才補跑,不常掃。 */
+ setInterval(function(){try{
+  if(!window.__appReady||!window.__na102)return;
+  var r=document.querySelector('.na-root');
+  if(r&&r.offsetParent!==null&&r.textContent.indexOf('Load')>=0)window.__na102.sync();
+ }catch(e){}},3000);
+ window.__na169={dismiss:dismiss,tick:tick};
+}catch(e){}})();
+</script>
+<!--NA169-END-->
+
 
 
 
@@ -7081,10 +7126,12 @@ r.onerror=function(){reject(r.error)};
 r.onblocked=function(){reject(new Error('blocked'))};
 r.onsuccess=function(){
 var db=r.result,map=new Map();
-var t=db.transaction('kv','readonly'),c=t.objectStore('kv').openCursor();
-var __stall159=setTimeout(function(){reject(new Error('idb stall'))},6000);
-c.onsuccess=function(){clearTimeout(__stall159);__stall159=setTimeout(function(){reject(new Error('idb stall'))},6000);var cur=c.result;if(cur){map.set(cur.key,cur.value);cur.continue()}else{clearTimeout(__stall159);done()}};
-c.onerror=function(){reject(c.error)};
+var t=db.transaction('kv','readonly'),st169=t.objectStore('kv');
+var kr169=st169.getAllKeys(),vr169=st169.getAll(),kd169=false,vd169=false;
+var __stall169=setTimeout(function(){if(!(kd169&&vd169))reject(new Error('idb stall'))},25000); /*169 大數據耐心等,不6秒判死重掃*/
+kr169.onsuccess=function(){kd169=true;if(vd169)fill169()};vr169.onsuccess=function(){vd169=true;if(kd169)fill169()};
+kr169.onerror=vr169.onerror=function(){clearTimeout(__stall169);reject(kr169.error||vr169.error)};
+function fill169(){clearTimeout(__stall169);var ks=kr169.result,vs=vr169.result,i=0;(function chunk169(){var e169=Math.min(ks.length,i+200);for(;i<e169;i++)map.set(ks[i],vs[i]);if(i<ks.length)setTimeout(chunk169,0);else done()})()}
 var pending=Promise.resolve();
 function bad(){window.__lsxFail=(window.__lsxFail||0)+1;try{window.dispatchEvent(new Event('lsx-fail'))}catch(e){}}
 function run(fn){var p=new Promise(function(res){
@@ -7117,11 +7164,11 @@ var force=/[?&]ls=1/.test(location.search);
 if(force||!window.indexedDB){start(null);return}
 /* 数据都在 IndexedDB 里：重新打开 / 清后台后 IndexedDB 偶尔会慢几秒，绝不能因为慢就改用空的 localStorage（那样聊天记录会“消失”）。
    这里最多重试 4 次、总共等待约 30 秒；只有彻底打不开才降级。 */
-var tries=0;
+var tries=0,idbInFlight169=false;
 function attempt(){
-tries++;var n=tries;
-var t=setTimeout(function(){if(started)return;if(n<3)attempt();else{window.__lsxDegraded=1;start(null)}},4000);
-initIDB().then(function(shim){clearTimeout(t);start(shim);try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}).catch(function(){clearTimeout(t);if(started)return;if(n<3&&tries<=n){setTimeout(attempt,600)}else if(tries<=n){window.__lsxDegraded=1;start(null)}});
+if(started||idbInFlight169)return;idbInFlight169=true;tries++;var n=tries;
+var t=setTimeout(function(){idbInFlight169=false;if(started)return;if(n<2)attempt();else{try{var h=document.getElementById('syLoadHint');if(h)h.textContent='载入还没成功，点封面重新载入，资料都在'}catch(e){}try{var sp=document.getElementById('sySplash');if(sp)sp.onclick=function(){location.reload()}}catch(e){}}},30000); /*169 單飛耐心等,不並行掃庫,不降級空庫*/
+initIDB().then(function(shim){clearTimeout(t);idbInFlight169=false;start(shim);try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}).catch(function(){clearTimeout(t);idbInFlight169=false;if(started)return;if(n<2)setTimeout(attempt,800);else{try{var h=document.getElementById('syLoadHint');if(h)h.textContent='载入还没成功，点封面重新载入，资料都在'}catch(e){}}});
 }
 attempt();
 /* 退到后台 / 关闭页面前，立刻把待写入的数据落盘 */
@@ -28278,7 +28325,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-168',SY_SW_VER=327;
+var SY_VERSION='20261226-169',SY_SW_VER=328;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -55526,6 +55573,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-168-->
+<!--SY_MAIN_END_20261226-169-->
 </body>
 </html>
