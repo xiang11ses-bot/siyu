@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-166">
+<meta name="sy-version" content="20261226-167">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -174,6 +174,7 @@ function uiVisible(){
  try{var ss=document.querySelectorAll('.screen,[id$="Screen"],.nb-overlay');for(var i=0;i<ss.length;i++){if(ss[i].id!=='lockScreen'&&vis(ss[i]))return true}}catch(e){}
  return false}
 function showCover(){
+ if(window.__appReady&&window.__syBooted)return; /*167 已進站封面不回來,防封面桌面互閃*/
  try{document.documentElement.classList.remove('sy-ready')}catch(e){}
  var sp=el('sySplash');
  if(sp){sp.style.display='';sp.classList.remove('sy-fade');sp.style.pointerEvents='';window.__xzSplashPending=true;return}
@@ -181,7 +182,7 @@ function showCover(){
 function hideCover(){
  var sp=el('sySplash');if(!sp||sp.style.display==='none')return;
  sp.classList.add('sy-fade');sp.style.pointerEvents='none';
- setTimeout(function(){if(uiVisible()){sp.style.display='none';window.__xzSplashPending=false}else showCover()},520)}
+ setTimeout(function(){if(uiVisible()||(window.__appReady&&window.__syBooted)){sp.style.display='none';window.__xzSplashPending=false}else showCover()},520)} /*167*/
 function ensureUI(){
  /* 主程式說就緒卻沒界面：多半鎖屏還掛 booting、桌面被 na129 藏住或沒 active。
     只救界面可見性，不動資料/布局。 */
@@ -878,13 +879,68 @@ window.__na159={rescue:rescue,enter:enter,tick:tick,readHash:readHash};
     throw new Error('照片读取失败');
    });
  };
- var iv=setInterval(tick,600);tick();
+ var iv=setInterval(tick,1500);tick(); /*167 降頻防閃*/
  setTimeout(function(){clearInterval(iv);setInterval(tick,3000)},90000);
  window.__na166={tick:tick,dismissSplash:dismissSplash,fixScreens:fixScreens,
   readImage:window.__readImage166};
 }catch(e){}})();
 </script>
 <!--NA166-END-->
+<!--NA167-START-->
+<style id="na167Css">
+/*167 登入門點不動輸不了:登入門置於一切覆蓋層之上,輸入/按鈕強制可點可輸;
+  登入門在時封面/密碼盤/更新條不許蓋它。*/
+#syGate{z-index:2147483000!important;pointer-events:auto!important}
+#syGate .sy-gate-card,#syGate input,#syGate button{pointer-events:auto!important;touch-action:manipulation}
+#syGate input{font-size:16px!important;-webkit-user-select:text!important;user-select:text!important}
+body:has(#syGate:not(.sy-gate-hide)) #sySplash,
+body:has(#syGate:not(.sy-gate-hide)) #pinEntry,
+body:has(#syGate:not(.sy-gate-hide)) #syApkUpdateBar{display:none!important}
+</style>
+<script>/* na167 卡註冊登入頁點不動輸不了+雲同步無效+閃屏/封面桌面互閃(頁面側,head最早)。
+   登入門:z-index只100000,更新條/面板z高它百倍,封面/密碼盤也可能蓋;
+     本模組CSS置頂+登入門在時撤封面/密碼盤/更新條,點輸入框強制聚焦,
+     提交卡住25秒自動解鎖可重試。表單被重刷清空由定點補丁保留已輸入。
+   封面桌面互閃:na154 tick在uiVisible瞬間誤判false時把封面拉回,
+     下一tick又撤,封面/桌面互閃。進站成功後封面永久退場,本模組守住。
+   聊天閃:尾部十幾個模組250-900ms永久掃DOM,定點補丁降頻到1.5-4秒。
+   雲同步無效:syncNow在雲端沒變時直接回「已同步」不看本地改動,
+     定點補丁改本地有改動先上傳;防抖60秒->6秒,寫入即標髒。 */
+(function(){try{
+ var busySince=0;
+ function $(id){return document.getElementById(id)}
+ function gateOn(){var g=$('syGate');return !!(g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none')}
+ function tick(){try{
+  try{console.log('SIYU_CMD:bootAlive167:1')}catch(e){}
+  if(gateOn()){
+   var sp=$('sySplash');if(sp&&sp.style.display!=='none'){sp.style.display='none';sp.style.pointerEvents='none'}
+   var p=$('pinEntry');if(p&&!p.classList.contains('hidden')){p.classList.add('hidden');p.style.pointerEvents='none'}
+   var bar=$('syApkUpdateBar');if(bar)bar.style.display='none';
+   var btn=$('syGateSubmit');
+   if(btn&&btn.disabled){if(!busySince)busySince=Date.now();
+    else if(Date.now()-busySince>25000){btn.disabled=false;busySince=0;
+     var m=$('syGateMsg');if(m)m.textContent='等太久了，检查一下网络再点一次';}}
+   else busySince=0;
+  }else if(window.__appReady&&window.__syBooted){
+   /* 已進站:封面永久退場,不許任何看門狗再拉回來互閃 */
+   var sp2=$('sySplash');
+   if(sp2&&sp2.style.display!=='none'){sp2.classList.add('sy-fade');sp2.style.pointerEvents='none';sp2.style.display='none';window.__xzSplashPending=false}
+  }
+ }catch(e){}}
+ document.addEventListener('pointerdown',function(e){try{
+  if(!gateOn())return;
+  var t=e.target;
+  if(t&&t.tagName==='INPUT'&&t.closest&&t.closest('#syGate')){
+   if(document.activeElement!==t)setTimeout(function(){try{t.focus()}catch(_){}},0);
+  }
+ }catch(_){}},true);
+ var iv=setInterval(tick,1000);tick();
+ setTimeout(function(){clearInterval(iv);setInterval(tick,3000)},120000);
+ window.__na167={tick:tick,gateOn:gateOn};
+}catch(e){}})();
+</script>
+<!--NA167-END-->
+
 
 
 
@@ -5377,7 +5433,8 @@ function authErrText(r,fallback){
   return fallback+(m?'（'+m+'）':'');
 }
 function showForm(mode,msg,msgOk){
-  gate.classList.remove('sy-gate-hide');
+  gate.classList.remove('sy-gate-hide');gate.style.display='';gate.style.pointerEvents='auto'; /*167*/
+  var _keep167={};['syGateEmail','syGatePass','syGateCode'].forEach(function(id){var e=document.getElementById(id);if(e&&e.value)_keep167[id]=e.value});
   var isReg=mode==='register';
   body.innerHTML=
     '<div class="sy-gate-tabs"><button type="button" id="syGateTabLogin" class="'+(isReg?'':'on')+'">登录</button>'+
@@ -5392,6 +5449,7 @@ function showForm(mode,msg,msgOk){
   document.getElementById('syGateTabLogin').onclick=function(){showForm('login')};
   document.getElementById('syGateTabReg').onclick=function(){showForm('register')};
   document.getElementById('syGateSubmit').onclick=function(){submit(mode)};
+  Object.keys(_keep167).forEach(function(id){var e=document.getElementById(id);if(e)e.value=_keep167[id]}); /*167 保留已輸入*/
   var pass=document.getElementById('syGatePass');
   pass.addEventListener('keydown',function(e){if(e.key==='Enter')submit(mode)});
 }
@@ -5485,7 +5543,7 @@ function showPending(s,msg){
 }
 function boot(){
   var s=lsGet();
-  if(!s||!s.access_token){showForm('login');return}
+  if(!s||!s.access_token){if(!document.getElementById('syGateEmail'))showForm('login');return} /*167 已有表單不重刷*/
   setTimeout(function(){enter()},4000); /*164 有本地登入先進站,連網復核背景跑,不比斷網慢*/
   var now=Math.floor(Date.now()/1000);
   var start=function(sess){
@@ -28170,7 +28228,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-166',SY_SW_VER=325;
+var SY_VERSION='20261226-167',SY_SW_VER=326;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -32218,7 +32276,7 @@ plus.onclick=()=>openLinkSheet();nav.append(plus);
 scr.append(nav);
 const syncNav=()=>{Object.entries(navBtns).forEach(([k,b])=>b.classList.toggle('on',k===page));
   nav.style.display=C.view()==='player'?'none':''};
-setInterval(syncNav,600);
+setInterval(syncNav,2000) /*167 降頻防閃*/;
 
 /* 贴连结弹窗（＋ 与我的四宫格第一格共用） */
 const sheetOv=el('div','cb-sheetov hidden');sheetOv.id='cbLinkOv';
@@ -32638,7 +32696,7 @@ setTimeout(hint,3500);
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
 var AUTH_KEY='siyu_auth_session_v1',META_KEY='sy_sync_meta_v1';
-var CAP=30*1024*1024,CHUNK=800000,DEBOUNCE=60000,AUTO_CAP=8*1024*1024,MIN_UPLOAD_GAP=5*60*1000,lastUploadAt=0,firstSyncDone=false,lastVisibleSync=0;
+var CAP=30*1024*1024,CHUNK=800000,DEBOUNCE=6000,AUTO_CAP=30*1024*1024,MIN_UPLOAD_GAP=30000 /*167 同步及時*/,lastUploadAt=0,firstSyncDone=false,lastVisibleSync=0;
 var DBS=[{name:'lpc',stores:[{n:'portraits',o:{keyPath:'id'}}]},
  {name:'lpc_ig_gallery',stores:[{n:'items',o:{keyPath:'id'}},{n:'full',o:{keyPath:'id'}}]},
  {name:'l_vid',stores:[{n:'v'}]},
@@ -33017,7 +33075,7 @@ async function syncNow(manual){
   var remoteAt=Date.parse(remote.updated_at)||0;
   var sig=await signature();
   var localChanged=dirty||(m.lastHash&&sig!==lastSig&&lastSig!=='')||(m.lastSig&&sig!==m.lastSig)||!!m.dirtyAt;
-  if(m.lastHash&&remote.hash===m.lastHash&&remoteAt<=(m.lastSyncedAt||0)+1000){say('已同步 · '+fmtTime(m.lastSyncedAt||remoteAt));return}
+  if(!localChanged&&m.lastHash&&remote.hash===m.lastHash&&remoteAt<=(m.lastSyncedAt||0)+1000){say('已同步 · '+fmtTime(m.lastSyncedAt||remoteAt));return} /*167 本地有改動先上傳,不被雲端未變擋掉*/
   if(!localHasData()){await download(s.user_id,remote);return}
   if(remoteAt>(m.lastSyncedAt||0)+1000){
    var localAt=m.dirtyAt||0;
@@ -33047,7 +33105,7 @@ function mountUI(){
  var card=document.createElement('div');card.className='settings-card';card.id='sySyncCard';
  card.style.marginTop='12px';
  card.innerHTML='<h3>账号云端同步</h3><p>梦角、字卡、聊天、设置、表情包和语音库会跟着你的账号同步，换手机或打开安卓版登录同一个账号就能接着用。改动后自动上传，冲突时以最后修改的为准，覆盖前会自动备份本机数据。</p>'+
-  '<div id="sySyncStatus" class="subnote" style="margin:8px 0">'+statusTxt+'</div>'+
+  '<div id="sySyncStatus" class="subnote" style="margin:8px 0">'+(meta().lastSyncedAt?('已同步 · '+fmtTime(meta().lastSyncedAt)):statusTxt)+'</div>'+ /*167 狀態顯示真時間*/
   '<div class="backup-actions"><button class="pri" id="sySyncNow" type="button">立即同步</button>'+
   '<button id="sySyncRestore" type="button">恢复覆盖前备份</button></div>';
  sec.appendChild(card);
@@ -33069,7 +33127,11 @@ async function start(){
   var m=meta();if(m.dirtyAt)dirty=true;
   if(m.lastSig&&lastSig&&m.lastSig!==lastSig){dirty=true;if(!m.dirtyAt){m.dirtyAt=Date.now();setMeta(m)}}
   else if(!m.lastSig&&lastSig){m.lastSig=lastSig;setMeta(m)}
-  if(window.__syGatePassed)setTimeout(function(){syncNow(false)},8000);
+  var _gateWait167=setInterval(function(){if(window.__syGatePassed){clearInterval(_gateWait167);setTimeout(function(){syncNow(false)},3000)}},2000); /*167 登入後必同步*/
+  try{if(window.LSX&&!LSX.__sySyncWrap167){LSX.__sySyncWrap167=1;var _os167=LSX.setItem,_or167=LSX.removeItem;
+   LSX.setItem=function(k,v){var r=_os167.apply(LSX,arguments);try{if(/^(l_|pc_|sy-vl-)/.test(String(k)))markDirty()}catch(e){}return r};
+   LSX.removeItem=function(k){var r=_or167.apply(LSX,arguments);try{if(/^(l_|pc_|sy-vl-)/.test(String(k)))markDirty()}catch(e){}return r};}}catch(e){}
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&dirty)syncNow(false)}); /*167 切後台前上傳*/
   /* 变化侦测：签名变了就防抖上传 */
   setInterval(async function(){
    if(busy||document.hidden||!window.__syGatePassed)return;
@@ -42524,7 +42586,7 @@ var t=null;function soon(){clearTimeout(t);t=setTimeout(all,40)}
 try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){}
 document.addEventListener('input',soon,true);
 document.addEventListener('click',function(){setTimeout(all,30);setTimeout(all,180)},true);
-setInterval(all,900);
+setInterval(all,4000) /*167 降頻防閃*/;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
 setTimeout(all,300);setTimeout(all,1200);
 window.__na79={sync:all};
@@ -42556,7 +42618,7 @@ function fix(){var b=document.getElementById('imPokeBtn');if(!b)return;
 var t=null;function soon(){clearTimeout(t);t=setTimeout(fix,40)}
 try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){}
 document.addEventListener('input',soon,true);
-setInterval(fix,900);
+setInterval(fix,4000) /*167 降頻防閃*/;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
 setTimeout(fix,300);setTimeout(fix,1200);
 window.__na80={sync:fix};
@@ -45638,7 +45700,7 @@ function init(){
 }
 init();
 var n=0,iv=setInterval(function(){n++;init();if(n>30)clearInterval(iv)},500);
-setInterval(refresh,900);
+setInterval(refresh,3000) /*167 降頻防閃*/;
 document.addEventListener('click',function(){setTimeout(refresh,40)},true);
 window.__na116q={refresh:refresh};
 })();
@@ -47014,7 +47076,7 @@ function inject(){
  mins.onchange=function(){var v=setCfg(cid,{mins:+mins.value});mins.value=v.mins;card.dataset.sig=''};
  max.onchange=function(){var v=setCfg(cid,{max:+max.value});max.value=v.max;card.dataset.sig=''};
 }
-setInterval(inject,900);inject();
+setInterval(inject,3000) /*167 降頻防閃*/;inject();
 window.__na124={cfg:cfgOf,setCfg:setCfg,due:dueCount,process:process,
  state:function(){return ST},cardText:cardText,targets:targets};
 }catch(e){}})();
@@ -47102,7 +47164,7 @@ function tick(){try{
   if(pc&&pl)pc.insertBefore(sel,pl);
  }
 }catch(e){}}
-setInterval(tick,250);tick();
+setInterval(tick,1500);tick();
 window.__na125={open:openSub,tick:tick,groups:function(){return added}};
 }catch(e){}})();
 </script>
@@ -47191,7 +47253,7 @@ function tick(){try{
   labelled=true;
  }
 }catch(e){}}
-setInterval(tick,250);tick();
+setInterval(tick,1500);tick();
 window.__na126={cfg:derived,tick:tick};
 }catch(e){}})();
 </script>
@@ -47388,7 +47450,7 @@ function fix(){
    bar.style.cssText=want;bar.dataset.na129=want}
  }catch(e){}
 }
-setInterval(fix,300);fix();
+setInterval(fix,2000) /*167 降頻防閃*/;fix();
 window.__na129={fix:fix};
 }catch(e){}})();
 </script>
@@ -47420,7 +47482,7 @@ html:not(.na131-custom) #chatScreen.wx-dark .chat-message:not(.mine) .chat-bubbl
 html:not(.na131-custom) #chatScreen.wx-dark .chat-message.mine .chat-bubble::before{border-left-color:#3eb575!important}
 </style>
 <script id="na131-wx-tail-js">
-(function(){function f(){try{var on=(typeof bubOn==='function')&&bubOn('wx');document.documentElement.classList.toggle('na131-custom',!!on)}catch(e){}}f();setInterval(f,600);document.addEventListener('click',function(){setTimeout(f,60)},true);window.__na131={fix:f}})();
+(function(){function f(){try{var on=(typeof bubOn==='function')&&bubOn('wx');document.documentElement.classList.toggle('na131-custom',!!on)}catch(e){}}f();setInterval(f,2000) /*167 降頻防閃*/;document.addEventListener('click',function(){setTimeout(f,60)},true);window.__na131={fix:f}})();
 </script>
 <!--NA131-END-->
 <!--NA132-START-->
@@ -47861,7 +47923,7 @@ function inject(){
   dest.onchange=function(){setCfg(cid,{dest:dest.value});card.dataset.sig=''};
   now.onclick=function(){doShot(cid,true)};
  }catch(e){}}
-setInterval(inject,700);inject();
+setInterval(inject,3000) /*167 降頻防閃*/;inject();
 window.__na132={cfg:cfgOf,setCfg:setCfg,shot:doShot,maybe:maybeShot,image:shotImage,
  lines:realLines,state:function(){return ST}};
 }catch(e){}})();
@@ -48382,7 +48444,7 @@ function wrapFeed(){
   wrapped=true;
  }catch(e){}
 }
-wrapFeed();setInterval(wrapFeed,900);
+wrapFeed();setInterval(wrapFeed,3000) /*167 降頻防閃*/;
 window.__na133={open:openDetail,openSave:openSave,styles:STYLES,
  saveState:saveState,sendCmt:sendCmt,reply:replyCmt,saveImage:saveImage,
  renderCanvas:renderCanvas,cmtCount:cmtCount,close:closeDetail};
@@ -48597,7 +48659,7 @@ window.addEventListener('resize',function(){setTimeout(guard134,120)});
 window.addEventListener('orientationchange',function(){setTimeout(guard134,350);setTimeout(guard134,800)});
 if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){setTimeout(guard134,120)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(guard134,250)});
-setInterval(guard134,600);
+setInterval(guard134,2000) /*167 降頻防閃*/;
 window.__na134={icBack:icBack,guard:guard134,targetH:targetH134};
 }catch(e){}})();
 </script>
@@ -48772,7 +48834,7 @@ document.addEventListener('click',function(){setTimeout(guard135,30);setTimeout(
 document.addEventListener('touchend',function(){setTimeout(guard135,80);setTimeout(guard135,350)},{passive:true,capture:true});
 document.addEventListener('visibilitychange',function(){if(document.hidden)stopMusic135();else setTimeout(guard135,120)});
 window.addEventListener('pagehide',stopMusic135);
-setInterval(guard135,350);
+setInterval(guard135,1500) /*167 降頻防閃*/;
 setTimeout(guard135,300);setTimeout(guard135,1200);
 window.__na135={fixDy:fixDy135,fixXhs:fixXhs135,stopMusic:stopMusic135,socialOn:socialOn135,audios:audios135};
 })();
@@ -48974,7 +49036,7 @@ try{
  var mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');
  if(mq&&mq.addEventListener)mq.addEventListener('change',function(){setTimeout(sync137,40)});
 }catch(e){}
-setInterval(sync137,400);
+setInterval(sync137,2000) /*167 降頻防閃*/;
 setTimeout(sync137,300);setTimeout(sync137,1200);
 window.__na137={sync:sync137,isDark:isDark137};
 }catch(e){}})();
@@ -49062,13 +49124,13 @@ if(origOpen137&&!origOpen137.__na137){
  };
  window.na_openDM.__na137=1;
 }
-setInterval(paintDyHead,700);
+setInterval(paintDyHead,2500) /*167 降頻防閃*/;
 
 /* ---------- Reply 一行:清掉舊兩行標記 ---------- */
 function stripTwo(){
  document.querySelectorAll('.na117-two').forEach(function(e){e.classList.remove('na117-two')});
 }
-stripTwo();setInterval(stripTwo,900);
+stripTwo();setInterval(stripTwo,4000) /*167 降頻防閃*/;
 
 /* ---------- 輸入時聊天不回彈上 ----------
    聚焦/打字/鍵盤升降時記住聊天捲動位置:原本在底部就貼底,
@@ -49992,7 +50054,7 @@ function tick142(){
   }
  }catch(e){}
 }
-setInterval(tick142,500);
+setInterval(tick142,2000) /*167 降頻防閃*/;
 window.__na142={tick:tick142,activeId:activeId142,restoreCities:restoreCities142,readCities:readCities142,bringNear:bringNear142,lockOn:lockOn142,locVisible:locVisible142};
 }catch(e){}})();
 </script>
@@ -51618,7 +51680,7 @@ window.__na147={syncPin:syncPin147,wxPinCid:wxPinCid147,imPinCid:imPinCid147,
   count:(parseStk147(stkCache)||[]).length,
   bytes:stkCache?stkCache.length:0}}};
 syncPin147();ensureStk147();
-setInterval(function(){syncPin147();ensureStk147()},600);
+setInterval(function(){syncPin147();ensureStk147()},2500) /*167 降頻防閃*/;
 setTimeout(syncPin147,300);setTimeout(syncPin147,1200);
 }catch(e){}})();
 </script>
@@ -53387,10 +53449,10 @@ try{reconcileWorks149()}catch(e){}
 paintSpark149();fitKeyboard149();
 setInterval(function(){
  install149();paintSpark149();fitKeyboard149();paintDyId149();checkVisitors149();paintWhiteWorks149();
-},350);
+},1500) /*167 降頻防閃*/;
 setInterval(function(){
  try{reconcileWorks149()}catch(e){}
-},900);
+},4000) /*167 降頻防閃*/;
 setTimeout(function(){try{reconcileWorks149()}catch(e){}},600);
 setTimeout(function(){try{reconcileWorks149()}catch(e){}},1800);
 window.__na149={
@@ -55412,6 +55474,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-166-->
+<!--SY_MAIN_END_20261226-167-->
 </body>
 </html>
