@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-171">
+<meta name="sy-version" content="20261226-172">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -1106,6 +1106,42 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
 }catch(e){}})();
 </script>
 <!--NA171-END-->
+<!--NA172-START-->
+<style id="na172Css">
+/*172 鍵盤彈起露出主頁壁紙:鍵盤開時 na155 把 .phone 縮到鍵盤上方,
+  .phone 下方到鍵盤(含半透明鍵盤工具列後方)露出 html/body 底圖,
+  而 na168 把 body 底圖設成主頁壁紙(--wallpaper),所以任何界面輸入
+  都在中間露一條主頁壁紙。修:鍵盤開(sy-kb-open)時 html/body 與
+  非桌面 .phone 底改當前界面底色(--na172-gap,JS 取樣),不透壁紙;
+  桌面本身輸入時保留壁紙。鍵盤收起即還原,不動美化與數據。*/
+html.sy-kb-open,html.sy-kb-open body{background:var(--na172-gap,#f4f4f6)!important;background-image:none!important}
+html.sy-kb-open.na172-nonhome .phone{background:var(--na172-gap,#f4f4f6)!important;background-image:none!important}
+</style>
+<script>/* na172 鍵盤空隙底色取樣:跟當前界面底色走,深色界面不露白條。 */
+(function(){try{
+ function opaque(c){return c&&c!=='transparent'&&!/rgba\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*0\s*\)/.test(c)}
+ function sample(){try{
+  var root=document.documentElement;
+  var act=document.querySelector('.screen.active');
+  root.classList.toggle('na172-nonhome',!!(act&&act.id!=='homeScreen'));
+  if(!root.classList.contains('sy-kb-open'))return;
+  var col='';
+  var els=[act];
+  if(act)els=els.concat([].slice.call(act.querySelectorAll('[class*="body"],[class*="Body"]')).slice(0,3));
+  for(var i=0;i<els.length;i++){if(!els[i])continue;
+   var c=getComputedStyle(els[i]).backgroundColor;
+   if(opaque(c)){col=c;break}}
+  root.style.setProperty('--na172-gap',col||'#f4f4f6');
+ }catch(e){}}
+ document.addEventListener('focusin',function(){sample();setTimeout(sample,120);setTimeout(sample,400)},true);
+ document.addEventListener('focusout',function(){setTimeout(sample,120)},true);
+ if(window.visualViewport){window.visualViewport.addEventListener('resize',sample)}
+ setInterval(sample,1000);
+ window.__na172={sample:sample};
+}catch(e){}})();
+</script>
+<!--NA172-END-->
+
 
 
 
@@ -28400,7 +28436,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-171',SY_SW_VER=330;
+var SY_VERSION='20261226-172',SY_SW_VER=331;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -55648,6 +55684,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-171-->
+<!--SY_MAIN_END_20261226-172-->
 </body>
 </html>
