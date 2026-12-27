@@ -6,8 +6,8 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v311';
-const SHELL_VER='20261226-152';const SHELL_NUM=20261226152;
+const VERSION='v312';
+const SHELL_VER='20261226-153';const SHELL_NUM=20261226153;
 const RESCUE_MIN=20261226110; /* 救援至少要進已修遞迴的 -110，Pages 未同步到 -111 時不卡死等 */
 const BAD_SHELLS=[20261226108,20261226109]; /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
 const CACHE='pocket-companion-'+VERSION;
@@ -229,6 +229,7 @@ return offlineRes();
 }
 
 let lastShellCheck=0;
+async function autoUpd153(){try{const c=await race(caches.open('sy-update-pref153'),1500,null);if(!c)return true;const r=await race(c.match('./__auto_update'),1500,null);if(!r)return true;return (await race(r.text(),1500,'1'))!=='0'}catch(_){return true}}
 async function updateShell(){
 try{
 if(Date.now()-lastShellCheck<15*1000)return;
@@ -243,6 +244,7 @@ try{
  if(r&&r.ok){const j=await r.json();latest=verNum(j&&j.webVersion)}
 }catch(_){}
 if(to)clearTimeout(to);
+if(ownVer&&!BAD_SHELLS.includes(ownVer)&&!(await autoUpd153()))return; /* -153 關自動更新：不背景換殼，壞殼救援除外 */
 const target=Math.max(latest||0,SHELL_NUM);
 if(ownVer&&ownVer>=target)return; /* ownVer=0（无 meta/外壳坏）必须直拉修复，不许跳过；version.json 滯後也不擋新殼 */
 let res=await fetchShellOne(target,0);

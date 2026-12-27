@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-152">
+<meta name="sy-version" content="20261226-153">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5376,7 +5376,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div id="wgtMoreBox"></div>
 </div>
 <div class="set-sec hidden" id="sec-spark"><div id="sparkSetBox"></div></div>
-<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept="*/*" style="display:none"><input id="mergeChatInput" type="file" accept="*/*" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：检测中｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">打开或切到后台再回来时会检查更新，使用中不会中途刷新打断你；想马上更新就点上面的「检查更新」。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
+<div class="set-sec hidden" id="sec-data"><div class="settings-card"><h3>数据管理与备份</h3><p>将所有 APP 数据、设置、图片素材及立绘一起备份为 JSON。备份可能包含个人聊天、账号设置等资料，请妥善保管。导入会替换当前 APP 数据，请先确认。</p><div class="backup-actions"><button class="pri" id="exportFullBackup">⬇ 导出完整备份</button><button id="chooseFullBackup">⬆ 导入备份</button><button id="mergeChatBackup">🔀 合并旧备份（补缺不覆盖）</button></div><input id="fullBackupInput" type="file" accept="*/*" style="display:none"><input id="mergeChatInput" type="file" accept="*/*" style="display:none"><p class="subnote" style="margin-top:8px">「合并旧备份」：把旧备份里缺少的聊天、商城订单（物流卡片）、转账/红包/亲属卡明细，以及聊天用到的图片、视频一起补回来；已有的记录和当前余额、设置都不会被覆盖。</p><div id="backupStatus" class="subnote" style="margin-top:10px">尚未执行备份操作</div></div><div class="settings-card" style="margin-top:12px"><h3>网络与本地数据状态</h3><div id="offStatus" class="subnote" style="white-space:pre-line">检测中…</div><div class="backup-actions"><button id="offPersist">申请持久化存储</button><button id="offCheck">检查本地数据</button></div></div><div class="settings-card" style="margin-top:12px"><h3>网站更新</h3><div class="subnote" id="syVerInfo">网页版本：检测中｜安卓版本：检测中</div><div class="backup-actions"><button id="syCheckUpdate">检查更新</button></div><div class="subnote">自动更新打开时，有新版会自动下载并提示；关掉后不会自己弹出、不会中途刷新，想更新时自己点上面的「检查更新」。不要清浏览器网站数据，会删掉梦角和聊天记录。</div><div class="subnote" style="margin-top:8px">安卓安装被拦时（vivo 等机型常见）：先在手机设置里搜「纯净模式」关掉，再搜「安装未知应用」，给浏览器或文件管理打开「允许安装」；安装界面提示风险或未经检测时，点「仍要安装 / 继续安装」。覆盖安装资料都在，不要卸载，不要清网站数据。</div></div></div>
 <div class="set-sec hidden" id="sec-syinstall"><div id="syInstallBox"></div></div>
 <div class="set-sec hidden" id="sec-syclear"><div class="settings-card sy-clear-card"><h3>清除数据</h3><p>清除本网站的全部数据：梦角、字卡、聊天记录、设置、立绘与素材都会被删掉，回到刚开始使用的样子。账号不会被注销，清除后重新登录同一个账号，网站也是全新的、没使用过的状态。</p><p class="sy-clear-warn">清除后无法恢复。建议先到「数据管理与备份」导出完整备份，确认备份完成再清除。</p><button type="button" id="syClearBtn" class="sy-clear-btn">清除网站全部数据</button></div></div>
 <!-- 机率 -->
@@ -27426,9 +27426,10 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-152',SY_SW_VER=311;
+var SY_VERSION='20261226-153',SY_SW_VER=312;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
+function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
 function inBoot(){return Date.now()-bootAt<25000}
 function inReturn(){return Date.now()<returnUntil}
 var userTouched=false;
@@ -27518,6 +27519,7 @@ function updSnooze(v,ms){try{localStorage.setItem('sy_upd_snooze',JSON.stringify
 function maybeReload(v,opts){
  var manual=opts===true||!!(opts&&opts.manual);
  if(!v||reloading||forcing)return;
+ if(!manual&&!autoUpd153()){pendingVer=v;return} /* -153 不彈藥丸不刷新 */
  /* -136: APK 裡網頁版永遠比內置殼新，藥丸點了只會跳 APK 更新條再彈回來循環。
     APK 只走安卓更新條（當天 snooze），網頁藥丸不在 APK 裡彈。 */
  try{if(appInfo().isApp)return}catch(e){}
@@ -27553,6 +27555,7 @@ function fetchT(url,asJson,ms){
 function appInfo(){var ua=navigator.userAgent||'';var m=ua.match(/SiyuApp\/([\d.-]+)\s*\((\d+)\)/);var code=m?+m[2]:0,name=m?m[1]:'';try{if(window.__syAppCode)code=+window.__syAppCode||code;var av=String(window.__syAppVer||'');var m2=av.match(/SiyuApp\/([\d.-]+)\s*\((\d+)\)/);if(m2){name=m2[1];code=+m2[2]||code}}catch(e){}var isApp=/SiyuApp\//.test(ua)||!!window.__syIsApp||!!window.SiyuNative;return{isApp:isApp,code:code,name:name}}
 function apkNewer(j){if(!j)return false;var a=appInfo();if(!a.isApp)return false;var lc=+j.versionCode||0;if(a.code&&lc)return lc>a.code;if(a.name&&j.versionName)return verNewer(j.versionName,a.name);return false}
 function showApkBar(j,manual){
+ if(!manual&&!autoUpd153())return; /* -153 安卓更新條也不自動彈 */
  try{
   var old=document.getElementById('syApkUpdateBar');if(old)old.remove();
   var url=(j&&(j.browserUrl||j.apkUrl))||'https://xiang11ses-bot.github.io/siyu/app/siyu.apk';
@@ -27577,6 +27580,7 @@ function showApkBar(j,manual){
  }catch(e){}
 }
 function checkUpdate(manual,force){
+ if(!manual&&!autoUpd153())return Promise.resolve(null); /* -153 關自動更新：不自動檢查/彈條 */
  if(checking||typeof fetch==='undefined'||!/^https?:$/.test(location.protocol))return Promise.resolve(null);
  if(document.hidden&&!manual)return Promise.resolve(null);
  if(!manual&&!force&&Date.now()-lastCheck<20000)return Promise.resolve(null);
@@ -27628,6 +27632,7 @@ function fetchShellProg(onPct){
  });
 }
 function forceUpdate(){
+ window.__syManualUpd153=1;
  if(forcing){try{toast('正在更新，稍等一下')}catch(_){}return}forcing=true;
  updPillText('正在下载新版…');
  try{toast('发现新版本，正在更新…')}catch(_){}
@@ -27667,6 +27672,7 @@ function forceUpdate(){
 function showUpdPill(){
  try{
   if(forcing||reloading)return;
+  if(!autoUpd153()&&!window.__syManualUpd153)return;
   try{if(appInfo().isApp)return}catch(e){}
   if(pendingVer&&updSnoozed(pendingVer))return;
   if(document.getElementById('syUpdPill'))return;
@@ -27695,7 +27701,7 @@ document.addEventListener('visibilitychange',function(){
 window.addEventListener('pageshow',function(){checkUpdate()});
 window.addEventListener('online',function(){checkUpdate()});
 setInterval(function(){if(!document.hidden)checkUpdate()},45000); /* 使用中只静默检查 */
-var cb=document.getElementById('syCheckUpdate');if(cb)cb.onclick=function(){suppressed=false;checkUpdate(true)};
+var cb=document.getElementById('syCheckUpdate');if(cb)cb.onclick=function(){suppressed=false;window.__syManualUpd153=1;checkUpdate(true)};
 try{var vi=document.getElementById('syVerInfo');if(vi){var _av='';try{_av=String(window.__syAppVer||'')}catch(e){}if(!_av){var _m=String(navigator.userAgent||'').match(/SiyuApp\/([\d.-]+)\s*\((\d+)\)/);if(_m)_av=_m[1];}else{var _m2=_av.match(/SiyuApp\/([\d.-]+)/);if(_m2)_av=_m2[1];}var _isApp=/SiyuApp\//.test(navigator.userAgent||'')||!!window.__syIsApp;vi.textContent='网页版本：私屿 '+SY_VERSION+(_isApp?('｜安卓版本：'+(_av||'读不到（可能是旧版）')):'｜安卓版本：网页版没有');}}catch(e){}
 if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
 navigator.serviceWorker.addEventListener('message',function(e){
@@ -27707,8 +27713,8 @@ navigator.serviceWorker.addEventListener('message',function(e){
 navigator.serviceWorker.addEventListener('controllerchange',function(){checkUpdate(false,true)});
 function reg(){
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){
-  regRef=r;try{var p=r.update();if(p&&p.catch)p.catch(function(){})}catch(e){}
-  if(r.waiting){try{r.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}checkUpdate(false,true)}
+  regRef=r;if(autoUpd153()){try{var p=r.update();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+  if(r.waiting&&autoUpd153()){try{r.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}checkUpdate(false,true)}
   r.addEventListener('updatefound',function(){var w=r.installing;if(w)w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)checkUpdate(false,true)})});
  }).catch(function(){});
  setTimeout(function(){checkUpdate(false,true)},0); /* 开机检查：有新版在打开时刷一次 */
@@ -53834,6 +53840,67 @@ window.__na152={cgCamera:cg152Camera,enforce:enforce152,
 }catch(e){try{console.error('na152',e)}catch(_){}}})();
 </script>
 <!--NA152-END-->
+<script>
+/* na153 自動更新開關：預設開。關閉後不自動彈更新條/藥丸、不自動刷新、不背景換殼；
+   使用者自己到 設定→網站更新 按「检查更新」才更新（手動路徑不受開關影響）。
+   偏好存 localStorage（頁面早期更新腳本讀）+ Cache（SW 讀，擋背景換殼）。 */
+(function(){try{
+var KEY='auto_update_pref_v1';
+function get153(){try{return localStorage.getItem(KEY)!=='0'}catch(e){return true}}
+function syncCache153(on){
+ try{
+  if(!window.caches)return Promise.resolve(false);
+  return caches.open('sy-update-pref153').then(function(c){
+   return c.put('./__auto_update',new Response(on?'1':'0',{headers:{'Content-Type':'text/plain'}}));
+  }).then(function(){return true}).catch(function(){return false});
+ }catch(e){return Promise.resolve(false)}
+}
+function set153(on){
+ try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}
+ syncCache153(on);
+ if(!on){
+  ['syUpdPill','syApkUpdateBar'].forEach(function(id){var el=document.getElementById(id);if(el)el.remove()});
+  var b=document.getElementById('lUpdBanner');if(b)b.style.display='none';
+ }
+ render153();
+ return on;
+}
+function render153(){
+ var sw=document.getElementById('autoUpdSwitch153');
+ if(sw)sw.setAttribute('aria-checked',get153()?'true':'false');
+ var note=document.getElementById('autoUpdNote153');
+ if(note)note.textContent=get153()
+  ?'有新版时会自动下载并提示更新。'
+  :'已关闭自动更新：不会自己弹出更新、不会中途刷新。想更新时到这里点「检查更新」。';
+}
+function install153(){
+ var btn=document.getElementById('syCheckUpdate')||document.getElementById('lCheckUpdate');
+ if(!btn)return false;
+ if(document.getElementById('autoUpdSwitch153')){render153();return true}
+ var card=btn.closest?btn.closest('.settings-card'):null;
+ if(!card)return false;
+ var row=document.createElement('div');
+ row.className='switch-row';row.id='autoUpdRow153';row.style.margin='10px 0';
+ row.innerHTML='<div><div class="t">自动更新</div><div class="d" id="autoUpdNote153"></div></div>'+
+  '<button type="button" class="switch" id="autoUpdSwitch153" role="switch" aria-checked="true" aria-label="自动更新"></button>';
+ var actions=btn.closest?btn.closest('.backup-actions'):null;
+ if(actions&&actions.parentNode===card)card.insertBefore(row,actions);
+ else card.appendChild(row);
+ document.getElementById('autoUpdSwitch153').addEventListener('click',function(){
+  var on=set153(!get153());
+  try{if(typeof toast==='function')toast(on?'自动更新已打开':'自动更新已关闭，想更新时到设置点检查更新')}catch(e){}
+ });
+ render153();
+ return true;
+}
+syncCache153(get153());
+if(!install153()){
+ var tries=0,iv=setInterval(function(){tries++;if(install153()||tries>40)clearInterval(iv)},500);
+}
+window.__na153={get:get153,set:set153,install:install153,sync:syncCache153};
+}catch(e){try{console.error('na153',e)}catch(_){}}})();
+</script>
+<!--NA153-END-->
 
 
 
@@ -53847,6 +53914,6 @@ window.__na152={cgCamera:cg152Camera,enforce:enforce152,
 
 
 
-<!--SY_MAIN_END_20261226-152-->
+<!--SY_MAIN_END_20261226-153-->
 </body>
 </html>
