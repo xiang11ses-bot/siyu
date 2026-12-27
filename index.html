@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-130">
+<meta name="sy-version" content="20261226-131">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27140,7 +27140,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-130',SY_SW_VER=289;
+var SY_VERSION='20261226-131',SY_SW_VER=290;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -46320,6 +46320,27 @@ window.__na129={fix:fix};
 .dy-msg-head,.xhs-msg-head{background:#ffffff!important}
 </style>
 <!--NA130-END-->
-<!--SY_MAIN_END_20261226-130-->
+<style id="na131-wx-tail">
+/* NA131: WeChat classic bubble tail back (preview + chat), bubble top aligned with avatar.
+   Only classic preset: html.na131-custom (wx custom CSS on / drafting) keeps custom look. */
+.chat-message{align-items:flex-start!important}
+.chat-message>img.av{margin-top:0!important;align-self:flex-start!important}
+.chat-message>div{display:flex;flex-direction:column;min-width:0}
+.chat-message:not(.mine)>div{align-items:flex-start}
+.chat-message.mine>div{align-items:flex-end}
+.chat-message>div>.chat-bubble:first-child{margin-top:0!important}
+/* quote/name sits above bubble in preview: drop avatar to bubble top, not quote top */
+.chat-message:has(>div>:first-child:not(.chat-bubble))>img.av{margin-top:26px!important}
+html:not(.na131-custom) .chat-message .chat-bubble{position:relative!important;overflow:visible!important}
+html:not(.na131-custom) .chat-message:not(.mine) .chat-bubble::before{content:""!important;display:block!important;position:absolute!important;top:12px!important;left:-7px!important;right:auto!important;width:0!important;height:0!important;border:7px solid transparent!important;border-left:0!important;border-right-color:#fff!important;background:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;z-index:1!important}
+html:not(.na131-custom) .chat-message.mine .chat-bubble::before{content:""!important;display:block!important;position:absolute!important;top:12px!important;right:-7px!important;left:auto!important;width:0!important;height:0!important;border:7px solid transparent!important;border-right:0!important;border-left-color:#95ec69!important;background:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;z-index:1!important}
+html:not(.na131-custom) #chatScreen.wx-dark .chat-message:not(.mine) .chat-bubble::before{border-right-color:#2c2c2c!important}
+html:not(.na131-custom) #chatScreen.wx-dark .chat-message.mine .chat-bubble::before{border-left-color:#3eb575!important}
+</style>
+<script id="na131-wx-tail-js">
+(function(){function f(){try{var on=(typeof bubOn==='function')&&bubOn('wx');document.documentElement.classList.toggle('na131-custom',!!on)}catch(e){}}f();setInterval(f,600);document.addEventListener('click',function(){setTimeout(f,60)},true);window.__na131={fix:f}})();
+</script>
+<!--NA131-END-->
+<!--SY_MAIN_END_20261226-131-->
 </body>
 </html>
