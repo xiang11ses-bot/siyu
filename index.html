@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-126">
+<meta name="sy-version" content="20261226-128">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4745,7 +4745,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
   'use strict';
 
   /* ★ 以后升级公告：只需修改下面两个值（版本号 + 更新日期），并按需修改正文 */
-  var NB_VERSION = '1.4';
+  var NB_VERSION = '1.5';
   var NB_UPDATED = '2026.12.27';
   var NB_KEY = 'announcement_read_version';
   var NB_WAIT = 5; /* 滑到底部后需等待的秒数 */
@@ -4819,6 +4819,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 '<h2>灵感借鉴</h2>' +
 '<p>一起看的功能以及美化参考：小红书我要学英语老师 4356852316</p>' +
 '<p>离线补发 / 留言箱功能参考：小红书我要学英语老师 4356852316</p>' +
+'<p>字卡拾取功能参考：小红书星叩老师 4752873501</p>' +
 '<p>网易云页面美化灵感参考：小红书小狗咖啡猫老师 5435843310</p>' +
 '<p>拉黑功能灵感借鉴：小红书卿卿老师 26138668810</p>' +
 '<p>自己的灵感功能：Instagram、threads、商城所有功能以及商城通知、亲属卡、moru聊天APP、立绘陪伴、微博、iCity、塔罗、他的手机</p>' +
@@ -27049,7 +27050,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-126',SY_SW_VER=285;
+var SY_VERSION='20261226-128',SY_SW_VER=287;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -45977,6 +45978,165 @@ window.__na126={cfg:derived,tick:tick};
 }catch(e){}})();
 </script>
 <!--NA126-END-->
-<!--SY_MAIN_END_20261226-126-->
+<!--NA128-START-->
+<style id="naFix128Css">
+#na128Card{margin-top:0!important}
+#na128Card #probCharSel{width:100%;padding:8px;border-radius:8px;border:1px solid #ddd;margin:0 0 10px;background:#fff}
+#na128Card .na128-row{display:flex;align-items:center;gap:10px;padding:8px 0}
+#na128Card .na128-row>span:first-child{flex:1 1 auto;min-width:0;line-height:1.45}
+#na128Card .na128-row input[type=number]{flex:0 0 84px;width:84px;max-width:84px;margin:0;padding:9px 8px;text-align:center}
+#na128Card .na128-row small{flex:0 0 32px;width:32px;white-space:nowrap;color:#9b9ea8}
+</style>
+<script id="naFix128">
+/* naFix128 字卡拾取（参考小红书星叩老师 4752873501）:
+   私屿字卡拾取照自用机制:微信里我每发一条文字按概率判定,拾取后延迟几秒,
+   把这句话加入「说话那位梦角」的专属字卡库(charPool),别的梦角抽不到,不串台;
+   名字用当前梦角名,不写死任何人。回复照常抽整张字卡。 */
+(function(){try{
+function isSiyu(){try{return typeof loadCharacters==='function'&&typeof charPool==='function'}catch(e){return false}}
+function gcfg(k,cid,d){
+ try{
+  var v=isSiyu()?cfg(k,cid):cfg(k);
+  return (typeof v==='number'&&!isNaN(v))?v:d;
+ }catch(e){return d}
+}
+function scfg(k,v,cid){
+ try{if(isSiyu())setCfg(k,v,cid);else setCfg(k,v)}catch(e){}
+}
+/* ---------- 私屿字卡拾取(照自用机制,归说话那位梦角的专属池) ---------- */
+function maybeCollect(text,cid){
+ try{
+  if(!isSiyu()||!cid)return;
+  var t=String(text||'').trim();
+  if(t.length<2||t.length>60||/^https?:\/\//i.test(t))return;
+  var prob=gcfg('petCollect',cid,12);
+  if(!(Math.random()*100<prob))return;
+  var pool=charPool(cid);
+  if(pool.cards.some(function(c){return c.t===t}))return;
+  if(typeof CL!=='undefined'&&CL&&CL.cards&&CL.cards.some(function(c){return c.t===t}))return;
+  setTimeout(function(){try{
+   if(!charById(cid))return; /* 梦角已删就不拾,不串到别人身上 */
+   var p2=charPool(cid);
+   if(p2.cards.some(function(c){return c.t===t}))return;
+   p2.cards.unshift({id:uid(),t:t,c:'',src:'pickup',ts:Date.now()});
+   saveCharLibs();
+   var name='';
+   try{name=wechatName(cid)}catch(e){}
+   if(!name){var ch=charById(cid);name=ch?ch.name:'梦角'}
+   addMsg({k:'sys',t:name+' 把你说的话加入了字卡库：「'+(t.length>16?t.slice(0,16)+'…':t)+'」',go:'pickup:'+cid},{charId:cid});
+   try{if(typeof renderCards==='function')renderCards()}catch(e){}
+   try{if(typeof renderCardPoolPicker==='function')renderCardPoolPicker()}catch(e){}
+  }catch(e){}},randInt(2500,7000));
+ }catch(e){}
+}
+var wrapped={};
+function wrapFns(){
+ try{
+  if(isSiyu()&&typeof sendMessage==='function'&&!wrapped.send){
+   var origSend=sendMessage;
+   sendMessage=function(){
+    var text='',cid=null;
+    try{
+     var inp=document.getElementById('messageInput');
+     text=inp?inp.value.trim():'';
+     cid=(typeof WX_CHAR!=='undefined')?WX_CHAR:null;
+    }catch(e){}
+    var r=origSend.apply(this,arguments);
+    if(text&&cid)maybeCollect(text,cid);
+    return r;
+   };
+   wrapped.send=1;
+  }
+ }catch(e){}
+ try{
+  if(isSiyu()&&typeof gotoLink==='function'&&!wrapped.go){
+   var origGo=gotoLink;
+   gotoLink=function(g){
+    try{
+     if(g&&String(g).indexOf('pickup:')===0){
+      var cid=String(g).slice(7);
+      openSettings('cards');
+      setTimeout(function(){try{
+       if(typeof openCardPool==='function'&&charById(cid))openCardPool(cid);
+      }catch(e){}},80);
+      return;
+     }
+    }catch(e){}
+    return origGo.apply(this,arguments);
+   };
+   wrapped.go=1;
+  }
+ }catch(e){}
+}
+/* ---------- 设置:机率设置 → 字卡拾取 子页 ---------- */
+function curCid(){
+ if(!isSiyu())return'self';
+ var sel=document.getElementById('probCharSel');
+ if(sel&&sel.value)return sel.value;
+ try{if(typeof curProbChar!=='undefined'&&curProbChar)return curProbChar}catch(e){}
+ try{var l=loadCharacters();return l.length?l[0].id:null}catch(e){return null}
+}
+function curPGv(){try{return (typeof curPG!=='undefined')?curPG:''}catch(e){return ''}}
+var groupAdded=false;
+function inject(){
+ try{
+  if(!groupAdded&&typeof PROB_GROUPS!=='undefined'&&Array.isArray(PROB_GROUPS)){
+   if(!PROB_GROUPS.some(function(x){return x[0]==='napickup'}))
+    PROB_GROUPS.push(['napickup','拾','字卡拾取','拾取概率']);
+   groupAdded=true;
+   var menu=document.getElementById('probMenu');
+   if(menu&&!curPGv()&&menu.children.length&&
+      menu.textContent.indexOf('字卡拾取')<0&&typeof renderProbs==='function'){
+    try{renderProbs()}catch(e){}
+   }
+  }
+ }catch(e){}
+ var sec=document.getElementById('sec-probs');if(!sec)return;
+ var cid=curCid();if(!cid)return;
+ var card=document.getElementById('na128Card');
+ if(!card){card=document.createElement('div');card.id='na128Card';
+  card.className='settings-card';card.setAttribute('data-pg','napickup');
+  sec.appendChild(card)}
+ card.setAttribute('data-pg','napickup');
+ card.classList.toggle('hidden',curPGv()!=='napickup');
+ /* 选角框搬进子页(私屿按梦角保存);离开子页搬回原位,不挡其他子页选角 */
+ try{
+  var sel=document.getElementById('probCharSel');
+  if(isSiyu()&&curPGv()==='napickup'){
+   if(!sel&&typeof renderProbs==='function'){renderProbs();sel=document.getElementById('probCharSel')}
+   if(sel&&sel.parentNode!==card){sel.classList.remove('hidden');card.insertBefore(sel,card.firstChild)}
+  }else if(sel&&sel.parentNode===card){
+   var pc=document.getElementById('probCard'),pl=document.getElementById('probList');
+   if(pc&&pl)pc.insertBefore(sel,pl);
+  }
+ }catch(e){}
+ if(card.contains(document.activeElement)&&document.activeElement.tagName!=='BUTTON')return;
+ var pick=gcfg('petCollect',cid,12);
+ var sig=cid+'|'+pick+'|'+(isSiyu()?1:0);
+ if(card.dataset.sig===sig&&card.querySelector('h3'))return;
+ card.dataset.sig=sig;
+ var selEl=card.querySelector('#probCharSel');
+ card.innerHTML='<h3>字卡拾取</h3>'
+  +(isSiyu()
+   ?'<p>字卡拾取：微信里你每发一条文字，他按下面的概率把这句话加入他自己的专属字卡库，只属于他，别的梦角抽不到。拾取后聊天里会有系统提示，点提示能去看他的专属池。</p>'
+    +'<div class="na128-row"><span>字卡拾取概率</span><input type="number" min="0" max="100" id="na128Pick" value="'+pick+'"><small>%</small></div>'
+   :'<p>字卡拾取概率在「通用 · 聊天回复」里调整。</p>')
+  +'<p>参考小红书星叩老师（4752873501）的字卡拾取想法。</p>';
+ if(selEl)card.insertBefore(selEl,card.firstChild);
+ var pickEl=card.querySelector('#na128Pick');
+ if(pickEl)pickEl.onchange=function(){
+  var v=Math.max(0,Math.min(100,+pickEl.value||0));
+  scfg('petCollect',v,cid);pickEl.value=v;card.dataset.sig='';
+ };
+}
+function tick(){wrapFns();inject()}
+setInterval(tick,400);tick();
+window.__na128={maybeCollect:maybeCollect,
+ cfg:function(cid){return{pick:gcfg('petCollect',cid,12)}},
+ wrapped:function(){return wrapped}};
+}catch(e){}})();
+</script>
+<!--NA128-END-->
+<!--SY_MAIN_END_20261226-128-->
 </body>
 </html>
