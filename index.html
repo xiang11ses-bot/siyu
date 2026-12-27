@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-160">
+<meta name="sy-version" content="20261226-161">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -455,6 +455,46 @@ window.__na159={rescue:rescue,enter:enter,tick:tick,readHash:readHash};
 }catch(e){}})();
 </script>
 <!--NA160-END-->
+<!--NA161-START-->
+<script>/* na161 小米17沒能載入根除(頁面側)。
+   主程式大、解析慢時,原生看門狗等不到就緒信號就誤判載入失敗、
+   自動重載把解析打回重來,永遠載不完卡在「没能载入」頁。
+   本模組在 head 最早發心跳給原生(還活著、正在載,別誤殺別重載),
+   body 一出現先給一層不擋點擊的載入封面,真界面/就緒後自己撤。 */
+(function(){try{
+ window.__syBoot161=Date.now();window.__syBootBeat161=Date.now();
+ function beat(){try{window.__syBootBeat161=Date.now();
+  if(window.__appReady){clearInterval(iv);rmCover();return}
+  try{console.log('SIYU_CMD:bootAlive161:1')}catch(e){}
+  mkCover();
+ }catch(e){}}
+ function rmCover(){try{var c=document.getElementById('syBoot161');if(c&&c.parentNode)c.parentNode.removeChild(c)}catch(e){}}
+ function uiUp(){try{
+  if(window.__appReady)return true;
+  var ids=['sySplash','syGate','lockScreen','homeScreen'];
+  for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(!e)continue;
+   var r=e.getBoundingClientRect(),c=getComputedStyle(e);
+   if(r.width>50&&r.height>50&&c.display!=='none'&&c.visibility!=='hidden'&&parseFloat(c.opacity)>0.05)return true}
+ }catch(e){}return false}
+ function mkCover(){try{
+  if(!document.body||uiUp()){if(uiUp())rmCover();return}
+  if(document.getElementById('syBoot161'))return;
+  var d=document.createElement('div');d.id='syBoot161';
+  d.setAttribute('style','position:fixed;inset:0;z-index:9998;background:#f6f7f9;color:#4a4066;'
+   +'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;'
+   +'font-family:-apple-system,sans-serif;pointer-events:none;text-align:center;padding:24px');
+  d.innerHTML='<div style="font-size:17px">私屿正在载入…</div>'
+   +'<div style="font-size:13px;color:#8a81a3">网络慢时要等一会儿，资料不会丢，不要清除网站数据。</div>';
+  document.body.appendChild(d);
+ }catch(e){}}
+ var iv=setInterval(beat,2000);beat();
+ try{var mo=new MutationObserver(function(){mkCover();if(window.__appReady){rmCover();mo.disconnect()}});
+  mo.observe(document.documentElement,{childList:true,subtree:false});
+  setTimeout(function(){try{mo.disconnect()}catch(e){}},60000);}catch(e){}
+ window.__na161={beat:beat,rmCover:rmCover,uiUp:uiUp};
+}catch(e){}})();
+</script>
+<!--NA161-END-->
 
 <script id="sy-boot-watchdog">
 /* 开机看门狗：整站文件大、网络慢时开屏进度脚本（排在开屏图后）可能还没下载到，Loading 会停在 0%。
@@ -27733,7 +27773,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-160',SY_SW_VER=319;
+var SY_VERSION='20261226-161',SY_SW_VER=320;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -54975,6 +55015,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-160-->
+<!--SY_MAIN_END_20261226-161-->
 </body>
 </html>
