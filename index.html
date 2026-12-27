@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-169">
+<meta name="sy-version" content="20261226-170">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -29,6 +29,19 @@ html.sy-ready body::before{display:none}
 .nav-row,.nb-set-row{gap:13px}
 .nav-row .i,.nb-set-row .i{width:34px;height:34px}
 </style>
+<style id="na170EarlyCss">html{background:linear-gradient(165deg,#f7f3ee,#e3dcea)}body{background:linear-gradient(165deg,#f7f3ee,#e3dcea)}</style>
+<script id="na170Early">/*170 白屏保底早盤:主程式解析慢/封面已撤時,6秒後必露鎖屏,不白屏*/
+(function(){try{var t0=Date.now();var iv=setInterval(function(){try{
+ if(window.__appReady){clearInterval(iv);document.documentElement.classList.remove('na129boot');return}
+ if(Date.now()-t0<6000)return;
+ var sp=document.getElementById('sySplash'),g=document.getElementById('syGate'),l=document.getElementById('lockScreen');
+ var spOn=sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade');
+ var gOn=g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none';
+ if(spOn||gOn)return;
+ document.documentElement.classList.remove('na129boot');
+ if(l&&!window.__earlyUnlocked){l.classList.remove('hidden');l.classList.remove('booting');l.style.visibility='visible';l.style.opacity='1';if(getComputedStyle(l).display==='none')l.style.display=''}
+}catch(e){}},500);setTimeout(function(){clearInterval(iv)},120000)}catch(e){}})();
+</script>
 <style id="na129BootCss">html.na129boot #homeScreen{visibility:hidden!important}</style>
 <script id="na129Boot">
 /* na129 進站:主程式渲染完前藏靜態舊桌面(不閃舊界面);鎖屏密碼早盤:
@@ -1033,6 +1046,51 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
 }catch(e){}})();
 </script>
 <!--NA169-END-->
+<!--NA170-START-->
+<script>/* na170 白屏保底(自用-148 iPhone白屏/痛吻别点进入进不去)。
+   根源:na169封面6秒必撤,但主程式未就緒時桌面被na129boot藏住、
+   鎖屏可能hidden/booting、自用根本沒有sySplash元素——三邊都沒界面=白屏。
+   本模組:任何時刻必有一個可見界面。封面撤後若登入門/鎖屏/桌面
+   都不可見,立即露鎖屏(未解鎖)或桌面(已就緒/已解鎖),並解除na129boot。
+   點封面任意處=撤封面+露界面,不等主程式。數據不動。 */
+(function(){try{
+ var t0=Date.now();
+ function $(id){return document.getElementById(id)}
+ function vis(el){try{return !!el&&el.style.display!=='none'&&!el.classList.contains('hidden')&&getComputedStyle(el).visibility!=='hidden'&&el.offsetParent!==null||(el&&el.style.display==='flex')}catch(e){return false}}
+ function anyVis(){
+  var sp=$('sySplash');if(sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade'))return true;
+  var g=$('syGate');if(g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none')return true;
+  if(vis($('lockScreen')))return true;
+  if(document.querySelector('.screen.active'))return true;
+  return false;
+ }
+ function showSurface(){
+  try{document.documentElement.classList.remove('na129boot')}catch(e){}
+  if(window.__appReady||window.__earlyUnlocked){
+   var h=$('homeScreen');
+   if(h&&!document.querySelector('.screen.active')){h.classList.add('active');h.style.visibility='visible';if(getComputedStyle(h).display==='none')h.style.display='flex'}
+   var l=$('lockScreen');if(l&&window.__earlyUnlocked){l.classList.add('hidden');l.classList.remove('booting')}
+  }else{
+   var l2=$('lockScreen');
+   if(l2){l2.classList.remove('hidden');l2.classList.remove('booting');if(getComputedStyle(l2).display==='none')l2.style.display='';l2.style.visibility='visible';l2.style.opacity='1'}
+  }
+ }
+ function tick(){try{
+  try{console.log('SIYU_CMD:bootAlive170:1')}catch(e){}
+  if(window.__appReady)document.documentElement.classList.remove('na129boot');
+  if(!anyVis())showSurface();
+  else if(Date.now()-t0>8000&&!window.__appReady&&!vis($('lockScreen'))&&!document.querySelector('.screen.active'))showSurface();
+ }catch(e){}}
+ document.addEventListener('click',function(e){
+  try{var t=e.target;if(t&&t.closest&&t.closest('#sySplash')){setTimeout(function(){if(!anyVis())showSurface()},60)}}catch(_){}
+ },true);
+ var iv=setInterval(tick,400);tick();
+ setTimeout(function(){clearInterval(iv);setInterval(tick,3000)},90000);
+ window.__na170={tick:tick,showSurface:showSurface,anyVis:anyVis};
+}catch(e){}})();
+</script>
+<!--NA170-END-->
+
 
 
 
@@ -28325,7 +28383,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-169',SY_SW_VER=328;
+var SY_VERSION='20261226-170',SY_SW_VER=329;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -55573,6 +55631,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-169-->
+<!--SY_MAIN_END_20261226-170-->
 </body>
 </html>
