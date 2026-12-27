@@ -1,1 +1,14 @@
-{"versionCode":272,"versionName":"20261226-166","apkUrl":"https://xiang11ses-bot.github.io/siyu/app/siyu.apk","browserUrl":"https://xiang11ses-bot.github.io/siyu/app/siyu.apk","apkMirrors":["https://xiang11ses-bot.github.io/siyu/app/siyu.apk"],"notes":"修复了聊天时一闪一闪、换界面卡着：后台周期检查大幅降频，不再频繁扫画面；多个界面同时打开时只保留当前一个。修复了开屏卡在14%/55%进不去：点「进入岛屿」直接进入，载入久了会显示已等秒数，超过14秒自动撤掉封面到锁屏，不再卡在开屏。修复了拍照/上传照片老是读取失败：改用缩略解码、多路读取和小尺寸重试，大图和HEIC照片也能处理。卡住的宝宝点「直接更新私屿」覆盖安装这一版再打开，网页版完全关掉再重新打开。网页版和安卓版同步 20261226-166，覆盖安装资料都在，不要卸载，不要清除网站数据。","webVersion":"20261226-166","swVer":325,"size":2929291,"sha256":"b0c610bd6e79e22e62d0c6058ba53d5610482362ad1973ab13a0ff6144ee35de"}
+{
+  "versionCode": 273,
+  "versionName": "20261226-167",
+  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
+  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
+  "apkMirrors": [
+    "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
+  ],
+  "notes": "修复了卡在注册/登录页点不动、输不了：登录页置于最上层，封面、密码盘和更新条不会再盖住它，已输入的内容不会被清空，提交卡住会自动解锁可重试。修复了云端同步没效果：本地改动会及时上传，登录后自动同步，切后台前也会上传，状态显示真实同步时间。修复了封面和桌面来回闪、聊天一闪一闪：进站后封面永久退场，后台检查降频。修复了安卓拍照拍不了：改用系统相机授权方式，各机型都能拍，拍完照片读取也已适配大图。网页版和安卓版同步 20261226-167，覆盖安装资料都在，不要卸载，不要清除网站数据。",
+  "webVersion": "20261226-167",
+  "swVer": 326,
+  "size": 2929291,
+  "sha256": "336b58a3f58330424c04fb7d6752aa3bd6a2e47189299d2c21c0a43d6e4c9bc2"
+}
