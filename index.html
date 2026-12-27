@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-163">
+<meta name="sy-version" content="20261226-164">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -586,6 +586,54 @@ window.__na159={rescue:rescue,enter:enter,tick:tick,readHash:readHash};
 }catch(e){}})();
 </script>
 <!--NA163-END-->
+<!--NA164-START-->
+<script>/* na164 離線也能用、不是離線才能用(頁面側,head 最早)。
+   痛吻别關掉網路反而進去了:連網才觸發的三件事把進站擋住——
+   開機檢查發現新版就在封面期自動重載(發版密+CDN滯後=反覆重載永遠解析不完)、
+   SW 背景下 5.7MB 新殼搶解析、Google 字體 CSS 擋渲染(大陸慢/被擋)。
+   164 原則:有殼/有本地登入先進站,一切網路(更新檢查/下殼/登入復核/字體)
+   退到進站之後背景跑,連網不比斷網慢。定點補丁見 patch164。
+   本模組只記開機時刻+心跳+久載重載條,不自動重載、不擋畫面。 */
+(function(){try{
+ var t0=Date.now(),err='',bar=null;
+ window.__syBoot164=t0;
+ try{window.addEventListener('error',function(e){if(!window.__appReady&&!err)err=String((e&&e.message)||'error').slice(0,80)},true)}catch(e){}
+ function vis(id){try{var e=document.getElementById(id);if(!e)return false;
+  var c=getComputedStyle(e),r=e.getBoundingClientRect();
+  return r.width>50&&r.height>50&&c.display!=='none'&&c.visibility!=='hidden'&&parseFloat(c.opacity)>0.05}catch(e){return false}}
+ function realUI(){return vis('syGate')||vis('lockScreen')||vis('homeScreen')}
+ function rmBar(){try{if(bar&&bar.parentNode)bar.parentNode.removeChild(bar)}catch(e){}bar=null}
+ function mkBar(){try{
+  if(bar||!document.body)return;
+  bar=document.createElement('div');bar.id='syBoot164Bar';
+  bar.setAttribute('style','position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:99999;'
+   +'background:rgba(255,255,255,.97);color:#4a4066;border-radius:16px;padding:14px 16px;'
+   +'box-shadow:0 8px 28px rgba(0,0,0,.22);font-family:-apple-system,sans-serif;text-align:center');
+  bar.innerHTML='<div style="font-size:15px;font-weight:600">载入比平时久，资料都在，不要清除网站数据。</div>'
+   +(err?'<div style="font-size:12px;color:#8a81a3;margin-top:4px">'+err.replace(/</g,'&lt;')+'</div>':'')
+   +'<button id="syBoot164Retry" style="margin-top:10px;font-size:15px;padding:10px 28px;border-radius:999px;border:0;background:#4a4066;color:#fff">重新载入</button>';
+  document.body.appendChild(bar);
+  var b=document.getElementById('syBoot164Retry');
+  if(b)b.onclick=function(){try{location.reload()}catch(e){}};
+ }catch(e){}}
+ function tick(){try{
+  try{console.log('SIYU_CMD:bootAlive164:1')}catch(e){}
+  if(window.__appReady||realUI()){
+   rmBar();
+   try{var sp=document.getElementById('sySplash');
+    if(sp&&realUI()&&sp.style.display!=='none'){sp.classList.add('sy-fade');sp.style.pointerEvents='none';
+     setTimeout(function(){try{if(realUI())sp.style.display='none'}catch(e){}},400)}}catch(e){}
+   if(window.__appReady){clearInterval(iv);return}
+   return;
+  }
+  if(Date.now()-t0>25000)mkBar();
+ }catch(e){}}
+ var iv=setInterval(tick,2000);tick();
+ window.__na164={tick:tick,realUI:realUI};
+}catch(e){}})();
+</script>
+<!--NA164-END-->
+
 
 
 
@@ -771,7 +819,7 @@ document.addEventListener('focusin',function(){setTimeout(sync,50);setTimeout(sy
 document.addEventListener('focusout',function(){setTimeout(sync,50);setTimeout(sync,300)});
 }catch(e){}})();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet"></noscript>
 <title>Pocket Companion · 梦角陪伴</title>
 <style>
 :root{--ink:#2b2d33;--muted:#8a8d96;--accent:#7b86a3;--glass:#ffffffd9;--line:#ffffff75;--wallpaper:linear-gradient(150deg,#f5f6f8,#c8cacf 55%,#919299);--wx-font:14px}
@@ -5184,6 +5232,7 @@ function showPending(s,msg){
 function boot(){
   var s=lsGet();
   if(!s||!s.access_token){showForm('login');return}
+  setTimeout(function(){enter()},4000); /*164 有本地登入先進站,連網復核背景跑,不比斷網慢*/
   var now=Math.floor(Date.now()/1000);
   var start=function(sess){
     if(sess.approved_cached)enter(); /* 已批准过先进入，复核在后台跑，不卡在开屏/黑屏等网络 */
@@ -5191,7 +5240,7 @@ function boot(){
       if(st==='approved'||st==='offline')enter();
       else if(st==='pending')showPending(sess);
       else if(st==='unauthorized'){lsSet(null);showForm('login','登录已过期，请重新登录')}
-      else if(!sess.approved_cached)showForm('login','网络好像不太稳，稍后再试一次');
+      else enter(); /*164 網路錯誤不擋進站(同斷網放行),明確未批准/過期上面已擋*/
     });
   };
   if(s.approved_cached)enter();
@@ -27866,7 +27915,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-163',SY_SW_VER=322;
+var SY_VERSION='20261226-164',SY_SW_VER=323;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -27875,7 +27924,7 @@ function inReturn(){return Date.now()<returnUntil}
 var userTouched=false;
 var lastTouchAt=0;function markTouched(){userTouched=true;lastTouchAt=Date.now()}['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){document.addEventListener(ev,markTouched,{capture:true,passive:true})});
 function activeScreenId(){try{var el=document.querySelector('.screen.active');return el?el.id:''}catch(e){return ''}}
-function canApply(manual){try{var _pe0=document.getElementById('pinEntry');if(_pe0&&!_pe0.classList.contains('hidden'))return false;/*160 鎖屏不擋套用*/if(manual)return true;if(userTouched)return false;if(window.__xzSplashPending===false)return false;var _sp=document.getElementById('sySplash');if(_sp&&(_sp.style.display==='none'||_sp.classList.contains('sy-fade')))return false;/*160 鎖屏不擋套用*/}catch(e){}try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(!manual&&_ca&&_ca.started&&Date.now()-_ca.started<12*3600*1000)return false;if(_ca&&_ca.started&&Date.now()-_ca.started>=12*3600*1000){try{localStorage.removeItem('l_call_active')}catch(_e){}}var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
+function canApply(manual){if(!manual&&(!window.__appReady||Date.now()-(window.__syBoot164||0)<90000))return false; /*164 進站優先,開機期不重載*/ try{var _pe0=document.getElementById('pinEntry');if(_pe0&&!_pe0.classList.contains('hidden'))return false;/*160 鎖屏不擋套用*/if(manual)return true;if(userTouched)return false;if(window.__xzSplashPending===false)return false;var _sp=document.getElementById('sySplash');if(_sp&&(_sp.style.display==='none'||_sp.classList.contains('sy-fade')))return false;/*160 鎖屏不擋套用*/}catch(e){}try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(!manual&&_ca&&_ca.started&&Date.now()-_ca.started<12*3600*1000)return false;if(_ca&&_ca.started&&Date.now()-_ca.started>=12*3600*1000){try{localStorage.removeItem('l_call_active')}catch(_e){}}var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
    且不在设置等使用中页面时；判定后等待期间一旦碰/滚/打字也取消（doReload前复检）。 */
  return true}
 function saveDrafts(key){try{var out=[];document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(function(el,i){var v=(el.value!=null?el.value:el.textContent)||'';if(!String(v).trim())return;if(el.tagName==='INPUT'&&['text','search','tel','url','email','number',''].indexOf(el.type||'')<0)return;out.push({id:el.id||'',i:i,v:String(v)})});if(out.length)sessionStorage.setItem(key,JSON.stringify(out));else sessionStorage.removeItem(key)}catch(e){}}
@@ -28158,7 +28207,7 @@ function reg(){
   if(r.waiting&&autoUpd153()){try{r.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}checkUpdate(false,true)}
   r.addEventListener('updatefound',function(){var w=r.installing;if(w)w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)checkUpdate(false,true)})});
  }).catch(function(){});
- setTimeout(function(){checkUpdate(false,true)},0); /* 开机检查：有新版在打开时刷一次 */
+ setTimeout(function(){checkUpdate(false,true)},45000); /*164 开机检查延后:先進站,更新背景查*/
 }
 if(document.readyState==='complete')setTimeout(reg,1200);
 else window.addEventListener('load',function(){setTimeout(reg,1200)});
@@ -55108,6 +55157,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-163-->
+<!--SY_MAIN_END_20261226-164-->
 </body>
 </html>
