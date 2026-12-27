@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-144">
+<meta name="sy-version" content="20261226-145">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27307,7 +27307,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-144',SY_SW_VER=303;
+var SY_VERSION='20261226-145',SY_SW_VER=304;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -49428,10 +49428,583 @@ window.__na144={persist:persist144,apply:apply144,read:read144};
 }catch(e){}})();
 </script>
 <!--NA144-END-->
+<!--NA145-START-->
+<style id="naFix145Css">
+/* na145 抖音/小红书顺畅:只做合成/解码层优化,不降美化(玻璃/阴影/动画全保留) */
+#v-douyin .dy-feed,#v-xhs .xhs-feed{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#v-douyin .dy-vid{contain:layout paint}
+#v-xhs .note{contain:layout paint}
+#na145Card{margin-top:0!important}
+#na145Card #probCharSel{width:100%;padding:8px;border-radius:8px;border:1px solid #ddd;margin:0 0 10px;background:#fff}
+#na145Card .na145-row{display:flex;align-items:center;gap:10px;padding:8px 0}
+#na145Card .na145-row>span:first-child{flex:1 1 auto;min-width:0;line-height:1.45}
+#na145Card .na145-row input[type=number]{flex:0 0 84px;width:84px;max-width:84px;margin:0;padding:9px 8px;text-align:center}
+#na145Card .na145-row small{flex:0 0 32px;width:32px;white-space:nowrap;color:#9b9ea8}
+</style>
+<script id="naFix145">
+/* naFix145:
+   1) 抖音/小红书页顺畅:离屏图片懒加载+异步解码、离屏视频暂停、
+      容器 contain 隔离重绘;美化不降(不关玻璃/阴影/动画)。
+   2) 对方发作品概率可设置:设置→机率设置→他发作品,按梦角分开,
+      抖音/小红书各一个概率;打开抖音/小红书时判定一次,
+      距上次发作品至少间隔设定小时数,判定没中半小时内不重掷。
+      旧版只有发帖频率且自动发帖从没被调用,他永远不会自己发。
+      文案只抽字卡库,空库不发,不放预设句。抖音/小红书菜单里也能改。
+   3) 微信置顶梦角串台:置顶语改时间戳独立键 l_wx_pins_v2 按梦角隔离,
+      私屿丢掉自用迁来的 pet 种子,保存标脏防云端旧快照盖回;
+      置顶聊天开关标明是哪位梦角,换梦角自动同步开关状态。
+   4) 微信相机拍照发出:拍摄的 file input 入 DOM(脱离 DOM 在部分
+      Android WebView/iOS 打不开或拍完没下文),拍完直接发进
+      点拍摄时那位梦角的微信聊天,不串台。 */
+(function(){try{
+function lsGet145(k){try{var v=(window.LSX&&LSX.getItem(k));if(v!=null)return v}catch(e){}try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet145(k,v){try{if(window.LSX)LSX.setItem(k,v)}catch(e){}try{localStorage.setItem(k,v)}catch(e){}
+ if(window.__syMarkDirty)try{__syMarkDirty()}catch(e){}}
+function isSiyu145(){try{return typeof loadCharacters==='function'&&typeof charById==='function'}catch(e){return false}}
+function clamp145(v,d){v=+v;if(isNaN(v))return d;return Math.max(0,Math.min(100,Math.round(v)))}
+
+/* ---------- 1) 顺畅 ---------- */
+var vidObs145=null;
+function optimize145(){
+ try{
+  document.querySelectorAll('#dyFeed .dy-vid img,#dyFeed img.dy-img').forEach(function(im,i){
+   im.decoding='async';
+   if(i<2){im.loading='eager';try{im.fetchPriority='high'}catch(e){}}
+   else im.loading='lazy';
+  });
+  document.querySelectorAll('#v-xhs .xhs-feed .note img,#v-xhs .water img').forEach(function(im,i){
+   im.decoding='async';im.loading=i<6?'eager':'lazy';
+  });
+  var vids=document.querySelectorAll('#dyFeed video,#v-xhs video');
+  if(vids.length&&typeof IntersectionObserver!=='undefined'){
+   if(vidObs145)vidObs145.disconnect();
+   vidObs145=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+     if(!e.isIntersecting&&e.target&&!e.target.paused)try{e.target.pause()}catch(err){}
+    });
+   },{threshold:.35});
+   vids.forEach(function(v,i){if(i>0)v.preload='metadata';vidObs145.observe(v)});
+  }
+ }catch(e){}
+}
+var wrappedRender145=false;
+function wrapRender145(){
+ if(wrappedRender145)return true;
+ var ok=false;
+ try{
+  if(typeof window.na_renderDyFeed==='function'&&!window.na_renderDyFeed.__na145){
+   var od=window.na_renderDyFeed;
+   window.na_renderDyFeed=function(){var r=od.apply(this,arguments);
+    if(window.requestAnimationFrame)requestAnimationFrame(optimize145);else optimize145();
+    return r};
+   window.na_renderDyFeed.__na145=1;ok=true;
+  }
+  if(typeof window.na_renderXhsFeed==='function'&&!window.na_renderXhsFeed.__na145){
+   var ox=window.na_renderXhsFeed;
+   window.na_renderXhsFeed=function(){var r=ox.apply(this,arguments);
+    if(window.requestAnimationFrame)requestAnimationFrame(optimize145);else optimize145();
+    return r};
+   window.na_renderXhsFeed.__na145=1;ok=true;
+  }
+ }catch(e){}
+ wrappedRender145=ok;
+ return ok;
+}
+
+/* ---------- 2) 他发作品概率 ---------- */
+var PKEY='l_na_postprob_v1';
+function probStore145(){
+ try{var o=JSON.parse(lsGet145(PKEY)||'null');
+  if(o&&typeof o==='object'&&o.chars)return o}catch(e){}
+ return{at:0,chars:{}};
+}
+function curCid145(){
+ try{if(typeof na_char==='function')return na_char().id}catch(e){}
+ return isSiyu145()?null:'pet';
+}
+function cfg145(cid){
+ cid=cid||curCid145();
+ var base={dyProb:30,xhsProb:30,freqH:12,lastDy:0,lastXhs:0,checkDy:0,checkXhs:0};
+ try{
+  if(cid&&cid===curCid145()&&typeof na_postCfg==='function'){
+   var c=na_postCfg();
+   if(typeof c.dyProb==='number')base.dyProb=c.dyProb;
+   if(typeof c.xhsProb==='number')base.xhsProb=c.xhsProb;
+   if(typeof c.freqH==='number')base.freqH=c.freqH;
+   if(c.lastDy)base.lastDy=c.lastDy;else if(c.last)base.lastDy=c.last;
+   if(c.lastXhs)base.lastXhs=c.lastXhs;
+   if(c.checkDy)base.checkDy=c.checkDy;
+   if(c.checkXhs)base.checkXhs=c.checkXhs;
+  }
+ }catch(e){}
+ var st=probStore145(),s=cid?st.chars[cid]:null;
+ if(s){
+  if(typeof s.dyProb==='number')base.dyProb=s.dyProb;
+  if(typeof s.xhsProb==='number')base.xhsProb=s.xhsProb;
+  if(typeof s.freqH==='number')base.freqH=s.freqH;
+  if(s.lastDy>base.lastDy)base.lastDy=s.lastDy;
+  if(s.lastXhs>base.lastXhs)base.lastXhs=s.lastXhs;
+  if(s.checkDy>base.checkDy)base.checkDy=s.checkDy;
+  if(s.checkXhs>base.checkXhs)base.checkXhs=s.checkXhs;
+ }
+ base.dyProb=clamp145(base.dyProb,30);
+ base.xhsProb=clamp145(base.xhsProb,30);
+ base.freqH=Math.max(0,+base.freqH||0);
+ return base;
+}
+function saveCfg145(cid,patch){
+ cid=cid||curCid145();if(!cid)return cfg145(cid);
+ var cur=cfg145(cid);
+ Object.keys(patch||{}).forEach(function(k){cur[k]=patch[k]});
+ cur.dyProb=clamp145(cur.dyProb,30);
+ cur.xhsProb=clamp145(cur.xhsProb,30);
+ cur.freqH=Math.max(0,+cur.freqH||0);
+ var st=probStore145();st.at=Date.now();st.chars[cid]=cur;
+ lsSet145(PKEY,JSON.stringify(st));
+ try{
+  if(cid===curCid145()&&typeof na_postCfg==='function'){
+   var c=na_postCfg();
+   c.dyProb=cur.dyProb;c.xhsProb=cur.xhsProb;c.freqH=cur.freqH;
+   c.lastDy=cur.lastDy;c.lastXhs=cur.lastXhs;
+   c.checkDy=cur.checkDy;c.checkXhs=cur.checkXhs;
+   if(typeof na_save==='function')na_save();
+  }
+ }catch(e){}
+ return cur;
+}
+function maybePost145(app,roll){
+ try{
+  var cid=curCid145();if(!cid)return false;
+  var cfg=cfg145(cid);
+  var prob=app==='dy'?cfg.dyProb:cfg.xhsProb;
+  if(prob<=0)return false;
+  var now=Date.now();
+  var last=app==='dy'?cfg.lastDy:cfg.lastXhs;
+  var check=app==='dy'?cfg.checkDy:cfg.checkXhs;
+  if(cfg.freqH>0&&last&&now-last<cfg.freqH*3600000)return false;
+  if(check&&now-check<30*60000)return false;
+  var patch={};patch[app==='dy'?'checkDy':'checkXhs']=now;
+  saveCfg145(cid,patch);
+  var r=(typeof roll==='number')?roll:Math.random()*100;
+  if(r>=prob)return false;
+  /* 空字卡库不发假文案,也不弹提示打扰 */
+  var cap='';
+  try{cap=(typeof na_pickPostCard==='function')?na_pickPostCard():
+        (typeof na_card==='function'?na_card():'')}catch(e){}
+  if(!cap)return false;
+  var before=app==='dy'
+   ?((typeof na_dyVids!=='undefined'&&na_dyVids)?na_dyVids.length:-1)
+   :((typeof na_notes!=='undefined'&&na_notes)?na_notes.length:-1);
+  if(app==='dy'){if(typeof na_dyHisPost==='function')na_dyHisPost()}
+  else{if(typeof na_xhsHisPost==='function')na_xhsHisPost()}
+  var after=app==='dy'
+   ?((typeof na_dyVids!=='undefined'&&na_dyVids)?na_dyVids.length:-1)
+   :((typeof na_notes!=='undefined'&&na_notes)?na_notes.length:-1);
+  if(after>before){
+   var p2={};p2[app==='dy'?'lastDy':'lastXhs']=Date.now();
+   saveCfg145(cid,p2);
+   return true;
+  }
+  return false;
+ }catch(e){return false}
+}
+var wrappedOpen145=false;
+function wrapOpen145(){
+ if(wrappedOpen145)return true;
+ try{
+  if(window.NA&&typeof NA.open==='function'&&!NA.open.__na145){
+   var oo=NA.open;
+   NA.open=function(view,cid){
+    var r=oo.apply(this,arguments);
+    if(view==='douyin')setTimeout(function(){maybePost145('dy')},350);
+    if(view==='xhs')setTimeout(function(){maybePost145('xhs')},350);
+    setTimeout(optimize145,120);
+    return r;
+   };
+   NA.open.__na145=1;wrappedOpen145=true;return true;
+  }
+ }catch(e){}
+ return false;
+}
+/* 抖音/小红书菜单里的发图文卡设置补概率行 */
+function injectMenuProb145(){
+ try{
+  document.querySelectorAll('.na-post-set').forEach(function(card){
+   if(card.querySelector('.na145-prob'))return;
+   var cfg=cfg145();
+   var d=document.createElement('div');d.className='na145-prob';
+   d.style.cssText='margin-top:10px;line-height:2';
+   d.innerHTML=
+    '<div>打开抖音时他发作品的概率 <input type="number" min="0" max="100" value="'+cfg.dyProb+'" style="width:56px" data-na145="dyProb"> %</div>'
+   +'<div>打开小红书时他发笔记的概率 <input type="number" min="0" max="100" value="'+cfg.xhsProb+'" style="width:56px" data-na145="xhsProb"> %</div>'
+   +'<p style="color:#999;margin:2px 0">0=不自动发；和上面的发帖频率一起算，距上次至少间隔那个小时数。文案只抽你的字卡库。</p>';
+   d.querySelectorAll('input[data-na145]').forEach(function(inp){
+    inp.onchange=function(){
+     var p={};p[inp.getAttribute('data-na145')]=clamp145(inp.value,30);
+     var saved=saveCfg145(null,p);
+     inp.value=saved[inp.getAttribute('data-na145')];
+    };
+   });
+   card.appendChild(d);
+  });
+ }catch(e){}
+}
+/* 设置→机率设置→他发作品 子页 */
+function selCid145(){
+ if(!isSiyu145())return'pet';
+ var sel=document.getElementById('probCharSel');
+ if(sel&&sel.value)return sel.value;
+ try{if(typeof curProbChar!=='undefined'&&curProbChar)return curProbChar}catch(e){}
+ try{var l=loadCharacters();return l.length?l[0].id:null}catch(e){return null}
+}
+function curPG145(){try{return (typeof curPG!=='undefined')?curPG:''}catch(e){return ''}}
+var groupAdded145=false;
+function injectProbPage145(){
+ try{
+  if(!groupAdded145&&typeof PROB_GROUPS!=='undefined'&&Array.isArray(PROB_GROUPS)){
+   if(!PROB_GROUPS.some(function(x){return x[0]==='napost'}))
+    PROB_GROUPS.push(['napost','作','他发作品','抖音 / 小红书发作品概率']);
+   groupAdded145=true;
+   var menu=document.getElementById('probMenu');
+   if(menu&&!curPG145()&&menu.children.length&&
+      menu.textContent.indexOf('他发作品')<0&&typeof renderProbs==='function'){
+    try{renderProbs()}catch(e){}
+   }
+  }
+  var sec=document.getElementById('sec-probs');if(!sec)return;
+  var card=document.getElementById('na145Card');
+  if(!card){card=document.createElement('div');card.id='na145Card';
+   card.className='settings-card';card.setAttribute('data-pg','napost');
+   sec.appendChild(card)}
+  var onPage=curPG145()==='napost';
+  card.classList.toggle('hidden',!onPage);
+  var sel=document.getElementById('probCharSel');
+  if(onPage&&isSiyu145()){
+   if(!sel&&typeof renderProbs==='function'){
+    try{renderProbs()}catch(e){}sel=document.getElementById('probCharSel');
+   }
+   if(sel&&sel.parentNode!==card){
+    sel.classList.remove('hidden');card.insertBefore(sel,card.firstChild);
+   }
+  }else if(sel&&sel.parentNode===card){
+   var pc=document.getElementById('probCard'),pl=document.getElementById('probList');
+   if(pc&&pl)pc.insertBefore(sel,pl);
+  }
+  if(!onPage)return;
+  if(card.contains(document.activeElement)&&
+     document.activeElement!==sel)return;
+  var cid=selCid145();if(!cid)return;
+  var c=cfg145(cid),sig=cid+'|'+c.dyProb+'|'+c.xhsProb+'|'+c.freqH;
+  if(card.dataset.sig===sig&&card.querySelector('#na145Dy'))return;
+  card.dataset.sig=sig;
+  var keepSel=(sel&&sel.parentNode===card)?sel:null;
+  card.innerHTML='<h3>他发作品</h3>'
+   +'<p>打开抖音 / 小红书时，他会按下面概率自己发一条作品，文案只抽你的字卡库，字卡库是空的就不发。判定没中，半小时内不会重复判定。</p>'
+   +'<div class="na145-row"><span>打开抖音时，他发作品的概率</span><input type="number" min="0" max="100" id="na145Dy" value="'+c.dyProb+'"><small>%</small></div>'
+   +'<div class="na145-row"><span>打开小红书时，他发笔记的概率</span><input type="number" min="0" max="100" id="na145Xhs" value="'+c.xhsProb+'"><small>%</small></div>'
+   +'<div class="na145-row"><span>距上次发作品至少间隔</span><input type="number" min="0" id="na145Freq" value="'+c.freqH+'"><small>小时</small></div>'
+   +'<p>概率填 0 就是不自动发。抖音、小红书菜单里的「他发图文卡设置」也能改同一份概率。</p>';
+  if(keepSel)card.insertBefore(keepSel,card.firstChild);
+  var dy=card.querySelector('#na145Dy'),xh=card.querySelector('#na145Xhs'),
+      fr=card.querySelector('#na145Freq');
+  dy.onchange=function(){dy.value=saveCfg145(cid,{dyProb:clamp145(dy.value,30)}).dyProb;card.dataset.sig=''};
+  xh.onchange=function(){xh.value=saveCfg145(cid,{xhsProb:clamp145(xh.value,30)}).xhsProb;card.dataset.sig=''};
+  fr.onchange=function(){fr.value=saveCfg145(cid,{freqH:Math.max(0,+fr.value||0)}).freqH;card.dataset.sig=''};
+ }catch(e){}
+}
+
+/* ---------- 3) 微信置顶不串台 ---------- */
+var PIN2='l_wx_pins_v2';
+function pinChars145(){
+ try{
+  if(isSiyu145()){var cs=loadCharacters()||[];
+   return cs.map(function(c){
+    return{id:c.id,name:(typeof wechatName==='function'?wechatName(c):c.name)||c.name}});}
+ }catch(e){}
+ var nm='L';try{nm=wechatName()||nm}catch(e){}
+ return[{id:'pet',name:nm}];
+}
+function pinsRead145(){
+ var valid={};pinChars145().forEach(function(c){valid[c.id]=1});
+ function clean(o){
+  var out={};
+  if(o&&typeof o==='object')Object.keys(o).forEach(function(k){
+   if(!valid[k])return; /* 私屿丢 pet 种子/已删梦角,不串台 */
+   var arr=Array.isArray(o[k])?o[k].filter(function(t){return typeof t==='string'&&t.trim()}):[];
+   if(arr.length)out[k]=arr.slice(0,20);
+  });
+  return out;
+ }
+ try{var v2=JSON.parse(lsGet145(PIN2)||'null');
+  if(v2&&v2.pins)return clean(v2.pins)}catch(e){}
+ try{var v1=JSON.parse(lsGet145('l_wx_pins_v1')||'null');
+  if(v1)return clean(v1)}catch(e){}
+ if(!isSiyu145()){
+  try{if(typeof getWxPrefs==='function'){var p=getWxPrefs();
+   if(p&&p.pinText)return{pet:[p.pinText]}}}catch(e){}
+ }
+ return{};
+}
+function pinsWrite145(o){
+ lsSet145(PIN2,JSON.stringify({at:Date.now(),pins:o}));
+ try{lsSet145('l_wx_pins_v1',JSON.stringify(o))}catch(e){}
+}
+function editPins145(cid,cname){
+ var all=pinsRead145(),list=(all[cid]||[]).slice();
+ if(typeof showModal!=='function'||typeof mel!=='function')return;
+ showModal(function(c){
+  c.append(mel('h3','','置顶语 · '+cname));
+  c.append(mel('p','av-tip','可以同时置顶多条，只显示在 '+cname+' 名下，不会串到其他梦角。'));
+  var wrap=mel('div','');c.append(wrap);
+  function draw(){
+   wrap.replaceChildren();
+   list.forEach(function(t,i){
+    var row=mel('div','row');
+    row.style.cssText='display:flex;gap:8px;margin-top:8px;align-items:center';
+    var inp=mel('input','wx-search-input');
+    inp.style.cssText='flex:1;text-align:left;padding-left:12px';
+    inp.maxLength=60;inp.placeholder='写一句置顶语';inp.value=t;
+    inp.oninput=function(){list[i]=inp.value};
+    var del=btn('删',function(){list.splice(i,1);draw()});
+    row.append(inp,del);wrap.append(row);
+   });
+   var add=btn('＋ 再加一条',function(){list.push('');draw()});
+   add.style.marginTop='10px';wrap.append(add);
+  }
+  draw();
+  var r=mel('div','row');r.style.marginTop='14px';
+  r.append(btn('取消',function(){closeModal()}),
+   btn('保存',function(){
+    var clean=list.map(function(t){return (t||'').trim()}).filter(Boolean);
+    var o=pinsRead145();
+    if(clean.length)o[cid]=clean;else delete o[cid];
+    pinsWrite145(o);
+    try{if(cid==='pet'&&typeof getWxPrefs==='function'&&typeof saveWxPrefs==='function'){
+     var p=getWxPrefs();p.pinText=clean[0]||'';p.pinOn=clean.length>0;saveWxPrefs(p)}}catch(e){}
+    closeModal();
+    try{if(typeof renderWechatSuite==='function')renderWechatSuite()}catch(e){}
+    try{toast('置顶语已保存')}catch(e){}
+   },'pri'));
+  c.append(r);
+ });
+}
+function injectPins145(box){
+ try{
+  if(!box||!box.querySelector)return;
+  box.querySelectorAll('.wx-pinbar,.wx-pinbar142,.wx-pinbar145')
+   .forEach(function(e){e.remove()});
+  var search=box.querySelector('.wx-search-box');
+  if(!search)return;
+  var inp=search.querySelector('input');
+  if(inp&&inp.value.trim())return;
+  if(typeof mel!=='function')return;
+  var all=pinsRead145(),chars=pinChars145(),anchor=search,any=false;
+  chars.forEach(function(ch){
+   (all[ch.id]||[]).forEach(function(t){
+    any=true;
+    var bar=mel('button','wx-pinbar142 wx-pinbar145');
+    bar.dataset.cid=ch.id;
+    bar.append(mel('span','who',ch.name),mel('span','txt',t));
+    bar.onclick=function(){editPins145(ch.id,ch.name)};
+    anchor.after(bar);anchor=bar;
+   });
+  });
+  if(!any){
+   var off=false;
+   try{off=(typeof getWxPrefs==='function'&&getWxPrefs().pinOn===false)}catch(e){}
+   if(!off&&chars.length){
+    var ch0=chars[0];
+    var bar=mel('button','wx-pinbar142 wx-pinbar145');
+    bar.dataset.cid=ch0.id;
+    bar.append(mel('span','who',ch0.name),mel('span','txt empty','点击设置置顶语'));
+    bar.onclick=function(){editPins145(ch0.id,ch0.name)};
+    anchor.after(bar);
+   }
+  }
+ }catch(e){}
+}
+var wrappedChats145=false,lastPinWxChar145='__none__';
+function wrapChats145(){
+ if(wrappedChats145)return true;
+ try{
+  if(typeof window.renderWechatChats==='function'&&!window.renderWechatChats.__na145){
+   var oc=window.renderWechatChats;
+   window.renderWechatChats=function(box){
+    var r=oc.apply(this,arguments);
+    injectPins145(box);
+    return r;
+   };
+   window.renderWechatChats.__na145=1;wrappedChats145=true;return true;
+  }
+ }catch(e){}
+ return false;
+}
+function syncPinWx145(){
+ try{
+  var ck=document.getElementById('pinWx');if(!ck)return;
+  var cid='';
+  try{cid=(typeof WX_CHAR!=='undefined'&&WX_CHAR)||
+   ((typeof firstChar==='function'&&firstChar())||{}).id||'pet'}catch(e){cid='pet'}
+  var row=ck.closest('.pin-row');
+  if(row){
+   var lab=row.querySelector('span');
+   var nm='';
+   pinChars145().forEach(function(c){if(c.id===cid)nm=c.name});
+   if(lab&&nm)lab.textContent='将与「'+nm+'」的聊天置顶';
+  }
+  if(cid!==lastPinWxChar145){
+   lastPinWxChar145=cid;
+   if(typeof pinGet==='function')ck.checked=pinGet('wx:'+cid);
+  }
+ }catch(e){}
+}
+
+/* ---------- 4) 微信相机拍照发出 ---------- */
+function wxCamera145(){
+ var cid=null,qr=null;
+ try{cid=(typeof WX_CHAR!=='undefined'&&WX_CHAR)||
+  ((typeof firstChar==='function'&&firstChar())||{}).id||null}catch(e){}
+ try{qr=(typeof quoteRef!=='undefined')?quoteRef:null}catch(e){}
+ var old=document.getElementById('na145CamInput');if(old)old.remove();
+ var inp=document.createElement('input');
+ inp.id='na145CamInput';inp.type='file';inp.accept='image/*';
+ inp.setAttribute('capture','environment');
+ inp.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+ document.body.appendChild(inp);
+ inp.onchange=function(){
+  var f=inp.files&&inp.files[0];
+  inp.remove();
+  if(!f)return;
+  function send(src){
+   try{
+    if(typeof addMsg==='function'){
+     try{addMsg({m:1,k:'img',src:src,q:qr},{charId:cid})}
+     catch(e){addMsg({m:1,k:'img',src:src,q:qr})}
+    }
+    try{if(qr&&typeof quoteRef!=='undefined'&&quoteRef===qr&&
+      typeof clearQuote==='function')clearQuote()}catch(e){}
+    try{if(window.petMaybeFav)petMaybeFav({k:'img',src:src})}catch(e){}
+    try{if(typeof scheduleReply==='function')scheduleReply()}catch(e){}
+   }catch(e){try{toast('照片发送失败')}catch(err){}}
+  }
+  if(typeof readImage==='function'){
+   readImage(f,720).then(send).catch(function(){
+    var r=new FileReader();
+    r.onload=function(){send(r.result)};
+    r.onerror=function(){try{toast('图片读取失败')}catch(e){}};
+    r.readAsDataURL(f);
+   });
+  }else{
+   var r2=new FileReader();
+   r2.onload=function(){send(r2.result)};
+   r2.onerror=function(){try{toast('图片读取失败')}catch(e){}};
+   r2.readAsDataURL(f);
+  }
+ };
+ inp.click();
+}
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest&&e.target.closest('#plusMenu [data-act="camera"]');
+ if(!b)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ var pm=document.getElementById('plusMenu');
+ if(pm)pm.classList.add('hidden');
+ wxCamera145();
+},true);
+
+
+/* ---------- 5) 字卡拾取提示同自用:发到预设聊天软件 ---------- */
+function defaultChat145(){
+ var v=lsGet145('l_default_chat');
+ return ['wx','im','ig','wb','moru'].indexOf(v)>=0?v:'wx';
+}
+function injectDefaultChat145(){
+ try{
+  if(document.getElementById('defaultChatSel')||
+     document.getElementById('defaultChatSel145'))return;
+  var sec=document.getElementById('sec-chat');if(!sec)return;
+  var card=document.createElement('div');card.className='settings-card';
+  card.innerHTML='<h3>预设聊天软件</h3>'
+   +'<div class="pickrow"><div class="name">系统提示默认发到</div>'
+   +'<div class="btns"><select id="defaultChatSel145">'
+   +'<option value="wx">微信</option><option value="im">iMessage</option>'
+   +'<option value="ig">Instagram</option><option value="wb">微博</option>'
+   +'<option value="moru">moru</option></select></div></div>'
+   +'<p>字卡拾取这类系统提示会发到这个软件里，点提示能去看那位梦角的专属字卡池；不设置时默认微信。</p>';
+  var first=sec.querySelector('.settings-card');
+  if(first&&first.nextSibling)sec.insertBefore(card,first.nextSibling);
+  else sec.appendChild(card);
+  var sel=card.querySelector('#defaultChatSel145');
+  sel.value=defaultChat145();
+  sel.onchange=function(){
+   lsSet145('l_default_chat',sel.value);
+   try{toast('预设聊天软件已设为'+
+    ({wx:'微信',im:'iMessage',ig:'Instagram',wb:'微博',moru:'moru'}[sel.value]||'微信'))}catch(e){}
+  };
+ }catch(e){}
+}
+function routePickup145(x,cid){
+ var app=defaultChat145(),text=x.t||'',go=x.go;
+ if(app==='wx')return false;
+ try{
+  if(app==='im'&&typeof addImMsg==='function'){
+   addImMsg(0,text,{k:'sys',go:go,charId:cid});return true}
+  if(app==='moru'&&typeof addMoruMsg==='function'){
+   addMoruMsg(0,'',{k:'sys',t:text,go:go,charId:cid});return true}
+  if(app==='ig'&&typeof igPushPet==='function'){
+   igPushPet({k:'sys',t:text,go:go},'c:'+cid);return true}
+  if(app==='wb'&&typeof WB_DMS!=='undefined'){
+   var key='c:'+cid;WB_DMS[key]=WB_DMS[key]||[];
+   WB_DMS[key].push({id:(typeof uid==='function'?uid():'p'+Date.now()),
+    from:'pet',k:'sys',t:text,go:go,ts:Date.now()});
+   if(typeof saveWbDms==='function')saveWbDms();
+   try{if(typeof activeScreen!=='undefined'&&activeScreen==='weiboScreen'&&
+     typeof renderWeibo==='function')renderWeibo()}catch(e){}
+   return true;
+  }
+ }catch(e){}
+ return false;
+}
+var wrappedPickup145=false;
+function wrapPickup145(){
+ if(wrappedPickup145)return true;
+ try{
+  if(typeof window.addMsg==='function'&&!window.addMsg.__na145pick){
+   var oa=window.addMsg;
+   window.addMsg=function(x,opts){
+    try{
+     if(x&&x.k==='sys'&&x.go&&String(x.go).indexOf('pickup:')===0){
+      var cid=String(x.go).slice(7)||(opts&&opts.charId);
+      if(routePickup145(x,cid))return x;
+     }
+    }catch(e){}
+    return oa.apply(this,arguments);
+   };
+   window.addMsg.__na145pick=1;wrappedPickup145=true;return true;
+  }
+ }catch(e){}
+ return false;
+}
+
+function tick145(){
+ wrapRender145();wrapOpen145();wrapChats145();wrapPickup145();
+ injectMenuProb145();injectProbPage145();syncPinWx145();injectDefaultChat145();
+}
+tick145();
+setTimeout(tick145,400);setTimeout(tick145,1200);setTimeout(optimize145,600);
+setInterval(tick145,1500);
+window.__na145={cfg:cfg145,saveCfg:saveCfg145,maybe:maybePost145,
+ optimize:optimize145,pinsRead:pinsRead145,pinsWrite:pinsWrite145,
+ editPins:editPins145,injectPins:injectPins145,camera:wxCamera145,
+ defaultChat:defaultChat145,routePickup:routePickup145};
+}catch(e){}})();
+</script>
+<!--NA145-END-->
 
 
 
 
-<!--SY_MAIN_END_20261226-144-->
+
+<!--SY_MAIN_END_20261226-145-->
 </body>
 </html>
