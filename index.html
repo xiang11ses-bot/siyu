@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-128">
+<meta name="sy-version" content="20261226-129">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -29,6 +29,96 @@ html.sy-ready body::before{display:none}
 .nav-row,.nb-set-row{gap:13px}
 .nav-row .i,.nb-set-row .i{width:34px;height:34px}
 </style>
+<style id="na129BootCss">html.na129boot #homeScreen{visibility:hidden!important}</style>
+<script id="na129Boot">
+/* na129 進站:主程式渲染完前藏靜態舊桌面(不閃舊界面);鎖屏密碼早盤:
+   主程式還沒載入就能點鎖屏輸密碼,只輸一次,解鎖後留在鎖屏等桌面渲染完再掀。 */
+(function(){try{
+document.documentElement.classList.add('na129boot');
+var t0=Date.now();
+function reveal(){requestAnimationFrame(function(){requestAnimationFrame(function(){
+ document.documentElement.classList.remove('na129boot')})})}
+var iv=setInterval(function(){
+ if(window.__appReady){clearInterval(iv);reveal()}
+ else if(Date.now()-t0>15000){clearInterval(iv);document.documentElement.classList.remove('na129boot')}
+},50);
+/* ---- 早密碼盤 ---- */
+var buf='',plen=4,phash='',known=false,waiters=[];
+function hash(pin){var h=2166136261;for(var i=0;i<pin.length;i++)h=Math.imul(h^pin.charCodeAt(i),16777619);return (h>>>0).toString(16)}
+function mirror(){try{var v=localStorage.getItem('l_lock_pin_first');return v?JSON.parse(v):null}catch(e){return null}}
+function apply(m){known=true;if(m&&m.h){phash=m.h;plen=m.len||4}else{phash='';plen=4}}
+function flush(){var w=waiters;waiters=[];w.forEach(function(f){try{f()}catch(e){}})}
+function prefetch(){var m=mirror();if(m){apply(m);flush();return}
+ if(!window.indexedDB){known=true;flush();return}
+ try{var r=indexedDB.open('lpc_kv',1);
+ r.onerror=function(){known=true;flush()};
+ r.onsuccess=function(){try{var db=r.result;
+  if(!db.objectStoreNames.contains('kv')){known=true;flush();return}
+  var st=db.transaction('kv','readonly').objectStore('kv');
+  var hq=st.get('l_lock_pin_hash'),lq=st.get('l_lock_pin_len'),got={};
+  var fin=function(){if(!('h' in got&&'len' in got))return;
+   apply({h:got.h||'',len:Number(got.len)||4});
+   try{localStorage.setItem('l_lock_pin_first',JSON.stringify({h:phash,len:plen}))}catch(e){}
+   flush();try{db.close()}catch(e){}};
+  hq.onsuccess=function(){got.h=hq.result||'';fin()};
+  lq.onsuccess=function(){got.len=lq.result;fin()};
+  hq.onerror=lq.onerror=function(){known=true;flush()};
+ }catch(e){known=true;flush()}};
+ }catch(e){known=true;flush()}}
+function dots(){var d=document.getElementById('pinDots');if(!d)return;
+ if(d.children.length!==plen)d.innerHTML=Array.from({length:plen},function(){return '<i></i>'}).join('');
+ for(var i=0;i<plen;i++)d.children[i].className=i<buf.length?'on':''}
+function hint(t){var l=document.getElementById('lockScreen');
+ var h=l&&l.querySelector('.lock-swipe-hint');if(h)h.textContent=t}
+function doUnlock(){window.__earlyUnlocked=1;window.__earlyPin=0;
+ try{sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}
+ var p=document.getElementById('pinEntry');if(p)p.classList.add('hidden');
+ if(window.__appReady){var l=document.getElementById('lockScreen');if(l)l.classList.add('hidden');return}
+ hint('正在进入…');
+ var t1=Date.now(),iv2=setInterval(function(){
+  if(window.__appReady||Date.now()-t1>12000){clearInterval(iv2);hint('点击进入');
+   var l=document.getElementById('lockScreen');if(l)l.classList.add('hidden')}},50)}
+function openPin(){buf='';window.__earlyPin=1;dots();
+ var p=document.getElementById('pinEntry');if(p)p.classList.remove('hidden')}
+function press(k){if(!window.__earlyPin)return;
+ if(k==='del'){buf=buf.slice(0,-1);dots();return}
+ if(buf.length>=plen)return;buf+=k;dots();
+ if(navigator.vibrate)navigator.vibrate(8);
+ if(buf.length===plen){var entered=buf;
+  setTimeout(function(){if(hash(entered)===phash){buf='';doUnlock()}
+   else{var d=document.getElementById('pinDots');
+    if(d)d.classList.add('shake');if(navigator.vibrate)navigator.vibrate(200);
+    setTimeout(function(){if(d)d.classList.remove('shake');buf='';dots()},400)}},60)}}
+document.addEventListener('pointerdown',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(window.__earlyPin){
+  var b=t.closest('#keypad button[data-k]');
+  if(b){e.preventDefault();e.stopPropagation();press(b.dataset.k);return}
+  if(t.closest('#cancelPin')){e.preventDefault();e.stopPropagation();
+   window.__earlyPin=0;buf='';var p=document.getElementById('pinEntry');
+   if(p)p.classList.add('hidden');return}
+  return}
+ if(window.__appReady||window.__earlyUnlocked)return;
+ var l=t.closest('#lockScreen');if(!l||l.classList.contains('hidden'))return;
+ if(t.closest('#pinEntry,.lock-round'))return;
+ var sp=document.getElementById('sySplash');
+ if(sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade'))return;
+ var g=document.getElementById('syGate');
+ if(g&&!g.classList.contains('sy-gate-hide')&&g.offsetParent!==null)return;
+ try{var ua=Number(sessionStorage.getItem('sy_unlocked_at')||0);
+  if(ua&&Date.now()-ua<30*60*1000){doUnlock();return}}catch(err){}
+ var go=function(){if(phash)openPin();else doUnlock()};
+ if(known)go();else{hint('正在进入…');waiters.push(function(){hint('点击进入');go()});prefetch()}
+},true);
+document.addEventListener('visibilitychange',function(){try{
+ var l=document.getElementById('lockScreen');
+ if(document.hidden&&l&&l.classList.contains('hidden'))
+  sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}});
+prefetch();
+window.__na129boot={doUnlock:doUnlock};
+}catch(e){}})();
+</script>
+
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.json">
@@ -9884,7 +9974,7 @@ return(h>>>0).toString(16);
 window.__s=1489;const hasPin=()=>!!ls('l_lock_pin_hash');
 function unlock(){$('lockScreen').classList.add('hidden');try{sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}}
 /* ---- iOS 风格锁屏（v9，只改锁屏） ---- */
-function attemptUnlock(){
+function attemptUnlock(){if(window.__earlyPin)return;if(window.__earlyUnlocked){$('pinEntry').classList.add('hidden');unlock();return}
 try{var __ua3=Number(sessionStorage.getItem('sy_unlocked_at')||0);if(__ua3&&Date.now()-__ua3<30*60*1000){$('pinEntry').classList.add('hidden');unlock();return}}catch(e){}
 if(!$('pinEntry').classList.contains('hidden'))return;
 if(hasPin()){pinBuf='';renderDots2();$('pinEntry').classList.remove('hidden')}
@@ -9989,11 +10079,11 @@ setTimeout(()=>{d.classList.remove('shake');pinBuf='';renderDots2()},400);
 }
 try{const _pe=$('pinEntry');
 ['selectstart','dblclick','contextmenu','dragstart','touchmove','touchend','pointerup','pointercancel','click'].forEach(ev=>_pe.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()},{passive:false,capture:true}));
-const _pinHit=e=>{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(_){}const b=e.target.closest('#keypad button[data-k]');if(b)pinPress(b.dataset.k);else if(e.target.closest('#cancelPin')){pinBuf='';_pe.classList.add('hidden')}};
+const _pinHit=e=>{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();if(window.__earlyPin)return;try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(_){}const b=e.target.closest('#keypad button[data-k]');if(b)pinPress(b.dataset.k);else if(e.target.closest('#cancelPin')){pinBuf='';_pe.classList.add('hidden')}};
 if(window.PointerEvent){_pe.addEventListener('pointerdown',_pinHit,{passive:false,capture:true});_pe.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()},{passive:false,capture:true})}
 else _pe.addEventListener('touchstart',_pinHit,{passive:false,capture:true});
 }catch(__e){__rep(__e,1524)}
-try{$('cancelPin').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pinBuf='';$('pinEntry').classList.add('hidden')});$('cancelPin').onclick=e=>{e.preventDefault();e.stopPropagation()};
+try{$('cancelPin').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(window.__earlyPin)return;pinBuf='';$('pinEntry').classList.add('hidden')});$('cancelPin').onclick=e=>{e.preventDefault();e.stopPropagation()};
 }catch(__e){__rep(__e,1525)}
 function pinLogAdd(a){
 const l=J('l_pin_log',[]);
@@ -27050,7 +27140,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-128',SY_SW_VER=287;
+var SY_VERSION='20261226-129',SY_SW_VER=288;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -46137,6 +46227,44 @@ window.__na128={maybeCollect:maybeCollect,
 }catch(e){}})();
 </script>
 <!--NA128-END-->
-<!--SY_MAIN_END_20261226-128-->
+<!--NA129-START-->
+<style id="naFix129Css">
+#cardTopTabs{position:sticky!important;z-index:30!important;background:#f7f8fa!important;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+</style>
+<script id="naFix129">
+/* naFix129 字卡管理顶部标签排固定:
+   原 bar 虽 position:sticky;top:0,但无底色、按钮间隙与下 padding 全透明,
+   且 sticky 的 top 以滚动容器 content box 为准,app-body 上 padding 那条带
+   内容会从按钮上方透出来,看起来像漂浮遮内容。
+   修:实底色(取设置页背景)+ top 顶到滚动容器 padding 之上(-paddingTop),
+   左右负 margin 铺满容器宽,padding 补回;bar 仍在流内,静止时不遮内容,
+   滚动时内容从实底下过。cardTopRender 每次重写 cssText,故定时兜底重套。 */
+(function(){try{
+function fix(){
+ try{
+  var bar=document.getElementById('cardTopTabs');if(!bar)return;
+  var bd=document.querySelector('#settingsScreen .app-body');
+  var pt=14,pl=14,pr=14;
+  if(bd){var cs=getComputedStyle(bd);
+   pt=parseFloat(cs.paddingTop)||0;pl=parseFloat(cs.paddingLeft)||0;pr=parseFloat(cs.paddingRight)||0;}
+  var bg='#f7f8fa';
+  var scr=document.getElementById('settingsScreen');
+  if(scr){var b=getComputedStyle(scr).backgroundColor;
+   if(b&&b!=='rgba(0, 0, 0, 0)'&&b!=='transparent')bg=b;}
+  var want='display:flex;gap:8px;position:sticky;top:'+(-pt)+'px;z-index:30;'+
+   'margin:0 '+(-pr)+'px 0 '+(-pl)+'px;'+
+   'padding:10px '+(pr+2)+'px 10px '+(pl+2)+'px;'+
+   'background:'+bg+';box-shadow:0 1px 0 rgba(0,0,0,.05);'+
+   'overflow-x:auto;scrollbar-width:none;box-sizing:border-box';
+  if(bar.dataset.na129!==want||bar.style.top!==(-pt)+'px'||bar.style.zIndex!=='30'||!bar.style.backgroundColor){
+   bar.style.cssText=want;bar.dataset.na129=want}
+ }catch(e){}
+}
+setInterval(fix,300);fix();
+window.__na129={fix:fix};
+}catch(e){}})();
+</script>
+<!--NA129-END-->
+<!--SY_MAIN_END_20261226-129-->
 </body>
 </html>
