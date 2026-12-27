@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-151">
+<meta name="sy-version" content="20261226-152">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27426,7 +27426,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-151',SY_SW_VER=310;
+var SY_VERSION='20261226-152',SY_SW_VER=311;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -48251,7 +48251,7 @@ html body .ig-qb>*,html body .th-quote>*,html body .quote-block>*,html body .na1
  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 /* 輸入時聊天不回彈:禁瀏覽器 scroll anchoring 與橡皮筋把內容頂回去 */
 html,body{overscroll-behavior:none}
-#chatBody,#imBody,#moruBody,#cxBody,#naDMBody,.ig-body,.th-body,.wb-dm-body,.group-body{
+#chatBody,#imBody,#moruBody,#cxBody,#naDMBody,#igCBody,#thBody,.ig-body,.th-body,.wb-dm-body,.wb-dm-thread,.group-body{
  overscroll-behavior:contain!important;overflow-anchor:none!important;scroll-behavior:auto!important}
 </style>
 <script id="naFix137b">
@@ -48324,7 +48324,7 @@ stripTwo();setInterval(stripTwo,900);
    聚焦/打字/鍵盤升降時記住聊天捲動位置:原本在底部就貼底,
    在看歷史就守住原位置,不被重渲染/瀏覽器自動捲動彈回去。
    手指/滾輪主動捲動時更新錨點,不跟使用者搶。 */
-var BODY_SEL='#chatBody,#imBody,#moruBody,#cxBody,#naDMBody,.ig-body,.th-body,.wb-dm-body,.group-body';
+var BODY_SEL='#chatBody,#imBody,#moruBody,#cxBody,#naDMBody,#igCBody,#thBody,.ig-body,.th-body,.wb-dm-body,.wb-dm-thread,.group-body';
 var anchor=null,userScrollUntil=0,restoring=false;
 function bodyFor(el){
  if(!el||!el.closest)return null;
@@ -53117,7 +53117,7 @@ window.__na150b={isBlocked:isBlocked,block:doBlock,unblock:doUnblock,
 <style id="naFix151Css">
 /* na151 微信閃屏/重疊跳動:聊天捲動區不要被瀏覽器 overflow-anchor 自動挪位,
    頂欄永遠壓在消息上方,不再半透明重疊穿透 */
-#chatBody,#imBody,#moruBody,#cxBody,#naDMBody,.ig-body,.th-body,.wb-dm-body,.group-body{overflow-anchor:none!important}
+#chatBody,#imBody,#moruBody,#cxBody,#naDMBody,#igCBody,#thBody,.ig-body,.th-body,.wb-dm-body,.wb-dm-thread,.group-body{overflow-anchor:none!important}
 #chatScreen .appbar{position:relative!important;z-index:6!important}
 #chatScreen .chat-compose{position:relative!important;z-index:6!important}
 </style>
@@ -53210,7 +53210,7 @@ function watch(phone){
 }
 /* ---- 捲動錨點跟隨使用者:137b 每 300ms restore 到舊錨點,
         使用者捲完/慣性捲動超過 900ms 就被彈回去。每次捲動停穩就更新錨點。 ---- */
-var BODY_SEL='#chatBody,#imBody,#moruBody,#cxBody,#naDMBody,.ig-body,.th-body,.wb-dm-body,.group-body';
+var BODY_SEL='#chatBody,#imBody,#moruBody,#cxBody,#naDMBody,#igCBody,#thBody,.ig-body,.th-body,.wb-dm-body,.wb-dm-thread,.group-body';
 var capTimer=null,lastBody=null;
 function captureSoon(body){
  lastBody=body;
@@ -53585,6 +53585,255 @@ window.__na151={enforce:enforce,measure:measure,wrapRenderLog:wrapRenderLog,
 }catch(e){try{console.error('na151',e)}catch(_){}}})();
 </script>
 <!--NA151-END-->
+<!--NA152-START-->
+<style id="naFix152Css">
+/* na152 打字閃屏:高度變化不走 transition,聊天區不橡皮筋回彈 */
+.phone,.screen,#chatBody,#imBody,#moruBody,#cxBody,#naDMBody,#igCBody,#thBody,.ig-body,.th-body,.wb-dm-body,.wb-dm-thread,.group-body,.chat-compose{transition:none!important}
+html,body{overscroll-behavior:none}
+#chatBody,#imBody,#moruBody,#cxBody,#naDMBody,#igCBody,#thBody,.ig-body,.th-body,.wb-dm-body,.wb-dm-thread,.group-body{overscroll-behavior:contain}
+.cg-cam .cg152-inp{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 28px);width:2px;height:2px;opacity:.01;border:0;padding:0}
+</style>
+<script id="naFix152">
+/* naFix152 查崗拍照後卡界面 + 打字聊天閃屏根除。
+   查崗根因:舊 cgCamera 進場自動 open() 一個 file input、按鈕再 open() 第二個,
+   兩個 input 並存;安卓 WebView 拍照回來時 change 落在一個、cancel 落在另一個,
+   cancel 把畫面打回「需要拍一張…請再點一次」,照片卻沒被處理,卡死在黑界面。
+   修:全程單一 input(留在界面 DOM 內不移除)、busy 守衛防重入、不自動+按鈕雙開;
+   cancel 時先查 input.files 有沒有照片,有就照樣處理;回前景再兜底查一次;
+   讀圖加超時+FileReader 兜底,鏡頭詢問層 z-index 拉到最高,不會被黑界面蓋住。
+   閃屏根因:打字時 iOS visualViewport 高度/offsetTop 抖動,多個 fitter(122/123/149/151)
+   輪流寫 .phone 高度,整頁每秒翻轉。修:152 做最終高度權威,MutationObserver
+   在繪製前(microtask)把高度改回穩定值;鍵盤狀態不變時 10px 內抖動忽略;
+   正在打字(800ms 內有 input)且鍵盤狀態不變時高度完全鎖定不寫。 */
+(function(){try{
+/* ---------- 查崗拍照 ---------- */
+function cg152MirrorOn(pend){
+ try{
+  if(pend&&pend.cid&&typeof cgCfg==='function')return cgCfg(pend.cid).mirror!=='0';
+  return (typeof ls==='function'?ls('l_cg_mirror_front'):null)!=='0';
+ }catch(e){return true}
+}
+function cg152Read(f){
+ return new Promise(function(res,rej){
+  var done=false;
+  var fin=function(v){if(!done){done=true;res(v)}};
+  var fail=function(e){if(!done){done=true;rej(e||new Error('read'))}};
+  var fallback=function(){
+   try{
+    var r=new FileReader();
+    r.onload=function(){fin(r.result)};
+    r.onerror=function(){fail(r.error)};
+    r.readAsDataURL(f);
+   }catch(e){fail(e)}
+  };
+  setTimeout(function(){if(!done)fallback()},6000);
+  try{
+   if(typeof readImage==='function'){
+    readImage(f,1080).then(fin).catch(fallback);
+   }else fallback();
+  }catch(e){fallback()}
+ });
+}
+function cg152Camera(pend){
+ try{window.__cgLock=1}catch(e){}
+ var old=document.querySelectorAll('.cg-cam');
+ for(var i=0;i<old.length;i++)old[i].remove();
+ var ov=document.createElement('div');ov.className='cg-cam cg-sys';
+ if(typeof cgGuard==='function')cgGuard(ov);
+ var tip=document.createElement('div');tip.className='cg-sys-tip';
+ tip.textContent='请现场拍一张照片传给对方';
+ var sub=document.createElement('div');sub.className='cg-sys-sub';
+ sub.textContent='点下方按钮，打开系统相机拍照';
+ var fb=document.createElement('button');fb.className='cg-fb';fb.type='button';
+ fb.textContent='打开相机拍照';
+ var inp=document.createElement('input');
+ inp.type='file';inp.accept='image/*';inp.setAttribute('capture','user');
+ inp.className='cg152-inp';
+ ov.appendChild(tip);ov.appendChild(sub);ov.appendChild(fb);ov.appendChild(inp);
+ document.body.appendChild(ov);
+ var busy=false,finished=false,openedAt=0;
+ function done(src){
+  if(finished)return;finished=true;
+  try{ov.remove()}catch(e){}
+  if(typeof cgFinish==='function')cgFinish(src,pend);
+ }
+ function process(f){
+  if(finished||!f)return;
+  busy=true;fb.disabled=true;sub.textContent='正在处理照片…';
+  cg152Read(f).then(function(src){
+   var kindP=(typeof cgCamKind==='function')?cgCamKind(f):Promise.resolve(null);
+   return Promise.race([kindP,new Promise(function(r){setTimeout(function(){r(null)},2500)})])
+    .then(function(kind){
+     if(kind)return kind;
+     if(typeof cgAskCam!=='function')return 'front';
+     var ask=cgAskCam();
+     setTimeout(function(){
+      var cards=document.querySelectorAll('.cg-modal');
+      for(var j=0;j<cards.length;j++)cards[j].style.zIndex='9999';
+     },30);
+     return ask;
+    }).then(function(kind){
+     if(kind==='front'&&cg152MirrorOn(pend)&&typeof cgMirror==='function'){
+      return Promise.race([cgMirror(src),
+       new Promise(function(r){setTimeout(function(){r(src)},4000)})]);
+     }
+     return src;
+    });
+  }).then(done).catch(function(){
+   busy=false;fb.disabled=false;
+   sub.textContent='照片读取失败，请重新拍';
+   try{if(typeof toast==='function')toast('照片读取失败，请重新拍')}catch(e){}
+  });
+ }
+ function fileNow(){return inp.files&&inp.files[0]?inp.files[0]:null}
+ inp.addEventListener('change',function(){
+  var f=fileNow();
+  if(f)process(f);
+  else{busy=false;sub.textContent='没有拍到照片，请再点一次按钮拍照'}
+ });
+ inp.addEventListener('cancel',function(){
+  /* 拍照回來卻收到 cancel:先查 files,有照片就處理,不打回重拍界面 */
+  var f=fileNow();
+  if(f){process(f);return}
+  setTimeout(function(){
+   var f2=fileNow();
+   if(f2){process(f2);return}
+   if(!finished&&!busy)sub.textContent='需要拍一张照片才能继续，请再点一次按钮';
+   busy=false;
+  },350);
+ });
+ function onReturn(){
+  if(finished||document.hidden)return;
+  setTimeout(function(){
+   var f=fileNow();
+   if(f&&!busy)process(f);
+  },300);
+ }
+ document.addEventListener('visibilitychange',onReturn);
+ window.addEventListener('focus',onReturn);
+ function open(){
+  if(busy||finished)return;
+  busy=true;openedAt=Date.now();
+  try{inp.value=''}catch(e){}
+  /* busy 只擋重入到相機回來:cancel/change/回前景都會解;8 秒兜底解鎖防卡死 */
+  setTimeout(function(){if(!finished&&Date.now()-openedAt>=7900)busy=false},8000);
+  inp.click();
+ }
+ fb.onclick=open;
+ /* 接受查崗的點擊手勢還在,直接開相機;被攔截就點按鈕(同一個 input,不雙開) */
+ try{open()}catch(e){busy=false}
+ return ov;
+}
+function installCg152(){
+ try{
+  if(typeof cgCamera==='function'&&!cgCamera.__na152){
+   cg152Camera.__na152=1;
+   cgCamera=cg152Camera;
+   return true;
+  }
+  return typeof cgCamera==='function'&&!!cgCamera.__na152;
+ }catch(e){return false}
+}
+installCg152();
+var cgTries=0,cgIv=setInterval(function(){
+ cgTries++;if(installCg152()||cgTries>40)clearInterval(cgIv);
+},400);
+
+/* ---------- 打字閃屏:最終高度權威 ---------- */
+var lastH=0,lastKb=null,lastTypeAt=0,applying=false,obs=null,obsPhone=null;
+var BODY_SEL='#chatBody,#imBody,#moruBody,#cxBody,#naDMBody,#igCBody,#thBody,.ig-body,.th-body,.wb-dm-body,.wb-dm-thread,.group-body';
+document.addEventListener('input',function(e){
+ var t=e.target;
+ if(t&&(/INPUT|TEXTAREA/.test(t.tagName||'')||t.isContentEditable)){
+  lastTypeAt=Date.now();
+  /* 打字時貼底守住,不重渲染、不跳位 */
+  requestAnimationFrame(function(){
+   try{
+    var scr=t.closest?t.closest('.screen,#naDM'):null;
+    var body=scr?scr.querySelector(BODY_SEL):null;
+    if(body&&(body.scrollHeight-body.scrollTop-body.clientHeight)<140)
+     body.scrollTop=body.scrollHeight;
+   }catch(e2){}
+  });
+ }
+},true);
+function editable(){
+ var a=document.activeElement;
+ return (a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName||'')||a.isContentEditable))?a:null;
+}
+function stableTarget(){
+ var vv=window.visualViewport;
+ var ih=window.innerHeight||0;
+ var ch=document.documentElement.clientHeight||0;
+ var vvb=vv?Math.round((vv.offsetTop||0)+vv.height):0;
+ var full=Math.max(ih,ch,lastKb?0:vvb);
+ var kb=!!(editable()&&vv&&full&&(full-vv.height)>80);
+ var target=kb?vvb:full;
+ if(!target)return {h:0,kb:kb};
+ /* 鍵盤狀態不變:小抖動忽略;正在打字:高度鎖定 */
+ if(lastH&&kb===lastKb){
+  if(Math.abs(target-lastH)<10)return {h:lastH,kb:kb};
+  if(Date.now()-lastTypeAt<800)return {h:lastH,kb:kb};
+ }
+ return {h:Math.round(target),kb:kb};
+}
+function enforce152(){
+ if(applying)return lastH;
+ var phone=document.querySelector('.phone');if(!phone)return 0;
+ var m=stableTarget();if(!m.h)return 0;
+ lastH=m.h;lastKb=m.kb;
+ var zoom=1;
+ try{var r=phone.getBoundingClientRect();
+  if(r.height&&phone.offsetHeight){var z=r.height/phone.offsetHeight;
+   if(z>0.3&&z<3)zoom=z}}catch(e){}
+ var want=Math.round(m.h/zoom)+'px';
+ applying=true;
+ try{
+  if(phone.style.getPropertyValue('height')!==want||
+     phone.style.getPropertyPriority('height')!=='important')
+   phone.style.setProperty('height',want,'important');
+  var root=document.documentElement;
+  if(root.style.getPropertyValue('--sy-app-height')!==m.h+'px')
+   root.style.setProperty('--sy-app-height',m.h+'px');
+ }catch(e){}
+ applying=false;
+ watch152(phone);
+ return lastH;
+}
+function watch152(phone){
+ if(typeof MutationObserver==='undefined')return;
+ if(!obs)obs=new MutationObserver(function(){if(!applying)enforce152()});
+ if(obsPhone!==phone){
+  try{obs.disconnect()}catch(e){}
+  obs.observe(phone,{attributes:true,attributeFilter:['style']});
+  obs.observe(document.documentElement,{attributes:true,attributeFilter:['style']});
+  obsPhone=phone;
+ }
+}
+enforce152();
+setInterval(enforce152,300);
+window.addEventListener('resize',enforce152);
+window.addEventListener('orientationchange',function(){
+ lastH=0;lastKb=null;setTimeout(enforce152,250);setTimeout(enforce152,600);
+});
+if(window.visualViewport){
+ window.visualViewport.addEventListener('resize',enforce152);
+ window.visualViewport.addEventListener('scroll',function(){
+  if(editable()&&window.scrollY>2)window.scrollTo(0,0);
+  enforce152();
+ });
+}
+document.addEventListener('focusin',function(){
+ setTimeout(enforce152,60);setTimeout(enforce152,320);
+});
+document.addEventListener('focusout',function(){
+ lastTypeAt=0;setTimeout(enforce152,60);setTimeout(enforce152,320);
+});
+window.__na152={cgCamera:cg152Camera,enforce:enforce152,
+ target:function(){return lastH},installCg:installCg152};
+}catch(e){try{console.error('na152',e)}catch(_){}}})();
+</script>
+<!--NA152-END-->
 
 
 
@@ -53597,6 +53846,7 @@ window.__na151={enforce:enforce,measure:measure,wrapRenderLog:wrapRenderLog,
 
 
 
-<!--SY_MAIN_END_20261226-151-->
+
+<!--SY_MAIN_END_20261226-152-->
 </body>
 </html>
