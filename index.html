@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-170">
+<meta name="sy-version" content="20261226-171">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -1090,6 +1090,23 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
 }catch(e){}})();
 </script>
 <!--NA170-END-->
+<!--NA171-START-->
+<script>/* na171 單一進站救援權威:舊 na156/158/159 三套各自建「进不去」按鈕,
+   鎖屏同時出現兩個。na156/158 按鈕已停建,只留 na159 一個;
+   本模組兜底清掉任何殘留/重複,數據不動。 */
+(function(){try{
+ function clean(){try{
+  document.querySelectorAll('#na156Rescue,#na158Rescue').forEach(function(e){e.remove()});
+  var bs=document.querySelectorAll('#na159Rescue');
+  for(var i=1;i<bs.length;i++)bs[i].remove();
+ }catch(e){}}
+ clean();setInterval(clean,1000);
+ try{new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+ window.__na171={clean:clean};
+}catch(e){}})();
+</script>
+<!--NA171-END-->
+
 
 
 
@@ -28383,7 +28400,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-170',SY_SW_VER=329;
+var SY_VERSION='20261226-171',SY_SW_VER=330;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -55335,7 +55352,7 @@ function watchdog(){
    rescueBtn.addEventListener('click',function(e){e.stopPropagation();retryEnter()});
    l.appendChild(rescueBtn);
   }
-  rescueBtn.style.display='';
+  rescueBtn.style.display='none';/*171 dup rescue off*/
  }catch(e){}
 }
 setInterval(watchdog,2000);watchdog(); /*166 降頻*/
@@ -55573,7 +55590,7 @@ function lockWatch(){
    rescueBtn.addEventListener('click',function(e){e.stopPropagation();rescueUnlock()});
    l.appendChild(rescueBtn);
   }
-  rescueBtn.style.display='';
+  rescueBtn.style.display='none';/*171 dup rescue off*/
  }catch(e){}
 }
 
@@ -55631,6 +55648,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-170-->
+<!--SY_MAIN_END_20261226-171-->
 </body>
 </html>
