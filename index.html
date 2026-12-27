@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-123">
+<meta name="sy-version" content="20261226-124">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27048,7 +27048,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-123',SY_SW_VER=282;
+var SY_VERSION='20261226-124',SY_SW_VER=283;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -45630,6 +45630,187 @@ window.__na123fit={fit:fit,targetH:targetH};
 }catch(e){}})();
 </script>
 <!--NA123FIT-END-->
-<!--SY_MAIN_END_20261226-123-->
+<!--NA124-START-->
+<script>
+/* naFix124 离线补发 / 留言箱（参考小红书「我要学英语」老师 4356852316 的留言箱想法）:
+   离开后按设定间隔一条条补发字卡;页面还活着(后台保活)就到点发,
+   页面被关掉就重开时按离开时长一次补齐(例:5分钟一条,离开半小时回来=6条)。
+   开关/间隔分钟/最多补几条在 设置→机率设置→离线补发,按梦角分别保存(自用一份)。
+   只发用户自己的字卡,字卡库空就不发,绝不放预设句。状态独立键+本地镜像,云端旧快照盖不掉。 */
+(function(){try{
+var KEY='l_offline_box_v1';
+function readRaw(){var a=null,b=null;
+ try{if(typeof ls==='function')a=JSON.parse(ls(KEY)||'null')}catch(e){}
+ try{b=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ if(a&&b)return (b.updatedAt||0)>(a.updatedAt||0)?b:a;
+ return a||b||{}}
+var ST=readRaw();if(!ST||typeof ST!=='object')ST={};
+if(!ST.cfg)ST.cfg={};if(!ST.sent)ST.sent={};if(!ST.app)ST.app={};
+function save(){ST.updatedAt=Date.now();var v=JSON.stringify(ST);
+ try{if(typeof lsSet==='function')lsSet(KEY,v)}catch(e){}
+ try{localStorage.setItem(KEY,v)}catch(e){}}
+function isSiyu(){try{return typeof loadCharacters==='function'&&typeof proactiveAppsFor==='function'}catch(e){return false}}
+function targets(){
+ if(isSiyu()){try{return loadCharacters().map(function(c){return c.id}).filter(Boolean)}catch(e){return[]}}
+ return ['self']}
+function cfgOf(cid){var c=ST.cfg[cid]||{};
+ return{on:c.on!==false,mins:Math.max(1,+c.mins||5),max:Math.max(1,+c.max||20)}}
+function setCfg(cid,patch){var c=cfgOf(cid);Object.keys(patch).forEach(function(k){c[k]=patch[k]});
+ c.mins=Math.max(1,Math.min(10080,+c.mins||5));c.max=Math.max(1,Math.min(200,+c.max||20));
+ ST.cfg[cid]=c;save();return c}
+function dueCount(cid,now){
+ var c=cfgOf(cid);if(!c.on||!ST.awayStart)return 0;
+ var n=Math.floor((now-ST.awayStart)/(c.mins*60000));
+ return Math.max(0,Math.min(c.max,n))}
+function cardText(cid){
+ try{
+  if(isSiyu()){if(typeof randomCard==='function')return String(randomCard(cid)||'').trim();return''}
+  var pool=[];
+  try{if(typeof CL!=='undefined'&&CL&&CL.cards)pool=pool.concat(CL.cards.map(function(x){return x.t}))}catch(e){}
+  try{if(typeof PCL!=='undefined'&&PCL&&PCL.cards)pool=pool.concat(PCL.cards.map(function(x){return x.t}))}catch(e){}
+  pool=pool.filter(function(t){return t&&String(t).trim()});
+  if(!pool.length)return'';
+  return String(pool[Math.floor(Math.random()*pool.length)]).trim();
+ }catch(e){return''}}
+function pickApp(cid){
+ if(ST.app[cid])return ST.app[cid];
+ var app='wx';
+ try{
+  if(isSiyu()){
+   var apps=proactiveAppsFor(cid);if(!apps.length)return'';
+   var last=null;try{last=ls('l_proactive_app_'+cid)}catch(e){}
+   app=apps[(apps.indexOf(last)+1)%apps.length];
+  }else if(typeof defaultChat==='function'){app=defaultChat()||'wx'}
+ }catch(e){}
+ ST.app[cid]=app;return app}
+function sendOne(cid,app,text,ts){
+ try{
+  if(isSiyu()){
+   if(app==='wx')return !!addMsg({m:0,t:text,ts:ts},{charId:cid});
+   if(app==='im')return !!addImMsg(0,text,{charId:cid});
+   if(app==='moru')return !!addMoruMsg(0,text,{charId:cid,ts:ts});
+   if(app==='cx')return !!addCxMsg(0,text,{charId:cid,ts:ts});
+   if(app==='ig'){igPushPet({k:'t',t:text,ts:ts},'c:'+cid);return true}
+   if(app==='th')return !!thPushPet(cid,{k:'t',t:text,ts:ts});
+   if(app==='wb'){var k='c:'+cid;if(typeof WB_DMS==='undefined')return false;
+    (WB_DMS[k]=WB_DMS[k]||[]).push({id:uid(),from:'pet',ts:ts,k:'t',t:text});
+    if(typeof saveWbDms==='function')saveWbDms();else if(typeof S==='function')S('l_wb_dms',WB_DMS);
+    try{unreadAdd('l_wb_unread');badges()}catch(e){}return true}
+   return false;
+  }
+  if(app==='im')return !!addImMsg(0,text,{});
+  if(app==='moru')return !!addMoruMsg(0,text,{ts:ts});
+  if(app==='cx')return !!addCxMsg(0,text,{ts:ts});
+  if(app==='ig'){igPushPet({k:'t',t:text,ts:ts});return true}
+  if(app==='th'){thPushPet({k:'t',t:text,ts:ts});return true}
+  if(app==='wb'){if(typeof WB_DMS==='undefined')return false;
+   (WB_DMS['pet']=WB_DMS['pet']||[]).push({id:uid(),from:'pet',ts:ts,k:'t',t:text});
+   if(typeof saveWbDms==='function')saveWbDms();
+   try{unreadAdd('l_wb_unread');badges()}catch(e){}return true}
+  return !!addMsg({m:0,t:text,ts:ts},{});
+ }catch(e){return false}}
+var processing=false;
+function process(now,final){
+ if(processing)return 0;processing=true;
+ var total=0;
+ try{
+  if(!ST.awayStart&&ST.lastSeen)ST.awayStart=ST.lastSeen;
+  if(!ST.awayStart)return 0;
+  var awayStart=ST.awayStart;
+  targets().forEach(function(cid){
+   var due=dueCount(cid,now),already=+ST.sent[cid]||0,n=due-already;
+   if(n<=0)return;
+   var app=pickApp(cid);if(!app)return;
+   var texts=[];for(var ti=0;ti<n;ti++)texts.push(cardText(cid));
+   if(!texts.some(function(t){return t}))return; /* 字卡库还没载入/是空的:不落账,下次再补 */
+   /* 先落账再发:visibility/pageshow/boot 多路触发也不会重复补 */
+   ST.sent[cid]=due;save();
+   var c=cfgOf(cid),sentAny=false;
+   for(var i=0;i<n;i++){
+    (function(idx){
+     var text=texts[idx];if(!text)return;
+     var ts=Math.min(now-1000,awayStart+(already+idx+1)*c.mins*60000);
+     setTimeout(function(){if(sendOne(cid,app,text,ts)){sentAny=true;
+      try{if(isSiyu()&&typeof lsSet==='function')lsSet('l_proactive_app_'+cid,app)}catch(e){}}},
+      600+idx*1200);
+    })(i);
+   }
+   total+=n;
+   /* 留言箱已补,就不再让旧主动消息同一次离开重复触发 */
+   try{
+    if(isSiyu()&&typeof ls==='function'&&typeof lsSet==='function'){
+     var f={};try{f=JSON.parse(ls('l_proactive_fired')||'{}')||{}}catch(e){}
+     f[cid]=awayStart;lsSet('l_proactive_fired',JSON.stringify(f));
+    }else if(typeof ls==='function'&&typeof lsSet==='function'){
+     var d=ls('l_proactive_due');if(d)lsSet('l_proactive_handled',String(d));
+    }
+   }catch(e){}
+  });
+  if(final&&total>0){ST.awayStart=0;ST.sent={};ST.app={};ST.lastSeen=now;save()}
+  else if(final&&!targets().some(function(cid){return dueCount(cid,now)>(+ST.sent[cid]||0)})){ST.awayStart=0;ST.sent={};ST.app={};ST.lastSeen=now;save()}
+  return total;
+ }finally{processing=false}}
+function markAway(){var now=Date.now();
+ if(!ST.awayStart)ST.awayStart=now;
+ ST.lastSeen=now;save()}
+function markBack(){process(Date.now(),true)}
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden)markAway();else setTimeout(markBack,900)});
+window.addEventListener('pagehide',markAway);
+window.addEventListener('pageshow',function(){setTimeout(markBack,900)});
+window.addEventListener('focus',function(){if(!document.hidden)setTimeout(markBack,900)});
+setInterval(function(){
+ if(document.hidden){process(Date.now(),false)}
+ else{ST.lastSeen=Date.now();save()}
+},20000);
+/* 冷启动:上次离开/最后活跃到现在,按时长补齐 */
+(function bootCatch(tries){
+ if(document.hidden)return;
+ if(!window.__appReady&&tries<40){setTimeout(function(){bootCatch(tries+1)},750);return}
+ if(!ST.awayStart&&ST.lastSeen)ST.awayStart=ST.lastSeen;
+ if(ST.awayStart&&Date.now()-ST.awayStart>=60000)markBack();
+ else{ST.awayStart=0;ST.sent={};ST.app={};ST.lastSeen=Date.now();save()}
+})(0);
+/* ---------- 设置:总设置 → 机率设置 → 离线补发 / 留言箱 ---------- */
+function curCid(){
+ if(!isSiyu())return'self';
+ var sel=document.getElementById('probCharSel');
+ if(sel&&sel.value)return sel.value;
+ try{if(typeof curProbChar!=='undefined'&&curProbChar)return curProbChar}catch(e){}
+ var t=targets();return t.length?t[0]:null}
+function inject(){
+ var sec=document.getElementById('sec-probs');if(!sec)return;
+ var cid=curCid();if(!cid)return;
+ var card=document.getElementById('na124BoxCard');
+ if(!card){card=document.createElement('div');card.id='na124BoxCard';
+  card.className='settings-card';card.setAttribute('data-pg','');
+  card.style.marginTop='12px';sec.appendChild(card)}
+ var menu=document.getElementById('probMenu');
+ if(menu&&!menu.querySelector('.na124-box-row')){
+  var b=document.createElement('button');b.className='nav-row na124-box-row';
+  b.innerHTML='<span class="i">✉</span><span>离线补发 / 留言箱<small style="color:#9b9ea8;font-size:11px;margin-left:6px"> · 离开后按间隔补发字卡</small></span>';
+  b.onclick=function(){card.scrollIntoView({behavior:'smooth',block:'start'})};
+  menu.appendChild(b)}
+ if(card.contains(document.activeElement))return;
+ var c=cfgOf(cid),sig=cid+'|'+c.on+'|'+c.mins+'|'+c.max;
+ if(card.dataset.sig===sig&&card.innerHTML)return;
+ card.dataset.sig=sig;
+ card.innerHTML='<h3>离线补发 / 留言箱</h3>'
+  +'<p>你离开后，他会按你设的间隔一条条补发字卡；关掉网站也算，重新打开时按离开时长一次补齐。比如间隔 5 分钟，离开半小时回来就是 6 条。只发你自己的字卡，字卡库是空的就不发。参考小红书「我要学英语」老师（4356852316）的留言箱想法。</p>'
+  +'<div class="na103-frow"><span>开启离线补发</span><label class="pin-sw"><input type="checkbox" id="na124On" '+(c.on?'checked':'')+'><i></i></label></div>'
+  +'<div class="na103-frow"><span>每隔多少分钟补一条</span><input type="number" min="1" max="10080" id="na124Mins" value="'+c.mins+'"><small>分钟</small></div>'
+  +'<div class="na103-frow"><span>一次最多补</span><input type="number" min="1" max="200" id="na124Max" value="'+c.max+'"><small>条</small></div>';
+ var on=card.querySelector('#na124On'),mins=card.querySelector('#na124Mins'),max=card.querySelector('#na124Max');
+ on.onchange=function(){setCfg(cid,{on:on.checked});card.dataset.sig=''};
+ mins.onchange=function(){var v=setCfg(cid,{mins:+mins.value});mins.value=v.mins;card.dataset.sig=''};
+ max.onchange=function(){var v=setCfg(cid,{max:+max.value});max.value=v.max;card.dataset.sig=''};
+}
+setInterval(inject,900);inject();
+window.__na124={cfg:cfgOf,setCfg:setCfg,due:dueCount,process:process,
+ state:function(){return ST},cardText:cardText,targets:targets};
+}catch(e){}})();
+</script>
+<!--NA124-END-->
+<!--SY_MAIN_END_20261226-124-->
 </body>
 </html>
