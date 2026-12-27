@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-140">
+<meta name="sy-version" content="20261226-141">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27262,7 +27262,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-140',SY_SW_VER=299;
+var SY_VERSION='20261226-141',SY_SW_VER=300;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -48378,6 +48378,455 @@ window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 </script>
 <!--NA139-END-->
-<!--SY_MAIN_END_20261226-140-->
+<!--NA141-START-->
+<script id="naFix141">
+/* naFix141 地圖我跟著移動 + 外賣付完進訂單追蹤、訂單保存 + 通話中不再來電通知:
+   地圖根因:na_useGPS 只用 getCurrentPosition 抓一次,人移動釘子不動。
+   修:精確定位改 watchPosition 持續跟隨(只在地點/天氣頁開著時跑,
+   離開/切後台停,回來自動續),釘子/距離/連線即時更新,地圖中心跟著我
+   (手動拖地圖就停跟隨,再點精確定位恢復;鎖定他時不搶中心)。
+   精確座標只留本機,不寫存檔、不進雲端;只記「開過定位」旗標。
+   手動搜城市會關掉持續定位,不覆寫使用者選的城市。
+   外賣根因:訂單只進 l_newapps_v1 延遲存檔,付款流程中途出錯/金額變0/
+   雲端舊快照覆寫時,訂單就消失、跳回主頁。
+   修:付款前先快照購物車,付完沒建單就用快照補建(0元也建單);
+   訂單即時寫獨立鍵 l_fd_orders_v1(LSX+localStorage),進訂單頁自動合併回來;
+   付完強制進訂單追蹤頁,不跳主頁。 */
+(function(){try{
+function lsGet141(k){try{var v=(window.LSX&&LSX.getItem(k));if(v!=null)return v}catch(e){}try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet141(k,v){try{if(window.LSX)LSX.setItem(k,v)}catch(e){}try{localStorage.setItem(k,v)}catch(e){}}
+function distKm141(a,b){if(!a||!b)return 9999;var R=6371,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180;
+ var s=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+ return 2*R*Math.asin(Math.sqrt(s))}
+
+/* ================= 地圖持續定位 ================= */
+var GPS_KEY='l_loc_gps_on_v1';
+var watchId=null,followMe=false,lastPos=null,lastAt=0,firstFix=true,accCircle=null,errShown=false,lastWxAt=0;
+function gpsOn(){return lsGet141(GPS_KEY)==='1'}
+function locVisible(){var v=document.getElementById('v-loc');return !!(v&&v.classList.contains('on'))}
+function wxVisible(){var v=document.getElementById('v-wx');return !!(v&&v.classList.contains('on'))}
+function rootVisible(){var r=document.getElementById('naRoot');return !r||r.style.display!=='none'}
+function onPos141(pos){
+ if(!pos||!pos.coords)return;
+ var p=[pos.coords.latitude,pos.coords.longitude];
+ if(!isFinite(p[0])||!isFinite(p[1]))return;
+ var now=Date.now(),moved=lastPos?distKm141(lastPos,p)*1000:9999;
+ if(lastPos&&moved<3&&now-lastAt<4000&&!firstFix)return; /* 抖動不刷 */
+ lastPos=p;lastAt=now;
+ try{na_mePos=p}catch(e){}
+ try{if(typeof na_myCity!=='undefined')na_myCity={na_name:'你现在的位置（精确）',lat:p[0],lon:p[1]}}catch(e){}
+ try{if(window.na_mePin)na_mePin.setLatLng(p)}catch(e){}
+ try{
+  if(window.na_map){
+   var acc=pos.coords.accuracy||0;
+   if(acc>0&&acc<2000&&typeof L!=='undefined'&&L.circle){
+    if(!accCircle){accCircle=L.circle(p,{radius:acc,color:'#c98ba0',weight:1,fillColor:'#c98ba0',fillOpacity:.12}).addTo(na_map)}
+    else{accCircle.setLatLng(p);accCircle.setRadius(acc)}
+   }
+   var followHim=false;try{followHim=!!na_followHim}catch(e){}
+   if(followMe&&!followHim){
+    if(firstFix){na_map.setView(p,Math.max(na_map.getZoom()||11,15),{animate:true})}
+    else{na_map.panTo(p,{animate:true,duration:.6})}
+   }
+  }
+ }catch(e){}
+ /* fallback 地圖:街道底圖跟著移動方向反向平移,我留在中間 */
+ try{
+  var st=document.getElementById('locStreets');
+  if(st&&window.__na141Prev){
+   var dx=(p[1]-window.__na141Prev[1])*90000,dy=(p[0]-window.__na141Prev[0])*90000;
+   window.__na141Off=window.__na141Off||[0,0];
+   window.__na141Off[0]-=dx;window.__na141Off[1]+=dy;
+   var z=1;try{z=na_fbZoom||1}catch(e){}
+   st.style.transform='translate('+window.__na141Off[0]+'px,'+window.__na141Off[1]+'px) scale('+z+')';
+  }
+  window.__na141Prev=p;
+ }catch(e){}
+ try{if(typeof na_updDist==='function')na_updDist()}catch(e){}
+ /* 移動超過 2 公里才重抓天氣,最多 5 分鐘一次 */
+ try{
+  if(wxVisible()&&now-lastWxAt>300000&&moved>2000&&typeof na_loadWx==='function'){lastWxAt=now;na_loadWx()}
+ }catch(e){}
+ firstFix=false;errShown=false;
+}
+function onErr141(err){
+ if(err&&err.code===1){ /* 使用者拒絕:關旗標,不再自動要 */
+  lsSet141(GPS_KEY,'0');stopWatch141();
+  var el=document.getElementById('locDist');
+  if(el)el.textContent='没开定位也没事，搜你的城市一样能用。';
+  try{if(typeof na_expandLoc==='function')na_expandLoc()}catch(e){}
+  return;
+ }
+ if(!errShown){errShown=true;
+  var el2=document.getElementById('locDist');
+  if(el2&&locVisible())el2.textContent='定位信号弱，先用上次位置，信号好了会自动跟上。';
+ }
+}
+function startWatch141(){
+ if(watchId!=null)return true;
+ if(!navigator.geolocation||!navigator.geolocation.watchPosition)return false;
+ try{
+  watchId=navigator.geolocation.watchPosition(onPos141,onErr141,
+   {enableHighAccuracy:true,maximumAge:3000,timeout:20000});
+  return true;
+ }catch(e){watchId=null;return false}
+}
+function stopWatch141(){
+ if(watchId!=null&&navigator.geolocation&&navigator.geolocation.clearWatch){
+  try{navigator.geolocation.clearWatch(watchId)}catch(e){}
+ }
+ watchId=null;
+}
+function enableGPS141(){
+ lsSet141(GPS_KEY,'1');followMe=true;firstFix=true;
+ if(!startWatch141()){
+  /* 舊瀏覽器沒有 watchPosition:退回單次定位 */
+  if(navigator.geolocation&&navigator.geolocation.getCurrentPosition)
+   navigator.geolocation.getCurrentPosition(onPos141,onErr141,{enableHighAccuracy:true,timeout:15000});
+ }
+}
+function ensureWatch141(){
+ var want=gpsOn()&&rootVisible()&&!document.hidden&&(locVisible()||wxVisible());
+ if(want)startWatch141();else stopWatch141();
+}
+
+/* ================= 外賣訂單保存 + 付完進追蹤 ================= */
+var FD_KEY='l_fd_orders_v1';
+var snap141=null,reassertUntil=0;
+function orderSig141(o){
+ if(!o)return '';
+ var items=(o.na_items||[]).map(function(it){return it.na_name+'x'+it.qty}).join(',');
+ return [o.no,o.shopName,o.total,o.modeTx,items].join('|');
+}
+function cleanOrder141(o){
+ if(!o||typeof o!=='object')return null;
+ var c={};for(var k in o){if(k!=='timer')c[k]=o[k]}
+ if(!Array.isArray(c.na_items))c.na_items=[];
+ if(typeof c.step!=='number')c.step=0;
+ return c;
+}
+function saveOrders141(){
+ try{
+  if(typeof na_fdOrders==='undefined'||!Array.isArray(na_fdOrders))return;
+  var list=na_fdOrders.map(cleanOrder141).filter(Boolean).slice(0,50);
+  var no=0;try{no=na_fdOrderNo||0}catch(e){}
+  list.forEach(function(o){if(o.no>no)no=o.no});
+  lsSet141(FD_KEY,JSON.stringify({orders:list,no:no,at:Date.now()}));
+ }catch(e){}
+}
+function mergeOrders141(){
+ try{
+  if(typeof na_fdOrders==='undefined'||!Array.isArray(na_fdOrders))return 0;
+  var raw=lsGet141(FD_KEY);if(!raw)return 0;
+  var data=JSON.parse(raw);
+  var stored=Array.isArray(data)?data:(data&&Array.isArray(data.orders)?data.orders:[]);
+  var have={};na_fdOrders.forEach(function(o){have[orderSig141(o)]=1});
+  var added=0;
+  stored.forEach(function(o){
+   var c=cleanOrder141(o);if(!c)return;
+   if(!have[orderSig141(c)]){c.timer=null;na_fdOrders.push(c);have[orderSig141(c)]=1;added++}
+  });
+  if(added){
+   na_fdOrders.sort(function(a,b){return (b.ts||b.no||0)-(a.ts||a.no||0)});
+   /* 未送達的訂單把追蹤計時接回來 */
+   na_fdOrders.forEach(function(o){
+    if(o.step<4&&!o.timer&&typeof na_fdStartTrack==='function'){try{na_fdStartTrack(o)}catch(e){}}
+   });
+  }
+  var maxNo=(data&&data.no)||0;
+  na_fdOrders.forEach(function(o){if(o.no>maxNo)maxNo=o.no});
+  try{if(maxNo>(na_fdOrderNo||0))na_fdOrderNo=maxNo}catch(e){}
+  return added;
+ }catch(e){return 0}
+}
+function openTrack141(){
+ try{var ck=document.getElementById('fdCkPage');if(ck)ck.classList.remove('on')}catch(e){}
+ try{var sp=document.getElementById('fdShopPage');if(sp)sp.classList.remove('on')}catch(e){}
+ try{na_fdTab='orders'}catch(e){}
+ try{if(typeof na_renderFood==='function')na_renderFood()}catch(e){}
+ try{if(typeof na_fdOpenTrack==='function')na_fdOpenTrack(0)}catch(e){}
+ reassertUntil=Date.now()+2500;
+}
+function snapshot141(){
+ try{
+  var s=na_FD_SHOPS[na_fdShop];if(!s)return null;
+  var c=(typeof na_fdCalc==='function')?na_fdCalc():{pay:0};
+  var items=Object.keys(na_fdCart||{}).map(function(k){
+    return {na_name:s.na_menu[k][0],qty:na_fdCart[k],na_price:s.na_menu[k][1],who:'我'}})
+   .concat(Object.keys(na_fdHis||{}).map(function(k){
+    return {na_name:s.na_menu[k][0],qty:na_fdHis[k],na_price:s.na_menu[k][1],who:'他'}}));
+  if(!items.length)return null;
+  return {shop:na_fdShop,items:items,pay:c.pay,mode:na_fdMode||'self',
+   addr:(typeof na_fdAddr==='number')?na_fdAddr:0,coupon:na_fdCouponSel,at:Date.now()};
+ }catch(e){return null}
+}
+function fallbackOrder141(method,coinsBefore){
+ if(!snap141)return false;
+ try{
+  var modeTx=snap141.mode==='gift'?'点给他吃':snap141.mode==='together'?'一起拼单':'自己点的';
+  var o=null;
+  if(typeof na_fdMakeOrder==='function')
+   o=na_fdMakeOrder(snap141.shop,snap141.items,snap141.pay,snap141.mode,modeTx,snap141.addr);
+  if(!o)return false;
+  o.ts=Date.now();
+  /* 原流程沒扣到零錢才補扣,不重複扣 */
+  try{
+   if(method==='balance'&&snap141.pay>0&&typeof na_coins!=='undefined'&&na_coins===coinsBefore){
+    na_coins-=snap141.pay;if(typeof na_fdSyncCoins==='function')na_fdSyncCoins();
+   }
+  }catch(e){}
+  try{na_fdCart={};na_fdHis={};na_fdCouponSel=-1}catch(e){}
+  saveOrders141();
+  try{if(typeof na_save==='function')na_save()}catch(e){}
+  return true;
+ }catch(e){return false}
+}
+
+
+/* ================= 通話中不再來電通知 =================
+   已在通話(active/dialing,或有進行中通話存檔+通話界面)時:
+   新來電不彈全屏/橫幅、不發來電通知、不震動;推播來電由 SW 依忙線旗標擋下。
+   正在響鈴(ringing)是同一通,不擋。 */
+var lastBusy141=null,lastBusyAt141=0;
+function callState141(){try{return callState}catch(e){return null}}
+function callBusy141(){
+ var st=callState141();
+ if(st==='active'||st==='dialing')return true;
+ if(st==='ringing')return false;
+ try{
+  var d=JSON.parse(localStorage.getItem('l_call_active')||'null');
+  if(d&&d.started&&Date.now()-d.started<12*3600*1000){
+   var ids=['fullCall','videoCall','miniCall'];
+   for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);
+    if(el&&!el.classList.contains('hidden'))return true}
+  }
+ }catch(e){}
+ return false;
+}
+function isCallNotif141(title,opts){
+ opts=opts||{};var d=opts.data||{};
+ if(d.call)return true;
+ if(opts.tag&&String(opts.tag).indexOf('incoming-call')>=0)return true;
+ var tx=String(title||'')+' '+(opts.body||'');
+ return tx.indexOf('来电')>=0||tx.indexOf('正在呼叫')>=0;
+}
+function publishBusy141(busy){
+ var now=Date.now();
+ if(busy===lastBusy141&&now-lastBusyAt141<30000)return;
+ lastBusy141=busy;lastBusyAt141=now;
+ try{
+  if(navigator.serviceWorker&&navigator.serviceWorker.controller)
+   navigator.serviceWorker.controller.postMessage({type:'SY_CALL_BUSY',busy:busy?1:0});
+ }catch(e){}
+ try{
+  if(window.caches&&caches.open){
+   caches.open('sy-call-state').then(function(c){
+    return c.put(new Request('./__sy_call_busy'),new Response(busy?'1':'0'));
+   }).catch(function(){});
+  }
+ }catch(e){}
+}
+function callGuard141(){
+ var busy=callBusy141();
+ publishBusy141(busy);
+ if(!busy)return;
+ var st=callState141();
+ if(st==='active'||st==='dialing'){
+  /* 通話中冒出來的來電界面/橫幅直接收掉,不震動 */
+  ['incomingCall','incBanner'].forEach(function(id){
+   var el=document.getElementById(id);
+   if(el&&!el.classList.contains('hidden'))el.classList.add('hidden');
+  });
+  try{
+   if(navigator.serviceWorker&&navigator.serviceWorker.ready)
+    navigator.serviceWorker.ready.then(function(r){
+     return r.getNotifications&&r.getNotifications({tag:'sy-incoming-call'});
+    }).then(function(ns){if(ns)ns.forEach(function(n){n.close()})}).catch(function(){});
+  }catch(e){}
+ }
+}
+
+/* ================= 包裝既有函數 ================= */
+function wrap141(){
+ var ok=true;
+ if(typeof window.na_useGPS==='function'&&!window.na_useGPS.__na141){
+  window.na_useGPS=function(){enableGPS141()};
+  window.na_useGPS.__na141=1;
+ }else if(typeof window.na_useGPS!=='function')ok=false;
+ if(typeof window.na_wxGPS==='function'&&!window.na_wxGPS.__na141){
+  window.na_wxGPS=function(){
+   var st=document.getElementById('wxStatus');if(st)st.textContent='正在定位…';
+   enableGPS141();lastWxAt=Date.now();
+   setTimeout(function(){try{if(typeof na_loadWx==='function')na_loadWx()}catch(e){}},1200);
+  };
+  window.na_wxGPS.__na141=1;
+ }
+ /* 手動選城市:關持續定位,不覆寫 */
+ if(typeof window.na_setMyCityObj==='function'&&!window.na_setMyCityObj.__na141){
+  var origSetCity=window.na_setMyCityObj;
+  window.na_setMyCityObj=function(c){
+   lsSet141(GPS_KEY,'0');followMe=false;stopWatch141();
+   return origSetCity.apply(this,arguments);
+  };
+  window.na_setMyCityObj.__na141=1;
+ }
+ /* 進地點頁:開過定位就自動續跟隨;手動拖地圖停跟隨 */
+ if(typeof window.na_initMap==='function'&&!window.na_initMap.__na141){
+  var origInit=window.na_initMap;
+  window.na_initMap=function(){
+   var r=origInit.apply(this,arguments);
+   try{
+    if(window.na_map&&!na_map.__na141Drag){
+     na_map.__na141Drag=1;
+     na_map.on('dragstart',function(){followMe=false});
+    }
+   }catch(e){}
+   if(gpsOn()){followMe=true;startWatch141()}
+   return r;
+  };
+  window.na_initMap.__na141=1;
+ }
+ if(typeof window.na_show==='function'&&!window.na_show.__na141){
+  var origShow=window.na_show;
+  window.na_show=function(v){
+   var r=origShow.apply(this,arguments);
+   setTimeout(ensureWatch141,80);
+   return r;
+  };
+  window.na_show.__na141=1;
+ }
+ /* 外賣:付款前快照,0 元直接建單進追蹤 */
+ if(typeof window.na_wxPayFood==='function'&&!window.na_wxPayFood.__na141){
+  var origWxPayFood=window.na_wxPayFood;
+  window.na_wxPayFood=function(){
+   snap141=snapshot141();
+   if(snap141&&snap141.pay<=0){
+    if(fallbackOrder141('balance',typeof na_coins!=='undefined'?na_coins:0)){
+     snap141=null;openTrack141();
+     try{if(typeof na_toast==='function')na_toast('fdToast','下单成功 · ¥0')}catch(e){}
+     return;
+    }
+   }
+   return origWxPayFood.apply(this,arguments);
+  };
+  window.na_wxPayFood.__na141=1;
+ }else if(typeof window.na_wxPayFood!=='function')ok=false;
+ /* 外賣:付完保證有訂單 + 進追蹤頁 */
+ if(typeof window.na_fdPay==='function'&&!window.na_fdPay.__na141){
+  var origFdPay=window.na_fdPay;
+  window.na_fdPay=function(method){
+   if(!snap141)snap141=snapshot141();
+   var before=0,coinsBefore=0;
+   try{before=(na_fdOrders||[]).length}catch(e){}
+   try{coinsBefore=na_coins}catch(e){}
+   var r=null,threw=false;
+   try{r=origFdPay.apply(this,arguments)}catch(e){threw=true}
+   var after=0;try{after=(na_fdOrders||[]).length}catch(e){}
+   if(after<=before){
+    /* 原流程出錯/金額變0沒建單:用付款前快照補建,不讓錢付了沒訂單 */
+    fallbackOrder141(method,coinsBefore);
+   }else{
+    try{var o=na_fdOrders[0];if(o&&!o.ts)o.ts=Date.now()}catch(e){}
+   }
+   snap141=null;
+   saveOrders141();
+   try{if(typeof na_save==='function')na_save()}catch(e){}
+   openTrack141();
+   return r;
+  };
+  window.na_fdPay.__na141=1;
+ }else if(typeof window.na_fdPay!=='function')ok=false;
+ /* 他幫我點也保存 + 進追蹤 */
+ if(typeof window.na_fdMakeOrder==='function'&&!window.na_fdMakeOrder.__na141){
+  var origMake=window.na_fdMakeOrder;
+  window.na_fdMakeOrder=function(){
+   var o=origMake.apply(this,arguments);
+   try{if(o&&!o.ts)o.ts=Date.now()}catch(e){}
+   saveOrders141();
+   return o;
+  };
+  window.na_fdMakeOrder.__na141=1;
+ }
+ /* 進訂單頁前先合併獨立保存的訂單 */
+ if(typeof window.na_fdTabSet==='function'&&!window.na_fdTabSet.__na141){
+  var origTab=window.na_fdTabSet;
+  window.na_fdTabSet=function(t){
+   if(t==='orders')mergeOrders141();
+   return origTab.apply(this,arguments);
+  };
+  window.na_fdTabSet.__na141=1;
+ }
+ if(typeof window.showIncoming==='function'&&!window.showIncoming.__na141){
+  var origIncoming=window.showIncoming;
+  window.showIncoming=function(){
+   if(callBusy141())return false;
+   return origIncoming.apply(this,arguments);
+  };
+  window.showIncoming.__na141=1;
+ }
+ if(typeof window.syShowNotif==='function'&&!window.syShowNotif.__na141){
+  var origNotif=window.syShowNotif;
+  window.syShowNotif=function(title,opts){
+   if(callBusy141()&&isCallNotif141(title,opts))return {};
+   return origNotif.apply(this,arguments);
+  };
+  window.syShowNotif.__na141=1;
+ }
+ /* 原生來電橋:忙線時不彈原生來電頁(橋可寫才包) */
+ try{
+  if(window.SiyuNative&&SiyuNative.showIncomingCall&&!SiyuNative.showIncomingCall.__na141){
+   var origNative=SiyuNative.showIncomingCall;
+   var wrappedNative=function(){
+    if(callBusy141())return;
+    return origNative.apply(SiyuNative,arguments);
+   };
+   wrappedNative.__na141=1;
+   SiyuNative.showIncomingCall=wrappedNative;
+  }
+ }catch(e){}
+ return ok;
+}
+mergeOrders141();
+if(!wrap141()){var n141=0,t141=setInterval(function(){mergeOrders141();if(wrap141()||++n141>40)clearInterval(t141)},500)}
+/* 守護:定位開關跟著頁面走;訂單狀態變化即時保存;付完追蹤頁被關掉就拉回(2.5秒內) */
+var lastSig141='';
+setInterval(function(){
+ try{ensureWatch141()}catch(e){}
+ try{callGuard141()}catch(e){}
+ try{
+  if(typeof na_fdOrders!=='undefined'&&Array.isArray(na_fdOrders)){
+   var sig=na_fdOrders.map(function(o){return orderSig141(o)+':'+o.step}).join(';');
+   if(sig!==lastSig141){lastSig141=sig;saveOrders141()}
+  }
+ }catch(e){}
+ try{
+  if(Date.now()<reassertUntil){
+   var page=document.getElementById('fdTrackPage');
+   var food=document.getElementById('v-food');
+   if(page&&food&&food.classList.contains('on')&&!page.classList.contains('on')
+      &&typeof na_fdOrders!=='undefined'&&na_fdOrders.length){
+    if(typeof na_fdOpenTrack==='function')na_fdOpenTrack(0);
+   }
+  }
+ }catch(e){}
+},1000);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){stopWatch141();saveOrders141()}
+ else ensureWatch141();
+});
+/* 使用者自己關追蹤/切分頁:不再拉回 */
+document.addEventListener('click',function(e){
+ try{
+  var t=e.target;
+  if(t&&t.closest&&(t.closest('#fdTrackPage .back')||t.closest('#fdNav')))reassertUntil=0;
+ }catch(err){}
+},true);
+window.__na141={startWatch:startWatch141,stopWatch:stopWatch141,enableGPS:enableGPS141,
+ onPos:onPos141,saveOrders:saveOrders141,mergeOrders:mergeOrders141,
+ isWatching:function(){return watchId!=null},isFollowing:function(){return followMe},callBusy:callBusy141};
+}catch(e){}})();
+</script>
+<!--NA141-END-->
+<!--SY_MAIN_END_20261226-141-->
 </body>
 </html>
