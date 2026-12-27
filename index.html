@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-125">
+<meta name="sy-version" content="20261226-126">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27049,7 +27049,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-125',SY_SW_VER=284;
+var SY_VERSION='20261226-126',SY_SW_VER=285;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -45888,6 +45888,95 @@ window.__na125={open:openSub,tick:tick,groups:function(){return added}};
 }catch(e){}})();
 </script>
 <!--NA125-END-->
-<!--SY_MAIN_END_20261226-125-->
+<!--NA126-START-->
+<style id="naFix126Css">#na103ProbCard,.na-dmcfg-row,#naDMCfgBtn{display:none!important}</style>
+<script id="naFix126">
+/* naFix126: 抖音/小红书私信接入通用聊天设置,不再单独调整。
+   延迟 = 通用回复延迟(replyRange,按梦角);连发条数 = 通用 msgMin~msgMax;
+   连发间隔 = 通用 gapMin~gapMax;通用聊天没有「回不回」概率(必回),
+   私信同样必回,不再有单独的 85% 判定。单独子页入口与设置卡删除。 */
+(function(){try{
+function cid(){try{return na_char().id}catch(e){return null}}
+function gcfg(k){try{return cfg(k,cid())}catch(e){return undefined}}
+function num(v,d){v=+v;return isNaN(v)?d:v}
+function derived(){
+ var r=[10,30];try{r=replyRange(cid())}catch(e){}
+ return {delayMin:num(r[0],10),delayMax:num(r[1],30),prob:100,
+  burstMin:Math.max(1,num(gcfg('msgMin'),1)),burst:Math.max(1,num(gcfg('msgMax'),2)),
+  gapMin:Math.max(0,num(gcfg('gapMin'),1)),gapMax:Math.max(0,num(gcfg('gapMax'),4))};
+}
+window.na_dmCfg=function(){return derived()};
+window.na_dmReplyLater=function(app){
+ var c=derived();
+ if(window.__na118Typing)__na118Typing(app,true);
+ var lo=Math.max(0,c.delayMin),hi=Math.max(lo,c.delayMax);
+ var wait=(lo+Math.random()*(hi-lo))*1000;
+ setTimeout(function(){
+  var n=c.burstMin+Math.floor(Math.random()*(Math.max(c.burstMin,c.burst)-c.burstMin+1));
+  var sent=0;
+  (function next(){
+   if(sent>=n){if(window.__na118Typing)__na118Typing(app,false);return}
+   var card=(typeof na_card==='function')?na_card():'';
+   if(!card){if(window.__na118Typing)__na118Typing(app,false);return}
+   var s=na_soc(),list=app==='dy'?s.dyDM:s.xhsDM;
+   list.push({me:0,t:card});sent++;
+   if(typeof na_save==='function')na_save();
+   if(document.getElementById('naDM'))window.na_openDM(app,true);
+   try{na_renderDyLists();na_renderXhsLists()}catch(e){}
+   if(sent<n){
+    var g=c.gapMin+Math.random()*(Math.max(c.gapMin,c.gapMax)-c.gapMin);
+    setTimeout(next,g*1000);
+   }else if(window.__na118Typing)__na118Typing(app,false);
+  })();
+ },wait);
+};
+/* 旧入口若残留,点了直达通用聊天设置,不留假按钮 */
+window.na_openDmCfg=function(){try{
+ openSettings('probs');curPG='common';renderProbs();
+ var bd=document.querySelector('#settingsScreen .app-body');if(bd)bd.scrollTop=0;
+}catch(e){}};
+var labelled=false;
+function tick(){try{
+ /* 删单独子页入口(naFix125 注册的 nadm) */
+ if(typeof PROB_GROUPS!=='undefined'&&Array.isArray(PROB_GROUPS)){
+  for(var i=PROB_GROUPS.length-1;i>=0;i--)
+   if(PROB_GROUPS[i][0]==='nadm')PROB_GROUPS.splice(i,1);
+  /* 通用组说明带上抖音/小红书私信 */
+  PROB_GROUPS.forEach(function(g){
+   if(g[0]==='common'&&g[3]&&g[3].indexOf('抖音')<0)
+    g[3]=g[3].replace(/共用$/,'')+' / 抖音 / 小红书私信共用';
+  });
+ }
+ /* 删单独设置卡与残留入口行/按钮(旧注入器会重建,每轮清) */
+ var card=document.getElementById('na103ProbCard');if(card)card.remove();
+ document.querySelectorAll('.na-dmcfg-row,#naDMCfgBtn,.na-set-row[data-fn="dmcfg"]')
+  .forEach(function(e){e.remove()});
+ var sheet=document.getElementById('naDmCfgSheet');if(sheet)sheet.remove();
+ /* 菜单已渲染出旧入口时重渲染一次去掉 */
+ var menu=document.getElementById('probMenu');
+ if(menu&&typeof curPG!=='undefined'&&!curPG&&menu.children.length&&
+    menu.textContent.indexOf('回复延迟、概率、连发')>=0&&typeof renderProbs==='function'){
+  try{renderProbs()}catch(e){}
+ }
+ /* 若正停在已删子页,回机率菜单 */
+ if(typeof curPG!=='undefined'&&curPG==='nadm'){
+  curPG='';if(typeof renderProbs==='function')renderProbs();
+ }
+ /* 通用连发/间隔标签注明含抖音/小红书私信(只改一次) */
+ if(!labelled&&typeof PROB_UI!=='undefined'&&Array.isArray(PROB_UI)){
+  PROB_UI.forEach(function(d){
+   if(!d||!d.l)return;
+   if(Array.isArray(d.k)&&(d.k[0]==='msgMin'||d.k[0]==='gapMin')&&d.l.indexOf('抖音')<0)
+    d.l=d.l.replace(/通用）$/,'抖音 / 小红书私信通用）');
+  });
+  labelled=true;
+ }
+}catch(e){}}
+setInterval(tick,250);tick();
+window.__na126={cfg:derived,tick:tick};
+}catch(e){}})();
+</script>
+<!--NA126-END-->
+<!--SY_MAIN_END_20261226-126-->
 </body>
 </html>
