@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-133">
+<meta name="sy-version" content="20261226-134">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27141,7 +27141,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-133',SY_SW_VER=292;
+var SY_VERSION='20261226-134',SY_SW_VER=293;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -42567,6 +42567,7 @@ function back108(){
  var now=Date.now();
  if(now-lastBack108<200)return true; /* 同一次右滑多個處理器只回一層 */
  lastBack108=now;
+ if(window.__na134&&__na134.icBack&&__na134.icBack())return true; /* iCity 浮層先回一層,不越過它跳桌面 */
  var root=document.querySelector('.na-root');
  if(root&&root.style.display!=='none'&&root.style.display!=='')return naBack108();
  return mainBack108();
@@ -45571,7 +45572,7 @@ body{margin:0}
 try{var wp=JSON.parse(localStorage.getItem('l_wx_prefs')||'null');if(wp&&wp.fontSize)document.documentElement.style.setProperty('--wx-font',wp.fontSize+'px')}catch(e){}
 /* 底部空白：实测 .phone 底边与可视底边的差并补满（含字体缩放 zoom 不生效的机型）；键盘打开时只补到键盘上方 */
 var baseInner=0;
-function targetH(){var vv=window.visualViewport,ih=window.innerHeight||document.documentElement.clientHeight||0;if(ih>baseInner)baseInner=ih;if(vv&&baseInner-vv.height>120)return Math.round((vv.offsetTop||0)+vv.height);return Math.round(ih||baseInner)}
+function targetH(){var vv=window.visualViewport,ih=window.innerHeight||document.documentElement.clientHeight||0;if(ih>baseInner)baseInner=ih;if(vv&&baseInner-vv.height>120&&(function(){var a=document.activeElement;return a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName||'')||a.isContentEditable)})())return Math.round((vv.offsetTop||0)+vv.height);return Math.round(ih||baseInner)}
 function fit(){try{var p=document.querySelector('.phone');if(!p)return;var t=targetH();if(!t)return;var r=p.getBoundingClientRect();if(Math.abs(t-r.bottom)<=2)return;p.style.removeProperty('height');r=p.getBoundingClientRect();var gap=t-r.bottom;if(Math.abs(gap)<=2||!r.height)return;var zoom=r.height/(p.offsetHeight||r.height);if(!(zoom>0.3&&zoom<3))zoom=1;var h=(p.offsetHeight||r.height)+gap/zoom;if(h>200)p.style.setProperty('height',h+'px','important')}catch(e){}}
 fit();setTimeout(fit,300);setTimeout(fit,1000);setTimeout(fit,2500);
 window.addEventListener('resize',fit);
@@ -45727,7 +45728,7 @@ function targetH(){
  var full=Math.max(ih,ch,vvb);
  if(full>base)base=full;
  /* 键盘打开: visualViewport 明显变矮,只填到键盘上方,不把输入栏顶出画面 */
- if(vv&&base-vv.height>120)return vvb;
+ if(vv&&base-vv.height>120){if((function(){var a=document.activeElement;return a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName||'')||a.isContentEditable)})())return vvb;return full} /* 无输入聚焦还矮=键盘高度残留,还原全高 */
  /* 全屏/独立/APK: 没有浏览器栏,用最大可视高度填满(dvh 偏小的机型也不留紫带);
     普通浏览器: 用 visualViewport 可见底边,避免输入栏被浏览器栏挡住 */
  if(isFull())return full;
@@ -46756,6 +46757,7 @@ window.__na132={cfg:cfgOf,setCfg:setCfg,shot:doShot,maybe:maybeShot,
    样式颜色多选、全是淡淡的颜色。他回复评论只抽你自己的字卡,字卡库空就不回,不放预设句。 */
 (function(){try{
 var STYLES=[
+ {id:'white',name:'白色',bg:'#ffffff',label:'icity'},
  {id:'milk',name:'奶白',bg:'#f7f3ec',label:'icity'},
  {id:'pink',name:'淡粉',bg:'#fce7ec',label:'icity'},
  {id:'sakura',name:'樱花',bg:'#fdeef2',label:'♡',heart:1},
@@ -46977,7 +46979,7 @@ function openMore(p){
  });
 }
 /* ---------- 存为图片(照图三) ---------- */
-var saveState={style:'milk',hide:false};
+var saveState={style:'white',hide:false};
 function previewHtml(p){
  var a=authorOf(p),d=fmtDay(p.ts);
  var st=STYLES.filter(function(x){return x.id===saveState.style})[0]||STYLES[0];
@@ -47078,6 +47080,7 @@ function renderCanvas(p){
   var iw=g.measureText('icity').width;
   g.font='600 52px sans-serif';g.fillText(' · 我的日记',padX+8+iw,titleY);
   g.fillStyle='#fff';g.fillRect(cardX,cardY,cardW,cardH);
+  g.strokeStyle='#eeeeee';g.lineWidth=2;g.strokeRect(cardX+1,cardY+1,cardW-2,cardH-2);
   /* 头像 */
   var avX=innerX,avY=cardY+28,avR=40;
   g.save();g.beginPath();g.arc(avX+avR,avY+avR,avR,0,Math.PI*2);g.closePath();g.clip();
@@ -47178,6 +47181,219 @@ window.__na133={open:openDetail,openSave:openSave,styles:STYLES,
 }catch(e){}})();
 </script>
 <!--NA133-END-->
-<!--SY_MAIN_END_20261226-133-->
+<!--NA134-START-->
+<style id="naFix134Css">
+/* na134 iCity 详情/存图页缩小:字号间距整体收一号(评论输入框保持16px防iOS聚焦自动放大卡飞) */
+#na133Detail,#na133Save{width:min(100%,430px);max-width:100vw}
+.na133-head{flex:0 0 46px;grid-template-columns:46px 1fr 46px}
+.na133-head button{font-size:26px}
+.na133-head b{font-size:15px}
+.na133-scroll{padding:6px 6px 14px}
+.na133-card{padding:12px 14px 4px}
+.na133-who{gap:10px}
+.na133-who img{width:44px;height:44px}
+.na133-who .nm{font-size:16px}
+.na133-who .at{font-size:13px}
+.na133-text{font-size:19px;line-height:1.45;margin:12px 0 10px}
+.na133-pic{margin:2px 0 10px}
+.na133-time{font-size:13px;gap:5px}
+.na133-time i{width:15px;height:15px}
+.na133-time i:before{left:6px;top:2px;height:5px}
+.na133-time i:after{left:6px;top:6.5px;width:4.5px}
+.na133-acts{margin-top:12px}
+.na133-acts button{padding:10px 0;font-size:14.5px;gap:5px}
+.na133-acts .heart{font-size:18px}
+.na133-acts svg{width:19px;height:19px}
+.na133-likers{padding:9px 2px 11px;font-size:14px;gap:7px}
+.na133-cmts{margin-top:6px;padding:4px 14px 10px}
+.na133-cmts h4{margin:10px 0 2px;font-size:13.5px}
+.na133-cmt{gap:8px;padding:9px 0}
+.na133-cmt img{width:32px;height:32px}
+.na133-cmt .cn{font-size:14px}
+.na133-cmt .ct{font-size:15px;line-height:1.42}
+.na133-cmt .cd{font-size:11.5px;margin-top:2px}
+.na133-cmt .del{font-size:15px}
+.na133-empty{font-size:14px;padding:12px 0 10px}
+.na133-notes{margin-top:6px;padding:10px 14px}
+.na133-notes h4{font-size:13.5px;margin:0 0 6px}
+.na133-notes p{font-size:15px;margin:5px 0}
+.na133-bar{padding:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom));gap:7px}
+.na133-bar input{font-size:16px;padding:8px 10px}
+.na133-send{font-size:15px;padding:0 16px}
+.na133-send svg{width:15px;height:15px}
+.na133-sheet button{padding:13px;font-size:15.5px}
+.na133-note-modal .box{padding:15px}
+.na133-note-modal h3{font-size:16px;margin:0 0 10px}
+.na133-note-modal textarea{min-height:84px;font-size:16px;padding:10px}
+.na133-note-modal .row button{padding:10px;font-size:15px}
+/* 存为图片页同样缩小,预览版式不变 */
+.na133-save-mid{padding:16px 14px}
+.na133-preview{padding:24px 12px 12px}
+.na133-preview .pt{font-size:24px;margin:0 2px 14px}
+.na133-preview .pcard{padding:12px 14px 14px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.na133-preview .pwho{gap:9px}
+.na133-preview .pwho img{width:38px;height:38px}
+.na133-preview .pnm{font-size:15px}
+.na133-preview .pat{font-size:12.5px}
+.na133-preview .pdate{font-size:12.5px}
+.na133-preview .pdiv{margin:10px -14px 0}
+.na133-preview .ptext{font-size:16.5px;line-height:1.5;margin:12px 0 10px}
+.na133-preview .ppic{margin:2px 0 10px}
+.na133-preview .ptime{font-size:13px}
+.na133-styles{padding:10px 10px 4px;gap:10px}
+.na133-style{width:60px;height:60px;border-radius:10px;font-size:14px;box-shadow:inset 0 0 0 1px #eeeeee}
+.na133-style .ck{right:-6px;bottom:-6px;width:20px;height:20px;font-size:13px}
+.na133-style .heart2{font-size:24px}
+.na133-style small{font-size:10px;bottom:4px}
+.na133-hide-row{padding:11px 14px;font-size:15px}
+.na133-switch{width:46px;height:28px}
+.na133-switch i{width:24px;height:24px}
+.na133-switch.on i{left:20px}
+.na133-save-bar{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.na133-save-btn{font-size:15.5px;padding:10px 34px}
+.na133-share-btn{font-size:15px}
+.na133-share-btn svg{width:18px;height:18px}
+</style>
+<script id="naFix134">
+/* naFix134:
+   1) iCity 详情/存图页右滑返回上一层(存图->详情->动态列表,弹层先关弹层);
+   2) 网站卡飞自救:键盘收起后 visualViewport 高度没还原/页面被顶偏/右滑位移残留时,
+      桌面错位+底部大空白——无输入聚焦且不在触摸时自动把 .phone 顶边/高度/位移归位。 */
+(function(){try{
+/* ---------- 1) iCity 右滑一层 ---------- */
+var lastIcBack=0;
+function icBack(force){
+ var now=Date.now();
+ if(!force&&now-lastIcBack<350)return true; /* 同一次右滑多处理器只回一层;点按返回 force 不受限 */
+ var sheet=document.querySelector('.na133-sheet,.na133-note-modal');
+ var save=document.getElementById('na133Save');
+ var detail=document.getElementById('na133Detail');
+ if(!sheet&&!save&&!detail)return false;
+ lastIcBack=now;
+ if(sheet){sheet.remove();return true}
+ if(save){save.remove();return true} /* 回详情 */
+ if(window.__na133&&__na133.close)__na133.close();
+ else if(detail)detail.remove();
+ return true;
+}
+/* 全局返回(左缘右滑/浮动键)先认 iCity 浮层,不再越过它直跳桌面 */
+var origBack134=window.na108Back;
+window.na108Back=function(){
+ if(icBack())return true;
+ if(origBack134)return origBack134();
+ return false;
+};
+window.na_edgeBack95=window.na108Back;
+if(window.NA)NA.back=window.na108Back;
+/* 左上角浮动返回键也一层一层:先 iCity 浮层,再 APP 内层,最后才桌面,不直跳主页 */
+var fb134=document.querySelector('.na-back');
+if(fb134){fb134.removeAttribute('onclick');fb134.setAttribute('aria-label','返回上一层');
+ fb134.onclick=function(e){e.preventDefault();e.stopPropagation();
+  if(icBack(true))return;
+  if(origBack134)origBack134();};}
+/* iCity 详情/存图页左上角‹:存图回详情、详情回动态列表,一层一层 */
+document.addEventListener('click',function(e){
+ var t=e.target;
+ if(!t||!t.closest)return;
+ if(t.closest('#na133Save [data-x="back"],#na133Detail [data-act="back"]')){
+  e.preventDefault();e.stopPropagation();icBack(true);
+ }
+},true);
+/* 详情/存图页任意位置右滑(不只左缘):横向为主、dx>60;样式横排/输入框内不拦 */
+var sx134=0,sy134=0,tr134=false;
+window.addEventListener('touchstart',function(e){
+ var t=e.touches&&e.touches[0];
+ tr134=false;
+ if(!t||e.touches.length!==1)return;
+ if(!document.getElementById('na133Detail')&&!document.getElementById('na133Save'))return;
+ var tg=e.target;
+ if(tg&&tg.closest&&tg.closest('.na133-styles,input,textarea,select'))return;
+ tr134=true;sx134=t.clientX;sy134=t.clientY;
+},{passive:true,capture:true});
+window.addEventListener('touchend',function(e){
+ if(!tr134)return;tr134=false;
+ var t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+ var dx=t.clientX-sx134,dy=Math.abs(t.clientY-sy134);
+ if(dx<=60||dy>dx*0.7)return;
+ if(icBack()){e.preventDefault();e.stopPropagation()}
+},{passive:false,capture:true});
+window.addEventListener('touchcancel',function(){tr134=false},{passive:true,capture:true});
+
+/* ---------- 2) 卡飞自救:高度/顶边/位移归位 ---------- */
+var touching134=0,lastFocusOut134=0;
+document.addEventListener('touchstart',function(e){touching134=e.touches?e.touches.length:1},{passive:true});
+document.addEventListener('touchend',function(e){touching134=e.touches?e.touches.length:0},{passive:true});
+document.addEventListener('touchcancel',function(){touching134=0},{passive:true});
+document.addEventListener('focusout',function(){lastFocusOut134=Date.now();
+ setTimeout(guard134,650);setTimeout(guard134,1200)});
+function editable134(){
+ var a=document.activeElement;
+ return !!(a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName||'')||a.isContentEditable));
+}
+function isFull134(){try{
+ if(window.__syIsApp||/SiyuApp\//.test(navigator.userAgent||'')||window.SiyuNative)return true;
+ if(navigator.standalone===true)return true;
+ if(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches))return true;
+}catch(e){}return false}
+function targetH134(){
+ var vv=window.visualViewport;
+ var ih=window.innerHeight||0,ch=document.documentElement.clientHeight||0;
+ var vvb=vv?Math.round((vv.offsetTop||0)+vv.height):0;
+ var full=Math.max(ih,ch,vvb);
+ if(isFull134())return full;
+ /* 普通浏览器:可见底边为准;但 vv 卡在键盘高度(比 ih 矮120+)又没输入聚焦=卡飞,用 ih 还原 */
+ if(vv&&ih-vv.height>120)return ih;
+ return vvb||full;
+}
+function guard134(){try{
+ if(touching134>0)return;               /* 手指在滑/拖时不动布局 */
+ if(editable134())return;              /* 键盘开着不抢高度 */
+ if(Date.now()-lastFocusOut134<500)return; /* 键盘收起动画中稍等 */
+ var p=document.querySelector('.phone');if(!p)return;
+ /* 右滑位移残留/指示条卡住 */
+ document.querySelectorAll('.screen').forEach(function(s){
+  if(s.style.transform)s.style.transform='';
+ });
+ var ind=document.getElementById('edgeBackIndicator');
+ if(ind&&(ind.style.opacity!=='0'||(ind.style.transform||'').indexOf('-100%')<0)){
+  ind.style.opacity='0';ind.style.transform='translate3d(-100%,-50%,0)';
+ }
+ /* iOS 聚焦输入把整页顶偏后没滚回来 */
+ if(window.scrollX||window.scrollY)window.scrollTo(0,0);
+ var r=p.getBoundingClientRect();
+ if(Math.abs(r.top)>2){
+  p.style.setProperty('margin-top','0','important');
+  p.style.setProperty('margin-bottom','0','important');
+  r=p.getBoundingClientRect();
+ }
+ if(r.left<-2||r.right>(window.innerWidth||0)+2){
+  p.style.setProperty('max-width','100%','important');
+  p.style.setProperty('margin-left','auto','important');
+  p.style.setProperty('margin-right','auto','important');
+  r=p.getBoundingClientRect();
+ }
+ var t=targetH134();
+ if(t&&Math.abs(t-r.bottom)>4&&r.height){
+  var zoom=r.height/(p.offsetHeight||r.height);
+  if(!(zoom>0.3&&zoom<3))zoom=1;
+  var h=(p.offsetHeight||r.height)+(t-r.bottom)/zoom;
+  if(h>200){
+   p.style.setProperty('max-height','none','important');
+   p.style.setProperty('min-height','0','important');
+   p.style.setProperty('height',h+'px','important');
+  }
+ }
+}catch(e){}}
+setTimeout(guard134,400);setTimeout(guard134,1200);setTimeout(guard134,2800);
+window.addEventListener('resize',function(){setTimeout(guard134,120)});
+window.addEventListener('orientationchange',function(){setTimeout(guard134,350);setTimeout(guard134,800)});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){setTimeout(guard134,120)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(guard134,250)});
+setInterval(guard134,600);
+window.__na134={icBack:icBack,guard:guard134,targetH:targetH134};
+}catch(e){}})();
+</script>
+<!--NA134-END-->
+<!--SY_MAIN_END_20261226-134-->
 </body>
 </html>
