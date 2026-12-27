@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-135">
+<meta name="sy-version" content="20261226-136">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27141,7 +27141,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-135',SY_SW_VER=294;
+var SY_VERSION='20261226-136',SY_SW_VER=295;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -27228,9 +27228,15 @@ function waitSw(){
   setTimeout(function(){clearInterval(iv);finish()},20000);
  });
 }
+function updSnoozed(v){try{var j=JSON.parse(localStorage.getItem('sy_upd_snooze')||'null');return !!(j&&j.ver===String(v)&&Date.now()<j.until)}catch(e){return false}}
+function updSnooze(v,ms){try{localStorage.setItem('sy_upd_snooze',JSON.stringify({ver:String(v),until:Date.now()+(ms||600000)}))}catch(e){}}
 function maybeReload(v,opts){
  var manual=opts===true||!!(opts&&opts.manual);
- if(!v||reloading)return;
+ if(!v||reloading||forcing)return;
+ /* -136: APK 裡網頁版永遠比內置殼新，藥丸點了只會跳 APK 更新條再彈回來循環。
+    APK 只走安卓更新條（當天 snooze），網頁藥丸不在 APK 裡彈。 */
+ try{if(appInfo().isApp)return}catch(e){}
+ if(!manual&&updSnoozed(v))return;
  try{var _vs=String(v);if(_vs===SY_VERSION||_vs==='v'+SY_SW_VER||_vs==='sw'+SY_SW_VER||_vs==='shell-v'+SY_SW_VER)return}catch(e){}
  if(!pendingSince)pendingSince=Date.now();
  pendingVer=v;
@@ -27270,9 +27276,14 @@ function showApkBar(j,manual){
   bar.innerHTML='<div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600">安卓版有新版本 '+(j.versionName||'')+'</div><div style="font-size:12px;color:#888;margin-top:2px">你现在是安卓版 '+(appInfo().name||'旧版')+'。点右边直接在私屿里下载更新，覆盖安装资料都在，不要卸载。</div></div><button id="syApkCopyBtn" style="background:#222;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:14px;white-space:nowrap">立即更新</button><button id="syApkBarClose" aria-label="关闭" style="background:none;border:0;color:#999;font-size:18px;padding:4px">×</button></div><div id="syApkUrlTxt" style="font-size:11px;color:#999;margin-top:8px;word-break:break-all;-webkit-user-select:text;user-select:text">'+url+'</div>';
   document.body.appendChild(bar);
   var snooze=function(){try{var td=new Date();localStorage.setItem('sy_apk_update_snooze_v2',JSON.stringify({day:td.getFullYear()+'-'+(td.getMonth()+1)+'-'+td.getDate(),code:(+j.versionCode||0)}))}catch(e){}};document.getElementById('syApkBarClose').onclick=function(){snooze();bar.remove()};
+  /* -136: 站內下載卡住時的逃生口——真用瀏覽器下（新版原生橋），舊版複製連結 */
+  try{var bb=document.createElement('button');bb.textContent='浏览器下载';bb.style.cssText='background:#fff;color:#222;border:1px solid #ddd;border-radius:999px;padding:8px 14px;font-size:13px;margin-top:8px;white-space:nowrap';
+  bb.onclick=function(){snooze();if(window.SiyuNative&&SiyuNative.openBrowserDownload){try{SiyuNative.openBrowserDownload(url);return}catch(e){}}
+   try{var ta=document.createElement('textarea');ta.value=url;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();bb.textContent='链接已复制，粘贴到浏览器下载'}catch(e){bb.textContent='长按下面链接复制'}};
+  bar.appendChild(bb)}catch(e){}
   document.getElementById('syApkCopyBtn').onclick=function(){
    var btn=this,sub=document.getElementById('syApkUrlTxt');
-   if(window.SiyuNative&&SiyuNative.startUpdate){btn.textContent='正在下载更新…';sub.textContent='在私屿里下载，下载完按提示覆盖安装，资料都在';try{SiyuNative.startUpdate()}catch(e){}return}
+   if(window.SiyuNative&&SiyuNative.startUpdate){snooze();btn.disabled=true;btn.textContent='正在下载更新…';sub.textContent='在私屿里下载，下载完按提示覆盖安装，资料都在。卡住不动就点下面「浏览器下载」';try{SiyuNative.startUpdate()}catch(e){}return}
    var done=function(ok){btn.textContent=ok?'链接已复制':'长按下面链接复制';if(sub)sub.textContent=url+'（粘贴到浏览器打开下载，覆盖安装）'};
    try{var ta=document.createElement('textarea');ta.value=url;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();if(ok){done(true);return}}catch(e){}
    try{navigator.clipboard.writeText(url).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
@@ -27294,9 +27305,9 @@ function checkUpdate(manual,force){
   var webNew=(v&&v>SY_SW_VER)||(j&&j.webVersion&&verNewer(j.webVersion,SY_VERSION));
   var apkNew=apkNewer(j);
   if(manual&&(apkNew||webNew)){forceUpdate()}
-  else if(apkNew&&!webNew&&!userTouched){try{var _sn=JSON.parse(localStorage.getItem('sy_apk_update_snooze_v2')||'null');var _td=new Date();var _day=_td.getFullYear()+'-'+(_td.getMonth()+1)+'-'+_td.getDate();if(!(_sn&&_sn.day===_day&&_sn.code>=(+j.versionCode||0)))showApkBar(j,false)}catch(e){showApkBar(j,false)}}
-  if(!manual&&v&&v>SY_SW_VER)maybeReload('sw'+v,{manual:false});
-  else if(!manual&&j&&j.webVersion&&verNewer(j.webVersion,SY_VERSION))maybeReload('web'+j.webVersion,{manual:false});
+  else if(apkNew&&!userTouched){try{var _sn=JSON.parse(localStorage.getItem('sy_apk_update_snooze_v2')||'null');var _td=new Date();var _day=_td.getFullYear()+'-'+(_td.getMonth()+1)+'-'+_td.getDate();if(!(_sn&&_sn.day===_day&&_sn.code>=(+j.versionCode||0)))showApkBar(j,false)}catch(e){showApkBar(j,false)}}
+  if(!manual&&!apkNew&&v&&v>SY_SW_VER)maybeReload('sw'+v,{manual:false});
+  else if(!manual&&!apkNew&&j&&j.webVersion&&verNewer(j.webVersion,SY_VERSION))maybeReload('web'+j.webVersion,{manual:false});
   else if(manual&&!apkNew&&!webNew){try{toast((t||j)?'已经是最新版了':'检查更新失败，请确认网络后再试')}catch(_){}}
   return v;
  }).catch(function(){checking=false;if(manual){try{toast('检查更新失败，请确认网络后再试')}catch(_){}}return null});
@@ -27309,29 +27320,60 @@ var forcing=false;
    （無橋顯示更新條複製連結）；只有網頁新版就把驗證完整的新外殼寫進
    新 SW 快取、等 SW 激活後原地重載。不註銷 SW、不刪快取、不硬寫當前頁，
    舊版硬寫進 WebView 正是點更新進空白佔位桌面的根因。 */
+function updPillText(t){try{var b=document.getElementById('syUpdPill');if(b){b.disabled=true;b.textContent=t}}catch(e){}}
+function fetchShellProg(onPct){
+ /* 串流下載帶進度 + 停滯逾時（不是總時長）：慢網路只要還在下就不掐 */
+ return new Promise(function(resolve,reject){
+  var ctl=(typeof AbortController==='function')?new AbortController():null,stall=null,got=0;
+  function arm(){if(stall)clearTimeout(stall);stall=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},25000)}
+  arm();
+  fetch('./index.html?__vcheck='+Date.now(),{cache:'no-store',credentials:'same-origin',headers:{'Cache-Control':'no-cache'},signal:ctl?ctl.signal:undefined}).then(function(r){
+   if(!r.ok)throw new Error('http '+r.status);
+   var total=+(r.headers.get('content-length')||0);
+   if(r.body&&r.body.getReader&&typeof TextDecoder!=='undefined'){
+    var rd=r.body.getReader(),dec=new TextDecoder(),parts=[];
+    (function step(){rd.read().then(function(x){
+     if(x.done){clearTimeout(stall);parts.push(dec.decode());resolve(parts.join(''));return}
+     arm();got+=x.value.length;parts.push(dec.decode(x.value,{stream:true}));
+     if(onPct)onPct(total?Math.min(99,Math.floor(got*100/total)):0,got);
+     step();
+    }).catch(reject)})();
+   }else{r.text().then(function(t){clearTimeout(stall);resolve(t)},reject)}
+  }).catch(function(e){clearTimeout(stall);reject(e)});
+ });
+}
 function forceUpdate(){
- if(forcing)return;forcing=true;
+ if(forcing){try{toast('正在更新，稍等一下')}catch(_){}return}forcing=true;
+ updPillText('正在下载新版…');
  try{toast('发现新版本，正在更新…')}catch(_){}
- var fail=function(msg){forcing=false;try{toast(msg||'新版还没完全上线，先继续用，完全关掉再打开会自动更新')}catch(_){}};
+ var fail=function(msg){forcing=false;if(pendingVer)updSnooze(pendingVer,600000);try{var b=document.getElementById('syUpdPill');if(b)b.remove()}catch(e){}try{toast(msg||'新版还没完全上线，先继续用，完全关掉再打开会自动更新')}catch(_){}};
  Promise.all([fetchT('./app/version.json?t='+Date.now(),true),fetchT('./sw.js?__vcheck='+Date.now(),false)]).then(function(rs){
   var j=rs[0],t=rs[1];
-  if(apkNewer(j)){forcing=false;showApkBar(j,true);return}
+  if(apkNewer(j)){forcing=false;try{var b=document.getElementById('syUpdPill');if(b)b.remove()}catch(e){}showApkBar(j,true);return}
   var m=t?t.match(/VERSION\s*=\s*'v(\d+)'/):null,targetSw=m?Number(m[1]):SY_SW_VER;
   var webNew=(targetSw>SY_SW_VER)||(j&&j.webVersion&&verNewer(j.webVersion,SY_VERSION));
   if(!webNew){fail((t||j)?'已经是最新版了':'检查更新失败，请确认网络后再试');return}
   if(regRef){try{var rp=regRef.update();if(rp&&rp.catch)rp.catch(function(){})}catch(e){}}
-  fetchT('./index.html?__vcheck='+Date.now(),false,90000).then(function(html){
+  fetchShellProg(function(pct,got){updPillText(pct?('正在下载新版 '+pct+'%…'):('正在下载新版 '+(got/1048576).toFixed(1)+'MB…'))}).then(function(html){
    var vm=html?html.match(/SY_VERSION='(\d{8})-(\d+)'/):null;
    var ok=html&&html.length>500000&&html.indexOf('id="mainApp"')>=0&&html.indexOf('window.__appReady=1')>=0&&/SY_MAIN_END_\d{8}/.test(html)&&/<\/html>\s*$/.test(html)&&vm&&verNewer(vm[1]+'-'+vm[2],SY_VERSION);
    if(!ok){fail();return}
    var ver=vm[1]+'-'+vm[2],num=+vm[1]*1000+ +vm[2];
    var cacheShell=function(){
     if(!window.caches)return Promise.resolve(false);
-    return caches.open('pocket-companion-v'+targetSw).then(function(c){
-     return c.put('./index.html',new Response(html,{headers:{'Content-Type':'text/html;charset=utf-8'}})).then(function(){
-      return c.put('./__sy_shell_ver',new Response(JSON.stringify({ver:num,ok:1})));
-     }).then(function(){return true});
-    }).catch(function(){return false});
+    /* -136 根因：舊版只寫進新 SW 的快取，重載時舊 SW 只認自己快取的舊殼，
+       刷回舊版、藥丸再彈、點了還彈。新殼同時寫進當前 SW 快取+目標快取並讀回驗版，
+       誰接管導航都給新版。 */
+    var names=['pocket-companion-v'+SY_SW_VER,'pocket-companion-v'+targetSw].filter(function(x,i,a){return a.indexOf(x)===i});
+    return Promise.all(names.map(function(name){
+     return caches.open(name).then(function(c){
+      return c.put('./index.html',new Response(html,{headers:{'Content-Type':'text/html;charset=utf-8'}}))
+       .then(function(){return c.put('./__sy_shell_ver',new Response(JSON.stringify({ver:num,ok:1})))})
+       .then(function(){return c.match('./index.html')})
+       .then(function(back){return back?back.text():''})
+       .then(function(t){return t.indexOf("SY_VERSION='"+ver+"'")>=0});
+     }).catch(function(){return false});
+    })).then(function(rs){return rs.some(Boolean)});
    };
    cacheShell().then(function(okCache){if(!okCache){fail();return}return waitSw().then(function(){forcing=false;if(!canApply(true)){pendingVer='web'+ver;showUpdPill();try{toast('解锁后自动更新，不打断输密码')}catch(_){}clearTimeout(updTimer);updTimer=setTimeout(function(){if(pendingVer&&!reloading)maybeReload(pendingVer,{manual:true})},3000);return}doReload('web'+ver,true)})});
   }).catch(function(){fail()});
@@ -27339,11 +27381,14 @@ function forceUpdate(){
 }
 function showUpdPill(){
  try{
+  if(forcing||reloading)return;
+  try{if(appInfo().isApp)return}catch(e){}
+  if(pendingVer&&updSnoozed(pendingVer))return;
   if(document.getElementById('syUpdPill'))return;
   var b=document.createElement('button');b.id='syUpdPill';b.type='button';
   b.textContent='新版已下好'+(pendingVer?' '+String(pendingVer).replace('web',''):'')+' · 点这里更新';
   b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:2147483000;background:#2b2d33;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-size:12px;white-space:nowrap;width:max-content;max-width:92vw;box-shadow:0 6px 24px rgba(0,0,0,.25);cursor:pointer';
-  b.onclick=function(){try{b.remove()}catch(e){}forceUpdate()};
+  b.onclick=function(){if(b.disabled)return;b.disabled=true;b.textContent='正在更新…';forceUpdate()};
   document.body.appendChild(b);
   /* -88 药丸常驻到点掉，不再6秒消失 */
  }catch(e){}
@@ -47570,6 +47615,6 @@ window.__na135={fixDy:fixDy135,fixXhs:fixXhs135,stopMusic:stopMusic135,socialOn:
 })();
 </script>
 <!--NA135-END-->
-<!--SY_MAIN_END_20261226-135-->
+<!--SY_MAIN_END_20261226-136-->
 </body>
 </html>

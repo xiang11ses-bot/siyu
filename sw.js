@@ -6,8 +6,8 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v294';
-const SHELL_VER='20261226-135';const SHELL_NUM=20261226135;
+const VERSION='v295';
+const SHELL_VER='20261226-136';const SHELL_NUM=20261226136;
 const RESCUE_MIN=20261226110; /* 救援至少要進已修遞迴的 -110，Pages 未同步到 -111 時不卡死等 */
 const BAD_SHELLS=[20261226108,20261226109]; /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
 const CACHE='pocket-companion-'+VERSION;
@@ -87,6 +87,23 @@ async function anyCachedShell(){if(!self.caches)return null;
     旧版任何缓存（包括写入被系统掐断的截断外壳）都直接喂页面，
     meta 又写着最新版，后台更新就永远不修，白屏重开多少次都在。
     无 meta 的缓存先校验一次：完整才补 meta 给页面，不完整就丢弃直拉。 */
+ /* -136: 所有外殼快取裡取實測版本最高的那份。舊版只認自己快取，
+    新殼寫進目標快取後重載仍被舊 SW 餵舊殼，更新藥丸循環彈。 */
+ try{
+  const keys=await race(caches.keys(),2500,[]);
+  let best=null;
+  for(const k of keys){
+   if(!(k.startsWith('pocket-companion-')||k.startsWith('l-companion-'))||k.endsWith('-runtime'))continue;
+   const c=await race(caches.open(k),1500,null);if(!c)continue;
+   const hit=await race(c.match('./index.html'),1500,null);if(!hit)continue;
+   const av=await actualShellVer(hit.clone());
+   if(av>0&&(!best||av>best.ver))best={res:hit,own:k===CACHE,ver:av,cache:c};
+  }
+  if(best){
+   try{await best.cache.put('./__sy_shell_ver',new Response(JSON.stringify({ver:best.ver,ok:1})))}catch(_){}
+   return{res:best.res,own:best.own,ver:best.ver};
+  }
+ }catch(_){}
  const cache=await race(caches.open(CACHE),2500,null);
  const own=cache?await race(cache.match('./index.html'),2500,null):null;
  if(own){
@@ -131,16 +148,21 @@ const put=async()=>{
 };
 /* 不用 race 掐写入：掐了写入还在后台跑、旧缓存又被清掉，
    iOS 上就留下没 meta/截断的外壳。等写完+读回校验才清旧缓存。 */
-try{await put();await cleanupOldShellCaches();return true}
+/* -136: 不在這裡清舊快取——別的快取裡可能正放著更新的殼，刪了就刷回舊版。
+   清理只在 activate 且自己快取有完整殼時做。 */
+try{await put();return true}
 catch(_){
- try{await cleanupOldShellCaches();await put();return true}
+ try{await put();return true}
  catch(__){return false}
 }
 }
 async function cleanupOldShellCaches(){
 try{
 const keys=await race(caches.keys(),3000,[]);
-await Promise.all(keys.filter(k=>(k.startsWith('l-companion-')||k.startsWith('pocket-companion-'))&&!KEEP.includes(k)).map(k=>race(caches.delete(k),3000,null)));
+for(const k of keys){if(!((k.startsWith('l-companion-')||k.startsWith('pocket-companion-'))&&!KEEP.includes(k)))continue;
+const c=await race(caches.open(k),1500,null);const mv=c?await cachedMetaVer(c):0;
+if(mv>SHELL_NUM)continue; /* 放著更新殼的快取不刪 */
+await race(caches.delete(k),3000,null)}
 }catch(_){}
 }
 
@@ -225,11 +247,11 @@ const target=Math.max(latest||0,SHELL_NUM);
 if(ownVer&&ownVer>=target)return; /* ownVer=0（无 meta/外壳坏）必须直拉修复，不许跳过；version.json 滯後也不擋新殼 */
 let res=await fetchShellOne(target,0);
 if(!res&&(!ownVer||BAD_SHELLS.includes(ownVer)))res=await fetchShellOne(RESCUE_MIN,0); /* Pages 未同步到最新時先用已修版替掉崩殼 */
-if(!res)return;
+if(!res){lastShellCheck=0;return} /* 下載失敗不占 15 秒節流，下次導航/檢查立刻重試 */
 const newVer=parseInt(res.headers.get('x-sy-ver')||'0',10)||0;
 if(ownVer&&newVer<ownVer)return;
 const saved=await cacheShell(res.clone());
-if(!saved)return;
+if(!saved){lastShellCheck=0;return}
 if(ownVer&&newVer<=ownVer)return; /* 同版不通知，避免页面无意义重载闪白 */
 const cs=await self.clients.matchAll({type:'window'});
 cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION,shellChanged:true,hash:String(newVer)}));
