@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-134">
+<meta name="sy-version" content="20261226-135">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27141,7 +27141,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-134',SY_SW_VER=293;
+var SY_VERSION='20261226-135',SY_SW_VER=294;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -47394,6 +47394,182 @@ window.__na134={icBack:icBack,guard:guard134,targetH:targetH134};
 }catch(e){}})();
 </script>
 <!--NA134-END-->
-<!--SY_MAIN_END_20261226-134-->
+<!--NA135-START-->
+<style id="naFix135Css">
+/* na135 續火花起算選項:單選圓點不被壓成直線,文字靠左 */
+.hh-mode-opt{display:flex!important;flex-direction:row!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:11px!important}
+.hh-mode-opt .hh-mode-dot{display:block!important;flex:0 0 20px!important;width:20px!important;min-width:20px!important;max-width:20px!important;height:20px!important;min-height:20px!important;max-height:20px!important;box-sizing:border-box!important;border-radius:50%!important;margin-top:2px!important}
+.hh-mode-opt .hh-grow{display:block!important;flex:1 1 auto!important;min-width:0!important;text-align:left!important}
+.hh-mode-opt .hh-t,.hh-mode-opt .hh-d{display:block!important;text-align:left!important}
+.spk-mode button::before,.spk-mode button::after{content:none!important;display:none!important}
+/* na135 情侶空間:數字與「天」拉開,不疊字 */
+.hh-space-heart-days{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;line-height:1!important}
+.hh-space-heart-days b{display:block!important;line-height:.92!important;margin:0!important;padding:0!important}
+.hh-space-heart-days span{display:block!important;line-height:1.2!important;margin:0!important}
+.spk-bigheart .spk-bh-num{gap:7px!important;line-height:1!important}
+.spk-bigheart .spk-bh-num b{display:block!important;line-height:.92!important;margin:0!important;padding:0!important}
+.spk-bigheart .spk-bh-num span{display:block!important;line-height:1.2!important;margin:0!important}
+.spk-daysbig{display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;line-height:1!important}
+</style>
+<script id="naFix135">
+(function(){
+'use strict';
+function esc135(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ls135(k){try{var v=window.LSX&&LSX.getItem(k);if(v!=null)return v}catch(e){}try{return localStorage.getItem(k)}catch(e){return null}}
+function prof135(app){try{return (typeof na_prof!=='undefined'&&na_prof&&(app==='dy'?na_prof.dy:na_prof.na_xhs))||{}}catch(e){return{}}}
+function myName135(app){var p=prof135(app);return String(p.na_name||ls135('l_name_user')||'我').trim()||'我'}
+function myAv135(app){var p=prof135(app);return p.avatar||ls135('l_chat_me')||''}
+function him135(){try{return (typeof na_char==='function'&&na_char())||{name:'他',avatar:''}}catch(e){return{name:'他',avatar:''}}}
+function avHtml135(src,cls,name,size){
+ size=size||48;
+ if(src)return '<span class="avatar '+cls+'" style="width:'+size+'px;height:'+size+'px"><img src="'+esc135(src)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></span>';
+ return '<span class="avatar '+cls+'" style="width:'+size+'px;height:'+size+'px">'+esc135(String(name||'我').slice(0,1)||'我')+'</span>';
+}
+function author135(app,mine){
+ if(mine)return{name:myName135(app),av:myAv135(app),cls:'a-me'};
+ var c=him135();return{name:c.name||'他',av:c.avatar||'',cls:'a-him'};
+}
+/* 抖音:我發的作品用我的頭像/名字並進我的主頁;他發的才用他的 */
+function fixDy135(){
+ try{
+  var vids=(typeof na_dyVids!=='undefined'&&Array.isArray(na_dyVids))?na_dyVids:[];
+  document.querySelectorAll('#dyFeed .dy-vid').forEach(function(el,i){
+   var v=vids[i];if(!v)return;
+   var mine=!!v.mine,a=author135('dy',mine);
+   el.dataset.na135Mine=mine?'1':'0';
+   var side=el.querySelector('.dy-side > button');
+   if(side){
+    var sig=(mine?'me':'him')+'|'+a.name+'|'+(a.av?a.av.length:0);
+    if(side.dataset.na135!==sig){
+     side.dataset.na135=sig;
+     side.innerHTML='<span class="ring">'+avHtml135(a.av,a.cls,a.name,48)+'</span>';
+    }
+    side.setAttribute('aria-label',a.name+' 的主页');
+    side.onclick=function(e){if(e){e.preventDefault();e.stopPropagation()}
+     if(mine){if(typeof na_dyNav==='function')na_dyNav('me')}
+     else if(typeof na_dyDream==='function')na_dyDream();};
+   }
+   var nameBtn=el.querySelector('.dy-meta .na_name button');
+   if(nameBtn){
+    if(nameBtn.textContent!=='@'+a.name)nameBtn.textContent='@'+a.name;
+    nameBtn.onclick=function(e){if(e){e.preventDefault();e.stopPropagation()}
+     if(mine){if(typeof na_dyNav==='function')na_dyNav('me')}
+     else if(typeof na_dyDream==='function')na_dyDream();};
+   }
+  });
+ }catch(e){}
+}
+/* 小紅書:卡片與詳情都按作者歸屬 */
+function fixNoteCard135(card){
+ try{
+  var oc=card.getAttribute('onclick')||'';
+  var m=oc.match(/na_openNote\((\d+)\)/);if(!m)return;
+  var notes=(typeof na_notes!=='undefined'&&Array.isArray(na_notes))?na_notes:[];
+  var n=notes[+m[1]];if(!n)return;
+  var mine=!!n.mine,a=author135('xhs',mine);
+  card.dataset.na135Mine=mine?'1':'0';
+  var meta=card.querySelector('.meta');if(!meta)return;
+  var sig=(mine?'me':'him')+'|'+a.name+'|'+(a.av?a.av.length:0);
+  if(meta.dataset.na135===sig)return;
+  meta.dataset.na135=sig;
+  var lk=meta.querySelector('.lk');
+  meta.innerHTML=avHtml135(a.av,a.cls,a.name,18)+esc135(a.name)+(lk?lk.outerHTML:'');
+ }catch(e){}
+}
+function fixXhs135(){
+ try{document.querySelectorAll('#v-xhs .note').forEach(fixNoteCard135)}catch(e){}
+ try{
+  var d=document.getElementById('xhsDetail');
+  if(!d||!d.classList.contains('on')||d.dataset.na135Idx==null)return;
+  var notes=(typeof na_notes!=='undefined'&&Array.isArray(na_notes))?na_notes:[];
+  var n=notes[+d.dataset.na135Idx];if(!n)return;
+  var mine=!!n.mine,a=author135('xhs',mine),head=d.querySelector('.dt-head');if(!head)return;
+  var sig=(mine?'me':'him')+'|'+a.name+'|'+(a.av?a.av.length:0)+'|'+d.dataset.na135Idx;
+  if(head.dataset.na135===sig)return;
+  head.dataset.na135=sig;
+  var av=head.querySelector('.avatar');
+  if(av)av.outerHTML=avHtml135(a.av,a.cls,a.name,37);
+  var b=head.querySelector('b');if(b)b.textContent=a.name;
+  var fol=head.querySelector('.dt-follow');
+  if(fol&&mine){
+   fol.textContent='编辑主页';
+   fol.onclick=function(){d.classList.remove('on');if(typeof na_xhsNav==='function')na_xhsNav('me')};
+  }
+  [av,b].forEach(function(x){if(x)x.onclick=function(){if(mine){d.classList.remove('on');if(typeof na_xhsNav==='function')na_xhsNav('me')}else if(typeof na_xhsDream==='function')na_xhsDream()}});
+  var newAv=head.querySelector('.avatar');if(newAv)newAv.onclick=function(){if(mine){d.classList.remove('on');if(typeof na_xhsNav==='function')na_xhsNav('me')}else if(typeof na_xhsDream==='function')na_xhsDream()};
+ }catch(e){}
+}
+if(typeof window.na_openNote==='function'&&!window.__na135OpenNote){
+ window.__na135OpenNote=1;
+ var origOpenNote135=window.na_openNote;
+ window.na_openNote=function(i){
+  var r=origOpenNote135.apply(this,arguments);
+  var d=document.getElementById('xhsDetail');if(d){d.dataset.na135Idx=String(i);var h=d.querySelector('.dt-head');if(h)delete h.dataset.na135}
+  fixXhs135();setTimeout(fixXhs135,60);
+  return r;
+ };
+}
+/* 作品音樂:只在抖音/小紅書作品頁播,跳聊天/退主頁/切其他 APP 立刻停 */
+var audios135=[];
+function socialOn135(){
+ try{
+  var root=document.querySelector('.na-root');
+  if(!root||root.style.display==='none'||getComputedStyle(root).display==='none')return false;
+  if(document.getElementById('naDM'))return false;
+  var dy=document.getElementById('v-douyin'),xhs=document.getElementById('v-xhs');
+  var dyOn=!!(dy&&dy.classList.contains('on')),xhsOn=!!(xhs&&xhs.classList.contains('on'));
+  if(!dyOn&&!xhsOn)return false;
+  if(dyOn&&document.querySelector('#dyPanel-msg.on,#dyPanel-friend.on,#dyPanel-me.on'))return false;
+  if(xhsOn&&document.querySelector('#xhsPanel-market.on,#xhsPanel-msg.on,#xhsPanel-me.on'))return false;
+  return true;
+ }catch(e){return false}
+}
+function stopMusic135(){
+ try{if(typeof na_bgmStop==='function')na_bgmStop()}catch(e){}
+ try{if(window.__naDyPrevAudio)window.__naDyPrevAudio.pause()}catch(e){}
+ audios135.slice().forEach(function(a){try{if(a&&!a.paused)a.pause()}catch(e){}});
+ try{
+  document.querySelectorAll('.na-root audio,.na-root video').forEach(function(m){
+   try{if(!m.paused)m.pause()}catch(e){}
+  });
+ }catch(e){}
+}
+try{
+ if(window.Audio&&!window.__na135AudioPatched){
+  window.__na135AudioPatched=1;
+  var OrigAudio135=window.Audio;
+  var PatchedAudio135=function(src){
+   var a=src==null?new OrigAudio135():new OrigAudio135(src);
+   if(socialOn135()&&audios135.indexOf(a)<0)audios135.push(a);
+   return a;
+  };
+  PatchedAudio135.prototype=OrigAudio135.prototype;
+  window.Audio=PatchedAudio135;
+ }
+}catch(e){}
+function guard135(){
+ fixDy135();fixXhs135();
+ if(!socialOn135())stopMusic135();
+ try{
+  [['dyFeed',fixDy135],['v-xhs',fixXhs135]].forEach(function(pair){
+   var el=document.getElementById(pair[0]);
+   if(el&&!el.dataset.na135Obs&&window.MutationObserver){
+    el.dataset.na135Obs='1';
+    new MutationObserver(function(){pair[1]()}).observe(el,{childList:true,subtree:true,characterData:true});
+   }
+  });
+ }catch(e){}
+}
+document.addEventListener('click',function(){setTimeout(guard135,30);setTimeout(guard135,220)},true);
+document.addEventListener('touchend',function(){setTimeout(guard135,80);setTimeout(guard135,350)},{passive:true,capture:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden)stopMusic135();else setTimeout(guard135,120)});
+window.addEventListener('pagehide',stopMusic135);
+setInterval(guard135,350);
+setTimeout(guard135,300);setTimeout(guard135,1200);
+window.__na135={fixDy:fixDy135,fixXhs:fixXhs135,stopMusic:stopMusic135,socialOn:socialOn135,audios:audios135};
+})();
+</script>
+<!--NA135-END-->
+<!--SY_MAIN_END_20261226-135-->
 </body>
 </html>
