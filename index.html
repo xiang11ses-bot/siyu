@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-149">
+<meta name="sy-version" content="20261226-150">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -12412,7 +12412,7 @@ window.__s=3046;const wxPayNo=()=>Array.from({length:23},()=>Math.floor(Math.ran
 window.__s=3049;const kinMonth=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)};
 window.__s=3050;const kinRemain=c=>Math.max(0,c.limit-c.used);
 window.__s=3051;const kinGet=id=>(W.kin||[]).find(c=>c.id===id);
-window.__s=3052;const kinUsable=holder=>(W.kin||[]).filter(c=>c.holder===holder&&c.month===kinMonth());
+window.__s=3052;const kinUsable=holder=>(W.kin||[]).filter(c=>c.holder===holder&&kinAlive(c));
 function refundTx(tx){
 if(tx.src==='kin'){const c=kinGet(tx.kid);if(c)c.used=Math.max(0,c.used-tx.amt)}
 else{const _rf=wlNorm(tx.from);W.bal[_rf]=(W.bal[_rf]||0)+tx.amt}
@@ -12720,7 +12720,7 @@ const list=mel('div','wl-list');
 const rows=[
 ['rcpt','零钱明细','',()=>plLedger(o)],
 ['card','银行卡','',()=>toast('模拟钱包不支持绑定银行卡')],
-['fam','亲属卡',(()=>{const n=(W.kin||[]).filter(c=>kinVisible(c)&&(c.holder===o||(c.giver||'pet')===o)&&c.month===kinMonth()).length;return n?n+' 张':''})(),()=>plKin(o)],
+['fam','亲属卡',(()=>{const n=(W.kin||[]).filter(c=>kinVisible(c)&&(c.holder===o||(c.giver||'pet')===o)&&kinAlive(c)).length;return n?n+' 张':''})(),()=>plKin(o)],
 ['doc','账单','',()=>plBills(o)],
 ['lock','支付密码',hasPayPin()?'已设置':'未设置',()=>plPinFlow('pay')]
 ];
@@ -13011,9 +13011,38 @@ return randInt(Math.min(lo,hi),hi)*100;
 window.__s=3601;const kinNo=giver=>{const g=()=>String(randInt(0,9999)).padStart(4,'0');return giver==='pet'?'8868 '+g()+' 1126':'8868 '+g()+' '+g()};
 window.__s=3602;const kinTail=c=>String(c.no||'').replace(/\D/g,'').slice(-4);
 window.__s=3603;const kinAv=w=>w==='me'?meAv():cAvatar(w);
-window.__s=3604;const kinCount=(g,h)=>(W.kin||[]).filter(c=>(c.giver||'pet')===g&&c.holder===h&&c.month===kinMonth()).length;
+window.__s=3604;const kinCount=(g,h)=>(W.kin||[]).filter(c=>(c.giver||'pet')===g&&c.holder===h&&kinAlive(c)).length;
+/* naFix150:親屬卡到期以開卡時間(ts)為準,不看可被舊快照改掉的 month;
+   month/ts 都沒有的舊卡視為已失效,絕不 fallback 到當月顯示本月底;
+   到期/解除的卡 id 封存 l_kin_dead_v1,雲端舊錢包蓋回來也直接清、不重複退錢。 */
+function kinDeadIds(){
+const out=new Set();
+const eat=v=>{try{const a=JSON.parse(v||'[]');if(Array.isArray(a))a.forEach(x=>out.add(String(x&&x.id!=null?x.id:x)))}catch(e){}};
+try{eat(ls('l_kin_dead_v1'))}catch(e){}
+try{eat(localStorage.getItem('l_kin_dead_v1'))}catch(e){}
+return out;
+}
+function kinMarkDead(id){
+if(id==null)return;
+const ids=kinDeadIds();ids.add(String(id));
+const arr=[...ids].slice(-500),v=JSON.stringify(arr);
+try{lsSet('l_kin_dead_v1',v)}catch(e){}
+try{localStorage.setItem('l_kin_dead_v1',v)}catch(e){}
+}
+function kinCardMonth(c){
+if(!c||typeof c!=='object')return null;
+if(c.ts>0){const d=new Date(c.ts);if(!isNaN(d))return d.getFullYear()+'-'+(d.getMonth()+1)}
+const m=/^(\d{4})-(\d{1,2})$/.exec(String(c.month||''));
+if(m&&+m[2]>=1&&+m[2]<=12)return m[1]+'-'+(+m[2]);
+return null;
+}
+function kinAlive(c){
+return !!c&&kinCardMonth(c)===kinMonth()&&!kinDeadIds().has(String(c.id));
+}
 function kinMonthEnd(c){
-const p=String(c.month||kinMonth()).split('-').map(Number);
+const m=kinCardMonth(c);
+if(!m)return '已失效';
+const p=m.split('-').map(Number);
 const d=new Date(p[0],p[1],0).getDate();
 return p[1]+'月'+d+'日';
 }
@@ -13021,7 +13050,7 @@ function kinLedger(owner,amt,note){
 W.tx.unshift({id:uid(),type:'kin',from:owner,to:'kin',amt,note,ts:Date.now(),st:'received',at:Date.now()});
 }
 function kinCreate(giver,holder,cents,msg){
-const c={id:uid(),giver,holder,limit:cents,used:0,month:kinMonth(),ts:Date.now(),no:kinNo(giver),msg:(msg&&msg.trim())||pick(KIN_MSGS),log:[{ts:Date.now(),t:'gift',amt:cents}]};
+const _now=new Date();const c={id:uid(),giver,holder,limit:cents,used:0,month:kinMonth(),ts:_now.getTime(),exp:new Date(_now.getFullYear(),_now.getMonth()+1,0,23,59,59).getTime(),no:kinNo(giver),msg:(msg&&msg.trim())||pick(KIN_MSGS),log:[{ts:Date.now(),t:'gift',amt:cents}]};
 W.kin.push(c);
 return c;
 }
@@ -13039,20 +13068,78 @@ const row=mel('div','row');row.append(btn('关闭',closeModal));c.append(row);
 
 /* ---- 到期自动解除 / 手动解除 ---- */
 function kinSweep(){
-const cur=kinMonth();let ch=false;
+const cur=kinMonth(),dead=kinDeadIds();let ch=false;
 const keep=[];
 (W.kin||[]).forEach(c=>{
-if(c.month===cur){keep.push(c);return}
-const g=c.giver||'pet',rem=kinRemain(c);
+if(c&&kinCardMonth(c)===cur&&!dead.has(String(c.id))){keep.push(c);return}
+const g=(c&&c.giver)||'pet',rem=c?kinRemain(c):0;
+if(c&&!dead.has(String(c.id))){
+kinMarkDead(c.id);
 if(rem>0){wlAddBal(g,rem);kinLedger(g,rem,'亲属卡到期退回 · 尾号'+kinTail(c))}
 try{addMsg({k:'sys',t:(g==='me'?'你赠送给 '+wlName(c.holder)+' 的':wlName(g)+' 赠送给你的')+'亲属卡（尾号'+kinTail(c)+'）已到期自动解除'},{charId:isValidChar(c.holder)?c.holder:undefined})}catch(e){}
+}
 ch=true;
 });
+/* 儲存層也清:雲端舊快照把過期卡蓋回 l_wallet 時,不等下次 saveWallet 就先拿掉 */
+try{
+const raw=ls('l_wallet');
+if(raw){const w=JSON.parse(raw);
+if(w&&Array.isArray(w.kin)){
+const d2=kinDeadIds();
+const k2=w.kin.filter(c=>c&&kinCardMonth(c)===cur&&!d2.has(String(c.id)));
+if(k2.length!==w.kin.length){w.kin=k2;const v=JSON.stringify(w);lsSet('l_wallet',v);try{localStorage.setItem('l_wallet',v)}catch(e){}}
+}}
+}catch(e){}
 if(ch){
 W.kin=keep;
 if(W.kinReq&&!kinGet(W.kinReq.cid))W.kinReq=null;
 saveWallet();refreshMoneyViews();
 }
+}
+/* naFix150:親屬卡額度可改增減。增加從贈卡人零錢扣,減少退回贈卡人零錢;
+   不能低於本月已用,也不能改已到期/已解除的卡。 */
+function kinBalOf(g){return (typeof wlBal==='function')?wlBal(g):((W.bal&&typeof W.bal[g]==='number')?W.bal[g]:0)}
+function kinAddBalOf(g,d){if(typeof wlAddBal==='function')wlAddBal(g,d);else{W.bal[g]=kinBalOf(g)+d}}
+function kinSetLimit(c,newCents){
+if(!c||!kinAlive(c))return{err:'这张亲属卡已失效'};
+newCents=Math.round(newCents);
+if(!(newCents>=1))return{err:'额度须大于 0'};
+if(newCents<c.used)return{err:'额度不能低于本月已用 ¥'+yuan(c.used)};
+const g=c.giver||'pet',delta=newCents-c.limit;
+if(!delta)return{delta:0};
+if(delta>0&&kinBalOf(g)<delta)return{err:wlName(g)+' 的零钱不足,无法增加额度'};
+kinAddBalOf(g,-delta);
+c.limit=newCents;
+(c.log=c.log||[]).push({ts:Date.now(),t:delta>0?'add':'cut',amt:Math.abs(delta)});
+kinLedger(g,-delta,(delta>0?'增加':'减少')+'亲属卡额度 · '+wlName(c.holder)+'（尾号'+kinTail(c)+'）');
+saveWallet();
+return{delta};
+}
+function kinEditLimit(cid){
+const c=kinGet(cid);
+if(!c||!kinAlive(c))return toast('这张亲属卡已失效');
+const g=c.giver||'pet';
+showModal(box=>{
+box.append(mel('h3','','修改亲属卡额度'));
+box.append(mel('div','subnote','尾号 '+kinTail(c)+' · '+wlName(g)+' → '+wlName(c.holder)+' · 有效期至 '+kinMonthEnd(c)+'（次月自动解除,不会自动延期）'));
+box.append(mel('div','subnote','当前额度 ¥'+yuan(c.limit)+' · 本月已用 ¥'+yuan(c.used)+' · 剩余 ¥'+yuan(kinRemain(c))));
+box.append(mel('div','subnote','填新的每月额度:增加从 '+wlName(g)+' 零钱扣除,减少退回 '+wlName(g)+' 零钱;不能低于本月已用。'));
+const inp=mel('input');inp.type='number';inp.step='0.01';inp.min='0';inp.inputMode='decimal';
+inp.value=(c.limit/100).toFixed(2);inp.placeholder='新的每月额度（元）';
+box.append(inp);
+const r=mel('div','row');
+r.append(btn('取消',closeModal),btn('保存额度',()=>{
+const k=kinGet(cid);
+if(!k)return closeModal();
+const cents=Math.round(Number(inp.value)*100);
+if(!(cents>=1))return toast('请输入有效额度');
+const res=kinSetLimit(k,cents);
+if(res.err)return toast(res.err);
+closeModal();refreshMoneyViews();try{plRefresh()}catch(e){}
+toast(res.delta>0?'额度已增加':res.delta<0?'额度已减少,差额已退回零钱':'额度未变更');
+},'pri'));
+box.append(r);
+});
 }
 function kinDissolve(c){
 const g=c.giver||'pet';
@@ -13064,7 +13151,7 @@ const r=mel('div','row');
 r.append(btn('取消',closeModal),btn('解除',()=>{
 const k=kinGet(c.id);
 if(!k){closeModal();return}
-W.kin=W.kin.filter(x=>x.id!==k.id);
+W.kin=W.kin.filter(x=>x.id!==k.id);kinMarkDead(k.id);
 const rem=kinRemain(k);
 if(rem>0){wlAddBal(g,rem);kinLedger(g,rem,'亲属卡解除退回 · 尾号'+kinTail(k))}
 if(W.kinReq&&W.kinReq.cid===k.id)W.kinReq=null;
@@ -13231,7 +13318,7 @@ return{sub:'已赠送 '+cName(ch)+' 一张亲属卡'};
 /* ---- 我给自己赠送出去的卡追加额度 / 同意 梦角的申请（fromReq） ---- */
 function kinTopUp(cid,fromReq){
 const c=kinGet(cid);
-if(!c||c.month!==kinMonth())return toast('这张亲属卡已失效');
+if(!c||!kinAlive(c))return toast('这张亲属卡已失效');
 if((c.giver||'pet')!=='me')return toast('只能给自己赠送的亲属卡增加额度');
 const hn=wlName(c.holder);
 kinPayFlow({
@@ -13243,7 +13330,7 @@ btn:'确认增加',confirmName:'增加 '+hn+' 的亲属卡额度',sub:'增加亲
 check:v=>W.bal.me<v?'零钱余额不足，请先到钱包充值':'',
 commit:cents=>{
 const k=kinGet(cid);
-if(!k||k.month!==kinMonth())return{err:'亲属卡已失效'};
+if(!k||!kinAlive(k))return{err:'亲属卡已失效'};
 if(W.bal.me<cents)return{err:'零钱余额不足'};
 W.bal.me-=cents;k.limit+=cents;
 (k.log=k.log||[]).push({ts:Date.now(),t:'add',amt:cents});
@@ -13279,7 +13366,7 @@ showModal(box=>kinPeerModal(box,{av:cAvatar(_g),name:cName(_g),text:'对方正�
 setTimeout(()=>{
 KIN_ASKING=false;
 const k=kinGet(c.id);
-if(!k||k.month!==kinMonth()){closeModal();return toast('这张亲属卡已失效')}
+if(!k||!kinAlive(k)){closeModal();return toast('这张亲属卡已失效')}
 const reject=()=>showModal(box=>kinPeerModal(box,{av:cAvatar(_g),name:cName(_g),text:'他驳回了'+userName()+'的申请ᗜ֊ᗜ',btns:[['知道了',closeModal,true]]}));
 const bal=wlBal(_g);
 if(!(bal>=100)||!chance(cfg('kinAgree')))return reject();
@@ -13298,7 +13385,7 @@ refreshMoneyViews();
 function kinReqModal(force){
 const r=W.kinReq;if(!r)return;
 const c=kinGet(r.cid);
-if(!c||c.month!==kinMonth()||(c.giver||'pet')!=='me'){W.kinReq=null;saveWallet();plRefresh();return}
+if(!c||!kinAlive(c)||(c.giver||'pet')!=='me'){W.kinReq=null;saveWallet();plRefresh();return}
 if(!force&&r.shown)return;
 if(!$('modal').classList.contains('hidden'))return;
 r.shown=true;saveWallet();
@@ -13344,7 +13431,7 @@ function kinAiTick(){
 const _ch=randomChar();
 if(_ch&&kinCount(_ch.id,'me')<KIN_MAX&&chance(cfg('kinGift',_ch.id)))kinPetGift(_ch);
 if(!W.kinReq){
-const mine=(W.kin||[]).filter(c=>(c.giver||'pet')==='me'&&isValidChar(c.holder)&&c.month===kinMonth());
+const mine=(W.kin||[]).filter(c=>(c.giver||'pet')==='me'&&isValidChar(c.holder)&&kinAlive(c));
 if(mine.length){
 const c=pick(mine);
 if(chance(cfg('kinReq',c.holder))){
@@ -13426,6 +13513,7 @@ const bt=mel('div','kin-btns');
 bt.append(btn('使用记录',()=>plKinUsage(c),'kin-b1'));
 if(c.holder==='me')bt.append(btn('请 TA 加额度',()=>kinAskMore(c),'kin-b2'));
 else if(g==='me')bt.append(btn('追加额度',()=>kinTopUp(c.id),'kin-b2'));
+bt.append(btn('改额度',()=>kinEditLimit(c.id),'kin-b2'));
 d.append(bt);
 const tg=kinPendTag(c);if(tg)d.append(tg);
 d.append(mel('div','kin-msg','“'+(c.msg||KIN_MSGS[0])+'”'),mel('div','kin-exp','有效期至 '+kinMonthEnd(c)+'（次月自动解除）'));
@@ -13444,19 +13532,20 @@ d.append(top,kinBar(c),mel('div','kin-use2','本月已用 ¥'+yuan(c.used)+' · 
 const bt=mel('div','kin-mbtns');
 bt.append(btn('使用记录',()=>plKinUsage(c),'kin-mb'));
 if(g==='me')bt.append(btn('追加额度',()=>kinTopUp(c.id),'kin-mb on'));
+bt.append(btn('改额度',()=>kinEditLimit(c.id),'kin-mb'));
 d.append(bt);
 const tg=kinPendTag(c);if(tg){tg.classList.add('mini');d.append(tg)}
 kinLong(d,()=>kinDissolve(c));
 return d;
 }
-function plKin(o){migrateWalletV4();plOpen(kinPage(wlNorm(o)),true)}
+function plKin(o){migrateWalletV4();kinSweep();plOpen(kinPage(wlNorm(o)),true)}
 function kinPage(o){
 return root=>{
 root.append(plHead('亲属卡'));
 const body=mel('div','pl-body');
 const cur=kinMonth();
-const held=(W.kin||[]).filter(c=>kinVisible(c)&&c.holder===o&&c.month===cur).sort((a,b)=>b.ts-a.ts);
-const given=(W.kin||[]).filter(c=>kinVisible(c)&&(c.giver||'pet')===o&&c.month===cur).sort((a,b)=>b.ts-a.ts);
+const held=(W.kin||[]).filter(c=>kinVisible(c)&&c.holder===o&&kinAlive(c)).sort((a,b)=>b.ts-a.ts);
+const given=(W.kin||[]).filter(c=>kinVisible(c)&&(c.giver||'pet')===o&&kinAlive(c)).sort((a,b)=>b.ts-a.ts);
 if(o!=='me')body.append(mel('div','pl-owner','当前查看的是 '+wlName(o)+' 的亲属卡。'));
 body.append(mel('div','kin-sec',o==='me'?'TA 送我的':wlName(o)+' 收到的'));
 if(!held.length)body.append(mel('div','kin-empty',o==='me'?'还没有收到亲属卡':wlName(o)+' 还没有收到亲属卡'));
@@ -27337,7 +27426,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-149',SY_SW_VER=308;
+var SY_VERSION='20261226-150',SY_SW_VER=309;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -35308,7 +35397,7 @@ var na_ICONS={
  share:'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5.5 20 3l-2.5 7M20 3c-.6 5.5-3.6 9-9 10.5-2 .5-4 .5-6 0 3.5-.6 6-2.4 7.5-5.5"/></svg>',
  shareO:'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5.5 20 3l-2.5 7M20 3c-.6 5.5-3.6 9-9 10.5-2 .5-4 .5-6 0 3.5-.6 6-2.4 7.5-5.5"/></svg>',
  search:'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M16 16l5.2 5.2"/></svg>',
- burger:'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10a7.5 5.5 0 0 1 15 0z"/><path d="M3.5 13.5h17M4.5 17a7.5 3.6 0 0 0 15 0z"/></svg>',
+ burger:'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
  person:'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1-3.4 4-5 7.5-5s6.5 1.6 7.5 5"/></svg>',
  personO:'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1-3.4 4-5 7.5-5s6.5 1.6 7.5 5"/></svg>',
  people:'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.2" r="3.4"/><path d="M2.8 19.6c.8-3.1 3.2-4.7 6.2-4.7s5.4 1.6 6.2 4.7M15.6 5.4a3.4 3.4 0 0 1 0 5.9M17.8 15.2c1.8.6 3 2 3.5 4.4"/></svg>',
@@ -52570,6 +52659,460 @@ window.__na149={
 }catch(e){try{console.error('na149',e)}catch(_){}}})();
 </script>
 <!--NA149-END-->
+<!--NA150-START-->
+<script id="naFix150">
+(function(){
+/* naFix150:親屬卡到期不自動延期。主程式 kinSweep 以開卡時間為準、
+   到期封存(l_kin_dead_v1)防雲端舊快照復活;這裡定期+回前景再掃,
+   雲端把舊錢包蓋回來也會在幾秒內被清掉,不會顯示到本月底。 */
+function sweep150(){try{if(typeof kinSweep==='function')kinSweep()}catch(e){}}
+try{
+ setInterval(sweep150,4000);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)sweep150()});
+ window.addEventListener('focus',sweep150);
+ window.addEventListener('pageshow',sweep150);
+ setTimeout(sweep150,800);setTimeout(sweep150,2500);
+}catch(e){}
+window.__na150={sweep:sweep150};
+})();
+</script>
+<!--NA150-END-->
+<!--NA150B-START-->
+<style id="naFix150bCss">
+.na150b-sheet{position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.na150b-box{background:#fff;width:min(430px,100%);border-radius:18px 18px 0 0;padding:18px 18px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;color:#222;font-family:inherit}
+.na150b-box h3{margin:0 0 8px;font-size:17px;text-align:center}
+.na150b-box p{margin:0 0 14px;font-size:13.5px;line-height:1.6;color:#666;text-align:center}
+.na150b-row{display:flex;width:100%;align-items:center;gap:10px;background:#fff;border:0;border-bottom:1px solid #f2f2f2;padding:15px 2px;font-size:15.5px;color:#222;text-align:left;cursor:pointer}
+.na150b-row:last-child{border-bottom:0}
+.na150b-row.red{color:#ff2442;justify-content:center}
+.na150b-row .sp{flex:1}
+.na150b-cancel{display:block;width:100%;margin-top:10px;background:#f5f5f5;border:0;border-radius:12px;padding:13px;font-size:15px;color:#222;cursor:pointer}
+.na150b-danger{display:block;width:100%;background:#ff2442;border:0;border-radius:12px;padding:13px;font-size:15px;color:#fff;cursor:pointer}
+.na150b-page{position:absolute;inset:0;z-index:60;background:#f7f7f7;color:#222;display:flex;flex-direction:column}
+.na150b-head{background:#fff;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-bottom:1px solid #f0f0f0}
+.na150b-head b{font-size:17px;flex:1;text-align:center}
+.na150b-back{background:none;border:0;font-size:28px;line-height:1;color:#222;cursor:pointer;padding:0 4px}
+.na150b-body{flex:1;overflow:auto;padding:12px}
+.na150b-card{background:#fff;border-radius:14px;padding:6px 14px;margin-bottom:12px}
+.na150b-prof{display:flex;align-items:center;gap:12px;padding:14px 2px;cursor:pointer}
+.na150b-prof img,.na150b-prof .avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.na150b-prof b{font-size:16px;display:block}
+.na150b-prof small{color:#999;font-size:12.5px}
+.na150b-sw{width:46px;height:27px;border-radius:999px;background:#e5e5e5;border:0;position:relative;cursor:pointer;flex:none;padding:0}
+.na150b-sw i{position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.na150b-sw.on{background:#ff2442}
+.na150b-sw.on i{left:22px}
+.na150b-search{display:flex;gap:8px;margin-bottom:10px}
+.na150b-search input{flex:1;border:0;background:#fff;border-radius:10px;padding:11px 12px;font-size:15px;outline:none;min-width:0}
+.na150b-hit{background:#fff;border-radius:10px;padding:11px 12px;margin-bottom:8px;font-size:14px;line-height:1.5}
+.na150b-hit small{color:#999;display:block;margin-top:3px}
+.na150b-dots{font-size:19px!important;letter-spacing:1px}
+</style>
+<script id="naFix150b">
+(function(){try{
+/* naFix150b:
+   1) 我拉黑他(私屿):每APP照原版確認文案,被拉黑的APP他的消息不再進來;
+      他換到沒被拉黑的平台,用你的字卡求你解開(空字卡池不編假話)。
+      自用站明定不要拉黑,不裝這部分。
+   2) 小红书私信三點=聊天设置页(照真版):主页卡/查找聊天记录/消息免打扰/
+      置顶聊天/拉黑/删除聊天记录,开关真存真生效;头像进他的主页。
+   3) 小红书/抖音他主页三點菜单(照真版):分享主页/拉黑/举报。 */
+var IS_SIYU=(typeof syBlockCfg==='function');
+var APPS=[
+ {k:'wechat',n:'微信',verb:'加入黑名单',undo:'移出黑名单',
+  warn:'加入黑名单后，你将不再收到对方的消息，并且你们互相看不到对方朋友圈的更新。'},
+ {k:'imessage',n:'iMessage',verb:'阻止此联系人',undo:'取消阻止',
+  warn:'阻止后，你将不会收到此联系人的来电、信息或 FaceTime 通话。'},
+ {k:'instagram',n:'Instagram',verb:'屏蔽',undo:'取消屏蔽',
+  warn:'对方不会知道你屏蔽了他们。屏蔽后，对方将无法在 Instagram 上找到你的主页、帖子或快拍。'},
+ {k:'threads',n:'Threads',verb:'屏蔽',undo:'取消屏蔽',
+  warn:'对方不会知道你屏蔽了他们。屏蔽后，对方将无法在 Threads 上找到你的主页或帖子。'},
+ {k:'weibo',n:'微博',verb:'加入黑名单',undo:'移出黑名单',
+  warn:'加入黑名单后，对方将无法关注你、给你发私信，也看不到你的微博。'},
+ {k:'douyin',n:'抖音',verb:'拉黑',undo:'解除拉黑',
+  warn:'拉黑后，对方将无法关注你、给你发私信，也看不到你的作品。'},
+ {k:'xiaohongshu',n:'小红书',verb:'拉黑',undo:'解除拉黑',
+  warn:'拉黑后，对方将无法关注你、给你发私信，也看不到你的笔记。'},
+ {k:'moru',n:'moru',verb:'拉黑',undo:'解除拉黑',
+  warn:'拉黑后，他在 moru 发给你的消息将不再送达。'},
+ {k:'chuanxun',n:'传讯',verb:'拉黑',undo:'解除拉黑',
+  warn:'拉黑后，他在传讯发给你的消息将不再送达。'}
+];
+function appOf(k){for(var i=0;i<APPS.length;i++)if(APPS[i].k===k)return APPS[i];return{k:k,n:k,verb:'拉黑',undo:'解除拉黑',warn:''}}
+function rawGet(k){try{if(window.LSX&&LSX.getItem){var v=LSX.getItem(k);if(v!=null)return v}}catch(e){}
+ try{return localStorage.getItem(k)}catch(e){return null}}
+function rawSet(k,v){try{if(window.LSX&&LSX.setItem)LSX.setItem(k,v)}catch(e){}
+ try{localStorage.setItem(k,v)}catch(e){}}
+function toast150(t){try{if(typeof toast==='function')toast(t)}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* ---------- 拉黑狀態 ---------- */
+function state(){try{var o=JSON.parse(rawGet('l_ublock_v1')||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
+function saveState(o){rawSet('l_ublock_v1',JSON.stringify(o))}
+function isBlocked(app,cid){if(!cid)return false;var o=state();return !!(o[cid]&&o[cid][app])}
+function charName(cid){try{var c=charById(cid);if(c)return cName(c)}catch(e){}
+ try{if(typeof na_char==='function'&&na_char().id===cid)return na_char().name}catch(e){}return '他'}
+function sheet(html){
+ closeSheet();
+ var d=document.createElement('div');d.className='na150b-sheet';d.id='na150bSheet';
+ d.innerHTML='<div class="na150b-box">'+html+'</div>';
+ d.addEventListener('click',function(e){if(e.target===d)closeSheet()});
+ document.body.appendChild(d);return d;
+}
+function closeSheet(){var d=document.getElementById('na150bSheet');if(d)d.remove()}
+function doBlock(app,cid){
+ var o=state();o[cid]=o[cid]||{};
+ o[cid][app]={ts:Date.now(),beg:0,lastBeg:0};
+ saveState(o);paintBlockCard();paintWxBlacklist();
+ toast150('已将'+charName(cid)+'在'+appOf(app).n+appOf(app).verb.replace('此联系人',''));
+}
+function doUnblock(app,cid){
+ var o=state();if(o[cid]){delete o[cid][app];if(!Object.keys(o[cid]).length)delete o[cid]}
+ saveState(o);paintBlockCard();paintWxBlacklist();
+ toast150('已解除'+charName(cid)+'在'+appOf(app).n+'的拉黑');
+}
+function confirmBlock(app,cid){
+ if(!IS_SIYU)return;
+ var a=appOf(app),name=charName(cid);
+ if(isBlocked(app,cid)){doUnblock(app,cid);return}
+ var d=sheet('<h3>'+esc(a.verb)+'「'+esc(name)+'」？</h3><p>'+esc(a.warn)+'</p>'
+  +'<button class="na150b-danger" id="na150bYes">'+esc(a.verb)+'</button>'
+  +'<button class="na150b-cancel" id="na150bNo">取消</button>');
+ d.querySelector('#na150bYes').onclick=function(){closeSheet();doBlock(app,cid)};
+ d.querySelector('#na150bNo').onclick=closeSheet;
+}
+/* ---------- 他的消息不再進來 ---------- */
+function dropHis(app,cid){return IS_SIYU&&isBlocked(app,cid)}
+function wrapAdd(name,app,getCid,isHis){
+ try{
+  var orig=eval(name);if(typeof orig!=='function'||orig.__na150b)return;
+  var wrapped=function(){
+   try{if(isHis.apply(null,arguments)&&dropHis(app,getCid.apply(null,arguments)))return null}catch(e){}
+   return orig.apply(this,arguments);
+  };
+  wrapped.__na150b=1;eval(name+'=wrapped');
+ }catch(e){}
+}
+function installWraps(){
+ if(!IS_SIYU)return;
+ wrapAdd('addMsg','wechat',function(x,o){return (o&&o.charId)||(typeof WX_CHAR!=='undefined'?WX_CHAR:null)},
+  function(x){return x&&!x.m&&x.k!=='sys'});
+ wrapAdd('addMoruMsg','moru',function(m,t,e){return (e&&e.charId)||(typeof MORU_CHAR!=='undefined'?MORU_CHAR:null)},
+  function(m,t,e){return m===0&&(!e||e.k!=='sys')});
+ wrapAdd('addImMsg','imessage',function(m,t,e){return (e&&e.charId)||(typeof IM_CHAR!=='undefined'?IM_CHAR:null)},
+  function(m,t,e){return m===0&&(!e||e.k!=='sys')});
+ wrapAdd('addCxMsg','chuanxun',function(m,t,e){return (e&&e.charId)||(typeof CX_CHAR!=='undefined'?CX_CHAR:null)},
+  function(m,t,e){return m===0&&(!e||e.k!=='sys')});
+ wrapAdd('igPushPet','instagram',function(m,key){
+   var k=key||(typeof igCharKey==='function'?igCharKey():'');
+   return String(k||'').replace(/^c:/,'')||null},
+  function(){return true});
+ wrapAdd('thPushPet','threads',function(cid){return cid},function(){return true});
+ /* 抖音/小红书私信:被拉黑就不回 */
+ if(typeof window.na_dmReplyLater==='function'&&!window.na_dmReplyLater.__na150b){
+  var origReply=window.na_dmReplyLater;
+  var wr=function(app){
+   var cid=null;try{cid=na_char().id}catch(e){}
+   if(dropHis(app==='dy'?'douyin':'xiaohongshu',cid))return;
+   return origReply.apply(this,arguments);
+  };
+  wr.__na150b=1;window.na_dmReplyLater=wr;
+ }
+}
+/* 微博私信是直接塞陣列,定期清掉拉黑後他的新私信 */
+function purgeWeibo(){
+ if(!IS_SIYU)return;
+ try{
+  if(typeof WB_DMS==='undefined')return;
+  var o=state(),changed=false;
+  Object.keys(o).forEach(function(cid){
+   var b=o[cid]&&o[cid].weibo;if(!b)return;
+   var arr=WB_DMS['c:'+cid];if(!Array.isArray(arr))return;
+   var keep=arr.filter(function(m){return !(m&&m.from==='pet'&&m.ts>=b.ts)});
+   if(keep.length!==arr.length){WB_DMS['c:'+cid]=keep;changed=true}
+  });
+  if(changed){if(typeof saveWbDms==='function')saveWbDms();
+   if(typeof activeScreen!=='undefined'&&activeScreen==='weiboScreen'&&typeof renderWeibo==='function')renderWeibo()}
+ }catch(e){}
+}
+/* ---------- 他換平台求解開(只用你的字卡) ---------- */
+function begLines(cid){
+ try{var o=JSON.parse(rawGet('l_ublock_beg_v1')||'{}');
+  var a=o&&o[cid];return Array.isArray(a)?a.filter(function(x){return x&&String(x).trim()}):[]}catch(e){return[]}
+}
+function saveBegLines(cid,lines){
+ var o={};try{o=JSON.parse(rawGet('l_ublock_beg_v1')||'{}')||{}}catch(e){}
+ o[cid]=lines;rawSet('l_ublock_beg_v1',JSON.stringify(o));
+}
+function begNow(cid,blockedApp){
+ var order=['wechat','moru','imessage','instagram','chuanxun','threads','weibo','douyin','xiaohongshu'];
+ var card='';
+ var custom=begLines(cid);
+ if(custom.length)card=custom[Math.floor(Math.random()*custom.length)];
+ if(!card){try{if(typeof randomCard==='function')card=randomCard(cid)||''}catch(e){}}
+ if(!card)return false; /* 空字卡池不編假話 */
+ for(var i=0;i<order.length;i++){
+  var app=order[i];
+  if(app===blockedApp||isBlocked(app,cid))continue;
+  try{
+   if(app==='douyin'||app==='xiaohongshu'){
+    if(typeof na_char!=='function'||na_char().id!==cid)continue;
+    var soc=na_soc(),list=app==='douyin'?soc.dyDM:soc.xhsDM;
+    list.push({me:0,t:card});if(typeof na_save==='function')na_save();
+    try{na_renderDyLists();na_renderXhsLists()}catch(e){}
+    try{if(typeof inNotice==='function')inNotice({app:appOf(app).n,name:charName(cid),text:card})}catch(e){}
+   }else if(typeof syHisLine==='function'){
+    syHisLine(cid,app,card);
+   }else continue;
+   return true;
+  }catch(e){}
+ }
+ return false;
+}
+function begTick(){
+ if(!IS_SIYU)return;
+ var o=state(),now=Date.now(),changed=false;
+ Object.keys(o).forEach(function(cid){
+  Object.keys(o[cid]||{}).forEach(function(app){
+   var b=o[cid][app];if(!b||(b.beg||0)>=5)return;
+   var due=(b.beg||0)===0?(now-b.ts>=45000):(now-(b.lastBeg||0)>=30*60000);
+   if(!due)return;
+   b.lastBeg=now;changed=true;
+   if(begNow(cid,app))b.beg=(b.beg||0)+1;
+  });
+ });
+ if(changed)saveState(o);
+}
+/* ---------- 設置頁:我拉黑他 ---------- */
+var blockCardCid=null;
+function paintBlockCard(){
+ var view=document.getElementById('syBlockView');if(!view||!IS_SIYU)return;
+ var old=document.getElementById('na150BlockCard');if(old)old.remove();
+ var chars=[];try{chars=loadCharacters()}catch(e){}
+ if(!chars.length)return;
+ if(!blockCardCid||!chars.some(function(c){return c.id===blockCardCid}))blockCardCid=chars[0].id;
+ var card=document.createElement('div');card.className='settings-card';card.id='na150BlockCard';
+ var h='<h3>我拉黑他</h3><p class="subnote">按APP分开拉黑,照每个APP原来的样子:被拉黑的APP他的消息不再进来。他会换到没被拉黑的平台,用你的字卡求你解开。</p>';
+ if(chars.length>1){
+  h+='<select class="sy-sel" id="na150BlockChar">'
+   +chars.map(function(c){return '<option value="'+esc(c.id)+'"'+(c.id===blockCardCid?' selected':'')+'>'+esc(c.name)+'</option>'}).join('')
+   +'</select>';
+ }
+ h+='<div class="sy-lab" style="margin-top:10px">他求解开时说的话（自己加，一行一句；留空就从你的字卡库抽）</div>'
+  +'<textarea class="sy-ta" id="na150BegLines" placeholder="一行一句，写他求你解开时会说的话">'
+  +esc(begLines(blockCardCid).join('\n'))+'</textarea>';
+ h+=APPS.map(function(a){
+  var on=isBlocked(a.k,blockCardCid);
+  return '<button class="na150b-row" data-app="'+a.k+'"><span>'+a.n+'</span><span class="sp"></span>'
+   +'<span style="color:'+(on?'#ff2442':'#999')+';font-size:13.5px">'+(on?'已'+a.verb.replace('此联系人','')+' · 点此'+a.undo:a.verb)+'</span></button>';
+ }).join('');
+ card.innerHTML=h;view.appendChild(card);
+ var sel=card.querySelector('#na150BlockChar');
+ if(sel)sel.onchange=function(){blockCardCid=sel.value;paintBlockCard()};
+ var ta=card.querySelector('#na150BegLines');
+ if(ta)ta.onchange=function(){
+  var lines=ta.value.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean);
+  saveBegLines(blockCardCid,lines);toast150('已保存求解开的话');
+ };
+ card.querySelectorAll('[data-app]').forEach(function(b){
+  b.onclick=function(){confirmBlock(b.dataset.app,blockCardCid)};
+ });
+}
+/* 微信通訊錄黑名單:真人數、真列表、可移出 */
+function paintWxBlacklist(){
+ if(!IS_SIYU)return;
+ document.querySelectorAll('.wx-find-row').forEach(function(row){
+  if(row.textContent.indexOf('通讯录黑名单')<0)return;
+  var o=state(),ids=Object.keys(o).filter(function(cid){return o[cid]&&o[cid].wechat});
+  var sub=row.querySelector('.wx-find-sub');
+  if(sub)sub.textContent=ids.length+' 人 ›';
+  if(row.dataset.na150b)return;row.dataset.na150b='1';
+  row.onclick=function(){
+   if(!ids.length){toast150('通讯录黑名单共 0 人');return}
+   var d=sheet('<h3>通讯录黑名单</h3>'
+    +ids.map(function(cid){return '<button class="na150b-row" data-cid="'+esc(cid)+'"><span>'+esc(charName(cid))
+      +'</span><span class="sp"></span><span style="color:#576b95;font-size:13.5px">移出黑名单</span></button>'}).join('')
+    +'<button class="na150b-cancel" id="na150bNo">关闭</button>');
+   d.querySelectorAll('[data-cid]').forEach(function(b){
+    b.onclick=function(){closeSheet();doUnblock('wechat',b.dataset.cid)};
+   });
+   d.querySelector('#na150bNo').onclick=closeSheet;
+  };
+ });
+}
+/* ---------- 小红书私信聊天设置页 ---------- */
+function dmSet(cid){
+ try{var o=JSON.parse(rawGet('l_xhs_dm_set_v1')||'{}');return (o&&o[cid])||{}}catch(e){return{}}
+}
+function saveDmSet(cid,v){
+ var o={};try{o=JSON.parse(rawGet('l_xhs_dm_set_v1')||'{}')||{}}catch(e){}
+ o[cid]=v;rawSet('l_xhs_dm_set_v1',JSON.stringify(o));
+}
+function hisInfo(){
+ var c=null;try{c=na_char()}catch(e){}
+ var name=(c&&c.name)||'他',id=(c&&c.xhsId)||'未设置',ava='';
+ try{var hp=(typeof na_hisProf==='function')?na_hisProf('xhs'):null;if(hp&&hp.ava)ava=hp.ava}catch(e){}
+ if(!ava&&c)ava=c.avatar||'';
+ return{cid:c&&c.id,name:name,id:id,ava:ava};
+}
+function openXhsDmSettings(){
+ var dm=document.getElementById('naDM');if(!dm)return;
+ var old=dm.querySelector('.na150b-page');if(old)old.remove();
+ var info=hisInfo(),set=dmSet(info.cid);
+ var page=document.createElement('div');page.className='na150b-page';page.id='na150XhsDmSet';
+ var blocked=IS_SIYU&&isBlocked('xiaohongshu',info.cid);
+ page.innerHTML='<div class="na150b-head"><button class="na150b-back" id="na150bBack">‹</button><b>聊天设置</b><span style="width:32px"></span></div>'
+  +'<div class="na150b-body">'
+  +'<div class="na150b-card"><div class="na150b-prof" id="na150bProf">'
+  +(info.ava?'<img src="'+esc(info.ava)+'" alt="">':'<span class="avatar"></span>')
+  +'<span><b>'+esc(info.name)+'</b><small>小红书号：'+esc(info.id)+'</small></span>'
+  +'<span class="sp" style="flex:1"></span><span style="color:#bbb;font-size:20px">›</span></div></div>'
+  +'<div class="na150b-card">'
+  +'<button class="na150b-row" id="na150bSearch"><span>查找聊天记录</span><span class="sp"></span><span style="color:#bbb">›</span></button>'
+  +'<div class="na150b-row"><span>消息免打扰</span><span class="sp"></span>'
+  +'<button class="na150b-sw'+(set.mute?' on':'')+'" id="na150bMute" aria-label="消息免打扰"><i></i></button></div>'
+  +'<div class="na150b-row"><span>置顶聊天</span><span class="sp"></span>'
+  +'<button class="na150b-sw'+(set.pin?' on':'')+'" id="na150bPin" aria-label="置顶聊天"><i></i></button></div>'
+  +'</div>'
+  +(IS_SIYU?'<div class="na150b-card"><button class="na150b-row" id="na150bBlock"><span>'+(blocked?'解除拉黑':'拉黑')+'</span></button></div>':'')
+  +'<div class="na150b-card"><button class="na150b-row red" id="na150bClear"><span>删除聊天记录</span></button></div>'
+  +'</div>';
+ dm.appendChild(page);
+ page.querySelector('#na150bBack').onclick=function(){page.remove()};
+ page.querySelector('#na150bProf').onclick=function(){
+  page.remove();
+  if(typeof na_xhsDream==='function')na_xhsDream(info.cid);
+ };
+ function bindSw(id,key){
+  var b=page.querySelector(id);if(!b)return;
+  b.onclick=function(){
+   var s=dmSet(info.cid);s[key]=!s[key];saveDmSet(info.cid,s);
+   b.classList.toggle('on',!!s[key]);paintXhsListBadges();
+   toast150(key==='mute'?(s[key]?'已开启消息免打扰':'已关闭消息免打扰'):(s[key]?'已置顶聊天':'已取消置顶'));
+  };
+ }
+ bindSw('#na150bMute','mute');bindSw('#na150bPin','pin');
+ var blk=page.querySelector('#na150bBlock');
+ if(blk)blk.onclick=function(){page.remove();confirmBlock('xiaohongshu',info.cid)};
+ page.querySelector('#na150bClear').onclick=function(){
+  var d=sheet('<h3>删除聊天记录？</h3><p>删除后无法恢复。</p>'
+   +'<button class="na150b-danger" id="na150bYes">删除</button>'
+   +'<button class="na150b-cancel" id="na150bNo">取消</button>');
+  d.querySelector('#na150bYes').onclick=function(){
+   closeSheet();
+   try{var soc=na_soc();soc.xhsDM.length=0;if(typeof na_save==='function')na_save()}catch(e){}
+   page.remove();window.na_openDM('xhs',true);toast150('聊天记录已删除');
+  };
+  d.querySelector('#na150bNo').onclick=closeSheet;
+ };
+ page.querySelector('#na150bSearch').onclick=function(){openXhsSearch(page,info)};
+}
+function openXhsSearch(page,info){
+ var body=page.querySelector('.na150b-body');if(!body)return;
+ var list=[];try{list=na_soc().xhsDM||[]}catch(e){}
+ body.innerHTML='<div class="na150b-search"><input id="na150bQ" placeholder="搜索聊天记录">'
+  +'<button class="na150b-cancel" style="width:auto;margin:0;padding:11px 14px" id="na150bQBack">返回</button></div>'
+  +'<div id="na150bHits"></div>';
+ var q=body.querySelector('#na150bQ'),hits=body.querySelector('#na150bHits');
+ function render(){
+  var kw=q.value.trim();
+  var rows=list.filter(function(m){return m&&m.t&&(!kw||m.t.indexOf(kw)>=0)});
+  hits.innerHTML=rows.length?rows.map(function(m){
+   return '<div class="na150b-hit">'+esc(m.t)+'<small>'+(m.me?'我':esc(info.name))+'</small></div>';
+  }).join(''):'<p style="color:#999;text-align:center;font-size:13.5px">没有找到相关聊天记录</p>';
+ }
+ q.oninput=render;render();q.focus();
+ body.querySelector('#na150bQBack').onclick=function(){page.remove();openXhsDmSettings()};
+}
+function paintXhsListBadges(){
+ try{
+  var info=hisInfo(),set=dmSet(info.cid);
+  document.querySelectorAll('.xhs-chat').forEach(function(row){
+   var old=row.querySelector('.na150b-badge');if(old)old.remove();
+   if(!set.pin&&!set.mute)return;
+   var b=document.createElement('span');b.className='na150b-badge';
+   b.style.cssText='color:#bbb;font-size:12px;margin-left:6px';
+   b.textContent=(set.pin?'置顶 ':'')+(set.mute?'免打扰':'');
+   row.appendChild(b);
+  });
+ }catch(e){}
+}
+function bindXhsMore(){
+ var dm=document.getElementById('naDM');
+ if(!dm||dm.dataset.app!=='xhs')return;
+ var more=dm.querySelector('#naDMMore');
+ if(!more||more.dataset.na150b)return;
+ more.dataset.na150b='1';
+ more.onclick=function(e){if(e)e.stopPropagation();openXhsDmSettings()};
+}
+/* ---------- 他主页三點(小红书/抖音) ---------- */
+function reportSheet(app,cid){
+ var reasons=['色情低俗','辱骂骚扰','诈骗广告','侵权冒充','其他'];
+ var d=sheet('<h3>举报</h3>'
+  +reasons.map(function(r){return '<button class="na150b-row" data-r="'+r+'"><span>'+r+'</span></button>'}).join('')
+  +'<button class="na150b-cancel" id="na150bNo">取消</button>');
+ d.querySelectorAll('[data-r]').forEach(function(b){
+  b.onclick=function(){
+   var o=[];try{o=JSON.parse(rawGet('l_reports_v1')||'[]')||[]}catch(e){}
+   o.push({app:app,cid:cid,reason:b.dataset.r,ts:Date.now()});
+   rawSet('l_reports_v1',JSON.stringify(o.slice(-100)));
+   closeSheet();toast150('举报已提交，我们会尽快处理');
+  };
+ });
+ d.querySelector('#na150bNo').onclick=closeSheet;
+}
+function openProfMenu(app){
+ var c=null;try{c=na_char()}catch(e){}
+ var cid=c&&c.id,name=(c&&c.name)||'他';
+ var blocked=IS_SIYU&&isBlocked(app,cid);
+ var d=sheet(
+  '<button class="na150b-row" id="na150bShare"><span>分享主页</span></button>'
+  +(IS_SIYU?'<button class="na150b-row" id="na150bBlock"><span>'+(blocked?'解除拉黑':'拉黑')+'</span></button>':'')
+  +'<button class="na150b-row" id="na150bReport"><span>举报</span></button>'
+  +'<button class="na150b-cancel" id="na150bNo">取消</button>');
+ d.querySelector('#na150bShare').onclick=function(){
+  closeSheet();
+  var text=name+' 的'+appOf(app).n+'主页';
+  try{
+   if(navigator.share){navigator.share({title:text,text:text});return}
+  }catch(e){}
+  try{navigator.clipboard.writeText(text);toast150('已复制主页信息')}catch(e){toast150(text)}
+ };
+ var blk=d.querySelector('#na150bBlock');
+ if(blk)blk.onclick=function(){closeSheet();confirmBlock(app,cid)};
+ d.querySelector('#na150bReport').onclick=function(){reportSheet(app,cid)};
+ d.querySelector('#na150bNo').onclick=closeSheet;
+}
+function bindProfDots(){
+ [['xhsDreamPanel','xiaohongshu','.xhs-prof-top','ric'],
+  ['dyDreamPanel','douyin','.dy-prof-top','dy-round']].forEach(function(cfg){
+  var p=document.getElementById(cfg[0]);if(!p)return;
+  var top=p.querySelector(cfg[2]);if(!top||top.querySelector('.na150b-dots'))return;
+  var b=document.createElement('button');
+  b.className=cfg[3]+' na150b-dots';b.textContent='···';
+  b.setAttribute('aria-label','更多');
+  b.onclick=function(e){e.stopPropagation();openProfMenu(cfg[1])};
+  top.appendChild(b);
+ });
+}
+/* ---------- 啟動 ---------- */
+function tick150b(){
+ installWraps();bindXhsMore();bindProfDots();paintWxBlacklist();paintXhsListBadges();
+ /* 他抖音主页顶栏照真版只有搜索+三点,拿掉假的汉堡按钮;我方三槓是汉堡选单图示 */
+ try{var dp=document.getElementById('dyDreamPanel');
+  if(dp){var mb=dp.querySelector('.dy-prof-top button[aria-label="菜单"]');if(mb)mb.remove()}}catch(e){}
+ var view=document.getElementById('syBlockView');
+ if(view&&IS_SIYU&&!document.getElementById('na150BlockCard'))paintBlockCard();
+}
+setInterval(tick150b,900);tick150b();
+setInterval(function(){begTick();purgeWeibo()},20000);
+setTimeout(begTick,3000);
+window.__na150b={isBlocked:isBlocked,block:doBlock,unblock:doUnblock,
+ confirmBlock:confirmBlock,begNow:begNow,begTick:begTick,state:state,
+ openXhsDmSettings:openXhsDmSettings,openProfMenu:openProfMenu,dmSet:dmSet};
+}catch(e){try{console.error('na150b',e)}catch(_){}}})();
+</script>
+<!--NA150B-END-->
 
 
 
@@ -52579,6 +53122,8 @@ window.__na149={
 
 
 
-<!--SY_MAIN_END_20261226-149-->
+
+
+<!--SY_MAIN_END_20261226-150-->
 </body>
 </html>
