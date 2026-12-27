@@ -6,11 +6,12 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v321';
-const SHELL_VER='20261226-162';const SHELL_NUM=20261226162;
+const VERSION='v322';
+const SHELL_VER='20261226-163';const SHELL_NUM=20261226163;
 const RESCUE_MIN=20261226110; /* 救援至少要進已修遞迴的 -110，Pages 未同步到 -111 時不卡死等 */
 const BAD_SHELLS=[20261226108,20261226109];
-const STUCK_MAX=20261226161; /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
+const STUCK_MAX=20261226162; /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
+const IN_APK163=/SiyuApp\//.test((self.navigator&&self.navigator.userAgent)||''); /*163 APK內SW讓路原生*/
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -32,7 +33,7 @@ async function actualShellVer(res){try{
 function verNum(v){const m=/^(\d{8})-(\d+)$/.exec(String(v||''));return m?parseInt(m[1],10)*1000+parseInt(m[2],10):0}
 function race(p,ms,fallback){return Promise.race([Promise.resolve(p).catch(()=>fallback),new Promise(r=>setTimeout(()=>r(fallback),ms))])}
 async function validShell(res){if(!res)return false;return race(res.clone().text().then(t=>shellComplete(t)),9000,false)}
-const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:34vh 24px 0;color:#4a4066;background:#f6f7f9"><div>正在载入私屿…<br><span style="font-size:13px;color:#8a81a3">资料都在，不要清除网站数据。</span></div><br><button onclick="location.reload()" style="font-size:15px;padding:10px 26px;border-radius:20px;border:0;background:#4a4066;color:#fff">重新载入</button><script>setTimeout(function(){try{var n=+(sessionStorage.getItem("sy162r")||0);if(n<3){sessionStorage.setItem("sy162r",n+1);location.reload()}}catch(e){}},8000)<\/script></body>';
+const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:34vh 24px 0;color:#4a4066;background:#f6f7f9"><div>正在载入私屿…<br><span style="font-size:13px;color:#8a81a3">资料都在，不要清除网站数据。</span></div><br><button onclick="location.reload()" style="font-size:15px;padding:10px 26px;border-radius:20px;border:0;background:#4a4066;color:#fff">重新载入</button><script>setTimeout(function(){try{var n=+(sessionStorage.getItem("sy163r")||0);if(n<3){sessionStorage.setItem("sy163r",n+1);location.reload()}}catch(e){}},8000)<\/script></body>';
 function offlineRes(){return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;charset=utf-8'}})}
 
 /* 一条线路拉外壳（20261225-33）：只走 jsDelivr，不再多线路竞速/换线路。
@@ -199,7 +200,7 @@ if(sameOrigin&&NO_CACHE.test(url.pathname))return;
 if(sameOrigin&&url.searchParams.has('__syrescue')){event.respondWith((async()=>{const res=await fetchShellOne(RESCUE_MIN,0);if(res){event.waitUntil(cacheShell(res.clone()));return res}return new Response('',{status:503,statusText:'Rescue pending'})})());return}
 if(sameOrigin&&(url.pathname.endsWith('/sw.js')||url.pathname.endsWith('/app/version.json')||url.searchParams.has('__vcheck')))return;
 if(sameOrigin&&url.pathname.endsWith('/index.html'))return; /* -111：資產路徑絕不覆寫外殼快取，避免 CDN 滯後舊殼蓋掉新殼、meta 卻說新版 */
-if(req.mode==='navigate'){event.respondWith(handleNavigate(event).catch(()=>offlineRes()));return}
+if(req.mode==='navigate'){if(IN_APK163)return; /*163 原生intercept供殼*/ event.respondWith(handleNavigate(event).catch(()=>offlineRes()));return}
 event.respondWith(handleAsset(event,req,sameOrigin).catch(()=>new Response('',{status:504,statusText:'Offline'})));
 });
 
@@ -230,11 +231,13 @@ if(res){event.waitUntil(cacheShell(res.clone()));return res}
 return offlineRes();
 }
 
-let lastShellCheck=0;
+let lastShellCheck=0;let rescueNav163At=0;
+async function rescueNav163(cs){const now=Date.now();if(now-rescueNav163At<120000)return;rescueNav163At=now;for(const c of cs){try{await c.navigate(c.url)}catch(_){}}} /*163 救援導航限一次,絕不循環重載*/
 async function autoUpd153(){try{const c=await race(caches.open('sy-update-pref153'),1500,null);if(!c)return true;const r=await race(c.match('./__auto_update'),1500,null);if(!r)return true;return (await race(r.text(),1500,'1'))!=='0'}catch(_){return true}}
 async function updateShell(){
+if(IN_APK163)return; /*163 APK內不背景下殼搶解析*/
 try{
-if(Date.now()-lastShellCheck<15*1000)return;
+if(Date.now()-lastShellCheck<60*1000)return; /*163 背景查殼降頻,不跟開機解析搶*/
 lastShellCheck=Date.now();
 const cache=await race(caches.open(CACHE),3000,null);
 const cachedNow=await anyCachedShell();const ownVer=cachedNow?cachedNow.ver:0; /* 實測殼版本，不信任任一快取 meta 的最大值 */
@@ -251,20 +254,18 @@ const target=Math.max(latest||0,SHELL_NUM);
 if(ownVer&&ownVer>=target)return; /* ownVer=0（无 meta/外壳坏）必须直拉修复，不许跳过；version.json 滯後也不擋新殼 */
 let res=await fetchShellOne(target,0);
 if(!res&&(!ownVer||BAD_SHELLS.includes(ownVer)))res=await fetchShellOne(RESCUE_MIN,0); /* Pages 未同步到最新時先用已修版替掉崩殼 */
-if(!res){lastShellCheck=0;return} /* 下載失敗不占 15 秒節流，下次導航/檢查立刻重試 */
+if(!res){return} /*163 下載失敗保留節流,不立刻重下搶解析*/
 const newVer=parseInt(res.headers.get('x-sy-ver')||'0',10)||0;
 if(ownVer&&newVer<ownVer)return;
 const saved=await cacheShell(res.clone());
-if(!saved){lastShellCheck=0;
- if(ownVer&&ownVer<=STUCK_MAX&&newVer>ownVer){const cs0=await self.clients.matchAll({type:'window'});for(const c of cs0){try{await c.navigate(c.url)}catch(_){}}}
- return}
+if(!saved){return} /*163 寫殼失敗不導航重載(循環卡10%根因),留在當前頁,節流後再試*/
 if(ownVer&&newVer<=ownVer)return; /* 同版不通知，避免页面无意义重载闪白 */
 const cs=await self.clients.matchAll({type:'window'});
 cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION,shellChanged:true,hash:String(newVer)}));
 /* -83 已白屏舊殼自動恢復：快取無完整性 meta（ownVer=0）代表舊殼壞/缺，
    新殼驗證寫入後把窗口原地導到新殼一次；meta 已寫，下次不再導，不循環。
    正常使用中（ownVer>0）只通知頁面彈藥丸，不打斷。不清用戶數據。 */
-if(!ownVer||BAD_SHELLS.includes(ownVer)||ownVer<=STUCK_MAX){for(const c of cs){try{await c.navigate(c.url)}catch(_){}}}
+if(!ownVer||BAD_SHELLS.includes(ownVer)||ownVer<=STUCK_MAX){await rescueNav163(cs)}
 return newVer;
 }catch(_){return 0}
 }
