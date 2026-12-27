@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-147">
+<meta name="sy-version" content="20261226-148">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27337,7 +27337,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-147',SY_SW_VER=306;
+var SY_VERSION='20261226-148',SY_SW_VER=307;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -50784,6 +50784,21 @@ setTimeout(syncPin147,300);setTimeout(syncPin147,1200);
 }catch(e){}})();
 </script>
 <!--NA147-END-->
+<!--NA148-START-->
+<style id="naFix148">
+/* naFix148 头像外白圈全去:抖音私信/小红书私信/微信等所有头像的白色描边、
+   白色外圈阴影一律去掉,只留头像本身。相机角标(.cam)与徽章不是头像,不动。 */
+[class*="avatar"]:not(.cam),[class*="-ava"]:not(.cam):not(.hh-ava-badge),[class*="ava-"]:not(.cam),
+[class~="ava"],[class~="av"],[class*="-ava"] img,[class*="avatar"] img,[class~="ava"] img,.avs img,.avs i,.bavs img,.tg-avs img,.duo-avatars img,
+.home-char-row img,.home-char-btn img,.home-duo img,.mm-me img,.ig-ring img,.ig-float img,
+.igc-pillav img,.igc-tl .ic img,.ign-av img,.av-role img,.wg-quote .bavs img,.tp-ava,
+.spk-who img,.mh-match .avs img,.mh-match .avs i,.hh-space-avatars .hh-ava,
+.na-root .avatar,.na-root .ring .avatar,.na-root .dual-capsule .avatar,
+.na-root .k-hand-target .ava,.na-root .k-mouth-target .ava,.na-root .pe-ava .avatar,
+#dyEditPage .e-ava,#xhsEditPage .x-pv-ava{
+ border:0!important;outline:0!important;box-shadow:none!important}
+</style>
+<!--NA148-END-->
 
 
 
@@ -50791,6 +50806,7 @@ setTimeout(syncPin147,300);setTimeout(syncPin147,1200);
 
 
 
-<!--SY_MAIN_END_20261226-147-->
+
+<!--SY_MAIN_END_20261226-148-->
 </body>
 </html>
