@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-131">
+<meta name="sy-version" content="20261226-132">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4835,7 +4835,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
   'use strict';
 
   /* ★ 以后升级公告：只需修改下面两个值（版本号 + 更新日期），并按需修改正文 */
-  var NB_VERSION = '1.5';
+  var NB_VERSION = '1.6';
   var NB_UPDATED = '2026.12.27';
   var NB_KEY = 'announcement_read_version';
   var NB_WAIT = 5; /* 滑到底部后需等待的秒数 */
@@ -4909,6 +4909,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 '<h2>灵感借鉴</h2>' +
 '<p>一起看的功能以及美化参考：小红书我要学英语老师 4356852316</p>' +
 '<p>离线补发 / 留言箱功能参考：小红书我要学英语老师 4356852316</p>' +
+'<p>梦角截图聊天记录功能灵感借鉴参考：小红书我要学英语老师 4356852316</p>' +
 '<p>字卡拾取功能参考：小红书星叩老师 4752873501</p>' +
 '<p>网易云页面美化灵感参考：小红书小狗咖啡猫老师 5435843310</p>' +
 '<p>拉黑功能灵感借鉴：小红书卿卿老师 26138668810</p>' +
@@ -27140,7 +27141,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-131',SY_SW_VER=290;
+var SY_VERSION='20261226-132',SY_SW_VER=291;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -46341,6 +46342,322 @@ html:not(.na131-custom) #chatScreen.wx-dark .chat-message.mine .chat-bubble::bef
 (function(){function f(){try{var on=(typeof bubOn==='function')&&bubOn('wx');document.documentElement.classList.toggle('na131-custom',!!on)}catch(e){}}f();setInterval(f,600);document.addEventListener('click',function(){setTimeout(f,60)},true);window.__na131={fix:f}})();
 </script>
 <!--NA131-END-->
-<!--SY_MAIN_END_20261226-131-->
+<!--NA132-START-->
+<style id="naFix132Css">
+#na132Card{margin-top:0!important}
+#na132Card #probCharSel{width:100%;padding:8px;border-radius:8px;border:1px solid #ddd;margin:0 0 10px;background:#fff}
+#na132Card .na132-row{display:flex;align-items:center;gap:10px;padding:8px 0}
+#na132Card .na132-row>span:first-child{flex:1 1 auto;min-width:0;line-height:1.45}
+#na132Card .na132-row input[type=number]{flex:0 0 84px;width:84px;max-width:84px;margin:0;padding:9px 8px;text-align:center}
+#na132Card .na132-row select{flex:0 0 168px;width:168px;max-width:55%;margin:0;padding:9px 8px}
+#na132Card .na132-row small{flex:0 0 32px;width:32px;white-space:nowrap;color:#9b9ea8}
+#na132Card .na132-btn{margin-top:10px;padding:10px 16px;border-radius:999px;border:0;background:#111;color:#fff;font-size:14px}
+</style>
+<script id="naFix132">
+/* naFix132 梦角截图聊天记录（灵感借鉴参考小红书「我要学英语」老师 4356852316）:
+   你在微信发消息时按概率判定,他把你们最近真的聊天截下来存进站内相簿(标「他截的」,
+   按梦角分开不串台),再按设置去向发朋友圈或发回聊天室给你看;配文只抽你自己的字卡,
+   字卡库空就不配文,绝不放预设句。没有真的聊天记录就不截,不编造。
+   设置在 设置→机率设置→梦角截图:开关/概率/去向,按梦角分别保存(自用一份)。 */
+(function(){try{
+var KEY='l_chat_shot_v1';
+function lsGet(k){try{var v=(window.LSX&&LSX.getItem(k));if(v!=null)return v}catch(e){}try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{if(window.LSX)LSX.setItem(k,v)}catch(e){}try{localStorage.setItem(k,v)}catch(e){}}
+var ST=null;try{ST=JSON.parse(lsGet(KEY)||'null')}catch(e){ST=null}
+if(!ST||typeof ST!=='object')ST={};
+if(!ST.cfg)ST.cfg={};if(!ST.last)ST.last={};
+function saveST(){ST.updatedAt=Date.now();lsSet(KEY,JSON.stringify(ST));
+ if(window.__syMarkDirty)try{__syMarkDirty()}catch(e){}}
+function isSiyu(){try{return typeof loadCharacters==='function'&&typeof charById==='function'}catch(e){return false}}
+function hosts(){try{var h=(window.NA_HOST&&NA_HOST.chars&&NA_HOST.chars())||[];if(h.length)return h}catch(e){}
+ return[{id:'load',name:'他'}]}
+function cfgOf(cid){var c=ST.cfg[cid]||{};
+ return{on:c.on!==false,prob:(typeof c.prob==='number'&&!isNaN(c.prob))?Math.max(0,Math.min(100,c.prob)):8,
+  dest:['random','moments','chat','album'].indexOf(c.dest)>=0?c.dest:'random'}}
+function setCfg(cid,patch){var c=cfgOf(cid);Object.keys(patch).forEach(function(k){c[k]=patch[k]});
+ c.prob=Math.max(0,Math.min(100,+c.prob||0));ST.cfg[cid]=c;saveST();return c}
+function charName(cid){
+ try{if(isSiyu()){var ch=charById(cid);if(ch)return (typeof cName==='function'?cName(ch):ch.name)||ch.name||'梦角'}}catch(e){}
+ try{var h=hosts();for(var i=0;i<h.length;i++)if(h[i].id===cid)return h[i].name}catch(e){}
+ return '梦角'}
+function hostId(cid){return isSiyu()?cid:(hosts()[0]&&hosts()[0].id)||'load'}
+/* 只读这位梦角自己的真聊天记录,别的梦角的键一律不碰 */
+function realLines(cid){
+ var out=[],seen={},seq=0;
+ function addArr(arr){
+  if(!Array.isArray(arr))return;
+  arr.forEach(function(x){
+   if(!x||typeof x!=='object')return;
+   var kind=x.k||x.kind||'t';
+   if(kind!=='t'&&kind!=='text')return;
+   var tx=x.t!=null?x.t:(x.text!=null?x.text:x.content);
+   if(tx==null||!String(tx).trim())return;
+   var mine=(x.m===1||x.m===true||x.from==='me'||x.who==='me');
+   var key=x.id?('id:'+x.id):(mine+'|'+tx+'|'+(x.ts||''));
+   if(seen[key])return;seen[key]=1;
+   out.push({who:mine?'me':'him',tx:String(tx),ts:+x.ts||0,seq:seq++});
+  });
+ }
+ function addKey(k){var raw=lsGet(k);if(!raw)return;
+  try{addArr(JSON.parse(raw))}catch(e){}}
+ if(isSiyu()){
+  ['l_chat_log_','l_imsg_log_','l_moru_','l_cx_'].forEach(function(p){addKey(p+cid)});
+  try{var ig=JSON.parse(lsGet('l_ig')||'null');
+   if(ig&&ig.chats&&ig.chats['c:'+cid])addArr(ig.chats['c:'+cid])}catch(e){}
+  try{var wb=JSON.parse(lsGet('l_wb_dms')||'null');
+   if(wb&&wb['c:'+cid])addArr(wb['c:'+cid])}catch(e){}
+ }else{
+  ['l_chat_log','l_imsg_log','l_moru_pet','l_cx_pet'].forEach(addKey);
+  try{var ig2=JSON.parse(lsGet('l_ig')||'null');
+   if(ig2&&ig2.chats&&ig2.chats.pet)addArr(ig2.chats.pet)}catch(e){}
+  try{var wb2=JSON.parse(lsGet('l_wb_dms')||'null');
+   if(wb2&&wb2.pet)addArr(wb2.pet)}catch(e){}
+ }
+ out.sort(function(a,b){return (a.ts-b.ts)||(a.seq-b.seq)});
+ return out.slice(-6);
+}
+function cardText(cid){
+ try{
+  if(isSiyu()){if(typeof randomCard==='function')return String(randomCard(cid)||'').trim();return''}
+  if(typeof randomCard==='function')return String(randomCard()||'').trim();
+ }catch(e){}
+ return''}
+/* 把真聊天画成一张截图图(微信样子:他的白气泡/我的绿气泡,带小尖角) */
+function shotImage(cid,lines){
+ try{
+  var cv=document.createElement('canvas');cv.width=750;
+  var g=cv.getContext('2d');if(!g)return'';
+  g.font='30px sans-serif';
+  function wrap(tx){
+   var rows=[],cur='';
+   String(tx).split('').forEach(function(ch){
+    if(ch==='\n'){rows.push(cur);cur='';return}
+    if(g.measureText(cur+ch).width>430&&cur){rows.push(cur);cur=ch}
+    else cur+=ch;
+   });
+   if(cur||!rows.length)rows.push(cur);
+   return rows.slice(0,6);
+  }
+  var blocks=lines.map(function(l){return{who:l.who,rows:wrap(l.tx)}});
+  var H=150;blocks.forEach(function(b){H+=b.rows.length*42+44});
+  cv.height=H+40;g=cv.getContext('2d');
+  g.fillStyle='#ededed';g.fillRect(0,0,cv.width,cv.height);
+  g.fillStyle='#f7f7f7';g.fillRect(0,0,cv.width,104);
+  g.fillStyle='#111';g.font='600 34px sans-serif';g.textAlign='center';
+  g.fillText(charName(cid).slice(0,12),cv.width/2,66);g.textAlign='left';
+  var y=140;
+  blocks.forEach(function(b){
+   var mine=b.who==='me';
+   g.font='30px sans-serif';
+   var w=0;b.rows.forEach(function(r){w=Math.max(w,g.measureText(r).width)});
+   w=Math.min(500,w+48);
+   var h=b.rows.length*42+30;
+   var x=mine?cv.width-w-56:56;
+   g.fillStyle=mine?'#95ec69':'#ffffff';
+   g.beginPath();
+   if(g.roundRect)g.roundRect(x,y,w,h,16);else g.rect(x,y,w,h);
+   g.fill();
+   g.beginPath();
+   if(mine){g.moveTo(x+w,y+18);g.lineTo(x+w+14,y+28);g.lineTo(x+w,y+38)}
+   else{g.moveTo(x,y+18);g.lineTo(x-14,y+28);g.lineTo(x,y+38)}
+   g.closePath();g.fill();
+   g.fillStyle='#111';
+   b.rows.forEach(function(r,i){g.fillText(r,x+24,y+44+i*42)});
+   y+=h+26;
+  });
+  return cv.toDataURL('image/jpeg',0.85);
+ }catch(e){return''}}
+function saveAlbum(cid,lines,img,dest){
+ var now=new Date(),pad=function(n){return String(n).padStart(2,'0')};
+ var date=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+ var time=pad(now.getHours())+':'+pad(now.getMinutes());
+ var myLast=null;lines.forEach(function(l){if(l.who==='me')myLast=l});
+ var title=(myLast?myLast.tx:lines[lines.length-1].tx).slice(0,18);
+ var it={date:date,na_time:time,type:'chat',na_cat:'聊天截图',title:title,
+  fav:false,na_custom:'',src:img||'',pos:'50% 50%',by:'him',
+  na_lines:lines.map(function(l){return[l.who,l.tx]}),
+  shotDest:dest,ts:Date.now()};
+ var hid=hostId(cid);
+ /* 独立键即时存,云端旧快照盖不掉(与相簿截图同一把钥匙) */
+ try{
+  var store=null;try{store=JSON.parse(lsGet('l_album_shots_v1')||'null')}catch(e){store=null}
+  if(!store||typeof store!=='object'||Array.isArray(store))store={};
+  if(!store[hid])store[hid]=[];
+  store[hid].unshift(it);lsSet('l_album_shots_v1',JSON.stringify(store));
+ }catch(e){}
+ try{
+  var h=hosts(),idx=-1;
+  h.forEach(function(x,i){if(x.id===hid)idx=i});
+  if(idx>=0&&typeof na_ALB_CHARS!=='undefined'&&na_ALB_CHARS[idx]){
+   na_ALB_CHARS[idx].na_items.unshift(it);
+   if(typeof na_state!=='undefined'&&na_state&&na_state.chars){
+    if(!na_state.chars[hid])na_state.chars[hid]={};
+    na_state.chars[hid].album=na_ALB_CHARS[idx].na_items;
+   }
+  }
+ }catch(e){}
+ try{if(typeof na_renderAlbum==='function')na_renderAlbum()}catch(e){}
+ try{if(typeof na_albUpdateCount==='function')na_albUpdateCount()}catch(e){}
+ return it;
+}
+function postMoments(cid,img,caption){
+ try{
+  if(typeof MP==='undefined'||!Array.isArray(MP))return false;
+  var w=isSiyu()?('c:'+cid):'pet';
+  MP.unshift({id:(typeof uid==='function'?uid():'shot'+Date.now()),w:w,
+   t:caption||'',img:img||'',imgs:img?[img]:[],vid:'',loc:'',mentions:[],
+   vis:'公开',ts:Date.now(),lk:[],cm:[],shot:true});
+  if(typeof S==='function')S('l_mom',MP);else lsSet('l_mom',JSON.stringify(MP));
+  try{if(typeof activeScreen!=='undefined'&&activeScreen==='wechatScreen'&&
+   typeof renderWechatSuite==='function')renderWechatSuite()}catch(e){}
+  return true;
+ }catch(e){return false}}
+function postChat(cid,img,caption){
+ try{
+  if(typeof addMsg!=='function')return false;
+  var opts=isSiyu()?{charId:cid,notify:true}:{notify:true};
+  if(img)addMsg({m:0,k:'img',src:img},opts);
+  if(caption)setTimeout(function(){try{addMsg({m:0,t:caption},opts)}catch(e){}},900);
+  return true;
+ }catch(e){return false}}
+function doShot(cid,force){
+ try{
+  if(isSiyu()&&!charById(cid))return null;
+  var c=cfgOf(cid);
+  if(!force&&!c.on)return null;
+  var lines=realLines(cid);
+  if(!lines.length){
+   if(force&&typeof toast==='function')toast('还没有真的聊天记录，他没什么可截的');
+   return null;
+  }
+  var dest=c.dest;
+  if(dest==='random')dest=Math.random()<0.5?'moments':'chat';
+  var img=shotImage(cid,lines);
+  var it=saveAlbum(cid,lines,img,dest);
+  var caption=cardText(cid);
+  var sent=false;
+  if(dest==='moments')sent=postMoments(cid,img,caption);
+  else if(dest==='chat')sent=postChat(cid,img,caption);
+  ST.last[cid]=Date.now();saveST();
+  try{if(typeof na_albFlashGo==='function')na_albFlashGo()}catch(e){}
+  if(typeof toast==='function'){
+   if(dest==='moments'&&sent)toast(charName(cid)+' 把你们的聊天截图发朋友圈了');
+   else if(dest==='chat'&&sent)toast(charName(cid)+' 截图了你们的聊天，发回聊天室了');
+   else toast(charName(cid)+' 截图了 · 已存进相簿（他截的）');
+  }
+  return{it:it,dest:dest,caption:caption,sent:sent};
+ }catch(e){return null}}
+function maybeShot(cid){
+ try{
+  var c=cfgOf(cid);
+  if(!c.on||!(Math.random()*100<c.prob))return;
+  if(Date.now()-(ST.last[cid]||0)<3*60000)return; /* 冷却,别连着截 */
+  setTimeout(function(){doShot(cid,false)},4000+Math.random()*9000);
+ }catch(e){}}
+var wrapped=false;
+function wrapSend(){
+ try{
+  if(wrapped||typeof sendMessage!=='function')return;
+  var orig=sendMessage;
+  sendMessage=function(){
+   var cid=null,text='';
+   try{
+    var inp=document.getElementById('messageInput');
+    text=inp?inp.value.trim():'';
+    cid=isSiyu()?((typeof WX_CHAR!=='undefined')?WX_CHAR:null):'self';
+   }catch(e){}
+   var r=orig.apply(this,arguments);
+   if(text&&cid)maybeShot(cid);
+   return r;
+  };
+  wrapped=true;
+ }catch(e){}}
+/* 相簿里「他截一张」走同一套:截真聊天存相簿,再按去向发出去 */
+function wrapAlbumBtn(){
+ try{
+  if(window.na_albHisShot&&window.na_albHisShot.__na132)return;
+  var fn=function(){
+   var h=hosts(),i=(typeof na_albChar!=='undefined')?na_albChar:0;
+   var hid=(h[i]&&h[i].id)||hostId('self');
+   doShot(isSiyu()?hid:'self',true);
+  };
+  fn.__na132=1;window.na_albHisShot=fn;
+ }catch(e){}}
+/* ---------- 设置:机率设置 → 梦角截图 子页 ---------- */
+function curCid(){
+ if(!isSiyu())return'self';
+ var sel=document.getElementById('probCharSel');
+ if(sel&&sel.value)return sel.value;
+ try{if(typeof curProbChar!=='undefined'&&curProbChar)return curProbChar}catch(e){}
+ try{var l=loadCharacters();return l.length?l[0].id:null}catch(e){return null}}
+function curPGv(){try{return (typeof curPG!=='undefined')?curPG:''}catch(e){return ''}}
+var groupAdded=false;
+function inject(){
+ try{
+  wrapSend();wrapAlbumBtn();
+  if(!groupAdded&&typeof PROB_GROUPS!=='undefined'&&Array.isArray(PROB_GROUPS)){
+   if(!PROB_GROUPS.some(function(x){return x[0]==='nashot'}))
+    PROB_GROUPS.push(['nashot','截','梦角截图','截聊天发朋友圈 / 聊天室']);
+   groupAdded=true;
+   var menu=document.getElementById('probMenu');
+   if(menu&&!curPGv()&&menu.children.length&&
+      menu.textContent.indexOf('梦角截图')<0&&typeof renderProbs==='function'){
+    try{renderProbs()}catch(e){}
+   }
+  }
+  var sec=document.getElementById('sec-probs');if(!sec)return;
+  var card=document.getElementById('na132Card');
+  if(!card){card=document.createElement('div');card.id='na132Card';
+   card.className='settings-card';card.setAttribute('data-pg','nashot');
+   sec.appendChild(card)}
+  var onPage=curPGv()==='nashot';
+  card.classList.toggle('hidden',!onPage);
+  /* 选角框搬进子页(私屿),离开时还回去 */
+  var sel=document.getElementById('probCharSel');
+  if(onPage&&isSiyu()){
+   if(!sel&&typeof renderProbs==='function'){
+    try{renderProbs()}catch(e){}sel=document.getElementById('probCharSel');
+   }
+   if(sel&&sel.parentNode!==card){
+    sel.classList.remove('hidden');card.insertBefore(sel,card.firstChild);
+   }
+  }else if(sel&&sel.parentNode===card){
+   var pc=document.getElementById('probCard'),pl=document.getElementById('probList');
+   if(pc&&pl)pc.insertBefore(sel,pl);
+  }
+  if(!onPage)return;
+  if(card.contains(document.activeElement)&&
+     document.activeElement!==sel)return;
+  var cid=curCid();if(!cid)return;
+  var c=cfgOf(cid),sig=cid+'|'+c.on+'|'+c.prob+'|'+c.dest;
+  if(card.dataset.sig===sig&&card.querySelector('#na132On'))return;
+  card.dataset.sig=sig;
+  var keepSel=(sel&&sel.parentNode===card)?sel:null;
+  card.innerHTML='<h3>梦角截图</h3>'
+   +'<p>你在微信发消息时，他会按概率把你们最近真的聊天截下来，存进站内相簿（标「他截的」），再发到朋友圈或发回聊天室给你看。配文只抽你自己的字卡，字卡库是空的就不配文；没有真的聊天记录就不截。灵感借鉴参考小红书「我要学英语」老师（4356852316）。</p>'
+   +'<div class="na132-row"><span>开启梦角截图</span><label class="pin-sw"><input type="checkbox" id="na132On" '+(c.on?'checked':'')+'><i></i></label></div>'
+   +'<div class="na132-row"><span>你每发一条消息，他截图的概率</span><input type="number" min="0" max="100" id="na132Prob" value="'+c.prob+'"><small>%</small></div>'
+   +'<div class="na132-row"><span>截图发到哪里</span><select id="na132Dest">'
+   +'<option value="random"'+(c.dest==='random'?' selected':'')+'>随机：朋友圈或聊天室</option>'
+   +'<option value="moments"'+(c.dest==='moments'?' selected':'')+'>只发朋友圈</option>'
+   +'<option value="chat"'+(c.dest==='chat'?' selected':'')+'>只发聊天室</option>'
+   +'<option value="album"'+(c.dest==='album'?' selected':'')+'>只存相簿，不发</option>'
+   +'</select></div>'
+   +'<button type="button" class="na132-btn" id="na132Now">让他现在截一张</button>';
+  if(keepSel)card.insertBefore(keepSel,card.firstChild);
+  var on=card.querySelector('#na132On'),prob=card.querySelector('#na132Prob'),
+      dest=card.querySelector('#na132Dest'),now=card.querySelector('#na132Now');
+  on.onchange=function(){setCfg(cid,{on:on.checked});card.dataset.sig=''};
+  prob.onchange=function(){var v=setCfg(cid,{prob:+prob.value});prob.value=v.prob;card.dataset.sig=''};
+  dest.onchange=function(){setCfg(cid,{dest:dest.value});card.dataset.sig=''};
+  now.onclick=function(){doShot(cid,true)};
+ }catch(e){}}
+setInterval(inject,700);inject();
+window.__na132={cfg:cfgOf,setCfg:setCfg,shot:doShot,maybe:maybeShot,
+ lines:realLines,state:function(){return ST}};
+}catch(e){}})();
+</script>
+<!--NA132-END-->
+<!--SY_MAIN_END_20261226-132-->
 </body>
 </html>
