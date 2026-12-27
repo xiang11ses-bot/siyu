@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-121">
+<meta name="sy-version" content="20261226-122">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27048,7 +27048,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-121',SY_SW_VER=280;
+var SY_VERSION='20261226-122',SY_SW_VER=281;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -32778,7 +32778,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .row{display:flex;align-items:center;gap:10px}
 .na-root .grow{flex:1}
 .na-root .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:"Noto Serif TC",serif;flex:0 0 auto;border:2px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.na-root .a-load{background:linear-gradient(140deg,#a8bdd1,#5f748c)}
+.na-root .a-him{background:linear-gradient(140deg,#a8bdd1,#5f748c)}
 .na-root .a-me{background:linear-gradient(140deg,#f0c9d4,#c98ba0)}
 .na-root .a-b{background:linear-gradient(140deg,#cfd8c2,#8a9a7b)}
 .na-root .a-c{background:linear-gradient(140deg,#e6d3ae,#b89b62)}
@@ -34839,6 +34839,9 @@ var na_prof={
 };
 var na_profDraft={dy:null,na_xhs:null};
 function na_esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function na_hn(){try{var c=(typeof na_char==='function')?na_char():null;return (c&&c.name)||'他'}catch(e){return '他'}}
+function na_ini(){var n=na_hn();return n?n.charAt(0):'他'}
+function na_myIni(){try{var n=localStorage.getItem('l_name_user')||'我';return n.charAt(0)||'我'}catch(e){return '我'}}
 function na_profTx(app){return app==='dy'
  ?{edit:'编辑主页',settings:'设置',menuSec:'我的',splashRow:'开屏图设置',splash:'开屏图',splashSub:'打开仿抖音时先看到的那张',preset:'预设',na_custom:'自定义',upload:'上传更换',reset:'恢复预设',preview:'预览开屏',splashNote:'换好立刻预览给你看。换好会存进设置。',save:'保存',saved:'保存好了，主页更新了',na_name:'名字',idLab:'抖音号',bio:'简介',city:'城市',tag:'标签',bgChange:'更换背景图',avaChange:'点头像更换',avaRemove:'移除头像',bgRemove:'恢复默认背景',namePh:'你的名字',idPh:'字母、数字、下划线',bioPh:'介绍一下自己',cityPh:'你所在的城市',tagPh:'例如：只陪一个人',note:'保存后立刻显示在你的主页上。保存后存进你的账号。',nameEmpty:'名字不能为空',idBad:'抖音号只能用字母、数字、下划线和点'}
  :{edit:'编辑主页',settings:'设置',menuSec:'我的',splashRow:'开屏图设置',splash:'开屏图',splashSub:'打开仿小红书时先看到的那张',preset:'预设',na_custom:'自定义',upload:'上传更换',reset:'恢复预设',preview:'预览开屏',splashNote:'换好立刻预览给你看。换好会存进设置。',save:'保存',saved:'保存好了，主页更新了',na_name:'名字',idLab:'小红书号',bio:'简介',city:'城市',tag:'标签',bgChange:'更换背景图',avaChange:'点头像更换',avaRemove:'移除头像',bgRemove:'恢复预设背景',namePh:'你的名字',idPh:'字母、数字、下划线',bioPh:'介绍一下自己',cityPh:'你所在的城市',tagPh:'例如：只陪一个人',note:'保存后立刻显示在你的主页上。保存后存进你的账号。',nameEmpty:'名字不能为空',idBad:'小红书号只能用字母、数字、下划线和点'}}
@@ -35027,7 +35030,7 @@ function na_ico(n){return na_ICONS[n]||''}
 var na_homeItems=[["douyin","仿抖音","全屏上下滑 · 他发的影片 · 私信","#111"],["na_xhs","仿小红书","双列瀑布流 · 他发图文 · 评论","#ff2442"],["loc","地点","真地图浅白灰 · 两个头像钉子 · 距离","#8fa9bd"],["wx","天气","真温度真降雨 · 你一张他一张","#a9c3d8"],["check","双向查岗","图片／地点分开开 · 你也能查他","#c98ba0"],["emo","情绪条","细横线往右涨 · 不能自己调","#d8b7c3"],["cook","一起下厨","切菜颠锅小游戏 · 他做给我吃","#c9a37e"],["mix","一起调色","加颜料画圈搅拌 · 和他轮流 PK","#d98cae"],["album","相簿","聊天截图按日期收好 · 全屏左右滑","#c98ba0"],["food","外卖","点奶茶夜宵 · 他帮你点 · 拼单","#e06a8c"],["store","站内商城","仿 App Store · 获取／卸载","#7d9bb5"]];
 var na_html='';
 na_html+='<section class="na_view" id="v-home"><div class="scroll pad"><div class="row"><div class="grow"><div class="kicker">ELEVEN PREVIEWS</div><h2 class="title">想先看哪个？</h2></div>'
- +'<button class="dual-capsule" onclick="document.getElementById(\'capsuleMenu\').classList.toggle(\'on\')">'+na_av('a-me','我',32)+na_av('a-load','L',32)+'<span>我和 Load</span>'+na_ico('chevD')+'</button></div>'
+ +'<button class="dual-capsule" onclick="document.getElementById(\'capsuleMenu\').classList.toggle(\'on\')">'+na_av('a-me','我',32)+na_av('a-him',na_ini(),32)+'<span>我和 '+na_esc(na_hn())+'</span>'+na_ico('chevD')+'</button></div>'
  +'<div class="capsule-menu" id="capsuleMenu"><button onclick="na_capsuleGoStore()">进商城</button>'
  +'<button onclick="na_capsuleUninstalled()">已卸载列表 · 重新装回</button>'
  +'<button onclick="na_show(\'emo\')">梦角管理</button></div><p class="sub">都是可以点的预览，不是图片。滑、按、切换都试试。</p><div class="home-list">'
@@ -35040,12 +35043,12 @@ function na_ringAv(na_cls,txt,size){return '<span class="ring"><span class="avat
 /* ---------- douyin ---------- */
 var na_dyVids=[];
 function na_dySide(na_v){return '<div class="dy-side">'
- +'<button style="padding:0;min-height:0" onclick="na_dyDream()" aria-label="Load 的主页">'+na_ringAv('a-load','L',48)+'</button>'
+ +'<button style="padding:0;min-height:0" onclick="na_dyDream()" aria-label="'+na_esc(na_hn())+' 的主页">'+na_ringAv('a-him',na_ini(),48)+'</button>'
  +'<button class="dy-act" onclick="na_dyToggle(this,\'liked\')">'+na_ico('heart')+'<span>'+na_v.likes+'</span></button>'
  +'<button class="dy-act" onclick="na_openSheet(\'cmt\')">'+na_ico('comment')+'<span>'+na_v.cmts+'</span></button>'
  +'<button class="dy-act" onclick="na_dyToggle(this,\'starred\')">'+na_ico('star')+'<span>'+na_v.stars+'</span></button>'
  +'<button class="dy-act" onclick="na_openSheet(\'share\')">'+na_ico('share')+'<span>'+na_v.shares+'</span></button></div>'}
-function na_dyMeta(na_v){return '<div class="dy-meta"><div class="na_name"><button style="color:#fff;font:inherit;font-weight:700;padding:0;min-height:0" onclick="na_dyDream()">@Load</button><em class="tw">'+na_ico('music').replace('<svg','<svg width="12" height="12"')+'图文</em></div>'
+function na_dyMeta(na_v){return '<div class="dy-meta"><div class="na_name"><button style="color:#fff;font:inherit;font-weight:700;padding:0;min-height:0" onclick="na_dyDream()">@'+na_esc(na_hn())+'</button><em class="tw">'+na_ico('music').replace('<svg','<svg width="12" height="12"')+'图文</em></div>'
  +'<div class="caprow"><p>'+na_v.cap+'</p><span class="more" onclick="this.previousElementSibling.classList.toggle(\'open\')">展开</span>'
  +'<button class="dy-mute" onclick="na_dyMute(this)">'+na_ico('mute')+'取消静音</button></div></div>'}
 var na_dyGridCells=na_dyVids.concat(na_dyVids).map(function(na_v,i){
@@ -35060,8 +35063,8 @@ function na_dyProfileHead(own){var p=na_prof.dy;
  +'<button class="dy-round" aria-label="搜索">'+na_ico('search')+'</button>'
  +'<button class="dy-round"'+(own?' onclick="na_openProfMenu(\'dy\')"':'')+' aria-label="菜单">'+na_ico('burger')+'</button></div>'
  +'<div class="dy-prof-id"><span class="ringwrap"'+(own?' id="dyOwnAvaWrap"':'')+'>'
- +(own?'<span class="ring">'+na_profAvaHtml('dy',92)+'</span><span class="gplus">'+na_ico('plus')+'</span>':na_ringAv('a-load','L',92))+'</span>'
- +'<div><h3'+(own?' id="dyOwnName"':'')+'>'+(own?na_esc(p.na_name):'Load')+'</h3>'
+ +(own?'<span class="ring">'+na_profAvaHtml('dy',92)+'</span><span class="gplus">'+na_ico('plus')+'</span>':na_ringAv('a-him',na_ini(),92))+'</span>'
+ +'<div><h3'+(own?' id="dyOwnName"':'')+'>'+(own?na_esc(p.na_name):na_esc(na_hn()))+'</h3>'
  +'<div class="did"'+(own?' id="dyOwnId"':'')+'>抖音号：'+(own?na_esc(p.id):'load_placeholder')+'</div></div></div>'
  +'</div></div>'}
 function na_dyStats(own){var s=own?[['0','获赞'],['1','互关'],['1','关注'],['1','粉丝']]
@@ -35084,24 +35087,20 @@ na_html+='<section class="na_view dy" id="v-douyin">'+na_splashHtml('dy')+''
  +'<div class="ttl">消息</div><button aria-label="搜索">'+na_ico('search')+'</button><button aria-label="发起聊天">'+na_ico('plusC')+'</button></div>'
  +'<div class="p-scroll"><div class="dy-stories">'
  +'<button class="dy-story">'+na_ringAv('a-me','我',64)+'<span class="gplus">'+na_ico('plus')+'</span><span class="nm">限时日常</span></button>'
- +'<button class="dy-story" onclick="na_dyDream()">'+na_ringAv('a-load','L',64)+'<span class="nm">Load</span></button>'
- +'<button class="dy-story">'+na_ringAv('a-b','二',64)+'<span class="nm">梦角二</span></button>'
- +'<button class="dy-story">'+na_ringAv('a-c','三',64)+'<span class="nm">梦角三</span></button></div>'
- +'<button class="dy-inter"><span class="pink">'+na_ico('inter')+'</span><span><b>互动消息</b><span>Load 赞了你的作品</span></span></button>'
- +'<button class="dy-chat" onclick="na_dyDream()">'+na_ringAv('a-load','L',53)+'<span><b>Load <span class="flame">'+na_ico('flame')+'52</span></b><span class="prev">只陪你一个。早点睡。</span></span><na_time>21:47</na_time></button>'
- +'<button class="dy-chat">'+na_av('a-b','二',57)+'<span><b>梦角二 <span class="flame">'+na_ico('flame')+'18</span></b><span class="prev">10 分钟内在线</span></span><na_time>20:15</na_time></button>'
- +'<button class="dy-chat">'+na_av('a-c','三',57)+'<span><b>梦角三</b><span class="prev">分享[音乐]：晚安曲</span></span><na_time>昨天</na_time></button>'
+ +'<button class="dy-story" onclick="na_dyDream()">'+na_ringAv('a-him',na_ini(),64)+'<span class="nm">'+na_esc(na_hn())+'</span></button>'+'</div>'
+ +'<button class="dy-inter"><span class="pink">'+na_ico('inter')+'</span><span><b>互动消息</b><span>'+na_esc(na_hn())+' 赞了你的作品</span></span></button>'
+ +'<button class="dy-chat" onclick="na_dyDream()">'+na_ringAv('a-him',na_ini(),53)+'<span><b>'+na_esc(na_hn())+' <span class="flame">'+na_ico('flame')+'52</span></b><span class="prev">只陪你一个。早点睡。</span></span><na_time>21:47</na_time></button>'
+ 
+ 
  +'<button class="dy-chat">'+na_av('a-me','我',57)+'<span><b>系统通知</b><span class="prev">你的作品有了新的赞</span></span><na_time>昨天</na_time></button>'
  +'</div></div>'
  /* 朋友页 */
  +'<div class="dy-panel" id="dyPanel-friend"><div class="dy-msg-head"><button aria-label="菜单">'+na_ico('burger')+'</button><div class="ttl">朋友</div><button aria-label="搜索">'+na_ico('search')+'</button></div>'
  +'<div class="p-scroll"><div class="dy-stories">'
- +'<button class="dy-story" onclick="na_dyDream()">'+na_ringAv('a-load','L',64)+'<span class="nm">Load</span></button>'
- +'<button class="dy-story">'+na_ringAv('a-b','二',64)+'<span class="nm">梦角二</span></button>'
- +'<button class="dy-story">'+na_ringAv('a-c','三',64)+'<span class="nm">梦角三</span></button></div>'
- +'<button class="dy-chat" onclick="na_dyDream()">'+na_av('a-load','L',57)+'<span><b>Load</b><span class="prev">互相关注 · 刚刚更新了作品</span></span></button>'
- +'<button class="dy-chat">'+na_av('a-b','二',57)+'<span><b>梦角二</b><span class="prev">互相关注</span></span></button>'
- +'<button class="dy-chat">'+na_av('a-c','三',57)+'<span><b>梦角三</b><span class="prev">互相关注</span></span></button>'
+ +'<button class="dy-story" onclick="na_dyDream()">'+na_ringAv('a-him',na_ini(),64)+'<span class="nm">'+na_esc(na_hn())+'</span></button>'+'</div>'
+ +'<button class="dy-chat" onclick="na_dyDream()">'+na_av('a-him',na_ini(),57)+'<span><b>'+na_esc(na_hn())+'</b><span class="prev">互相关注 · 刚刚更新了作品</span></span></button>'
+ 
+ 
  +'</div></div>'
  /* 我：自己的主页 */
  +'<div class="dy-panel" id="dyPanel-me"><div class="p-scroll">'
@@ -35135,7 +35134,7 @@ na_html+='<section class="na_view dy" id="v-douyin">'+na_splashHtml('dy')+''
 var na_notes=[];
 function na_noteCard(n,i,pin){return '<button class="note" onclick="na_openNote('+i+')"><span class="na_cover" style="height:'+n.h+'px">'+na_illu(n.na_art)+'</span>'
  +(pin?'<span class="pin-tag">置顶</span>':(n.video?'<span class="play-badge">'+na_ico('play')+'</span>':''))
- +'<span class="tx"><b>'+n.title+'</b><span class="meta">'+na_av('a-load','L')+'Load<span class="lk">'+na_ico('heartO')+n.likes+'</span></span></span></button>'}
+ +'<span class="tx"><b>'+n.title+'</b><span class="meta">'+na_av('a-him',na_ini())+na_esc(na_hn())+'<span class="lk">'+na_ico('heartO')+n.likes+'</span></span></span></button>'}
 function na_xhsProfHead(own){var p=na_prof.na_xhs;
  return '<div class="xhs-prof-head"><div class="prof-bg"'+(own?' id="xhsOwnBg"':'')+'>'
  +(own&&p.na_bg?'<img src="'+p.na_bg+'" alt="">':na_illu('snow'))+'</div><div class="veil"></div><div class="inner">'
@@ -35144,8 +35143,8 @@ function na_xhsProfHead(own){var p=na_prof.na_xhs;
       :'<button class="burger" onclick="na_closeXhsDream()" aria-label="返回">'+na_ico('chevL')+'</button><span style="flex:1"></span><button class="ric" aria-label="分享">'+na_ico('shareO')+'</button>')
  +'</div>'
  +'<div class="xhs-prof-id"><span'+(own?' id="xhsOwnAvaWrap"':'')+'>'
- +(own?na_profAvaHtml('na_xhs',94):na_av('a-load','L',94))+'</span>'
- +'<div><h3'+(own?' id="xhsOwnName"':'')+'>'+(own?na_esc(p.na_name):'Load')+'</h3>'
+ +(own?na_profAvaHtml('na_xhs',94):na_av('a-him',na_ini(),94))+'</span>'
+ +'<div><h3'+(own?' id="xhsOwnName"':'')+'>'+(own?na_esc(p.na_name):na_esc(na_hn()))+'</h3>'
  +'<div class="xid"'+(own?' id="xhsOwnId"':'')+'>小红书号：'+(own?na_esc(p.id):'load_placeholder')+'<br>IP：'+(own?na_esc(p.city):'上海')+'</div></div></div>'
  +(own?'<div class="xhs-stats"><span><b>1</b>关注中</span><span><b>1</b>粉丝</span><span><b>0</b>获赞与收藏</span></div>'
       :'<div class="xhs-stats"><span><b>1</b>关注中</span><span><b>1</b>粉丝</span><span><b>0</b>获赞与收藏</span></div>')
@@ -35180,9 +35179,9 @@ na_html+='<section class="na_view na_xhs" id="v-xhs">'+na_splashHtml('na_xhs')+'
  +'<button><span class="nic" style="background:#ffe9ec;color:#ff2442">'+na_ico('heart')+'<span class="bdg">2</span></span>赞和收藏</button>'
  +'<button><span class="nic" style="background:#e7f0fe;color:#2f7cf6">'+na_ico('person')+'<span class="bdg">1</span></span>新增追踪</button>'
  +'<button><span class="nic" style="background:#e2f7ee;color:#17b978">'+na_ico('chat')+'</span>评论和 @</button></div>'
- +'<button class="xhs-chat" onclick="na_xhsDream()">'+na_av('a-load','L',57)+'<span><b>Load</b><span class="prev">只陪你一个。早点睡。</span></span><span class="rt"><na_time>下午 9:47</na_time><br><span class="unread">1</span></span></button>'
- +'<button class="xhs-chat">'+na_av('a-b','二',57)+'<span><b>梦角二</b><span class="prev">今天也想你</span></span><span class="rt"><na_time>下午 8:15</na_time></span></button>'
- +'<button class="xhs-chat">'+na_av('a-c','三',57)+'<span><b>梦角三</b><span class="prev">[图片]</span></span><span class="rt"><na_time>昨天</na_time><br><span class="unread">2</span></span></button>'
+ +'<button class="xhs-chat" onclick="na_xhsDream()">'+na_av('a-him',na_ini(),57)+'<span><b>'+na_esc(na_hn())+'</b><span class="prev">只陪你一个。早点睡。</span></span><span class="rt"><na_time>下午 9:47</na_time><br><span class="unread">1</span></span></button>'
+ 
+ 
  +'<button class="xhs-chat"><span class="avatar" style="width:57px;height:57px;background:#ff5a5f;font-size:22px">'+na_ico('chat').replace('<svg','<svg width="27" height="27"')+'</span><span><b>陌生人消息</b><span class="prev">有人想跟你打招呼</span></span><span class="rt"><na_time>昨天</na_time></span></button>'
  +'</div></div>'
  /* 我：自己的主页 */
@@ -35206,15 +35205,15 @@ na_html+='<section class="na_view na_xhs" id="v-xhs">'+na_splashHtml('na_xhs')+'
 /* location */
 na_html+='<section class="na_view loc-view" id="v-loc">'
  +'<div id="na_map"><div class="loc-fallback" id="mapFallback"><div class="loc-streets" id="locStreets"></div><div class="loc-dash"></div>'
- +'<div class="avatar a-me" id="fbMe" style="left:42%;top:54%">葙</div><div class="avatar a-load" id="fbHim" style="left:64%;top:36%">L</div></div></div>'
- +'<div class="loc-top"><span class="loc-title">地点 · 你和 Load</span><button class="pill" onclick="na_useGPS()">'+na_ico('target')+'精确定位</button></div>'
+ +'<div class="avatar a-me" id="fbMe" style="left:42%;top:54%">我</div><div class="avatar a-him" id="fbHim" style="left:64%;top:36%">他</div></div></div>'
+ +'<div class="loc-top"><span class="loc-title">地点 · 你和 '+na_esc(na_hn())+'</span><button class="pill" onclick="na_useGPS()">'+na_ico('target')+'精确定位</button></div>'
  +'<div class="loc-tools"><button class="loc-zoom" onclick="na_zoomMap(1)" aria-label="放大地图">'+na_ico('plus')+'</button>'
  +'<button class="loc-zoom" onclick="na_zoomMap(-1)" aria-label="缩小地图">'+na_ico('minus')+'</button>'
  +'<button class="loc-follow" id="followBtn" onclick="na_toggleFollow()">'+na_ico('target')+'锁定他</button></div>'
  +'<div class="loc-credit">© OpenStreetMap contributors</div>'
- +'<button class="loc-capsule" onclick="na_expandLoc()">'+na_av('a-load','L',34)+'<span><b>Load</b> · <span id="capDist">离你 — 公里</span></span><span class="chev">'+na_ico('chevU')+'</span></button>'
+ +'<button class="loc-capsule" onclick="na_expandLoc()">'+na_av('a-him',na_ini(),34)+'<span><b>'+na_esc(na_hn())+'</b> · <span id="capDist">离你 — 公里</span></span><span class="chev">'+na_ico('chevU')+'</span></button>'
  +'<div class="loc-sheet2" id="locSheet"><div class="loc-handle"></div><button class="loc-close" onclick="na_collapseLoc()" aria-label="收起">'+na_ico('chevD')+'</button>'
-  +'<div class="row">'+na_av('a-load','L',52)+'<div class="grow"><b id="locWhere" style="font-size:16px">Load 在北京</b><div class="sub" id="locDist">离你 — 公里</div></div></div>'
+  +'<div class="row">'+na_av('a-him',na_ini(),52)+'<div class="grow"><b id="locWhere" style="font-size:16px">'+na_esc(na_hn())+' 在他那边</b><div class="sub" id="locDist">离你 — 公里</div></div></div>'
  +'<div class="meet-card" id="locMeet" hidden style="display:none"><b>他来到你身边了</b><br>“……到了。就在你附近。下来，或者，我上去找你。”</div>'
  +'<div class="loc-btns"><button class="pill dark" onclick="na_moveHim()">他随机走走</button>'
  +'<button class="pill" onclick="na_comeToMe()">他来我身边</button>'
@@ -35252,7 +35251,7 @@ na_html+='<section class="na_view" id="v-check"><div class="scroll pad"><div cla
 
 /* emotion */
 na_html+='<section class="na_view" id="v-emo"><div class="scroll"><div class="emo-head"><div class="kicker">EMOTION</div><div class="faces" id="faces"></div>'
- +'<div class="big-emo" id="bigEmo">想你</div><div class="sub" id="emoSub">Load 现在最明显的情绪</div></div>'
+ +'<div class="big-emo" id="bigEmo">想你</div><div class="sub" id="emoSub">'+na_esc(na_hn())+' 现在最明显的情绪</div></div>'
  +'<div class="pad" style="padding-top:14px"><div class="card" id="bars"></div>'
  +'<p class="note-line" style="margin-top:12px">九条都在，心动条常开，没有开关。情绪值不能自己拉、不能改数字。想让他开心、心动，就真的陪他。放着不管会慢慢回到平常值。</p>'
  +'<div class="card" style="margin-top:16px"><b style="font-size:14px">阈值，你来定</b>'
@@ -35286,7 +35285,7 @@ na_html+='<section class="na_view mix" id="v-mix"><div class="scroll pad" id="mi
  +'<div class="mix-meta"><span class="mix-stars" id="mixStars"></span>'
  +'<span class="mix-best" id="mixBest"></span>'
  +'<span class="mix-turn" id="mixTurn" style="display:none"></span></div></div></div>'
- +'<div class="mix-say">'+na_av('a-load','L',36)+'<div class="bub2"><span id="mixSayTx">选好题了。加颜料，慢慢来，我在旁边看着。</span></div></div>'
+ +'<div class="mix-say">'+na_av('a-him',na_ini(),36)+'<div class="bub2"><span id="mixSayTx">选好题了。加颜料，慢慢来，我在旁边看着。</span></div></div>'
  +'<div class="mix-canvas-card"><div class="mix-canvas-wrap" id="mixWrap">'
  +'<canvas id="mixCanvas" width="708" height="524"></canvas>'
  +'<div class="mix-empty" id="mixEmpty"><div><b>画布还空着</b><br>点下面颜料，连点加很多坨，搅一次全化开</div></div>'
@@ -35340,7 +35339,7 @@ na_html+='<section class="na_view food" id="v-food">'
 na_html+='<section class="na_view store" id="v-store"><div class="scroll pad" id="storeScroll">'
  +'<div class="store-head"><div><div class="kicker">STORE</div><h2 class="title">商城</h2>'
  +'<p class="sub">想要哪个 APP，自己获取装上桌面。设置、桌面、商城是核心，其他都能卸载，资料留着。</p></div>'
- +'<button class="dual-capsule" onclick="document.getElementById(\'capsuleMenu2\').classList.toggle(\'on\')">'+na_av('a-me','我',32)+na_av('a-load','L',32)+'<span>我和 Load</span>'+na_ico('chevD')+'</button></div>'
+ +'<button class="dual-capsule" onclick="document.getElementById(\'capsuleMenu2\').classList.toggle(\'on\')">'+na_av('a-me','我',32)+na_av('a-him',na_ini(),32)+'<span>我和 '+na_esc(na_hn())+'</span>'+na_ico('chevD')+'</button></div>'
  +'<div class="capsule-menu" id="capsuleMenu2"><button onclick="na_capsuleGoStore()">进商城</button>'
  +'<button onclick="na_capsuleUninstalled()">已卸载列表 · 重新装回</button>'
  +'<button onclick="na_show(\'emo\')">梦角管理</button></div>'
@@ -35362,7 +35361,7 @@ function na_dyNav(tab){
  nav.querySelectorAll('button[data-dy]').forEach(function(b){b.classList.toggle('on',b.dataset.dy===tab)});
  document.getElementById('dyFriendTx').innerHTML=(tab==='home')
    ?'朋友'
-   :'<span class="friend-ava">'+na_av('a-load','L',34)+'<span class="bdg">2</span></span>';
+   :'<span class="friend-ava">'+na_av('a-him',na_ini(),34)+'<span class="bdg">2</span></span>';
  na_closeSheet();
 }
 function na_dyDream(){document.getElementById('dyDreamPanel').classList.add('on')}
@@ -35373,7 +35372,7 @@ function na_cmtRow(na_cls,txt,who,text,when,likes){return '<div class="cmt">'+na
 function na_openSheet(kind){var s=document.getElementById('dySheet');
  if(kind==='share'){
   s.innerHTML='<div class="sh-head">分享给朋友<button onclick="na_closeSheet()" aria-label="关闭">'+na_ico('x')+'</button></div><div class="sh-body"><div class="share-grid">'
-  +'<div>'+na_av('a-load','L',52)+'Load</div>'
+  +'<div>'+na_av('a-him',na_ini(),52)+na_esc(na_hn())+'</div>'
   +'</div></div>';
  }else{
   s.innerHTML='<div class="sh-head">0条评论<button onclick="na_closeSheet()" aria-label="关闭">'+na_ico('x')+'</button></div><div class="sh-body"><p style="color:#999;text-align:center;padding:26px;font-size:13px">还没有评论</p></div>';
@@ -35391,8 +35390,8 @@ function na_closeXhsDream(){document.getElementById('xhsDreamPanel').classList.r
 function na_openNote(i){var n=na_notes[i],d=document.getElementById('xhsDetail');
  var imgs=[n.na_art,'snow','rain','cocoa'].filter(function(x,j,a){return a.indexOf(x)===j}).slice(0,3);
  d.innerHTML='<div class="dt-head"><button class="back" onclick="document.getElementById(\'xhsDetail\').classList.remove(\'on\')" aria-label="返回">'+na_ico('chevL')+'</button>'
- +'<button style="padding:0;min-height:0" onclick="na_xhsDream()" aria-label="Load 的主页">'+na_av('a-load','L',37)+'</button>'
- +'<b onclick="na_xhsDream()">Load</b>'
+ +'<button style="padding:0;min-height:0" onclick="na_xhsDream()" aria-label="'+na_esc(na_hn())+' 的主页">'+na_av('a-him',na_ini(),37)+'</button>'
+ +'<b onclick="na_xhsDream()">'+na_esc(na_hn())+'</b>'
  +'<button class="dt-follow" onclick="na_folToggle(this,\'追踪\',\'已追踪\')">追踪</button>'
  +'<button class="share-ic" aria-label="分享">'+na_ico('shareO')+'</button></div>'
  +'<div class="dt-carousel"><div class="dt-slides" onscroll="na_dtScroll(this)">'
@@ -35402,7 +35401,7 @@ function na_openNote(i){var n=na_notes[i],d=document.getElementById('xhsDetail')
  +'<div class="dt-body"><h3>'+n.title+'</h3><p>'+n.body.replace(/\n/g,'<br>')+'</p>'
  +'<div class="na_tags">'+n.na_tags+'</div><div class="when">昨天 21:47 上海</div>'
  +'<div class="dt-cmt-head">共 '+n.cmts+' 条评论</div>'
- +na_cmtRow('a-load','L','Load','只回你。','昨天 · 上海','1.2万')
+ +na_cmtRow('a-him',na_ini(),na_hn(),'只回你。','昨天 · 上海','1.2万')
  +na_cmtRow('a-me','我','我','我来了。','昨天 · 上海','864')
  +'</div>'
  +'<div class="dt-bar"><button class="box">'+na_ico('pencil')+'说点什么…</button>'
@@ -35520,7 +35519,7 @@ function na_renderAnchors(){
 function na_updDist(){
  var d=na_distKm(na_mePos,na_himCur),near=d<1.2;
  var where=document.getElementById('locWhere'),na_dist=document.getElementById('locDist'),cap=document.getElementById('capDist');
- if(where)where.textContent=near?'Load 就在你身边':(na_himComing?'Load 正在来你身边的路上':'Load 在'+na_himPlace);
+ if(where)where.textContent=near?na_hn()+' 就在你身边':(na_himComing?na_hn()+' 正在来你身边的路上':na_hn()+' 在'+na_himPlace);
  if(na_dist)na_dist.textContent='离你 '+na_fmtDist(d)+' · '+na_himState+(near?' · '+na_himPlace:'');
  if(cap)cap.textContent=near?'就在你身边 · '+na_fmtDist(d):'离你 '+na_fmtDist(d);
  var capsule=document.querySelector('.loc-capsule');
@@ -35544,8 +35543,8 @@ function na_showMapFallback(){
  var m=document.getElementById('na_map');
  if(m&&!document.getElementById('mapFallback')){
   m.innerHTML='<div class="loc-fallback" id="mapFallback"><div class="loc-streets" id="locStreets"></div><div class="loc-dash"></div>'
-   +'<div class="avatar a-me" id="fbMe" style="left:42%;top:54%">葙</div>'
-   +'<div class="avatar a-load" id="fbHim" style="left:64%;top:36%">L</div></div>';
+   +'<div class="avatar a-me" id="fbMe" style="left:42%;top:54%">我</div>'
+   +'<div class="avatar a-him" id="fbHim" style="left:64%;top:36%">他</div></div>';
  }
  na_map=null;na_mePin=null;na_himPin=null;na_locLine=null;
  na_updDist();
@@ -35561,7 +35560,7 @@ function na_initMap(){
   layer.on('tileload',function(){tilesOk=true});
   layer.on('tileerror',function(){tileErrors++;if(!tilesOk&&tileErrors>=6)na_showMapFallback()});
   layer.addTo(na_map);
-  na_mePin=L.marker(na_mePos,{icon:na_pinIcon('#c98ba0','葙'),zIndexOffset:500}).addTo(na_map);
+  na_mePin=L.marker(na_mePos,{icon:na_pinIcon('#c98ba0',na_myIni()),zIndexOffset:500}).addTo(na_map);
   na_himPin=L.marker(na_himCur,{icon:na_pinIcon('#5f748c','L'),zIndexOffset:600}).addTo(na_map);
   na_locLine=L.polyline([na_mePos,na_himCur],{color:'#a9b6a4',weight:2,dashArray:'4 7'}).addTo(na_map);
   na_map.fitBounds([na_mePos,na_himCur],{padding:[70,70]});
@@ -35579,7 +35578,7 @@ function na_toggleFollow(){na_followHim=!na_followHim;
  b2.innerHTML=na_ico('target')+(na_followHim?'已锁定跟随 · 点我解锁':'锁定他跟随');
  if(na_followHim&&na_map)na_map.setView(na_himCur,Math.max(na_map.getZoom(),13),{animate:true})}
 function na_locCheckHim(){var t=document.getElementById('locCheckTx');t.classList.add('on');
- t.innerHTML='<b>Load 交了位置卡</b><br>他在'+na_esc(na_himPlace)+' · 离你 '+na_fmtDist(na_distKm(na_mePos,na_himCur))+' · '+na_himState+'<br><span style="color:#999">“……给你看。只给你。”</span>'}
+ t.innerHTML='<b>'+na_esc(na_hn())+' 交了位置卡</b><br>他在'+na_esc(na_himPlace)+' · 离你 '+na_fmtDist(na_distKm(na_mePos,na_himCur))+' · '+na_himState+'<br><span style="color:#999">“……给你看。只给你。”</span>'}
 function na_travelTo(target,place,coming){
  if(na_himJourney)clearInterval(na_himJourney);
  if(na_himRoamT)clearTimeout(na_himRoamT);
@@ -35667,7 +35666,7 @@ function na_loadWx(){na_wxLoaded=true;
   st.textContent='刚刚更新 · 真数据，两个城市分开抓';})
  .catch(function(){document.getElementById('wxMyCard').innerHTML='<div class="wx-empty"><b>你这里的天气抓不到</b><span class="sub">搜个城市再试，不编假的给你。</span></div>'});
  if(!na_hisCity){na_hisWxData=null;
-  document.getElementById('wxHisCard').innerHTML='<div class="wx-empty">'+na_av('a-load','L',46)
+  document.getElementById('wxHisCard').innerHTML='<div class="wx-empty">'+na_av('a-him',na_ini(),46)
   +'<b style="margin-top:12px">还没设置他的城市</b><span class="sub">他在他地点设置里的城市决定他那边的天气，<br>不会用你的城市代替。先帮他选一个：</span>'
   +'<div class="city-pick" id="hisCityPick2" style="margin-top:14px;text-align:left"></div></div>';
   setTimeout(function(){na_mountCityPick('hisCityPick2','',function(c){na_setHisCityObj(c)},true)},0);
@@ -35734,8 +35733,8 @@ function na_wxRemind(){var box=document.getElementById('wxRemindBox');if(!box)re
  var na_cards=na_WX_CARDS[na_cat].na_cards;
  var tx=na_cards.length?na_cards[Math.floor(Math.random()*na_cards.length)]
   :'（'+na_WX_CARDS[na_cat].label+'卡被删空了，他站在那里没话说。）';
- box.innerHTML='<div class="wx-bubble">'+na_av('a-load','L',36)+'<div class="bub2">'+tx
- +'<div style="color:#aaa;font-size:11px;margin-top:5px">Load · 看你那边'+na_WX_CARDS[na_cat].label+'，从预设包出的卡</div></div></div>'}
+ box.innerHTML='<div class="wx-bubble">'+na_av('a-him',na_ini(),36)+'<div class="bub2">'+tx
+ +'<div style="color:#aaa;font-size:11px;margin-top:5px">'+na_esc(na_hn())+' · 看你那边'+na_WX_CARDS[na_cat].label+'，从预设包出的卡</div></div></div>'}
 
 /* check */
 function na_checkMode(){var i=document.getElementById('swImg').classList.contains('on'),l=document.getElementById('swLoc').classList.contains('on');
@@ -35787,7 +35786,7 @@ function na_ckDel(i){na_CK_POOLS[na_CK_CAT].na_lines.splice(i,1);na_CK_EDIT=-1;n
 function na_heChecks(){var k=na_pickKind();if(k==='none'){na_addChat('<div class="bub ph">查岗都关着，他不查。</div>');return}
  na_ckSay('na_his',false);
  setTimeout(function(){if(k==='img'||k==='both')na_addChat('<div class="photocard" style="justify-self:end;background:radial-gradient(circle at 40% 25%,#f6e3d8,#c9a3ad 55%,#55424e)">你交的照片</div>');
-  if(k==='loc'||k==='both')na_addChat(na_locCard('葙'));
+  if(k==='loc'||k==='both')na_addChat(na_locCard(na_myIni()));
   setTimeout(function(){na_ckSay('na_ack',false)},600)},700)}
 function na_iCheck(){var k=na_pickKind();if(k==='none')k='loc';
  na_ckSay('mine',true);
@@ -35799,9 +35798,9 @@ function na_resetChat(){document.getElementById('chatBox').innerHTML=''}
 
 /* emotion */
 var na_EMOS=[["开心","#e3c878"],["生气","#d99a8a"],["伤心","#93aec9"],["兴奋","#e0a9bc"],["吃醋","#d98cae"],["想你","#b49ac9"],["心动","#e07a9a"],["疲倦","#a8a8a2"],["平静","#9db8a4"]];
-var na_CHARS=[{n:'Load',na_cls:'a-load',na_v:[72,12,28,55,31,86,68,40,58],na_log:['你刚回了他，开心涨了','三小时没理他，吃醋涨了一点','他那边在下雨，疲倦多了一点']},
- {n:'梦角二',na_cls:'a-b',na_v:[58,20,18,66,44,61,54,30,70],na_log:['你送了他小惊喜，兴奋涨了','今天还没聊天，想你慢慢涨']},
- {n:'梦角三',na_cls:'a-c',na_v:[45,8,52,38,22,74,61,63,49],na_log:['半夜了，疲倦和伤心都多了一点','你查岗他，他开心了']}];
+var na_CHARS=[{n:'他',na_cls:'a-him',na_v:[72,12,28,55,31,86,68,40,58],na_log:['你刚回了他，开心涨了','三小时没理他，吃醋涨了一点','他那边在下雨，疲倦多了一点']},
+ {n:'他',na_cls:'a-b',na_v:[58,20,18,66,44,61,54,30,70],na_log:['你送了他小惊喜，兴奋涨了','今天还没聊天，想你慢慢涨']},
+ {n:'他',na_cls:'a-c',na_v:[45,8,52,38,22,74,61,63,49],na_log:['半夜了，疲倦和伤心都多了一点','你查岗他，他开心了']}];
 var na_curChar=0;
 function na_renderFaces(){document.getElementById('faces').innerHTML=na_CHARS.map(function(c,i){
  return '<button class="face'+(i===na_curChar?' on':'')+'" onclick="na_curChar='+i+';na_renderEmo()">'+na_av(c.na_cls,c.n[0])+'<br>'+c.n+'</button>'}).join('')}
@@ -35863,7 +35862,7 @@ function na_renderProduct(){var pr=na_PRODUCTS[na_mktIdx];
  +['雪白','雾蓝','桃粉'].map(function(sp){return '<button class="'+(sp===na_mktSpec?'on':'')+'" onclick="na_mktSpec=\''+sp+'\';na_renderProduct()">'+sp+'</button>'}).join('')
  +'</div><div class="row" style="margin-top:17px"><span style="font-size:13px;color:#999" class="grow">数量</span>'
  +'<span class="qty"><button onclick="na_mktQty=Math.max(1,mktQty-1);na_renderProduct()">'+na_ico('minus')+'</button><b>'+na_mktQty+'</b><button onclick="na_mktQty=Math.min(9,na_mktQty+1);na_renderProduct()">'+na_ico('plus')+'</button></span></div>'
- +'<div class="ck-row" style="padding-left:0;padding-right:0;margin-top:8px">'+na_av('a-load','L',38)
+ +'<div class="ck-row" style="padding-left:0;padding-right:0;margin-top:8px">'+na_av('a-him',na_ini(),38)
  +'<div class="grow"><b style="font-size:14px">精选小店</b><small>买好可以直接送给梦角，他会回你字卡</small></div></div>'
  +'<p class="note-line" style="padding-bottom:18px">结算走微信支付：零钱（站内金币换算）或银行卡，输密码付款。模拟支付，不花真钱。</p></div></div>'
  +'<div class="mkt-bar"><button class="ghost" onclick="na_addToCart()">加入购物车</button>'
@@ -35894,8 +35893,8 @@ function na_renderCheckout(){var total=na_cartTotal(),keys=Object.keys(na_cart);
   +'<span class="mkt-price"><small>¥</small>'+na_fmt(pr.na_price*na_cart[k])+'</span></div>'}).join('');
  document.getElementById('mktCheckout').innerHTML=
  '<div class="mkt-phead"><button class="back" onclick="document.getElementById(\'mktCheckout\').classList.remove(\'on\')" aria-label="返回">'+na_ico('chevL')+'</button><b>结账</b><span style="width:34px"></span></div>'
- +'<div class="mkt-pbody"><div class="ck-row">'+na_av('a-load','L',42)
- +'<div class="grow"><b>送给 Load</b><small>买好直接送到他手里，他会回你字卡。也可以改寄给自己。</small></div>'
+ +'<div class="mkt-pbody"><div class="ck-row">'+na_av('a-him',na_ini(),42)
+ +'<div class="grow"><b>送给 '+na_esc(na_hn())+'</b><small>买好直接送到他手里，他会回你字卡。也可以改寄给自己。</small></div>'
  +'<span style="color:#ff2442;font-weight:700;font-size:13px">已选</span></div>'
  +rows
  +'<div class="ck-pay" style="border-color:#bfe6cf;background:#f2fbf5"><span class="wx-badge">'+na_wxLogo()+'微信支付</span><div style="color:#888;font-size:12.5px;margin-top:6px;line-height:1.65">零钱余额 ¥'+na_fmt(na_coins)+'（站内金币换算）· 本单 ¥'+na_fmt(total)+'<br>点付款弹微信支付面板，零钱／银行卡任选，输密码。模拟支付，不花真钱。</div></div>'
@@ -35914,17 +35913,17 @@ function na_payOrder(method){var total=na_cartTotal();if(!total)return;
  +'<div style="font-size:15px;color:#07c160;font-weight:700">微信支付成功 · ¥'+na_fmt(total)+'</div>'
  +'<p class="sub" style="margin:9px 0 18px">'+(method==='card'?'银行卡支付，零钱没动':method==='kin'?'亲属卡支付，零钱没动':'零钱还剩 ¥'+na_fmt(na_coins))+'。现在把礼物送给他？</p>'
  +'<div class="gift-card"><div class="gift-art">'+na_illu(pr.na_art)+'</div><div class="tx">'
- +'<b style="font-size:16px">'+pr.na_name+'</b><div class="sub" style="margin-top:5px">送给 Load · 附你的心意</div></div></div>'
+ +'<b style="font-size:16px">'+pr.na_name+'</b><div class="sub" style="margin-top:5px">送给 '+na_esc(na_hn())+' · 附你的心意</div></div></div>'
  +'</div></div><div class="mkt-bar"><button class="ghost" onclick="na_closeMktPages()">先收著</button>'
- +'<button class="solid" onclick="na_giftToHim()">送给 Load</button></div>'}
+ +'<button class="solid" onclick="na_giftToHim()">送给 '+na_esc(na_hn())+'</button></div>'}
 function na_giftToHim(){var pr=na_PRODUCTS[na_lastOrder[0]];
  document.getElementById('mktCheckout').innerHTML=
- '<div class="mkt-phead"><span style="width:34px"></span><b>已送给 Load</b><span style="width:34px"></span></div>'
+ '<div class="mkt-phead"><span style="width:34px"></span><b>已送给 '+na_esc(na_hn())+'</b><span style="width:34px"></span></div>'
  +'<div class="mkt-pbody"><div class="gift-wrap">'
  +'<div class="gift-card"><div class="gift-art">'+na_illu(pr.na_art)+'</div><div class="tx">'
- +'<b style="font-size:16px">'+pr.na_name+'</b><div class="sub" style="margin-top:5px">Load 已收到</div></div></div>'
- +'<div class="wx-bubble" style="text-align:left">'+na_av('a-load','L',38)+'<div class="bub2">'+pr.na_reply
- +'<div style="color:#aaa;font-size:11px;margin-top:5px">Load · 字卡回复</div></div></div>'
+ +'<b style="font-size:16px">'+pr.na_name+'</b><div class="sub" style="margin-top:5px">'+na_esc(na_hn())+' 已收到</div></div></div>'
+ +'<div class="wx-bubble" style="text-align:left">'+na_av('a-him',na_ini(),38)+'<div class="bub2">'+pr.na_reply
+ +'<div style="color:#aaa;font-size:11px;margin-top:5px">'+na_esc(na_hn())+' · 字卡回复</div></div></div>'
  +'</div></div><div class="mkt-bar"><button class="solid" onclick="na_closeMktPages()">回市集逛逛</button></div>'}
 function na_closeMktPages(){['mktDetail','mktCart','mktCheckout'].forEach(function(id){
  document.getElementById(id).classList.remove('on')});na_xhsNav('market')}
@@ -36051,8 +36050,8 @@ var na_HIS_STAGES=[
  {id:'his-plate',title:'他摆盘',na_hint:'配菜拖到盘子上自由摆，摆完把盘子拖到餐垫上。',na_say:'你摆。我看着，摆哪都好看。'},
  {id:'his-taste',title:'尝一口',na_hint:'把勺子拖到你嘴边，尝他做的第一口。',na_say:'张嘴，尝一口。烫，吹一下再吃。'}];
 function na_cookBubble(tx,me){return '<div class="cook-bubble'+(me?' me':'')+'">'
- +(me?na_av('a-me','我',37):na_av('a-load','L',37))+'<div class="bub2">'+tx
- +(me?'':'<div style="color:#bbb;font-size:11px;margin-top:4px">Load · 字卡</div>')+'</div></div>'}
+ +(me?na_av('a-me','我',37):na_av('a-him',na_ini(),37))+'<div class="bub2">'+tx
+ +(me?'':'<div style="color:#bbb;font-size:11px;margin-top:4px">'+na_esc(na_hn())+' · 字卡</div>')+'</div></div>'}
 function na_clearGameTimers(){if(!na_G)return;
  (na_G.timers||[]).forEach(function(t){clearInterval(t);clearTimeout(t)});na_G.timers=[]}
 function na_cookModeSet(m){na_clearGameTimers();na_G=null;na_cookMode=m;na_cookStage='pick';
@@ -37112,7 +37111,7 @@ function na_renderCook(){
   if(na_cookMode==='together'){
    h+='<div class="cook-card" style="text-align:center"><b style="font-size:16px">'+d.na_name+'，做好了</b>'
     +'<div class="score-num" style="margin-top:14px">'+score+'<span style="font-size:17px;color:#aaa"> 分</span></div>'
-    +'<p class="sub" style="margin-top:7px">Load 的评分 · 按你的操作准度算的</p>'
+    +'<p class="sub" style="margin-top:7px">'+na_esc(na_hn())+' 的评分 · 按你的操作准度算的</p>'
     +na_scoreBreakdown()+'</div>'
     +na_cookBubble(score>=85?d.scoreTx:score>=65?'能吃，还挺香。……下次刀工再练练，我陪你。':'翻车归翻车，我吃完了。一口没剩。')
     +'<div id="cookEatBox">'+(na_cookEaten?na_cookEmoHtml()
@@ -37310,7 +37309,7 @@ function na_mixRenderPk(){
  var himWin=na_mixPk.me!=null&&na_mixPk.him!=null&&na_mixPk.him>na_mixPk.me;
  bar.innerHTML='<div class="mix-pk">'+side('a-me','我','你',na_mixPk.me,meWin)
   +'<span class="vs">PK<br><small style="font-size:10.5px;color:#bbb">第 '+(na_mixPk.round+1)+' 局</small></span>'
-  +side('a-load','L','Load',na_mixPk.him,himWin)+'</div>'}
+  +side('a-him',na_ini(),na_hn(),na_mixPk.him,himWin)+'</div>'}
 /* ----- 画布：中央一团已调好的底色，新颜料挤在上面，画圈搅到化开 -----
    模型：na_mixW[i]=第 i 份化进底色的程度。底团颜色按化开程度加权渐变，
    未化开的份是底团上面一小坨，搅拌时以大理石条纹慢慢化进去，
@@ -37683,7 +37682,7 @@ function na_mixShowResult(sim,mixedHex,title,na_say,btns,extra){
  +(sim>=100?'<p class="note-line" style="text-align:center;margin-top:6px">配方、顺序、倒半时机全对</p>'
   :sim>=99?'<p class="note-line" style="text-align:center;margin-top:6px">差一点点。100% 要配方、顺序、倒半时机全对</p>':'')
  +na_mixRecipeHtml(na_mixOps)
- +(na_say?'<div class="mix-say" style="margin-top:16px">'+na_av('a-load','L',36)
+ +(na_say?'<div class="mix-say" style="margin-top:16px">'+na_av('a-him',na_ini(),36)
    +'<div class="bub2">'+na_say+'</div></div>':'')
  +(extra||'')
  +'<div class="cook-btns">'+btns
@@ -37886,7 +37885,7 @@ function na_mixHisDone(){
  na_mixPk.him=sim;na_mixPk.over=true;na_mixRenderPk();na_mixSyncUi();na_mixRenderPalette();
  if(na_mixBestMap[na_mixQ.key]==null||sim>na_mixBestMap[na_mixQ.key])na_mixBestMap[na_mixQ.key]=sim;
  na_mixBook.unshift({na_name:na_mixQ.na_name,target:na_mixQ.hex,mixed:mixedHex,sim:sim,na_lv:na_mixQ.na_lv,
-  na_sol:na_mixQ.na_sol?na_mixQ.na_sol.slice():null,ops:na_mixOps.slice(),who:'Load',daily:na_mixQ.key===na_mixDailyKey});
+  na_sol:na_mixQ.na_sol?na_mixQ.na_sol.slice():null,ops:na_mixOps.slice(),who:na_hn(),daily:na_mixQ.key===na_mixDailyKey});
  na_mixRenderBest();
  var me=na_mixPk.me,win=me>sim,tie=me===sim;
  na_mixBumpEmo(win?11:tie?7:5,win?14:tie?9:6);
@@ -37900,11 +37899,11 @@ function na_mixHisDone(){
  +'<div class="mix-pk" style="margin-top:15px">'
  +'<div class="side'+(win?' win':'')+'">'+na_av('a-me','我',38)+'<small>你</small><b>'+me+'<small>%</small></b></div>'
  +'<span class="vs">PK</span>'
- +'<div class="side'+(!win&&!tie?' win':'')+'">'+na_av('a-load','L',38)+'<small>Load</small><b>'+sim+'<small>%</small></b></div></div>'
+ +'<div class="side'+(!win&&!tie?' win':'')+'">'+na_av('a-him',na_ini(),38)+'<small>'+na_esc(na_hn())+'</small><b>'+sim+'<small>%</small></b></div></div>'
  +'<div class="mix-cmp"><div class="col"><div class="sw" style="background:'+na_mixQ.hex+'"></div><small>目标色</small><b>'+na_mixQ.hex+'</b></div>'
  +'<div class="col"><div class="sw" style="background:'+mixedHex+'"></div><small>他调的</small><b>'+mixedHex+'</b></div></div>'
  +na_mixRecipeHtml(na_mixOps)
- +'<div class="mix-say" style="margin-top:16px">'+na_av('a-load','L',36)
+ +'<div class="mix-say" style="margin-top:16px">'+na_av('a-him',na_ini(),36)
  +'<div class="bub2">'+na_say+'</div></div>'
  +na_mixEmoHtml()
  +'<div class="cook-btns"><button class="pill dark" onclick="na_mixPkNext()">再来一局</button>'
@@ -37927,7 +37926,7 @@ function na_AI(d,t,type,na_cat,title,extra){var o={date:d,na_time:t,type:type,na
  fav:false,na_custom:'',src:'',pos:'50% 50%',na_lines:[]};
  if(extra)for(var k in extra)o[k]=extra[k];return o}
 var na_ALB_CHARS=[
- {n:'Load',na_cls:'a-load',na_albums:['雪夜','他说过的话'],na_items:[
+ {n:'他',na_cls:'a-him',na_albums:['雪夜','他说过的话'],na_items:[
   na_AI('2026-12-26','18:12','chat','聊天截图','慢慢来，我在旁边看着',{fav:true,na_custom:'他说过的话',
    na_lines:[['him','选好题了。加颜料，慢慢来，我在旁边看着。'],['me','调偏了怎么办'],['him','偏了就再调。我不走。']]}),
   na_AI('2026-12-26','17:40','photo','他','雨天，他撑伞',{na_art:'rain',pos:'50% 42%'}),
@@ -37954,8 +37953,8 @@ var na_ALB_CHARS=[
    {na_lines:[['him','数独下一题，你陪我。'],['me','我不会'],['him','我教你。做不完不准睡。']]}),
   na_AI('2026-11-18','11:11','photo','一起','一起看的风景',{na_art:'sunset',pos:'50% 85%'})
  ]},
- {n:'梦角二',na_cls:'a-b',na_albums:['他的日常'],na_items:[
-  na_AI('2026-12-24','20:10','chat','聊天截图','梦角二说晚安',{fav:true,na_custom:'他的日常',
+ {n:'他',na_cls:'a-b',na_albums:['他的日常'],na_items:[
+  na_AI('2026-12-24','20:10','chat','聊天截图','他说晚安',{fav:true,na_custom:'他的日常',
    na_lines:[['him','晚安。明天见。'],['me','晚安']]}),
   na_AI('2026-12-24','14:02','photo','他','他发的风景',{na_art:'street',pos:'50% 40%'}),
   na_AI('2026-12-20','19:44','photo','一起','一起逛的街',{na_art:'street',pos:'50% 55%'}),
@@ -37964,7 +37963,7 @@ var na_ALB_CHARS=[
   na_AI('2026-12-09','21:17','photo','他','夜景一张',{na_art:'night',pos:'50% 60%'}),
   na_AI('2026-12-09','12:40','photo','一起','午后的阳光',{na_art:'sunset',pos:'50% 18%'})
  ]},
- {n:'梦角三',na_cls:'a-c',na_albums:[],na_items:[
+ {n:'他',na_cls:'a-c',na_albums:[],na_items:[
   na_AI('2026-12-23','23:05','chat','聊天截图','还没睡？',
    {na_lines:[['him','还没睡？'],['me','睡不着'],['him','那我陪你。聊到你困。']]}),
   na_AI('2026-12-23','17:26','photo','他','他发的第一张照片',{na_art:'rain',pos:'50% 35%',fav:true}),
@@ -38489,7 +38488,7 @@ var na_FD_SHOPS=[
 var na_FD_ADDRS=[
  {tag:'家',na_name:'家 · 永康区中华路',sub:'送到门口，放着就好'},
  {tag:'学校',na_name:'学校 · 家齐高中校门口',sub:'下课再去拿，别迟到'},
- {tag:'他那里',na_name:'他那里 · Load 的住处',sub:'点给他吃的送这里'}];
+ {tag:'他那里',na_name:'他那里',sub:'点给他吃的送这里'}];
 var na_fdTab='home',na_fdCat='全部',na_fdSort='综合',na_fdQuery='',na_fdAddr=0,na_fdMode=null,na_fdShop=-1;
 var na_fdCart={},na_fdHis={},na_fdFavs={},na_fdOrders=[],na_fdOrderNo=0,na_fdCouponSel=-1,na_fdNotes={},na_fdTrackIdx=-1,na_fdNudgeI=0;
 var na_fdCoupons=[
@@ -38547,7 +38546,7 @@ function na_renderFoodList(){var el=document.getElementById('na_fdShopList');if(
 function na_fdHomeHtml(){
  var modeTx=na_fdMode==='gift'?'这一单点给他吃，送到他那里。'
   :na_fdMode==='together'?'一起拼单中：进店他会自己加一样，钱一人一半。':'';
- return '<div class="fd-zika">'+na_av('a-load','L',42)+'<div><div class="who">LOAD · 字卡</div>'
+ return '<div class="fd-zika">'+na_av('a-him',na_ini(),42)+'<div><div class="who">LOAD · 字卡</div>'
   +'<div class="tx" id="fdZikaTx">'+na_fdZika.tx+'</div><div class="when" id="fdZikaWhen">'+na_fdZika.when+'</div></div></div>'
   +'<div class="fd-dream">'
   +'<button onclick="na_fdHeOrders()"><b>他帮我点</b><span>他随机选店下单，字卡告诉你</span></button>'
@@ -38798,7 +38797,7 @@ function na_renderFdTrack(){var o=na_fdOrders[na_fdTrackIdx];if(!o)return;
   +o.na_items.map(function(it){return '<div class="fd-ck-row"><span>'+it.na_name+(it.who==='他'?'<span class="fd-his-tag">他点的</span>':'')+'</span>'
    +'<span class="grey">×'+it.qty+'</span><span class="r">NT$'+na_fmt(it.na_price*it.qty)+'</span></div>'}).join('')
   +'<div class="fd-ck-total">实付<b>NT$'+na_fmt(o.total)+'</b></div></div>'
-  +'<div class="fd-zika" style="margin:13px 14px 0">'+na_av('a-load','L',42)
+  +'<div class="fd-zika" style="margin:13px 14px 0">'+na_av('a-him',na_ini(),42)
   +'<div><div class="who">LOAD · 字卡</div><div class="tx">'+na_fdZika.tx+'</div>'
   +'<div class="when">'+na_fdZika.when+'</div></div></div>'
   +'<div style="padding:16px 14px 24px;display:flex;gap:10px">'
@@ -38983,7 +38982,7 @@ function na_fitPhone(){var wrap=document.getElementById('phoneWrap'),ph=document
 
 /* ===== 正式版适配层：宿主桥 / 持久化 / 按梦角隔离 / 查岗选择与照片池 / 天气跟地点 ===== */
 var NA_HOST=window.NA_HOST||{};
-var na_curCid=null,na_prevName='Load',na_state=null,na_saveT=null;
+var na_curCid=null,na_prevName='',na_state=null,na_saveT=null;
 function na_lsGet(k){try{return (typeof ls==='function'?ls(k):localStorage.getItem(k))}catch(e){return null}}
 function na_lsSet(k,v){try{if(typeof lsSet==='function')lsSet(k,v);else localStorage.setItem(k,v)}catch(e){}}
 function na_char(){var cs=(NA_HOST.chars&&NA_HOST.chars())||[];return cs.filter(function(c){return c.id===na_curCid})[0]||cs[0]||{id:'default',name:'他',avatar:'',standing:''}}
@@ -39025,18 +39024,18 @@ function na_syncChar(fresh){
  var c=na_char(),cs=na_cstate();
  /* 情绪按梦角 */
  var hosts=(NA_HOST.chars&&NA_HOST.chars())||[c];
- na_CHARS=hosts.map(function(h){var s=na_state.chars[h.id]||{};return{n:h.name,na_cls:'a-load',na_v:s.emo||[55,10,20,45,25,60,55,35,60],na_log:s.emoLog||[]}});
+ na_CHARS=hosts.map(function(h){var s=na_state.chars[h.id]||{};return{n:h.name,na_cls:'a-him',na_v:s.emo||[55,10,20,45,25,60,55,35,60],na_log:s.emoLog||[]}});
  na_curChar=Math.max(0,hosts.map(function(h){return h.id}).indexOf(c.id));
  /* 相簿按梦角 */
- na_ALB_CHARS=hosts.map(function(h){var s=na_state.chars[h.id]||{};return{n:h.name,na_cls:'a-load',na_albums:s.albums||[],na_items:s.album||[]}});
+ na_ALB_CHARS=hosts.map(function(h){var s=na_state.chars[h.id]||{};return{n:h.name,na_cls:'a-him',na_albums:s.albums||[],na_items:s.album||[]}});
  na_albChar=na_curChar;
  /* 查岗池 */
  if(cs.ckPools)na_CK_POOLS=cs.ckPools;
  /* 作品：空开始，不假作品 */
  na_dyVids=cs.dyWorks||[];na_notes=cs.xhsNotes||[];
- /* 名字替换（烘焙 HTML 里的 Load） */
+ /* 名字替换（烘焙 HTML 里的旧名字） */
  var root=document.querySelector('.na-root');
- if(root&&c.name&&c.name!==na_prevName){
+ if(root&&c.name&&na_prevName&&c.name!==na_prevName){
    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
    while(walker.nextNode())nodes.push(walker.currentNode);
    nodes.forEach(function(t){if(t.nodeValue.indexOf(na_prevName)>=0)t.nodeValue=t.nodeValue.split(na_prevName).join(c.name)});
@@ -39321,7 +39320,7 @@ function na_renderDyProfiles(){
   +'<div class="dy-grid">'+na_workGrid(false)+'</div>'}
 }
 function na_dyFolToggle(el){var s=na_soc();s.dyFol=!s.dyFol;na_save();na_renderDyProfiles();na_renderDyLists()}
-function na_avaHtml(c,size){return c.avatar?'<span class="avatar" style="width:'+size+'px;height:'+size+'px"><img src="'+c.avatar+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></span>':na_av('a-load',(c.name||'他').slice(0,1),size)}
+function na_avaHtml(c,size){return c.avatar?'<span class="avatar" style="width:'+size+'px;height:'+size+'px"><img src="'+c.avatar+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></span>':na_av('a-him',(c.name||'他').slice(0,1),size)}
 function na_renderDyLists(){
  var chars=na_chars(),soc=na_soc();
  var last=soc.dyDM.length?soc.dyDM[soc.dyDM.length-1].t:'';
@@ -39336,7 +39335,7 @@ function na_renderDyLists(){
 }
 /* 点赞收藏计数同步 */
 na_dySide=function(v){var i=na_dyVids.indexOf(v);
- return '<div class="dy-side"><button style="padding:0;min-height:0" onclick="na_dyDream()">'+na_ringAv('a-load','L',48)+'</button>'
+ return '<div class="dy-side"><button style="padding:0;min-height:0" onclick="na_dyDream()">'+na_ringAv('a-him',na_ini(),48)+'</button>'
  +'<button class="dy-act'+(v.liked?' liked':'')+'" onclick="na_dyAct('+i+',\'likes\',\'liked\',this)">'+na_ico('heart')+'<span>'+na_num(v.likes)+'</span></button>'
  +'<button class="dy-act" onclick="na_openDyComments('+i+')">'+na_ico('comment')+'<span>'+(v.comments?v.comments.length:0)+'</span></button>'
  +'<button class="dy-act'+(v.starred?' starred':'')+'" onclick="na_dyAct('+i+',\'stars\',\'starred\',this)">'+na_ico('star')+'<span>'+na_num(v.stars)+'</span></button>'
@@ -39347,7 +39346,7 @@ na_dyBurst=function(vid){var b=vid.querySelector('.dy-heart-burst');if(b){b.clas
  var i=[].indexOf.call(vid.parentNode.children,vid),v=na_dyVids[i];
  if(v&&!v.liked){v.liked=true;v.likes=na_num(v.likes)+1;na_renderDyFeed();na_save();na_renderDyProfiles()}};
 function na_cmtHtml(list){if(!list.length)return '<p style="color:#999;text-align:center;padding:26px;font-size:13px">还没有评论，你先说一句</p>';
- return list.map(function(m){return na_cmtRow(m.me?'a-me':'a-load',m.me?'我':'L',m.me?'我':na_char().name,na_esc(m.t),'刚刚','')}).join('')}
+ return list.map(function(m){return na_cmtRow(m.me?'a-me':'a-him',m.me?'我':'L',m.me?'我':na_char().name,na_esc(m.t),'刚刚','')}).join('')}
 function na_openDyComments(i){var v=na_dyVids[i];if(!v)return;var s=document.getElementById('dySheet');
  s.innerHTML='<div class="sh-head">'+v.comments.length+'条评论<button onclick="na_closeSheet()" aria-label="关闭">'+na_ico('x')+'</button></div>'
  +'<div class="sh-body" id="dyCmtBody">'+na_cmtHtml(v.comments)+'</div>'
@@ -39393,7 +39392,7 @@ function na_noteGrid(mine){var list=na_notes.map(function(n,i){return{n:n,i:i}})
  if(!list.length)return '<div style="grid-column:1/-1;text-align:center;color:#999;padding:34px 16px;font-size:13px;line-height:1.9">还没有笔记<br>'+(mine?'<button class="pill" onclick="na_xhsUpload()">上传笔记</button>':'他发了笔记会出现在这里')+'</div>';
  return list.map(function(x){return na_noteCard(x.n,x.i,false)}).join('')}
 na_noteCard=function(n,i){return '<button class="note" onclick="na_openNote('+i+')"><span class="cover" style="height:'+(n.h||220)+'px"><img src="'+n.img+'" style="width:100%;height:100%;object-fit:cover"></span>'
- +'<span class="tx"><b>'+na_esc(n.title||'')+'</b><span class="meta">'+na_av('a-load','L')+na_esc(na_char().name)+'<span class="lk">'+na_ico('heartO')+na_num(n.likes)+'</span></span></span></button>'};
+ +'<span class="tx"><b>'+na_esc(n.title||'')+'</b><span class="meta">'+na_av('a-him',na_ini())+na_esc(na_char().name)+'<span class="lk">'+na_ico('heartO')+na_num(n.likes)+'</span></span></span></button>'};
 function na_renderXhsProfiles(){
  na_cleanWorks();
  var me=document.querySelector('#xhsPanel-me'),dr=document.querySelector('#xhsDreamPanel');
@@ -41422,7 +41421,7 @@ function patchCapsule(){
   var sig=mn+'|'+(ma?'1':'0')+'|'+hn+'|'+(ha?'1':'0')+'|'+(ha?ha.length:0)+'|'+(ma?ma.length:0);
   if(b.dataset.na102===sig)return;b.dataset.na102=sig;
   var chev=b.querySelector('svg');
-  b.innerHTML=avHtml(ma,'a-me',ini(mn,'我'),32)+avHtml(ha,'a-load',ini(hn,'他'),32)
+  b.innerHTML=avHtml(ma,'a-me',ini(mn,'我'),32)+avHtml(ha,'a-him',ini(hn,'他'),32)
    +'<span>我和 '+esc(hn)+'</span>'+(chev?chev.outerHTML:'');
   b.title='长按头像可以换头像';
  });
@@ -41440,7 +41439,7 @@ function patchCapsule(){
 function patchNa(){
  var root=document.querySelector('.na-root');if(!root)return;
  var c=curChar(),hn=c.name||'他',ha=hisAvatar(c),ma=myAvatar(),mn=myName();
- root.querySelectorAll('.avatar.a-load,.avatar.a-b,.avatar.a-c').forEach(function(el){
+ root.querySelectorAll('.avatar.a-him,.avatar.a-b,.avatar.a-c').forEach(function(el){
   if(el.querySelector('img'))return;
   var t=(el.textContent||'').trim();
   if(t==='L'||t==='二'||t==='三'){
@@ -41492,7 +41491,7 @@ function patchAvHub(){
  [['me','我的头像（新 APP）',myAvatar(),ini(myName(),'我')],
   [c.id,hn+' 的头像（新 APP）',hisAvatar(c),ini(hn,'他')]].forEach(function(r){
   var row=document.createElement('div');row.className='avh-row';
-  row.innerHTML=avHtml(r[2],'a-load',r[3],44)+'<div class="nm"><b>'+esc(r[1])+'</b><small>点头像或更换，自己设置</small></div>';
+  row.innerHTML=avHtml(r[2],'a-him',r[3],44)+'<div class="nm"><b>'+esc(r[1])+'</b><small>点头像或更换，自己设置</small></div>';
   var btn=document.createElement('button');btn.textContent='更换';
   btn.onclick=function(){pickAvatar(r[0])};
   row.querySelector('.avatar').onclick=function(){pickAvatar(r[0])};
@@ -41561,7 +41560,7 @@ function openAvatarSheet(){
   +'<b>我的头像</b><small>'+esc(myName())+'</small></button>';
  chars().forEach(function(ch){
   rows+='<button class="na102-row" data-who="'+esc(ch.id)+'">'
-   +avHtml(hisAvatar(ch),'a-load',ini(ch.name,'他'),44)
+   +avHtml(hisAvatar(ch),'a-him',ini(ch.name,'他'),44)
    +'<b>'+esc(ch.name||'他')+' 的头像</b><small>梦角</small></button>';
  });
  if(!chars().length)rows+='<p>还没有梦角，先去梦角管理新增一位，就能给他设头像。</p>';
@@ -45426,6 +45425,88 @@ window.__na121={scan:scan,fixOne:fixOne};
 })();
 </script>
 <!--NA121-END-->
-<!--SY_MAIN_END_20261226-121-->
+<style id="naFix122Css">
+/* -122 底部空白带：外壳填满真实可视高度；微信气泡字号跟设置走 */
+html,body{height:100dvh}
+body{margin:0}
+.phone{margin-top:0!important;margin-bottom:0!important}
+#chatScreen .bubble,#chatScreen .chat-bubble,.wx-bubble{font-size:var(--wx-font,14px)!important}
+</style>
+<script id="naFix122">
+(function(){try{
+/* 微信字号：启动即套用保存值，滑杆改动经 applyWxVisualPrefs 即时生效 */
+try{var wp=JSON.parse(localStorage.getItem('l_wx_prefs')||'null');if(wp&&wp.fontSize)document.documentElement.style.setProperty('--wx-font',wp.fontSize+'px')}catch(e){}
+/* 底部空白：实测 .phone 底边与可视底边的差并补满（含字体缩放 zoom 不生效的机型）；键盘打开时只补到键盘上方 */
+var baseInner=0;
+function targetH(){var vv=window.visualViewport,ih=window.innerHeight||document.documentElement.clientHeight||0;if(ih>baseInner)baseInner=ih;if(vv&&baseInner-vv.height>120)return Math.round((vv.offsetTop||0)+vv.height);return Math.round(ih||baseInner)}
+function fit(){try{var p=document.querySelector('.phone');if(!p)return;var t=targetH();if(!t)return;var r=p.getBoundingClientRect();if(Math.abs(t-r.bottom)<=2)return;p.style.removeProperty('height');r=p.getBoundingClientRect();var gap=t-r.bottom;if(Math.abs(gap)<=2||!r.height)return;var zoom=r.height/(p.offsetHeight||r.height);if(!(zoom>0.3&&zoom<3))zoom=1;var h=(p.offsetHeight||r.height)+gap/zoom;if(h>200)p.style.setProperty('height',h+'px','important')}catch(e){}}
+fit();setTimeout(fit,300);setTimeout(fit,1000);setTimeout(fit,2500);
+window.addEventListener('resize',fit);
+window.addEventListener('orientationchange',function(){baseInner=0;setTimeout(fit,250);setTimeout(fit,600)});
+if(window.visualViewport){window.visualViewport.addEventListener('resize',fit);window.visualViewport.addEventListener('scroll',fit)}
+document.addEventListener('focusin',function(){setTimeout(fit,80);setTimeout(fit,350)});
+document.addEventListener('focusout',function(){setTimeout(fit,80);setTimeout(fit,350);setTimeout(fit,700)});
+setInterval(fit,1500);
+window.__na122={fit:fit};
+}catch(e){}})();
+</script>
+<!--NA122-END-->
+<script id="naFix122b">
+(function(){try{
+/* 问卷：编辑页右滑回问卷列表（一层），不直跳桌面；弹层开着先关弹层 */
+var origBack=window.na108Back;
+window.na108Back=function(){
+ try{
+  var modal=document.getElementById('modal');
+  if(modal&&!modal.classList.contains('hidden')&&typeof closeModal==='function'){closeModal();return true}
+  var cur=(typeof activeScreen!=='undefined')?activeScreen:null;
+  if(cur==='qsvEdit'&&typeof setScreen==='function'){setScreen('surveyScreen');return true}
+ }catch(e){}
+ if(origBack)return origBack();
+};
+if(window.NA)NA.back=window.na108Back;
+/* 卡住自救：当前页不是桌面/锁屏却没有任何画面显示时，重新激活；画面不存在则回桌面，不留空白卡死 */
+setInterval(function(){try{
+ var cur=(typeof activeScreen!=='undefined')?activeScreen:null;
+ if(!cur||cur==='homeScreen'||cur==='lockScreen')return;
+ var act=document.querySelector('.screen.active');
+ if(act&&act.id===cur)return;
+ var el=document.getElementById(cur);
+ if(el&&typeof setScreen==='function')setScreen(cur);
+ else if(typeof setScreen==='function')setScreen('homeScreen');
+}catch(e){}},1200);
+/* 录音取消：锁存录音也有真取消按钮；上滑 40px 即进入取消（文档层兜底，不被手势吞） */
+var btn=document.createElement('button');btn.id='na122RecCancel';btn.type='button';btn.textContent='取消录音';
+btn.style.cssText='position:fixed;left:50%;bottom:148px;transform:translateX(-50%);z-index:1000;display:none;border:0;background:rgba(180,40,45,.94);color:#fff;font-size:13px;padding:9px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.22)';
+document.body.appendChild(btn);
+function recOn(){var o=document.getElementById('syRecOv');if(o&&o.style.display!=='none'&&o.style.display!=='')return true;
+ var b=document.getElementById('moruRecBar');if(b&&!b.classList.contains('hidden'))return true;return false}
+setInterval(function(){btn.style.display=recOn()?'block':'none'},250);
+btn.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation()},true);
+btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+ try{__syRecCancel=true;__syRecDown=false;__syRecLatched=false;
+  if(__syRec){var r=__syRec;__syRec=null;clearTimeout(r.timer);try{r.rec.stop()}catch(x){}}
+  else if(typeof syRecUiStop==='function'&&!document.getElementById('moruRecBar'))syRecUiStop();
+ }catch(x){}
+ try{moruRecCancel=true;moruRecDown=false;moruRecLatched=false;
+  if(typeof moruRec!=='undefined'&&moruRec&&moruRec.state==='recording'){try{moruRec.stop()}catch(x){}}
+ }catch(x){}
+ btn.style.display='none';
+},true);
+var startY=null;
+document.addEventListener('pointerdown',function(e){startY=e.clientY},true);
+document.addEventListener('pointermove',function(e){try{
+ if(startY==null||!recOn())return;
+ if(startY-e.clientY>=40){
+  try{if(__syRecDown&&!__syRecLatched){__syRecCancel=true;if(typeof syRecShow==='function')syRecShow(__syRecT0?Math.floor((Date.now()-__syRecT0)/1000):0)}}catch(x){}
+  try{if(moruRecDown&&!moruRecLatched){moruRecCancel=true;if(typeof moruRecPaint==='function')moruRecPaint()}}catch(x){}
+ }
+}catch(x){}},true);
+document.addEventListener('pointerup',function(){startY=null},true);
+window.__na122b={cancelBtn:btn};
+}catch(e){}})();
+</script>
+<!--NA122B-END-->
+<!--SY_MAIN_END_20261226-122-->
 </body>
 </html>
