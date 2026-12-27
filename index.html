@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-157">
+<meta name="sy-version" content="20261226-158">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -7389,18 +7389,18 @@ function freeLoad(){
     现在：原样保留保存的页/位置（含空位），不迁移不收紧不挤页；只补新版新增的
     App 图标。保存前先备份到 l_free_layout_bak_v1，主键坏了/丢了从备份恢复。 */
  let saved=J(FREE_KEY,null);
- if(!(saved&&Array.isArray(saved.pages)&&saved.pages.length>=3)){
+ if(!(saved&&Array.isArray(saved.pages)&&saved.pages.length>=1)){
   const bak=J('l_free_layout_bak_v1',null);
-  if(bak&&Array.isArray(bak.pages)&&bak.pages.length>=3)saved=bak;
+  if(bak&&Array.isArray(bak.pages)&&bak.pages.length>=1)saved=bak;
  }
- if(saved&&Array.isArray(saved.pages)&&saved.pages.length>=3){
+ if(saved&&Array.isArray(saved.pages)&&saved.pages.length>=1){
   __free={standee:saved.standee===0?0:1,v12:1,pages:saved.pages.map(pg=>Array.isArray(pg)?pg.filter(it=>it&&typeof it.k==='string'&&!WG_REMOVED.includes(it.k)).map(it=>{const[w,h]=freeSize(it.k);return{k:it.k,x:Math.max(0,Math.min(4-w,it.x|0)),y:Math.max(0,Math.min(20,it.y|0)),w,h}}):[])};
   const seen=new Set();__free.pages.forEach(pg=>pg.forEach(it=>seen.add(it.k)));
   let added=false;
   Object.keys(APPS).forEach(id=>{if(!seen.has('app:'+id)&&(!id.startsWith('na')||id==='nastore'||(window.__na98HostInstalled&&window.__na98HostInstalled(id)))){freeInsert(1,{k:'app:'+id,x:0,y:99,w:1,h:1});added=true}});
   ['home:date','home:status'].forEach((k,i)=>{if(!seen.has(k)){freeInsert(0,{k,x:i*2,y:0,w:2,h:1});added=true}});
   if(added||!saved.v12)freePersist();
- }else{__free=freeDefault();deoverlapLayout();normalizeOverflow();freePersist()}
+ }else{const __bak158=ls('l_free_layout_bak_v1');__free=freeDefault();deoverlapLayout();normalizeOverflow();freePersist();if(__bak158){try{lsSet('l_free_layout_bak_v1',__bak158)}catch(e){}}}
  return __free;
 }
 
@@ -7506,6 +7506,7 @@ function freePlace(pg,it,x,y){
  });
 }
 function freePersist(){
+ __free.ts=Date.now();
  lsSet(FREE_KEY,JSON.stringify(__free));
  try{lsSet('l_free_layout_bak_v1',JSON.stringify(__free))}catch(e){}
  try{lsSet('l_home_standee',__free.standee===0?'0':'1')}catch(e){}
@@ -27508,7 +27509,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-157',SY_SW_VER=316;
+var SY_VERSION='20261226-158',SY_SW_VER=317;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -27716,9 +27717,10 @@ function fetchShellProg(onPct){
 function forceUpdate(){
  window.__syManualUpd153=1;
  if(forcing){try{toast('正在更新，稍等一下')}catch(_){}return}forcing=true;
+var __fuT=setTimeout(function(){if(forcing)fail('更新下载太久了，先继续用，完全关掉再打开会自动更新')},60000);
  updPillText('正在下载新版…');
  try{toast('发现新版本，正在更新…')}catch(_){}
- var fail=function(msg){forcing=false;if(pendingVer)updSnooze(pendingVer,600000);try{var b=document.getElementById('syUpdPill');if(b)b.remove()}catch(e){}try{toast(msg||'新版还没完全上线，先继续用，完全关掉再打开会自动更新')}catch(_){}};
+ var fail=function(msg){if(!forcing)return;clearTimeout(__fuT);forcing=false;if(pendingVer)updSnooze(pendingVer,600000);try{var b=document.getElementById('syUpdPill');if(b)b.remove()}catch(e){}try{toast(msg||'新版还没完全上线，先继续用，完全关掉再打开会自动更新')}catch(_){}};
  Promise.all([fetchT('./app/version.json?t='+Date.now(),true),fetchT('./sw.js?__vcheck='+Date.now(),false)]).then(function(rs){
   var j=rs[0],t=rs[1];
   if(apkNewer(j)){forcing=false;try{var b=document.getElementById('syUpdPill');if(b)b.remove()}catch(e){}showApkBar(j,true);return}
@@ -27747,7 +27749,7 @@ function forceUpdate(){
      }).catch(function(){return false});
     })).then(function(rs){return rs.some(Boolean)});
    };
-   cacheShell().then(function(okCache){if(!okCache){fail();return}return waitSw().then(function(){forcing=false;if(!canApply(true)){pendingVer='web'+ver;showUpdPill();try{toast('解锁后自动更新，不打断输密码')}catch(_){}clearTimeout(updTimer);updTimer=setTimeout(function(){if(pendingVer&&!reloading)maybeReload(pendingVer,{manual:true})},3000);return}doReload('web'+ver,true)})});
+   Promise.race([cacheShell(),new Promise(function(r){setTimeout(function(){r(false)},20000)})]).then(function(okCache){if(!okCache){fail();return}return waitSw().then(function(){forcing=false;if(!canApply(true)){pendingVer='web'+ver;showUpdPill();try{toast('解锁后自动更新，不打断输密码')}catch(_){}clearTimeout(updTimer);updTimer=setTimeout(function(){if(pendingVer&&!reloading)maybeReload(pendingVer,{manual:true})},3000);return}doReload('web'+ver,true)})});
   }).catch(function(){fail()});
  }).catch(function(){fail('检查更新失败，请确认网络后再试')});
 }
@@ -32183,8 +32185,7 @@ async function applyAll(payload){
  if(!merged['pc_characters_v1']&&old['pc_characters_v1'])merged['pc_characters_v1']=old['pc_characters_v1'];
  try{var _oc=JSON.parse(old['pc_characters_v1']||'[]'),_nc=JSON.parse(merged['pc_characters_v1']||'[]');
   if(Array.isArray(_oc)&&_oc.length&&(!Array.isArray(_nc)||!_nc.length))merged['pc_characters_v1']=old['pc_characters_v1']}catch(e){}
- if(old['l_free_layout_bak_v1']&&!merged['l_free_layout_bak_v1'])merged['l_free_layout_bak_v1']=old['l_free_layout_bak_v1'];
- if(old['l_free_layout_v1']&&!merged['l_free_layout_v1'])merged['l_free_layout_v1']=old['l_free_layout_v1'];
+try{var _layTs=function(r){try{return Number(JSON.parse(r||'null').ts)||0}catch(e){return 0}}; if(old['l_free_layout_v1']&&_layTs(old['l_free_layout_v1'])>=_layTs(merged['l_free_layout_v1']))merged['l_free_layout_v1']=old['l_free_layout_v1']; if(old['l_free_layout_bak_v1']&&_layTs(old['l_free_layout_bak_v1'])>=_layTs(merged['l_free_layout_bak_v1']))merged['l_free_layout_bak_v1']=old['l_free_layout_bak_v1']}catch(e){}
  for(var k in old)LSX.removeItem(k);
  for(var k2 in merged){if(!secret(k2))LSX.setItem(k2,merged[k2])}
  if(LSX.flush)await LSX.flush();
@@ -54538,6 +54539,218 @@ window.__na157={watchdog:watchdog,flushSave:flushSave};
 }catch(e){try{console.error('na157',e)}catch(_){}}})();
 </script>
 <!--NA157-END-->
-<!--SY_MAIN_END_20261226-157-->
+<!--NA158-START-->
+<style id="naFix158Css">
+/* na158 點不開根除:已消失/已隱藏的覆蓋層絕不吃點擊;toast 不擋手 */
+.sy-splash.sy-fade,#syGate.sy-gate-hide,#lockScreen.hidden,#pinEntry.hidden{pointer-events:none!important}
+.toast,#toast{pointer-events:none!important}
+#na158Rescue{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:80;border:0;border-radius:999px;padding:10px 18px;background:rgba(255,255,255,.94);color:#444;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2);cursor:pointer;pointer-events:auto}
+</style>
+<script id="naFix158">
+/* naFix158 下載卡只能滑點不開 / 解鎖卡 / 更新丟布局 根除。
+   點不開:更新下載無總時限、寫快取可無限掛(定點補丁給 forceUpdate
+   總逾時+cacheShell 逾時,失敗解鎖藥丸);已淡出封面/已隱藏登入門/
+   鎖屏/密碼盤/toast 若還留著吃點擊,桌面能滑但圖標全死——看門狗
+   當場撤掉這類透明覆蓋層;藥丸禁用太久無進度就移除,不無限卡。
+   存儲滿:舊版外殼快取一版一份 5MB+ 累積,寫入失敗/下載卡死/
+   解鎖異常同源——只保留最高版外殼快取,其餘舊殼快取清掉騰空間
+   (不碰 localStorage/IndexedDB 用戶資料)。
+   解鎖:點鎖屏 400ms 內主程式沒開密碼盤也沒解鎖,就自己接手
+   (無密碼直接進;有密碼開盤,正確密碼由 156 多層驗證放行);
+   __earlyPin 掛著但密碼盤已隱藏的死狀態當場清掉;久卡出現救援鈕。
+   布局:鏡像一份到 localStorage(不依賴 LSX/IDB);更新後布局被
+   預設/舊快照蓋掉且明顯變少、鏡像又不比現布局舊時,還原鏡像
+   重載一次(每版一次,不循環;使用者自己重置布局 ts 更新,不還原)。 */
+(function(){try{
+function $(id){return document.getElementById(id)}
+function vis(el){if(!el)return false;try{var cs=getComputedStyle(el);
+ if(cs.display==='none'||cs.visibility==='hidden')return false;
+ var r=el.getBoundingClientRect();return r.width>0&&r.height>0}catch(e){return false}}
+
+/* ---------- 透明覆蓋層清理 ---------- */
+var pillTxt='',pillSince=0;
+function clearBlockers(){
+ try{
+  var sp=$('sySplash');
+  if(sp&&sp.style.display!=='none'){
+   if(sp.classList.contains('sy-fade')){sp.style.pointerEvents='none';sp.style.display='none';window.__xzSplashPending=false}
+   else if(window.__appReady&&vis($('lockScreen'))&&!$('lockScreen').classList.contains('hidden')){
+    /* 鎖屏已是真界面,封面還蓋在上面(z9999)點鎖屏全被封面吃掉 */
+    sp.classList.add('sy-fade');sp.style.pointerEvents='none';sp.style.display='none';window.__xzSplashPending=false}
+  }
+  var g=$('syGate');
+  if(g&&g.classList.contains('sy-gate-hide')){g.style.display='none';g.style.pointerEvents='none'}
+  var l=$('lockScreen');
+  if(l&&l.classList.contains('hidden'))l.style.pointerEvents='none';
+  else if(l)l.style.pointerEvents='';
+  var p=$('pinEntry');
+  if(p&&p.classList.contains('hidden')){
+   p.style.pointerEvents='none';
+   if(window.__earlyPin)window.__earlyPin=0; /* 死狀態:attemptUnlock 被它擋死 */
+  }else if(p)p.style.pointerEvents='';
+  /* 更新藥丸禁用且文字久不變=下載掛死:移除,不無限卡(定點補丁另有總逾時解鎖) */
+  var pill=$('syUpdPill');
+  if(pill){
+   if(pill.disabled&&pill.textContent===pillTxt){
+    if(pillSince&&Date.now()-pillSince>70000){pill.remove();pillTxt='';pillSince=0;
+     try{if(typeof toast==='function')toast('更新下载太久了，先继续用，完全关掉再打开会自动更新')}catch(e){}}
+   }else{pillTxt=pill.textContent;pillSince=Date.now()}
+  }else{pillTxt='';pillSince=0}
+  var ban=$('lUpdBanner');
+  if(ban&&ban.style.display!=='none'){
+   var bb=ban.querySelector('button');
+   if(bb&&bb.disabled){
+    if(!ban.__t158)ban.__t158=Date.now();
+    else if(Date.now()-ban.__t158>25000){ban.style.display='none';ban.__t158=0}
+   }else ban.__t158=0;
+  }
+ }catch(e){}
+}
+
+/* ---------- 舊外殼快取清理(騰存儲,不碰用戶資料) ---------- */
+var purged158=false;
+function purgeOldShellCaches(){
+ if(purged158||!window.caches)return;purged158=true;
+ caches.keys().then(function(keys){
+  var shells=keys.filter(function(k){
+   return (k.indexOf('pocket-companion-')===0||k.indexOf('l-companion-')===0)&&
+          k.indexOf('-runtime')<0});
+  if(shells.length<=1)return;
+  return Promise.all(shells.map(function(k){
+   return caches.open(k).then(function(c){return c.match('./__sy_shell_ver')})
+    .then(function(m){return m?m.text():''})
+    .then(function(t){var v=0;try{v=JSON.parse(t).ver||0}catch(e){}
+     var mv=k.match(/-v(\d+)$/);return{k:k,ver:v,sw:mv?+mv[1]:0}})
+    .catch(function(){return{k:k,ver:0,sw:0}});
+  })).then(function(list){
+   list.sort(function(a,b){return (b.ver-a.ver)||(b.sw-a.sw)});
+   /* 只留最高版一份,其餘舊殼全清;最高版就是正在用的/待更新的,不動 */
+   list.slice(1).forEach(function(x){try{caches.delete(x.k)}catch(e){}});
+  });
+ }).catch(function(){});
+}
+setTimeout(purgeOldShellCaches,4000);
+window.addEventListener('lsx-fail',function(){purged158=false;setTimeout(purgeOldShellCaches,300)});
+
+/* ---------- 解鎖救援 ---------- */
+var lockSince=0,rescueBtn=null;
+function hideRescue158(){if(rescueBtn)rescueBtn.style.display='none'}
+function openPin158(){
+ window.__earlyPin=1;
+ var p=$('pinEntry');if(p){p.classList.remove('hidden');p.style.pointerEvents=''}
+ hideRescue158();
+}
+function rescueUnlock(){
+ try{
+  var l=$('lockScreen');if(!l||l.classList.contains('hidden'))return;
+  var p=$('pinEntry');
+  if(p&&!p.classList.contains('hidden'))return; /* 密碼盤已開,等輸入 */
+  var decide=function(h){
+   if(h===''){ /* 多層確認無密碼 */
+    if(window.__na156&&window.__na156.unlock)window.__na156.unlock();
+    else{l.classList.add('hidden');window.__earlyUnlocked=1}
+    hideRescue158();return;
+   }
+   openPin158(); /* 有密碼或讀不到:開盤,156 多層驗證放行正確密碼 */
+  };
+  if(window.__na156&&window.__na156.refreshTrueHash)window.__na156.refreshTrueHash(decide);
+  else{
+   var h=null;try{h=window.LSX&&LSX.getItem('l_lock_pin_hash')}catch(e){}
+   decide(h||'');
+  }
+ }catch(e){}
+}
+/* 點鎖屏後主程式沒反應就接手(pointerdown capture,只觀察不攔截) */
+document.addEventListener('pointerdown',function(e){
+ try{
+  var l=$('lockScreen');
+  if(!l||l.classList.contains('hidden'))return;
+  if(!e.target||!e.target.closest||!e.target.closest('#lockScreen'))return;
+  if(e.target.closest('#pinEntry,.lock-round,#na158Rescue,#na156Rescue'))return;
+  setTimeout(function(){
+   var l2=$('lockScreen'),p=$('pinEntry');
+   if(l2&&!l2.classList.contains('hidden')&&(!p||p.classList.contains('hidden')))rescueUnlock();
+  },400);
+ }catch(_){}
+},true);
+function lockWatch(){
+ try{
+  var l=$('lockScreen');
+  if(!l||l.classList.contains('hidden')||window.__earlyUnlocked){lockSince=0;hideRescue158();return}
+  if(!lockSince)lockSince=Date.now();
+  var waited=Date.now()-lockSince;
+  var p=$('pinEntry'),pinOpen=p&&!p.classList.contains('hidden');
+  var hintEl=l.querySelector('.lock-swipe-hint');
+  var hintTxt=hintEl?hintEl.textContent:'';
+  var stuck=(waited>5000&&/正在进入|正在载入|加载失败/.test(hintTxt))||
+            (pinOpen&&waited>25000)||
+            (waited>15000&&!pinOpen);
+  if(!stuck)return;
+  if(!rescueBtn){
+   rescueBtn=document.createElement('button');
+   rescueBtn.id='na158Rescue';rescueBtn.type='button';
+   rescueBtn.textContent='进不去？点这里重试进入';
+   rescueBtn.addEventListener('click',function(e){e.stopPropagation();rescueUnlock()});
+   l.appendChild(rescueBtn);
+  }
+  rescueBtn.style.display='';
+ }catch(e){}
+}
+
+/* ---------- 布局鏡像與還原 ---------- */
+var MKEY='l_free_layout_mirror158';
+function parseLay(raw){
+ try{var o=typeof raw==='string'?JSON.parse(raw):raw;
+  if(!o||!Array.isArray(o.pages)||!o.pages.length)return null;
+  var n=0;o.pages.forEach(function(pg){if(Array.isArray(pg))n+=pg.length});
+  return{o:o,n:n,ts:Number(o.ts)||0};
+ }catch(e){return null}
+}
+function curLayout(){
+ var raw=null;
+ try{raw=window.LSX&&LSX.getItem('l_free_layout_v1')}catch(e){}
+ if(!raw){try{raw=localStorage.getItem('l_free_layout_v1')}catch(e){}}
+ return parseLay(raw);
+}
+function mirrorLayout(){
+ try{
+  var cur=curLayout();if(!cur||cur.n<6)return;
+  var mir=parseLay(localStorage.getItem(MKEY));
+  if(mir&&mir.ts>cur.ts&&cur.ts)return; /* 現布局較舊(可能被舊快照蓋),不覆寫鏡像 */
+  if(mir&&mir.n>cur.n+5&&!cur.ts)return;
+  localStorage.setItem(MKEY,JSON.stringify(cur.o));
+ }catch(e){}
+}
+function restoreLayoutIfLost(){
+ try{
+  var mir=parseLay(localStorage.getItem(MKEY));
+  if(!mir||mir.n<8)return;
+  var cur=curLayout();
+  var lost=!cur||(mir.n-cur.n>=6&&(!cur.ts||mir.ts>=cur.ts));
+  if(!lost)return;
+  var ver=window.SY_VERSION||window.L_VERSION||'';
+  var flag='na158_lay_restore_'+ver;
+  try{if(sessionStorage.getItem(flag)==='1')return;sessionStorage.setItem(flag,'1')}catch(e){}
+  var raw=JSON.stringify(mir.o);
+  try{if(window.LSX)LSX.setItem('l_free_layout_v1',raw)}catch(e){}
+  try{localStorage.setItem('l_free_layout_v1',raw)}catch(e){}
+  try{if(window.LSX&&LSX.flush)LSX.flush()}catch(e){}
+  setTimeout(function(){location.reload()},350);
+ }catch(e){}
+}
+setTimeout(restoreLayoutIfLost,2500);
+setInterval(mirrorLayout,3000);
+window.addEventListener('pagehide',mirrorLayout);
+document.addEventListener('visibilitychange',function(){if(document.hidden)mirrorLayout()});
+
+setInterval(function(){clearBlockers();lockWatch()},700);
+clearBlockers();
+window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
+ purgeOldShellCaches:purgeOldShellCaches,mirrorLayout:mirrorLayout,
+ restoreLayoutIfLost:restoreLayoutIfLost};
+}catch(e){try{console.error('na158',e)}catch(_){}}})();
+</script>
+<!--NA158-END-->
+<!--SY_MAIN_END_20261226-158-->
 </body>
 </html>
