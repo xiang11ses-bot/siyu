@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-138">
+<meta name="sy-version" content="20261226-139">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5510,7 +5510,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <h3>表情包库</h3>
 <p>在这里集中导入、批量删除表情包。微信 / iMessage / moru / Instagram / Threads / 传讯 / 微博私信的表情包面板都从这里取，点一个发一个，面板不收起可以连发。支持 GIF 动图（单个不超过 3MB），导入后聊天里会动。</p>
 <div class="row" style="margin-top:10px"><button id="stkLibImport">＋ 导入表情包（可多选）</button><button id="stkLibBatch">批量删除</button><button id="stkLibDelSel" class="hidden">删除所选</button></div>
-<input type="file" id="stkLibFile" accept="image/*,.gif,.webp,.png,.jpg,.jpeg,image/gif,image/webp" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+<input type="file" id="stkLibFile" accept="image/*" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
 <div class="subnote" id="stkLibCount" style="margin-top:8px"></div>
 <div class="sticker-grid" id="stkLibGrid" style="margin-top:10px"></div>
 </div>
@@ -27234,7 +27234,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-138',SY_SW_VER=297;
+var SY_VERSION='20261226-139',SY_SW_VER=298;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -48315,6 +48315,41 @@ window.__na138={repairDesk:repairDesk138,repairSurvey:repairSurvey138,cleanSur:c
 }catch(e){}})();
 </script>
 <!--NA138-END-->
-<!--SY_MAIN_END_20261226-138-->
+<!--NA139-START-->
+<script id="naFix139">
+/* naFix139 表情包点「文件」空白:
+   根因:表情包 input 的 accept 混写 image/* + .gif/.webp 等扩展名 + 重复 MIME,
+   部分安卓文件管理器(DocumentsUI)按扩展名过滤后显示空白,相机入口却正常。
+   修:表情包选图统一只用 image/*(GIF/WebP 本来就包含在内),不带扩展名、
+   不带 capture;导入按钮点击前先修正,动态生成的表情包框也一起修正。 */
+(function(){try{
+function fix139(inp){
+ if(!inp||inp.type!=='file')return;
+ var id=inp.id||'';
+ var acc=inp.getAttribute('accept')||'';
+ var isStk=(id==='stkLibFile'||id==='stkSetFile'||id==='thStFile')||acc.indexOf('.gif')>=0;
+ if(!isStk)return;
+ if(acc!=='image/*')inp.setAttribute('accept','image/*');
+ inp.removeAttribute('capture');
+ inp.classList.remove('hidden');
+ if(inp.style.display==='none')inp.style.display='';
+}
+function fixAll139(){
+ ['stkLibFile','stkSetFile','thStFile'].forEach(function(id){fix139(document.getElementById(id))});
+ var list=document.querySelectorAll('input[type="file"][accept*=".gif"]');
+ for(var i=0;i<list.length;i++)fix139(list[i]);
+}
+document.addEventListener('click',function(e){
+ var t=e.target;
+ if(t&&t.closest&&t.closest('#stkLibImport,#stkSetImport'))fixAll139();
+},true);
+fixAll139();
+setTimeout(fixAll139,600);setTimeout(fixAll139,1500);setTimeout(fixAll139,3000);
+setInterval(fixAll139,2500);
+window.__na139={fixAll:fixAll139};
+}catch(e){}})();
+</script>
+<!--NA139-END-->
+<!--SY_MAIN_END_20261226-139-->
 </body>
 </html>
