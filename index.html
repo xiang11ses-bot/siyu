@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-165">
+<meta name="sy-version" content="20261226-166">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -229,7 +229,7 @@ function tick(){
  }catch(e){}
 }
 window.__na154={uiVisible:uiVisible,ensureUI:ensureUI,showCover:showCover,tick:tick};
-setInterval(tick,400);tick();
+setInterval(tick,1200); /*166 降頻防聊天閃*/tick();
 })();
 </script>
 <!--NA154-END-->
@@ -414,7 +414,7 @@ function tick(){
   }else{lockSince=0;if(btn&&!lockVisible())btn.style.display='none'}
  }catch(e){}
 }
-setInterval(tick,500);
+setInterval(tick,1500); /*166 降頻*/
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
 window.__na159={rescue:rescue,enter:enter,tick:tick,readHash:readHash};
 }catch(e){try{console.error('na159',e)}catch(_){}}})();
@@ -715,12 +715,177 @@ window.__na159={rescue:rescue,enter:enter,tick:tick,readHash:readHash};
        sp.classList.add('sy-fade');sp.style.pointerEvents='none';
        setTimeout(function(){try{sp.style.display='none'}catch(e){}},400)}}catch(e){}}
  }catch(e){}}
- var iv=setInterval(tick,700);tick();
+ var iv=setInterval(tick,2500);tick(); /*166 降頻*/
  setTimeout(function(){clearInterval(iv);setInterval(tick,3000)},120000);
  window.__na165={tick:tick,wrap:wrap,mirror:mirror,mergeTails:mergeTails,heightRescue:heightRescue};
 }catch(e){}})();
 </script>
 <!--NA165-END-->
+<!--NA166-START-->
+<script>/* na166 聊天閃/換界面卡/開屏卡14%55%/拍照讀取失敗(頁面側,head最早)。
+   聊天閃:十幾個週期任務每300-900ms掃DOM/強制佈局,定點補丁降頻;
+     本模組只做便宜檢查(getElementById),多個.screen同時active時只留一個
+     (救援曾把home加active不撤舊頁,換界面就卡/閃)。
+   開屏卡14/55%:進度是假計時,主程式解析慢就凍住;點進入時若真界面
+     DOM已在(登入門/鎖屏/桌面)就直接撤封面,不等uiVisible計算;
+     就緒自動撤;久等顯示已等秒數不假死;14秒未就緒也撤到鎖屏等,
+     不把人關在封面外。
+   拍照讀取失敗:舊readImage全尺寸FileReader+Image解碼,大圖/HEIC/慢機
+     直接失敗。166多路:縮放解碼(createImageBitmap resize)→objectURL
+     解碼→FileReader,每路逾時,最後小尺寸重試;實在解不了才回原圖。 */
+(function(){try{
+ var t0=Date.now();window.__syBoot166=t0;
+ function $(id){return document.getElementById(id)}
+ function splashOn(){var sp=$('sySplash');return !!(sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade'))}
+ function dismissSplash(){
+  var sp=$('sySplash');if(!sp||sp.style.display==='none')return false;
+  sp.classList.add('sy-fade');sp.style.pointerEvents='none';
+  window.__syEnterPending=1;
+  setTimeout(function(){try{sp.style.display='none';window.__xzSplashPending=false}catch(e){}},380);
+  return true;
+ }
+ function realDom(){return !!($('syGate')||$('lockScreen')||$('homeScreen'))}
+ function showLockWait(){
+  try{var l=$('lockScreen');
+   if(l&&!window.__earlyUnlocked){l.classList.remove('booting');
+    var sh=l.querySelector('.lock-swipe-hint');
+    if(sh&&!window.__appReady)sh.textContent='正在载入，请稍候…';}
+  }catch(e){}
+ }
+ function fixScreens(){
+  try{
+   if(!window.__appReady||splashOn())return;
+   var act=document.querySelectorAll('.screen.active');
+   if(act.length>1){
+    var want=null;try{want=sessionStorage.getItem('sy_screen')}catch(e){}
+    var keep=null,i;
+    for(i=0;i<act.length;i++)if(want&&act[i].id===want)keep=act[i];
+    if(!keep)for(i=act.length-1;i>=0;i--)if(act[i].id!=='homeScreen'){keep=act[i];break}
+    if(!keep)keep=act[act.length-1];
+    for(i=0;i<act.length;i++)if(act[i]!==keep){act[i].classList.remove('active');act[i].style.transform=''}
+   }else if(act.length===0){
+    var l=$('lockScreen'),g=$('syGate');
+    var lockOn=l&&!l.classList.contains('hidden');
+    var gateOn=g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none';
+    if(!lockOn&&!gateOn){var h=$('homeScreen');
+     if(h){h.classList.add('active');h.style.visibility='visible'}}
+   }
+  }catch(e){}
+ }
+ var lastHint=0;
+ function tick(){try{
+  try{console.log('SIYU_CMD:bootAlive166:1')}catch(e){}
+  var now=Date.now(),waited=now-t0;
+  if(splashOn()){
+   if(window.__appReady){dismissSplash()}
+   else if(waited>14000&&realDom()){showLockWait();dismissSplash()}
+   else if(waited>6000&&now-lastHint>1000){
+    lastHint=now;
+    var h=$('syLoadHint');
+    if(h)h.textContent='正在载入… 已等'+Math.round(waited/1000)+'秒，点「进入岛屿」';
+   }
+  }
+  fixScreens();
+ }catch(e){}}
+ /* 點進入:真界面DOM已在就撤封面,不等主程式就緒/uiVisible */
+ document.addEventListener('click',function(e){
+  try{
+   if(!splashOn())return;
+   var t=e.target;
+   if(t&&t.closest&&t.closest('#syEnterBtn,#syEnterBtn2')&&realDom()){
+    showLockWait();dismissSplash();
+   }
+  }catch(_){}
+ },true);
+ /* ---------- 拍照/圖片多路解碼 ---------- */
+ function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,rej){
+  setTimeout(function(){rej(new Error('timeout'))},ms)})])}
+ function canvasOut(src,w,h,max,png){
+  var s=Math.min(1,(max||1080)/Math.max(w,h,1));
+  var c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));
+  var x=c.getContext('2d');
+  if(!png){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+  x.drawImage(src,0,0,c.width,c.height);
+  return c.toDataURL(png?'image/png':'image/jpeg',.85);
+ }
+ function viaBitmap(file,max,png){
+  if(typeof createImageBitmap!=='function')return Promise.reject(new Error('no bitmap'));
+  var opts={};
+  try{opts={resizeWidth:max||1080,resizeQuality:'high'}}catch(e){}
+  return withTimeout(createImageBitmap(file,opts),9000).then(function(bm){
+   try{var out=canvasOut(bm,bm.width,bm.height,Math.max(max||1080,bm.width),png);
+    if(bm.close)bm.close();return out}
+   catch(e){if(bm.close)bm.close();throw e}
+  }).catch(function(){
+   /* resize選項不被支援時退回普通bitmap */
+   return withTimeout(createImageBitmap(file),9000).then(function(bm){
+    try{var out=canvasOut(bm,bm.width,bm.height,max,png);
+     if(bm.close)bm.close();return out}
+    catch(e){if(bm.close)bm.close();throw e}});
+  });
+ }
+ function viaObjectUrl(file,max,png){
+  return new Promise(function(res,rej){
+   var url;
+   try{url=URL.createObjectURL(file)}catch(e){rej(e);return}
+   var im=new Image(),done=false;
+   var fin=function(fn,v){if(done)return;done=true;
+    try{URL.revokeObjectURL(url)}catch(e){}fn(v)};
+   var to=setTimeout(function(){fin(rej,new Error('img timeout'))},12000);
+   im.onload=function(){clearTimeout(to);
+    try{fin(res,canvasOut(im,im.naturalWidth||im.width,im.naturalHeight||im.height,max,png))}
+    catch(e){fin(rej,e)}};
+   im.onerror=function(){clearTimeout(to);fin(rej,new Error('img error'))};
+   im.src=url;
+  });
+ }
+ function viaReader(file,max,png){
+  return new Promise(function(res,rej){
+   var r=new FileReader();
+   r.onerror=function(){rej(r.error||new Error('reader'))};
+   r.onload=function(){
+    var im=new Image();
+    im.onerror=function(){rej(new Error('decode'))};
+    im.onload=function(){
+     try{res(canvasOut(im,im.naturalWidth||im.width,im.naturalHeight||im.height,max,png))}
+     catch(e){rej(e)}};
+    im.src=r.result;
+   };
+   r.readAsDataURL(file);
+  });
+ }
+ function rawDataUrl(file){
+  return new Promise(function(res,rej){
+   var r=new FileReader();
+   r.onload=function(){res(r.result)};
+   r.onerror=function(){rej(r.error||new Error('raw'))};
+   r.readAsDataURL(file);
+  });
+ }
+ window.__readImage166=function(file,max,png){
+  max=max||1080;
+  if(!file)return Promise.reject(new Error('no file'));
+  var isGifWebp=/gif|webp/i.test(file.type||'')||/\.(gif|webp)$/i.test(file.name||'');
+  if(isGifWebp&&file.size<=3*1024*1024)return rawDataUrl(file);
+  return viaBitmap(file,max,png)
+   .catch(function(){return viaObjectUrl(file,max,png)})
+   .catch(function(){return viaReader(file,max,png)})
+   .catch(function(){return viaObjectUrl(file,Math.min(720,max),png)})
+   .catch(function(){
+    /* 解不了(HEIC等):小圖回原圖讓能顯示的瀏覽器顯示,大圖不塞爆存儲 */
+    if(file.size&&file.size<=6*1024*1024)return rawDataUrl(file);
+    throw new Error('照片读取失败');
+   });
+ };
+ var iv=setInterval(tick,600);tick();
+ setTimeout(function(){clearInterval(iv);setInterval(tick,3000)},90000);
+ window.__na166={tick:tick,dismissSplash:dismissSplash,fixScreens:fixScreens,
+  readImage:window.__readImage166};
+}catch(e){}})();
+</script>
+<!--NA166-END-->
+
 
 
 
@@ -8462,6 +8627,7 @@ if(activeScreen==='wechatScreen')renderWechatSuite();
 if(activeScreen==='imsgContactsScreen')renderImContacts();
 }
 function readImage(file,max,png){
+if(window.__readImage166)return window.__readImage166(file,max,png); /*166 多路解碼防照片讀取失敗*/
 return new Promise((resolve,reject)=>{
 if(file&&(/gif/i.test(file.type||'')||/\.gif$/i.test(file.name||'')||/webp/i.test(file.type||'')||/\.webp$/i.test(file.name||''))&&file.size<=3*1024*1024){
 const rr=new FileReader();rr.onerror=reject;rr.onload=()=>resolve(rr.result);rr.readAsDataURL(file);return}
@@ -28004,7 +28170,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-165',SY_SW_VER=324;
+var SY_VERSION='20261226-166',SY_SW_VER=325;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -53689,7 +53855,7 @@ function tick150b(){
  var view=document.getElementById('syBlockView');
  if(view&&IS_SIYU&&!document.getElementById('na150BlockCard'))paintBlockCard();
 }
-setInterval(tick150b,900);tick150b();
+setInterval(tick150b,3000); /*166 降頻*/tick150b();
 setInterval(function(){begTick();purgeWeibo()},20000);
 setTimeout(begTick,3000);
 window.__na150b={isBlocked:isBlocked,block:doBlock,unblock:doUnblock,
@@ -53846,7 +54012,7 @@ var tries=0;
 var iv=setInterval(function(){tries++;if(wrapRenderLog()||tries>40)clearInterval(iv)},400);
 wrapRenderLog();
 enforce();
-setInterval(enforce,250);
+setInterval(enforce,2000); /*166 降頻*/
 window.addEventListener('resize',enforce);
 window.addEventListener('orientationchange',function(){baseFull=0;setTimeout(enforce,250);setTimeout(enforce,600)});
 if(window.visualViewport){
@@ -54155,7 +54321,7 @@ idbWorks151(function(store){if(store){works2Idb=store;works2Sig='';reconcileWork
 reconcileWorks151();
 setTimeout(reconcileWorks151,600);
 setTimeout(reconcileWorks151,1800);
-setInterval(function(){wrapForceDelete151();reconcileWorks151()},1500);
+setInterval(function(){wrapForceDelete151();reconcileWorks151()},8000); /*166 降頻*/
 document.addEventListener('visibilitychange',function(){
  if(!document.hidden)reconcileWorks151();
 });
@@ -54212,7 +54378,7 @@ function cg152Read(f){
     r.readAsDataURL(f);
    }catch(e){fail(e)}
   };
-  setTimeout(function(){if(!done)fallback()},6000);
+  setTimeout(function(){if(!done){try{readImage(f,720).then(fin).catch(fallback)}catch(e){fallback()}}},9000); /*166 小尺寸重試*/
   try{
    if(typeof readImage==='function'){
     readImage(f,1080).then(fin).catch(fallback);
@@ -54398,7 +54564,7 @@ function watch152(phone){
  }
 }
 enforce152();
-setInterval(enforce152,300);
+setInterval(enforce152,2000); /*166 降頻*/
 window.addEventListener('resize',enforce152);
 window.addEventListener('orientationchange',function(){
  lastH=0;lastKb=null;setTimeout(enforce152,250);setTimeout(enforce152,600);
@@ -54615,7 +54781,7 @@ function watch(phone){
  }
 }
 enforce();
-setInterval(enforce,300);
+setInterval(enforce,1000); /*166 降頻防聊天閃*/
 window.addEventListener('resize',enforce);
 window.addEventListener('orientationchange',function(){
  maxFull=0;lastH=0;lastKb=null;lastW=0;
@@ -54906,7 +55072,7 @@ try{
   localStorage.removeItem('sy_chars_mirror_v1')}catch(_){}
 }
 readMirror();refreshTrueHash();
-setInterval(syncMirror,2000);
+setInterval(syncMirror,6000); /*166 降頻*/
 
 /* 卡住救援出路:鎖屏可見且久無進展 → 可點按鈕,絕不無限卡 */
 var lockSeenSince=0,rescueBtn=null;
@@ -54953,7 +55119,7 @@ function watchdog(){
   rescueBtn.style.display='';
  }catch(e){}
 }
-setInterval(watchdog,600);watchdog();
+setInterval(watchdog,2000);watchdog(); /*166 降頻*/
 
 window.__na156={kbTop:kbTop,userScrolling:userScrolling,unlock:unlock156,
  syncMirror:syncMirror,refreshTrueHash:refreshTrueHash,retryEnter:retryEnter,
@@ -55015,7 +55181,7 @@ function watchdog(){
   }
  }catch(e){}
 }
-setInterval(watchdog,500);
+setInterval(watchdog,1500); /*166 降頻*/
 /* 發送後:鍵盤開/收落定再校準高度,界面不凍在半高 */
 document.addEventListener('click',function(e){
  try{
@@ -55234,11 +55400,11 @@ function restoreLayoutIfLost(){
  }catch(e){}
 }
 setTimeout(restoreLayoutIfLost,2500);
-setInterval(mirrorLayout,3000);
+setInterval(mirrorLayout,10000); /*166 降頻*/
 window.addEventListener('pagehide',mirrorLayout);
 document.addEventListener('visibilitychange',function(){if(document.hidden)mirrorLayout()});
 
-setInterval(function(){clearBlockers();lockWatch()},700);
+setInterval(function(){clearBlockers();lockWatch()},2000); /*166 降頻*/
 clearBlockers();
 window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
  purgeOldShellCaches:purgeOldShellCaches,mirrorLayout:mirrorLayout,
@@ -55246,6 +55412,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-165-->
+<!--SY_MAIN_END_20261226-166-->
 </body>
 </html>
