@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-143">
+<meta name="sy-version" content="20261226-144">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27307,7 +27307,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-143',SY_SW_VER=302;
+var SY_VERSION='20261226-144',SY_SW_VER=303;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -49300,9 +49300,138 @@ window.__na142b={applyWall:applyWall142,pinsRead:pinsRead142,pinsWrite:pinsWrite
 }catch(e){}})();
 </script>
 <!--NA142-END-->
+<!--NA144-START-->
+<script id="naFix144">
+/* naFix144 抖音/小紅書個人主頁修改保存不消失:
+   根因:自己的主页资料只放在 l_newapps_v1 整包裡,na_save 延遲 400ms
+   才寫,雲端舊快照一覆寫/關頁太快/整包被舊存檔蓋回,改好的名字、
+   簡介、頭像、封面就變回預設,看起來「修改完自動消失」。
+   修:獨立鍵 l_na_prof_v1(LSX+localStorage)保存當下立即寫;
+   開編輯頁前先把獨立鍵合併回來,草稿從已存資料開始,不被舊預設蓋;
+   定期對帳,整包被覆寫變回預設時自動把已存資料套回來。
+   抖音和小紅書同一套,兩邊都修。 */
+(function(){try{
+var KEY='l_na_prof_v1';
+var FIELDS=['na_name','id','bio','city','tag','gender','birthday','profession','school','avatar','na_bg'];
+var DEFAULTS={na_name:'我',id:'wode_zhanghao',city:'上海'};
+function lsGet144(k){try{var v=(window.LSX&&LSX.getItem(k));if(v!=null)return v}catch(e){}try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet144(k,v){try{if(window.LSX)LSX.setItem(k,v)}catch(e){}try{localStorage.setItem(k,v)}catch(e){}}
+function clean144(p){
+ if(!p||typeof p!=='object')return null;
+ var out={},has=false;
+ FIELDS.forEach(function(f){if(p[f]!==undefined&&p[f]!==null&&p[f]!==''){out[f]=p[f];has=true}});
+ return has?out:null;
+}
+function read144(){
+ try{var s=JSON.parse(lsGet144(KEY)||'null');
+  if(s&&typeof s==='object')return{dy:clean144(s.dy),na_xhs:clean144(s.na_xhs)};
+ }catch(e){}
+ return{dy:null,na_xhs:null};
+}
+function isEdited144(p){
+ if(!p)return false;
+ if(p.avatar||p.na_bg||p.gender||p.birthday||p.profession||p.school||p.tag)return true;
+ if(p.na_name&&p.na_name!==DEFAULTS.na_name)return true;
+ if(p.id&&p.id!==DEFAULTS.id)return true;
+ if(p.city&&p.city!==DEFAULTS.city)return true;
+ if(p.bio&&p.bio.indexOf('我的作品')!==0&&p.bio.indexOf('我的笔记')!==0)return true;
+ return false;
+}
+function snapshot144(){
+ var out={dy:null,na_xhs:null};
+ try{
+  if(typeof na_prof!=='undefined'&&na_prof){
+   out.dy=clean144(na_prof.dy);
+   out.na_xhs=clean144(na_prof.na_xhs);
+  }
+ }catch(e){}
+ return out;
+}
+var suppressUntil=0;
+function persist144(){
+ var cur=snapshot144(),old=read144();
+ /* 當前被覆寫變回預設時,不要把已存的沖掉 */
+ if(!isEdited144(cur.dy)&&isEdited144(old.dy))cur.dy=old.dy;
+ if(!isEdited144(cur.na_xhs)&&isEdited144(old.na_xhs))cur.na_xhs=old.na_xhs;
+ if(!cur.dy&&!cur.na_xhs)return false;
+ lsSet144(KEY,JSON.stringify({dy:cur.dy,na_xhs:cur.na_xhs,at:Date.now()}));
+ if(window.__syMarkDirty)try{__syMarkDirty()}catch(e){}
+ return true;
+}
+var applying=false;
+function apply144(){
+ if(applying)return false;
+ var store=read144();
+ if(!store.dy&&!store.na_xhs){
+  /* 首次:整包裡已有改過的資料就種進獨立鍵,之後不再被整包覆寫沖掉 */
+  var cur=snapshot144();
+  if(isEdited144(cur.dy)||isEdited144(cur.na_xhs))persist144();
+  return false;
+ }
+ if(typeof na_prof==='undefined'||!na_prof)return false;
+ applying=true;
+ var changed=false;
+ ['dy','na_xhs'].forEach(function(app){
+  var saved=store[app];if(!saved)return;
+  if(!na_prof[app]||typeof na_prof[app]!=='object')na_prof[app]={};
+  FIELDS.forEach(function(f){
+   if(saved[f]!==undefined&&na_prof[app][f]!==saved[f]){na_prof[app][f]=saved[f];changed=true}
+  });
+ });
+ if(changed){
+  try{if(typeof na_applyProf==='function'){na_applyProf('dy');na_applyProf('na_xhs')}}catch(e){}
+  try{if(window.__na108Edit&&__na108Edit.apply)__na108Edit.apply()}catch(e){}
+  try{if(window.__na108XhsEdit&&__na108XhsEdit.apply)__na108XhsEdit.apply()}catch(e){}
+ }
+ applying=false;
+ return changed;
+}
+/* 保存當下立即寫獨立鍵(冒泡階段在原保存處理之後跑);
+   頭像/封面 pending 套回較晚,600ms 後再存一次接住。 */
+document.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(!t.closest('#dy108Save')&&!t.closest('#x108Save'))return;
+ suppressUntil=Date.now()+1200;
+ persist144();
+ setTimeout(persist144,600);
+},false);
+/* 舊保存路徑(na_saveProf)同樣立即存 */
+var origSave144=window.na_saveProf;
+if(origSave144&&!origSave144.__na144){
+ var wrappedSave144=function(app){
+  var r=origSave144(app);
+  suppressUntil=Date.now()+1200;
+  persist144();setTimeout(persist144,600);
+  return r;
+ };
+ wrappedSave144.__na144=1;
+ window.na_saveProf=wrappedSave144;
+}
+/* 開編輯頁前先合併已存資料,草稿不從舊預設開始 */
+var origOpen144=window.na_openProfEdit;
+if(origOpen144&&!origOpen144.__na144){
+ var wrappedOpen144=function(app){
+  try{apply144()}catch(e){}
+  return origOpen144(app);
+ };
+ wrappedOpen144.__na144=1;
+ window.na_openProfEdit=wrappedOpen144;
+}
+apply144();
+setTimeout(apply144,300);setTimeout(apply144,900);
+setTimeout(apply144,1800);setTimeout(apply144,3500);
+setInterval(function(){
+ if(Date.now()<suppressUntil)return;
+ apply144();
+},2500);
+window.__na144={persist:persist144,apply:apply144,read:read144};
+}catch(e){}})();
+</script>
+<!--NA144-END-->
 
 
 
-<!--SY_MAIN_END_20261226-143-->
+
+<!--SY_MAIN_END_20261226-144-->
 </body>
 </html>
