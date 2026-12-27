@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-156">
+<meta name="sy-version" content="20261226-157">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -9692,11 +9692,13 @@ const a=J(id?wxLogKey(id):'l_chat_log',[]);
 return syDedupeMsgIds((Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object'&&!syIsEmptyMsg(x)).map(x=>Object.assign({},x,{id:x.id||uid(),m:x.m?1:0,k:x.k||'t',t:x.t==null?'':x.t,q:x.q||null,ts:x.ts||0})));
 }
 let LOG=[],LOG_CHAR=null;
-function saveLog(){
+let __saveLogT157=0;function __saveLogNow157(){
 const _id=WX_CHAR||LOG_CHAR;if(!_id)return;
 lsSet(wxLogKey(_id),JSON.stringify(LOG));
 if(activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite();
 }
+function saveLog(){if(LOG.length>600){clearTimeout(__saveLogT157);__saveLogT157=setTimeout(__saveLogNow157,700);return}__saveLogNow157()}
+window.__na157flushSave=()=>{clearTimeout(__saveLogT157);__saveLogNow157()};
 window.__s=1146;const preview=x=>x.k==='v'?'[语音消息]':x.k==='s'?'[表情包]':x.k==='d'?'[骰子]':x.k==='rp'?'[红包]':x.k==='tf'||x.k==='tfr'?'[转账]':x.k==='img'?'[图片]':x.k==='vid'?'[视频]':x.k==='cg'?'[查岗照片]':x.k==='logi'?'[物流]':x.k==='tg'?'[一起听结算]':String(x.t).slice(0,40);
 
 try{$('wxBackList').onclick=()=>{wxSubPage=null;setScreen('wechatScreen')};
@@ -9978,11 +9980,8 @@ function sendMessage(){
 const input=$('messageInput');
 const text=input.value.trim();
 if(!text)return;
-addMsg({m:1,t:text,q:quoteRef});
-try{window.petMaybeFav&&window.petMaybeFav(text)}catch(e){}
-clearQuote();
-input.value='';
-scheduleReply();
+const q157=quoteRef;input.value='';clearQuote();try{syncCompose()}catch(e){}
+setTimeout(()=>{addMsg({m:1,t:text,q:q157});try{window.petMaybeFav&&window.petMaybeFav(text)}catch(e){}scheduleReply()},0);
 }
 function sendSticker(sid){
 const sq=quoteRef;
@@ -27509,7 +27508,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-156',SY_SW_VER=315;
+var SY_VERSION='20261226-157',SY_SW_VER=316;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -45992,7 +45991,7 @@ try{var wp=JSON.parse(localStorage.getItem('l_wx_prefs')||'null');if(wp&&wp.font
 /* 底部空白：实测 .phone 底边与可视底边的差并补满（含字体缩放 zoom 不生效的机型）；键盘打开时只补到键盘上方 */
 var baseInner=0;
 function targetH(){var vv=window.visualViewport,ih=window.innerHeight||document.documentElement.clientHeight||0;if(ih>baseInner)baseInner=ih;if(vv&&baseInner-vv.height>120&&(function(){var a=document.activeElement;return a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName||'')||a.isContentEditable)})())return Math.round((vv.offsetTop||0)+vv.height);return Math.round(ih||baseInner)}
-function fit(){try{var p=document.querySelector('.phone');if(!p)return;var t=targetH();if(!t)return;var r=p.getBoundingClientRect();if(Math.abs(t-r.bottom)<=2)return;p.style.removeProperty('height');r=p.getBoundingClientRect();var gap=t-r.bottom;if(Math.abs(gap)<=2||!r.height)return;var zoom=r.height/(p.offsetHeight||r.height);if(!(zoom>0.3&&zoom<3))zoom=1;var h=(p.offsetHeight||r.height)+gap/zoom;if(h>200)p.style.setProperty('height',h+'px','important')}catch(e){}}
+function fit(){try{if(window.__na155)return;var p=document.querySelector('.phone');if(!p)return;var t=targetH();if(!t)return;var r=p.getBoundingClientRect();if(Math.abs(t-r.bottom)<=2)return;p.style.removeProperty('height');r=p.getBoundingClientRect();var gap=t-r.bottom;if(Math.abs(gap)<=2||!r.height)return;var zoom=r.height/(p.offsetHeight||r.height);if(!(zoom>0.3&&zoom<3))zoom=1;var h=(p.offsetHeight||r.height)+gap/zoom;if(h>200)p.style.setProperty('height',h+'px','important')}catch(e){}}
 fit();setTimeout(fit,300);setTimeout(fit,1000);setTimeout(fit,2500);
 window.addEventListener('resize',fit);
 window.addEventListener('orientationchange',function(){baseInner=0;setTimeout(fit,250);setTimeout(fit,600)});
@@ -46153,7 +46152,7 @@ function targetH(){
  if(isFull())return full;
  return vvb||full;
 }
-function fit(){try{
+function fit(){try{if(window.__na155)return;
  var p=document.querySelector('.phone');if(!p)return;
  p.style.setProperty('max-height','none','important');
  p.style.setProperty('min-height','0','important');
@@ -47919,7 +47918,7 @@ function guard134(){try{
   p.style.setProperty('margin-right','auto','important');
   r=p.getBoundingClientRect();
  }
- var t=targetH134();
+ var t=window.__na155?0:targetH134();
  if(t&&Math.abs(t-r.bottom)>4&&r.height){
   var zoom=r.height/(p.offsetHeight||r.height);
   if(!(zoom>0.3&&zoom<3))zoom=1;
@@ -51423,11 +51422,12 @@ function fitKeyboard149(){
   var zoom=1;
   if(phone&&phone.offsetHeight){var pr=phone.getBoundingClientRect();
    zoom=pr.height/phone.offsetHeight;if(!(zoom>0.3&&zoom<3))zoom=1;}
-  if(kb&&phone&&baseFull149){
+  var ov149=!!(ed&&ed.closest&&(ed.closest('#naDM,#xhsDetail')||(ed.closest('#dySheet')&&ed.closest('#dySheet').classList.contains('na149-dy-cmt'))));
+  if(kb&&phone&&baseFull149&&ov149){
    /* 手机框保持全高,旧 fitter 缩到键盘上方会露出主页壁纸条 */
    phone.style.setProperty('max-height','none','important');
    phone.style.setProperty('height',(baseFull149/zoom)+'px','important');
-  }else if(phone&&phone.dataset.na149Kb){
+  }else if(phone&&phone.dataset.na149Kb&&ov149){
    phone.style.removeProperty('height');
    try{if(window.__na123fit&&__na123fit.fit)__na123fit.fit()}catch(e){}
   }
@@ -53262,6 +53262,7 @@ function zoomOf(phone){
  return 1;
 }
 function enforce(){
+ if(window.__na155)return lastTarget;
  if(applying)return lastTarget;
  var phone=document.querySelector('.phone');if(!phone)return 0;
  var m=measure();if(!m.target)return 0;
@@ -53867,6 +53868,7 @@ function stableTarget(){
  return {h:Math.round(target),kb:kb};
 }
 function enforce152(){
+ if(window.__na155)return lastH;
  if(applying)return lastH;
  var phone=document.querySelector('.phone');if(!phone)return 0;
  var m=stableTarget();if(!m.h)return 0;
@@ -54213,7 +54215,7 @@ document.addEventListener('focusin',function(e){
   vvH0:vv?vv.height:0,overlay:false,shrinkSeen:false};
  [450,900].forEach(function(t){setTimeout(function(){
   if(!focusInfo||focusInfo.el!==ed||document.activeElement!==ed)return;
-  if(overlayCtx(ed)||focusInfo.overlay)return;
+  if(overlayCtx(ed)||focusInfo.overlay||focusInfo.shrinkSeen)return;
   var vv2=window.visualViewport,ih=window.innerHeight||0;
   var shrunk=(vv2&&focusInfo.vvH0&&focusInfo.vvH0-vv2.height>40)||
              (focusInfo.ih0&&ih&&focusInfo.ih0-ih>40)||
@@ -54224,6 +54226,7 @@ document.addEventListener('focusin',function(e){
   var r=null;try{r=ed.getBoundingClientRect()}catch(_){}
   var full=Math.max(window.innerHeight||0,document.documentElement.clientHeight||0);
   if(r&&full&&r.bottom<full*0.55)return;
+  if(window.__na157lastSend&&Date.now()-window.__na157lastSend<1500)return;
   focusInfo.overlay=true;enforce155();
  },t)});
 },true);
@@ -54464,6 +54467,77 @@ window.__na156={kbTop:kbTop,userScrolling:userScrolling,unlock:unlock156,
 }catch(e){try{console.error('na156',e)}catch(_){}}})();
 </script>
 <!--NA156-END-->
-<!--SY_MAIN_END_20261226-156-->
+<!--NA157-START-->
+<script id="naFix157">
+/* naFix157 發訊息卡死根除。
+   根因:高度權威疊了六層(122/123fit/134/149/151/152/155),每層都寫
+   .phone 高度,151/152/155 還各掛 MutationObserver 監看 style。
+   149 在任何輸入聚焦時強制全高,155 把普通聊天縮到鍵盤上方,
+   兩邊目標不同 → observer 在 microtask 裡互相改回,乒乓不停,
+   主線程被吃滿:打字/點發送就卡死,界面凍在鍵盤高、下面一大片空白,
+   發送鈕還停在畫面上(syncCompose 都跑不到)。
+   修法(定點補丁):122/123fit/151/152 的 fit/enforce 在 155 存在時
+   直接退場;134 只清位移不清高度;149 只在抖音/小紅書 overlay
+   私信/評論時才碰 .phone 高度。155(+156 kbTop)成為唯一權威。
+   另:微信發送先清輸入框+收發送鈕,再延後一拍做 addMsg/回覆排程,
+   同步重活不擋觸控;大聊天記錄 saveLog 合併延後寫(700ms),
+   切後台/關頁時立刻 flush,不丟資料。
+   本模組:看門狗——沒鍵盤卻界面縮著(殘留空白)當場還原全高;
+   發送後鍵盤狀態落定再 enforce 一次;pagehide flush 存檔。 */
+(function(){try{
+function editable(){var a=document.activeElement;
+ return (a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName||'')||a.isContentEditable))?a:null}
+function fullH(){
+ var vv=window.visualViewport;
+ return Math.max(window.innerHeight||0,
+  document.documentElement.clientHeight||0,
+  vv?Math.round((vv.offsetTop||0)+vv.height):0)}
+function enforce155(){try{if(window.__na155)window.__na155.enforce()}catch(e){}}
+var lastFix=0;
+function watchdog(){
+ try{
+  var phone=document.querySelector('.phone');if(!phone)return;
+  var full=fullH();if(!full)return;
+  var h=parseFloat(phone.style.height)||0;
+  if(!h||h>=full-4)return;
+  var ed=editable(),vv=window.visualViewport;
+  /* 鍵盤真的開著(vv 明顯矮)或覆蓋判定中:縮是對的,不搶 */
+  if(ed&&vv&&(full-vv.height)>80)return;
+  if(ed&&window.__na156&&window.__na156.state&&window.__na156.state().overlay)return;
+  /* 沒鍵盤卻縮著=殘留空白/卡死:還原全高 */
+  if(Date.now()-lastFix<400)return;
+  lastFix=Date.now();
+  enforce155();
+  var h2=parseFloat(phone.style.height)||0;
+  if(h2&&h2<full-4){
+   var zoom=1;
+   try{var r=phone.getBoundingClientRect();
+    if(r.height&&phone.offsetHeight){var z=r.height/phone.offsetHeight;
+     if(z>0.3&&z<3)zoom=z}}catch(e){}
+   phone.style.setProperty('height',Math.round(full/zoom)+'px','important');
+   document.documentElement.style.setProperty('--sy-app-height',full+'px');
+  }
+ }catch(e){}
+}
+setInterval(watchdog,500);
+/* 發送後:鍵盤開/收落定再校準高度,界面不凍在半高 */
+document.addEventListener('click',function(e){
+ try{
+  var b=e.target&&e.target.closest?e.target.closest(
+   '#messageSend,#imSend,#moruSendBtn,#cxSendBtn,#grpSendBtn,#naDMSend'):null;
+  if(!b)return;
+  window.__na157lastSend=Date.now();
+  [60,320,700].forEach(function(t){setTimeout(function(){enforce155();watchdog()},t)});
+ }catch(_){}
+},true);
+/* 大記錄延後存檔:切後台/關頁立刻落盤 */
+function flushSave(){try{if(window.__na157flushSave)window.__na157flushSave()}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.hidden)flushSave()});
+window.addEventListener('pagehide',flushSave);
+window.__na157={watchdog:watchdog,flushSave:flushSave};
+}catch(e){try{console.error('na157',e)}catch(_){}}})();
+</script>
+<!--NA157-END-->
+<!--SY_MAIN_END_20261226-157-->
 </body>
 </html>
