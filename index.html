@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-146">
+<meta name="sy-version" content="20261226-147">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27337,7 +27337,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-146',SY_SW_VER=305;
+var SY_VERSION='20261226-147',SY_SW_VER=306;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -40586,7 +40586,7 @@ if(origRender)window.na_renderDyFeed=function(){
 </script>
 <script id="naFix92">
 (function(){
-function stickers(){try{var a=JSON.parse(localStorage.getItem('l_stickers')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function stickers(){try{var a=JSON.parse(((window.LSX&&LSX.getItem('l_stickers'))||localStorage.getItem('l_stickers')||'[]'));return Array.isArray(a)?a:[]}catch(e){return[]}}
 function sendSticker(app,src){
  var s=na_soc(),list=app==='dy'?s.dyDM:s.xhsDM;
  list.push({me:1,img:src,read:false});
@@ -49884,7 +49884,7 @@ function syncPinWx145(){
   }
   if(cid!==lastPinWxChar145){
    lastPinWxChar145=cid;
-   if(typeof pinGet==='function')ck.checked=pinGet('wx:'+cid);
+   if(typeof pinGet==='function')ck.checked=pinGet(pinKey147('wx',cid));
   }
  }catch(e){}
 }
@@ -50428,12 +50428,369 @@ window.__na146.profBest=profBest146;
 }catch(e){}})();
 </script>
 <!--NA146-END-->
+<!--NA147-START-->
+<script id="naFix147">
+/* naFix147
+   1) 微信置顶页人不跳 B:离开聊天页时 WX_CHAR 被清成 null,设置页置顶
+      开关旧逻辑退回 firstChar()(第一位梦角 B),点谁的置顶页都显示 B、
+      开关还会置顶到 B 身上。改记住最后打开的那位(LOG_CHAR 不随离页清,
+      再存一份本机),置顶标签/开关状态/开关动作全部按那位;置顶语条
+      点击也先记下那位,编辑页标题与保存对象锁定点击的那位。iMessage
+      置顶同查同修(IM_CHAR 同样离页被清)。
+   2) 表情包存储空间不足添加不了真修:表情包原本整包塞 l_stickers,
+      LSX 一旦降级 localStorage(约 5MB)就爆,37 个加不了、0 个也加不了。
+      改表情包独立 IndexedDB(sy_stickers)落盘,LSX 读写 l_stickers
+      走内存缓存+IDB,localStorage 里的重复镜像删掉腾空间;导入静态图
+      压到 240px WebP,旧的大 PNG 后台逐张压小。IDB 真不可用且底层
+      也写不下时才如实报错,不假装存好。 */
+(function(){try{
+function lsGet147(k){try{var v=(window.LSX&&LSX.getItem(k));if(v!=null)return v}catch(e){}
+ try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet147(k,v){try{if(window.LSX)LSX.setItem(k,v)}catch(e){}
+ try{localStorage.setItem(k,v)}catch(e){}}
+function isSiyu147(){try{return typeof loadCharacters==='function'&&typeof charById==='function'}catch(e){return false}}
+function charName147(cid){
+ try{
+  if(isSiyu147()){var c=charById(cid);if(c)return (typeof wechatName==='function'?wechatName(c):c.name)||c.name}
+ }catch(e){}
+ try{return wechatName()||'梦角'}catch(e){return '梦角'}
+}
+function validChar147(cid){
+ if(!cid)return false;
+ if(!isSiyu147())return cid==='pet'||!!cid;
+ try{return !!charById(cid)}catch(e){return false}
+}
+
+/* ---------- 1) 置顶页锁定点开的那位 ---------- */
+var lastWx147=null,lastIm147=null;
+try{lastWx147=localStorage.getItem('l_wx_last_char147')||null}catch(e){}
+try{lastIm147=localStorage.getItem('l_im_last_char147')||null}catch(e){}
+function remember147(kind,cid){
+ if(!validChar147(cid))return;
+ if(kind==='wx'){lastWx147=cid;try{localStorage.setItem('l_wx_last_char147',cid)}catch(e){}}
+ else{lastIm147=cid;try{localStorage.setItem('l_im_last_char147',cid)}catch(e){}}
+}
+function wxPinCid147(){
+ var cid=null;
+ try{cid=(typeof WX_CHAR!=='undefined'&&WX_CHAR)||null}catch(e){}
+ if(validChar147(cid)){remember147('wx',cid);return cid}
+ try{cid=(typeof LOG_CHAR!=='undefined'&&LOG_CHAR)||null}catch(e){}
+ if(validChar147(cid)){remember147('wx',cid);return cid}
+ if(validChar147(lastWx147))return lastWx147;
+ try{cid=((typeof firstChar==='function'&&firstChar())||{}).id||null}catch(e){}
+ return cid||'pet';
+}
+function imPinCid147(){
+ var cid=null;
+ try{cid=(typeof IM_CHAR!=='undefined'&&IM_CHAR)||null}catch(e){}
+ if(validChar147(cid)){remember147('im',cid);return cid}
+ try{cid=(typeof IM_LOG_CHAR!=='undefined'&&IM_LOG_CHAR)||null}catch(e){}
+ if(validChar147(cid)){remember147('im',cid);return cid}
+ if(validChar147(lastIm147))return lastIm147;
+ try{cid=((typeof firstChar==='function'&&firstChar())||{}).id||null}catch(e){}
+ return cid||'pet';
+}
+function pinKey147(kind,cid){return isSiyu147()?kind+':'+cid:kind}
+function syncPin147(){
+ try{
+  var ck=document.getElementById('pinWx');
+  if(ck){
+   var cid=wxPinCid147(),nm=charName147(cid);
+   var row=ck.closest('.pin-row');
+   if(row){var lab=row.querySelector('span');
+    if(lab)lab.textContent='将与「'+nm+'」的聊天置顶';}
+   if(document.activeElement!==ck&&typeof pinGet==='function')
+    ck.checked=pinGet('wx:'+cid);
+   if(!ck.__na147fn){ck.__na147fn=function(){
+     var id=wxPinCid147();
+     if(typeof pinSet==='function')pinSet(pinKey147('wx',id),ck.checked);
+     try{toast(ck.checked?('已置顶与「'+charName147(id)+'」的聊天'):('已取消置顶与「'+charName147(id)+'」的聊天'))}catch(e){}
+     try{if(typeof renderWechatSuite==='function')renderWechatSuite()}catch(e){}
+    };}
+   if(ck.onchange!==ck.__na147fn)ck.onchange=ck.__na147fn;
+  }
+ }catch(e){}
+ try{
+  var ik=document.getElementById('pinIm');
+  if(ik){
+   var iid=imPinCid147(),inm=charName147(iid);
+   var cell=ik.closest('.pin-cell')||ik.closest('.im-cell');
+   if(cell){var ilab=cell.querySelector('span');
+    if(ilab)ilab.textContent='将与「'+inm+'」的聊天置顶';}
+   if(document.activeElement!==ik&&typeof pinGet==='function')
+    ik.checked=pinGet(pinKey147('im',iid));
+   if(!ik.__na147fn){ik.__na147fn=function(){
+     var id=imPinCid147();
+     if(typeof pinSet==='function')pinSet(pinKey147('im',id),ik.checked);
+     try{toast(ik.checked?('已置顶与「'+charName147(id)+'」的聊天'):('已取消置顶与「'+charName147(id)+'」的聊天'))}catch(e){}
+    };}
+   if(ik.onchange!==ik.__na147fn)ik.onchange=ik.__na147fn;
+  }
+ }catch(e){}
+ /* 置顶语条:点击先锁定那位,编辑页不会跳人 */
+ try{
+  document.querySelectorAll('.wx-pinbar142,.wx-pinbar145').forEach(function(bar){
+   if(bar.dataset.na147)return;bar.dataset.na147='1';
+   var oc=bar.onclick;
+   bar.onclick=function(ev){
+    if(bar.dataset.cid)remember147('wx',bar.dataset.cid);
+    if(oc)return oc.call(bar,ev);
+   };
+  });
+ }catch(e){}
+}
+
+/* ---------- 2) 表情包独立 IndexedDB ---------- */
+var STK_KEY='l_stickers',stkCache=null,stkDbOk=false,stkReady=false,stkWaiters=[];
+function stkDb147(){
+ return new Promise(function(res,rej){
+  if(!window.indexedDB)return rej(new Error('no idb'));
+  var r=indexedDB.open('sy_stickers',1);
+  r.onupgradeneeded=function(){try{r.result.createObjectStore('s')}catch(e){}};
+  r.onerror=function(){rej(r.error||new Error('idb open'))};
+  r.onblocked=function(){rej(new Error('idb blocked'))};
+  r.onsuccess=function(){res(r.result)};
+ });
+}
+function stkGet147(){
+ return stkDb147().then(function(db){return new Promise(function(res,rej){
+  var q=db.transaction('s','readonly').objectStore('s').get('list');
+  q.onsuccess=function(){try{db.close()}catch(e){}res(q.result||null)};
+  q.onerror=function(){try{db.close()}catch(e){}rej(q.error)};
+ })});
+}
+function stkPut147(v){
+ return stkDb147().then(function(db){return new Promise(function(res,rej){
+  var tx=db.transaction('s','readwrite');
+  tx.objectStore('s').put(v,'list');
+  tx.oncomplete=function(){try{db.close()}catch(e){}res()};
+  tx.onerror=function(){try{db.close()}catch(e){}rej(tx.error)};
+  tx.onabort=function(){try{db.close()}catch(e){}rej(tx.error||new Error('idb abort'))};
+ })});
+}
+function parseStk147(v){
+ try{var a=typeof v==='string'?JSON.parse(v):v;
+  if(a&&!Array.isArray(a)&&Array.isArray(a.list))a=a.list;
+  return Array.isArray(a)?a.filter(function(x){return x&&typeof x==='object'&&typeof x.src==='string'&&x.src}):null;
+ }catch(e){return null}
+}
+var origLSX147=window.LSX||null;
+function wrapLSX147(){
+ if(!origLSX147||window.LSX&&window.LSX.__na147)return;
+ var orig=origLSX147;
+ var wrapped={
+  __na147:1,
+  getItem:function(k){
+   if(String(k)===STK_KEY&&stkCache!=null)return stkCache;
+   return orig.getItem(k);
+  },
+  setItem:function(k,v){
+   if(String(k)===STK_KEY){
+    stkCache=String(v);
+    if(stkDbOk){stkPut147(stkCache).catch(function(){});
+     try{orig.setItem(k,v)}catch(e){/* 底层满了也不挡,IDB 已落盘 */}
+     try{localStorage.removeItem(STK_KEY)}catch(e){}
+     return;}
+    /* IDB 还没好/不可用:先试底层,写不下如实抛,ready 后补写 IDB */
+    try{orig.setItem(k,v)}catch(e){
+     if(stkReady)throw e;
+     stkWaiters.push(stkCache);
+    }
+    return;
+   }
+   return orig.setItem(k,v);
+  },
+  removeItem:function(k){
+   if(String(k)===STK_KEY){stkCache='[]';
+    if(stkDbOk)stkPut147(stkCache).catch(function(){});}
+   return orig.removeItem(k);
+  },
+  clear:function(){return orig.clear()},
+  key:function(i){
+   var keys=[],seen={};
+   for(var j=0;j<orig.length;j++){var kk=orig.key(j);
+    if(kk!=null&&!seen[kk]){seen[kk]=1;keys.push(kk)}}
+   if(stkCache!=null&&!seen[STK_KEY])keys.push(STK_KEY);
+   return i<keys.length?keys[i]:null;
+  },
+  get length(){
+   var n=orig.length,has=false;
+   for(var j=0;j<orig.length;j++)if(orig.key(j)===STK_KEY)has=true;
+   return n+((stkCache!=null&&!has)?1:0);
+  },
+  flush:function(){if(orig.flush)return orig.flush()}
+ };
+ window.LSX=wrapped;
+}
+function refreshStkPanels147(){
+ try{if(typeof renderStickerLib==='function')renderStickerLib()}catch(e){}
+ try{if(typeof refreshAllStickerPanels==='function')refreshAllStickerPanels()}catch(e){}
+}
+function shrinkSrc147(src,strict){
+ return new Promise(function(res){
+  try{
+   var im=new Image();
+   im.onload=function(){
+    try{
+     var s=Math.min(1,240/Math.max(im.width,im.height));
+     var c=document.createElement('canvas');
+     c.width=Math.max(1,Math.round(im.width*s));
+     c.height=Math.max(1,Math.round(im.height*s));
+     c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+     var out=c.toDataURL('image/webp',0.82);
+     if(!/^data:image\/webp/i.test(out))out=c.toDataURL('image/png');
+     res(out&&out.length<src.length?out:src);
+    }catch(e){res(src)}
+   };
+   im.onerror=function(){res(strict?null:src)};
+   im.src=src;
+  }catch(e){res(src)}
+ });
+}
+var shrinking147=false;
+function shrinkOld147(){
+ if(shrinking147||!stkDbOk)return;shrinking147=true;
+ var list=parseStk147(stkCache)||[];
+ var idx=0,changed=false;
+ function step(){
+  while(idx<list.length){
+   var it=list[idx++];
+   if(it&&/^data:image\/(png|jpeg|jpg);/i.test(it.src)&&it.src.length>120000){
+    shrinkSrc147(it.src).then(function(out){
+     if(out&&out.length<it.src.length){it.src=out;changed=true}
+     step();
+    });
+    return;
+   }
+  }
+  shrinking147=false;
+  if(changed){
+   stkCache=JSON.stringify(list);
+   stkPut147(stkCache).catch(function(){});
+   try{if(origLSX147)origLSX147.setItem(STK_KEY,stkCache)}catch(e){}
+   refreshStkPanels147();
+  }
+ }
+ step();
+}
+function initStk147(){
+ wrapLSX147();
+ stkGet147().then(function(v){
+  stkDbOk=true;stkReady=true;
+  var fromDb=parseStk147(v);
+  if(fromDb){
+   stkCache=JSON.stringify(fromDb);
+  }else{
+   /* 首次:把旧 l_stickers(LSX 或 localStorage 镜像)种进 IDB */
+   var legacy=null;
+   try{legacy=origLSX147&&origLSX147.getItem(STK_KEY)}catch(e){}
+   if(legacy==null){try{legacy=localStorage.getItem(STK_KEY)}catch(e){}}
+   var list=parseStk147(stkWaiters.length?stkWaiters[stkWaiters.length-1]:legacy)||[];
+   stkCache=JSON.stringify(list);
+   stkPut147(stkCache).catch(function(){});
+  }
+  stkWaiters=[];
+  try{if(origLSX147)origLSX147.setItem(STK_KEY,stkCache)}catch(e){}
+  try{localStorage.removeItem(STK_KEY)}catch(e){}
+  refreshStkPanels147();
+  setTimeout(shrinkOld147,800);
+ }).catch(function(){
+  stkReady=true;stkDbOk=false;
+  /* IDB 不可用:不删镜像、不假装,维持旧路 */
+ });
+}
+/* 导入:静态图压 240 WebP,GIF/WebP 动图保留(<=3MB),保存走 IDB 缓存 */
+function importStk147(files){
+ var list=[];
+ try{list=(typeof getStickers==='function'?getStickers():parseStk147(stkCache))||[]}catch(e){list=parseStk147(stkCache)||[]}
+ list=list.slice();
+ var ok=0,big=0,fail=0,chain=Promise.resolve();
+ Array.from(files||[]).forEach(function(f){
+  chain=chain.then(function(){
+   var isGif=/gif/i.test(f.type||'')||/\.gif$/i.test(f.name||'');
+   var isWebp=/webp/i.test(f.type||'')||/\.webp$/i.test(f.name||'');
+   if((isGif||isWebp)&&f.size>3*1024*1024){big++;return}
+   var read=new Promise(function(res,rej){
+    var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=rej;r.readAsDataURL(f);
+   });
+   return read.then(function(src){
+    if(isGif||isWebp)return src;
+    return shrinkSrc147(String(src),true).then(function(out){
+     return out&&/^data:image\//i.test(out)?out:src;
+    });
+   }).then(function(src){
+    if(!src||!/^data:image\//i.test(src))throw new Error('bad image');
+    list.push({id:(typeof uid==='function'?uid():'stk'+Date.now()+Math.random()),src:src});
+    ok++;
+   }).catch(function(){fail++});
+  });
+ });
+ return chain.then(function(){
+  if(big)try{toast(big+' 个动图超过 3MB 太大了，没导入')}catch(e){}
+  if(fail)try{toast(fail+' 个导入失败，可能是格式不支持（HEIC 请先转 JPG）')}catch(e){}
+  if(!ok)return;
+  var v=JSON.stringify(list);
+  var done=function(){try{toast('已导入 '+ok+' 个表情包')}catch(e){}refreshStkPanels147()};
+  if(stkDbOk){
+   stkCache=v;
+   return stkPut147(v).then(function(){
+    try{if(origLSX147)origLSX147.setItem(STK_KEY,v)}catch(e){}
+    try{localStorage.removeItem(STK_KEY)}catch(e){}
+    done();
+   }).catch(function(err){
+    try{toast('表情包保存失败：'+(err&&err.name||err))}catch(e){}
+   });
+  }
+  try{
+   if(typeof lsSet==='function'&&!lsSet(STK_KEY,v))throw new Error('quota');
+   done();
+  }catch(e){
+   try{toast('存储空间不足，未能保存表情包')}catch(_){}
+  }
+ });
+}
+var stkInitStarted=false;
+function ensureStk147(){
+ try{
+  if(!window.LSX)return;
+  if(!stkInitStarted){
+   if(typeof getStickers!=='function')return;
+   stkInitStarted=true;
+   origLSX147=window.LSX;
+   wrapLSX147();
+   try{if(typeof importStickerFiles==='function')window.importStickerFiles=importStk147}catch(e){}
+   initStk147();
+   return;
+  }
+  if(!window.LSX.__na147){
+   /* LSX 被 boot/恢復換掉:重新包,IDB 快取為準寫回新底層 */
+   origLSX147=window.LSX;
+   wrapLSX147();
+   if(stkDbOk&&stkCache!=null){
+    try{origLSX147.setItem(STK_KEY,stkCache)}catch(e){}
+   }
+  }
+ }catch(e){}
+}
+
+window.__na147={syncPin:syncPin147,wxPinCid:wxPinCid147,imPinCid:imPinCid147,
+ remember:remember147,importStickers:importStk147,
+ stkState:function(){return{ready:stkReady,dbOk:stkDbOk,
+  count:(parseStk147(stkCache)||[]).length,
+  bytes:stkCache?stkCache.length:0}}};
+syncPin147();ensureStk147();
+setInterval(function(){syncPin147();ensureStk147()},600);
+setTimeout(syncPin147,300);setTimeout(syncPin147,1200);
+}catch(e){}})();
+</script>
+<!--NA147-END-->
 
 
 
 
 
 
-<!--SY_MAIN_END_20261226-146-->
+
+<!--SY_MAIN_END_20261226-147-->
 </body>
 </html>
