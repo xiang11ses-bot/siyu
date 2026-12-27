@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-139">
+<meta name="sy-version" content="20261226-140">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -8096,22 +8096,47 @@ function saveCharLibs(){if(!lsSet(CHAR_LIB_KEY,JSON.stringify(CHAR_LIBS)))toast(
 function charPool(id){if(!CHAR_LIBS[id]||typeof CHAR_LIBS[id]!=='object')CHAR_LIBS[id]={cards:[]};if(!Array.isArray(CHAR_LIBS[id].cards))CHAR_LIBS[id].cards=[];return CHAR_LIBS[id]}
 /* 当前在字卡管理里打开的池：null=还没选（选池界面），'pub'=公共池，charId=某位梦角的专属池 */
 let cardPoolSel=null;
-function curCardPool(){
-if(cardPoolSel&&cardPoolSel!=='pub'){const ch=charById(cardPoolSel);const p=charPool(cardPoolSel);
-return{kind:'char',id:cardPoolSel,cards:p.cards,save:saveCharLibs,label:'「'+(ch?ch.name:'梦角')+'」的专属字卡',setCards(v){charPool(cardPoolSel).cards=v;this.cards=v}}}
-return{kind:'pub',id:null,cards:CL.cards,save:saveLib,label:'公共字卡',setCards(v){CL.cards=v;this.cards=v}}
+/* na140 分类按池隔离:公共池用 CL.cats,每位梦角专属池用自己的 cats。
+   旧版分类是全局标签,新建梦角会看到上一个梦角的空分组;迁移一次:
+   专属池只保留自己字卡实际用到的分类,公共池去掉只被专属池用到的分类。 */
+let __catsMig140=false;
+function catsOfCards140(cards){const out=[];(cards||[]).forEach(k=>{const c=k&&typeof k.c==='string'?k.c.trim():'';if(c&&!out.includes(c))out.push(c)});return out}
+function cardCatsMigrate140(){
+if(__catsMig140)return;__catsMig140=true;
+try{
+if(ls('l_card_cats_per_pool_v1')||localStorage.getItem('l_card_cats_per_pool_v1'))return;
+const charUsed=new Set();
+Object.values(CHAR_LIBS).forEach(pool=>{if(pool&&Array.isArray(pool.cards)){pool.cats=catsOfCards140(pool.cards);pool.cats.forEach(c=>charUsed.add(c))}});
+if(!Array.isArray(CL.cats))CL.cats=[];
+CL.cats=CL.cats.filter(c=>CL.cards.some(k=>k.c===c)||String(c).startsWith('颜文字·')||String(c).startsWith('Emoji·')||!charUsed.has(c));
+catsOfCards140(CL.cards).forEach(c=>{if(!CL.cats.includes(c))CL.cats.push(c)});
+saveLib();saveCharLibs();lsSet('l_card_cats_per_pool_v1','1');try{localStorage.setItem('l_card_cats_per_pool_v1','1')}catch(_){}
+}catch(e){}
 }
-function importPoolObj(sel){
-if(sel&&sel!=='pub'){const ch=charById(sel);const p=charPool(sel);
-return{kind:'char',id:sel,cards:p.cards,save:saveCharLibs,label:'「'+(ch?ch.name:'梦角')+'」的专属字卡',setCards(v){charPool(sel).cards=v;this.cards=v}}}
-return{kind:'pub',id:null,cards:CL.cards,save:saveLib,label:'公共字卡',setCards(v){CL.cards=v;this.cards=v}}
+function poolObj140(sel){
+cardCatsMigrate140();
+if(sel&&sel!=='pub'){const id=sel;const ch=charById(id);const p=charPool(id);
+return{kind:'char',id,cards:p.cards,save:saveCharLibs,label:'「'+(ch?ch.name:'梦角')+'」的专属字卡',
+get cats(){const q=charPool(id);if(!Array.isArray(q.cats))q.cats=catsOfCards140(q.cards);return q.cats},
+setCards(v){charPool(id).cards=v;this.cards=v},
+setCats(v){charPool(id).cats=v},
+addCat(c){if(c&&!this.cats.includes(c))this.cats.push(c)}}}
+if(!Array.isArray(CL.cats))CL.cats=[];
+return{kind:'pub',id:null,cards:CL.cards,save:saveLib,label:'公共字卡',
+get cats(){if(!Array.isArray(CL.cats))CL.cats=[];return CL.cats},
+setCards(v){CL.cards=v;this.cards=v},
+setCats(v){CL.cats=v},
+addCat(c){if(c&&!CL.cats.includes(c))CL.cats.push(c)}}
 }
+function curCardPool(){return poolObj140(cardPoolSel&&cardPoolSel!=='pub'?cardPoolSel:'pub')}
+function importPoolObj(sel){return poolObj140(sel&&sel!=='pub'?sel:'pub')}
 function importPoolSel(){const el=$('importPool');const v=el&&el.value;return (v&&v!=='pub'&&charById(v))?v:'pub'}
 function fillImportPoolSelect(){
 const el=$('importPool');if(!el)return;const old=el.value;el.replaceChildren();
 const o0=document.createElement('option');o0.value='pub';o0.textContent='公共字卡（所有梦角共用）';el.append(o0);
 loadCharacters().forEach(ch=>{const o=document.createElement('option');o.value=ch.id;o.textContent='「'+ch.name+'」的专属字卡';el.append(o)});
 el.value=[...el.options].some(o=>o.value===old)?old:'pub';
+if(!el.__cats140){el.__cats140=1;el.addEventListener('change',()=>{try{refreshCatSelects()}catch(e){}})}
 }
 {try{const _chs=loadCharacters();let _chg=false;_chs.forEach(ch=>{if(Array.isArray(ch.lines)&&ch.lines.length&&ch.lines.every(t=>syIsPurgeCard(t))){ch.lines=[];_chg=true}});if(_chg)saveCharacters(_chs)}catch(e){}}
 function syVisibleText(t){return String(t==null?'':t).replace(/[\s\u200b-\u200d\ufeff]/g,'').length>0}
@@ -8151,16 +8176,16 @@ el.replaceChildren();
 opts.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;el.append(o)});
 el.value=[...el.options].some(o=>o.value===old)?old:(keep??opts[0][0]);
 };
-kaoSeedCats();const cats=CL.cats.map(c=>[c,c]);
+kaoSeedCats();const _pool140=curCardPool();const _cats140=_pool140.cats;const cats=_cats140.map(c=>[c,c]);
 const _pc=curCardPool().cards;const _cnt=c=>_pc.filter(x=>x.c===c).length;
-fill('cardFilter',[['__all','全部分类（'+_pc.length+'）'],['','未分组（'+_cnt('')+'）'],['__kao','颜文字（全部小类）（'+_pc.filter(x=>String(x.c||'').startsWith('颜文字·')).length+'）'],...CL.cats.map(c=>[c,c+'（'+_cnt(c)+'）'])]);
+fill('cardFilter',[['__all','全部分类（'+_pc.length+'）'],['','未分组（'+_cnt('')+'）'],['__kao','颜文字（全部小类）（'+_pc.filter(x=>String(x.c||'').startsWith('颜文字·')).length+'）'],..._cats140.map(c=>[c,c+'（'+_cnt(c)+'）'])]);
 fill('newCardCat',[['','未分组'],...cats]);
-fill('importCat',[['','未分组'],...cats]);
+fill('importCat',[['','未分组'],...importPoolObj(importPoolSel()).cats.map(c=>[c,c])]);
 fillImportPoolSelect();
 const _poolCards=curCardPool().cards;
 const box=$('catList');box.replaceChildren();
-if(!CL.cats.length){box.innerHTML='<span class="subnote">还没有自建分类</span>'}
-CL.cats.forEach(c=>{
+if(!_cats140.length){box.innerHTML='<span class="subnote">还没有自建分类</span>'}
+_cats140.forEach(c=>{
 const n=_poolCards.filter(x=>x.c===c).length;
 const d=document.createElement('div');d.className='chip';
 d.append(document.createTextNode(`${c}（${n}）`));
@@ -8168,20 +8193,18 @@ const rn=document.createElement('button');rn.textContent='✎';rn.title='改组�
 rn.onclick=()=>{
 const nn=(prompt('把分组「'+c+'」改名为：',c)||'').trim();
 if(!nn||nn===c)return;
-if(nn==='未分组'||CL.cats.includes(nn))return toast('分类已存在');
-CL.cats=CL.cats.map(v=>v===c?nn:v);
-CL.cards.forEach(k=>{if(k.c===c)k.c=nn});
-Object.values(CHAR_LIBS).forEach(p=>{if(p&&Array.isArray(p.cards))p.cards.forEach(k=>{if(k.c===c)k.c=nn})});
-saveLib();saveCharLibs();refreshCatSelects();renderCards();renderCardPoolPicker();toast('分组已改名为「'+nn+'」');
+if(nn==='未分组'||_cats140.includes(nn))return toast('分类已存在');
+_pool140.setCats(_cats140.map(v=>v===c?nn:v));
+_pool140.cards.forEach(k=>{if(k.c===c)k.c=nn});
+_pool140.save();refreshCatSelects();renderCards();renderCardPoolPicker();toast('分组已改名为「'+nn+'」');
 };
 d.append(rn);
 const x=document.createElement('button');x.textContent='✕';
 x.onclick=()=>{
 if(!confirm(`删除分类「${c}」？其中的字卡会回到「未分组」。`))return;
-CL.cats=CL.cats.filter(v=>v!==c);
-CL.cards.forEach(k=>{if(k.c===c)k.c=''});
-Object.values(CHAR_LIBS).forEach(p=>{if(p&&Array.isArray(p.cards))p.cards.forEach(k=>{if(k.c===c)k.c=''})});
-saveLib();saveCharLibs();refreshCatSelects();renderCards();renderCardPoolPicker();
+_pool140.setCats(_cats140.filter(v=>v!==c));
+_pool140.cards.forEach(k=>{if(k.c===c)k.c=''});
+_pool140.save();refreshCatSelects();renderCards();renderCardPoolPicker();toast('分类已删除');
 };
 d.append(x);box.append(d);
 });
@@ -8200,14 +8223,14 @@ const _bb=$('cardBatchBar');if(_bb)_bb.classList.toggle('hidden',!cardBatch);
 const _bt=$('cardBatchBtn');if(_bt)_bt.textContent=cardBatch?'退出批量删除':'批量删除';
 const _bi=$('cardBatchInfo');if(_bi)_bi.textContent='已选 '+cardSel.size+' 张';
 $('cardCount').textContent=`${pool.label}共 ${pool.cards.length} 张，当前显示 ${Math.min(list.length,cardLimit)} / ${list.length} 张`;
-try{const _sig=_pk+'|'+pool.cards.length+'|'+CL.cats.map(c=>pool.cards.filter(x=>x.c===c).length).join(',')+'|'+pool.cards.filter(x=>!x.c).length;if(window.__cardCountSig!==_sig){window.__cardCountSig=_sig;refreshCatSelects();renderCardPoolPicker()}}catch(_e){}
+try{const _sig=_pk+'|'+pool.cards.length+'|'+pool.cats.map(c=>pool.cards.filter(x=>x.c===c).length).join(',')+'|'+pool.cards.filter(x=>!x.c).length;if(window.__cardCountSig!==_sig){window.__cardCountSig=_sig;refreshCatSelects();renderCardPoolPicker()}}catch(_e){}
 const box=$('cardList');box.replaceChildren();
 list.slice(0,cardLimit).forEach(c=>{
 const r=document.createElement('div');r.className='cardrow'+(cardBatch&&cardSel.has(c.id)?' sel':'');r.dataset.id=c.id;
 if(cardBatch){const cb=document.createElement('input');cb.type='checkbox';cb.className='cb';cb.checked=cardSel.has(c.id);cb.onclick=e=>e.stopPropagation();cb.onchange=()=>{cb.checked?cardSel.add(c.id):cardSel.delete(c.id);renderCards()};r.append(cb);r.onclick=()=>{cardSel.has(c.id)?cardSel.delete(c.id):cardSel.add(c.id);renderCards()}}
 const t=document.createElement('div');t.className='t';t.textContent=c.t;
 const s=document.createElement('select');
-[['','未分组'],...CL.cats.map(v=>[v,v])].forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;s.append(o)});
+[['','未分组'],...pool.cats.map(v=>[v,v])].forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;s.append(o)});
 s.value=c.c;
 s.onchange=()=>{c.c=s.value;pool.save();refreshCatSelects()};
 const x=document.createElement('button');x.className='x';x.textContent='✕';
@@ -8267,9 +8290,10 @@ toast('已添加到'+pool.label);
 try{$('addCat').onclick=()=>{
 const n=$('newCatName').value.trim();
 if(!n)return;
-if(n==='未分组'||CL.cats.includes(n))return toast('分类已存在');
-CL.cats.push(n);$('newCatName').value='';
-saveLib();refreshCatSelects();renderCardPoolPicker();
+const pool=curCardPool();
+if(n==='未分组'||pool.cats.includes(n))return toast('分类已存在');
+pool.addCat(n);$('newCatName').value='';
+pool.save();refreshCatSelects();renderCardPoolPicker();toast('分类已创建');
 };
 }catch(__e){__rep(__e,754)}
 window.__s=761;let cardTab='lib';
@@ -8404,7 +8428,7 @@ try{$('exportJson').onclick=()=>dl('字卡.json',exportCardsJSON(),'application/
  * 旧格式：{categories,cards:[...]}（只有整库）→ 一律进入公共池。TXT（纯行文本）→ 上面选中的池。 */
 function exportCardsJSON(){
 const chars={};
-loadCharacters().forEach(ch=>{const p=CHAR_LIBS[ch.id];if(p&&Array.isArray(p.cards)&&p.cards.length)chars[ch.id]={name:ch.name,cards:p.cards.map(c=>({text:c.t,cat:c.c}))}});
+loadCharacters().forEach(ch=>{const p=CHAR_LIBS[ch.id];if(p&&Array.isArray(p.cards)&&(p.cards.length||(Array.isArray(p.cats)&&p.cats.length)))chars[ch.id]={name:ch.name,categories:Array.isArray(p.cats)?p.cats:catsOfCards140(p.cards),cards:p.cards.map(c=>({text:c.t,cat:c.c}))}});
 return JSON.stringify({format:'pocket-companion-cards',version:1,categories:CL.cats,public:CL.cards.map(c=>({text:c.t,cat:c.c})),chars},null,2);
 }
 function importCardsJSON(text,opts){
@@ -8487,6 +8511,7 @@ const putInto=(poolObj,items)=>{
   items.forEach(i=>{
     const t=cleanImportedCardText(i.t);if(!t)return;
     const c=registerCat(i.c);
+    if(c&&poolObj.addCat)poolObj.addCat(c);
     if(poolObj.cards.some(x=>x.t===t&&cleanCat(x.c)===c))return;
     const old=poolObj.cards.find(x=>cleanImportedCardText(x.t)===t&&(cleanCat(x.c)===c||!cleanCat(x.c)));
     if(old){old.t=t;if(c)old.c=c;updated++;return}
@@ -8495,15 +8520,16 @@ const putInto=(poolObj,items)=>{
   poolObj.save();
 };
 const finish=()=>{
-  foundCats.forEach(c=>{if(c&&!CL.cats.includes(c))CL.cats.push(c)});
-  saveLib();
+  saveLib();saveCharLibs();
   return{added,updated,skipped,categories:foundCats.size};
 };
 if(p&&typeof p==='object'&&!Array.isArray(p)&&(Array.isArray(p.public)||(p.chars&&typeof p.chars==='object'))){
   DEF_KEYS.forEach(k=>{if(p[k]!==undefined)collectDefs(p[k])});
+  if(Array.isArray(p.categories))p.categories.forEach(c=>{if(typeof c==='string')importPoolObj('pub').addCat(cleanCat(c))});
   if(Array.isArray(p.public))putInto(importPoolObj('pub'),extractItems(p.public,''));
   if(p.chars&&typeof p.chars==='object')Object.entries(p.chars).forEach(([id,po])=>{
     if(!charById(id)||!po||!Array.isArray(po.cards)){skipped.push((po&&po.name)||id);return}
+    if(Array.isArray(po.categories))po.categories.forEach(c=>{if(typeof c==='string')importPoolObj(id).addCat(cleanCat(c))});
     putInto(importPoolObj(id),extractItems(po.cards,''));
   });
   return finish();
@@ -8524,7 +8550,9 @@ if(Array.isArray(root)){
 }
 items=items.filter(i=>i.t);
 if(!items.length)throw Error('JSON 里没有找到有效字卡');
-putInto(importPoolObj(importPoolSel()),items);
+const _selPool140=importPoolObj(importPoolSel());
+putInto(_selPool140,items);
+foundCats.forEach(c=>_selPool140.addCat(c));_selPool140.save();
 return finish();
 }
 
@@ -8957,12 +8985,12 @@ function kaoHeader(gridEl,rerender){
  return true;
 }
 /* 字卡管理：颜文字大组（情绪小类，空组自己填字卡，不预置回复句） */
-function kaoSeedCats(){try{if(localStorage.getItem('l_kao_cats_v1'))return;let ch=false;KAO_CATS.forEach(([n])=>{const c='颜文字·'+n;if(!CL.cats.includes(c)){CL.cats.push(c);ch=true}});if(ch)saveLib();lsSet('l_kao_cats_v1','1')}catch(e){}}
+function kaoSeedCats(){try{if((typeof ls==='function'&&ls('l_kao_cats_v1'))||localStorage.getItem('l_kao_cats_v1'))return;let ch=false;KAO_CATS.forEach(([n])=>{const c='颜文字·'+n;if(!CL.cats.includes(c)){CL.cats.push(c);ch=true}});if(ch)saveLib();lsSet('l_kao_cats_v1','1');try{localStorage.setItem('l_kao_cats_v1','1')}catch(_){}}catch(e){}}
 
 
 /* ===== 字卡管理顶部标签页：字卡 / 标点符号 / 颜文字 / emoji ===== */
 let cardTopTab='cards',kaoCardCat='开心',emoCardCat='开心';
-function kaoSeedEmoCats(){try{if(localStorage.getItem('l_emo_cats_v1'))return;let ch=false;EMO_CATS.forEach(([n])=>{const c='Emoji·'+n;if(!CL.cats.includes(c)){CL.cats.push(c);ch=true}});if(ch)saveLib();lsSet('l_emo_cats_v1','1')}catch(e){}}
+function kaoSeedEmoCats(){try{if((typeof ls==='function'&&ls('l_emo_cats_v1'))||localStorage.getItem('l_emo_cats_v1'))return;let ch=false;EMO_CATS.forEach(([n])=>{const c='Emoji·'+n;if(!CL.cats.includes(c)){CL.cats.push(c);ch=true}});if(ch)saveLib();lsSet('l_emo_cats_v1','1');try{localStorage.setItem('l_emo_cats_v1','1')}catch(_){}}catch(e){}}
 function cardTopRender(){
  const bar=$('cardTopTabs');if(!bar)return;bar.replaceChildren();
  bar.style.cssText='display:flex;gap:8px;padding:2px 2px 12px;position:sticky;top:0;z-index:5;overflow-x:auto;scrollbar-width:none';
@@ -27234,7 +27262,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-139',SY_SW_VER=298;
+var SY_VERSION='20261226-140',SY_SW_VER=299;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -32879,7 +32907,7 @@ window.NA_HOST={
  }catch(e){}
    return[{id:'load',name:(typeof petName==='function'?petName():'他'),avatar:(typeof petAv==='function'?petAv():''),standing:''}]},
  card:function(cid){try{return (typeof randomCard==='function'?randomCard(cid):'')||''}catch(e){return ''}},
- cardCats:function(cid){try{var cats=(typeof CL!=='undefined'&&CL.cats)||[];return cats.map(function(n){return{name:n}})}catch(e){return[]}},
+ cardCats:function(cid){try{var cats=((typeof CL!=='undefined'&&CL.cats)||[]).slice();var p=(typeof CHAR_LIBS!=='undefined'&&cid)?CHAR_LIBS[cid]:null;if(p&&Array.isArray(p.cats))p.cats.forEach(function(n){if(cats.indexOf(n)<0)cats.push(n)});return cats.map(function(n){return{name:n}})}catch(e){return[]}},
  cardFromCats:function(cid,cats){try{
    var pool=[];
    if(typeof CL!=='undefined')CL.cards.forEach(function(k){if(!cats.length||cats.indexOf(k.c)>=0)pool.push(k.t)});
@@ -48350,6 +48378,6 @@ window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 </script>
 <!--NA139-END-->
-<!--SY_MAIN_END_20261226-139-->
+<!--SY_MAIN_END_20261226-140-->
 </body>
 </html>
