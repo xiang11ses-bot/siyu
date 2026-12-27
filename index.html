@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-145">
+<meta name="sy-version" content="20261226-146">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -13574,7 +13574,9 @@ const b1=mel('button','','拍摄');b1.append(mel('small','','相片或影片'));
 b1.onclick=()=>{wrap.remove();momShootPick()};
 const b2=mel('button','','从手机照片图库选择');
 b2.onclick=()=>{wrap.remove();momAlbumPick()};
-sheet.append(b1,b2);
+const b3=mel('button','','从相册选择影片');
+b3.onclick=()=>{wrap.remove();momVideoPick()};
+sheet.append(b1,b2,b3);
 const cancel=mel('button','mom-sheet-cancel','取消');
 cancel.onclick=()=>wrap.remove();
 wrap.append(sheet,cancel);
@@ -13584,29 +13586,47 @@ document.body.append(wrap);
 
 function momFileInput(accept,multiple,capture,cb){
 const i=document.createElement('input');i.type='file';i.accept=accept;if(multiple)i.multiple=true;if(capture)i.setAttribute('capture','environment');
-i.onchange=()=>{const fs=Array.from(i.files||[]);if(fs.length)cb(fs)};
+i.id='momFileInput146';
+i.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+document.body.appendChild(i);
+const done=()=>setTimeout(()=>{try{i.remove()}catch(e){}},300);
+i.onchange=()=>{const fs=Array.from(i.files||[]);done();if(fs.length)cb(fs)};
+i.oncancel=done;setTimeout(done,180000);
 i.click();
 }
 
 function momShootPick(){momFileInput('image/*,video/*',false,'environment',fs=>momComposeMedia(fs))}
 
-function momAlbumPick(){momFileInput('image/*,video/*',true,null,fs=>momComposeMedia(fs))}
+function momAlbumPick(){momFileInput('image/*',true,null,fs=>momComposeMedia(fs))}
+
+function momVideoPick(){momFileInput('video/*',false,null,fs=>momComposeMedia(fs))}
 
 function momReadFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
 
-async function momComposeMedia(files){
-const media=[];
-for(const f of files.slice(0,9)){
+function momComposeMedia(files){
+const picked=Array.from(files||[]).slice(0,9);
+const media=picked.map(f=>({kind:(f.type||'').indexOf('video/')===0?'video':'img',src:'',loading:true}));
+const handle=momComposeOpen({media});
+const redraw=()=>{try{if(handle&&handle.drawMedia)handle.drawMedia();if(handle&&handle.refreshPub)handle.refreshPub()}catch(e){}};
+picked.forEach(async(f,idx)=>{
+const m=media[idx];
 try{
-if((f.type||'').indexOf('video/')===0){
-if(f.size>12*1024*1024){toast('影片太大（超过 12MB），已跳过');continue}
-media.push({kind:'video',src:await momReadFile(f)});
+if(m.kind==='video'){
+if(f.size>12*1024*1024){toast('影片太大（超过 12MB），已跳过');m.loading=false;m.failed=true;redraw();return}
+m.src=await momReadFile(f);
 }else{
-media.push({kind:'img',src:await readImage(f,900)});
+try{
+m.src=await Promise.race([readImage(f,900),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),12000))]);
+}catch(e1){
+if(f.size<=3*1024*1024)m.src=await momReadFile(f);else throw e1;
 }
-}catch(e){toast('有张图片读取失败，已跳过')}
 }
-momComposeOpen({media});
+}catch(e){m.failed=true;toast('有张图片读取失败，已跳过')}
+m.loading=false;
+if(m.failed){const at=media.indexOf(m);if(at>=0)media.splice(at,1)}
+redraw();
+});
+return handle;
 }
 
 function momCompose(){momComposeOpen({})}
@@ -13615,7 +13635,7 @@ function momComposeText(){momComposeOpen({textOnly:true})}
 
 function momComposeOpen(opts){
 opts=opts||{};
-const media=(opts.media||[]).slice(0,9);
+const media=Array.isArray(opts.media)?opts.media:[];if(media.length>9)media.length=9;
 const textOnly=!!opts.textOnly;
 const state={loc:'',mentions:[],vis:'公开'};
 const ov=mel('div','mom-compose');
@@ -13632,6 +13652,7 @@ mediaWrap.replaceChildren();
 media.forEach((m,i)=>{
 const t=mel('div','mom-media-th');
 if(m.kind==='video'){const v=mel('video');v.src=m.src;v.muted=true;v.preload='metadata';t.append(v);t.append(mel('span','mom-media-tag','影片'))}
+else if(m.loading||!m.src){t.append(mel('span','mom-media-loading','载入中'))}
 else{const im=mel('img');im.src=m.src;t.append(im)}
 const x=mel('button','','✕');x.onclick=()=>{media.splice(i,1);drawMedia();refreshPub()};
 t.append(x);mediaWrap.append(t);
@@ -13692,6 +13713,7 @@ if(!textOnly)ov.append(mediaWrap);
 ov.append(rows);
 cancel.onclick=()=>ov.remove();
 pub.onclick=()=>{
+if(media.some(m=>m.loading))return toast('图片还在载入，稍等一下');
 const t=ta.value.trim();
 const imgs=media.filter(m=>m.kind==='img').map(m=>m.src);
 const vid=(media.find(m=>m.kind==='video')||{}).src||'';
@@ -13702,6 +13724,7 @@ MP.unshift(p);S('l_mom',MP);ov.remove();renderWechatSuite();lReactMom(p);
 document.body.append(ov);
 refreshPub();
 setTimeout(()=>{try{ta.focus()}catch(e){}},60);
+return {ov,media,drawMedia,refreshPub};
 }
 
 function momCoverEdit(w){
@@ -15151,7 +15174,7 @@ var PADDR;try{PADDR=J('l_paddr',null)
 window.__s=5463;if(!Array.isArray(PADDR)||!PADDR.length){PADDR=[{id:'pa1',name:'',phone:'139****0000',region:'上海市 浦东新区',detail:'世纪大道 100 号',def:true}];S('l_paddr',PADDR)}
 window.__s=5464;const savePaddr=()=>S('l_paddr',PADDR);
 window.__s=5465;const paddrCur=()=>PADDR.find(a=>a.id===ls('l_paddr_sel'))||PADDR.find(a=>a.def)||PADDR[0];
-window.__s=5466;const paddrName=a=>(a&&a.name)||cName(firstChar());
+window.__s=5466;const paddrName=a=>(a&&a.name&&a.name!=='Load'&&a.name!=='L')?a.name:cName(firstChar());
 let SHOP_ICON;try{SHOP_ICON='data:image/svg+xml;utf8,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect width='96' height='96' fill='#ff5000'/><path d='M26 38h44l-3 34H29z' fill='#fff'/><path d='M38 38v-6a10 10 0 0 1 20 0v6' fill='none' stroke='#fff' stroke-width='5'/></svg>")
 }catch(__e){__rep(__e,5467)}
 
@@ -15820,7 +15843,7 @@ ordItems(o).forEach(it=>{const r=mel('div','o6-row');r.append(mel('span','',it.n
 const r1=mel('div','o6-row');r1.append(mel('span','','运费'),mel('b','',(o.ship>0?money(o.ship):'包邮')));
 const r2=mel('div','o6-row');r2.append(mel('span','','实付款'),mel('b','o6-red',money(o.price)));
 c.append(r1,r2);body.append(c);
-if(a)box('收货信息',[['收件人',(a.name||'')+(o.to==='pet'?'（对方）':'')],['手机号',a.phone||''],['收货地址',addrFull(a)]]);
+if(a)box('收货信息',[['收件人',(o.to==='pet'?cName(ordChar(o)):(a.name&&a.name!=='Load'&&a.name!=='L'?a.name:userName()))+(o.to==='pet'?'（对方）':'')],['手机号',a.phone||''],['收货地址',addrFull(a)]]);
 if(o.note)box('订单备注',[['留言',o.note]]);
 root.append(body);
 });
@@ -15888,7 +15911,7 @@ card.append(mel('div','o6-wxn-f','为什么会收到这个消息？\n您的商�
 row.append(av,card);body.append(row);return;
 }
 card.append(mel('div','o6-wxn-h','到货通知'),mel('div','o6-wxn-p','亲爱的会员您好：\n您订购的商城商品已送达，请查收，谢谢。'));
-const rows=[['商品',o?ordName(o):'—'],['收件人',o&&o.addr?(o.addr.name||userName()):userName()],['物流单号',o?(o.lid||''):''],['送达时间',fmtDetailTime(m.ts)],['备注',o&&o.buyer==='pet'?cName(charById(o.cid))+' 送你的礼物，注意查收':'请及时取件，妥善保管包裹']];
+const rows=[['商品',o?ordName(o):'—'],['收件人',o&&o.to==='pet'?cName(ordChar(o)):(o&&o.addr&&o.addr.name&&o.addr.name!=='Load'&&o.addr.name!=='L'?o.addr.name:userName())],['物流单号',o?(o.lid||''):''],['送达时间',fmtDetailTime(m.ts)],['备注',o&&o.buyer==='pet'?cName(charById(o.cid))+' 送你的礼物，注意查收':'请及时取件，妥善保管包裹']];
 rows.forEach(([a,b])=>{const r=mel('div','o6-wxn-r');r.append(mel('span','',a),mel('b','',b));card.append(r)});
 const bt=btn('查询订单明细',()=>{if(o)openOrderDetail(o.id)},'o6-wxn-b');card.append(bt);
 card.append(mel('div','o6-wxn-f','为什么会收到这个消息？\n您的商城账户已绑定微信，因此收到此通知型消息。'));
@@ -18080,12 +18103,19 @@ saveWb();if(activeScreen==='weiboScreen')renderWeibo();
 function postImgs(p){return Array.isArray(p.imgs)&&p.imgs.length?p.imgs:(p.img?[p.img]:[])}
 function pickImgs(max,limit,cb){
 const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;
+i.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+document.body.appendChild(i);
+const done=()=>setTimeout(()=>{try{i.remove()}catch(e){}},300);
 i.onchange=async()=>{
-const fs=Array.from(i.files||[]).slice(0,limit);if(!fs.length)return;
-const out=[];
-for(const f of fs){try{out.push(await readImage(f,max))}catch(e){}}
-if(out.length)cb(out);else toast('图片读取失败');
+const fs=Array.from(i.files||[]).slice(0,limit);done();if(!fs.length)return;
+const out=await Promise.all(fs.map(async f=>{
+try{return await Promise.race([readImage(f,max),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),12000))])}
+catch(e){try{if(f.size<=3*1024*1024)return await momReadFile(f)}catch(e2){}return ''}
+}));
+const ok=out.filter(Boolean);
+if(ok.length)cb(ok);else toast('图片读取失败');
 };
+i.oncancel=done;setTimeout(done,180000);
 i.click();
 }
 function multiImgPicker(limit,max){
@@ -27307,7 +27337,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-145',SY_SW_VER=304;
+var SY_VERSION='20261226-146',SY_SW_VER=305;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -34941,7 +34971,7 @@ function na_storeShotArt(a,j){
    +'<path d="M-10 226 Q70 196 110 238 T178 214" fill="none" stroke="#bcd6ea" stroke-width="15"/>'
    +'<path d="M44 236 Q84 178 118 128" fill="none" stroke="'+acc+'" stroke-width="3.4" stroke-dasharray="7 7" stroke-linecap="round"/>'
    +C(44,240,17,'#f0c9d4')+'<text x="44" y="246" font-size="14" text-anchor="middle" fill="#fff" font-family="serif">我</text>'
-   +C(122,122,19,'#8fa9bd')+'<text x="122" y="129" font-size="16" text-anchor="middle" fill="#fff" font-family="serif">L</text>'
+   +C(122,122,19,'#8fa9bd')+'<text x="122" y="129" font-size="16" text-anchor="middle" fill="#fff" font-family="serif">'+na_esc(na_ini())+'</text>'
    +'<path d="M122 142 l-7 14 h14Z" fill="#8fa9bd"/>'
    +R(24,282,120,34,'#ffffff',17)+L(40,296,64,ink,7)+C(132,299,8,acc);
  }else if(a.id==='wx'){
@@ -34954,7 +34984,7 @@ function na_storeShotArt(a,j){
    +[30,56,82,108,136].map(function(x,i){return C(x,[238,216,226,196,206][i],4.4,'#e8a13d')}).join('')
    +L(30,254,96,sub,6);
  }else if(a.id==='emo'){
-  s+=C(84,66,34,'#a8bdd1')+'<text x="84" y="76" font-size="26" text-anchor="middle" fill="#fff" font-family="serif">L</text>'
+  s+=C(84,66,34,'#a8bdd1')+'<text x="84" y="76" font-size="26" text-anchor="middle" fill="#fff" font-family="serif">'+na_esc(na_ini())+'</text>'
    +'<text x="84" y="132" font-size="25" text-anchor="middle" fill="'+ink+'" font-family="serif">想你</text>'
    +R(16,152,136,142,'#ffffff',20);
   var cols=['#e3c878','#d99a8a','#93aec9','#e0a9bc','#d98cae','#b49ac9','#e07a9a'];
@@ -35865,7 +35895,7 @@ function na_initMap(){
   layer.on('tileerror',function(){tileErrors++;if(!tilesOk&&tileErrors>=6)na_showMapFallback()});
   layer.addTo(na_map);
   na_mePin=L.marker(na_mePos,{icon:na_pinIcon('#c98ba0',na_myIni()),zIndexOffset:500}).addTo(na_map);
-  na_himPin=L.marker(na_himCur,{icon:na_pinIcon('#5f748c','L'),zIndexOffset:600}).addTo(na_map);
+  na_himPin=L.marker(na_himCur,{icon:na_pinIcon('#5f748c',na_ini()),zIndexOffset:600}).addTo(na_map);
   na_locLine=L.polyline([na_mePos,na_himCur],{color:'#a9b6a4',weight:2,dashArray:'4 7'}).addTo(na_map);
   na_map.fitBounds([na_mePos,na_himCur],{padding:[70,70]});
  }catch(e){na_showMapFallback();return}
@@ -36045,9 +36075,9 @@ function na_checkMode(){var i=document.getElementById('swImg').classList.contain
  document.getElementById('checkModeTx').textContent=i&&l?'两个都开：随机抽一种查，偶尔两个一起要。那种时候，是真的吃醋了。':i?'只开图片：他只查照片。':l?'只开地点：他只查位置卡。':'两个都关：他不查岗。'}
 function na_addChat(h){var b=document.getElementById('chatBox');b.insertAdjacentHTML('beforeend',h);try{b.scrollIntoView({block:'end'})}catch(e){}}
 function na_locCard(who){
- var isHim=who==='L';
+ var isHim=who==='him'||who==='L';
  var place=isHim?na_himPlace:(na_myCity?na_myCity.na_name:'你这里');
- return '<div class="loccard"><div class="mini"><div class="dot">'+who+'</div></div><div class="tx"><b>'+na_esc(place)+'</b><br><span>离'+(isHim?'你':'他')+' '+na_fmtDist(na_distKm(na_mePos,na_himCur))+' · 刚刚</span></div></div>'}
+ return '<div class="loccard"><div class="mini"><div class="dot">'+(isHim?na_esc(na_ini()):na_esc(who))+'</div></div><div class="tx"><b>'+na_esc(place)+'</b><br><span>离'+(isHim?'你':'他')+' '+na_fmtDist(na_distKm(na_mePos,na_himCur))+' · 刚刚</span></div></div>'}
 function na_photoCard(){return '<div class="photocard">他交的照片<br>从你给他设的相册出</div>'}
 function na_pickKind(){var i=document.getElementById('swImg').classList.contains('on'),l=document.getElementById('swLoc').classList.contains('on');
  if(!i&&!l)return'none';if(i&&!l)return'img';if(l&&!i)return'loc';var r=Math.random();return r<0.18?'both':r<0.59?'img':'loc'}
@@ -36096,7 +36126,7 @@ function na_iCheck(){var k=na_pickKind();if(k==='none')k='loc';
  na_ckSay('mine',true);
  setTimeout(function(){na_ckSay('na_reply',false);
   if(k==='img'||k==='both')na_addChat(na_photoCard());
-  if(k==='loc'||k==='both')na_addChat('<div style="justify-self:start">'+na_locCard('L')+'</div>');
+  if(k==='loc'||k==='both')na_addChat('<div style="justify-self:start">'+na_locCard('him')+'</div>');
  },800)}
 function na_resetChat(){document.getElementById('chatBox').innerHTML=''}
 
@@ -36509,12 +36539,12 @@ function na_sceneHtml(){
     ?'<div class="k-zone-hint" id="kMatHint" style="left:50%;top:34px;width:224px;height:104px;margin-left:-112px;opacity:.45">餐垫</div>'
      +'<div class="k-plate2" id="kPlate2"><div class="food" style="background:'+d.na_soup+'"></div></div>':'')
   +(st.id==='his-drag'
-    ?'<div class="k-hand-target" id="kHand"><div class="ava">L</div><div class="hand">他的手</div><small>拖到他手里</small></div>':'')
+    ?'<div class="k-hand-target" id="kHand"><div class="ava">'+na_esc(na_ini())+'</div><div class="hand">他的手</div><small>拖到他手里</small></div>':'')
   +(isTaste
     ?'<div class="k-mouth-target" id="kMouth" style="right:26px;top:132px">'
      +'<div class="ava" style="background:'+(st.id==='taste'
         ?'linear-gradient(145deg,#8aa3ba,#5f748c)':'linear-gradient(145deg,#e8b7c9,#c98ba0)')
-     +'">'+(st.id==='taste'?'L':'我')+'</div><div class="mouth"></div>'
+     +'">'+(st.id==='taste'?na_esc(na_ini()):'我')+'</div><div class="mouth"></div>'
      +'<small>'+(st.id==='taste'?'喂他尝一口':'你尝一口')+'</small></div>':'')
   +'<div class="k-smoke" id="kSmoke"><i style="left:120px"></i><i style="left:165px;animation-delay:.5s"></i><i style="left:205px;animation-delay:1s"></i></div>'
   +'</div>';
@@ -38799,7 +38829,7 @@ var na_fdCoupons=[
  {amt:30,min:200,na_name:'满 NT$200 减 NT$30',got:false,used:false},
  {amt:15,min:120,na_name:'满 NT$120 减 NT$15',got:false,used:false},
  {amt:0,min:0,freeFee:true,na_name:'免配送费券 · 不限金额',got:true,used:false}];
-var na_fdZika={tx:'饿了就点。别忍着，我看着呢。',when:'刚刚 · 字卡'};
+var na_fdZika={tx:'',when:''};
 var na_FD_ICO={
  home:'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5"/></svg>',
  receipt:'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21Z"/><path d="M9 8h6M9 12h6"/></svg>',
@@ -38850,7 +38880,7 @@ function na_renderFoodList(){var el=document.getElementById('na_fdShopList');if(
 function na_fdHomeHtml(){
  var modeTx=na_fdMode==='gift'?'这一单点给他吃，送到他那里。'
   :na_fdMode==='together'?'一起拼单中：进店他会自己加一样，钱一人一半。':'';
- return '<div class="fd-zika">'+na_av('a-him',na_ini(),42)+'<div><div class="who">LOAD · 字卡</div>'
+ return '<div class="fd-zika">'+na_av('a-him',na_ini(),42)+'<div><div class="who">'+na_esc(na_hn())+' · 字卡</div>'
   +'<div class="tx" id="fdZikaTx">'+na_fdZika.tx+'</div><div class="when" id="fdZikaWhen">'+na_fdZika.when+'</div></div></div>'
   +'<div class="fd-dream">'
   +'<button onclick="na_fdHeOrders()"><b>他帮我点</b><span>他随机选店下单，字卡告诉你</span></button>'
@@ -39089,7 +39119,7 @@ function na_renderFdTrack(){var o=na_fdOrders[na_fdTrackIdx];if(!o)return;
   +'<svg class="route" viewBox="0 0 362 300" preserveAspectRatio="none">'
   +'<polyline points="'+routePts+'" fill="none" stroke="#f3c6d3" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/></svg>'
   +'<div class="fd-pin" style="left:10%;top:80%"><span class="dot" style="background:#e8a2b8">店</span><br><span class="lab">'+o.shopName+'</span></div>'
-  +'<div class="fd-pin" style="left:84%;top:30%"><span class="dot" style="background:#5f748c">'+(o.mode==='gift'?'L':'我')+'</span><br><span class="lab">'+o.addrName+'</span></div>'
+  +'<div class="fd-pin" style="left:84%;top:30%"><span class="dot" style="background:#5f748c">'+(o.mode==='gift'?na_esc(na_ini()):'我')+'</span><br><span class="lab">'+o.addrName+'</span></div>'
   +'<div class="fd-rider" style="left:'+pos[0]+'%;top:'+pos[1]+'%"><span class="in">'+na_FD_ICO.scooter+'</span></div></div>'
   +'<div class="fd-eta"><div class="big">'+(done?'送达了':'约 '+o.eta+' <small>分钟</small>')+'</div>'
   +'<div style="font-size:13px;color:#8a7d78;line-height:1.65">'
@@ -39102,7 +39132,7 @@ function na_renderFdTrack(){var o=na_fdOrders[na_fdTrackIdx];if(!o)return;
    +'<span class="grey">×'+it.qty+'</span><span class="r">NT$'+na_fmt(it.na_price*it.qty)+'</span></div>'}).join('')
   +'<div class="fd-ck-total">实付<b>NT$'+na_fmt(o.total)+'</b></div></div>'
   +'<div class="fd-zika" style="margin:13px 14px 0">'+na_av('a-him',na_ini(),42)
-  +'<div><div class="who">LOAD · 字卡</div><div class="tx">'+na_fdZika.tx+'</div>'
+  +'<div><div class="who">'+na_esc(na_hn())+' · 字卡</div><div class="tx">'+na_fdZika.tx+'</div>'
   +'<div class="when">'+na_fdZika.when+'</div></div></div>'
   +'<div style="padding:16px 14px 24px;display:flex;gap:10px">'
   +'<button class="pill" style="flex:1;padding:13px" onclick="na_fdNudge()">他催我吃饭</button>'
@@ -39381,7 +39411,7 @@ function na_iCheckGo(k){var s=document.getElementById('naCkSheet');if(s)s.remove
  var delay=Math.max(0,(na_cstate().ckDelay||3))*1000;
  setTimeout(function(){na_ckSay('na_reply',false);
   if(k==='img'||k==='both')na_addChat(na_photoCard());
-  if(k==='loc'||k==='both')na_addChat('<div style="justify-self:start">'+na_locCard('L')+'</div>');
+  if(k==='loc'||k==='both')na_addChat('<div style="justify-self:start">'+na_locCard('him')+'</div>');
   na_save()},Math.min(delay,15000))}
 function na_photoCard(){var cs=na_cstate(),pool=cs.photoPool||[];
  if(pool.length)return '<div class="photocard" style="background-image:url('+pool[Math.floor(Math.random()*pool.length)]+');background-size:cover;background-position:center"></div>';
@@ -39411,7 +39441,7 @@ na_loadWx=function(){na_wxLoaded=true;
 function na_wxFollowHim(){if(na_himCur)na_fetchWx({na_name:na_himPlace||'他那里',lat:na_himCur[0],lon:na_himCur[1]},'his')}
 /* 字卡桥：预设台词换成用户字卡池，空池不发 */
 var na__origFdSay=na_fdSay;
-na_fdSay=function(tx){var c=na_card();if(c)na__origFdSay(c);else{var el=document.getElementById('fdZikaTx');if(el)el.textContent=''}};
+na_fdSay=function(tx){var c=na_card();if(c)na__origFdSay(c);else{na_fdZika={tx:'',when:''};var el=document.getElementById('fdZikaTx');if(el)el.textContent='';var w=document.getElementById('fdZikaWhen');if(w)w.textContent=''}};
 var na__origGift=na_giftToHim;
 na_giftToHim=function(){na__origGift();var c=na_card();var el=document.querySelector('#mktCheckout .bub2');
  if(el)el.innerHTML=c?na_esc(c)+'<div style="color:#aaa;font-size:11px;margin-top:5px">'+na_esc(na_char().name)+' · 字卡回复</div>':'';
@@ -39696,7 +39726,7 @@ na_dyBurst=function(vid){var b=vid.querySelector('.dy-heart-burst');if(b){b.clas
  var i=[].indexOf.call(vid.parentNode.children,vid),v=na_dyVids[i];
  if(v&&!v.liked){v.liked=true;v.likes=na_num(v.likes)+1;na_renderDyFeed();na_save();na_renderDyProfiles()}};
 function na_cmtHtml(list){if(!list.length)return '<p style="color:#999;text-align:center;padding:26px;font-size:13px">还没有评论，你先说一句</p>';
- return list.map(function(m){return na_cmtRow(m.me?'a-me':'a-him',m.me?'我':'L',m.me?'我':na_char().name,na_esc(m.t),'刚刚','')}).join('')}
+ return list.map(function(m){return na_cmtRow(m.me?'a-me':'a-him',m.me?'我':na_ini(),m.me?'我':na_char().name,na_esc(m.t),'刚刚','')}).join('')}
 function na_openDyComments(i){var v=na_dyVids[i];if(!v)return;var s=document.getElementById('dySheet');
  s.innerHTML='<div class="sh-head">'+v.comments.length+'条评论<button onclick="na_closeSheet()" aria-label="关闭">'+na_ico('x')+'</button></div>'
  +'<div class="sh-body" id="dyCmtBody">'+na_cmtHtml(v.comments)+'</div>'
@@ -41813,13 +41843,13 @@ function patchNa(){
  while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(function(n){
   var v=n.nodeValue;if(!v)return;
-  if(v.indexOf('Load')<0&&v.indexOf('永康')<0&&v.indexOf('家齐')<0&&v.indexOf('梦角二')<0&&v.indexOf('梦角三')<0)return;
+  if(v.indexOf('Load')<0&&v.indexOf('LOAD')<0&&v.indexOf('永康')<0&&v.indexOf('家齐')<0&&v.indexOf('梦角二')<0&&v.indexOf('梦角三')<0)return;
   var p=n.parentElement;
   if(p&&p.closest('.bub2,.bubble,.chat-bubble,.cap,.note,.xhs-note-body,textarea,input,[contenteditable]'))return;
   var nv=v.replace(/送到 · 家 · 永康区中华路/g,'送到 · 家')
           .replace(/家 · 永康区中华路/g,'家')
           .replace(/学校 · 家齐高中校门口/g,'学校');
-  if(hn!=='Load')nv=nv.split('Load').join(hn);
+  if(hn!=='Load')nv=nv.split('Load').join(hn).split('LOAD').join(hn);
   nv=nv.split('梦角二').join(hn).split('梦角三').join(hn);
   if(nv!==v)n.nodeValue=nv;
  });
@@ -49273,7 +49303,7 @@ function injectPins142(box){
    (all[ch.id]||[]).forEach(function(t){
     any=true;
     var bar=mel('button','wx-pinbar142');
-    bar.append(mel('span','who',ch.name),mel('span','txt',t));
+    bar.append(mel('span','txt',t));
     bar.onclick=function(){editPins142(ch.id,ch.name)};
     anchor.after(bar);anchor=bar;
    });
@@ -49281,7 +49311,7 @@ function injectPins142(box){
   if(!any&&!(typeof getWxPrefs==='function'&&getWxPrefs().pinOn===false)){
    var ch0=chars[0];
    var bar=mel('button','wx-pinbar142');
-   bar.append(mel('span','who',ch0.name),mel('span','txt empty','点击设置置顶语'));
+   bar.append(mel('span','txt empty','点击设置置顶语'));
    bar.onclick=function(){editPins142(ch0.id,ch0.name)};
    anchor.after(bar);
   }
@@ -49804,7 +49834,7 @@ function injectPins145(box){
     any=true;
     var bar=mel('button','wx-pinbar142 wx-pinbar145');
     bar.dataset.cid=ch.id;
-    bar.append(mel('span','who',ch.name),mel('span','txt',t));
+    bar.append(mel('span','txt',t));
     bar.onclick=function(){editPins145(ch.id,ch.name)};
     anchor.after(bar);anchor=bar;
    });
@@ -49816,7 +49846,7 @@ function injectPins145(box){
     var ch0=chars[0];
     var bar=mel('button','wx-pinbar142 wx-pinbar145');
     bar.dataset.cid=ch0.id;
-    bar.append(mel('span','who',ch0.name),mel('span','txt empty','点击设置置顶语'));
+    bar.append(mel('span','txt empty','点击设置置顶语'));
     bar.onclick=function(){editPins145(ch0.id,ch0.name)};
     anchor.after(bar);
    }
@@ -50000,11 +50030,410 @@ window.__na145={cfg:cfg145,saveCfg:saveCfg145,maybe:maybePost145,
 }catch(e){}})();
 </script>
 <!--NA145-END-->
+<!--NA146-START-->
+<style id="naFix146Css">
+.mom-media-loading{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#999;font-size:13px;background:#f0f0f0}
+/* 抖音/小红书编辑主页缩小:封面/头像/行距/字号整体收一号,输入框保持16px不触发iOS放大 */
+#dyEditPage .pp-head,#xhsEditPage .pp-head{padding:8px 12px;min-height:50px}
+#dyEditPage .pp-head b,#xhsEditPage .pp-head b{font-size:16px}
+#dyEditPage .pp-head .back,#xhsEditPage .pp-head .back{font-size:24px;width:34px;height:34px}
+#dyEditPage.na108-edit .pp-body,#xhsEditPage.na108-xedit .pp-body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+#dyEditPage .e-cover{height:132px}
+#dyEditPage .e-cover .change{right:11px;bottom:11px;padding:5px 11px;font-size:12px}
+#dyEditPage .e-ava-row{margin-top:-35px}
+#dyEditPage .e-ava{width:70px;height:70px;border-width:3px}
+#dyEditPage .e-ava .ini{font-size:26px}
+#dyEditPage .e-ava .cam{width:23px;height:23px;font-size:12px;border-width:2px}
+#dyEditPage .e-rows{margin-top:13px}
+#dyEditPage .e-row,#xhsEditPage .x-row{gap:11px;padding:12px 16px}
+#dyEditPage .e-row label,#xhsEditPage .x-row label{width:64px;font-size:14px}
+#dyEditPage .e-row input,#dyEditPage .e-row textarea,#dyEditPage .e-row select,#xhsEditPage .x-row input,#xhsEditPage .x-row textarea,#xhsEditPage .x-row select{font-size:16px;line-height:1.4}
+#dyEditPage .e-row .chev,#xhsEditPage .x-row .chev{font-size:16px}
+#dyEditPage .e-savebar,#xhsEditPage .x-savebar{padding:9px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+#dyEditPage .e-save,#xhsEditPage .x-save{padding:12px;font-size:15px}
+#xhsEditPage .x-preview{margin:10px 14px 2px;border-radius:15px}
+#xhsEditPage .x-pv-bg{height:78px}
+#xhsEditPage .x-pv-bg .change{right:8px;bottom:8px;padding:4px 9px;font-size:11.5px}
+#xhsEditPage .x-pv-body{padding:0 14px 12px}
+#xhsEditPage .x-pv-ava{width:56px;height:56px;margin-top:-28px;border-width:3px}
+#xhsEditPage .x-pv-ava .ini{font-size:21px}
+#xhsEditPage .x-pv-ava .cam{width:20px;height:20px;font-size:10.5px;border-width:2px}
+#xhsEditPage .x-pv-name{font-size:16.5px;margin-top:6px}
+#xhsEditPage .x-pv-id{font-size:11.5px;margin-top:2px}
+#xhsEditPage .x-pv-bio{font-size:13px;line-height:1.5;margin-top:6px}
+#xhsEditPage .x-pv-tags{gap:6px;margin-top:8px}
+#xhsEditPage .x-pv-tags span{padding:3px 8px;font-size:11.5px}
+#xhsEditPage .x-rows{margin-top:11px}
+/* 旧版编辑页(pe-)同样缩小 */
+.na-root .pe-bg{height:118px}
+.na-root .pe-bg label{padding:7px 14px;font-size:13px}
+.na-root .pe-ava-row{gap:11px;padding:0 16px;margin-top:-29px}
+.na-root .pe-ava .avatar{width:64px;height:64px;font-size:24px}
+.na-root .pe-ava .cam{width:23px;height:23px}
+.na-root .pe-ava-tx{font-size:12px;line-height:1.7}
+.na-root .pe-group{margin:12px 12px 0;padding:2px 14px;border-radius:14px}
+.na-root .pe-field{gap:11px;padding:11px 0}
+.na-root .pe-field>label{flex-basis:60px;font-size:14px}
+.na-root .pe-note{font-size:11.5px;margin:10px 18px 0}
+.na-root .pp-save{padding:7px 16px;font-size:14px}
+</style>
+<script id="naFix146">
+/* naFix146 朋友圈选照片直达编辑发出页:
+   1) 「从手机照片图库选择」只用 image/*,点下去直接进照片图库选照片,
+      不再先跳系统来源选单让人再点一次照片图库;影片另开
+      「从相册选择影片」(video/*)入口,功能不丢。
+   2) 选完照片立刻打开朋友圈编辑发出页,照片在编辑页里陆续载入,
+      不再等全部读完才开页(多张大图读取慢/卡住时看起来像没反应)。
+   3) 朋友圈选图 input 入 DOM(离屏非 display:none),选完/取消自动清理;
+      编辑页「＋」加图 pickImgs 同样入 DOM 并行读取、失败兜底。
+   4) 天气跟随地点:进天气页按两人当前地点重抓;两人未设定城市也有
+      两张天气卡——你未设定就用定位位置(拿不到先用地点页的你),
+      他未设定就在你身边附近漫游,天气按他当前位置抓,不回上海/北京预设。
+   5) 抖音/小红书编辑主页缩小一号(封面/头像/行距/字号)。
+   6) 主页编辑仍消失真修:-144 只读 LSX 一份,云端旧快照下载覆写 LSX
+      后,本机 localStorage 镜子里较新的修改被无视,重载后变回旧的;
+      且清空的栏位被 clean 丢掉会自己长回来。改 v2 双存取新(每 APP
+      带时间戳,LSX/localStorage/v1 四份比新),保存当下直接抓编辑页
+      DOM 落盘,被旧快照盖回时自动自癒写回并标记待上传。 */
+(function(){try{
+window.__na146={album:function(){return momAlbumPick()},
+ video:function(){return momVideoPick()},shoot:function(){return momShootPick()},
+ composeMedia:function(fs){return momComposeMedia(fs)}};
+/* ---------- 天气跟随地点,未设定也有 ---------- */
+function lsGet146(k){try{var v=(window.LSX&&LSX.getItem(k));if(v!=null)return v}catch(e){}
+ try{return localStorage.getItem(k)}catch(e){return null}}
+function cities146(){try{var d=JSON.parse(lsGet146('l_loc_cities_v1')||'null');
+ return d&&typeof d==='object'?d:{}}catch(e){return{}}}
+function valid146(c){return !!(c&&c.na_name&&isFinite(c.lat)&&isFinite(c.lon))}
+function mySet146(){
+ var d=cities146();if(valid146(d.my))return true;
+ try{return !!(na_myCity&&na_myCity.na_name&&na_myCity.na_name!=='上海'
+  &&na_myCity.na_name.indexOf('精确')<0&&na_myCity.na_name.indexOf('你现在的位置')<0)}catch(e){return false}}
+function hisSet146(){
+ try{
+  var d=cities146(),cid=na_char().id,himBy=d.himByChar||{};
+  if(valid146(himBy[cid]))return true;
+  var cs=na_cstate();return !!(cs&&valid146(cs.himCity));
+ }catch(e){return false}}
+function dist146(a,b){try{return na_distKm(a,b)}catch(e){return 9999}}
+function placeHimNear146(){
+ try{
+  if(typeof na_mePos==='undefined'||typeof na_himCur==='undefined')return;
+  if(dist146(na_mePos,na_himCur)<=60&&String(na_himPlace||'').indexOf('北京')!==0)return;
+  if(typeof na_himJourney!=='undefined'&&na_himJourney){clearInterval(na_himJourney);na_himJourney=null}
+  na_himCur=(typeof na_randomNear==='function')?na_randomNear(na_mePos,2.5):na_mePos.slice();
+  var base='你身边';
+  try{if(na_myCity&&na_myCity.na_name&&na_myCity.na_name!=='上海'&&na_myCity.na_name.indexOf('精确')<0)base=na_myCity.na_name}catch(e){}
+  na_himPlace=base+' · 你身边附近';na_himComing=false;
+  na_himNearMe=dist146(na_mePos,na_himCur)<1.2;
+  na_himState=na_himNearMe?'就在你附近停留':'停留中';
+  if(typeof na_himPin!=='undefined'&&na_himPin)na_himPin.setLatLng(na_himCur);
+  if(typeof na_updDist==='function')na_updDist();
+ }catch(e){}
+}
+var gpsTried146=false,wxBusy146=false,lastWxPos146=null;
+function prepareWx146(){
+ try{
+  if(!hisSet146())placeHimNear146();
+  /* 你未设定:先用地点页的你出卡,不回上海预设 */
+  if(!mySet146()&&typeof na_mePos!=='undefined'&&na_mePos&&isFinite(na_mePos[0])&&isFinite(na_mePos[1])){
+   na_myCity={na_name:'你现在的位置',lat:na_mePos[0],lon:na_mePos[1]};
+  }
+  /* 同时要一次定位,拿到就跟随重抓 */
+  if(!mySet146()&&!gpsTried146&&navigator.geolocation&&navigator.geolocation.getCurrentPosition){
+   gpsTried146=true;
+   navigator.geolocation.getCurrentPosition(function(pos){
+    try{
+     var p=[pos.coords.latitude,pos.coords.longitude];
+     if(!isFinite(p[0])||!isFinite(p[1]))return;
+     var moved=dist146(na_mePos,p);
+     na_mePos=p;
+     na_myCity={na_name:'你现在的位置（精确）',lat:p[0],lon:p[1]};
+     if(typeof na_mePin!=='undefined'&&na_mePin)na_mePin.setLatLng(p);
+     if(!hisSet146())placeHimNear146();
+     if(typeof na_updDist==='function')na_updDist();
+     var v=document.getElementById('v-wx');
+     if(moved>0.3&&v&&v.classList.contains('on')&&typeof na_loadWx==='function')na_loadWx();
+    }catch(e){}
+   },function(){},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+  }
+ }catch(e){}
+}
+/* na_show 在主程式裡,模組執行時還不存在,必須延遲安裝包裝,
+   直接 if(typeof) 檢查會永遠裝不上(天气跟随因此沒生效)。 */
+function installWx146(){
+ var done=true;
+ if(typeof na_loadWx==='function'){
+  if(!na_loadWx.__na146){
+   var origWx146=na_loadWx;
+   na_loadWx=function(){prepareWx146();return origWx146.apply(this,arguments)};
+   na_loadWx.__na146=1;
+  }
+ }else done=false;
+ if(typeof na_show==='function'){
+  if(!na_show.__na146){
+   var origShow146=na_show;
+   na_show=function(v){
+    var wasLoaded=false;try{wasLoaded=!!na_wxLoaded}catch(e){}
+    var r=origShow146.apply(this,arguments);
+    /* 每次进天气页都跟随两人当前地点重抓,不只第一次 */
+    if(v==='wx'&&wasLoaded)setTimeout(function(){
+     try{
+      var now=Date.now();
+      if(window.__na146WxReloadAt&&now-window.__na146WxReloadAt<800)return;
+      window.__na146WxReloadAt=now;
+      if(typeof na_loadWx==='function')na_loadWx();
+     }catch(e){}},60);
+    return r;
+   };
+   na_show.__na146=1;
+  }
+ }else done=false;
+ return done;
+}
+installWx146();
+/* 天气页开着时,他漫游/你移动超过一段就跟随重抓 */
+setInterval(function(){
+ try{
+  var v=document.getElementById('v-wx');
+  if(!v||!v.classList.contains('on')||document.hidden)return;
+  var cur=[na_mePos&&na_mePos[0],na_mePos&&na_mePos[1],
+           na_himCur&&na_himCur[0],na_himCur&&na_himCur[1]];
+  if(!lastWxPos146){lastWxPos146=cur;return}
+  var movedMe=dist146([lastWxPos146[0],lastWxPos146[1]],[cur[0],cur[1]]);
+  var movedHim=dist146([lastWxPos146[2],lastWxPos146[3]],[cur[2],cur[3]]);
+  if(movedMe>2||movedHim>5){lastWxPos146=cur;if(typeof na_loadWx==='function')na_loadWx()}
+ }catch(e){}
+},60000);
+window.__na146.wxPrepare=prepareWx146;
+window.__na146.mySet=mySet146;
+window.__na146.hisSet=hisSet146;
+
+/* ---------- 主页编辑保存不消失 v2 ---------- */
+var PROF_KEY2='l_na_prof_v2',PROF_KEY1='l_na_prof_v1';
+var PROF_FIELDS=['na_name','id','bio','city','tag','gender','birthday','profession','school','avatar','na_bg'];
+function profRaw146(store,k){
+ try{
+  if(store==='lsx')return (window.LSX&&LSX.getItem(k))||null;
+  return localStorage.getItem(k);
+ }catch(e){return null}
+}
+function profParse146(raw,isV2){
+ try{
+  var s=JSON.parse(raw||'null');if(!s||typeof s!=='object')return null;
+  var out={dy:null,na_xhs:null};
+  ['dy','na_xhs'].forEach(function(app){
+   var p=s[app];if(!p||typeof p!=='object')return;
+   var rec={at:isV2?(+p.at||0):(+s.at||0)},has=false;
+   PROF_FIELDS.forEach(function(f){
+    if(p[f]!==undefined){rec[f]=p[f];if(p[f]!==null&&p[f]!=='')has=true}
+   });
+   if(has||rec.at)out[app]=rec;
+  });
+  return (out.dy||out.na_xhs)?out:null;
+ }catch(e){return null}
+}
+function profBest146(){
+ var cands=[
+  profParse146(profRaw146('lsx',PROF_KEY2),true),
+  profParse146(profRaw146('local',PROF_KEY2),true),
+  profParse146(profRaw146('lsx',PROF_KEY1),false),
+  profParse146(profRaw146('local',PROF_KEY1),false)
+ ],best={dy:null,na_xhs:null};
+ ['dy','na_xhs'].forEach(function(app){
+  cands.forEach(function(c){
+   if(!c||!c[app])return;
+   var cur=best[app],nxt=c[app];
+   if(!cur||nxt.at>cur.at||(nxt.at===cur.at&&JSON.stringify(nxt).length>JSON.stringify(cur).length))best[app]=nxt;
+  });
+ });
+ return (best.dy||best.na_xhs)?best:null;
+}
+function profWrite146(rec){
+ var v=JSON.stringify(rec),ok=false;
+ try{if(window.LSX){LSX.setItem(PROF_KEY2,v);ok=true}}catch(e){}
+ try{localStorage.setItem(PROF_KEY2,v);ok=true}catch(e){}
+ if(ok&&window.__syMarkDirty)try{__syMarkDirty()}catch(e){}
+ return ok;
+}
+function profEdited146(p){
+ if(!p)return false;
+ if(p.avatar||p.na_bg||p.gender||p.birthday||p.profession||p.school||p.tag)return true;
+ if(p.na_name&&p.na_name!=='我')return true;
+ if(p.id&&p.id!=='wode_zhanghao')return true;
+ if(p.city&&p.city!=='上海')return true;
+ if(p.bio&&p.bio.indexOf('我的作品')!==0&&p.bio.indexOf('我的笔记')!==0)return true;
+ return false;
+}
+function profSnap146(app){
+ try{
+  var p=(typeof na_prof!=='undefined'&&na_prof&&na_prof[app])||null;if(!p)return null;
+  var out={};PROF_FIELDS.forEach(function(f){out[f]=(p[f]===undefined?null:p[f])});
+  return out;
+ }catch(e){return null}
+}
+function profPersistApp146(app,snap){
+ if(!snap)return false;
+ var rec=profBest146()||{dy:null,na_xhs:null};
+ var next={at:Date.now()};
+ PROF_FIELDS.forEach(function(f){next[f]=(snap[f]===undefined?null:snap[f])});
+ rec[app]=next;
+ /* 头像两边同步(与原保存行为一致) */
+ var other=app==='dy'?'na_xhs':'dy';
+ if(next.avatar&&rec[other]&&rec[other].avatar!==next.avatar){
+  rec[other]=Object.assign({},rec[other],{avatar:next.avatar,at:Date.now()});
+ }
+ return profWrite146(rec);
+}
+function profPersistBoth146(){
+ var rec=profBest146(),changed=false;
+ ['dy','na_xhs'].forEach(function(app){
+  var snap=profSnap146(app);if(!snap)return;
+  /* 当前是预设而已存的是改过的:是被覆写了,不要反过来冲掉已存的 */
+  if(rec&&rec[app]&&profEdited146(rec[app])&&!profEdited146(snap))return;
+  if(!profEdited146(snap)&&!(rec&&rec[app]))return;
+  if(profPersistApp146(app,snap))changed=true;
+ });
+ return changed;
+}
+var profApplying146=false;
+function profApply146(){
+ if(profApplying146)return false;
+ var rec=profBest146();
+ if(!rec){
+  /* 首次:整包里已有改过的就种进 v2 */
+  var d=profSnap146('dy'),x=profSnap146('na_xhs');
+  if(profEdited146(d)||profEdited146(x))profPersistBoth146();
+  return false;
+ }
+ /* 自癒:任一份存储被云端旧快照盖成旧的,就把取新的结果写回两份 */
+ try{
+  var v=JSON.stringify(rec);
+  if(profRaw146('lsx',PROF_KEY2)!==v||profRaw146('local',PROF_KEY2)!==v)profWrite146(rec);
+ }catch(e){}
+ if(typeof na_prof==='undefined'||!na_prof)return false;
+ profApplying146=true;
+ var changed=false;
+ ['dy','na_xhs'].forEach(function(app){
+  var saved=rec[app];if(!saved)return;
+  if(!na_prof[app]||typeof na_prof[app]!=='object')na_prof[app]={};
+  PROF_FIELDS.forEach(function(f){
+   if(saved[f]!==undefined&&na_prof[app][f]!==saved[f]){na_prof[app][f]=saved[f];changed=true}
+  });
+ });
+ if(changed){
+  try{if(typeof na_applyProf==='function'){na_applyProf('dy');na_applyProf('na_xhs')}}catch(e){}
+  try{if(window.__na108Edit&&__na108Edit.apply)__na108Edit.apply()}catch(e){}
+  try{if(window.__na108XhsEdit&&__na108XhsEdit.apply)__na108XhsEdit.apply()}catch(e){}
+ }
+ profApplying146=false;
+ return changed;
+}
+function profDomSnap146(app){
+ function val(id){var e=document.getElementById(id);return e?e.value:null}
+ function imgSrc(sel){var e=document.querySelector(sel);return e?e.getAttribute('src'):null}
+ var snap=null;
+ if(app==='dy'&&document.getElementById('dy108Name')){
+  snap={na_name:(val('dy108Name')||'').trim(),id:(val('dy108Id')||'').trim(),
+   bio:(val('dy108Bio')||'').trim(),gender:val('dy108Gender')||'',
+   birthday:val('dy108Birthday')||'',city:(val('dy108City')||'').trim(),
+   tag:(val('dy108Tag')||'').trim(),profession:'',school:'',
+   avatar:imgSrc('#dy108Ava img'),na_bg:imgSrc('#dy108Cover img')};
+ }else if(app==='na_xhs'&&document.getElementById('x108Name')){
+  var cur=profSnap146('na_xhs')||{};
+  snap={na_name:(val('x108Name')||'').trim(),id:(val('x108Id')||'').trim(),
+   bio:(val('x108Bio')||'').trim(),gender:val('x108Gender')||'',
+   birthday:val('x108Birthday')||'',city:(val('x108City')||'').trim(),
+   tag:cur.tag||'',profession:(val('x108Profession')||'').trim(),
+   school:(val('x108School')||'').trim(),
+   avatar:imgSrc('#x108Ava img'),na_bg:imgSrc('#x108Bg img')};
+ }else if(document.getElementById(app+'FName')){
+  var cur2=profSnap146(app)||{};
+  snap=Object.assign({},cur2,{
+   na_name:(val(app+'FName')||'').trim(),id:(val(app+'FId')||'').trim(),
+   bio:(val(app+'FBio')||'').trim(),city:(val(app+'FCity')||'').trim(),
+   tag:(val(app+'FTag')||'').trim(),
+   avatar:imgSrc('#'+app+'EditAva img')||cur2.avatar||null,
+   na_bg:imgSrc('#'+app+'EditBg img')||cur2.na_bg||null});
+ }
+ return snap;
+}
+/* 保存当下(capture,原保存处理之前)直接抓编辑页 DOM 落盘;
+   名字/账号不合法时原保存会挡下,这里也不存。 */
+document.addEventListener('click',function(e){
+ try{
+  var t=e.target;if(!t||!t.closest)return;
+  var app=null;
+  if(t.closest('#dy108Save'))app='dy';
+  else if(t.closest('#x108Save'))app='na_xhs';
+  else{
+   var sv=t.closest('.pp-save');
+   if(sv){var pg=sv.closest('#dyEditPage,#xhsEditPage,#na_xhsEditPage');
+    if(pg)app=pg.id==='dyEditPage'?'dy':'na_xhs'}
+  }
+  if(app){
+   var snap=profDomSnap146(app);
+   if(snap&&snap.na_name&&/^[A-Za-z0-9_.]+$/.test(snap.id||''))profPersistApp146(app,snap);
+   setTimeout(profPersistBoth146,200);
+   setTimeout(profPersistBoth146,900);
+   return;
+  }
+  /* 点编辑主页前先把已存资料套回来,草稿不从旧预设开始 */
+  if(t.closest('.dy-edit,.xhs-edit,[onclick*="na_openProfEdit"]'))profApply146();
+ }catch(err){}
+},true);
+/* 延迟安装包装:主程式/新APP函式就绪後才包得上 */
+function installProf146(){
+ var done=true;
+ if(typeof na_openProfEdit==='function'){
+  if(!na_openProfEdit.__na146){
+   var origOpen146=na_openProfEdit;
+   na_openProfEdit=function(app){try{profApply146()}catch(e){}return origOpen146.apply(this,arguments)};
+   na_openProfEdit.__na146=1;
+  }
+ }else done=false;
+ if(typeof na_saveProf==='function'){
+  if(!na_saveProf.__na146){
+   var origSave146=na_saveProf;
+   na_saveProf=function(app){
+    var r=origSave146.apply(this,arguments);
+    try{profPersistBoth146();setTimeout(profPersistBoth146,700)}catch(e){}
+    return r;
+   };
+   na_saveProf.__na146=1;
+  }
+ }else done=false;
+ if(typeof na_load==='function'){
+  if(!na_load.__na146){
+   var origLoad146=na_load;
+   na_load=function(){var r=origLoad146.apply(this,arguments);try{profApply146()}catch(e){}return r};
+   na_load.__na146=1;
+  }
+ }else done=false;
+ return done;
+}
+installProf146();
+profApply146();
+var installTries146=0;
+var installIv146=setInterval(function(){
+ installTries146++;
+ var a=installWx146(),b=installProf146();
+ profApply146();
+ if((a&&b)||installTries146>40)clearInterval(installIv146);
+},700);
+setInterval(function(){try{profApply146()}catch(e){}},3000);
+window.__na146.profApply=profApply146;
+window.__na146.profPersist=profPersistBoth146;
+window.__na146.profBest=profBest146;
+}catch(e){}})();
+</script>
+<!--NA146-END-->
 
 
 
 
 
-<!--SY_MAIN_END_20261226-145-->
+
+<!--SY_MAIN_END_20261226-146-->
 </body>
 </html>
