@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-155">
+<meta name="sy-version" content="20261226-156">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -45,13 +45,13 @@ var iv=setInterval(function(){
 /* ---- 早密碼盤 ---- */
 var buf='',plen=4,phash='',known=false,waiters=[];
 function hash(pin){var h=2166136261;for(var i=0;i<pin.length;i++)h=Math.imul(h^pin.charCodeAt(i),16777619);return (h>>>0).toString(16)}
-function mirror(){try{var v=localStorage.getItem('l_lock_pin_first');return v?JSON.parse(v):null}catch(e){return null}}
+function mirror(){try{var v=localStorage.getItem('l_lock_pin_first');if(!v)return null;var m=JSON.parse(v);if(!m||typeof m.h!=='string')throw new Error('bad');return m}catch(e){try{var raw=localStorage.getItem('l_lock_pin_first');if(raw)localStorage.setItem('l_lock_pin_first_bak156',raw);localStorage.removeItem('l_lock_pin_first')}catch(_){}return null}}
 function apply(m){known=true;if(m&&m.h){phash=m.h;plen=m.len||4}else{phash='';plen=4}}
 function flush(){var w=waiters;waiters=[];w.forEach(function(f){try{f()}catch(e){}})}
 function prefetch(){var m=mirror();if(m){apply(m);flush();return}
  if(!window.indexedDB){known=true;flush();return}
  try{var r=indexedDB.open('lpc_kv',1);
- r.onerror=function(){known=true;flush()};
+ r.onerror=r.onblocked=function(){known=true;flush()};setTimeout(function(){if(!known){known=true;flush()}},1800);
  r.onsuccess=function(){try{var db=r.result;
   if(!db.objectStoreNames.contains('kv')){known=true;flush();return}
   var st=db.transaction('kv','readonly').objectStore('kv');
@@ -27509,7 +27509,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-155',SY_SW_VER=314;
+var SY_VERSION='20261226-156',SY_SW_VER=315;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -48423,11 +48423,11 @@ function bodyFor(el){
 function capture(body){
  if(!body)return;
  var gap=body.scrollHeight-body.scrollTop-body.clientHeight;
- anchor={body:body,top:body.scrollTop,atBottom:gap<90};
+ anchor={body:body,top:body.scrollTop,atBottom:gap<28};
 }
 function restore(){
  if(!anchor||!anchor.body||!anchor.body.isConnected)return;
- if(Date.now()<userScrollUntil)return;
+ if(Date.now()<userScrollUntil||(window.__na156&&window.__na156.userScrolling()))return;
  var b=anchor.body;
  var want=anchor.atBottom?Math.max(0,b.scrollHeight-b.clientHeight):anchor.top;
  want=Math.max(0,Math.min(want,Math.max(0,b.scrollHeight-b.clientHeight)));
@@ -48446,10 +48446,10 @@ document.addEventListener('input',function(e){
  requestAnimationFrame(restore);setTimeout(restore,60);
 },true);
 document.addEventListener('touchmove',function(e){
- if(e.target&&e.target.closest&&e.target.closest(BODY_SEL)){userScrollUntil=Date.now()+900;setTimeout(function(){if(anchor)anchor.body&&(anchor.top=anchor.body.scrollTop,anchor.atBottom=(anchor.body.scrollHeight-anchor.body.scrollTop-anchor.body.clientHeight)<90)},950)}
+ if(e.target&&e.target.closest&&e.target.closest(BODY_SEL)){userScrollUntil=Date.now()+2600;setTimeout(function(){if(anchor)anchor.body&&(anchor.top=anchor.body.scrollTop,anchor.atBottom=(anchor.body.scrollHeight-anchor.body.scrollTop-anchor.body.clientHeight)<28)},950)}
 },{passive:true,capture:true});
 document.addEventListener('wheel',function(e){
- if(e.target&&e.target.closest&&e.target.closest(BODY_SEL))userScrollUntil=Date.now()+900;
+ if(e.target&&e.target.closest&&e.target.closest(BODY_SEL))userScrollUntil=Date.now()+2600;
 },{passive:true,capture:true});
 document.addEventListener('scroll',function(e){
  if(restoring||Date.now()<userScrollUntil)return;
@@ -54062,10 +54062,11 @@ function measure(){
   if(cand>maxFull)maxFull=cand;
  }
  var full=Math.max(cand,maxFull);
- var kb=!!(ed&&vv&&full&&((full-vv.height)>80||(vv.offsetTop||0)>40));
+ var kbTop156=0;try{if(ed&&window.__na156)kbTop156=window.__na156.kbTop(ed,full,vv)||0}catch(e){}
+ var kb=!!(ed&&full&&((vv&&((full-vv.height)>80||(vv.offsetTop||0)>40))||kbTop156));
  var target;
  if(kb&&overlayCtx(ed))target=full;
- else if(kb)target=vvb||full;
+ else if(kb){target=vvb||full;if(kbTop156&&kbTop156<target)target=kbTop156}
  else target=full; /* 無鍵盤永遠全高:底部不留空白 */
  target=Math.round(target);
  /* 同鍵盤態小抖動忽略防閃;大變化(鍵盤開/收)立刻跟,不凍結 */
@@ -54136,6 +54137,333 @@ window.__na155={enforce:enforce,measure:measure,target:function(){return lastH}}
 }catch(e){try{console.error('na155',e)}catch(_){}}})();
 </script>
 <!--NA155-END-->
-<!--SY_MAIN_END_20261226-155-->
+<!--NA156-START-->
+<style id="naFix156Css">
+/* na156 解鎖救援出路按鈕:只在卡住時出現,不改鎖屏美化 */
+#na156Rescue{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:60;border:0;border-radius:999px;padding:10px 18px;background:rgba(255,255,255,.92);color:#444;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer}
+</style>
+<script id="naFix156">
+/* naFix156 鍵盤蓋住聊天+滑不下去 / 解鎖頁卡住+本地存儲失敗 根除。
+   鍵盤根因:155 只認 visualViewport 縮小。覆蓋式鍵盤(部分安卓 WebView/瀏覽器
+   adjustPan/adjustNothing、virtualKeyboard overlay)vv 與 innerHeight 都不縮,
+   155 判「鍵盤沒開」→ 全高不縮 → 鍵盤蓋住下半聊天與輸入欄。
+   滑不下去根因:na137 錨點守衛 restore() 每 300ms+每次 scroll 強制拉回
+   anchor;使用者手勢只豁免 900ms,錨點卻 950ms 才更新,動量捲動/停頓時
+   豁免先過期、錨點還是舊的 → 直接跳回,怎麼滑都滑不下去。
+   修法:156 給 155 多訊號鍵盤判定(kbTop:innerHeight 自聚焦後縮小 /
+   virtualKeyboard 幾何 / 觸控裝置聚焦 450ms 無任何縮小訊號=覆蓋式鍵盤,
+   用學到的鍵盤高估算貼鍵盤頂);使用者主動捲動期間 restore 全程讓路,
+   錨點跟著使用者位置即時更新,鬆手動量結束才守位;原本在底部才貼底。
+   解鎖根因:早密碼盤讀 IndexedDB 無 timeout/onblocked,IDB 卡住就永遠
+   「正在进入」無出路;私屿鏡像 l_lock_pin_first 從不刷新,改過密碼後
+   鏡像還是舊 hash,正確密碼被早盤拒絕;LSX 寫入失敗只計數不補救。
+   修法:IDB 讀取加 timeout(定點補丁);鏡像損壞備份後移除該 key 走 IDB;
+   156 持續把 LSX 真 hash 同步回鏡像;自己監聽密碼盤輸入,用多層
+   (LSX/IDB/鏡像)讀到的真 hash 驗證,正確必進站不被存儲失敗擋;
+   卡住時鎖屏出現可點救援出路(重試/進入),絕不無限卡;寫失敗背景
+   重試+換層寫,不擋解鎖、不清任何資料。 */
+(function(){try{
+var BODY_SEL='#chatBody,#imBody,#moruBody,#cxBody,#naDMBody,#igCBody,#thBody,.ig-body,.th-body,.wb-dm-body,.wb-dm-thread,.group-body';
+function $(id){return document.getElementById(id)}
+function editableOf(a){return (a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName||'')||a.isContentEditable))?a:null}
+function overlayCtx(ed){
+ if(!ed||!ed.closest)return false;
+ if(ed.closest('#naDM,#xhsDetail'))return true;
+ var sh=ed.closest('#dySheet');
+ return !!(sh&&sh.classList.contains('na149-dy-cmt'));
+}
+function enforce155(){try{if(window.__na155)window.__na155.enforce()}catch(e){}}
+
+/* ---------- 鍵盤多訊號 ---------- */
+var focusInfo=null,userScrollUntil156=0;
+var learnedKbH=0;
+try{learnedKbH=Number(localStorage.getItem('na156_kbh')||0)||0}catch(e){}
+function estKbH(full){
+ var h=learnedKbH||Math.round(full*0.36);
+ return Math.max(220,Math.min(460,h,Math.round(full*0.62)));
+}
+function learnKbH(h){
+ if(h>120&&h<700&&Math.abs(h-learnedKbH)>8){learnedKbH=Math.round(h);
+  try{localStorage.setItem('na156_kbh',String(learnedKbH))}catch(e){}}
+}
+function kbTop(ed,full,vv){
+ try{
+  if(!ed||overlayCtx(ed))return 0;
+  /* virtualKeyboard 幾何(Chrome 安卓覆蓋式鍵盤的正式訊號) */
+  var vk=navigator.virtualKeyboard;
+  if(vk&&vk.boundingRect&&vk.boundingRect.height>80)return Math.max(0,full-Math.round(vk.boundingRect.height));
+  /* innerHeight 自聚焦後明顯縮小(adjustResize 但 vv 沒跟著縮的 WebView) */
+  var ih=window.innerHeight||0;
+  if(focusInfo&&focusInfo.el===ed&&focusInfo.ih0&&ih&&focusInfo.ih0-ih>80)return ih;
+  /* vv 真縮小時學鍵盤高,供覆蓋式估算 */
+  if(vv&&full-vv.height>80)learnKbH(full-((vv.offsetTop||0)+vv.height));
+  /* 覆蓋式鍵盤:聚焦後無任何縮小訊號,已判定覆蓋 → 貼估算鍵盤頂 */
+  if(focusInfo&&focusInfo.el===ed&&focusInfo.overlay)return Math.max(0,full-estKbH(full));
+ }catch(e){}
+ return 0;
+}
+function coarseTouch(){
+ try{if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)return true}catch(e){}
+ return (navigator.maxTouchPoints||0)>0&&!window.matchMedia;
+}
+document.addEventListener('focusin',function(e){
+ var ed=editableOf(e.target);if(!ed)return;
+ var vv=window.visualViewport;
+ focusInfo={el:ed,t0:Date.now(),ih0:window.innerHeight||0,
+  vvH0:vv?vv.height:0,overlay:false,shrinkSeen:false};
+ [450,900].forEach(function(t){setTimeout(function(){
+  if(!focusInfo||focusInfo.el!==ed||document.activeElement!==ed)return;
+  if(overlayCtx(ed)||focusInfo.overlay)return;
+  var vv2=window.visualViewport,ih=window.innerHeight||0;
+  var shrunk=(vv2&&focusInfo.vvH0&&focusInfo.vvH0-vv2.height>40)||
+             (focusInfo.ih0&&ih&&focusInfo.ih0-ih>40)||
+             (vv2&&focusInfo.ih0&&(focusInfo.ih0-vv2.height)>80);
+  if(shrunk){focusInfo.shrinkSeen=true;return}
+  if(!coarseTouch())return;
+  /* 輸入欄在下半屏才會被覆蓋;在上半屏不縮,避免誤縮留白 */
+  var r=null;try{r=ed.getBoundingClientRect()}catch(_){}
+  var full=Math.max(window.innerHeight||0,document.documentElement.clientHeight||0);
+  if(r&&full&&r.bottom<full*0.55)return;
+  focusInfo.overlay=true;enforce155();
+ },t)});
+},true);
+document.addEventListener('focusout',function(e){
+ if(focusInfo&&e.target===focusInfo.el){
+  var wasOverlay=focusInfo.overlay;focusInfo=null;
+  if(wasOverlay)setTimeout(enforce155,30);
+ }
+},true);
+function onViewportChange(){
+ if(focusInfo&&focusInfo.overlay){
+  var vv=window.visualViewport,ih=window.innerHeight||0;
+  /* 真縮小訊號出現:覆蓋判定退場,交給 155 的 vv 路徑 */
+  if((vv&&focusInfo.vvH0-vv.height>40)||(focusInfo.ih0-ih>40)){
+   focusInfo.overlay=false;focusInfo.shrinkSeen=true;
+  }
+ }
+ enforce155();
+}
+window.addEventListener('resize',onViewportChange);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',onViewportChange);
+if(navigator.virtualKeyboard&&navigator.virtualKeyboard.addEventListener)
+ navigator.virtualKeyboard.addEventListener('geometrychange',enforce155);
+/* 覆蓋模式下點到鍵盤估算區以下(鍵盤若還開著點不到頁面;點得到=鍵盤已收) → 還原全高 */
+document.addEventListener('pointerdown',function(e){
+ if(!focusInfo||!focusInfo.overlay)return;
+ if(editableOf(e.target))return;
+ var full=Math.max(window.innerHeight||0,document.documentElement.clientHeight||0);
+ if(e.clientY>full-estKbH(full)+10){focusInfo.overlay=false;setTimeout(enforce155,30)}
+},true);
+
+/* ---------- 使用者捲動全程讓路 ---------- */
+function userScrolling(){return Date.now()<userScrollUntil156}
+var capTimer=0;
+function captureAnchor(body){
+ try{if(window.__na137b&&window.__na137b.capture)window.__na137b.capture(body)}catch(e){}
+}
+function markUserScroll(body){
+ userScrollUntil156=Date.now()+2600;
+ if(body){body.__pinTok=(body.__pinTok||0)+1; /* 取消待執行的強制貼底 */
+  clearTimeout(capTimer);
+  capTimer=setTimeout(function(){captureAnchor(body)},140);}
+}
+['touchstart','touchmove','wheel','pointerdown'].forEach(function(ev){
+ document.addEventListener(ev,function(e){
+  var b=e.target&&e.target.closest?e.target.closest(BODY_SEL):null;
+  if(b)markUserScroll(b);
+ },{passive:true,capture:true});
+});
+document.addEventListener('scroll',function(e){
+ var b=e.target;
+ if(b&&b.closest&&b.matches&&b.matches(BODY_SEL)&&userScrolling()){
+  userScrollUntil156=Date.now()+1600; /* 動量捲動期間持續讓路 */
+  clearTimeout(capTimer);
+  capTimer=setTimeout(function(){captureAnchor(b)},140);
+ }
+},true);
+
+/* ---------- 解鎖 / 本地存儲救援 ---------- */
+function pinHash(pin){var h=2166136261;for(var i=0;i<pin.length;i++)h=Math.imul(h^pin.charCodeAt(i),16777619);return (h>>>0).toString(16)}
+var mirrorCorrupt=false,trueHash=null,trueLen=4,lsxFailed=false;
+function readMirror(){
+ try{
+  var v=localStorage.getItem('l_lock_pin_first');if(!v)return null;
+  var m=JSON.parse(v);
+  if(!m||typeof m!=='object'||typeof m.h!=='string')throw new Error('bad mirror');
+  return {h:m.h,len:Number(m.len)||4};
+ }catch(e){
+  /* 損壞 JSON:備份後只移除該 key,不動其他資料,改走 IDB/LSX */
+  mirrorCorrupt=true;
+  try{var raw=localStorage.getItem('l_lock_pin_first');
+   if(raw)localStorage.setItem('l_lock_pin_first_bak156',raw);
+   localStorage.removeItem('l_lock_pin_first')}catch(_){}
+  return null;
+ }
+}
+function writeMirror(h,len){
+ var v=JSON.stringify({h:h||'',len:len||4});
+ try{localStorage.setItem('l_lock_pin_first',v);return true}catch(e){}
+ try{sessionStorage.setItem('l_lock_pin_first',v)}catch(_){}
+ return false;
+}
+function syncMirror(){
+ try{
+  if(window.LSX&&LSX.getItem){
+   var h=LSX.getItem('l_lock_pin_hash');
+   var len=Number(LSX.getItem('l_lock_pin_len'))||4;
+   trueHash=h||'';trueLen=len;
+   var m=readMirror();
+   if(!m||m.h!==trueHash||m.len!==len)writeMirror(trueHash,len);
+   return true;
+  }
+ }catch(e){}
+ return false;
+}
+function idbReadPin(cb){
+ /* 多層互備:IDB 直讀,1.5 秒超時必回,不無限等 */
+ var done=false;function fin(h,len){if(done)return;done=true;cb(h,len)}
+ if(!window.indexedDB)return fin(null,4);
+ setTimeout(function(){fin(null,4)},1500);
+ try{
+  var r=indexedDB.open('lpc_kv',1);
+  r.onerror=r.onblocked=function(){fin(null,4)};
+  r.onsuccess=function(){try{
+   var db=r.result;
+   if(!db.objectStoreNames.contains('kv'))return fin(null,4);
+   var st=db.transaction('kv','readonly').objectStore('kv');
+   var hq=st.get('l_lock_pin_hash'),lq=st.get('l_lock_pin_len'),got={};
+   var check=function(){if('h' in got&&'len' in got){fin(got.h||'',Number(got.len)||4);try{db.close()}catch(_){}}};
+   hq.onsuccess=function(){got.h=hq.result||'';check()};
+   lq.onsuccess=function(){got.len=lq.result;check()};
+   hq.onerror=lq.onerror=function(){fin(null,4)};
+  }catch(e){fin(null,4)}};
+ }catch(e){fin(null,4)}
+}
+function refreshTrueHash(cb){
+ if(syncMirror()){if(cb)cb(trueHash);return}
+ idbReadPin(function(h,len){
+  if(h!==null){trueHash=h;trueLen=len;writeMirror(h,len)}
+  else{var m=readMirror();if(m){trueHash=m.h;trueLen=m.len}}
+  if(cb)cb(trueHash);
+ });
+}
+function unlock156(){
+ window.__earlyUnlocked=1;window.__earlyPin=0;
+ try{sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}
+ try{sessionStorage.setItem('l_unlocked_at',String(Date.now()))}catch(e){}
+ var p=$('pinEntry');if(p)p.classList.add('hidden');
+ hideRescue();syncMirror();
+ var l=$('lockScreen');if(!l)return;
+ if(window.__appReady){l.classList.add('hidden');document.body.classList.remove('locked');return}
+ var t1=Date.now(),iv=setInterval(function(){
+  if(window.__appReady||Date.now()-t1>12000){clearInterval(iv);
+   l.classList.add('hidden');document.body.classList.remove('locked')}},50);
+}
+/* 自己監聽密碼盤(window capture 早於早盤的 document capture):
+   用真 hash 驗證,鏡像過期/存儲失敗時正確密碼也必進站 */
+var pinBuf156='',pinBufTimer=0;
+window.addEventListener('pointerdown',function(e){
+ try{
+  var p=$('pinEntry');if(!p||p.classList.contains('hidden')){pinBuf156='';return}
+  var t=e.target;if(!t||!t.closest)return;
+  if(t.closest('#cancelPin')){pinBuf156='';return}
+  var b=t.closest('#keypad button[data-k]');if(!b)return;
+  var k=b.dataset.k;
+  if(k==='del'){pinBuf156=pinBuf156.slice(0,-1);return}
+  pinBuf156+=k;
+  clearTimeout(pinBufTimer);
+  pinBufTimer=setTimeout(function(){pinBuf156=''},4000);
+  var len=trueLen||(readMirror()||{}).len||4;
+  if(pinBuf156.length>=len){
+   var entered=pinBuf156;pinBuf156='';
+   refreshTrueHash(function(h){
+    if(h&&pinHash(entered)===h)unlock156();
+   });
+  }
+ }catch(_){}
+},true);
+/* LSX 寫失敗:背景重試落盤+鏡像補寫+IDB 直寫密碼鍵,不擋任何流程 */
+window.addEventListener('lsx-fail',function(){
+ lsxFailed=true;
+ try{if(window.LSX&&LSX.flush)LSX.flush()}catch(e){}
+ syncMirror();
+ if(trueHash!==null&&window.indexedDB){
+  try{var r=indexedDB.open('lpc_kv',1);
+   r.onsuccess=function(){try{
+    var st=r.result.transaction('kv','readwrite').objectStore('kv');
+    if(trueHash)st.put(trueHash,'l_lock_pin_hash');else st.delete('l_lock_pin_hash');
+    st.put(String(trueLen||4),'l_lock_pin_len');
+   }catch(_){}};
+  }catch(e){}
+ }
+});
+/* 損壞 JSON 守衛:只備份+移除損壞的鏡像 key,字卡/聊天/布局不碰 */
+try{
+ var cm=localStorage.getItem('sy_chars_mirror_v1');
+ if(cm){var parsed=JSON.parse(cm);if(!Array.isArray(parsed))throw new Error('bad')}
+}catch(e){
+ try{var raw2=localStorage.getItem('sy_chars_mirror_v1');
+  if(raw2)localStorage.setItem('sy_chars_mirror_v1_bak156',raw2);
+  localStorage.removeItem('sy_chars_mirror_v1')}catch(_){}
+}
+readMirror();refreshTrueHash();
+setInterval(syncMirror,2000);
+
+/* 卡住救援出路:鎖屏可見且久無進展 → 可點按鈕,絕不無限卡 */
+var lockSeenSince=0,rescueBtn=null;
+function hideRescue(){if(rescueBtn)rescueBtn.style.display='none'}
+function retryEnter(){
+ refreshTrueHash(function(h){
+  var l=$('lockScreen');
+  if(h===''){unlock156();return} /* 多層都確認沒密碼:直接進 */
+  if(window.__appReady&&l){
+   /* 主程式已就緒:關早盤,交主程式密碼盤(真 hash) */
+   window.__earlyPin=0;var p=$('pinEntry');if(p)p.classList.add('hidden');
+   hideRescue();try{l.click()}catch(e){}
+   return;
+  }
+  var reloaded=false;
+  try{reloaded=sessionStorage.getItem('na156_reload')==='1';
+   if(!reloaded)sessionStorage.setItem('na156_reload','1')}catch(e){}
+  if(!reloaded){location.reload();return}
+  /* 重載過還卡:自己開密碼盤,正確密碼由上面的監聽放行 */
+  window.__earlyPin=1;var p2=$('pinEntry');if(p2)p2.classList.remove('hidden');
+  hideRescue();
+ });
+}
+function watchdog(){
+ try{
+  var l=$('lockScreen');
+  if(!l||l.classList.contains('hidden')||window.__earlyUnlocked){lockSeenSince=0;hideRescue();return}
+  if(!lockSeenSince)lockSeenSince=Date.now();
+  var waited=Date.now()-lockSeenSince;
+  var p=$('pinEntry'),pinOpen=p&&!p.classList.contains('hidden');
+  var hintEl=l.querySelector('.lock-swipe-hint');
+  var hintTxt=hintEl?hintEl.textContent:'';
+  var stuck=(waited>6000&&/正在进入|正在载入|加载失败/.test(hintTxt))||
+            (pinOpen&&waited>20000)||
+            (waited>4000&&(mirrorCorrupt||lsxFailed||window.__lsxDegraded));
+  if(!stuck)return;
+  if(!rescueBtn){
+   rescueBtn=document.createElement('button');
+   rescueBtn.id='na156Rescue';rescueBtn.type='button';
+   rescueBtn.textContent='进不去？点这里重试进入';
+   rescueBtn.addEventListener('click',function(e){e.stopPropagation();retryEnter()});
+   l.appendChild(rescueBtn);
+  }
+  rescueBtn.style.display='';
+ }catch(e){}
+}
+setInterval(watchdog,600);watchdog();
+
+window.__na156={kbTop:kbTop,userScrolling:userScrolling,unlock:unlock156,
+ syncMirror:syncMirror,refreshTrueHash:refreshTrueHash,retryEnter:retryEnter,
+ watchdog:watchdog,readMirror:readMirror,
+ state:function(){return{overlay:!!(focusInfo&&focusInfo.overlay),
+  trueHash:trueHash,mirrorCorrupt:mirrorCorrupt,lsxFailed:lsxFailed}}};
+}catch(e){try{console.error('na156',e)}catch(_){}}})();
+</script>
+<!--NA156-END-->
+<!--SY_MAIN_END_20261226-156-->
 </body>
 </html>
