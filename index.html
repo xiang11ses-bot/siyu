@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-164">
+<meta name="sy-version" content="20261226-165">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -633,6 +633,95 @@ window.__na159={rescue:rescue,enter:enter,tick:tick,readHash:readHash};
 }catch(e){}})();
 </script>
 <!--NA164-END-->
+<!--NA165-START-->
+<style id="na165Css">
+/*165 問卷編輯頁下半空白:#qsvEdit 以前沒高度/背景/捲動樣式,卡片被截斷下半全空白*/
+#qsvEdit{background:#f6f6f7!important;color:#222}
+#qsvEdit.active{display:flex!important;flex-direction:column;height:100%!important;max-height:100%!important}
+#qsvEdit .app-body{flex:1 1 auto;min-height:0;overflow-y:auto!important;-webkit-overflow-scrolling:touch;padding:14px 16px calc(48px + env(safe-area-inset-bottom,0px))}
+#surveyScreen.active{display:flex!important;flex-direction:column;height:100%!important;max-height:100%!important}
+#surveyScreen .app-body{flex:1 1 auto;min-height:0}
+</style>
+<script>/* na165 問卷下半空白+丟新聊記錄+卡載入10/72/100%(頁面側,head最早)。
+   問卷:編輯頁沒高度樣式+鍵盤收起後.phone殘留半高,下半截斷空白。
+   丟新聊:聊天寫入走IndexedDB異步佇列,關太快/被系統回收時交易沒落盤,
+     新聊的就沒了。165每次寫聊天同步鏡像最近60條到localStorage,
+     下次進站并集補回(只補缺的,不蓋本機),補回後開機期自動重載一次顯示。
+   卡載入:原生覆蓋層等心跳/100%還不撤,見MainActivity補丁;頁面側就緒撤封面。 */
+(function(){try{
+ var t0=Date.now();window.__syBoot165=t0;
+ var LOGRE=/^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads_posts_)/;
+ function tailKey(k){return 'sy_tail165:'+k}
+ function slim(m){try{var o={},n=0;for(var f in m){var v=m[f];
+   if(typeof v==='string'&&v.length>2000)v=v.slice(0,2000);
+   o[f]=v;if(++n>24)break}return o}catch(e){return m}}
+ function mirror(k,v){try{
+   var a=JSON.parse(v);if(!Array.isArray(a)||!a.length)return;
+   var tail=a.slice(-60).map(slim);
+   try{localStorage.setItem(tailKey(k),JSON.stringify({ts:Date.now(),msgs:tail}))}
+   catch(e){try{localStorage.setItem(tailKey(k),JSON.stringify({ts:Date.now(),msgs:tail.slice(-20)}))}catch(_){}}
+ }catch(e){}}
+ function mergeTails(LSX,origSet){var added=0;try{
+   for(var i=0;i<localStorage.length;i++){var tk=localStorage.key(i);
+     if(!tk||tk.indexOf('sy_tail165:')!==0)continue;
+     var k=tk.slice(11),raw=localStorage.getItem(tk);if(!raw)continue;
+     var tail=(JSON.parse(raw)||{}).msgs;if(!Array.isArray(tail)||!tail.length)continue;
+     var cur=[];try{cur=JSON.parse(LSX.getItem(k)||'[]')}catch(e){}
+     if(!Array.isArray(cur))cur=[];
+     var seen={};cur.forEach(function(m){if(m)seen[m.id||((m.ts||0)+'|'+(m.m?1:0)+'|'+String(m.t||'').slice(0,80))]=1});
+     var add=tail.filter(function(m){return m&&!seen[m.id||((m.ts||0)+'|'+(m.m?1:0)+'|'+String(m.t||'').slice(0,80))]});
+     if(add.length){added+=add.length;
+       var merged=cur.concat(add).sort(function(a,b){return (a.ts||0)-(b.ts||0)});
+       origSet.call(LSX,k,JSON.stringify(merged));}
+   }
+ }catch(e){}return added}
+ var wrapped=false;
+ function wrap(){try{
+   var LSX=window.LSX;if(!LSX||wrapped||LSX.__na165)return;
+   wrapped=true;LSX.__na165=1;
+   var orig=LSX.setItem;
+   LSX.setItem=function(k,v){var r=orig.apply(LSX,arguments);
+     try{if(LOGRE.test(String(k)))mirror(String(k),String(v))}catch(e){}
+     return r};
+   var added=mergeTails(LSX,orig);
+   window.__na165Recovered=added;
+   if(added>0&&Date.now()-t0<30000){try{
+     if(!sessionStorage.getItem('sy_tail165_reloaded')){
+       sessionStorage.setItem('sy_tail165_reloaded','1');
+       setTimeout(function(){try{location.reload()}catch(e){}},600);
+     }}catch(e){}}
+ }catch(e){}}
+ var NONCHAT={qsvEdit:1,surveyScreen:1,settingsScreen:1,homeScreen:1};
+ function heightRescue(){try{
+   var ph=document.getElementById('phone');if(!ph)return;
+   var ae=document.activeElement;
+   var typing=ae&&/INPUT|TEXTAREA/.test(ae.tagName||'');
+   var vv=window.visualViewport;
+   var vvFull=!vv||vv.height>=window.innerHeight*0.9;
+   var act=document.querySelector('.screen.active');
+   var nonChat=act&&NONCHAT[act.id];
+   /* 鍵盤已收(vv全高)或非聊天頁:不許.phone殘留半高截斷畫面 */
+   if((!typing&&vvFull)||(nonChat&&vvFull)){
+     var h=ph.getBoundingClientRect().height;
+     if(h>0&&h<window.innerHeight*0.85){ph.style.height='';ph.style.maxHeight='';
+       try{window.dispatchEvent(new Event('resize'))}catch(e){}}
+   }
+ }catch(e){}}
+ function tick(){try{
+   try{console.log('SIYU_CMD:bootAlive165:1')}catch(e){}
+   wrap();heightRescue();
+   if(window.__appReady){try{var sp=document.getElementById('sySplash');
+     if(sp&&sp.style.display!=='none'&&Date.now()-t0>12000){
+       sp.classList.add('sy-fade');sp.style.pointerEvents='none';
+       setTimeout(function(){try{sp.style.display='none'}catch(e){}},400)}}catch(e){}}
+ }catch(e){}}
+ var iv=setInterval(tick,700);tick();
+ setTimeout(function(){clearInterval(iv);setInterval(tick,3000)},120000);
+ window.__na165={tick:tick,wrap:wrap,mirror:mirror,mergeTails:mergeTails,heightRescue:heightRescue};
+}catch(e){}})();
+</script>
+<!--NA165-END-->
+
 
 
 
@@ -10104,7 +10193,7 @@ const _id=WX_CHAR||LOG_CHAR;if(!_id)return;
 lsSet(wxLogKey(_id),JSON.stringify(LOG));
 if(activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite();
 }
-function saveLog(){if(LOG.length>600){clearTimeout(__saveLogT157);__saveLogT157=setTimeout(__saveLogNow157,700);return}__saveLogNow157()}
+function saveLog(){if(LOG.length>600){clearTimeout(__saveLogT157);__saveLogT157=setTimeout(__saveLogNow157,150) /*165 新聊快落盤*/;return}__saveLogNow157()}
 window.__na157flushSave=()=>{clearTimeout(__saveLogT157);__saveLogNow157()};
 window.__s=1146;const preview=x=>x.k==='v'?'[语音消息]':x.k==='s'?'[表情包]':x.k==='d'?'[骰子]':x.k==='rp'?'[红包]':x.k==='tf'||x.k==='tfr'?'[转账]':x.k==='img'?'[图片]':x.k==='vid'?'[视频]':x.k==='cg'?'[查岗照片]':x.k==='logi'?'[物流]':x.k==='tg'?'[一起听结算]':String(x.t).slice(0,40);
 
@@ -27915,7 +28004,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-164',SY_SW_VER=323;
+var SY_VERSION='20261226-165',SY_SW_VER=324;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -55157,6 +55246,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-164-->
+<!--SY_MAIN_END_20261226-165-->
 </body>
 </html>

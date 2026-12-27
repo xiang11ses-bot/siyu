@@ -6,11 +6,11 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v323';
-const SHELL_VER='20261226-164';const SHELL_NUM=20261226164;
+const VERSION='v324';
+const SHELL_VER='20261226-165';const SHELL_NUM=20261226165;
 const RESCUE_MIN=20261226110; /* 救援至少要進已修遞迴的 -110，Pages 未同步到 -111 時不卡死等 */
 const BAD_SHELLS=[20261226108,20261226109];
-const STUCK_MAX=20261226163; /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
+const STUCK_MAX=20261226164; /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
 const IN_APK163=/SiyuApp\//.test((self.navigator&&self.navigator.userAgent)||''); /*163 APK內SW讓路原生*/
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
@@ -33,7 +33,7 @@ async function actualShellVer(res){try{
 function verNum(v){const m=/^(\d{8})-(\d+)$/.exec(String(v||''));return m?parseInt(m[1],10)*1000+parseInt(m[2],10):0}
 function race(p,ms,fallback){return Promise.race([Promise.resolve(p).catch(()=>fallback),new Promise(r=>setTimeout(()=>r(fallback),ms))])}
 async function validShell(res){if(!res)return false;return race(res.clone().text().then(t=>shellComplete(t)),9000,false)}
-const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:34vh 24px 0;color:#4a4066;background:#f6f7f9"><div>正在载入私屿…<br><span style="font-size:13px;color:#8a81a3">资料都在，不要清除网站数据。</span></div><br><button onclick="location.reload()" style="font-size:15px;padding:10px 26px;border-radius:20px;border:0;background:#4a4066;color:#fff">重新载入</button><script>setTimeout(function(){try{var n=+(sessionStorage.getItem("sy164r")||0);if(n<3){sessionStorage.setItem("sy164r",n+1);location.reload()}}catch(e){}},8000)<\/script></body>';
+const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:34vh 24px 0;color:#4a4066;background:#f6f7f9"><div>正在载入私屿…<br><span style="font-size:13px;color:#8a81a3">资料都在，不要清除网站数据。</span></div><br><button onclick="location.reload()" style="font-size:15px;padding:10px 26px;border-radius:20px;border:0;background:#4a4066;color:#fff">重新载入</button><script>setTimeout(function(){try{var n=+(sessionStorage.getItem("sy165r")||0);if(n<3){sessionStorage.setItem("sy165r",n+1);location.reload()}}catch(e){}},8000)<\/script></body>';
 function offlineRes(){return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;charset=utf-8'}})}
 
 /* 一条线路拉外壳（20261225-33）：只走 jsDelivr，不再多线路竞速/换线路。
