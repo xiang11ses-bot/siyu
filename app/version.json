@@ -1,14 +1,14 @@
 {
-  "versionCode": 274,
-  "versionName": "20261226-168",
+  "versionCode": 275,
+  "versionName": "20261226-169",
   "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
   "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
   "apkMirrors": [
     "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
   ],
-  "notes": "修复了没有更新页面、卡开屏55%、安卓载入70%左右循环：更新条会正常弹出，载入久等会直接进站，重载循环会自动停。修复了云端同步一直整理上传循环：数据较多时自动同步先暂停不反复整理，点立即同步可手动上传，失败会自动重试。修复了操作卡顿不灵敏和聊天壁纸闪成锁屏壁纸。网页版和安卓版同步 20261226-168，覆盖安装资料都在，不要卸载，不要清除网站数据。",
-  "webVersion": "20261226-168",
-  "swVer": 327,
+  "notes": "修复了卡开屏进不去：封面6秒必撤、点封面直接进，数据多时载入不再多条并行抢占。修复了卡住时收不到更新：安卓开屏中也会弹更新，网页卡住版立即救援换新版。修复了新APP里梦角名写死的问题，改成自己的梦角。网页版和安卓版同步 20261226-169，覆盖安装资料都在，不要卸载，不要清除网站数据。",
+  "webVersion": "20261226-169",
+  "swVer": 328,
   "size": 2933387,
-  "sha256": "fb9e2a1760176981ede6bfb910114f3d39ef2f75e2082278160cf206cbd4e523"
+  "sha256": "44f256fa447bd6238018a1c2a56016d0b7362ab155f0623bbc75749be8057a4e"
 }
