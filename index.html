@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-167">
+<meta name="sy-version" content="20261226-168">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -779,7 +779,7 @@ window.__na159={rescue:rescue,enter:enter,tick:tick,readHash:readHash};
   var now=Date.now(),waited=now-t0;
   if(splashOn()){
    if(window.__appReady){dismissSplash()}
-   else if(waited>14000&&realDom()){showLockWait();dismissSplash()}
+   else if(waited>8000&&realDom() /*168 開屏8秒撤,不卡55%*/){showLockWait();dismissSplash()}
    else if(waited>6000&&now-lastHint>1000){
     lastHint=now;
     var h=$('syLoadHint');
@@ -940,6 +940,56 @@ body:has(#syGate:not(.sy-gate-hide)) #syApkUpdateBar{display:none!important}
 }catch(e){}})();
 </script>
 <!--NA167-END-->
+<!--NA168-START-->
+<style id="na168Css">
+/*168 聊天壁紙閃成鎖屏壁紙:html/body底圖原本是--lockwall,
+  聊天屏重繪/透明瞬間透出鎖屏圖。底層改桌面壁紙,鎖屏本身仍用鎖屏圖;
+  聊天類屏給不透明底色,自訂聊天壁紙(background圖)照常蓋在底色上。*/
+html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8cacf 55%,#919299)) center/cover no-repeat!important}
+#chatScreen,#wechatScreen,#imsgScreen,#moruChatScreen,#threadsScreen,#chuanxunChatScreen,#chuanxunContactsScreen,#imsgContactsScreen,#moruContactsScreen{background-color:#f4f4f6}
+</style>
+<script>/* na168 卡頓/操作不靈敏+聊天壁紙閃鎖屏+雲同步(頁面側,head最早)。
+   卡頓:尾部幾十個模組1.5-4秒週期掃DOM,常在手指操作/打字/捲動
+     當下一起跑,主線程被占,點按遲鈍。本模組在主程式前攔setInterval:
+     1500-5000ms的週期守衛,隱藏或操作中(pointer/key/scroll後900ms)
+     跳過本輪,下輪再跑;首次啟動錯峰,避免同秒齊發。
+     通話/錄音等<=1200ms計時不攔。功能不刪,只是避開操作瞬間。
+   壁紙閃:見上方CSS。
+   雲同步:定點補丁改閒置同步,見patch168。 */
+(function(){try{
+ var lastAct=0;
+ ['pointerdown','pointermove','keydown','touchmove','wheel'].forEach(function(ev){
+  document.addEventListener(ev,function(){lastAct=Date.now()},{passive:true,capture:true});
+ });
+ window.__na168Act=function(){return Date.now()-lastAct};
+ var _si=window.setInterval;
+ window.setInterval=function(fn,delay){
+  try{
+   if(typeof fn==='function'&&delay>=1500&&delay<=5000){
+    var wrapped=function(){
+     if(document.hidden)return;
+     if(Date.now()-lastAct<900)return; /* 操作中跳過本輪,不搶主線程 */
+     return fn.apply(this,arguments);
+    };
+    var id=null;
+    var stagger=Math.floor(Math.random()*delay);
+    setTimeout(function(){id=_si(wrapped,delay)},stagger);
+    return {__na168:1,clear:function(){if(id!==null)clearInterval(id)}};
+   }
+  }catch(e){}
+  return _si.apply(window,arguments);
+ };
+ var _ci=window.clearInterval;
+ window.clearInterval=function(id){
+  try{if(id&&id.__na168){id.clear();return}}catch(e){}
+  return _ci.apply(window,arguments);
+ };
+ try{var _b=JSON.parse(sessionStorage.getItem('sy_boot168')||'[]');var _n=Date.now();_b=_b.filter(function(t){return _n-t<60000});_b.push(_n);sessionStorage.setItem('sy_boot168',JSON.stringify(_b));if(_b.length>=3)window.__syNoAutoReload168=1;}catch(e){} /*168 重載循環熔斷*/
+ window.__na168={act:window.__na168Act};
+}catch(e){}})();
+</script>
+<!--NA168-END-->
+
 
 
 
@@ -28228,7 +28278,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-167',SY_SW_VER=326;
+var SY_VERSION='20261226-168',SY_SW_VER=327;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -28321,6 +28371,7 @@ function updSnooze(v,ms){try{localStorage.setItem('sy_upd_snooze',JSON.stringify
 function maybeReload(v,opts){
  var manual=opts===true||!!(opts&&opts.manual);
  if(!v||reloading||forcing)return;
+ if(!manual&&window.__syNoAutoReload168){pendingVer=v;showUpdPill();return} /*168 熔斷:只提示不重載*/
  if(!manual&&!autoUpd153()){pendingVer=v;return} /* -153 不彈藥丸不刷新 */
  /* -136: APK 裡網頁版永遠比內置殼新，藥丸點了只會跳 APK 更新條再彈回來循環。
     APK 只走安卓更新條（當天 snooze），網頁藥丸不在 APK 裡彈。 */
@@ -28396,7 +28447,7 @@ function checkUpdate(manual,force){
   var webNew=(v&&v>SY_SW_VER)||(j&&j.webVersion&&verNewer(j.webVersion,SY_VERSION));
   var apkNew=apkNewer(j);
   if(manual&&(apkNew||webNew)){forceUpdate()}
-  else if(apkNew&&!userTouched){try{var _sn=JSON.parse(localStorage.getItem('sy_apk_update_snooze_v2')||'null');var _td=new Date();var _day=_td.getFullYear()+'-'+(_td.getMonth()+1)+'-'+_td.getDate();if(!(_sn&&_sn.day===_day&&_sn.code>=(+j.versionCode||0)))showApkBar(j,false)}catch(e){showApkBar(j,false)}}
+  else if(apkNew){ /*168 更新條必彈,不被觸碰抑制*/try{var _sn=JSON.parse(localStorage.getItem('sy_apk_update_snooze_v2')||'null');var _td=new Date();var _day=_td.getFullYear()+'-'+(_td.getMonth()+1)+'-'+_td.getDate();if(!(_sn&&_sn.day===_day&&_sn.code>=(+j.versionCode||0)))showApkBar(j,false)}catch(e){showApkBar(j,false)}}
   if(!manual&&!apkNew&&v&&v>SY_SW_VER)maybeReload('sw'+v,{manual:false});
   else if(!manual&&!apkNew&&j&&j.webVersion&&verNewer(j.webVersion,SY_VERSION))maybeReload('web'+j.webVersion,{manual:false});
   else if(manual&&!apkNew&&!webNew){try{toast((t||j)?'已经是最新版了':'检查更新失败，请确认网络后再试')}catch(_){}}
@@ -32696,7 +32747,7 @@ setTimeout(hint,3500);
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
 var AUTH_KEY='siyu_auth_session_v1',META_KEY='sy_sync_meta_v1';
-var CAP=30*1024*1024,CHUNK=800000,DEBOUNCE=6000,AUTO_CAP=30*1024*1024,MIN_UPLOAD_GAP=30000 /*167 同步及時*/,lastUploadAt=0,firstSyncDone=false,lastVisibleSync=0;
+var CAP=30*1024*1024,CHUNK=800000,DEBOUNCE=20000,AUTO_CAP=30*1024*1024,MIN_UPLOAD_GAP=120000 /*168 閒置同步防卡,手動立即*/,lastUploadAt=0,firstSyncDone=false,lastVisibleSync=0;
 var DBS=[{name:'lpc',stores:[{n:'portraits',o:{keyPath:'id'}}]},
  {name:'lpc_ig_gallery',stores:[{n:'items',o:{keyPath:'id'}},{n:'full',o:{keyPath:'id'}}]},
  {name:'l_vid',stores:[{n:'v'}]},
@@ -33019,7 +33070,7 @@ async function upload(uid,manual){
  var payload=await collectAll();
  var str=JSON.stringify(payload),hash=fnv(str);
  var packed=await gzipB64(str);
- if(!manual&&packed.data.length>AUTO_CAP){dirty=true;say('数据较多，自动同步已暂停避免卡顿；到设置点「立即同步」可手动上传，本地数据不受影响');return}
+ if(!manual&&packed.data.length>AUTO_CAP){dirty=true;try{var _mm=meta();_mm.autoSyncPauseUntil=Date.now()+30*60*1000;setMeta(_mm)}catch(e){}say('数据较多，自动同步先暂停30分钟避免卡顿；到设置点「立即同步」可手动上传，本地数据不受影响');return} /*168 大包冷卻不循環整理*/
  if(packed.data.length>CAP)throw new Error('数据太大了（约 '+Math.round(packed.data.length/1024/1024)+'MB，上限 30MB），云端同步已暂停，本地数据不受影响。可以先删一些大视频/语音再试');
  var chunks=[];for(var i=0;i<packed.data.length;i+=CHUNK)chunks.push(packed.data.slice(i,i+CHUNK));
  var now=new Date().toISOString();
@@ -33091,14 +33142,15 @@ async function syncNow(manual){
   say('已同步 · '+fmtTime(m.lastSyncedAt||remoteAt));
  }catch(e){
   dirty=true;
-  say('同步没成功：'+((e&&e.message)||e));
+  say('同步没成功：'+((e&&e.message)||e)+'，稍后自动重试');
+  if(!/数据太大了|还没开通/.test(String((e&&e.message)||e))){clearTimeout(debounceTimer);debounceTimer=setTimeout(function(){syncNow(false)},60000)} /*168 失敗自動重試,大包不循環*/
  }finally{busy=false;firstSyncDone=true}
 }
 var debounceTimer=null;
 function markDirty(){
  dirty=true;var m=meta();if(!m.dirtyAt){m.dirtyAt=Date.now();setMeta(m)}
  clearTimeout(debounceTimer);
- debounceTimer=setTimeout(function(){syncNow(false)},DEBOUNCE);
+ debounceTimer=setTimeout(function _idle168(){try{if(meta().autoSyncPauseUntil&&Date.now()<meta().autoSyncPauseUntil)return}catch(e){}if(window.__na168Act&&window.__na168Act()<3000){debounceTimer=setTimeout(_idle168,5000);return}syncNow(false)},DEBOUNCE); /*168 操作中不同步打包*/
 }
 function mountUI(){
  var sec=$('sec-data');if(!sec||$('sySyncCard'))return;
@@ -55474,6 +55526,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-167-->
+<!--SY_MAIN_END_20261226-168-->
 </body>
 </html>
