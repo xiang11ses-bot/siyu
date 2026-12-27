@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-122">
+<meta name="sy-version" content="20261226-123">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -27048,7 +27048,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-122',SY_SW_VER=281;
+var SY_VERSION='20261226-123',SY_SW_VER=282;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -45507,6 +45507,129 @@ window.__na122b={cancelBtn:btn};
 }catch(e){}})();
 </script>
 <!--NA122B-END-->
-<!--SY_MAIN_END_20261226-122-->
+
+<!--NA123-START-->
+<script>
+/* naFix123 取消录音按钮残留修复：
+   根因: moruRecBar 静态 HTML 初始没有 hidden 类(CSS display:none 靠 .recording 显示),
+   na122 的 recOn 用 !hidden 判断 => 永远为真,按钮全站常驻、点了又被 interval 刷回来。
+   修: 删旧按钮;新按钮只看真实录音状态变量(__syRec/moruRec/__voiceRec 及其 Down/Latched),
+   不看 DOM 类;离开录音所在页面立即取消录音并隐藏,桌面/锁屏永不显示。 */
+(function(){try{
+var old=document.getElementById('na122RecCancel');if(old&&old.parentNode)old.parentNode.removeChild(old);
+try{var mb0=document.getElementById('moruRecBar');if(mb0)mb0.classList.add('hidden')}catch(e){}
+var btn=document.createElement('button');btn.id='na123RecCancel';btn.type='button';btn.textContent='取消录音';
+btn.style.cssText='position:fixed;left:50%;bottom:148px;transform:translateX(-50%);z-index:1000;display:none;border:0;background:rgba(180,40,45,.94);color:#fff;font-size:13px;padding:9px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.22)';
+document.body.appendChild(btn);
+function recOn(){
+ try{if(typeof __syRec!=='undefined'&&__syRec)return true;
+     if(typeof __syRecDown!=='undefined'&&__syRecDown)return true;
+     if(typeof __syRecLatched!=='undefined'&&__syRecLatched)return true}catch(e){}
+ try{if(typeof moruRec!=='undefined'&&moruRec&&moruRec.state==='recording')return true;
+     if(typeof moruRecDown!=='undefined'&&moruRecDown)return true;
+     if(typeof moruRecLatched!=='undefined'&&moruRecLatched)return true}catch(e){}
+ try{if(typeof __voiceRec!=='undefined'&&__voiceRec)return true;
+     if(typeof __voiceDown!=='undefined'&&__voiceDown)return true;
+     if(typeof __voiceLatched!=='undefined'&&__voiceLatched)return true}catch(e){}
+ return false}
+function cancelRec(){
+ try{if(typeof __syRecDown!=='undefined'||typeof __syRec!=='undefined'){
+   __syRecCancel=true;__syRecDown=false;__syRecLatched=false;
+   if(__syRec){var r=__syRec;__syRec=null;clearTimeout(r.timer);try{r.rec.stop()}catch(x){}}
+   else{__syRecDone=null;if(typeof syRecHide==='function')syRecHide();
+        var o=document.getElementById('syRecOv');if(o)o.style.display='none'}
+ }}catch(e){}
+ try{if(typeof moruRecDown!=='undefined'||typeof moruRec!=='undefined'){
+   moruRecCancel=true;moruRecDown=false;moruRecLatched=false;
+   if(moruRec&&moruRec.state==='recording'){try{moruRec.stop()}catch(x){}}
+   else if(typeof moruRecUiOff==='function')moruRecUiOff();
+ }}catch(e){}
+ try{if(typeof __voiceDown!=='undefined'||typeof __voiceRec!=='undefined'){
+   __voiceCancel=true;__voiceDown=false;__voiceLatched=false;
+   if(__voiceRec){if(typeof voiceDiscard==='function')voiceDiscard();
+     else{var r2=__voiceRec;__voiceRec=null;clearTimeout(r2.timer);try{r2.rec.stop()}catch(x){}}}
+   else{__voiceOnDone=null;if(typeof voiceRecHide==='function')voiceRecHide();
+        var o2=document.getElementById('voiceRecOv');if(o2)o2.style.display='none';
+        var p=document.querySelector('.moru-input-pill');if(p)p.classList.remove('recording');
+        var c=document.querySelector('#igChatScreen .chat-compose');if(c)c.classList.remove('recording');
+        var wc=document.getElementById('wxCompose');if(wc)wc.classList.remove('recording')}
+ }}catch(e){}
+ btn.style.display='none'}
+var recScreen=null;
+function tick(){
+ var o=document.getElementById('na122RecCancel');if(o&&o.parentNode)o.parentNode.removeChild(o);
+ var cur=null;try{cur=(typeof activeScreen!=='undefined')?activeScreen:null}catch(e){}
+ if(!recOn()){recScreen=null;if(btn.style.display!=='none')btn.style.display='none';return}
+ if(cur==='homeScreen'||cur==='lockScreen'||!cur){cancelRec();recScreen=null;return}
+ if(recScreen===null)recScreen=cur;
+ else if(cur!==recScreen){cancelRec();recScreen=null;return}
+ if(btn.style.display!=='block')btn.style.display='block'}
+setInterval(tick,200);tick();
+btn.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation()},true);
+btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();cancelRec();recScreen=null},true);
+window.__na123={cancelBtn:btn,recOn:recOn,cancelRec:cancelRec};
+}catch(e){}})();
+</script>
+<!--NA123-END-->
+
+<!--NA123FIT-START-->
+<style id="naFix123FitCss">
+/* -123 全屏底部紫空白: .phone 的 max-height:100dvh!important 会封顶 fit 的内联高度
+   (字体缩放 zoom<1 或 dvh 小于真实可视高度的机型,补高被截断,底部露出 body 紫色渐变) */
+.phone{max-height:none!important}
+html,body{height:100%}
+</style>
+<script id="naFix123Fit">
+(function(){try{
+var base=0;
+function isFull(){try{
+ if(window.__syIsApp||/SiyuApp\//.test(navigator.userAgent||'')||window.SiyuNative)return true;
+ if(navigator.standalone===true)return true;
+ if(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches))return true;
+}catch(e){}return false}
+function targetH(){
+ var vv=window.visualViewport;
+ var ih=window.innerHeight||0, ch=document.documentElement.clientHeight||0;
+ var vvb=vv?Math.round((vv.offsetTop||0)+vv.height):0;
+ var full=Math.max(ih,ch,vvb);
+ if(full>base)base=full;
+ /* 键盘打开: visualViewport 明显变矮,只填到键盘上方,不把输入栏顶出画面 */
+ if(vv&&base-vv.height>120)return vvb;
+ /* 全屏/独立/APK: 没有浏览器栏,用最大可视高度填满(dvh 偏小的机型也不留紫带);
+    普通浏览器: 用 visualViewport 可见底边,避免输入栏被浏览器栏挡住 */
+ if(isFull())return full;
+ return vvb||full;
+}
+function fit(){try{
+ var p=document.querySelector('.phone');if(!p)return;
+ p.style.setProperty('max-height','none','important');
+ p.style.setProperty('min-height','0','important');
+ var t=targetH();if(!t)return;
+ var r=p.getBoundingClientRect();
+ if(Math.abs(t-r.bottom)<=2&&Math.abs(r.top)<=2)return;
+ /* 先撤掉旧内联高再量,避免旧值污染 gap;zoom 由 rect/offset 比得出 */
+ p.style.removeProperty('height');
+ r=p.getBoundingClientRect();if(!r.height)return;
+ var gap=t-r.bottom;
+ if(Math.abs(gap)<=2)return;
+ var zoom=r.height/(p.offsetHeight||r.height);
+ if(!(zoom>0.3&&zoom<3))zoom=1;
+ var h=(p.offsetHeight||r.height)+gap/zoom;
+ if(h>200)p.style.setProperty('height',h+'px','important');
+ /* 顶边被 margin 顶下去时一并归零 */
+ if(Math.abs(p.getBoundingClientRect().top)>2){p.style.setProperty('margin-top','0','important');p.style.setProperty('margin-bottom','0','important')}
+}catch(e){}}
+fit();setTimeout(fit,300);setTimeout(fit,1000);setTimeout(fit,2500);
+window.addEventListener('resize',fit);
+window.addEventListener('orientationchange',function(){base=0;setTimeout(fit,250);setTimeout(fit,600)});
+if(window.visualViewport){window.visualViewport.addEventListener('resize',fit);window.visualViewport.addEventListener('scroll',fit)}
+document.addEventListener('focusin',function(){setTimeout(fit,80);setTimeout(fit,350)});
+document.addEventListener('focusout',function(){setTimeout(fit,80);setTimeout(fit,350);setTimeout(fit,700)});
+setInterval(fit,1500);
+window.__na123fit={fit:fit,targetH:targetH};
+}catch(e){}})();
+</script>
+<!--NA123FIT-END-->
+<!--SY_MAIN_END_20261226-123-->
 </body>
 </html>
