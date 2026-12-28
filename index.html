@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-192">
+<meta name="sy-version" content="20261226-193">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -113,6 +113,7 @@ function dismissSplash192(){
 function onTap187(e){
  try{
   var t=e.target;
+  if(t&&t.closest&&t.closest('#syGate'))return; /*193 門上點按永不吞/不攔,交給門自己*/
   if(splashUp192()&&t&&t.closest&&t.closest('#sySplash')){
    var n0=Date.now();if(n0-last187<700)return;last187=n0;
    dismissSplash192();return; /*192 開屏點哪都立刻進,不等進度/尾部腳本*/
@@ -751,7 +752,7 @@ window.__na159={rescue:rescue,enter:enter,tick:tick,readHash:readHash};
 <style id="na167Css">
 /*167 登入門點不動輸不了:登入門置於一切覆蓋層之上,輸入/按鈕強制可點可輸;
   登入門在時封面/密碼盤/更新條不許蓋它。*/
-#syGate{z-index:2147483000!important;pointer-events:auto!important}
+#syGate{z-index:2147483640!important;pointer-events:auto!important} /*193 高於公告/更新條*/
 #syGate .sy-gate-card,#syGate input,#syGate button{pointer-events:auto!important;touch-action:manipulation}
 #syGate input{font-size:16px!important;-webkit-user-select:text!important;user-select:text!important}
 body:has(#syGate:not(.sy-gate-hide)) #sySplash,
@@ -774,7 +775,7 @@ body:has(#syGate:not(.sy-gate-hide)) #syApkUpdateBar{display:none!important}
  function tick(){try{
   sweepGate181();sweepLock181(); /*188 sweep merged into tick, no separate interval*/
   if(gateOn()){
-   var _g=$('syGate');_g.style.zIndex='2147483000';_g.style.pointerEvents='auto'; /*178 不靠:has,榮耀舊WebView也壓得住*/
+   var _g=$('syGate');_g.style.zIndex='2147483640';_g.style.pointerEvents='auto';_g.removeAttribute('inert');_g.removeAttribute('aria-hidden'); /*193 公告inert不許殘留在門上*/
    var _sp=$('sySplash');if(_sp){_sp.style.display='none';_sp.style.pointerEvents='none'}
    var _ins=_g.querySelectorAll('input,button');for(var _i=0;_i<_ins.length;_i++){_ins[_i].style.pointerEvents='auto';_ins[_i].style.touchAction='manipulation'}
    var p=$('pinEntry');if(p&&!p.classList.contains('hidden')){p.classList.add('hidden');p.style.pointerEvents='none'}
@@ -844,7 +845,39 @@ body:has(#syGate:not(.sy-gate-hide)) #syApkUpdateBar{display:none!important}
  /*188 sweep interval removed, merged into tick above*/
  var iv=setInterval(tick,1000);tick();
  setTimeout(function(){clearInterval(iv);setInterval(tick,3000)},120000);
- window.__na167={tick:tick,gateOn:gateOn};
+ /*193 門腳本(473KB處)跑到之前:靜態表單已可打字,分頁切換/提交/忘記密碼先接住,
+    門腳本boot後重播;門腳本已在且點在門內就完全不碰,不吞不攔。*/
+ function gateMode193(reg){
+  var g=$('syGate');if(!g)return;g.dataset.mode=reg?'register':'login';
+  var tl=$('syGateTabLogin'),tr=$('syGateTabReg'),cw=$('syGateCodeWrap'),sb=$('syGateSubmit'),fg=$('syGateForgot');
+  if(tl)tl.className=reg?'':'on';if(tr)tr.className=reg?'on':'';
+  if(cw)cw.style.display=reg?'':'none';
+  if(sb)sb.textContent=reg?'注册并进入岛屿':'进入岛屿';
+  if(fg)fg.style.display=reg?'none':'';
+ }
+ document.addEventListener('click',function(e){try{
+  if(!gateOn())return;
+  var t=e.target;if(!t||!t.closest)return;
+  var ctl=t.closest('#syGateTabLogin,#syGateTabReg,#syGateSubmit,#syGateForgot,#syGate input');
+  if(!ctl){
+   var pt=e,x=pt.clientX,y=pt.clientY;
+   if(x==null)return;
+   var under=sweep181(x,y,$('syGate'));
+   ctl=under&&under.closest&&under.closest('#syGateTabLogin,#syGateTabReg,#syGateSubmit,#syGateForgot,#syGate input');
+   if(!ctl)return;
+   e.preventDefault(); /*193 覆蓋層吃掉的點按補到真控件,不重複觸發*/
+   if(ctl.tagName==='INPUT'){try{ctl.focus()}catch(_){}return}
+   ctl.click();return;
+  }
+  if(window.__syGate)return; /*193 門腳本已綁onclick,原生路徑走,不接手*/
+  if(ctl.id==='syGateTabLogin'){gateMode193(false);return}
+  if(ctl.id==='syGateTabReg'){gateMode193(true);return}
+  if(ctl.id==='syGateSubmit'||ctl.id==='syGateForgot'){
+   window.__syGatePending193=ctl.id==='syGateSubmit'?'submit':'forgot';
+   var m=$('syGateMsg');if(m){m.textContent='正在载入，马上好…';m.className='sy-gate-msg ok'}
+  }
+ }catch(_){}},true);
+ window.__na167={tick:tick,gateOn:gateOn,gateMode193:gateMode193};
 }catch(e){}})();
 </script>
 <!--NA167-END-->
@@ -876,6 +909,8 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
    if(typeof fn==='function'&&delay>=400&&delay<=5000){ /*178 400-1000ms掃描也避開操作,發訊息不被搶主線程*/
     var wrapped=function(){
      if(document.hidden)return;
+     var _g193=document.getElementById('syGate');
+     if(_g193&&!_g193.classList.contains('sy-gate-hide')&&_g193.style.display!=='none')return; /*193 登入門在時週期掃描全停,主線程留給打字點按;na167 tick註冊在包裝器之前不受影響*/
      if(Date.now()-lastAct<900&&window.__appReady&&Date.now()-bootT0169>8000)return; /*184 開機/未就緒永不跳過*/
      return fn.apply(this,arguments);
     };
@@ -951,7 +986,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive192:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive193:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -5336,8 +5371,15 @@ padding:17px 0;font-size:16px;font-weight:600;letter-spacing:.14em;text-indent:.
     <div class="sy-gate-logo">私屿</div>
     <div class="sy-gate-slogan">一座只属于你的岛屿</div>
     <div id="syGateBody">
-      <div class="sy-gate-spin"></div>
-      <div class="sy-gate-note">正在验证身份…</div>
+      <!--193 靜態先行表單:門腳本跑到前就可打字切換,boot重繪保留已輸入-->
+      <div class="sy-gate-tabs"><button type="button" id="syGateTabLogin" class="on">登录</button><button type="button" id="syGateTabReg">注册</button></div>
+      <div class="sy-gate-field"><label>邮箱</label><input id="syGateEmail" type="email" autocomplete="email" placeholder="your@email.com"></div>
+      <div class="sy-gate-field"><label>密码</label><input id="syGatePass" type="password" autocomplete="current-password" placeholder="输入密码"></div>
+      <div class="sy-gate-field" id="syGateCodeWrap" style="display:none"><label>邀请码（一人一码，用过作废）</label><input id="syGateCode" type="text" autocomplete="off" autocapitalize="characters" placeholder="SIYU-XXXX-XXXX"></div>
+      <button type="button" class="sy-gate-btn" id="syGateSubmit">进入岛屿</button>
+      <button type="button" id="syGateForgot" style="display:block;margin:10px auto 0;border:0;background:none;color:#8a81a3;font-size:13px;cursor:pointer;padding:4px 8px">忘记密码？</button>
+      <div class="sy-gate-msg" id="syGateMsg"></div>
+      <div class="sy-gate-note">还没有账号？点上面「注册」，需要站长给的邀请码。</div>
     </div>
   </div>
 </div>
@@ -5448,6 +5490,7 @@ function authErrText(r,fallback){
   return fallback+(m?'（'+m+'）':'');
 }
 function showForm(mode,msg,msgOk){
+  gate.dataset.mode=mode; /*193*/
   gate.classList.remove('sy-gate-hide');gate.style.display='';gate.style.pointerEvents='auto'; /*167*/
   var _keep167={};['syGateEmail','syGatePass','syGateCode'].forEach(function(id){var e=document.getElementById(id);if(e&&e.value)_keep167[id]=e.value});
   var isReg=mode==='register';
@@ -5635,7 +5678,14 @@ function boot(){
   if(_hp187.type==='recovery'&&_hp187.access_token){if(!__resetShown187)showResetForm187(_hp187.access_token,_hp187.refresh_token||'');return}
   if(_hp187.error||_hp187.error_code||_hp187.error_description){cleanHash187();showForm('login','重置链接已过期，再点一次忘记密码重新发');return}
   var s=lsGet();
-  if(!s||!s.access_token){if(!document.getElementById('syGateEmail'))showForm('login');return} /*167 已有表單不重刷*/
+  if(!s||!s.access_token){
+    var _mode193=gate.dataset.mode==='register'?'register':'login';
+    showForm(_mode193); /*193 靜態表單重繪綁定,已輸入由keep167保留*/
+    var _pend193=window.__syGatePending193;window.__syGatePending193=null;
+    if(_pend193==='submit')submit(_mode193); /*193 門腳本到之前點的提交重播*/
+    else if(_pend193==='forgot')forgot187();
+    return;
+  }
   setTimeout(function(){enter()},4000); /*164 有本地登入先進站,連網復核背景跑,不比斷網慢*/
   var now=Math.floor(Date.now()/1000);
   var start=function(sess){
@@ -5656,7 +5706,7 @@ function boot(){
     }).catch(function(){if(s.approved_cached)enter();else showForm('login','连不上服务器，检查一下网络再重试')});
   }else start(s);
 }
-window.__syGate={boot:boot,checkStatus:checkStatus,lsGet:lsGet};
+window.__syGate={boot:boot,checkStatus:checkStatus,lsGet:lsGet,submit:submit,forgot:forgot187,showForm:showForm}; /*193*/
 boot();
 })();
 </script>
@@ -5868,7 +5918,7 @@ setTimeout(enterIsland,4000); /*192 進度卡住>4秒自動進,開屏永不擋�
     var kids = document.body.children;
     for (var i = 0; i < kids.length; i++) {
       var el = kids[i];
-      if (el !== ov && !el.hasAttribute('inert')) { el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); state.inerted.push({ el: el, aria: el.getAttribute('aria-hidden') }); }
+      if (el !== ov && el.id !== 'syGate' && !el.hasAttribute('inert')) { el.setAttribute('inert', ''); /*193 登入門永不inert*/ el.setAttribute('aria-hidden', 'true'); state.inerted.push({ el: el, aria: el.getAttribute('aria-hidden') }); }
     }
 
     var card = ov.querySelector('.nb-card');
@@ -5961,7 +6011,7 @@ setTimeout(enterIsland,4000); /*192 進度卡住>4秒自動進,開屏永不擋�
     /* 浮层顺序：开屏→登录/锁屏先出来，进站解锁后公告才出，不与登录页/载入卡叠 */
     var t = setInterval(function () {
       var gate=document.getElementById('syGate');
-      var gateOn=gate&&gate.style.display!=='none'&&gate.offsetParent!==null;
+      var gateOn=gate&&!gate.classList.contains('sy-gate-hide')&&gate.style.display!=='none'; /*193 fixed元素offsetParent恆null,舊判法門永遠算關,公告會蓋門inert門*/
       var lock=document.getElementById('lockScreen');
       var lockOn=lock&&!lock.classList.contains('hidden');
       if (!window.__xzSplashPending&&window.__appReady&&!gateOn&&!lockOn) { clearInterval(t); if (getStored() !== NB_VERSION) open(false); }
@@ -7133,7 +7183,8 @@ var goMain186=function(){
  var _g=document.getElementById('syGate'),_l=document.getElementById('lockScreen');
  var _gateUp=_g&&!_g.classList.contains('sy-gate-hide')&&_g.style.display!=='none';
  var _lockUp=_l&&!_l.classList.contains('hidden')&&!window.__earlyUnlocked;
- if((_gateUp||_lockUp)&&!_forceMain187&&_wait186<25000){_wait186+=100;setTimeout(goMain186,100);return} /*187 桌面點按強制立即跑*/
+ if(_gateUp){setTimeout(goMain186,250);return} /*193 登入門在時主程式eval永不跑(25秒上限/桌面強制都不許),打字點按不被凍;門過了立刻跑*/
+ if(_lockUp&&!_forceMain187&&_wait186<25000){_wait186+=100;setTimeout(goMain186,100);return} /*187 桌面點按強制立即跑*/
  if(_mainEval187)return;_mainEval187=true;
  try{var sc=document.createElement('script');sc.textContent=src;document.body.append(sc);
   if(window.__appReady){window.__syHintLock=0;try{sessionStorage.removeItem('sy_boot_retry');sessionStorage.removeItem('sy_white_retry');sessionStorage.removeItem('sy_white_repair')}catch(_){}}
@@ -28390,7 +28441,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-192',SY_SW_VER=351;
+var SY_VERSION='20261226-193',SY_SW_VER=352;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -55821,6 +55872,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-192-->
+<!--SY_MAIN_END_20261226-193-->
 </body>
 </html>
