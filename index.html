@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-184">
+<meta name="sy-version" content="20261226-185">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -826,7 +826,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive184:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive185:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -6919,9 +6919,27 @@ var t=db.transaction('kv','readonly'),st169=t.objectStore('kv');
 /*182 getAll一次把整庫(貼圖/語音大字串)結構化克隆堵死主線程,進度凍在41/72%點按排隊;
   改cursor逐條,回調之間讓出主線程,點進入立刻有反應,數據原樣全載不降級。*/
 var __stall182=setTimeout(function(){reject(new Error('idb stall'))},90000);
-var cur182=st169.openCursor();
-var _slice184=Date.now(),_n184=0;cur182.onsuccess=function(){var c=cur182.result;if(c){map.set(c.key,c.value);_n184++;if(_n184>=40&&Date.now()-_slice184>8){_n184=0;_slice184=Date.now();setTimeout(function(){try{c.continue()}catch(e){clearTimeout(__stall182);done()}},0)}else c.continue()}else{clearTimeout(__stall182);done()}}; /*184 yield main thread during DB load*/
-cur182.onerror=function(){clearTimeout(__stall182);reject(cur182.error)};
+/*185 根源:184 cursor中setTimeout讓出主線程會讓IDB交易自動提交失效,
+  continue拋錯被當載完,只載前幾十條,壁紙/頭像等後面的鍵全掉。
+  改:先getAllKeys(輕),再每批20個鍵開新交易get,批與批之間才讓出;
+  全部鍵載完才done,中途出錯整體reject走重試,絕不半套進站。*/
+var _keys185=null,_ki185=0;
+function _batch185(){
+ if(_ki185>=_keys185.length){clearTimeout(__stall182);done();return}
+ var slice=_keys185.slice(_ki185,_ki185+20);_ki185+=slice.length;
+ var left=slice.length,failed=false;
+ try{
+  var tx185=db.transaction('kv','readonly'),st185=tx185.objectStore('kv');
+  slice.forEach(function(k){
+   var rq=st185.get(k);
+   rq.onsuccess=function(){if(rq.result!==undefined)map.set(k,rq.result);if(--left===0&&!failed)setTimeout(_batch185,0)};
+   rq.onerror=function(){if(!failed){failed=true;clearTimeout(__stall182);reject(rq.error)}};
+  });
+ }catch(e){clearTimeout(__stall182);reject(e)}
+}
+var _kq185=st169.getAllKeys();
+_kq185.onsuccess=function(){_keys185=_kq185.result||[];_batch185()};
+_kq185.onerror=function(){clearTimeout(__stall182);reject(_kq185.error)};
 var pending=Promise.resolve();
 function bad(){window.__lsxFail=(window.__lsxFail||0)+1;try{window.dispatchEvent(new Event('lsx-fail'))}catch(e){}}
 function run(fn){var p=new Promise(function(res){
@@ -8713,7 +8731,7 @@ box.append(moruWrap);
 function applyWalls(){
 const set=(el,prop,key)=>{if(!el)return;const v=ls(key);v?el.style.setProperty(prop,`url("${v}")`):el.style.removeProperty(prop)};
 set($('phone'),'--wallpaper','l_home_wall');
-set($('lockScreen'),'--lockwall','l_lock_wall');try{var _lw=ls('l_lock_wall');if(_lw&&_lw.length<900000)localStorage.setItem('l_lock_wall_first',_lw);else if(!_lw)localStorage.removeItem('l_lock_wall_first')}catch(e){} /*183 鏡像首幀鎖屏壁紙*/
+set($('lockScreen'),'--lockwall','l_lock_wall');try{var _lw=ls('l_lock_wall');if(_lw&&_lw.length<900000)localStorage.setItem('l_lock_wall_first',_lw);/*185 mirror never deleted on missing read*/}catch(e){} /*183 鏡像首幀鎖屏壁紙*/
 const cw=pcGet('l_chat_wall',(wxChar()||{}).id),iw=pcGet('l_im_wall',(imChar()||{}).id);
 const cb=$('chatBody');if(cb){cw?cb.style.setProperty('--chatwall',`url("${cw}")`):cb.style.removeProperty('--chatwall')}
 const ib=$('imsgScreen');if(ib){iw?ib.style.setProperty('--imwall',`url("${iw}")`):ib.style.removeProperty('--imwall')}
@@ -28115,7 +28133,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-184',SY_SW_VER=343;
+var SY_VERSION='20261226-185',SY_SW_VER=344;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -55395,6 +55413,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-184-->
+<!--SY_MAIN_END_20261226-185-->
 </body>
 </html>
