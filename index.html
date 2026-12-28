@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-202">
+<meta name="sy-version" content="20261226-203">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#2e2547">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -1439,7 +1439,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive202:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive203:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -28998,7 +28998,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-202',SY_SW_VER=361;
+var SY_VERSION='20261226-203',SY_SW_VER=362;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -40462,7 +40462,8 @@ function na_renderAlbViewer(){
    +'<div class="hd">'+na_av(na_albCur().na_cls,na_albCur().n[0],34)
    +'<div><b>'+na_albEsc(na_albCur().n)+'</b><span>聊天截图'+(it.by==='him'?' · 他截的':it.by==='me'?' · 我截的':'')+' · '+lb.main+' '+it.na_time+'</span></div></div>'
    +'<div class="msgs">'+it.na_lines.map(function(l){
-     return '<div class="b'+(l[0]==='me'?' me':'')+'">'+na_albEsc(l[1])+'</div>'}).join('')
+     var q203=(l[2]&&l[2].t)?'<div class="alb-quote203" style="font-size:11px;color:#7a7a7e;background:#e9e9eb;border-radius:999px;padding:3px 10px;margin-top:3px;max-width:100%;word-break:break-word">Reply @'+na_albEsc(l[2].w==='me'?'我':na_albCur().n)+': '+na_albEsc(l[2].t)+'</div>':'';
+     return '<div class="b'+(l[0]==='me'?' me':'')+'">'+na_albEsc(l[1])+q203+'</div>'}).join('')
    +'</div></div>';
  }
  document.getElementById('albViewer').innerHTML=
@@ -46316,7 +46317,8 @@ function realLines114(){
    var tx=(x.t!=null?x.t:(x.text!=null?x.text:x.content));
    if(tx==null||!String(tx).trim())return;
    var mine=(x.m===1||x.m===true||x.from==='me'||x.who==='me');
-   out.push({who:mine?'me':'him',tx:String(tx),ts:+x.ts||0});
+   var q203=null;try{var qq=x.q||x.quote||x.reply;if(qq&&typeof qq==='object'&&(qq.t||qq.text))q203={w:qq.w==='me'?'me':'him',t:String(qq.t||qq.text)};else if(typeof qq==='string'&&qq)q203={w:'him',t:qq}}catch(e){}
+   out.push({who:mine?'me':'him',tx:String(tx),ts:+x.ts||0,q:q203});
   });
  });
  out.sort(function(a,b){return a.ts-b.ts});
@@ -46338,7 +46340,7 @@ function saveShot114(by,favToo){
  var myLast=null;lines.forEach(function(l){if(l.who==='me')myLast=l});
  var title=(by==='him'&&myLast)?myLast.tx.slice(0,18):lines[lines.length-1].tx.slice(0,18);
  var it=na_AI(np.date,np.na_time,'chat','聊天截图',title,
-  {by:by,fav:!!favToo,na_lines:lines.map(function(l){return[l.who,l.tx]})});
+  {by:by,fav:!!favToo,na_lines:lines.map(function(l){return[l.who,l.tx,l.q||null]}) /*203 引用跟著截圖存*/});
  na_albCur().na_items.unshift(it);
  if(typeof na_save==='function')na_save(); /* 真存檔，重開還在 */
  if(typeof na_renderAlbum==='function')na_renderAlbum();
@@ -46349,17 +46351,20 @@ function saveShot114(by,favToo){
 function downloadCard114(it){
  try{
   var cv=document.createElement('canvas');cv.width=750;
-  cv.height=220+it.na_lines.length*110;
+  cv.height=220+it.na_lines.reduce(function(a,l){return a+110+((l[2]&&l[2].t)?52:0)},0); /*203 引用高度算進畫布*/
   var g=cv.getContext('2d');if(!g)return false;
   g.fillStyle='#f5f5f5';g.fillRect(0,0,cv.width,cv.height);
   g.font='30px sans-serif';
-  it.na_lines.forEach(function(l,i){
-   var y=90+i*110,mine=l[0]==='me';
+  var y203=90;it.na_lines.forEach(function(l,i){
+   var y=y203,mine=l[0]==='me';y203+=110+((l[2]&&l[2].t)?52:0);
    g.fillStyle=mine?'#95ec69':'#ffffff';
    var w=Math.min(520,60+g.measureText(l[1]).width);
    var x=mine?cv.width-w-40:40;
    g.beginPath();g.roundRect(x,y-48,w,76,18);g.fill();
    g.fillStyle='#222';g.fillText(l[1].slice(0,22),x+24,y);
+   if(l[2]&&l[2].t){g.fillStyle='#e9e9eb';g.beginPath();if(g.roundRect)g.roundRect(x,y+42,Math.min(520,60+g.measureText(l[2].t).width),40,999);else g.rect(x,y+42,300,40);g.fill();
+    g.fillStyle='#7a7a7e';g.font='24px sans-serif';
+    g.fillText(('Reply @'+(l[2].w==='me'?'我':'他')+': '+l[2].t).slice(0,26),x+18,y+70);g.font='30px sans-serif';}
   });
   if(!cv.toBlob)return false;
   cv.toBlob(function(b){
@@ -46705,7 +46710,8 @@ function lines(){
    var mine=(x.m===1||x.m===true||x.from==='me'||x.who==='me');
    var key=x.id?('id:'+x.id):(mine+'|'+tx+'|'+(x.ts||''));
    if(seen[key])return;seen[key]=1;
-   out.push({who:mine?'me':'him',tx:String(tx),ts:+x.ts||0,seq:seq++});
+   var q203=null;try{var qq=x.q||x.quote||x.reply;if(qq&&typeof qq==='object'&&(qq.t||qq.text))q203={w:qq.w==='me'?'me':'him',t:String(qq.t||qq.text)};else if(typeof qq==='string'&&qq)q203={w:'him',t:qq}}catch(e){}
+   out.push({who:mine?'me':'him',tx:String(tx),ts:+x.ts||0,seq:seq++,q:q203});
   });
  }
  var keys=[];
@@ -46733,15 +46739,18 @@ function lines(){
 }
 function download(it){
  try{
-  var cv=document.createElement('canvas');cv.width=750;cv.height=220+it.na_lines.length*110;
+  var cv=document.createElement('canvas');cv.width=750;cv.height=220+it.na_lines.reduce(function(a,l){return a+110+((l[2]&&l[2].t)?52:0)},0); /*203 引用高度算進畫布*/
   var g=cv.getContext('2d');if(!g)return false;
   g.fillStyle='#f5f5f5';g.fillRect(0,0,cv.width,cv.height);g.font='30px sans-serif';
-  it.na_lines.forEach(function(l,i){
-   var y=90+i*110,mine=l[0]==='me';
+  var y203b=90;it.na_lines.forEach(function(l,i){
+   var y=y203b,mine=l[0]==='me';y203b+=110+((l[2]&&l[2].t)?52:0);
    g.fillStyle=mine?'#95ec69':'#ffffff';
    var w=Math.min(520,60+g.measureText(l[1]).width),x=mine?cv.width-w-40:40;
    g.beginPath();if(g.roundRect)g.roundRect(x,y-48,w,76,18);else g.rect(x,y-48,w,76);g.fill();
    g.fillStyle='#222';g.fillText(l[1].slice(0,22),x+24,y);
+   if(l[2]&&l[2].t){g.fillStyle='#e9e9eb';g.beginPath();if(g.roundRect)g.roundRect(x,y+42,Math.min(520,60+g.measureText(l[2].t).width),40,999);else g.rect(x,y+42,300,40);g.fill();
+    g.fillStyle='#7a7a7e';g.font='24px sans-serif';
+    g.fillText(('Reply @'+(l[2].w==='me'?'我':'他')+': '+l[2].t).slice(0,26),x+18,y+70);g.font='30px sans-serif';}
   });
   if(!cv.toBlob)return false;
   cv.toBlob(function(b){if(!b)return;var a=document.createElement('a');
@@ -46764,7 +46773,7 @@ function save(by,favToo){
  var myLast=null;ls.forEach(function(l){if(l.who==='me')myLast=l});
  var title=(by==='him'&&myLast)?myLast.tx.slice(0,18):ls[ls.length-1].tx.slice(0,18);
  var it=na_AI(date,time,'chat','聊天截图',title,
-  {by:by,fav:!!favToo,na_lines:ls.map(function(l){return[l.who,l.tx]})});
+  {by:by,fav:!!favToo,na_lines:ls.map(function(l){return[l.who,l.tx,l.q||null]}) /*203*/});
  var cid=albCid();
  if(!store[cid])store[cid]=[];
  store[cid].unshift(it);persist(); /* 即時獨立存檔，不等延遲、不怕覆寫 */
@@ -48463,7 +48472,8 @@ function realLines(cid){
    var mine=(x.m===1||x.m===true||x.from==='me'||x.who==='me');
    var key=x.id?('id:'+x.id):(mine+'|'+tx+'|'+(x.ts||''));
    if(seen[key])return;seen[key]=1;
-   out.push({who:mine?'me':'him',tx:String(tx),ts:+x.ts||0,seq:seq++});
+   var q203=null;try{var qq=x.q||x.quote||x.reply;if(qq&&typeof qq==='object'&&(qq.t||qq.text))q203={w:qq.w==='me'?'me':'him',t:String(qq.t||qq.text)};else if(typeof qq==='string'&&qq)q203={w:'him',t:qq}}catch(e){}
+   out.push({who:mine?'me':'him',tx:String(tx),ts:+x.ts||0,seq:seq++,q:q203});
   });
  }
  function addKey(k){var raw=lsGet(k);if(!raw)return;
@@ -48548,11 +48558,27 @@ function shotImage(cid,lines){
    if(cur||!rows.length)rows.push(cur);
    return rows.slice(0,7);
   }
-  var blocks=lines.map(function(l){return{who:l.who,tx:l.tx,ts:l.ts,rows:wrap(l.tx)}});
+  var qFollow203=true;try{qFollow203=!(typeof bubSaved==='function'&&bubSaved('wx',cid).quoteFollow===false)}catch(e){}
+  var blocks=lines.map(function(l){
+   var b={who:l.who,tx:l.tx,ts:l.ts,rows:wrap(l.tx),q:l.q||null,qrows:[],qh:0};
+   if(b.q&&b.q.t){var qn=b.q.w==='me'?userName:hisName;
+    g.font='24px sans-serif';
+    var qt='Reply @'+qn+': '+b.q.t,cur='';
+    qt.split('').forEach(function(ch){
+     if(g.measureText(cur+ch).width>380&&cur){b.qrows.push(cur);cur=ch}else cur+=ch});
+    if(cur)b.qrows.push(cur);
+    b.qrows=b.qrows.slice(0,2);
+    if(b.qrows.length===2&&qt.length>b.qrows.join('').length)
+     b.qrows[1]=b.qrows[1].slice(0,-1)+'…';
+    b.qh=b.qrows.length*34+22;}
+   return b});
   blocks.forEach(function(b){
    g.font='30px sans-serif';
    var w=0;b.rows.forEach(function(r){w=Math.max(w,g.measureText(r).width)});
    b.w=Math.min(472,w+44);b.h=b.rows.length*42+28;
+   if(b.qh){g.font='24px sans-serif';var qw=0;
+    b.qrows.forEach(function(r){qw=Math.max(qw,g.measureText(r).width)});
+    b.qw=Math.min(472,qw+36);b.h+=b.qh+8;}
   });
   /* 整页放不下就只留最近的几条,不把字压小、不编造 */
   var topY=238,bottomY=H-178,avail=bottomY-topY;
@@ -48646,6 +48672,11 @@ function shotImage(cid,lines){
    g.closePath();g.fill();
    g.fillStyle='#111';g.font='30px sans-serif';
    b.rows.forEach(function(r,i){g.fillText(r,x+22,y+43+i*42)});
+   if(b.qh){/*203 引用小膠囊在氣泡下方,跟隨自訂=實體底,保持透明=無底*/
+    var qy=y+b.rows.length*42+28+8,qx=fromUser?x:x+b.w-b.qw;
+    if(qFollow203){g.fillStyle='#e9e9eb';rr(qx,qy,b.qw,b.qh,999);g.fill()}
+    g.fillStyle='#7a7a7e';g.font='24px sans-serif';
+    b.qrows.forEach(function(r,i){g.fillText(r,qx+18,qy+32+i*34)});}
    y+=Math.max(84,b.h)+gap138;
   });
   /* 底部输入栏 */
@@ -48681,7 +48712,7 @@ function saveAlbum(cid,lines,img,dest){
  var title=(myLast?myLast.tx:lines[lines.length-1].tx).slice(0,18);
  var it={date:date,na_time:time,type:'chat',na_cat:'聊天截图',title:title,
   fav:false,na_custom:'',src:img||'',pos:'50% 50%',by:'him',
-  na_lines:lines.map(function(l){return[l.who,l.tx]}),
+  na_lines:lines.map(function(l){return[l.who,l.tx,l.q||null]}) /*203 引用跟著截圖存*/,
   shotDest:dest,ts:Date.now()};
  var hid=hostId(cid);
  /* 独立键即时存,云端旧快照盖不掉(与相簿截图同一把钥匙) */
@@ -56667,6 +56698,6 @@ setInterval(function(){
 }catch(e){try{console.error('naFix198',e)}catch(_){}}})();
 </script>
 
-<!--SY_MAIN_END_20261226-202-->
+<!--SY_MAIN_END_20261226-203-->
 </body>
 </html>
