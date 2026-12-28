@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-206">
+<meta name="sy-version" content="20261226-207">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#2e2547">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -1441,7 +1441,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive206:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive207:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -5870,6 +5870,77 @@ setTimeout(function(){clearInterval(poll)},300000);
 document.addEventListener('visibilitychange',function(){
  if(document.hidden&&window.__na157flushSave)try{window.__na157flushSave()}catch(_){}});
 })();
+</script>
+
+<style id="syRescue207Css">
+#syOutside207{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:10px;z-index:2147483647;
+ padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.45);
+ background:rgba(46,37,71,.72);color:#fff;font-size:12px;line-height:1;
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);touch-action:manipulation;cursor:pointer}
+#syGate{z-index:2147483646!important;pointer-events:auto!important}
+#syGate input,#syGate button{pointer-events:auto!important;touch-action:manipulation!important}
+</style>
+<script id="syRescue207">
+/*207 入口救援(head第一幀):外面版本+更新不依賴尾部解析;開屏看門狗;
+  門 iOS touchstart 掃覆蓋層;同站連結永不白屏。資料/佈局不動。*/
+(function(){try{
+var VER207='20261226-207';
+function $(id){return document.getElementById(id)}
+function outside207(){
+ var sp=$('sySplash'),g=$('syGate'),l=$('lockScreen'),p=$('pinEntry');
+ function vis(e){return !!(e&&e.style.display!=='none'&&!e.classList.contains('hidden')&&!e.classList.contains('sy-gate-hide')&&!e.classList.contains('sy-fade'))}
+ return vis(sp)||vis(g)||vis(l)||vis(p)||!window.__appReady;
+}
+function ensureBtn207(){
+ if(!document.body)return;
+ var b=$('syOutside207');
+ if(!b){b=document.createElement('button');b.id='syOutside207';b.type='button';
+  b.textContent='版本 '+VER207+' · 检查更新';
+  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();apply207()},true);
+  document.body.appendChild(b);}
+ b.style.display=outside207()?'block':'none';
+}
+function apply207(){
+ try{if(window.__syApplyUpdate200){window.__syApplyUpdate200();return}}catch(e){}
+ try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
+  navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){})}catch(e){}
+ try{var u=new URL(location.href);u.searchParams.set('syfresh','207');location.replace(u.toString())}catch(e){location.reload()}
+}
+window.__syOutside207={ensure:ensureBtn207,apply:apply207,outside:outside207};
+/* 開屏看門狗:6秒還在就退開屏露門/鎖,不等尾部 */
+setTimeout(function(){try{
+ var sp=$('sySplash');
+ if(sp&&sp.style.display!=='none'&&!window.__appReady){
+  if(window.__syDismissSplash202)window.__syDismissSplash202();
+  sp.style.display='none';sp.style.pointerEvents='none';window.__xzSplashPending=false;
+  var g=$('syGate');if(g&&!window.__syGatePassed){g.classList.remove('sy-gate-hide');g.removeAttribute('inert')}
+  ensureBtn207();
+ }}catch(e){}},6000);
+/* 門 iOS:touchstart 先掃掉壓門的覆蓋層,輸入框可聚焦 */
+document.addEventListener('touchstart',function(e){try{
+ var g=$('syGate');if(!g||g.classList.contains('sy-gate-hide')||window.__syGatePassed)return;
+ var t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+ for(var n=0;n<8;n++){var el=document.elementFromPoint(t.clientX,t.clientY);
+  if(!el||el===document.body||el===document.documentElement)break;
+  if(el===g||g.contains(el)||el.id==='syOutside207')break;
+  var r=el.getBoundingClientRect();
+  if(!(r.width>innerWidth*.7&&r.height>innerHeight*.5)&&el.id!=='sySplash')break;
+  el.style.setProperty('pointer-events','none','important');
+  if(el.id==='sySplash')el.style.display='none';}
+ g.removeAttribute('inert');g.removeAttribute('aria-hidden');
+}catch(_){}},true);
+/* 同站連結:絕不開空白新頁,原地進站 */
+document.addEventListener('click',function(e){try{
+ var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
+ var u=new URL(a.href,location.href);
+ if(u.origin===location.origin&&(/\/siyu\/?$/.test(u.pathname)||/index\.html$/.test(u.pathname))){
+  e.preventDefault();location.href=u.pathname+'?syfresh=207';}
+}catch(_){}},true);
+var iv207=setInterval(ensureBtn207,300);
+setTimeout(function(){clearInterval(iv207);ensureBtn207()},120000);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensureBtn207);
+else ensureBtn207();
+}catch(e){}})();
 </script>
 </head>
 <body>
@@ -29000,7 +29071,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-206',SY_SW_VER=365;
+var SY_VERSION='20261226-207',SY_SW_VER=366;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -56937,7 +57008,7 @@ setInterval(function(){
 }catch(e){try{console.error('naFix198',e)}catch(_){}}})();
 </script>
 
-<!--SY_MAIN_END_20261226-206-->
+<!--SY_MAIN_END_20261226-207-->
 
 <script id="naFix205">
 /*205 切后台回来绝不重新加载:进站后自动更新只出药丸,手动点才套用。
