@@ -6,8 +6,8 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v380';
-const SHELL_VER='20261226-221';const SHELL_NUM=20261226221; /*188 markers aligned with index (were 185/182)*/ 
+const VERSION='v381';
+const SHELL_VER='20261226-222';const SHELL_NUM=20261226222; /*188 markers aligned with index (were 185/182)*/ 
 const RESCUE_MIN=20261226110; /* 救援至少要進已修遞迴的 -110，Pages 未同步到 -111 時不卡死等 */
 const BAD_SHELLS=[20261226108,20261226109];
 const STUCK_MAX=20261226206 /*218 凍結:只救<=206真卡住版,永不再bump,否則每版entered被navigate重載*/; /*188 known-stuck <=186 rescue-nav once, even auto-update off; 187+ not force-navigated*/ /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
@@ -33,7 +33,7 @@ async function actualShellVer(res){try{
 function verNum(v){const m=/^(\d{8})-(\d+)$/.exec(String(v||''));return m?parseInt(m[1],10)*1000+parseInt(m[2],10):0}
 function race(p,ms,fallback){return Promise.race([Promise.resolve(p).catch(()=>fallback),new Promise(r=>setTimeout(()=>r(fallback),ms))])}
 async function validShell(res){if(!res)return false;return race(res.clone().text().then(t=>shellComplete(t)),9000,false)}
-const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:34vh 24px 0;color:#fff;background:#2e2547"><div>正在载入私屿…<br><span style="font-size:13px;color:#8a81a3">资料都在，不要清除网站数据。</span><br><span id="syOffStage" style="font-size:12px;color:#8a81a3">版本 20261226-221 · 正在重新连接</span></div><br><button onclick="syOffGo()" style="font-size:15px;padding:10px 26px;border-radius:20px;border:0;background:#4a4066;color:#fff">重新载入</button><script>function syOffGo(){try{location.replace(location.pathname+"?syfresh="+Date.now())}catch(e){location.reload()}}/*219 離線頁自救:階段可見,cache-bust退避重試20次,不再3次就死*/(function(){var n=0;try{n=+(sessionStorage.getItem("sy219r")||0)}catch(e){}var el=document.getElementById("syOffStage");if(el)el.textContent="版本 20261226-221 · 第"+(n+1)+"次重新连接";if(n<20){try{sessionStorage.setItem("sy219r",n+1)}catch(e){}setTimeout(syOffGo,Math.min(6000,1500+n*500))}else if(el)el.textContent="版本 20261226-221 · 网络还没通，点重新载入再试"})()<\/script></body>';
+const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:34vh 24px 0;color:#fff;background:#2e2547"><div>正在载入私屿…<br><span style="font-size:13px;color:#8a81a3">资料都在，不要清除网站数据。</span><br><span id="syOffStage" style="font-size:12px;color:#8a81a3">版本 20261226-222 · 正在重新连接</span></div><br><button onclick="syOffGo()" style="font-size:15px;padding:10px 26px;border-radius:20px;border:0;background:#4a4066;color:#fff">重新载入</button><script>function syOffGo(){try{location.replace(location.pathname+"?syfresh="+Date.now())}catch(e){location.reload()}}/*219 離線頁自救:階段可見,cache-bust退避重試20次,不再3次就死*/(function(){var n=0;try{n=+(sessionStorage.getItem("sy219r")||0)}catch(e){}var el=document.getElementById("syOffStage");if(el)el.textContent="版本 20261226-222 · 第"+(n+1)+"次重新连接";if(n<20){try{sessionStorage.setItem("sy219r",n+1)}catch(e){}setTimeout(syOffGo,Math.min(6000,1500+n*500))}else if(el)el.textContent="版本 20261226-222 · 网络还没通，点重新载入再试"})()<\/script></body>';
 function offlineRes(){return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;charset=utf-8'}})}
 
 /* 一条线路拉外壳（20261225-33）：只走 jsDelivr，不再多线路竞速/换线路。
