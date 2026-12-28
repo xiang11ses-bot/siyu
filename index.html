@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-203">
+<meta name="sy-version" content="20261226-204">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#2e2547">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -545,7 +545,7 @@ function readHash187(cb){
 }
 function decide187(){
  if(deciding187||!lockUp187()||pinOpen187())return; /*192 門否決撤掉:點按在門上已在onTap過濾,門腳本沒跑完不許擋鎖屏*/
- deciding187=true;
+ deciding187=true;setTimeout(function(){deciding187=false},2500); /*204 判定卡住自動解鎖再點有效 */
  readHash187(function(h,len){deciding187=false;
   if(!lockUp187()||pinOpen187())return; /*190*/
   if(h)openPin187(h,len);else reveal187();
@@ -570,15 +570,17 @@ function onTap187(e){
    var n0=Date.now();if(n0-last187<700)return;last187=n0;
    dismissSplash192();return; /*192 開屏點哪都立刻進,不等進度/尾部腳本*/
   }
-  if(ourPin187)return; /*190 鎖屏還在就接手,不管主程式就緒與否*/
-  if(!lockUp187()||pinOpen187())return;
+  if(ourPin187&&pinOpen187())return; /*204 ourPin 殘留但盤沒開=狀態壞了,照常接手 */
+  if(ourPin187&&!pinOpen187())ourPin187=false;
+  if(!lockUp187())return;
+  if(pinOpen187())return;
   if(t&&t.closest&&t.closest('#syGate,#pinEntry,input,textarea,select'))return; /*192 只擋真點在門上的*/
   var now=Date.now();if(now-last187<700)return;last187=now;
   decide187(); /*192 立刻接手,不延後120ms等正常路徑*/
  }catch(_){}
 }
 window.__syDismissSplash192=dismissSplash192;
-['pointerdown','touchend','click'].forEach(function(ev){document.addEventListener(ev,onTap187,true)});
+['pointerdown','touchstart','touchend','click'].forEach(function(ev){document.addEventListener(ev,onTap187,true)}); /*204 Android WebView touchstart 也算点 */
 function onKey187(e){
  try{
   if(!ourPin187)return;
@@ -1439,7 +1441,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive203:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive204:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -28998,7 +29000,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-203',SY_SW_VER=362;
+var SY_VERSION='20261226-204',SY_SW_VER=363;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -40162,7 +40164,7 @@ function na_albThumbInner(it){
  return '<span class="alb-shotmini"><span class="hd"><i></i>'+na_albEsc(na_albCur().n)+'</span>'
   +it.na_lines.slice(0,2).map(function(l){
     return '<span class="alb-mini-bub'+(l[0]==='me'?' me':'')+'">'+na_albEsc(l[1])+'</span>'}).join('')
-  +'</span>'+(it.by==='him'?'<span class="tag him">他截的</span>'
+  +'</span>'+(it.by==='him'?'<span class="tag him">他截的'+(it.na_app_label?' · '+it.na_app_label:'')+'</span>'
     :'<span class="tag">聊天截图</span>');
 }
 function na_albUpdateCount(){
@@ -40460,9 +40462,9 @@ function na_renderAlbViewer(){
   stageInner='<div class="alb-vcard" id="albBig" '
    +'style="transform:translate('+na_albPan.x+'px,'+na_albPan.y+'px) scale('+na_albZoom+')">'
    +'<div class="hd">'+na_av(na_albCur().na_cls,na_albCur().n[0],34)
-   +'<div><b>'+na_albEsc(na_albCur().n)+'</b><span>聊天截图'+(it.by==='him'?' · 他截的':it.by==='me'?' · 我截的':'')+' · '+lb.main+' '+it.na_time+'</span></div></div>'
+   +'<div><b>'+na_albEsc(it.by==='him'&&window.__na204?__na204.remark():na_albCur().n)+'</b><span>聊天截图'+(it.na_app_label?' · '+it.na_app_label:'')+(it.by==='him'?' · 他截的':it.by==='me'?' · 我截的':'')+' · '+lb.main+' '+it.na_time+'</span></div></div>'
    +'<div class="msgs">'+it.na_lines.map(function(l){
-     var q203=(l[2]&&l[2].t)?'<div class="alb-quote203" style="font-size:11px;color:#7a7a7e;background:#e9e9eb;border-radius:999px;padding:3px 10px;margin-top:3px;max-width:100%;word-break:break-word">Reply @'+na_albEsc(l[2].w==='me'?'我':na_albCur().n)+': '+na_albEsc(l[2].t)+'</div>':'';
+     var q203=(l[2]&&l[2].t)?'<div class="alb-quote203" style="font-size:11px;color:#7a7a7e;background:#e9e9eb;border-radius:999px;padding:3px 10px;margin-top:3px;max-width:100%;word-break:break-word">Reply @'+na_albEsc(l[2].w==='me'?(window.__na204?__na204.remark():'我'):na_albCur().n)+': '+na_albEsc(l[2].t)+'</div>':'';
      return '<div class="b'+(l[0]==='me'?' me':'')+'">'+na_albEsc(l[1])+q203+'</div>'}).join('')
    +'</div></div>';
  }
@@ -46316,7 +46318,7 @@ function realLines114(){
    if(kind!=='t'&&kind!=='text'&&kind!=='')return;
    var tx=(x.t!=null?x.t:(x.text!=null?x.text:x.content));
    if(tx==null||!String(tx).trim())return;
-   var mine=(x.m===1||x.m===true||x.from==='me'||x.who==='me');
+   var mine=(x.m===1||x.m===true||x.me===1||x.me===true||x.from==='me'||x.who==='me');
    var q203=null;try{var qq=x.q||x.quote||x.reply;if(qq&&typeof qq==='object'&&(qq.t||qq.text))q203={w:qq.w==='me'?'me':'him',t:String(qq.t||qq.text)};else if(typeof qq==='string'&&qq)q203={w:'him',t:qq}}catch(e){}
    out.push({who:mine?'me':'him',tx:String(tx),ts:+x.ts||0,q:q203});
   });
@@ -46364,7 +46366,7 @@ function downloadCard114(it){
    g.fillStyle='#222';g.fillText(l[1].slice(0,22),x+24,y);
    if(l[2]&&l[2].t){g.fillStyle='#e9e9eb';g.beginPath();if(g.roundRect)g.roundRect(x,y+42,Math.min(520,60+g.measureText(l[2].t).width),40,999);else g.rect(x,y+42,300,40);g.fill();
     g.fillStyle='#7a7a7e';g.font='24px sans-serif';
-    g.fillText(('Reply @'+(l[2].w==='me'?'我':'他')+': '+l[2].t).slice(0,26),x+18,y+70);g.font='30px sans-serif';}
+    g.fillText(('Reply @'+(l[2].w==='me'?(window.__na204?__na204.remark():'我'):'他')+': '+l[2].t).slice(0,26),x+18,y+70);g.font='30px sans-serif';}
   });
   if(!cv.toBlob)return false;
   cv.toBlob(function(b){
@@ -46707,7 +46709,7 @@ function lines(){
    if(kind!=='t'&&kind!=='text')return;
    var tx=x.t!=null?x.t:(x.text!=null?x.text:x.content);
    if(tx==null||!String(tx).trim())return;
-   var mine=(x.m===1||x.m===true||x.from==='me'||x.who==='me');
+   var mine=(x.m===1||x.m===true||x.me===1||x.me===true||x.from==='me'||x.who==='me');
    var key=x.id?('id:'+x.id):(mine+'|'+tx+'|'+(x.ts||''));
    if(seen[key])return;seen[key]=1;
    var q203=null;try{var qq=x.q||x.quote||x.reply;if(qq&&typeof qq==='object'&&(qq.t||qq.text))q203={w:qq.w==='me'?'me':'him',t:String(qq.t||qq.text)};else if(typeof qq==='string'&&qq)q203={w:'him',t:qq}}catch(e){}
@@ -46750,7 +46752,7 @@ function download(it){
    g.fillStyle='#222';g.fillText(l[1].slice(0,22),x+24,y);
    if(l[2]&&l[2].t){g.fillStyle='#e9e9eb';g.beginPath();if(g.roundRect)g.roundRect(x,y+42,Math.min(520,60+g.measureText(l[2].t).width),40,999);else g.rect(x,y+42,300,40);g.fill();
     g.fillStyle='#7a7a7e';g.font='24px sans-serif';
-    g.fillText(('Reply @'+(l[2].w==='me'?'我':'他')+': '+l[2].t).slice(0,26),x+18,y+70);g.font='30px sans-serif';}
+    g.fillText(('Reply @'+(l[2].w==='me'?(window.__na204?__na204.remark():'我'):'他')+': '+l[2].t).slice(0,26),x+18,y+70);g.font='30px sans-serif';}
   });
   if(!cv.toBlob)return false;
   cv.toBlob(function(b){if(!b)return;var a=document.createElement('a');
@@ -48459,7 +48461,22 @@ function charName(cid){
  return '梦角'}
 function hostId(cid){return isSiyu()?cid:(hosts()[0]&&hosts()[0].id)||'load'}
 /* 只读这位梦角自己的真聊天记录,别的梦角的键一律不碰 */
-function realLines(cid){
+
+/*204 九个聊天软件各自截图:记录/触发/界面都按软件分开,不混不串*/
+var APPS204={
+ wx:{label:'微信',bg:'#ededed',head:'rgba(247,247,247,0.94)',ht:'#111',her:'#ffffff',his:'#95ec69',tx:'#111',txHis:'#111',av:'sq',ph:'',bar:'rgba(247,247,247,0.94)'},
+ im:{label:'iMessage',bg:'#ffffff',head:'rgba(247,247,247,0.94)',ht:'#111',her:'#e9e9eb',his:'#0b84ff',tx:'#111',txHis:'#ffffff',av:'none',ph:'iMessage',bar:'rgba(247,247,247,0.94)'},
+ moru:{label:'moru',bg:'#eef2f6',head:'rgba(255,255,255,0.85)',ht:'#223',her:'#ffffff',his:'#d7e6f7',tx:'#223',txHis:'#223',av:'round',ph:'发消息…',bar:'rgba(255,255,255,0.9)'},
+ cx:{label:'传讯',bg:'#f6f4ee',head:'rgba(255,255,255,0.92)',ht:'#333',her:'#ffffff',his:'#cfe8dd',tx:'#222',txHis:'#222',av:'round',ph:'发消息…',bar:'rgba(255,255,255,0.94)'},
+ ig:{label:'Instagram',bg:'#ffffff',head:'#ffffff',ht:'#111',her:'#efefef',his:'#7b3fe4',tx:'#111',txHis:'#ffffff',av:'round',ph:'发消息…',bar:'#ffffff'},
+ th:{label:'Threads',bg:'#ffffff',head:'#ffffff',ht:'#111',her:'#ffffff',his:'#ffffff',tx:'#111',txHis:'#111',av:'round',ph:'回复…',bar:'#ffffff',rows:1},
+ wb:{label:'微博',bg:'#f2f2f2',head:'#ffffff',ht:'#111',her:'#ffffff',his:'#fff1e0',tx:'#111',txHis:'#111',av:'round',ph:'发私信…',bar:'#ffffff',accent:'#ff8200'},
+ dy:{label:'抖音私信',bg:'#161823',head:'#161823',ht:'#ffffff',her:'#2f3040',his:'#2b5cff',tx:'#ffffff',txHis:'#ffffff',av:'round',ph:'发送消息…',bar:'#161823',dark:1},
+ xhs:{label:'小红书私信',bg:'#f7f7f7',head:'#ffffff',ht:'#111',her:'#ffffff',his:'#ffe9ec',tx:'#111',txHis:'#111',av:'round',ph:'发消息…',bar:'#ffffff',accent:'#ff2442'}
+};
+function appLabel204(a){return (APPS204[a]||APPS204.wx).label}
+
+function realLines(cid,app204){
  var out=[],seen={},seq=0;
  function addArr(arr){
   if(!Array.isArray(arr))return;
@@ -48469,7 +48486,7 @@ function realLines(cid){
    if(kind!=='t'&&kind!=='text')return;
    var tx=x.t!=null?x.t:(x.text!=null?x.text:x.content);
    if(tx==null||!String(tx).trim())return;
-   var mine=(x.m===1||x.m===true||x.from==='me'||x.who==='me');
+   var mine=(x.m===1||x.m===true||x.me===1||x.me===true||x.from==='me'||x.who==='me');
    var key=x.id?('id:'+x.id):(mine+'|'+tx+'|'+(x.ts||''));
    if(seen[key])return;seen[key]=1;
    var q203=null;try{var qq=x.q||x.quote||x.reply;if(qq&&typeof qq==='object'&&(qq.t||qq.text))q203={w:qq.w==='me'?'me':'him',t:String(qq.t||qq.text)};else if(typeof qq==='string'&&qq)q203={w:'him',t:qq}}catch(e){}
@@ -48478,19 +48495,39 @@ function realLines(cid){
  }
  function addKey(k){var raw=lsGet(k);if(!raw)return;
   try{addArr(JSON.parse(raw))}catch(e){}}
+ /*204 按软件取记录:app204 给了就只截那个软件;没给=全部(旧行为兼容) */
+ function want204(a){return !app204||app204===a}
+ function addDm204(kind){
+  try{var all=JSON.parse(lsGet('l_na_dm_v1')||'null');if(!all)return;
+   var cands=isSiyu()?[cid]:[cid,hostId(cid),'self','load','default'];
+   for(var i=0;i<cands.length;i++){var e=all[cands[i]];
+    if(e&&Array.isArray(e[kind])&&e[kind].length){addArr(e[kind]);return}}
+   if(!isSiyu()){var ks=Object.keys(all);
+    if(ks.length===1&&all[ks[0]])addArr(all[ks[0]][kind])}
+  }catch(e){}}
  if(isSiyu()){
-  ['l_chat_log_','l_imsg_log_','l_moru_','l_cx_'].forEach(function(p){addKey(p+cid)});
-  try{var ig=JSON.parse(lsGet('l_ig')||'null');
+  if(want204('wx'))addKey('l_chat_log_'+cid);
+  if(want204('im'))addKey('l_imsg_log_'+cid);
+  if(want204('moru'))addKey('l_moru_'+cid);
+  if(want204('cx'))addKey('l_cx_'+cid);
+  if(want204('th'))addKey('l_threads_posts_'+cid);
+  if(want204('ig'))try{var ig=JSON.parse(lsGet('l_ig')||'null');
    if(ig&&ig.chats&&ig.chats['c:'+cid])addArr(ig.chats['c:'+cid])}catch(e){}
-  try{var wb=JSON.parse(lsGet('l_wb_dms')||'null');
+  if(want204('wb'))try{var wb=JSON.parse(lsGet('l_wb_dms')||'null');
    if(wb&&wb['c:'+cid])addArr(wb['c:'+cid])}catch(e){}
  }else{
-  ['l_chat_log','l_imsg_log','l_moru_pet','l_cx_pet'].forEach(addKey);
-  try{var ig2=JSON.parse(lsGet('l_ig')||'null');
+  if(want204('wx'))addKey('l_chat_log');
+  if(want204('im'))addKey('l_imsg_log');
+  if(want204('moru'))addKey('l_moru_pet');
+  if(want204('cx'))addKey('l_cx_pet');
+  if(want204('th'))addKey('l_threads_posts');
+  if(want204('ig'))try{var ig2=JSON.parse(lsGet('l_ig')||'null');
    if(ig2&&ig2.chats&&ig2.chats.pet)addArr(ig2.chats.pet)}catch(e){}
-  try{var wb2=JSON.parse(lsGet('l_wb_dms')||'null');
+  if(want204('wb'))try{var wb2=JSON.parse(lsGet('l_wb_dms')||'null');
    if(wb2&&wb2.pet)addArr(wb2.pet)}catch(e){}
  }
+ if(want204('dy'))addDm204('dy');
+ if(want204('xhs'))addDm204('xhs');
  out.sort(function(a,b){return (a.ts-b.ts)||(a.seq-b.seq)});
  return out.slice(-40);
 }
@@ -48503,7 +48540,8 @@ function cardText(cid){
 /* 把真聊天画成他手机里的整页截图(他视角):
    顶栏是你的昵称;他的消息在右边绿气泡,你的消息在左边白气泡;
    带双方头像、时间分隔、底部输入栏,像他真的截了一张微信页面。 */
-function shotUserName(){return String(lsGet('l_name_user')||'我').trim()||'我'}
+function shotUserName(cid){try{if(window.__na204&&__na204.remark)return __na204.remark(cid)}catch(e){}
+ return String(lsGet('l_name_user')||'我').trim()||'我'}
 function shotUserAv(){return lsGet('l_chat_me')||lsGet('l_custom_avatar_you')||''}
 function shotHisAv(cid){
  try{
@@ -48534,13 +48572,14 @@ function shotBg(cid){/*174:跟随当前微信聊天壁纸。实际显示优先 l
  var keys=isSiyu()?['l_cbg_wx_'+cid,'l_chat_wall_'+cid,'l_cbg_wx','l_chat_wall']:['l_cbg_wx','l_chat_wall','l_cbg_wx_self','l_chat_wall_self'];
  for(var i=0;i<keys.length;i++){var v=lsGet(keys[i]);if(v)return v}
  return ''}
-function shotImage(cid,lines){
+function shotImage(cid,lines,app204){
  return Promise.all([shotLoadImg(shotUserAv()),shotLoadImg(shotHisAv(cid)),shotLoadImg(shotBg(cid))]).then(function(avs){
  try{
   var W=750,H=1624;
   var cv=document.createElement('canvas');cv.width=W;cv.height=H;
   var g=cv.getContext('2d');if(!g)return'';
-  var userName=shotUserName(),hisName=charName(cid);
+  var userName=shotUserName(cid),hisName=charName(cid);
+  var ST204=APPS204[app204]||APPS204.wx;
   function rr(x,y,w,h,r){
    g.beginPath();
    if(g.roundRect)g.roundRect(x,y,w,h,r);
@@ -48593,16 +48632,16 @@ function shotImage(cid,lines){
   if(blocks.length>1&&total138<avail)gap138=30+Math.min(140,Math.floor((avail-total138)/blocks.length));
   var fill138=44;blocks.forEach(function(b){fill138+=Math.max(84,b.h)+gap138});
   /* 聊天底 */
-  g.fillStyle='#ededed';g.fillRect(0,0,W,H);
+  g.fillStyle=ST204.bg;g.fillRect(0,0,W,H);
   /* na138 背景圖保留:聊天背景鋪滿全屏(cover) */
-  var bg138=avs[2];
+  var bg138=(app204==='wx'||!app204)?avs[2]:null;
   if(bg138&&bg138.naturalWidth){
    var bsc=Math.max(W/bg138.naturalWidth,H/bg138.naturalHeight);
    var bw=bg138.naturalWidth*bsc,bh=bg138.naturalHeight*bsc;
    g.drawImage(bg138,(W-bw)/2,(H-bh)/2,bw,bh);
   }
   /* 状态栏 */
-  g.fillStyle='rgba(247,247,247,0.94)';g.fillRect(0,0,W,184);
+  g.fillStyle=ST204.head;g.fillRect(0,0,W,184);
   var now=new Date(),pad=function(n){return String(n).padStart(2,'0')};
   g.fillStyle='#111';g.font='600 31px sans-serif';g.textAlign='left';
   g.fillText(now.getHours()+':'+pad(now.getMinutes()),54,58);
@@ -48624,8 +48663,9 @@ function shotImage(cid,lines){
   g.font='600 35px sans-serif';
   while(title.length>1&&g.measureText(title).width>430)title=title.slice(0,-1);
   if(title!==userName)title+='…';
-  g.fillStyle='#111';g.textAlign='center';
+  g.fillStyle=ST204.ht;g.textAlign='center';
   g.fillText(title,W/2,147);g.textAlign='left';
+  if(ST204.accent){g.fillStyle=ST204.accent;g.fillRect(0,180,W,4)}
   g.fillStyle='#111';
   [664,688,712].forEach(function(x){g.beginPath();g.arc(x,134,5,0,Math.PI*2);g.fill()});
   g.fillStyle='#e2e2e2';g.fillRect(0,183,W,1);
@@ -48647,7 +48687,7 @@ function shotImage(cid,lines){
   }
   function drawAv(img,name,x,yy){
    var s=84;
-   g.save();rr(x,yy,s,s,12);g.clip();
+   g.save();rr(x,yy,s,s,ST204.av==='round'?42:12);g.clip();
    if(img&&img.naturalWidth){
     var sc=Math.max(s/img.naturalWidth,s/img.naturalHeight);
     var dw=img.naturalWidth*sc,dh=img.naturalHeight*sc;
@@ -48660,17 +48700,31 @@ function shotImage(cid,lines){
    g.restore();
   }
   blocks.forEach(function(b){
-   var fromUser=b.who==='me'; /* 你发的:在他手机里在左边白气泡 */
+   var fromUser=b.who==='me'; /* 你发的:在他手机里在左边 */
+   if(ST204.rows){/*204 Threads 串文行:头像+名字+正文,无气泡 */
+    drawAv(fromUser?avs[0]:avs[1],fromUser?userName:hisName,36,y);
+    g.fillStyle=ST204.tx;g.font='600 28px sans-serif';
+    g.fillText(fromUser?userName:hisName,140,y+34);
+    g.font='30px sans-serif';
+    b.rows.forEach(function(r,i){g.fillText(r,140,y+78+i*42)});
+    if(b.qh){var qy2=y+78+b.rows.length*42+4;
+     g.fillStyle='#f0f0f0';rr(140,qy2,Math.min(520,b.qw+40),b.qh,16);g.fill();
+     g.fillStyle='#7a7a7e';g.font='24px sans-serif';
+     b.qrows.forEach(function(r,i){g.fillText(r,158,qy2+32+i*34)});}
+    y+=Math.max(96,b.rows.length*42+96+(b.qh?b.qh+10:0))+gap138;
+    return;
+   }
+   var noAv=ST204.av==='none';
    var avX=fromUser?24:W-24-84;
-   var x=fromUser?24+84+22:W-24-84-22-b.w;
-   drawAv(fromUser?avs[0]:avs[1],fromUser?userName:hisName,avX,y);
-   g.fillStyle=fromUser?'#ffffff':'#95ec69';
-   rr(x,y,b.w,b.h,14);g.fill();
-   g.beginPath();
+   var x=noAv?(fromUser?36:W-36-b.w):(fromUser?24+84+22:W-24-84-22-b.w);
+   if(!noAv)drawAv(fromUser?avs[0]:avs[1],fromUser?userName:hisName,avX,y);
+   g.fillStyle=fromUser?ST204.her:ST204.his;
+   rr(x,y,b.w,b.h,noAv?34:14);g.fill();
+   if(!noAv){g.beginPath();
    if(fromUser){g.moveTo(x,y+22);g.lineTo(x-13,y+32);g.lineTo(x,y+42)}
    else{g.moveTo(x+b.w,y+22);g.lineTo(x+b.w+13,y+32);g.lineTo(x+b.w,y+42)}
-   g.closePath();g.fill();
-   g.fillStyle='#111';g.font='30px sans-serif';
+   g.closePath();g.fill();}
+   g.fillStyle=fromUser?ST204.tx:(ST204.txHis||ST204.tx);g.font='30px sans-serif';
    b.rows.forEach(function(r,i){g.fillText(r,x+22,y+43+i*42)});
    if(b.qh){/*203 引用小膠囊在氣泡下方,跟隨自訂=實體底,保持透明=無底*/
     var qy=y+b.rows.length*42+28+8,qx=fromUser?x:x+b.w-b.qw;
@@ -48681,7 +48735,7 @@ function shotImage(cid,lines){
   });
   /* 底部输入栏 */
   var barY=H-150;
-  g.fillStyle='rgba(247,247,247,0.94)';g.fillRect(0,barY,W,150);
+  g.fillStyle=ST204.bar;g.fillRect(0,barY,W,150);
   g.fillStyle='#e2e2e2';g.fillRect(0,barY,W,1);
   g.strokeStyle='#222';g.lineWidth=4;
   g.beginPath();g.arc(58,barY+56,27,0,Math.PI*2);g.stroke();
@@ -48689,7 +48743,8 @@ function shotImage(cid,lines){
   g.beginPath();g.moveTo(48,barY+50);g.lineTo(48,barY+66);
   g.moveTo(68,barY+50);g.lineTo(68,barY+66);
   g.moveTo(48,barY+66);g.quadraticCurveTo(58,barY+76,68,barY+66);g.stroke();
-  g.fillStyle='#ffffff';rr(104,barY+22,438,68,12);g.fill();
+  g.fillStyle=ST204.dark?'#2f3040':'#ffffff';rr(104,barY+22,438,68,ST204.av==='none'||app204==='ig'||app204==='dy'||app204==='xhs'?34:12);g.fill();
+  if(ST204.ph){g.fillStyle=ST204.dark?'#8a8b99':'#999';g.font='27px sans-serif';g.fillText(ST204.ph,128,barY+65)}
   g.strokeStyle='#222';g.lineWidth=4;
   g.beginPath();g.arc(596,barY+56,27,0,Math.PI*2);g.stroke();
   g.fillStyle='#222';
@@ -48704,7 +48759,7 @@ function shotImage(cid,lines){
  }catch(e){return''}
  });
 }
-function saveAlbum(cid,lines,img,dest){
+function saveAlbum(cid,lines,img,dest,app204){
  var now=new Date(),pad=function(n){return String(n).padStart(2,'0')};
  var date=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
  var time=pad(now.getHours())+':'+pad(now.getMinutes());
@@ -48713,7 +48768,7 @@ function saveAlbum(cid,lines,img,dest){
  var it={date:date,na_time:time,type:'chat',na_cat:'聊天截图',title:title,
   fav:false,na_custom:'',src:img||'',pos:'50% 50%',by:'him',
   na_lines:lines.map(function(l){return[l.who,l.tx,l.q||null]}) /*203 引用跟著截圖存*/,
-  shotDest:dest,ts:Date.now()};
+  shotDest:dest,ts:Date.now(),na_app:app204||'wx',na_app_label:appLabel204(app204||'wx')};
  var hid=hostId(cid);
  /* 独立键即时存,云端旧快照盖不掉(与相簿截图同一把钥匙) */
  try{
@@ -48757,20 +48812,27 @@ function postChat(cid,img,caption){
   if(caption)setTimeout(function(){try{addMsg({m:0,t:caption},opts)}catch(e){}},900);
   return true;
  }catch(e){return false}}
-async function doShot(cid,force){
+async function doShot(cid,force,app204){
  try{
   if(isSiyu()&&!charById(cid))return null;
   var c=cfgOf(cid);
   if(!force&&!c.on)return null;
-  var lines=realLines(cid);
+  if(!app204){/*204 没指定就截最近有消息的那个软件 */
+   var best=null,bestTs=-1;
+   Object.keys(APPS204).forEach(function(a){
+    var ls=realLines(cid,a);if(!ls.length)return;
+    var t=ls[ls.length-1].ts||0;
+    if(t>=bestTs){bestTs=t;best=a}});
+   app204=best||'wx';}
+  var lines=realLines(cid,app204);
   if(!lines.length){
    if(force&&typeof toast==='function')toast('还没有真的聊天记录，他没什么可截的');
    return null;
   }
   var dest=c.dest;
   if(dest==='random')dest=Math.random()<0.5?'moments':'chat';
-  var img=await shotImage(cid,lines);
-  var it=saveAlbum(cid,lines,img,dest);
+  var img=await shotImage(cid,lines,app204);
+  var it=saveAlbum(cid,lines,img,dest,app204);
   var caption=cardText(cid);
   var sent=false;
   if(dest==='moments')sent=postMoments(cid,img,caption);
@@ -48784,30 +48846,57 @@ async function doShot(cid,force){
   }
   return{it:it,dest:dest,caption:caption,sent:sent};
  }catch(e){return null}}
-function maybeShot(cid){
+function maybeShot(cid,app204){
  try{
   var c=cfgOf(cid);
   if(!c.on||!(Math.random()*100<c.prob))return;
   if(Date.now()-(ST.last[cid]||0)<3*60000)return; /* 冷却,别连着截 */
-  setTimeout(function(){doShot(cid,false)},4000+Math.random()*9000);
+  setTimeout(function(){doShot(cid,false,app204)},4000+Math.random()*9000);
  }catch(e){}}
 var wrapped=false;
 function wrapSend(){
  try{
-  if(wrapped||typeof sendMessage!=='function')return;
-  var orig=sendMessage;
-  sendMessage=function(){
-   var cid=null,text='';
+  if(wrapped)return;
+  function cidOf(name){try{
+   if(!isSiyu())return 'self';
+   var v=eval(name);return v||null}catch(e){return null}}
+  var MAP204=[
+   ['sendMessage','wx','WX_CHAR'],['sendIm','im','IM_CHAR'],
+   ['sendMoru','moru','MORU_CHAR'],['sendCx','cx','CX_CHAR'],
+   ['igSend','ig','IG_CHAR'],['thSend','th','TH_CHAR']];
+  var any=false;
+  MAP204.forEach(function(m){
    try{
-    var inp=document.getElementById('messageInput');
-    text=inp?inp.value.trim():'';
-    cid=isSiyu()?((typeof WX_CHAR!=='undefined')?WX_CHAR:null):'self';
-   }catch(e){}
-   var r=orig.apply(this,arguments);
-   if(text&&cid)maybeShot(cid);
-   return r;
-  };
-  wrapped=true;
+    var orig=window[m[0]];
+    if(typeof orig!=='function'||orig.__na204)return;
+    window[m[0]]=function(){
+     var cid=cidOf(m[2]);
+     var r=orig.apply(this,arguments);
+     if(cid)maybeShot(cid,m[1]);
+     return r;};
+    window[m[0]].__na204=1;any=true;
+   }catch(e){}});
+  try{ /* 抖音/小红书私信 */
+   var od=window.na_sendDM;
+   if(typeof od==='function'&&!od.__na204){
+    window.na_sendDM=function(app){
+     var r=od.apply(this,arguments);
+     try{var cid=isSiyu()?String(na_char().id):'self';
+      maybeShot(cid,app==='xhs'?'xhs':'dy')}catch(e){}
+     return r;};
+    window.na_sendDM.__na204=1;any=true;}
+  }catch(e){}
+  try{ /* 微博私信 */
+   var wb0=window.__syWbSend;
+   if(typeof wb0==='function'&&!wb0.__na204){
+    window.__syWbSend=function(contactId,text,inp){
+     var r=wb0.apply(this,arguments);
+     try{var cid=isSiyu()?String(contactId).replace(/^c:/,''):'self';
+      if(!r)maybeShot(cid,'wb')}catch(e){}
+     return r;};
+    window.__syWbSend.__na204=1;any=true;}
+  }catch(e){}
+  if(any)wrapped=true;
  }catch(e){}}
 /* 相簿里「他截一张」走同一套:截真聊天存相簿,再按去向发出去 */
 function wrapAlbumBtn(){
@@ -48871,7 +48960,7 @@ function inject(){
   card.dataset.sig=sig;
   var keepSel=(sel&&sel.parentNode===card)?sel:null;
   card.innerHTML='<h3>梦角截图</h3>'
-   +'<p>你在微信发消息时，他会按概率把你们最近真的聊天截下来，存进站内相簿（标「他截的」），再发到朋友圈或发回聊天室给你看。配文只抽你自己的字卡，字卡库是空的就不配文；没有真的聊天记录就不截。灵感借鉴参考小红书「我要学英语」老师（4356852316）。</p>'
+   +'<p>你在任何聊天软件发消息时，他会按概率把那个软件里你们最近真的聊天截下来，存进站内相簿（标「他截的」），再发到朋友圈或发回聊天室给你看。配文只抽你自己的字卡，字卡库是空的就不配文；没有真的聊天记录就不截。灵感借鉴参考小红书「我要学英语」老师（4356852316）。</p>'
    +'<div class="na132-row"><span>开启梦角截图</span><label class="pin-sw"><input type="checkbox" id="na132On" '+(c.on?'checked':'')+'><i></i></label></div>'
    +'<div class="na132-row"><span>你每发一条消息，他截图的概率</span><input type="number" min="0" max="100" id="na132Prob" value="'+c.prob+'"><small>%</small></div>'
    +'<div class="na132-row"><span>截图发到哪里</span><select id="na132Dest">'
@@ -48891,9 +48980,159 @@ function inject(){
  }catch(e){}}
 setInterval(inject,3000) /*167 降頻防閃*/;inject();
 window.__na132={cfg:cfgOf,setCfg:setCfg,shot:doShot,maybe:maybeShot,image:shotImage,
- lines:realLines,state:function(){return ST}};
+ lines:realLines,apps:APPS204,state:function(){return ST}};
 }catch(e){}})();
 </script>
+<script id="naFix204">
+/*204 昵称库:你填,他挑一个当给你的备注,截图顶栏就是他挑的;空库用你的昵称。
+  外面更新:开屏/登录门/锁屏/PIN 顶角版本+检查更新,不进站不解锁也能更新。*/
+(function(){try{
+var KEY='l_nick_lib_v1';
+function lsGet(k){try{var v=(window.LSX&&LSX.getItem(k));if(v!=null)return v}catch(e){}try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{if(window.LSX)LSX.setItem(k,v)}catch(e){}try{localStorage.setItem(k,v)}catch(e){}}
+function isSiyu204(){try{return typeof loadCharacters==='function'&&typeof charById==='function'}catch(e){return false}}
+function store(){try{var o=JSON.parse(lsGet(KEY)||'null');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
+function saveStore(o){lsSet(KEY,JSON.stringify(o));
+ if(window.__syMarkDirty)try{__syMarkDirty()}catch(e){}}
+function clean204(arr){var out=[],seen={};
+ (arr||[]).forEach(function(x){var t=String(x==null?'':x).trim().slice(0,24);
+  if(t&&!seen[t]){seen[t]=1;out.push(t)}});
+ return out.slice(0,200)}
+function entry204(cid){var o=store(),e=o[cid]||{};
+ return{lib:clean204(e.lib),pick:String(e.pick||'')}}
+function setLib204(cid,arr){
+ var o=store(),e=entry204(cid);e.lib=clean204(arr);
+ if(e.lib.indexOf(e.pick)<0)
+  e.pick=e.lib.length?e.lib[Math.floor(Math.random()*e.lib.length)]:'';
+ o[cid]=e;saveStore(o);return e}
+function repick204(cid){
+ var o=store(),e=entry204(cid);if(!e.lib.length)return e;
+ var pool=e.lib.filter(function(x){return x!==e.pick});
+ if(pool.length)e.pick=pool[Math.floor(Math.random()*pool.length)];
+ o[cid]=e;saveStore(o);return e}
+function remark204(cid){
+ try{
+  if(!cid)cid=isSiyu204()?curCid204():'self';
+  var e=entry204(cid||'self');
+  if(e.lib.length){
+   if(e.lib.indexOf(e.pick)<0){e=setLib204(cid||'self',e.lib)}
+   if(e.pick)return e.pick;}
+ }catch(e){}
+ return String(lsGet('l_name_user')||'我').trim()||'我'}
+function curCid204(){
+ if(!isSiyu204())return 'self';
+ var sel=document.getElementById('nameCharSel');
+ if(sel&&sel.value)return sel.value;
+ try{var l=loadCharacters();return l.length?l[0].id:null}catch(e){return null}}
+window.__na204={lib:function(cid){return entry204(cid||curCid204()||'self')},
+ setLib:setLib204,repick:repick204,remark:remark204};
+/* ---- 设置→名字设置:昵称库 ---- */
+function esc204(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+ .replace(/"/g,'&quot;')}
+function inject204(){
+ try{
+  var sec=document.getElementById('sec-names');if(!sec)return;
+  var card=document.getElementById('na204Card');
+  if(!card){card=document.createElement('div');card.id='na204Card';
+   card.className='settings-card';sec.appendChild(card)}
+  if(card.contains(document.activeElement)&&
+     document.activeElement.tagName!=='BUTTON')return;
+  var cid=curCid204();if(!cid)return;
+  var e=entry204(cid);
+  var sig=cid+'|'+e.lib.join('')+'|'+e.pick;
+  if(card.dataset.sig===sig)return;
+  card.dataset.sig=sig;
+  var rows=e.lib.map(function(n,i){
+   return '<div class="row" style="margin-top:6px;gap:6px">'
+    +'<input data-nick="'+i+'" value="'+esc204(n)+'" style="flex:1">'
+    +(n===e.pick?'<span style="font-size:12px;align-self:center">他挑的</span>':'')
+    +'<button type="button" data-nickdel="'+i+'">删除</button></div>'}).join('');
+  card.innerHTML='<h3>昵称库</h3>'
+   +'<p class="subnote">你填他可以怎么叫你，他从里面挑一个当给你的备注。'
+   +'他截图时顶上显示的就是他挑的备注，不是你的用户名称。库是空的就用你的用户名称。</p>'
+   +'<div style="font-size:14px;margin:8px 0">他给你的备注：<b>'
+   +esc204(e.pick||'（还没挑，库里加了昵称他就会挑）')+'</b></div>'
+   +rows
+   +'<div class="row" style="margin-top:10px;gap:6px">'
+   +'<input id="na204Add" placeholder="加一个昵称" style="flex:1">'
+   +'<button type="button" id="na204AddBtn">添加</button></div>'
+   +'<div style="font-size:13px;margin-top:10px">批量导入（一行一个）</div>'
+   +'<textarea id="na204Import" rows="4" style="width:100%"></textarea>'
+   +'<div class="row" style="margin-top:8px;gap:6px">'
+   +'<button type="button" id="na204ImportBtn">导入到昵称库</button>'
+   +'<button type="button" id="na204Repick">让他重新挑一个</button></div>';
+  card.querySelectorAll('[data-nick]').forEach(function(inp){
+   inp.onchange=function(){
+    var lib=entry204(cid).lib.slice(),i=+inp.dataset.nick,old=lib[i];
+    lib[i]=inp.value;
+    var o=store(),en=entry204(cid);
+    if(en.pick===old)en.pick=String(inp.value).trim();
+    o[cid]=en;saveStore(o);
+    setLib204(cid,lib);card.dataset.sig='';inject204();};});
+  card.querySelectorAll('[data-nickdel]').forEach(function(b){
+   b.onclick=function(){
+    var lib=entry204(cid).lib.slice();lib.splice(+b.dataset.nickdel,1);
+    setLib204(cid,lib);card.dataset.sig='';inject204();};});
+  var add=card.querySelector('#na204Add');
+  card.querySelector('#na204AddBtn').onclick=function(){
+   if(!add.value.trim())return;
+   setLib204(cid,entry204(cid).lib.concat([add.value]));
+   card.dataset.sig='';inject204();};
+  card.querySelector('#na204ImportBtn').onclick=function(){
+   var tx=card.querySelector('#na204Import').value;
+   if(!tx.trim())return;
+   setLib204(cid,entry204(cid).lib.concat(tx.split(/\r?\n/)));
+   card.dataset.sig='';inject204();};
+  card.querySelector('#na204Repick').onclick=function(){
+   repick204(cid);card.dataset.sig='';inject204();};
+ }catch(e){}}
+/* ---- 外面更新按钮 ---- */
+function ver204(){
+ try{var m=document.querySelector('meta[name="l-version"],meta[name="sy-version"]');
+  if(m&&m.content)return m.content}catch(e){}
+ try{return window.SY_VERSION||window.L_VERSION||''}catch(e){return''}}
+function outside204(){
+ try{
+  var sp=document.getElementById('sySplash');
+  var gate=document.getElementById('syGate');
+  var lock=document.getElementById('lockScreen');
+  var pin=document.getElementById('pinEntry');
+  function vis(el){return !!(el&&!el.classList.contains('hidden')&&
+   el.style.display!=='none'&&!el.classList.contains('sy-gate-hide')&&
+   !el.classList.contains('sy-fade'))}
+  var on=vis(sp)||vis(gate)||vis(lock)||vis(pin);
+  var b=document.getElementById('syOutsideUpd204');
+  if(!on){if(b)b.style.display='none';return}
+  if(!b){
+   b=document.createElement('button');b.id='syOutsideUpd204';b.type='button';
+   b.style.cssText='position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;'
+    +'z-index:2147483000;background:rgba(30,25,50,.82);color:#fff;border:0;'
+    +'border-radius:999px;padding:8px 14px;font-size:13px;pointer-events:auto;'
+    +'touch-action:manipulation;box-shadow:0 2px 10px rgba(0,0,0,.25)';
+   b.onclick=function(ev){
+    ev.preventDefault();ev.stopPropagation();
+    b.textContent='正在更新…';
+    try{if(window.__syApplyUpdate200){__syApplyUpdate200();return}}catch(e){}
+    try{if(window.__syUpdate&&__syUpdate.force){__syUpdate.force();return}}catch(e){}
+    try{if(window.__lUpdate&&__lUpdate.check){__lUpdate.check(true);return}}catch(e){}
+    try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
+     navigator.serviceWorker.getRegistration().then(function(r){
+      if(r)r.update();setTimeout(function(){location.reload()},800)});
+     else location.reload()}catch(e){location.reload()}};
+   ['pointerdown','touchstart'].forEach(function(ev){
+    b.addEventListener(ev,function(e){e.stopPropagation()},{passive:true})});
+   document.body.appendChild(b);
+  }
+  b.style.display='block';
+  var label='版本 '+(ver204()||'')+' · 检查更新';
+  if(b.textContent!==label&&b.textContent!=='正在更新…')b.textContent=label;
+ }catch(e){}}
+setInterval(function(){inject204();outside204()},1200);
+inject204();outside204();
+window.__na204.outside=outside204;
+}catch(e){}})();
+</script>
+
 <!--NA132-END-->
 <!--NA133-START-->
 <style id="naFix133Css">
@@ -56698,6 +56937,6 @@ setInterval(function(){
 }catch(e){try{console.error('naFix198',e)}catch(_){}}})();
 </script>
 
-<!--SY_MAIN_END_20261226-203-->
+<!--SY_MAIN_END_20261226-204-->
 </body>
 </html>
