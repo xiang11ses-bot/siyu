@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-176">
+<meta name="sy-version" content="20261226-177">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -33,7 +33,7 @@ html.sy-ready body::before{display:none}
 <script id="na170Early">/*170 白屏保底早盤:主程式解析慢/封面已撤時,6秒後必露鎖屏,不白屏*/
 (function(){try{var t0=Date.now();var iv=setInterval(function(){try{
  if(window.__appReady){clearInterval(iv);document.documentElement.classList.remove('na129boot');return}
- if(Date.now()-t0<6000)return;
+ if(Date.now()-t0<1200)return; /*177*/
  var sp=document.getElementById('sySplash'),g=document.getElementById('syGate'),l=document.getElementById('lockScreen');
  var spOn=sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade');
  var gOn=g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none';
@@ -726,7 +726,7 @@ body:has(#syGate:not(.sy-gate-hide)) #syApkUpdateBar{display:none!important}
 (function(){try{
  var busySince=0;
  function $(id){return document.getElementById(id)}
- function gateOn(){var g=$('syGate');return !!(g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none')}
+ function gateOn(){var g=$('syGate');return !!(g&&!g.classList.contains('sy-gate-hide')&&vis(g))} /*177*/
  function tick(){try{
   if(gateOn()){
    /*173:封面由SYBOOT撤,登入門CSS已壓住封面*/
@@ -814,13 +814,13 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
  try{var _ru=+(localStorage.getItem('sy_entered_until176')||0);if(_ru>Date.now()){latched=1;window.__syEntered175=1;window.__xzSplashPending=false}}catch(e){} /*176 重載/重建後不回開屏*/
  try{window.addEventListener('error',function(e){if(!window.__appReady&&!err)err=String((e&&e.message)||'error').slice(0,80)},true)}catch(e){}
  function $(id){return document.getElementById(id)}
- function vis(el){try{return !!el&&el.style.display!=='none'&&!el.classList.contains('hidden')&&getComputedStyle(el).visibility!=='hidden'&&(el.offsetParent!==null||el.style.display==='flex')}catch(e){return false}}
+ function vis(el){try{if(!el||el.classList.contains('hidden'))return false;var c=getComputedStyle(el);if(c.display==='none'||c.visibility==='hidden'||+c.opacity===0)return false;var r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.right>0}catch(e){return false}} /*177 真可見:na129boot藏住的active桌面不算有界面*/
  function gateOn(){var g=$('syGate');return !!(g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none')}
  function anyVis(){
-  var sp=$('sySplash');if(sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade'))return true;
+  var sp=$('sySplash');if(sp&&!sp.classList.contains('sy-fade')&&vis(sp))return true;
   if(gateOn())return true;
   if(vis($('lockScreen')))return true;
-  if(document.querySelector('.screen.active'))return true;
+  if(vis(document.querySelector('.screen.active')))return true; /*177*/
   return false;
  }
  function dismiss(){
@@ -833,7 +833,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   try{document.documentElement.classList.remove('na129boot')}catch(e){}
   if(window.__appReady||window.__earlyUnlocked){
    var h=$('homeScreen');
-   if(h&&!document.querySelector('.screen.active')){h.classList.add('active');h.style.visibility='visible';if(getComputedStyle(h).display==='none')h.style.display='flex'}
+   var act=document.querySelector('.screen.active');if(!act&&h){h.classList.add('active');act=h}if(act){act.style.visibility='visible';act.style.opacity='1';if(getComputedStyle(act).display==='none')act.style.display='flex'} /*177*/
    var l=$('lockScreen');if(l&&window.__earlyUnlocked){l.classList.add('hidden');l.classList.remove('booting')}
   }else{
    var l2=$('lockScreen');
@@ -857,15 +857,15 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive176:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive177:1')}catch(e){}
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
   if(latched){if(sp&&sp.style.display!=='none'){sp.style.display='none';sp.style.pointerEvents='none'}}
   else if(window.__appReady||gateOn()||Date.now()-t0>6000)dismiss();
   if(window.__appReady)document.documentElement.classList.remove('na129boot');
-  if(!anyVis())showSurface();
-  else if(Date.now()-t0>8000&&!window.__appReady&&!vis($('lockScreen'))&&!document.querySelector('.screen.active')&&!gateOn())showSurface();
-  if(window.__appReady||gateOn()||vis($('lockScreen'))||document.querySelector('.screen.active'))rmBar();
+  if(!anyVis())showSurface(); /*177 白屏當場露鎖屏/桌面,不等6-15秒*/
+  else if(Date.now()-t0>3000&&!window.__appReady&&!vis($('lockScreen'))&&!vis(document.querySelector('.screen.active'))&&!gateOn())showSurface();
+  if(gateOn()||vis($('lockScreen'))||vis(document.querySelector('.screen.active')))rmBar();
   else if(Date.now()-t0>25000)mkBar();
   cleanRescue();
  }catch(e){}}
@@ -28216,7 +28216,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-176',SY_SW_VER=335;
+var SY_VERSION='20261226-177',SY_SW_VER=336;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -54785,10 +54785,13 @@ function measure(){
  /* 鍵盤疑似開著時不學矮值:有聚焦且 vv 明顯比候選全高矮 */
  var kbGuess=!!(ed&&vv&&cand&&(cand-vv.height)>80);
  if(!kbGuess){
-  cand=Math.max(cand,probeH());
+  var pr=probeH();
+  /*177 100dvh探針/記憶全高不得超過真可視底邊,否則.phone比螢幕高,輸入欄被切*/
+  if(pr&&pr<=cand+8)cand=Math.max(cand,pr);
   if(cand>maxFull)maxFull=cand;
+  if(maxFull>cand+8)maxFull=cand;
  }
- var full=Math.max(cand,maxFull);
+ var full=kbGuess?Math.max(cand,maxFull):cand;
  var kbTop156=0;try{if(ed&&window.__na156)kbTop156=window.__na156.kbTop(ed,full,vv)||0}catch(e){}
  var kb=!!(ed&&full&&((vv&&((full-vv.height)>80||(vv.offsetTop||0)>40))||kbTop156));
  var target;
@@ -54813,7 +54816,8 @@ function enforce(){
  var phone=document.querySelector('.phone');if(!phone)return 0;
  var m=measure();if(!m.target)return 0;
  lastH=m.target;lastKb=m.kb;
- var want=Math.round(m.target/zoomOf(phone))+'px';
+ var topOff=0;try{topOff=Math.max(0,Math.round(phone.getBoundingClientRect().top))}catch(e){}
+ var want=Math.max(200,Math.round((m.target-topOff)/zoomOf(phone)))+'px'; /*177 扣頂邊偏移,底邊貼齊可視底*/
  applying=true;
  try{
   if(phone.style.getPropertyValue('height')!==want||
@@ -55475,6 +55479,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-176-->
+<!--SY_MAIN_END_20261226-177-->
 </body>
 </html>
