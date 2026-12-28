@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-234">
+<meta name="sy-version" content="20261226-235">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -715,7 +715,7 @@ button{cursor:pointer}
 .lock-status .ls-right{display:flex;align-items:center;gap:5px}
 .lock-status svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.65))}
 .lock-date{font-size:19px;font-weight:600;color:#fff;margin-top:30px;text-shadow:0 1px 3px rgba(0,0,0,.7),0 2px 10px rgba(0,0,0,.45)}
-.lock-time{font-size:92px;font-weight:800;letter-spacing:-2px;line-height:1.08;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65),0 3px 12px rgba(0,0,0,.5),0 0 28px rgba(0,0,0,.35)}
+.lock-time{font-size:clamp(64px,23vw,96px);white-space:nowrap; /*235 鎖屏恢復大時鐘*/font-weight:800;letter-spacing:-2px;line-height:1.08;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65),0 3px 12px rgba(0,0,0,.5),0 0 28px rgba(0,0,0,.35)}
 .lock-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:0 16px}
 .lock-round{pointer-events:auto;width:52px;height:52px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(40,40,50,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .lock-round:active{background:rgba(255,255,255,.45)}
@@ -4947,7 +4947,12 @@ var gate=document.getElementById('syGate');
 var body=document.getElementById('syGateBody');
 if(!gate||!body)return;
 function lsGet(){try{var s=window.localStorage.getItem(LS_KEY);return s?JSON.parse(s):null}catch(e){return null}}
-function lsSet(v){try{if(v)window.localStorage.setItem(LS_KEY,JSON.stringify(v));else window.localStorage.removeItem(LS_KEY)}catch(e){}}
+var __idb235=null;
+function idb235(){return new Promise(function(res){try{if(__idb235)return res(__idb235);var r=indexedDB.open('siyu-durable-v1',1);r.onupgradeneeded=function(){try{r.result.createObjectStore('kv')}catch(e){}};r.onsuccess=function(){__idb235=r.result;res(__idb235)};r.onerror=function(){res(null)};setTimeout(function(){res(__idb235)},1500)}catch(e){res(null)}})}
+function idbSet235(k,v){idb235().then(function(db){if(!db)return;try{var tx=db.transaction('kv','readwrite');if(v==null)tx.objectStore('kv').delete(k);else tx.objectStore('kv').put(v,k)}catch(e){}})}
+function idbGet235(k){return idb235().then(function(db){return new Promise(function(res){if(!db)return res(null);try{var rq=db.transaction('kv').objectStore('kv').get(k);rq.onsuccess=function(){res(rq.result||null)};rq.onerror=function(){res(null)};setTimeout(function(){res(null)},1500)}catch(e){res(null)}})})}
+window.__syIdb235={get:idbGet235,set:idbSet235};/*235 iOS網頁重登:登入鏡像IndexedDB*/
+function lsSet(v){try{if(v)window.localStorage.setItem(LS_KEY,JSON.stringify(v));else window.localStorage.removeItem(LS_KEY)}catch(e){}idbSet235(LS_KEY,v||null);if(v&&navigator.storage&&navigator.storage.persist)try{navigator.storage.persist()}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var __entered=false;function enter(){if(__entered)return;__entered=true;gate.classList.add('sy-gate-hide');window.__syGatePassed=true;if(!window.__appReady&&window.__syShowCover)window.__syShowCover();mountAccountRow()}
 function mountAccountRow(){
@@ -5159,7 +5164,10 @@ function showPending(s,msg){
 }
 function boot(){
   var s=lsGet();
-  if(!s||!s.access_token){showForm('login');return}
+  if(!s||!s.access_token){idbGet235(LS_KEY).then(function(v){if(v&&v.access_token){try{window.localStorage.setItem(LS_KEY,JSON.stringify(v))}catch(e){}bootWith(v)}else showForm('login')});return}
+  bootWith(s);
+}
+function bootWith(s){
   var now=Math.floor(Date.now()/1000);
   var start=function(sess){
     if(sess.approved_cached)enter(); /* 已批准过先进入，复核在后台跑，不卡在开屏/黑屏等网络 */
@@ -5256,8 +5264,13 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
   var NB_KEY = 'announcement_read_version';
   var NB_WAIT = 5; /* 滑到底部后需等待的秒数 */
 
-  function getStored() { try { return window.localStorage.getItem(NB_KEY); } catch (e) { return null; } }
-  function setStored(v) { try { window.localStorage.setItem(NB_KEY, v); } catch (e) {} }
+  function getStored() { try { var v=window.localStorage.getItem(NB_KEY); if(v)return v; } catch (e) {}
+    try { var m=document.cookie.match(/(?:^|; )sy_nb_read=([^;]*)/); if(m)return decodeURIComponent(m[1]); } catch (e) {}
+    return null; }
+  function setStored(v) { try { window.localStorage.setItem(NB_KEY, v); } catch (e) {}
+    try { document.cookie='sy_nb_read='+encodeURIComponent(v)+'; max-age=31536000; path='+(location.pathname.indexOf('/siyu')===0?'/siyu/':'/')+'; SameSite=Lax'; } catch (e) {}
+    try { if(window.__syIdb235)window.__syIdb235.set(NB_KEY,v); } catch (e) {} } /*235 公告已讀鏡像,每次進站不再跳*/
+  window.__syNb235={get:getStored,set:setStored};
 
   var IC_DOUYIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.3 2.3 1.7 3.9 4 4.1v3.1c-1.5 0-2.9-.4-4-1.1v6.2A5.9 5.9 0 1 1 10.6 9.4v3.2a2.8 2.8 0 1 0 2.4 2.8V3h3.5z"/></svg>';
   var IC_XHS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.2-9A5.2 5.2 0 0 1 12 6.3 5.2 5.2 0 0 1 21.2 12C19 16.600 12 21 12 21z"/></svg>';
@@ -5490,6 +5503,10 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
   }
 
   function init() { if (getStored() === NB_VERSION) return;
+    if (window.__syIdb235) { window.__syIdb235.get(NB_KEY).then(function(v){ if(v===NB_VERSION){setStored(v);return;} initWait(); }); return; }
+    initWait();
+  }
+  function initWait() { if (getStored() === NB_VERSION) return;
     /* 浮层顺序：开屏→登录/锁屏先出来，进站解锁后公告才出，不与登录页/载入卡叠 */
     var t = setInterval(function () {
       var gate=document.getElementById('syGate');
@@ -10392,7 +10409,6 @@ window.__s=1489;const hasPin=()=>!!ls('l_lock_pin_hash');
 function unlock(){$('lockScreen').classList.add('hidden');try{sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}}
 /* ---- iOS 风格锁屏（v9，只改锁屏） ---- */
 function attemptUnlock(){
-try{var __ua3=Number(sessionStorage.getItem('sy_unlocked_at')||0);if(__ua3&&Date.now()-__ua3<30*60*1000){$('pinEntry').classList.add('hidden');unlock();return}}catch(e){}
 if(!$('pinEntry').classList.contains('hidden'))return;
 if(hasPin()){pinBuf='';renderDots2();$('pinEntry').classList.remove('hidden')}
 else unlock();
@@ -10536,7 +10552,7 @@ const full=d.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'lon
 var _ck=$('clock');if(_ck)_ck.textContent=t;
 $('lockTime').textContent=t;
 $('lockDate').textContent=full+' · '+lunarText(d);
-try{const _pn=$('lockPetName');if(_pn)_pn.textContent='♥ 私屿 ♥'}catch(_){}
+try{const _pn=$('lockPetName');if(_pn){var _lc=(typeof firstChar==='function'&&firstChar())||null;_pn.textContent='♥ '+((_lc&&_lc.name)||'私屿')+' ♥'}}catch(_){} /*235 鎖屏名字用夢角名*/
 $('homeDate').textContent=full;
 $('chatDate').textContent=d.toLocaleDateString('zh-CN',{month:'long',day:'numeric'});
 }
@@ -29577,7 +29593,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-234*/
+/*SY_MAIN_END_20261226-235*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29653,7 +29669,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-234',SY_SW_VER=393;
+var SY_VERSION='20261226-235',SY_SW_VER=394;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -34145,7 +34161,7 @@ async function replaceDB(spec,data){
   await new Promise(function(res,rej){
    var names=spec.stores.map(function(s){return s.n});
    var t=db.transaction(names,'readwrite');
-   names.forEach(function(sn){var st=t.objectStore(sn);st.clear();
+   names.forEach(function(sn){var st=t.objectStore(sn);/*235 媒體並集:不清本機,空雲端不覆寫*/
     ((data&&data[sn])||[]).forEach(function(r){var v=unpackVal(r.v);
      if(spec.stores.filter(function(s){return s.n===sn})[0].o)st.put(v);else st.put(v,r.k);});});
    t.oncomplete=res;t.onerror=function(){};t.onabort=function(){rej(t.error||new Error('写入失败（可能存储空间不足）'))};
@@ -34176,6 +34192,8 @@ function syMergeChatStorage(oldSt,newSt){
  Object.keys(oldSt).forEach(function(k){
   if(syEmptyVal(out[k])&&!syEmptyVal(oldSt[k]))out[k]=oldSt[k];
   else if(!(k in out))out[k]=oldSt[k];
+  else if(/layout|wall|dock|widget|standee|avatar|bubble|theme|font/i.test(k)
+    &&String(oldSt[k]).length>Math.max(200,String(out[k]).length*2))out[k]=oldSt[k]; /*235 佈局美化取較完整一份*/
  });
  /* 字卡库并集：两边都有就合并去重，不互相覆盖 */
  ['l_reply_cards','l_cardlib'].forEach(function(k){
@@ -34212,6 +34230,7 @@ function syMergeChatStorage(oldSt,newSt){
    }else if(k==='l_spark_v1'){
     var spOld=JSON.parse(oldSt[k]||'null'),spNew=JSON.parse(out[k]||'null');
     if(spOld&&spOld.reset20261224&&!(spNew&&spNew.reset20261224))out[k]=oldSt[k];
+    else if(spOld&&String(oldSt[k]).length>String(out[k]||'').length)out[k]=oldSt[k];
    }else if(k==='l_groups_v1'){
     var ga=JSON.parse(oldSt[k]||'[]'),gb=JSON.parse(out[k]||'[]');
     if(Array.isArray(ga)&&Array.isArray(gb)){
@@ -34245,6 +34264,9 @@ async function savePreBackup(){
  try{
   var payload=await collectAll();
   var db=await openDB('sy_sync_backup',[{n:'snap'}]);
+  var oldRec=await new Promise(function(res){var q=db.transaction('snap').objectStore('snap').get('pre');
+   q.onsuccess=function(){res(q.result)};q.onerror=function(){res(null)}});
+  if(oldRec&&oldRec.payload&&syRich235(oldRec.payload.storage).score>syRich235(payload.storage).score){db.close();return} /*235 空快照不蓋好備份*/
   await new Promise(function(res,rej){var t=db.transaction('snap','readwrite');
    t.objectStore('snap').put({at:Date.now(),payload:payload},'pre');
    t.oncomplete=res;t.onabort=function(){rej(t.error)}});
@@ -34317,12 +34339,12 @@ async function fetchRemoteMeta(uid){
  if(r.status!==200)throw new Error('读取云端失败（HTTP '+r.status+'）');
  return Array.isArray(r.json)&&r.json.length?r.json[0]:null;
 }
-async function download(uid,remote){
+async function download(uid,remote,force){
  /* 20261226-53 刷新循环根治：同一份云端数据下载过就不再重复下载+重载。
     旧版梦角名单为空时 upload 转 download、download 后重载、名单还是空、
     又 upload 转 download……页面就 splash→桌面→splash 无限循环。 */
  try{var _dk='sy_dl_'+(remote.hash||remote.updated_at||'');
-  if(sessionStorage.getItem(_dk)&&localHasData()){var _m=meta();_m.user_id=uid;_m.lastSyncedAt=Date.parse(remote.updated_at)||Date.now();_m.lastHash=remote.hash;_m.dirtyAt=0;setMeta(_m);
+  if(!force&&sessionStorage.getItem(_dk)&&localHasData()){var _m=meta();_m.user_id=uid;_m.lastSyncedAt=Date.parse(remote.updated_at)||Date.now();_m.lastHash=remote.hash;_m.dirtyAt=0;setMeta(_m);
    say('云端数据已同步过，不再重复载入；梦角没恢复的话先别清除数据，到设置点「恢复覆盖前备份」');return}
   sessionStorage.setItem(_dk,'1')}catch(e){}
  var parts=[];
@@ -34337,7 +34359,7 @@ async function download(uid,remote){
  await savePreBackup();
  await applyAll(payload);
  var m=meta();m.user_id=uid;m.lastSyncedAt=Date.parse(remote.updated_at)||Date.now();
- m.lastHash=remote.hash;m.dirtyAt=0;try{m.lastSig=await signature()}catch(e){}setMeta(m);
+ m.lastHash=remote.hash;m.dirtyAt=0;m.lastRich=syRich235().score;try{m.lastSig=await signature()}catch(e){}setMeta(m);
  say('已同步云端数据，页面即将重新载入…');
  try{sessionStorage.setItem('sy_resume_until',String(Date.now()+5*60*1000));sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}
  setTimeout(function(){location.reload()},800);
@@ -34346,11 +34368,10 @@ async function upload(uid,manual){
  try{var _st=collectStorage();var _chars=[];try{_chars=JSON.parse(_st['pc_characters_v1']||'[]')}catch(e){}
   var _m=meta();
   /* 本机只剩空壳（无布局/壁纸/字卡/聊天）时不上传覆盖云端，先下载恢复 */
-  var _rich=['l_free_layout_v1','l_home_wall','l_lock_wall','l_reply_cards','l_cardlib'].some(function(k){return _st[k]&&String(_st[k]).length>20})||Object.keys(_st).some(function(k){return /_log_|l_cx_|l_moru_/.test(k)&&String(_st[k]).length>20});
-  if(_m.lastHash&&!_rich){say('本机数据不完整，已暂停上传避免覆盖云端；正在从云端恢复…');var _r2=await fetchRemoteMeta(uid);if(_r2){await download(uid,_r2);return}say('本机数据不完整，云端也没有数据，已暂停上传');return}
+  if(syPoor235(_st)){say('本机数据不完整，已暂停上传避免覆盖云端；正在从云端恢复…');var _r2=await fetchRemoteMeta(uid);if(_r2){await download(uid,_r2,true);return}say('本机数据不完整，云端也没有数据，已暂停上传');return} /*235 空本機永不上傳*/
   if(!Array.isArray(_chars)||!_chars.length){ /* 空名单永不上传覆盖云端（清过数据/新装先从云端恢复） */
    say('本机梦角名单是空的，已暂停上传避免覆盖云端；正在从云端恢复…');
-   var _remote=await fetchRemoteMeta(uid);if(_remote){await download(uid,_remote);return}
+   var _remote=await fetchRemoteMeta(uid);if(_remote){await download(uid,_remote,true);return}
    say('本机梦角名单是空的，云端也没有数据，已暂停上传');return}}catch(e){if(e&&/云端/.test(e.message||''))throw e}
  if(!manual&&Date.now()-lastUploadAt<MIN_UPLOAD_GAP){dirty=true;say('已同步 · 稍后自动上传');return}
  lastUploadAt=Date.now();
@@ -34374,7 +34395,7 @@ async function upload(uid,manual){
  var r2=await req('/rest/v1/sy_sync',{method:'POST',prefer:'resolution=merge-duplicates',
   body:{user_id:uid,payload:null,updated_at:now,version:1,hash:hash,enc:packed.enc,chunks:chunks.length,size:packed.data.length}});
  if(r2.status>=300)throw new Error('上传失败（HTTP '+r2.status+'），本地数据不受影响');
- var m=meta();m.user_id=uid;m.lastSyncedAt=Date.parse(now);m.lastHash=hash;m.dirtyAt=0;setMeta(m);
+ var m=meta();m.user_id=uid;m.lastSyncedAt=Date.parse(now);m.lastHash=hash;m.dirtyAt=0;m.lastRich=syRich235().score;setMeta(m);
  dirty=false;lastSig=await signature();try{var _m=meta();_m.lastSig=lastSig;setMeta(_m)}catch(e){}
  say('已同步 · '+fmtTime(m.lastSyncedAt)+'（约 '+Math.max(1,Math.round(packed.data.length/1024))+'KB）');
 }
@@ -34394,12 +34415,18 @@ async function signature(){
  }
  return fnv(acc);
 }
-function localHasData(){
- var st=collectStorage();
- try{var chars=JSON.parse(st['pc_characters_v1']||st['l_characters_v1']||st['characters_v1']||'[]');
-  if(Array.isArray(chars)&&chars.length)return true}catch(e){}
- return Object.keys(st).length>8;
-}
+function syRich235(st){st=st||collectStorage();var bytes=0,chars=0,cards=0,chats=0;
+ Object.keys(st).forEach(function(k){var v=String(st[k]==null?'':st[k]);bytes+=v.length;
+  if(k==='pc_characters_v1'||k==='l_characters_v1'){try{var a=JSON.parse(v);if(Array.isArray(a))chars=Math.max(chars,a.length)}catch(e){}}
+  if(k==='l_reply_cards'||k==='l_cardlib')cards+=v.length;
+  if(/_log_|l_cx_|l_moru_|l_groups_v1/.test(k)||k==='l_ig'||k==='l_wb_dms')chats+=v.length;});
+ return{bytes:bytes,chars:chars,cards:cards,chats:chats,keys:Object.keys(st).length,
+  score:bytes+chars*5000+Math.min(cards,200000)+Math.min(chats,200000)}}
+function syPoor235(st){var r=syRich235(st),m=meta();
+ if(!r.chars)return true;
+ if(m.lastRich&&m.lastRich>20000&&r.score<m.lastRich*0.35)return true; /*235 數據只剩火花:本機遠貧於上次同步*/
+ return r.cards<50&&r.chats<200&&r.bytes<30000}
+function localHasData(){return !syPoor235()}
 async function syncNow(manual){
  if(busy)return;var s=sess();
  if(!s||!s.user_id){say('登录后自动同步');return}
@@ -34414,8 +34441,8 @@ async function syncNow(manual){
   var remoteAt=Date.parse(remote.updated_at)||0;
   var sig=await signature();
   var localChanged=dirty||(m.lastHash&&sig!==lastSig&&lastSig!=='')||(m.lastSig&&sig!==m.lastSig)||!!m.dirtyAt;
+  if(!localHasData()){await download(s.user_id,remote,true);return} /*235 本機空了先恢復,不看哈希*/
   if(m.lastHash&&remote.hash===m.lastHash&&remoteAt<=(m.lastSyncedAt||0)+1000){say('已同步 · '+fmtTime(m.lastSyncedAt||remoteAt));return}
-  if(!localHasData()){await download(s.user_id,remote);return}
   if(remoteAt>(m.lastSyncedAt||0)+1000){
    var localAt=m.dirtyAt||0;
    if(localChanged&&localAt>remoteAt){await upload(s.user_id,manual);return}
@@ -34466,7 +34493,7 @@ async function start(){
   var m=meta();if(m.dirtyAt)dirty=true;
   if(m.lastSig&&lastSig&&m.lastSig!==lastSig){dirty=true;if(!m.dirtyAt){m.dirtyAt=Date.now();setMeta(m)}}
   else if(!m.lastSig&&lastSig){m.lastSig=lastSig;setMeta(m)}
-  if(window.__syGatePassed)setTimeout(function(){syncNow(false)},8000);
+  if(window.__syGatePassed)setTimeout(function(){syncNow(false)},syPoor235()?1500:8000);
   /* 变化侦测：签名变了就防抖上传 */
   setInterval(async function(){
    if(busy||document.hidden||!window.__syGatePassed)return;
@@ -34481,7 +34508,7 @@ async function start(){
  },500);
 }
 window.__syMarkDirty=markDirty;
-window.__sySync={syncNow:syncNow,collectAll:collectAll,applyAll:applyAll,signature:signature,
+window.__sySync={syncNow:syncNow,collectAll:collectAll,applyAll:applyAll,signature:signature,_rich:syRich235,_poor:syPoor235,_merge:syMergeChatStorage,
  _setDirty:function(v){dirty=!!v},_status:function(){return statusTxt}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
@@ -34856,11 +34883,11 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 </style>
 <script id="sy-session-restore">
 (function(){
- function tryRestore(){
+ function tryRestore(fromVis){
   try{
    var at=Number(sessionStorage.getItem('sy_unlocked_at')||0);
    var resume=Number(sessionStorage.getItem('sy_resume_until')||0);
-   if(!(resume>Date.now()||(at&&Date.now()-at<30*60*1000)))return;
+   if(!(resume>Date.now()||(fromVis&&at&&Date.now()-at<30*60*1000)))return; /*235 鎖屏恢復:冷啟顯示鎖屏*/
    var l=document.getElementById('lockScreen');if(l)l.classList.add('hidden');var _pe=document.getElementById('pinEntry');if(_pe)_pe.classList.add('hidden');try{sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}
    if(!window.__appReady){setTimeout(tryRestore,400);return}
    var scr=sessionStorage.getItem('sy_screen')||'homeScreen';
@@ -34879,7 +34906,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
  document.addEventListener('visibilitychange',function(){
   try{
    if(document.hidden){var l=document.getElementById('lockScreen');if(l&&l.classList.contains('hidden'))sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}
-   else tryRestore();
+   else tryRestore(true);
   }catch(e){}
  });
  tryRestore();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){tryRestore()});
@@ -35114,9 +35141,14 @@ if(isXmasDay()){
 .sy-cbtn{flex:none!important;width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%!important;border:1.6px solid #222!important;background:transparent!important;color:#222!important;display:grid!important;place-items:center!important;padding:0!important;font-size:18px!important;line-height:1!important}
 .sy-cbtn svg{width:21px!important;height:21px!important;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sy-cbtn svg .f{fill:currentColor;stroke:none}
-#chatScreen.wx-dark .chat-compose,#groupChatScreen.wx-dark .chat-compose{background:#1a1a1a!important}
+#chatScreen.wx-dark .chat-compose,#groupChatScreen.wx-dark .chat-compose{background:#1a1a1a!important;border-top-color:#262626!important}/*235 微信深色輸入欄上方白線*/
 #chatScreen.wx-dark .chat-compose textarea,#groupChatScreen.wx-dark .chat-compose textarea{background:#2a2a2a!important;color:#eee!important}
 #chatScreen.wx-dark .sy-cbtn,#groupChatScreen.wx-dark .sy-cbtn{border-color:#ddd!important;color:#ddd!important}
+.cx-inputbar.cx-input-dark{background:#111!important;border-top-color:#262626!important}/*235 傳訊深色輸入欄白線*/
+.cx-inputbar.cx-input-dark textarea{background:#1e1e1e!important;color:#fff!important}
+.cx-inputbar.cx-input-dark textarea::placeholder{color:#888!important}
+.cx-inputbar.cx-input-dark .sy-cbtn{border-color:#ddd!important;color:#ddd!important}
+.cx-inputbar.cx-input-glass{background:transparent!important;border-top-color:transparent!important}
 </style>
 <script>
 (function(){var SM='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg>';
