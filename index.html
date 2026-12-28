@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-174">
+<meta name="sy-version" content="20261226-175">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -187,7 +187,7 @@ function uiVisible(){
  try{var ss=document.querySelectorAll('.screen,[id$="Screen"],.nb-overlay');for(var i=0;i<ss.length;i++){if(ss[i].id!=='lockScreen'&&vis(ss[i]))return true}}catch(e){}
  return false}
 function showCover(){
- if(window.__appReady&&window.__syBooted)return; /*167 已進站封面不回來,防封面桌面互閃*/
+ if(window.__syEntered175||(window.__appReady&&window.__syBooted)){var _sp=el('sySplash');if(_sp){_sp.style.display='none';_sp.style.pointerEvents='none'}return} /*175 全域閂鎖:進過站封面永不回來*/ /*167 已進站封面不回來,防封面桌面互閃*/
  try{document.documentElement.classList.remove('sy-ready')}catch(e){}
  var sp=el('sySplash');
  if(sp){sp.style.display='';sp.classList.remove('sy-fade');sp.style.pointerEvents='';window.__xzSplashPending=true;return}
@@ -212,6 +212,7 @@ function ensureUI(){
  return uiVisible()}
 function hint(t){var h=el('syLoadHint');if(h){window.__syHintLock=1;h.textContent=t}}
 function repairOnce(){
+ if(window.__syEntered175||window.__appReady)return; /*175 進站後不整頁重寫*/
  if(repaired||uiVisible())return;repaired=true;
  var key='na154_repair_'+(window.SY_VERSION||window.L_VERSION||'');
  try{if(sessionStorage.getItem(key)==='1'){hint('载入还没成功，点封面重新载入');var sp=el('sySplash');if(sp)sp.onclick=function(){try{sessionStorage.removeItem(key)}catch(e){}repaired=false;repairOnce()};return}
@@ -225,7 +226,7 @@ function tick(){
  try{
   if(window.__na153&&!document.getElementById('autoUpdSwitch153'))window.__na153.install(); /* -154 開關被重繪掉就裝回 */
   if(uiVisible()){
-   entered=true;window.__syBooted=1;
+   entered=true;window.__syBooted=1;window.__syEntered175=1; /*175*/
    try{document.documentElement.classList.add('sy-ready')}catch(e){}
    var sp=el('sySplash');
    if(sp&&sp.style.display!=='none'&&(window.__syEnterPending||window.__appReady||el('syGate')&&vis(el('syGate')))){window.__syEnterPending=0;hideCover()}
@@ -824,7 +825,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
  function dismiss(){
   var sp=$('sySplash');
   if(sp){sp.classList.add('sy-fade');sp.style.pointerEvents='none';sp.style.display='none'}
-  window.__xzSplashPending=false;window.__na169Entered=1;latched=1;
+  window.__xzSplashPending=false;window.__na169Entered=1;window.__syEntered175=1;latched=1; /*175*/
   try{var l=$('lockScreen');if(l&&!window.__earlyUnlocked)l.classList.remove('booting')}catch(e){}
  }
  function showSurface(){
@@ -855,8 +856,9 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive174:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive175:1')}catch(e){}
   var sp=$('sySplash');
+  if(window.__syEntered175)latched=1; /*175*/
   if(latched){if(sp&&sp.style.display!=='none'){sp.style.display='none';sp.style.pointerEvents='none'}}
   else if(window.__appReady||gateOn()||Date.now()-t0>6000)dismiss();
   if(window.__appReady)document.documentElement.classList.remove('na129boot');
@@ -961,11 +963,11 @@ function uiVisible(){var g=el('syGate');if(vis(g)&&!g.classList.contains('sy-gat
    只认 homeScreen 会把正常使用误判成没载入。任一 *Screen 可见都算界面已出来。 */
   try{var ss=document.querySelectorAll('.screen,[id$="Screen"]');for(var i=0;i<ss.length;i++){if(ss[i].id!=='lockScreen'&&vis(ss[i]))return true}}catch(_){}}
  return false}
-function showCover(){try{document.documentElement.classList.remove('sy-ready');var sp=el('sySplash');if(sp){sp.style.display='';sp.classList.remove('sy-fade');sp.style.pointerEvents='';window.__xzSplashPending=true}}catch(_){}}
+function showCover(){if(window.__syEntered175||window.__appReady&&window.__syBooted){try{var _s=el('sySplash');if(_s){_s.style.display='none';_s.style.pointerEvents='none'}}catch(_){}return} /*175*/ try{document.documentElement.classList.remove('sy-ready');var sp=el('sySplash');if(sp){sp.style.display='';sp.classList.remove('sy-fade');sp.style.pointerEvents='';window.__xzSplashPending=true}}catch(_){}}
 window.__syShowCover=showCover;
 function showRescue(){/* 20261226-63：无救援卡；界面没真出来就恢复封面并自动直拉完整版，绝不裸白。 */
  var hint=el('syBootHint');if(hint)hint.remove();
- if(uiVisible()||window.__syAutoRecovering)return; /* -154 點過封面不算進站，白屏照救 */ /* -83/-142: 已白屏舊殼自動恢復，碰過/曾進站不退場 */
+ if(window.__syEntered175||window.__appReady||uiVisible()||window.__syAutoRecovering)return; /*175*/ /* -154 點過封面不算進站，白屏照救 */ /* -83/-142: 已白屏舊殼自動恢復，碰過/曾進站不退場 */
  showCover();
  var stage=0;try{stage=+sessionStorage.getItem('sy_auto_recover')||0}catch(_){}
  if(stage>=2){var lh=el('syLoadHint');if(lh)lh.textContent='载入还没成功，点封面重新载入';var sp2=el('sySplash');if(sp2)sp2.onclick=function(){try{sessionStorage.removeItem('sy_auto_recover');sessionStorage.removeItem('sy_repair_ver')}catch(_){}window.__syRepairLoad&&window.__syRepairLoad()};return}
@@ -980,13 +982,13 @@ function hideSplash(){/* 20261225-44：主程序没就绪、登录门也没出�
    （关了只剩白屏，就是卡封面和白屏来回）。先记下想进入，就绪后自动进。 */
  var g=el('syGate');var gateVisible=vis(g)&&!g.classList.contains('sy-gate-hide');
  if(!(window.__na154&&window.__na154.uiVisible())&&!gateVisible){window.__syEnterPending=1; /* -154 沒真界面不撤封面 */window.__syHintLock=1;var lh=el('syLoadHint');if(lh)lh.textContent='正在载入私屿，请稍候…';return}
- var x=el('sySplash');if(x){x.classList.add('sy-fade');x.style.pointerEvents='none';setTimeout(function(){x.style.display='none';window.__xzSplashPending=false},520)}var h=el('syBootHint');if(h)h.style.display='none'}
+ window.__syEntered175=1;var x=el('sySplash');if(x){x.classList.add('sy-fade'); /*175*/x.style.pointerEvents='none';setTimeout(function(){x.style.display='none';window.__xzSplashPending=false},520)}var h=el('syBootHint');if(h)h.style.display='none'}
 /* 进入按钮 head 早期委托绑定：开屏脚本/主程序还没下载到、华为 WebView click 不灵时，touchend/pointerup 也能无条件关开屏 */
 ['click','touchend','pointerup'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;while(t&&t!==document){if(t.id==='syEnterBtn'||t.id==='syEnterBtn2'||t.id==='syBootEnter'){hideSplash();return}t=t.parentNode}},true)});
 function tick(){try{
  var sp=el('sySplash'),hint=el('syBootHint');
  var gate=el('syGate');var gateVisible=vis(gate)&&!gate.classList.contains('sy-gate-hide');
- if(uiVisible()){window.__syBooted=1;try{sessionStorage.removeItem('sy_auto_recover');sessionStorage.removeItem('sy_white_retry');sessionStorage.removeItem('sy_load_repair')}catch(_){}try{document.documentElement.classList.add('sy-ready')}catch(_){}if(hint)hint.style.display='none';if(window.__appReady&&sp&&!window.__syHintLock){var lh2=el('syLoadHint'),fl2=el('syBarFill');if(lh2)lh2.textContent='✦ Loading... 100% ✦';if(fl2){fl2.style.animation='none';fl2.style.transform='scaleX(1)'}if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(window.__syEnterPending||Date.now()-window.__syReadyAt>10000){window.__syEnterPending=0;hideSplash()}}if(sp&&gateVisible)hideSplash();setTimeout(tick,500);return;}
+ if(uiVisible()){window.__syBooted=1;window.__syEntered175=1;try{sessionStorage.removeItem('sy_auto_recover'); /*175*/sessionStorage.removeItem('sy_white_retry');sessionStorage.removeItem('sy_load_repair')}catch(_){}try{document.documentElement.classList.add('sy-ready')}catch(_){}if(hint)hint.style.display='none';if(window.__appReady&&sp&&!window.__syHintLock){var lh2=el('syLoadHint'),fl2=el('syBarFill');if(lh2)lh2.textContent='✦ Loading... 100% ✦';if(fl2){fl2.style.animation='none';fl2.style.transform='scaleX(1)'}if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(window.__syEnterPending||Date.now()-window.__syReadyAt>10000){window.__syEnterPending=0;hideSplash()}}if(sp&&gateVisible)hideSplash();setTimeout(tick,500);return;}
  if(window.__appReady&&!uiVisible()){ /* -154 就緒無界面照救，不因點過就退場 */if(!window.__syReadyAt)window.__syReadyAt=Date.now();if(Date.now()-window.__syReadyAt>8000)showRescue();setTimeout(tick,500);return;}
  if(!window.__appReady&&!gateVisible&&(!sp||sp.style.display==='none'||sp.classList.contains('sy-fade')))showCover();
  var splashVisible=sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade');
@@ -5597,7 +5599,7 @@ function enterIsland(){
   var g=document.getElementById('syGate');
   var gateVisible=g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none';
   if(!(window.__na154&&window.__na154.uiVisible())&&!gateVisible){window.__syEnterPending=1; /* -154 沒真界面不撤封面 */window.__syHintLock=1;if(hint)hint.textContent='正在载入私屿，请稍候…';return;}
-  if(dismissed)return; dismissed=true;
+  if(dismissed)return; dismissed=true;window.__syEntered175=1; /*175*/
   clearInterval(timer); setProgress(100);
   splash.classList.add('sy-fade');
   setTimeout(function(){
@@ -5608,7 +5610,7 @@ function enterIsland(){
 enterBtn.addEventListener('click',enterIsland);enterBtn.addEventListener('touchend',enterIsland);enterBtn.addEventListener('pointerup',enterIsland);
 if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 }catch(e){
-  try{window.__xzSplashPending=true;var s=document.getElementById('sySplash');if(s){s.style.display='';s.classList.remove('sy-fade')}}catch(_){}
+  try{if(!window.__syEntered175){window.__xzSplashPending=true;var s=document.getElementById('sySplash');if(s){s.style.display='';s.classList.remove('sy-fade')}}}catch(_){} /*175*/
 }
 })();
 </script>
@@ -6960,8 +6962,8 @@ function syBootRecover(reason){
   setTimeout(function(){if(window.__syRepairLoad)window.__syRepairLoad()},900+n*700);
   return true;
  }
- if(window.__syShowCover)window.__syShowCover();syHint('文件没读完整，点这里重新读取');
- try{var sp=document.getElementById('sySplash');if(sp){sp.style.display='';sp.classList.remove('sy-fade');
+ if(!window.__syEntered175&&window.__syShowCover)window.__syShowCover();syHint('文件没读完整，点这里重新读取'); /*175*/
+ try{var sp=document.getElementById('sySplash');if(sp&&!window.__syEntered175){sp.style.display='';sp.classList.remove('sy-fade'); /*175*/
   sp.onclick=function(){try{sessionStorage.removeItem('sy_boot_retry')}catch(_){}if(window.__syRepairLoad)window.__syRepairLoad()}}}catch(_){}
  if(window.__showFail)window.__showFail();
  return false;
@@ -28212,7 +28214,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-174',SY_SW_VER=333;
+var SY_VERSION='20261226-175',SY_SW_VER=334;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -28221,7 +28223,7 @@ function inReturn(){return Date.now()<returnUntil}
 var userTouched=false;
 var lastTouchAt=0;function markTouched(){userTouched=true;lastTouchAt=Date.now()}['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){document.addEventListener(ev,markTouched,{capture:true,passive:true})});
 function activeScreenId(){try{var el=document.querySelector('.screen.active');return el?el.id:''}catch(e){return ''}}
-function canApply(manual){if(!manual&&(!window.__appReady||Date.now()-(window.__syBoot164||0)<90000))return false; /*164 進站優先,開機期不重載*/ try{var _pe0=document.getElementById('pinEntry');if(_pe0&&!_pe0.classList.contains('hidden'))return false;/*160 鎖屏不擋套用*/if(manual)return true;if(userTouched)return false;if(window.__xzSplashPending===false)return false;var _sp=document.getElementById('sySplash');if(_sp&&(_sp.style.display==='none'||_sp.classList.contains('sy-fade')))return false;/*160 鎖屏不擋套用*/}catch(e){}try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(!manual&&_ca&&_ca.started&&Date.now()-_ca.started<12*3600*1000)return false;if(_ca&&_ca.started&&Date.now()-_ca.started>=12*3600*1000){try{localStorage.removeItem('l_call_active')}catch(_e){}}var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
+function canApply(manual){if(!manual&&(!window.__appReady||Date.now()-(window.__pageT0||0)<90000))return false; /*164 進站優先,開機期不重載*/ try{var _pe0=document.getElementById('pinEntry');if(_pe0&&!_pe0.classList.contains('hidden'))return false;/*160 鎖屏不擋套用*/if(manual)return true;if(userTouched)return false;if(window.__xzSplashPending===false)return false;var _sp=document.getElementById('sySplash');if(_sp&&(_sp.style.display==='none'||_sp.classList.contains('sy-fade')))return false;/*160 鎖屏不擋套用*/}catch(e){}try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(!manual&&_ca&&_ca.started&&Date.now()-_ca.started<12*3600*1000)return false;if(_ca&&_ca.started&&Date.now()-_ca.started>=12*3600*1000){try{localStorage.removeItem('l_call_active')}catch(_e){}}var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
    且不在设置等使用中页面时；判定后等待期间一旦碰/滚/打字也取消（doReload前复检）。 */
  return true}
 function saveDrafts(key){try{var out=[];document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(function(el,i){var v=(el.value!=null?el.value:el.textContent)||'';if(!String(v).trim())return;if(el.tagName==='INPUT'&&['text','search','tel','url','email','number',''].indexOf(el.type||'')<0)return;out.push({id:el.id||'',i:i,v:String(v)})});if(out.length)sessionStorage.setItem(key,JSON.stringify(out));else sessionStorage.removeItem(key)}catch(e){}}
@@ -55470,6 +55472,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-174-->
+<!--SY_MAIN_END_20261226-175-->
 </body>
 </html>
