@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-194">
+<meta name="sy-version" content="20261226-195">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -29,6 +29,91 @@ html.sy-ready body::before{display:none}
 .nav-row,.nb-set-row{gap:13px}
 .nav-row .i,.nb-set-row .i{width:34px;height:34px}
 </style>
+<script id="syRecovery195">
+/*195 忘記密碼白屏根治:重置連結落地先於476KB head腳本解析hash,
+  recovery/過期就寫獨立改密頁並close,不等5.5MB殼,不裸白。*/
+(function(){
+try{
+var h=location.hash||'';if(h.charAt(0)==='#')h=h.slice(1);
+if(!h)return;
+var o={};h.split('&').forEach(function(p){if(!p)return;var i=p.indexOf('=');
+ var k=i<0?p:p.slice(0,i),v=i<0?'':p.slice(i+1);
+ try{o[decodeURIComponent(k)]=decodeURIComponent(v.replace(/\+/g,' '))}catch(e){o[k]=v}});
+var isRec=o.type==='recovery',isErr=!!(o.error||o.error_code||o.error_description);
+if(!isRec&&!isErr)return;
+var SB='https://jkkeldipgggwvkzritdk.supabase.co';
+var KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
+var tok=isRec?(o.access_token||''):'',ref=isRec?(o.refresh_token||''):'';
+var expired=!tok;
+var css='html,body{margin:0;min-height:100%;background:linear-gradient(165deg,#f7f3ee,#efe9f2 45%,#e3dcea);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;color:#3a3548}'
++'.wrap{position:fixed;inset:0;z-index:2147483647;overflow-y:auto;background:linear-gradient(165deg,#f7f3ee,#efe9f2 45%,#e3dcea);display:flex;align-items:center;justify-content:center;padding:22px;box-sizing:border-box}'
++'.card{width:min(100%,360px);background:#fff;border-radius:24px;box-shadow:0 18px 44px rgba(90,76,120,.16);padding:30px 26px 24px;text-align:center;box-sizing:border-box}'
++'.moon{font-size:22px;color:#9a8ab5}.logo{font-size:26px;font-weight:700;letter-spacing:.3em;text-indent:.3em;margin:6px 0 4px}'
++'.slogan{font-size:12px;color:#aaa2bc;letter-spacing:.14em;margin-bottom:22px}'
++'h1{font-size:16px;margin:0 0 6px;color:#4a4066}.sub{font-size:12px;color:#aaa2bc;line-height:1.6;margin:0 0 16px}'
++'.field{text-align:left;margin-bottom:12px}.field label{display:block;font-size:12px;color:#9a93ad;margin:0 2px 6px}'
++'.field input{width:100%;box-sizing:border-box;border:1px solid #e4def0;background:#fbfafd;border-radius:14px;padding:12px 14px;font-size:16px;color:#3a3548;outline:none}'
++'.btn{width:100%;border:0;border-radius:14px;padding:13px 0;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(135deg,#9a8ab5,#7d6ba3);cursor:pointer;margin-top:4px}'
++'.btn:disabled{opacity:.55}.back{display:block;margin:12px auto 0;border:0;background:none;color:#8a81a3;font-size:13px;cursor:pointer;padding:4px 8px}'
++'.msg{min-height:20px;font-size:13px;line-height:1.55;color:#b0566e;margin:12px 2px 0;word-break:break-word}.msg.ok{color:#6d8a6a}';
+var inner=expired
+ ? '<h1>重置链接已过期</h1><p class="sub">填你注册的邮箱，重新发一封重置邮件给你。</p>'
+   +'<div class="field"><label>邮箱</label><input id="rcEmail" type="email" autocomplete="email" placeholder="your@email.com"></div>'
+   +'<button type="button" class="btn" id="rcSend">重新发送重置邮件</button>'
+ : '<h1>设置新密码</h1><p class="sub">给你的账号设置一个新密码，保存好就能进了。</p>'
+   +'<div class="field"><label>新密码</label><input id="rcPass" type="password" autocomplete="new-password" placeholder="至少 6 位"></div>'
+   +'<div class="field"><label>再输一次新密码</label><input id="rcPass2" type="password" autocomplete="new-password" placeholder="再输一次"></div>'
+   +'<button type="button" class="btn" id="rcSave">保存新密码</button>';
+var page='</head><body><div class="wrap"><div class="card"><div class="moon">☾</div>'
+ +'<div class="logo">私屿</div><div class="slogan">一座只属于你的岛屿</div>'
+ +inner
+ +'<button type="button" class="back" id="rcBack">返回登录</button>'
+ +'<div class="msg" id="rcMsg"></div></div></div>'
+ +'<style>'+css+'</style>'
+ +'<script>(function(){'
+ +'var SB='+JSON.stringify(SB)+',KEY='+JSON.stringify(KEY)
+ +',TOK='+JSON.stringify(tok)+',REF='+JSON.stringify(ref)+';'
+ +'function msg(t,ok){var m=document.getElementById("rcMsg");m.textContent=t||"";m.className="msg"+(ok?" ok":"")}'
+ +'function clean(){return location.pathname+location.search}'
+ +'document.getElementById("rcBack").onclick=function(){location.replace(clean())};'
+ +'function req(path,opts){var hd={"apikey":KEY,"Content-Type":"application/json"};'
+ +'if(opts.token)hd["Authorization"]="Bearer "+opts.token;'
+ +'var ctrl=null,tm=null;try{ctrl=new AbortController();tm=setTimeout(function(){ctrl.abort()},8000)}catch(e){}'
+ +'return fetch(SB+path,{method:opts.method,headers:hd,body:JSON.stringify(opts.body),signal:ctrl?ctrl.signal:undefined})'
+ +'.then(function(r){if(tm)clearTimeout(tm);return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}return{status:r.status,json:j}})})}'
+ +'var save=document.getElementById("rcSave");'
+ +'if(save){var done=function(){var p1=document.getElementById("rcPass").value||"",p2=document.getElementById("rcPass2").value||"";'
+ +'if(p1.length<6){msg("新密码至少要 6 位");return}'
+ +'if(p1!==p2){msg("两次输入的新密码不一样，再核对一下");return}'
+ +'save.disabled=true;save.textContent="保存中…";msg("");'
+ +'req("/auth/v1/user",{method:"PUT",token:TOK,body:{password:p1}}).then(function(r){'
+ +'if(r.status===200){msg("新密码保存好了，正在进入…",true);'
+ +'try{if(REF){var u=r.json||{};localStorage.setItem("siyu_auth_session_v1",JSON.stringify({access_token:TOK,refresh_token:REF,expires_at:Math.floor(Date.now()/1000)+3600,user_id:u.id||"",email:u.email||"",approved_cached:false}))}}catch(e){}'
+ +'setTimeout(function(){location.replace(clean())},600);return}'
+ +'save.disabled=false;save.textContent="保存新密码";'
+ +'if(r.status===401||r.status===403){msg("重置链接已过期，返回登录再点一次忘记密码重新发");return}'
+ +'var m=(r.json&&(r.json.msg||r.json.message))||"";'
+ +'msg(/different from the old/i.test(m)?"新密码不能和旧密码一样，换一个":"新密码保存失败"+(m?"（"+m+"）":""))'
+ +'}).catch(function(){save.disabled=false;save.textContent="保存新密码";msg("连不上服务器，检查一下网络再重试")})};'
+ +'save.onclick=done;'
+ +'document.getElementById("rcPass2").addEventListener("keydown",function(e){if(e.key==="Enter")done()})}'
+ +'var send=document.getElementById("rcSend");'
+ +'if(send){send.onclick=function(){var email=(document.getElementById("rcEmail").value||"").trim();'
+ +'if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)){msg("先填你注册的邮箱");return}'
+ +'send.disabled=true;send.textContent="发送中…";msg("");'
+ +'req("/auth/v1/recover?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:{email:email}})'
+ +'.then(function(r){send.disabled=false;send.textContent="重新发送重置邮件";'
+ +'if(r.status===200){msg("重置邮件已发到你的邮箱，点邮件里的链接就能改新密码（没收到看垃圾邮件）",true);return}'
+ +'var m=(r.json&&(r.json.msg||r.json.message))||"";'
+ +'msg(/rate|only request/i.test(m)?"发送太频繁了，等一会儿再点":"重置邮件发送失败"+(m?"（"+m+"）":""))'
+ +'}).catch(function(){send.disabled=false;send.textContent="重新发送重置邮件";msg("连不上服务器，检查一下网络再重试")})}}'
+ +'})();<\/script></body></html>';
+document.write(page);
+document.close();
+try{window.stop()}catch(e){}
+}catch(e){}
+})();
+</script>
 <style id="na179EarlyCss">html{background:#7d8087}body{background:#7d8087}#lockScreen{position:fixed;inset:0;z-index:50;overflow:hidden;background:#7d8087 var(--lockwall,var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8cacf 55%,#919299))) center/cover no-repeat}</style>
 <style id="na182EarlyBg">html,body{background:#2e2547!important}</style><style id="na190EarlyCss">html:not(.sy-ready),html:not(.sy-ready) body{background:#2e2547!important;background-image:none!important}#lockScreen:not(.hidden){visibility:visible!important;opacity:1!important}</style><!--190 首幀不裸白,真界面露了才撤--><script>/*183 首幀鎖屏壁紙*/try{var __lw183=localStorage.getItem("l_lock_wall_first")||localStorage.getItem("l_lock_wall");if(__lw183)document.documentElement.style.setProperty("--lockwall",'url("'+__lw183+'")')}catch(e){}</script><!--184 na170Early removed: SYBOOT single entry authority-->
 <script id="syLockTap187">
@@ -874,7 +959,7 @@ body:has(#syGate:not(.sy-gate-hide)) #syApkUpdateBar{display:none!important}
   if(ctl.id==='syGateTabReg'){gateMode193(true);return}
   if(ctl.id==='syGateSubmit'||ctl.id==='syGateForgot'){
    window.__syGatePending193=ctl.id==='syGateSubmit'?'submit':'forgot';
-   var m=$('syGateMsg');if(m){m.textContent='正在载入，马上好…';m.className='sy-gate-msg ok'}
+   var m=$('syGateMsg');if(m){m.textContent=ctl.id==='syGateForgot'?'发送中…':'正在载入，马上好…';m.className='sy-gate-msg ok'}
   }
  }catch(_){}},true);
  window.__na167={tick:tick,gateOn:gateOn,gateMode193:gateMode193};
@@ -986,7 +1071,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive194:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive195:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -5692,7 +5777,7 @@ function forgot187(){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){setMsg('先填你注册的邮箱，再点忘记密码');return}
   var btn=document.getElementById('syGateForgot');
   if(btn){btn.disabled=true;btn.style.opacity='.55';btn.textContent='发送中…'}
-  setMsg('');
+  setMsg('发送中…',true);
   var back=location.origin+location.pathname;
   req('/auth/v1/recover?redirect_to='+encodeURIComponent(back),{method:'POST',body:{email:email}})
     .then(function(r){
@@ -5858,7 +5943,7 @@ setTimeout(enterIsland,4000); /*192 進度卡住>4秒自動進,開屏永不擋�
   'use strict';
 
   /* ★ 以后升级公告：只需修改下面两个值（版本号 + 更新日期），并按需修改正文 */
-  var NB_VERSION = '1.7';
+  var NB_VERSION = '1.8';
   var NB_UPDATED = '2026.12.28';
   var NB_KEY = 'announcement_read_version';
   var NB_WAIT = 5; /* 滑到底部后需等待的秒数 */
@@ -5938,6 +6023,7 @@ setTimeout(enterIsland,4000); /*192 進度卡住>4秒自動進,開屏永不擋�
 '<p>网易云页面美化灵感参考：小红书小狗咖啡猫老师 5435843310</p>' +
 '<p>拉黑功能灵感借鉴：小红书卿卿老师 26138668810</p>' +
 '<p>自己的灵感功能：Instagram、threads、商城所有功能以及商城通知、亲属卡、moru聊天APP、立绘陪伴、微博、iCity、塔罗、他的手机</p>' +
+'<p>下载 APP 的地方改名为 App Store；买东西的商城和商城通知不变。</p>' +
 '<hr class="nb-hr">' +
 '<h2>原作者指路</h2>' +
 '<p>抖音：0823xiangli</p>' +
@@ -28526,7 +28612,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-194',SY_SW_VER=353;
+var SY_VERSION='20261226-195',SY_SW_VER=354;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -34343,7 +34429,7 @@ window.__na189={pin:pin,shouldPin:shouldPin,track:track,markSent:markSent,
 </style>
 <script id="naHostAdapter">
 (function(){
-var NA_APPS=[['nadouyin','仿抖音','douyin'],['naxhs','仿小红书','xhs'],['naloc','地点','loc'],['nawx','天气','wx'],['nacheck','双向查岗','check'],['naemo','情绪条','emo'],['nacook','一起下厨','cook'],['namix','一起调色','mix'],['naalbum','相簿','album'],['nafood','外卖','food'],['nastore','商城','store']];
+var NA_APPS=[['nadouyin','仿抖音','douyin'],['naxhs','仿小红书','xhs'],['naloc','地点','loc'],['nawx','天气','wx'],['nacheck','双向查岗','check'],['naemo','情绪条','emo'],['nacook','一起下厨','cook'],['namix','一起调色','mix'],['naalbum','相簿','album'],['nafood','外卖','food'],['nastore','App Store','store']];
 var NA_STORE2HOST={douyin:'nadouyin',xhs:'naxhs',loc:'naloc',wx:'nawx',check:'nacheck',emo:'naemo',cook:'nacook',mix:'namix',album:'naalbum',food:'nafood',storeapp:'nastore',chat:'wechat',wechat:'wechat',ig:'instagram',tarot:'tarot',cinema:'cinema',netease:'music',calendar:'period',insync:'tongpin',letter:'letter',settings:'settings'};
 function naUninstalled(){try{return JSON.parse((typeof ls==='function'?ls('l_uninstalled_apps'):localStorage.getItem('l_uninstalled_apps'))||'[]')}catch(e){return[]}}
 function naSetUninstalled(a){try{if(typeof lsSet==='function')lsSet('l_uninstalled_apps',JSON.stringify(a));else localStorage.setItem('l_uninstalled_apps',JSON.stringify(a))}catch(e){}}
@@ -36012,7 +36098,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 <script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><!--192 地圖庫異步,unpkg慢/擋不許凍開屏鎖屏-->
 <script type="text/plain" data-d194="1" id="naModule">
 
-var na_APPS=[["home","全部预览","十一个"],["douyin","仿抖音","全屏影片"],["na_xhs","仿小红书","双列瀑布流"],["loc","地点","真地图"],["wx","天气","真天气"],["check","双向查岗","图片＋地点"],["emo","情绪条","横线往右涨"],["cook","一起下厨","他做给我吃"],["mix","一起调色","两个人玩"],["album","相簿","按日期存截图"],["food","外卖","他帮你点"],["store","站内商城","获取新APP"]];
+var na_APPS=[["home","全部预览","十一个"],["douyin","仿抖音","全屏影片"],["na_xhs","仿小红书","双列瀑布流"],["loc","地点","真地图"],["wx","天气","真天气"],["check","双向查岗","图片＋地点"],["emo","情绪条","横线往右涨"],["cook","一起下厨","他做给我吃"],["mix","一起调色","两个人玩"],["album","相簿","按日期存截图"],["food","外卖","他帮你点"],["store","App Store","获取新APP"]];
 var na_menu=document.getElementById('na_menu'),na_phone=document.getElementById('na_phone');
 
 function na_show(na_v){document.querySelectorAll('.na_view').forEach(function(e){e.classList.toggle('on',e.id==='v-'+na_v)});
@@ -36732,11 +36818,11 @@ var na_ICONS={
 function na_ico(n){return na_ICONS[n]||''}
 
 /* ---------- views na_html ---------- */
-var na_homeItems=[["douyin","仿抖音","全屏上下滑 · 他发的影片 · 私信","#111"],["na_xhs","仿小红书","双列瀑布流 · 他发图文 · 评论","#ff2442"],["loc","地点","真地图浅白灰 · 两个头像钉子 · 距离","#8fa9bd"],["wx","天气","真温度真降雨 · 你一张他一张","#a9c3d8"],["check","双向查岗","图片／地点分开开 · 你也能查他","#c98ba0"],["emo","情绪条","细横线往右涨 · 不能自己调","#d8b7c3"],["cook","一起下厨","切菜颠锅小游戏 · 他做给我吃","#c9a37e"],["mix","一起调色","加颜料画圈搅拌 · 和他轮流 PK","#d98cae"],["album","相簿","聊天截图按日期收好 · 全屏左右滑","#c98ba0"],["food","外卖","点奶茶夜宵 · 他帮你点 · 拼单","#e06a8c"],["store","站内商城","仿 App Store · 获取／卸载","#7d9bb5"]];
+var na_homeItems=[["douyin","仿抖音","全屏上下滑 · 他发的影片 · 私信","#111"],["na_xhs","仿小红书","双列瀑布流 · 他发图文 · 评论","#ff2442"],["loc","地点","真地图浅白灰 · 两个头像钉子 · 距离","#8fa9bd"],["wx","天气","真温度真降雨 · 你一张他一张","#a9c3d8"],["check","双向查岗","图片／地点分开开 · 你也能查他","#c98ba0"],["emo","情绪条","细横线往右涨 · 不能自己调","#d8b7c3"],["cook","一起下厨","切菜颠锅小游戏 · 他做给我吃","#c9a37e"],["mix","一起调色","加颜料画圈搅拌 · 和他轮流 PK","#d98cae"],["album","相簿","聊天截图按日期收好 · 全屏左右滑","#c98ba0"],["food","外卖","点奶茶夜宵 · 他帮你点 · 拼单","#e06a8c"],["store","App Store","获取／卸载 APP","#7d9bb5"]];
 var na_html='';
 na_html+='<section class="na_view" id="v-home"><div class="scroll pad"><div class="row"><div class="grow"><div class="kicker">ELEVEN PREVIEWS</div><h2 class="title">想先看哪个？</h2></div>'
  +'<button class="dual-capsule" onclick="document.getElementById(\'capsuleMenu\').classList.toggle(\'on\')">'+na_av('a-me','我',32)+na_av('a-him',na_ini(),32)+'<span>我和 '+na_esc(na_hn())+'</span>'+na_ico('chevD')+'</button></div>'
- +'<div class="capsule-menu" id="capsuleMenu"><button onclick="na_capsuleGoStore()">进商城</button>'
+ +'<div class="capsule-menu" id="capsuleMenu"><button onclick="na_capsuleGoStore()">进 App Store</button>'
  +'<button onclick="na_capsuleUninstalled()">已卸载列表 · 重新装回</button>'
  +'<button onclick="na_show(\'emo\')">梦角管理</button></div><p class="sub">都是可以点的预览，不是图片。滑、按、切换都试试。</p><div class="home-list">'
  +na_homeItems.map(function(i){return '<button class="home-item" onclick="na_show(\''+i[0]+'\')"><span class="ic">'+na_appIcon(i[0]==='store'?'storeapp':i[0])+'</span><span class="grow"><b>'+i[1]+'</b><span>'+i[2]+'</span></span><span class="chev-r">'+na_ico('chevR')+'</span></button>'}).join('')
@@ -37042,10 +37128,10 @@ na_html+='<section class="na_view food" id="v-food">'
 
 /* store */
 na_html+='<section class="na_view store" id="v-store"><div class="scroll pad" id="storeScroll">'
- +'<div class="store-head"><div><div class="kicker">STORE</div><h2 class="title">商城</h2>'
- +'<p class="sub">想要哪个 APP，自己获取装上桌面。设置、桌面、商城是核心，其他都能卸载，资料留着。</p></div>'
+ +'<div class="store-head"><div><div class="kicker">APP STORE</div><h2 class="title">App Store</h2>'
+ +'<p class="sub">想要哪个 APP，自己获取装上桌面。设置、桌面、App Store 是核心，其他都能卸载，资料留着。</p></div>'
  +'<button class="dual-capsule" onclick="document.getElementById(\'capsuleMenu2\').classList.toggle(\'on\')">'+na_av('a-me','我',32)+na_av('a-him',na_ini(),32)+'<span>我和 '+na_esc(na_hn())+'</span>'+na_ico('chevD')+'</button></div>'
- +'<div class="capsule-menu" id="capsuleMenu2"><button onclick="na_capsuleGoStore()">进商城</button>'
+ +'<div class="capsule-menu" id="capsuleMenu2"><button onclick="na_capsuleGoStore()">进 App Store</button>'
  +'<button onclick="na_capsuleUninstalled()">已卸载列表 · 重新装回</button>'
  +'<button onclick="na_show(\'emo\')">梦角管理</button></div>'
  +'<div id="storeBody"></div></div>'
@@ -40575,9 +40661,9 @@ var na_STORE_APPS=[
  {id:'desktop',na_data:'桌面排版和图标位置都在',na_name:'桌面',na_intro:'图标和组件排在这里',na_bg:'linear-gradient(145deg,#b8c9b0,#7d9b72)',na_core:true,na_installed:true,na_view:null,
   na_shots:['桌面','组件','换壁纸'],na_feat:'所有 APP 的图标和组件都排在桌面。桌面是核心，不能卸载；长按进编辑模式看已卸载列表。',
   na_full:['图标位置自己排，卸载的 APP 图标消失','组件和壁纸设置保留','桌面是核心，不可卸载']},
- {id:'storeapp',na_data:'已安装清单和微信零钱余额都在',na_name:'商城',na_intro:'获取和卸载 APP 的地方',na_bg:'linear-gradient(145deg,#7d9bb5,#4f7191)',na_core:true,na_installed:true,na_view:'store',
-  na_shots:['今日推荐','获取APP','更新列表'],na_feat:'就是你现在看的这个商城。商城是核心，不能卸载。',
-  na_full:['获取、卸载都在这里','其他 APP 卸载只消失图标，资料保留','商城是核心，不可卸载']}] ;
+ {id:'storeapp',na_data:'已安装清单和微信零钱余额都在',na_name:'App Store',na_intro:'获取和卸载 APP 的地方',na_bg:'linear-gradient(145deg,#7d9bb5,#4f7191)',na_core:true,na_installed:true,na_view:'store',
+  na_shots:['今日推荐','获取APP','更新列表'],na_feat:'就是你现在看的这个 App Store。App Store 是核心，不能卸载。',
+  na_full:['获取、卸载都在这里','其他 APP 卸载只消失图标，资料保留','App Store 是核心，不可卸载']}] ;
 var na_storeDl={},na_storeDetailIdx=-1,na_deskEdit=false,na_deskPressT=null;
 function na_deskPressStart(e){if(na_deskEdit||(e&&e.target.closest&&e.target.closest('button')))return;na_deskPressT=setTimeout(function(){na_deskEdit=true;na_renderStore();na_toast('storeToast','桌面编辑模式：已卸载的在下面')},550)}
 function na_deskPressEnd(){if(na_deskPressT)clearTimeout(na_deskPressT)}
@@ -40614,9 +40700,9 @@ function na_renderStore(){var el=document.getElementById('storeBody');if(!el)ret
    +'<span class="intro2">'+a.na_intro+'</span>'
    +(a.na_installed?'<span class="data-line">'+(a.restored?'资料已恢复原样：':'你的资料：')+a.na_data+'</span>':'')
    +'</span>'+na_storeBtn(a,i)+'</div>'}).join('')
- +'</div><p class="note-line" style="margin-top:14px">设置、桌面、商城是核心，不能卸载。其他全部 APP（包括聊天）都能卸载：卸载只是图标消失，资料全部留着，重新下载装回来记录、设置、进度原样还在。聊天类卸载期间，他的主动消息不会往已卸载的软件发。桌面长按进编辑模式有“已卸载”列表，双人头像胶囊也能进商城。</p>'}
+ +'</div><p class="note-line" style="margin-top:14px">设置、桌面、App Store 是核心，不能卸载。其他全部 APP（包括聊天）都能卸载：卸载只是图标消失，资料全部留着，重新下载装回来记录、设置、进度原样还在。聊天类卸载期间，他的主动消息不会往已卸载的软件发。桌面长按进编辑模式有“已卸载”列表，双人头像胶囊也能进 App Store。</p>'}
 function na_getApp(i){var a=na_STORE_APPS[i];if(a.na_installed||na_storeDl[a.id]!==undefined)return;
- if(a.na_price&&!a.paid){na_wxPay({merchant:'站内商城 · '+a.na_name,amount:a.na_price,
+ if(a.na_price&&!a.paid){na_wxPay({merchant:'App Store · '+a.na_name,amount:a.na_price,
   onDone:function(m){a.paid=true;if(m==='balance'){na_coins-=a.na_price;na_fdSyncCoins();na_renderMarket()}
    na_toast('storeToast',a.na_name+' 微信支付成功 ¥'+a.na_price);na_startDl(i)}});return}
  na_startDl(i)}
@@ -40668,7 +40754,7 @@ function na_renderStoreDetail(i){var a=na_STORE_APPS[i];
  +'<div class="sd-sec"><h4>完整功能说明</h4><ul>'
  +a.na_full.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul></div>'
  +'<div class="sd-sec" style="padding-bottom:26px"><h4>资料</h4><p>'
- +'卸载只是图标从桌面消失，资料会保留，重新下载后还在。记录、设置、进度都不会删。设置、桌面、商城是核心，不能卸载；其他全部 APP（包括聊天）都能卸载。'
+ +'卸载只是图标从桌面消失，资料会保留，重新下载后还在。记录、设置、进度都不会删。设置、桌面、App Store 是核心，不能卸载；其他全部 APP（包括聊天）都能卸载。'
  +'<br><span style="color:#2e8b57">'+(a.restored?'资料已恢复原样：':'你的资料：')+a.na_data+'</span>'
  +'</p>'
  +(!a.na_core&&a.na_installed?'<div class="cook-btns"><button class="pill" style="color:#ff2442;border-color:#ffd3da" onclick="na_uninstallApp('+i+')">卸载 '+a.na_name+'</button></div>':'')
@@ -41434,7 +41520,7 @@ document.addEventListener('click',function(e){
  if(t.closest('#xhsDetail .dt-head')&&!t.closest('.back')&&!t.closest('.dt-follow')&&!t.closest('.share-ic')&&!t.closest('.na-share-btn')){e.preventDefault();e.stopPropagation();openProfile('xhs');return}
 },true);
 /* ---------- 自定义 CSS：每 APP 分开 ---------- */
-var APPS=[['douyin','仿抖音'],['xhs','仿小红书'],['loc','地点'],['wx','天气'],['check','双向查岗'],['emo','情绪条'],['cook','一起下厨'],['mix','一起调色'],['album','相簿'],['food','外卖'],['store','商城']];
+var APPS=[['douyin','仿抖音'],['xhs','仿小红书'],['loc','地点'],['wx','天气'],['check','双向查岗'],['emo','情绪条'],['cook','一起下厨'],['mix','一起调色'],['album','相簿'],['food','外卖'],['store','App Store']];
 function cssStore(){try{if(typeof na_state!=='undefined'&&na_state){if(!na_state.appCss)na_state.appCss={};return na_state.appCss}}catch(e){}return{}}
 function applyCss(){
  var cur=document.querySelector('.na_view.on');var id=cur?cur.id.replace('v-',''):'';
@@ -42399,7 +42485,7 @@ window.na_openAppSettings=function(app){
  }else if(app==='check'){
   rows+=row('查岗他','查照片、查地点、两个都要','checkhim');
  }else if(app==='store'){
-  rows+=row('可用更新','每个 APP 的版本和更新都在商城顶部','updates');
+  rows+=row('可用更新','每个 APP 的版本和更新都在 App Store 顶部','updates');
  }else if(app==='food'){
   rows+=row('他帮我点','他随机挑一家帮你点','fdhis');
  }else if(app==='album'){
@@ -55957,6 +56043,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-194-->
+<!--SY_MAIN_END_20261226-195-->
 </body>
 </html>
