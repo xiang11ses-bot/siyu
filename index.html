@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-235">
+<meta name="sy-version" content="20261226-236">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -29593,7 +29593,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-235*/
+/*SY_MAIN_END_20261226-236*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29669,7 +29669,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-235',SY_SW_VER=394;
+var SY_VERSION='20261226-236',SY_SW_VER=395;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -35253,7 +35253,7 @@ html,body{height:100%;margin:0;padding:0;overscroll-behavior:none}
    - 打字只忽略 <10px 抖動,不再用時間鎖凍住高度;鍵盤收起立刻還原全高。
    - observer 繪製前把別的 fitter 改的高度改回,不閃不跳。 */
 (function(){try{
-var maxFull=0,lastW=0,lastH=0,lastKb=null,applying=false,obs=null,obsPhone=null,probe=null;
+var maxFull=0,lastW=0,lastH=0,lastKb=null,applying=false,obs=null,obsPhone=null,probe=null,insetProbe=null; /*236 Honor導覽列遮輸入框*/
 function editable(){var a=document.activeElement;
  return (a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName||'')||a.isContentEditable))?a:null}
 function overlayCtx(ed){
@@ -35274,6 +35274,17 @@ function probeH(){
   return Math.round(Math.max(r.height||0,probe.offsetHeight||0));
  }catch(e){return 0}
 }
+function insetB(){
+ try{
+  if(!insetProbe){
+   insetProbe=document.createElement('div');
+   insetProbe.setAttribute('aria-hidden','true');
+   insetProbe.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none;z-index:-1';
+   (document.body||document.documentElement).appendChild(insetProbe);
+  }
+  return Math.round(insetProbe.offsetHeight||0);
+ }catch(e){return 0}
+}
 function measure(){
  var vv=window.visualViewport,ed=editable();
  var ih=window.innerHeight||0,ch=document.documentElement.clientHeight||0;
@@ -35284,11 +35295,20 @@ function measure(){
  var cand=Math.max(ih,ch,vvb);
  /* 鍵盤疑似開著時不學矮值:有聚焦且 vv 明顯比候選全高矮 */
  var kbGuess=!!(ed&&vv&&cand&&(cand-vv.height)>80);
+ /* 236 Honor導覽列遮輸入框:100dvh探針/記住的最大全高會把系統導覽列
+    那一截算進去,.phone 比可視底邊高一截,所有聊天輸入欄沉到導覽列下
+    按不動。可視上限=vv底邊+safe-area底(輸入欄本身有 safe padding,
+    多出的那截正好被 padding 吃掉);探針超出上限的部分不信,記住的
+    矮/高值越過上限就作廢重學(手勢↔三鍵導覽切換也跟得上)。 */
+ var cap=vvb?vvb+insetB():0;
  if(!kbGuess){
   cand=Math.max(cand,probeH());
+  if(cap&&cand>cap)cand=cap;
+  if(cap&&maxFull>cap+8)maxFull=0;
   if(cand>maxFull)maxFull=cand;
  }
  var full=Math.max(cand,maxFull);
+ if(!kbGuess&&cap&&full>cap)full=cap;
  var kb=!!(ed&&vv&&full&&((full-vv.height)>80||(vv.offsetTop||0)>40));
  var target;
  if(kb&&overlayCtx(ed))target=full;
