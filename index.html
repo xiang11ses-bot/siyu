@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-173">
+<meta name="sy-version" content="20261226-174">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -855,7 +855,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive173:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive174:1')}catch(e){}
   var sp=$('sySplash');
   if(latched){if(sp&&sp.style.display!=='none'){sp.style.display='none';sp.style.pointerEvents='none'}}
   else if(window.__appReady||gateOn()||Date.now()-t0>6000)dismiss();
@@ -28212,7 +28212,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-173',SY_SW_VER=332;
+var SY_VERSION='20261226-174',SY_SW_VER=333;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -47574,7 +47574,17 @@ function shotLoadImg(src){
   setTimeout(function(){fin(im.complete&&im.naturalWidth?im:null)},1400);
  });
 }
-function shotBg(cid){try{if(isSiyu()){var v=lsGet('l_chat_wall_'+cid);if(v)return v}}catch(e){}return lsGet('l_chat_wall')||''}
+function shotBg(cid){/*174:跟随当前微信聊天壁纸。实际显示优先 l_cbg_wx_*(聊天背景图设置),旧版只读 l_chat_wall_* 会截到旧图。*/
+ try{
+  var cur=isSiyu()?((typeof WX_CHAR!=='undefined')?WX_CHAR:null):'self';
+  if(cur===cid){var el=document.getElementById('chatBody');
+   if(el){var bg=getComputedStyle(el).backgroundImage||'';
+    var m=bg.match(/url\((?:"([^"]+)"|'([^']+)'|([^)]+))\)/);
+    var u=m&&(m[1]||m[2]||m[3]);if(u)return u.trim()}}
+ }catch(e){}
+ var keys=isSiyu()?['l_cbg_wx_'+cid,'l_chat_wall_'+cid,'l_cbg_wx','l_chat_wall']:['l_cbg_wx','l_chat_wall','l_cbg_wx_self','l_chat_wall_self'];
+ for(var i=0;i<keys.length;i++){var v=lsGet(keys[i]);if(v)return v}
+ return ''}
 function shotImage(cid,lines){
  return Promise.all([shotLoadImg(shotUserAv()),shotLoadImg(shotHisAv(cid)),shotLoadImg(shotBg(cid))]).then(function(avs){
  try{
@@ -55460,6 +55470,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-173-->
+<!--SY_MAIN_END_20261226-174-->
 </body>
 </html>
