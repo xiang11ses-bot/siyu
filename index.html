@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-199">
+<meta name="sy-version" content="20261226-200">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#2e2547">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -369,6 +369,47 @@ var iv199=setInterval(function(){
  if(gateOn()||window.__syGatePassed||window.__appReady){bootOk199();if(bootOkSent)clearInterval(iv199)}
 },1000);
 setTimeout(function(){clearInterval(iv199)},120000);
+}catch(e){}})();
+</script>
+
+
+<style id="syUpd200Css">
+/*200 更新永不要求解鎖:鎖屏/PIN/門上膠囊可見可點,移到頂部不壓密碼盤*/
+body:has(#pinEntry:not(.hidden)) #syUpdPill,body:has(#pinEntry:not(.hidden)) #lUpdBanner,
+body:has(#syGate:not(.sy-gate-hide)) #syUpdPill,body:has(#syGate:not(.sy-gate-hide)) #lUpdBanner,
+body:has(#lockScreen:not(.hidden)) #syUpdPill,body:has(#lockScreen:not(.hidden)) #lUpdBanner,
+html.sy-pin-open199 #syUpdPill,html.sy-pin-open199 #lUpdBanner{
+ display:flex!important;top:calc(env(safe-area-inset-top) + 54px)!important;bottom:auto!important;
+ z-index:2147483647!important;pointer-events:auto!important}
+#syUpdPill,#lUpdBanner{pointer-events:auto!important;touch-action:manipulation}
+</style>
+<script id="syUpd200">
+/*200 鎖屏長按3秒=檢查並套用更新(手動救援);更新點按不被鎖屏處理器吞*/
+(function(){try{
+window.__syUpd200=1;
+var lpT=null,lpX=0,lpY=0;
+function lockOn(){var l=document.getElementById('lockScreen');
+ return !!(l&&!l.classList.contains('hidden'))}
+function applyUpd200(){
+ try{if(window.__lUpdate&&window.__lUpdate.check){window.__lUpdate.check(true);return}}catch(e){}
+ try{if(window.__syUpdate&&window.__syUpdate.force){window.__syUpdate.force();return}}catch(e){}
+ try{if(window.__syUpdate&&window.__syUpdate.check){window.__syUpdate.check(true);return}}catch(e){}
+ try{location.reload()}catch(e){}}
+window.__syApplyUpdate200=applyUpd200;
+document.addEventListener('pointerdown',function(e){
+ try{var t=e.target;if(!t||!t.closest)return;
+  if(t.closest('#syUpdPill,#lUpdBanner,#syApkUpdateBar'))return;
+  if(!lockOn()||!t.closest('#lockScreen'))return;
+  if(t.closest('#keypad,#pinEntry button,#cancelPin'))return;
+  lpX=e.clientX||0;lpY=e.clientY||0;
+  clearTimeout(lpT);
+  lpT=setTimeout(function(){lpT=null;applyUpd200()},3000);
+ }catch(_){}},true);
+['pointerup','pointercancel'].forEach(function(ev){
+ document.addEventListener(ev,function(){clearTimeout(lpT);lpT=null},true)});
+document.addEventListener('pointermove',function(e){
+ try{if(lpT&&(Math.abs((e.clientX||0)-lpX)>14||Math.abs((e.clientY||0)-lpY)>14)){
+  clearTimeout(lpT);lpT=null}}catch(_){}},true);
 }catch(e){}})();
 </script>
 
@@ -1328,7 +1369,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive199:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive200:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -28841,7 +28882,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-199',SY_SW_VER=358;
+var SY_VERSION='20261226-200',SY_SW_VER=359;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -28855,7 +28896,7 @@ function canApply(manual){if(!manual){try{var _g199=document.getElementById('syG
  if(_g199&&!_g199.classList.contains('sy-gate-hide')&&_g199.style.display!=='none')return false; /*199 門在不自動重載,更新等進站/冷啟*/
  var _ae199=document.activeElement;
  if(_ae199&&(_ae199.tagName==='INPUT'||_ae199.tagName==='TEXTAREA'||_ae199.isContentEditable))return false; /*199 打字中不重載*/
- }catch(e){}}if(!manual&&entered187())return false; /*187 已進站回前台絕不自動重載*/ /*176 進站後只提示不自動重載*/ if(!manual&&(!window.__appReady||Date.now()-(window.__pageT0||0)<90000))return false; /*164 進站優先,開機期不重載*/ try{var _pe0=document.getElementById('pinEntry');if(_pe0&&!_pe0.classList.contains('hidden'))return false;/*160 鎖屏不擋套用*/if(manual)return true;if(userTouched)return false;if(window.__xzSplashPending===false)return false;var _sp=document.getElementById('sySplash');if(_sp&&(_sp.style.display==='none'||_sp.classList.contains('sy-fade')))return false;/*160 鎖屏不擋套用*/}catch(e){}try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(!manual&&_ca&&_ca.started&&Date.now()-_ca.started<12*3600*1000)return false;if(_ca&&_ca.started&&Date.now()-_ca.started>=12*3600*1000){try{localStorage.removeItem('l_call_active')}catch(_e){}}var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
+ }catch(e){}}if(!manual&&entered187())return false; /*187 已進站回前台絕不自動重載*/ /*176 進站後只提示不自動重載*/ if(!manual&&(!window.__appReady||Date.now()-(window.__pageT0||0)<90000))return false; /*164 進站優先,開機期不重載*/ try{var _pe0=document.getElementById('pinEntry');if(!manual&&_pe0&&!_pe0.classList.contains('hidden'))return false;/*200 手動更新鎖屏/PIN直接套用,不要求解鎖*/if(manual)return true;if(userTouched)return false;if(window.__xzSplashPending===false)return false;var _sp=document.getElementById('sySplash');if(_sp&&(_sp.style.display==='none'||_sp.classList.contains('sy-fade')))return false;/*160 鎖屏不擋套用*/}catch(e){}try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(!manual&&_ca&&_ca.started&&Date.now()-_ca.started<12*3600*1000)return false;if(_ca&&_ca.started&&Date.now()-_ca.started>=12*3600*1000){try{localStorage.removeItem('l_call_active')}catch(_e){}}var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
    且不在设置等使用中页面时；判定后等待期间一旦碰/滚/打字也取消（doReload前复检）。 */
  return true}
 function saveDrafts(key){try{var out=[];document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(function(el,i){var v=(el.value!=null?el.value:el.textContent)||'';if(!String(v).trim())return;if(el.tagName==='INPUT'&&['text','search','tel','url','email','number',''].indexOf(el.type||'')<0)return;out.push({id:el.id||'',i:i,v:String(v)})});if(out.length)sessionStorage.setItem(key,JSON.stringify(out));else sessionStorage.removeItem(key)}catch(e){}}
@@ -29089,7 +29130,7 @@ var __fuT=setTimeout(function(){if(forcing)fail('更新下载太久了，先继�
      }).catch(function(){return false});
     })).then(function(rs){return rs.some(Boolean)});
    };
-   Promise.race([cacheShell(),new Promise(function(r){setTimeout(function(){r(false)},20000)})]).then(function(okCache){if(!okCache){fail();return}return waitSw().then(function(){forcing=false;if(!canApply(true)){pendingVer='web'+ver;showUpdPill();try{toast('解锁后自动更新，不打断输密码')}catch(_){}clearTimeout(updTimer);updTimer=setTimeout(function(){if(pendingVer&&!reloading)maybeReload(pendingVer,{manual:true})},3000);return}doReload('web'+ver,true)})});
+   Promise.race([cacheShell(),new Promise(function(r){setTimeout(function(){r(false)},20000)})]).then(function(okCache){if(!okCache){fail();return}return waitSw().then(function(){forcing=false;doReload('web'+ver,true) /*200 鎖屏直接套用*/})});
   }).catch(function(){fail()});
  }).catch(function(){fail('检查更新失败，请确认网络后再试')});
 }
@@ -56510,6 +56551,6 @@ setInterval(function(){
 }catch(e){try{console.error('naFix198',e)}catch(_){}}})();
 </script>
 
-<!--SY_MAIN_END_20261226-199-->
+<!--SY_MAIN_END_20261226-200-->
 </body>
 </html>
