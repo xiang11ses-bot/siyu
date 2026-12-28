@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-179">
+<meta name="sy-version" content="20261226-180">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -771,8 +771,8 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
    壁紙閃:見上方CSS。
    雲同步:定點補丁改閒置同步,見patch168。 */
 (function(){try{
- var lastAct=0,bootT0169=Date.now();
- ['pointerdown','pointermove','keydown','touchmove','wheel'].forEach(function(ev){
+ var lastAct=Date.now(),bootT0169=Date.now(); /*180 開機不算閒置*/
+ ['pointerdown','pointermove','keydown','touchmove','wheel','touchstart','input','click','scroll'].forEach(function(ev){
   document.addEventListener(ev,function(){lastAct=Date.now()},{passive:true,capture:true});
  });
  window.__na168Act=function(){return Date.now()-lastAct};
@@ -859,7 +859,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive179:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive180:1')}catch(e){}
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
   if(latched){if(sp&&sp.style.display!=='none'){sp.style.display='none';sp.style.pointerEvents='none'}}
@@ -5271,8 +5271,8 @@ padding:17px 0;font-size:16px;font-weight:600;letter-spacing:.14em;text-indent:.
 <style id="syStickerCapV77">
 /* 表情包尺寸守卫：聊天容器 img{max-width:100%} 與自訂 CSS 不能把表情包撐大。
    传讯(cx) 130px，其餘聊天 App 112px；保持比例，GIF 照常動。 */
-.cx-row img.cx-sticker,.cx-col img.cx-sticker,img.cx-sticker{width:auto!important;height:auto!important;max-width:min(130px,38vw)!important;max-height:130px!important;object-fit:contain!important;flex:none!important}
-.chat-sticker img,.im-row img.im-sticker,.ig-row img.im-sticker,.dm-row img.im-sticker,.moru-row img.moru-sticker,img.im-sticker,img.moru-sticker,img.th-sticker{width:auto!important;height:auto!important;max-width:min(112px,34vw)!important;max-height:112px!important;object-fit:contain!important;flex:none!important}
+.cx-row img.cx-sticker,.cx-col img.cx-sticker,img.cx-sticker{width:min(130px,38vw)!important;height:min(130px,38vw)!important;max-width:min(130px,38vw)!important;max-height:130px!important;object-fit:contain!important;flex:none!important}
+.chat-sticker img,.im-row img.im-sticker,.ig-row img.im-sticker,.dm-row img.im-sticker,.moru-row img.moru-sticker,img.im-sticker,img.moru-sticker,img.th-sticker{width:min(112px,34vw)!important;height:min(112px,34vw)!important;max-width:min(112px,34vw)!important;max-height:112px!important;object-fit:contain!important;flex:none!important}
 .chat-sticker,.im-stkcol,.dm-stkcol{max-width:min(112px,34vw)!important}
 .cx-col:has(>img.cx-sticker){max-width:min(130px,38vw)!important}
 </style>
@@ -28218,7 +28218,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-179',SY_SW_VER=338;
+var SY_VERSION='20261226-180',SY_SW_VER=339;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -32702,6 +32702,23 @@ function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);
 function secret(k){return /cookie|token|secret|api[_-]?key|passw/i.test(k)}
 function say(t){statusTxt=t;var el=$('sySyncStatus');if(el)el.textContent=t}
 function fmtTime(ts){if(!ts)return'从未';var d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+/*180 雲同步只在後台掛著或閒置滿3分鐘才自動跑,使用中絕不打包/上傳/下載套用;
+  手動「立即同步」不受限;本機空的新設備恢復不受限(沒東西可打斷)。*/
+var IDLE180=180000;
+function syncAllowed180(manual){
+ if(manual)return true;
+ if(document.hidden)return true;
+ try{if(document.querySelector('input:focus,textarea:focus,[contenteditable="true"]:focus'))return false}catch(e){}
+ return !!(window.__na168Act&&window.__na168Act()>=IDLE180);
+}
+function scheduleAuto180(delay){
+ clearTimeout(debounceTimer);
+ debounceTimer=setTimeout(function(){
+  try{if(meta().autoSyncPauseUntil&&Date.now()<meta().autoSyncPauseUntil){scheduleAuto180(60000);return}}catch(e){}
+  if(!syncAllowed180(false)){scheduleAuto180(15000);return}
+  syncNow(false);
+ },delay||15000);
+}
 /* ---------- 本机数据打包/还原 ---------- */
 function collectStorage(){
  var out={},LSX=window.LSX;if(!LSX)return out;
@@ -32969,7 +32986,7 @@ async function fetchRemoteMeta(uid){
  if(r.status!==200)throw new Error('读取云端失败（HTTP '+r.status+'）');
  return Array.isArray(r.json)&&r.json.length?r.json[0]:null;
 }
-async function download(uid,remote){
+async function download(uid,remote,manual){
  /* 20261226-53 刷新循环根治：同一份云端数据下载过就不再重复下载+重载。
     旧版梦角名单为空时 upload 转 download、download 后重载、名单还是空、
     又 upload 转 download……页面就 splash→桌面→splash 无限循环。 */
@@ -32984,6 +33001,7 @@ async function download(uid,remote){
   if(r.status!==200||!r.json||!r.json.length)throw new Error('云端数据不完整（缺第 '+(i+1)+' 块），本地数据未改动');
   parts.push(r.json[0].data);
  }
+ if(!syncAllowed180(manual)&&localHasData()){say('使用中不打断，云端数据等切到后台或闲置3分钟后自动同步');scheduleAuto180(15000);return} /*180*/
  var str=await gunzipB64(remote.enc,parts.join(''));
  var payload=JSON.parse(str);
  await savePreBackup();
@@ -33000,10 +33018,10 @@ async function upload(uid,manual){
   var _m=meta();
   /* 本机只剩空壳（无布局/壁纸/字卡/聊天）时不上传覆盖云端，先下载恢复 */
   var _rich=['l_free_layout_v1','l_home_wall','l_lock_wall','l_reply_cards','l_cardlib'].some(function(k){return _st[k]&&String(_st[k]).length>20})||Object.keys(_st).some(function(k){return /_log_|l_cx_|l_moru_/.test(k)&&String(_st[k]).length>20});
-  if(_m.lastHash&&!_rich){say('本机数据不完整，已暂停上传避免覆盖云端；正在从云端恢复…');var _r2=await fetchRemoteMeta(uid);if(_r2){await download(uid,_r2);return}say('本机数据不完整，云端也没有数据，已暂停上传');return}
+  if(_m.lastHash&&!_rich){say('本机数据不完整，已暂停上传避免覆盖云端；正在从云端恢复…');var _r2=await fetchRemoteMeta(uid);if(_r2){await download(uid,_r2,manual);return}say('本机数据不完整，云端也没有数据，已暂停上传');return}
   if(!Array.isArray(_chars)||!_chars.length){ /* 空名单永不上传覆盖云端（清过数据/新装先从云端恢复） */
    say('本机梦角名单是空的，已暂停上传避免覆盖云端；正在从云端恢复…');
-   var _remote=await fetchRemoteMeta(uid);if(_remote){await download(uid,_remote);return}
+   var _remote=await fetchRemoteMeta(uid);if(_remote){await download(uid,_remote,manual);return}
    say('本机梦角名单是空的，云端也没有数据，已暂停上传');return}}catch(e){if(e&&/云端/.test(e.message||''))throw e}
  if(!manual&&Date.now()-lastUploadAt<MIN_UPLOAD_GAP){dirty=true;say('已同步 · 稍后自动上传');return}
  lastUploadAt=Date.now();
@@ -33013,6 +33031,7 @@ async function upload(uid,manual){
  var packed=await gzipB64(str);
  if(!manual&&packed.data.length>AUTO_CAP){dirty=true;try{var _mm=meta();_mm.autoSyncPauseUntil=Date.now()+30*60*1000;setMeta(_mm)}catch(e){}say('数据较多，自动同步先暂停30分钟避免卡顿；到设置点「立即同步」可手动上传，本地数据不受影响');return} /*168 大包冷卻不循環整理*/
  if(packed.data.length>CAP)throw new Error('数据太大了（约 '+Math.round(packed.data.length/1024/1024)+'MB，上限 30MB），云端同步已暂停，本地数据不受影响。可以先删一些大视频/语音再试');
+ if(!syncAllowed180(manual)){dirty=true;say('使用中不打断，云端同步等切到后台或闲置3分钟后自动进行');scheduleAuto180(15000);return} /*180 打包中回前台就停,不上傳*/
  var chunks=[];for(var i=0;i<packed.data.length;i+=CHUNK)chunks.push(packed.data.slice(i,i+CHUNK));
  var now=new Date().toISOString();
  for(var c=0;c<chunks.length;c++){
@@ -33056,6 +33075,7 @@ function localHasData(){
 async function syncNow(manual){
  if(busy)return;var s=sess();
  if(!s||!s.user_id){say('登录后自动同步');return}
+ if(!syncAllowed180(manual)&&localHasData()){say('使用中不打断，云端同步等切到后台或闲置3分钟后自动进行');scheduleAuto180(15000);return} /*180*/
  if(!navigator.onLine){dirty=true;var m0=meta();m0.dirtyAt=m0.dirtyAt||Date.now();setMeta(m0);
   say('当前离线，联网后自动同步');return}
  busy=true;
@@ -33068,12 +33088,12 @@ async function syncNow(manual){
   var sig=await signature();
   var localChanged=dirty||(m.lastHash&&sig!==lastSig&&lastSig!=='')||(m.lastSig&&sig!==m.lastSig)||!!m.dirtyAt;
   if(!localChanged&&m.lastHash&&remote.hash===m.lastHash&&remoteAt<=(m.lastSyncedAt||0)+1000){say('已同步 · '+fmtTime(m.lastSyncedAt||remoteAt));return} /*167 本地有改動先上傳,不被雲端未變擋掉*/
-  if(!localHasData()){await download(s.user_id,remote);return}
+  if(!localHasData()){await download(s.user_id,remote,manual);return}
   if(remoteAt>(m.lastSyncedAt||0)+1000){
    var localAt=m.dirtyAt||0;
    if(localChanged&&localAt>remoteAt){await upload(s.user_id,manual);return}
    if(!manual&&firstSyncDone&&localHasData()){say('云端有新数据，下次打开网站时自动同步（不会打断当前聊天）');return}
-   await download(s.user_id,remote);return;
+   await download(s.user_id,remote,manual);return;
   }
   if(localChanged||manual&&remote.hash!==undefined){
    /* 手动同步时也核对内容哈希，避免无谓上传 */
@@ -33084,20 +33104,20 @@ async function syncNow(manual){
  }catch(e){
   dirty=true;
   say('同步没成功：'+((e&&e.message)||e)+'，稍后自动重试');
-  if(!/数据太大了|还没开通/.test(String((e&&e.message)||e))){clearTimeout(debounceTimer);debounceTimer=setTimeout(function(){syncNow(false)},60000)} /*168 失敗自動重試,大包不循環*/
+  if(!/数据太大了|还没开通/.test(String((e&&e.message)||e))){clearTimeout(debounceTimer);scheduleAuto180(60000)} /*168 失敗自動重試,大包不循環*/
  }finally{busy=false;firstSyncDone=true}
 }
 var debounceTimer=null;
 function markDirty(){
  dirty=true;var m=meta();if(!m.dirtyAt){m.dirtyAt=Date.now();setMeta(m)}
  clearTimeout(debounceTimer);
- debounceTimer=setTimeout(function _idle168(){try{if(meta().autoSyncPauseUntil&&Date.now()<meta().autoSyncPauseUntil)return}catch(e){}if(window.__na168Act&&window.__na168Act()<15000){debounceTimer=setTimeout(_idle168,5000);return}syncNow(false)},DEBOUNCE); /*168 操作中不同步打包*/
+ scheduleAuto180(DEBOUNCE); /*180 只排程,後台/閒置3分鐘才跑*/
 }
 function mountUI(){
  var sec=$('sec-data');if(!sec||$('sySyncCard'))return;
  var card=document.createElement('div');card.className='settings-card';card.id='sySyncCard';
  card.style.marginTop='12px';
- card.innerHTML='<h3>账号云端同步</h3><p>梦角、字卡、聊天、设置、表情包和语音库会跟着你的账号同步，换手机或打开安卓版登录同一个账号就能接着用。改动后自动上传，冲突时以最后修改的为准，覆盖前会自动备份本机数据。</p>'+
+ card.innerHTML='<h3>账号云端同步</h3><p>梦角、字卡、聊天、设置、表情包和语音库会跟着你的账号同步，换手机或打开安卓版登录同一个账号就能接着用。改动后只在切到后台或闲置3分钟时自动上传，使用中不打断（点「立即同步」可手动马上同步），冲突时以最后修改的为准，覆盖前会自动备份本机数据。</p>'+
   '<div id="sySyncStatus" class="subnote" style="margin:8px 0">'+(meta().lastSyncedAt?('已同步 · '+fmtTime(meta().lastSyncedAt)):statusTxt)+'</div>'+ /*167 狀態顯示真時間*/
   '<div class="backup-actions"><button class="pri" id="sySyncNow" type="button">立即同步</button>'+
   '<button id="sySyncRestore" type="button">恢复覆盖前备份</button></div>';
@@ -33127,20 +33147,20 @@ async function start(){
   document.addEventListener('visibilitychange',function(){if(document.hidden&&dirty)syncNow(false)}); /*167 切後台前上傳*/
   /* 变化侦测：签名变了就防抖上传 */
   setInterval(async function(){
-   if(busy||document.hidden||!window.__syGatePassed)return;
+   if(busy||!window.__syGatePassed||!syncAllowed180(false))return; /*180 使用中不掃簽名*/
    var sig=await signature().catch(function(){return lastSig});
    if(sig!==lastSig){lastSig=sig;markDirty()}
   },60000);
   document.addEventListener('visibilitychange',function(){
    if(document.visibilityState==='hidden'&&dirty)syncNow(false);
-   if(document.visibilityState==='visible'&&window.__syGatePassed&&Date.now()-lastVisibleSync>5*60*1000){lastVisibleSync=Date.now();syncNow(false)}
+   if(document.visibilityState==='visible'&&dirty)scheduleAuto180(15000); /*180 回前台不同步,等閒置*/
   });
-  window.addEventListener('online',function(){if(dirty)syncNow(false)});
+  window.addEventListener('online',function(){if(dirty)scheduleAuto180(5000)}); /*180*/
  },500);
 }
 window.__syMarkDirty=markDirty;
 window.__sySync={syncNow:syncNow,collectAll:collectAll,applyAll:applyAll,signature:signature,
- _setDirty:function(v){dirty=!!v},_status:function(){return statusTxt}};
+ _setDirty:function(v){dirty=!!v},_status:function(){return statusTxt},_allowed180:syncAllowed180};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
@@ -55481,6 +55501,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-179-->
+<!--SY_MAIN_END_20261226-180-->
 </body>
 </html>
