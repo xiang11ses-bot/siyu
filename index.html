@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-225">
+<meta name="sy-version" content="20261226-226">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#2e2547">
 <style id="syFix222Css">/*222 首幀不裸白;自用鎖屏首幀在*/html,body{background:#2e2547}
@@ -945,7 +945,7 @@ setTimeout(tapSplash214,5000);setTimeout(tapSplash214,9000);
 /*213 舊殼核彈:原生版比頁面新=舊SW在餵舊殼。擋SW註冊、註銷全部SW、
   刪殼CacheStorage(IDB/localStorage數據不動),重載一次拿內置殼。*/
 (function(){try{
-var PAGE213='20261226-225';
+var PAGE213='20261226-226';
 function nat213(){var n='';try{if(window.SiyuNative&&SiyuNative.version){
  var m=String(SiyuNative.version()).match(/(\d{8}-\d+)/);if(m)n=m[1]}}catch(e){}
  try{var mm=String(window.__syAppVer||'').match(/(\d{8}-\d+)/);
@@ -1201,7 +1201,7 @@ window.__syIdb209={open:open209,schema:SCHEMA209,fakeStore:fakeStore209};
 /*210 iOS外面更新點不動(head第一幀):單一權威鈕,touchstart/pointerdown即觸發不靠click,
   立刻回饋,不進站不登入不解鎖套用新殼。舊207/208鈕隱藏防疊層吃點。*/
 (function(){try{
-var VER210='20261226-225',fired210=0;
+var VER210='20261226-226',fired210=0;
 function $(id){return document.getElementById(id)}
 function vis210(e){return !!(e&&e.style.display!=='none'&&!e.classList.contains('hidden')&&!e.classList.contains('sy-gate-hide')&&!e.classList.contains('sy-fade'))}
 function outside210(){return vis210($('sySplash'))||vis210($('syGate'))||vis210($('lockScreen'))||vis210($('pinEntry'))||!window.__appReady}
@@ -1281,7 +1281,7 @@ else ensure210();
 (function(){try{
 function fix211(){try{
  var b=document.getElementById('syOutside210');if(!b||/正在更新/.test(b.textContent))return;
- var page='20261226-225',nat='';
+ var page='20261226-226',nat='';
  try{if(window.SiyuNative&&SiyuNative.version){
   var m=String(SiyuNative.version()).match(/(\d{8}-\d+)/);if(m)nat=m[1]}}catch(e){}
  try{var mm=String(window.__syAppVer||'').match(/(\d{8}-\d+)/);
@@ -1664,7 +1664,7 @@ setTimeout(function(){clearInterval(poll)},300000);
   點開屏/鎖屏死區立刻進;5秒開屏還在自動進;覆蓋層掃除;版本鈕第一幀。
   只掀封面/露門露鎖,不繞登入門/密碼,不碰資料佈局。*/
 (function(){try{
-var VER208='20261226-225',t0=Date.now(),forced208=false;
+var VER208='20261226-226',t0=Date.now(),forced208=false;
 function $(id){return document.getElementById(id)}
 function vis208(e){return !!(e&&e.style.display!=='none'&&!e.classList.contains('hidden')&&!e.classList.contains('sy-gate-hide')&&!e.classList.contains('sy-fade'))}
 function outside208(){return vis208($('sySplash'))||vis208($('syGate'))||vis208($('lockScreen'))||vis208($('pinEntry'))||!window.__appReady}
@@ -2886,7 +2886,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive225:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive226:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -7329,7 +7329,7 @@ document.addEventListener('visibilitychange',function(){
 /*207 入口救援(head第一幀):外面版本+更新不依賴尾部解析;開屏看門狗;
   門 iOS touchstart 掃覆蓋層;同站連結永不白屏。資料/佈局不動。*/
 (function(){try{
-var VER207='20261226-225';
+var VER207='20261226-226';
 function $(id){return document.getElementById(id)}
 function outside207(){
  var sp=$('sySplash'),g=$('syGate'),l=$('lockScreen'),p=$('pinEntry');
@@ -19437,7 +19437,9 @@ function letterNotice(letter,isReply){
 }
 function addPetLetter(title,body,isReply=false,cid){
  const ch=charById(cid)||randomChar();
- const letter={id:uid(),from:'pet',cid:ch?ch.id:null,title:title||'给你的信',body:body||composeLetterBody(cid),ts:Date.now(),read:false,reply:isReply,paper:KL_PAPERS[Math.floor(Math.random()*KL_PAPERS.length)].id};
+ try{if(window.__na204&&__na204.maybeChange226)__na204.maybeChange226(ch?ch.id:cid)}catch(e){}
+ const sal226=(window.__na204&&__na204.remark)?__na204.remark(ch?ch.id:cid):userName(); /*226 写信称呼=昵称库备注*/
+ const letter={id:uid(),from:'pet',cid:ch?ch.id:null,toName:sal226,title:title||'给你的信',body:sal226+'：\n'+(body||composeLetterBody(cid)),ts:Date.now(),read:false,reply:isReply,paper:KL_PAPERS[Math.floor(Math.random()*KL_PAPERS.length)].id};
  LET.unshift(letter);saveLet();letterNotice(letter,isReply);
  if(activeScreen==='lettersScreen')RENDER.lettersScreen();
  return letter;
@@ -19458,7 +19460,7 @@ try{(function(){
   const paper=mel('article','kl-paper p-'+pp.id+' kl-in');
   const stamp=mel('i','kl-pstamp');stamp.append(mel('span','',(mine?userName():cName(letterChar(x))).slice(0,1).toUpperCase()));
   paper.append(mel('i','kl-tape'),stamp,
-   mel('div','kl-to','To. '+(mine?cName(letterChar(x)):userName())),
+   mel('div','kl-to','To. '+(mine?cName(letterChar(x)):(x.toName||((window.__na204&&__na204.remark)?__na204.remark(x.cid):userName())))), /*226*/
    mel('h2','kl-ti',x.title||'无题'),
    mel('div','kl-bd',x.body||''));
   const fm=mel('div','kl-fm','From. '+(mine?userName():cName(letterChar(x)))+' ♡');
@@ -19474,7 +19476,7 @@ try{(function(){
    curLetterFresh=false;
    const st=mel('div','kl-stage p-'+pp.id);
    st.innerHTML='<div class="kl-benv"><div class="kl-bback"></div><div class="kl-bletter"></div><div class="kl-bfront"><span class="kl-bto"></span></div><div class="kl-bflap"></div><div class="kl-bseal">♥</div></div><div class="kl-hint">Tap to open<small>轻点拆信</small></div>';
-   st.querySelector('.kl-bto').textContent='To. '+userName();
+   st.querySelector('.kl-bto').textContent='To. '+(x.toName||((window.__na204&&__na204.remark)?__na204.remark(x.cid):userName())); /*226*/
    let opened=false;
    st.onclick=()=>{if(opened)return;opened=true;st.classList.add('open');setTimeout(()=>{st.remove();showPaper()},1250)};
    bd.append(st);
@@ -30528,7 +30530,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-225',SY_SW_VER=384;
+var SY_VERSION='20261226-226',SY_SW_VER=385;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -50667,6 +50669,85 @@ inject204();outside204();
 window.__na204.outside=outside204;
 }catch(e){}})();
 </script>
+<script type="text/plain" data-sy216="syNick226" id="syNick226">
+/*226 昵称库概率:每位梦角自己设,每次打开网站/他写信时按概率随机换备注*/
+(function(){try{
+if(window.__syNick226)return;window.__syNick226=1;
+var PKEY='l_nick_prob_v1';
+function lsGet(k){try{var v=(window.LSX&&LSX.getItem(k));if(v!=null)return v}catch(e){}try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{if(window.LSX)LSX.setItem(k,v)}catch(e){}try{localStorage.setItem(k,v)}catch(e){}}
+function probs(){try{var o=JSON.parse(lsGet(PKEY)||'null');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
+function probOf(cid){var v=+probs()[cid||'self'];return isFinite(v)?Math.max(0,Math.min(100,v)):0}
+function setProb(cid,v){var o=probs();o[cid||'self']=Math.max(0,Math.min(100,Math.round(+v||0)));
+ lsSet(PKEY,JSON.stringify(o));
+ if(window.__syMarkDirty)try{__syMarkDirty()}catch(e){}
+ return o[cid||'self']}
+function maybeChange(cid){
+ try{
+  if(!window.__na204)return false;
+  cid=cid||'self';
+  var e=__na204.lib(cid),p=probOf(cid);
+  if(!e||!e.lib||e.lib.length<2||p<=0)return false;
+  if(Math.random()*100>=p)return false;
+  __na204.repick(cid);return true;
+ }catch(e){return false}}
+function curCid(){
+ var sel=document.getElementById('nameCharSel');
+ if(sel&&sel.value)return sel.value;
+ try{if(typeof loadCharacters==='function'){var l=loadCharacters();if(l.length)return l[0].id}}catch(e){}
+ return 'self'}
+function injectProb(){
+ try{
+  var card=document.getElementById('na204Card');if(!card)return;
+  if(card.querySelector('#na226ProbRow'))return;
+  var cid=curCid();
+  var row=document.createElement('div');
+  row.id='na226ProbRow';row.className='na226-prob-row';
+  row.innerHTML='<span>随机换备注的概率</span>'
+   +'<input type="number" min="0" max="100" id="na226Prob" value="'+probOf(cid)+'"><small>%</small>';
+  var note=document.createElement('p');note.className='subnote';note.style.margin='6px 0 0';
+  note.textContent='每次打开网站、他写信给你时，按这个概率从昵称库里随机换一个备注。写信的称呼和截图顶上都是他挑的备注。0 就是不换。';
+  card.appendChild(row);card.appendChild(note);
+  var inp=row.querySelector('#na226Prob');
+  inp.onchange=function(){inp.value=setProb(cid,inp.value)};
+ }catch(e){}}
+setInterval(injectProb,1500);injectProb();
+/* 打开网站 roll 一次:库里每位梦角按自己的概率 */
+setTimeout(function(){
+ try{
+  var o={};try{o=JSON.parse(lsGet('l_nick_lib_v1')||'{}')||{}}catch(e){}
+  Object.keys(o).forEach(function(cid){maybeChange(cid)});
+ }catch(e){}
+},2500);
+if(window.__na204){__na204.maybeChange226=maybeChange;__na204.prob226=probOf;__na204.setProb226=setProb}
+window.__syNick226Api={prob:probOf,setProb:setProb,maybeChange:maybeChange};
+}catch(e){}})();
+</script>
+<style id="syFlame226Css">
+/*226 续火花设置:横排标签,干净列表(全局input宽度曾把标签挤成竖排)*/
+#sparkSetBox .settings-card,#sec-huohua .settings-card{padding:18px 16px}
+#sparkSetBox h3,#sec-huohua h3{font-size:16px;margin:0 0 6px}
+#sparkSetBox p,#sec-huohua p{font-size:12.5px;line-height:1.6;color:#8a8a92}
+#sparkSetBox .na103-frow,#sec-huohua .na103-frow{display:flex!important;align-items:center!important;gap:10px!important;padding:13px 2px;margin:0!important;border-top:1px solid #f2f2f5}
+#sparkSetBox .na103-frow>span:first-child,#sec-huohua .na103-frow>span:first-child{flex:1 1 auto!important;min-width:0!important;white-space:normal!important;word-break:keep-all;overflow-wrap:break-word;font-size:14px;line-height:1.45;color:#2b2d33}
+#sparkSetBox .na103-frow input[type=number],#sec-huohua .na103-frow input[type=number]{flex:0 0 84px!important;width:84px!important;max-width:84px!important;margin:0!important;padding:9px 8px!important;text-align:center;border:1px solid #e8e8ec;border-radius:10px}
+#sparkSetBox .na103-frow small,#sec-huohua .na103-frow small{flex:0 0 28px!important;width:28px!important;white-space:nowrap;color:#9a9aa0}
+#sparkSetBox .na103-frow .pin-sw,#sec-huohua .na103-frow .pin-sw{flex:none!important}
+#sparkSetBox .spk-set-row{display:flex;align-items:center;gap:12px;padding:13px 2px}
+#sparkSetBox .spk-set-row>div:first-child{flex:1;min-width:0}
+#sparkSetBox .spk-switch{flex:none}
+#sparkSetBox .spk-mode{display:flex;gap:6px}
+#sparkSetBox .spk-mode button{flex:1;white-space:nowrap}
+#sec-huohua .hh-set-row{display:flex;align-items:center;gap:14px;padding:13px 2px}
+#sec-huohua .hh-grow{flex:1;min-width:0}
+#sec-huohua .hh-switch{flex:none}
+#sec-huohua .hh-mode-opt{display:flex;align-items:flex-start;gap:11px;text-align:left;width:100%;box-sizing:border-box}
+#na204Card .na226-prob-row{display:flex;align-items:center;gap:10px;padding:13px 2px;margin-top:10px;border-top:1px solid #f2f2f5}
+#na204Card .na226-prob-row>span:first-child{flex:1 1 auto;min-width:0;white-space:normal;word-break:keep-all;font-size:14px;line-height:1.45}
+#na204Card .na226-prob-row input[type=number]{flex:0 0 84px;width:84px;max-width:84px;margin:0;padding:9px 8px;text-align:center;border:1px solid #e8e8ec;border-radius:10px}
+#na204Card .na226-prob-row small{flex:0 0 28px;width:28px;white-space:nowrap;color:#9a9aa0}
+</style>
+
 
 <!--NA132-END-->
 <!--NA133-START-->
@@ -58472,7 +58553,7 @@ setInterval(function(){
 }catch(e){try{console.error('naFix198',e)}catch(_){}}})();
 </script>
 
-<!--SY_MAIN_END_20261226-225-->
+<!--SY_MAIN_END_20261226-226-->
 
 <script type="text/plain" data-sy216="naFix205" id="naFix205">
 /*205 切后台回来绝不重新加载:进站后自动更新只出药丸,手动点才套用。
@@ -58558,8 +58639,22 @@ body.sy206-kb *{transition:none!important}
 (function(){try{
 var KEY206='l_flame_mode206',userPickAt=0;
 function ls206(){try{return window.LSX||window.localStorage}catch(e){return null}}
-function auth206(){try{var o=JSON.parse((ls206()||{}).getItem?ls206().getItem(KEY206):null);return o&&(o.mode==='history'||o.mode==='today')?o.mode:''}catch(e){return ''}}
-function setAuth206(m){try{ls206().setItem(KEY206,JSON.stringify({mode:m,at:Date.now()}))}catch(e){}}
+function auth206(){ /*226 权威读三处取最新:sy_本地键不进云同步,旧云端盖不回来*/
+ var best=null;
+ [KEY206,'sy_flame_mode226'].forEach(function(k){
+  [ls206(),window.localStorage].forEach(function(st){
+   try{var o=JSON.parse(st&&st.getItem?st.getItem(k):null);
+    if(o&&(o.mode==='history'||o.mode==='today')&&(!best||(o.at||0)>=(best.at||0)))best=o;
+   }catch(e){}
+  });
+ });
+ return best?best.mode:''}
+function setAuth206(m){
+ var v=JSON.stringify({mode:m,at:Date.now()});
+ [KEY206,'sy_flame_mode226'].forEach(function(k){
+  try{ls206().setItem(k,v)}catch(e){}
+  try{localStorage.setItem(k,v)}catch(e){}
+ })}
 function curMode206(){
  try{if(window.__spark&&__spark.mode)return __spark.mode()}catch(e){}
  try{if(window.__huohuaApi&&__huohuaApi.state)return __huohuaApi.state().startMode||''}catch(e){}
@@ -58571,28 +58666,43 @@ function applyMode206(m){
  return false;
 }
 /* 自用恢复:有 history 进度快照却停在 today = 选过回填被更新重置 */
+function historyEvidence206(){
+ try{
+  var st=window.__huohuaApi&&__huohuaApi.state&&__huohuaApi.state();
+  if(st&&st.modes&&st.modes.history&&(st.modes.history.days>0||st.modes.history.last))return true;
+ }catch(e){}
+ try{ /*226 siyu:云端把mode盖回today,但天数已是回填算的(早于12-24或>5天)*/
+  var raw=(ls206()||{}).getItem?ls206().getItem('l_spark_v1'):null;
+  var sp=raw?JSON.parse(raw):null;
+  if(sp&&sp.by)for(var k in sp.by){var b=sp.by[k];
+   if(b&&((b.days||0)>5||(b.last&&b.last<'2026-12-24')))return true}
+ }catch(e){}
+ return false}
 function recover206(){
  var a=auth206(),cur=curMode206();
  if(!cur)return;
- if(a&&a!==cur&&Date.now()-userPickAt>3000){applyMode206(a);return}
- if(!a){
-  try{
-   var st=window.__huohuaApi&&__huohuaApi.state&&__huohuaApi.state();
-   if(st&&st.startMode==='today'&&st.modes&&st.modes.history&&(st.modes.history.days>0||st.modes.history.last)){
-    setAuth206('history');applyMode206('history');return;
-   }
-  }catch(e){}
-  setAuth206(cur); /* 首次:把当前选择记为权威,之后更新/云端不许改 */
+ if(Date.now()-userPickAt<=3000)return; /*226 刚亲手点完,等它自己切完*/
+ /*226 铁律:自动恢复永不切回today,只有亲手点才行*/
+ if(cur==='history'){if(a!=='history')setAuth206('history');return}
+ /* cur==='today' */
+ if(a==='history'||historyEvidence206()){
+  setAuth206('history');applyMode206('history');return;
  }
+ if(!a)setAuth206(cur); /* 首次:记当前为权威 */
 }
 /* 用户亲手点起算方式 = 新权威 */
 document.addEventListener('click',function(e){
+ /*226 自用按钮带说明文字,旧版精确比对认不到亲手选的回填,15秒后被切回today*/
  var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;
- var t=(b.textContent||'').trim();
- if(t==='按聊天记录回填'||t==='从今天开始'){
-  userPickAt=Date.now();
-  setAuth206(t==='按聊天记录回填'?'history':'today');
+ var m=b.dataset&&b.dataset.hhStartmode;
+ if(m!=='history'&&m!=='today'){
+  var t=(b.textContent||'').trim();
+  if(t.indexOf('按聊天记录回填')===0)m='history';
+  else if(t.indexOf('从今天开始')===0)m='today';
+  else return;
  }
+ userPickAt=Date.now();
+ setAuth206(m);
 },true);
 [800,2500,6000].forEach(function(t){setTimeout(recover206,t)});
 setInterval(recover206,15000);
