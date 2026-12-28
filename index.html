@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-197">
+<meta name="sy-version" content="20261226-198">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#2e2547">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -1073,7 +1073,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive197:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive198:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -28578,7 +28578,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-197',SY_SW_VER=356;
+var SY_VERSION='20261226-198',SY_SW_VER=357;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -34531,7 +34531,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .dy-feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;position:relative}
 .na-root .dy-feed::-webkit-scrollbar{display:none}
 .na-root .dy-vid{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;background:#000}
-.na-root .dy-img{position:absolute;inset:0;width:100%;height:100%;object-fit:na_cover}
+.na-root .dy-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .na-root .dy-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 16%,transparent 66%,rgba(0,0,0,.35));pointer-events:none}
 .na-root .dy-top{position:absolute;top:0;left:0;right:0;padding:15px 11px 8px;display:flex;align-items:center;gap:7px;z-index:5;text-shadow:0 1px 6px rgba(0,0,0,.55)}
 .na-root .dy-top .tabs{flex:1;display:flex;justify-content:center;gap:12px;font-size:15px;white-space:nowrap;overflow:hidden}
@@ -34619,7 +34619,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .dy-chat .prev{color:#9a9ba3;font-size:13.5px;display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:235px}
 .na-root .dy-chat na_time{margin-left:auto;color:#b9bac1;font-size:12.5px;align-self:flex-start;padding-top:6px;flex:0 0 auto}
 .na-root .dy-prof-head{position:relative;color:#fff;flex:0 0 auto}
-.na-root .dy-prof-head>img{position:absolute;inset:0;width:100%;height:100%;object-fit:na_cover}
+.na-root .dy-prof-head>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .na-root .dy-prof-head .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,.42) 62%,rgba(0,0,0,.62))}
 .na-root .dy-prof-head .inner{position:relative;padding:15px 15px 30px}
 .na-root .dy-prof-top{display:flex;align-items:center;gap:9px}
@@ -34651,7 +34651,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .dy-ptabs span{padding-bottom:11px}
 .na-root .dy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px 0 14px}
 .na-root .dy-grid .cell{position:relative;aspect-ratio:3/4;background:#222;overflow:hidden;padding:0;min-height:0}
-.na-root .dy-grid img{width:100%;height:100%;object-fit:na_cover;display:block}
+.na-root .dy-grid img{width:100%;height:100%;object-fit:cover;display:block}
 .na-root .dy-grid .pin-tag{position:absolute;left:6px;top:6px;background:#ffd60a;color:#161823;font-size:12px;font-weight:700;border-radius:4px;padding:2px 7px}
 .na-root .dy-grid .plays{position:absolute;left:7px;bottom:7px;font-size:12.5px;font-weight:600;color:#fff;display:flex;gap:4px;align-items:center;text-shadow:0 1px 4px rgba(0,0,0,.75)}
 .na-root .dy-grid .plays svg{width:12px;height:12px}
@@ -34683,7 +34683,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .xhs-feed::-webkit-scrollbar{display:none}
 .na-root .water{columns:2;column-gap:4px;padding:4px}
 .na-root .note{break-inside:avoid;background:#fff;border-radius:7px;overflow:hidden;margin-bottom:4px;text-align:left;width:100%;padding:0;display:block;position:relative}
-.na-root .note .na_cover{display:block;width:100%;object-fit:na_cover}
+.na-root .note .na_cover{display:block;width:100%;object-fit:cover}
 .na-root .note .play-badge{position:absolute;right:7px;top:7px;width:23px;height:23px;border-radius:50%;background:rgba(0,0,0,.38);display:grid;place-items:center;color:#fff}
 .na-root .note .play-badge svg{width:11px;height:11px;margin-left:2px}
 .na-root .note .pin-tag{position:absolute;left:7px;top:7px;background:#ff2442;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
@@ -34711,7 +34711,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .dt-carousel{position:relative;flex:0 0 auto;background:#f4f4f4}
 .na-root .dt-slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .na-root .dt-slides::-webkit-scrollbar{display:none}
-.na-root .dt-slides img{flex:0 0 100%;width:100%;height:335px;object-fit:na_cover;scroll-snap-align:start;display:block}
+.na-root .dt-slides img{flex:0 0 100%;width:100%;height:335px;object-fit:cover;scroll-snap-align:start;display:block}
 .na-root .dt-count{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;border-radius:999px;padding:3px 9px}
 .na-root .dt-dots{display:flex;gap:5px;justify-content:center;padding:9px 0 2px;background:#fff}
 .na-root .dt-dots i{width:6px;height:6px;border-radius:50%;background:#ddd}
@@ -34751,7 +34751,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .xhs-chat na_time{color:#bbb;font-size:12.5px;display:block}
 .na-root .xhs-chat .unread{display:inline-grid;place-items:center;background:#ff2442;color:#fff;font-size:12px;font-weight:700;border-radius:999px;min-width:21px;height:21px;padding:0 6px;margin-top:8px}
 .na-root .xhs-prof-head{position:relative;color:#fff;flex:0 0 auto}
-.na-root .xhs-prof-head>img{position:absolute;inset:0;width:100%;height:100%;object-fit:na_cover}
+.na-root .xhs-prof-head>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .na-root .xhs-prof-head .veil{position:absolute;inset:0;background:rgba(38,38,42,.55)}
 .na-root .xhs-prof-head .inner{position:relative;padding:15px 16px 34px}
 .na-root .xhs-prof-top{display:flex;align-items:center;gap:14px}
@@ -34973,7 +34973,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .mkt-phead b{font-size:16.5px;flex:1;text-align:center}
 .na-root .mkt-pbody{flex:1;overflow-y:auto;scrollbar-width:none}
 .na-root .mkt-pbody::-webkit-scrollbar{display:none}
-.na-root .mkt-hero{width:100%;height:360px;object-fit:na_cover;display:block;background:#f4f4f4}
+.na-root .mkt-hero{width:100%;height:360px;object-fit:cover;display:block;background:#f4f4f4}
 .na-root .mkt-sec{padding:16px 16px 4px}
 .na-root .mkt-sec .ttl{font-size:17px;line-height:1.5;font-weight:600;margin:7px 0 5px}
 .na-root .mkt-sec .sub2{color:#aaa;font-size:12.5px}
@@ -34987,7 +34987,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .mkt-bar .solid{flex:1.25;background:#ff2442;color:#fff;border-radius:999px;padding:13px;font-size:15px;font-weight:700;min-height:0}
 .na-root .mkt-bar .solid:disabled{background:#ddd}
 .na-root .cart-row{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid #f5f5f5}
-.na-root .cart-row img{width:66px;height:66px;border-radius:13px;object-fit:na_cover;flex:0 0 auto}
+.na-root .cart-row img{width:66px;height:66px;border-radius:13px;object-fit:cover;flex:0 0 auto}
 .na-root .cart-row b{font-size:14.5px;display:block;line-height:1.45}
 .na-root .cart-row .rm{color:#bbb;font-size:12px;padding:4px;min-height:28px}
 .na-root .mkt-total{flex:1;font-size:14px;color:#666}
@@ -34999,7 +34999,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .ck-pay b{color:#ff2442}
 .na-root .gift-wrap{padding:26px 20px;text-align:center}
 .na-root .gift-card{border:1px solid var(--line);border-radius:26px;overflow:hidden;text-align:left;box-shadow:0 14px 36px rgba(0,0,0,.07)}
-.na-root .gift-card img{width:100%;height:230px;object-fit:na_cover;display:block}
+.na-root .gift-card img{width:100%;height:230px;object-fit:cover;display:block}
 .na-root .gift-card .tx{padding:16px 18px}
 .na-root .na_toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);background:rgba(30,30,34,.92);color:#fff;border-radius:999px;padding:11px 19px;font-size:13.5px;z-index:60;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
 .na-root .na_toast.on{opacity:1;transform:translateX(-50%)}
@@ -35018,7 +35018,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
  box-shadow:0 16px 34px rgba(150,105,55,.32),inset 0 1px 0 rgba(255,255,255,.5)}
 .na-root .store-hero .hero-chips{position:absolute;left:18px;top:18px;display:flex;gap:6px;flex-wrap:wrap;max-width:190px}
 .na-root .store-hero .hero-chips span{font-size:11px;color:#8a6a58;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:4px 10px}
-.na-root .store-hero img{width:100%;height:300px;object-fit:na_cover;display:block}
+.na-root .store-hero img{width:100%;height:300px;object-fit:cover;display:block}
 .na-root .store-hero .veil{display:none}
 .na-root .store-hero .tx{position:absolute;left:0;right:0;bottom:0;padding:18px}
 .na-root .store-hero .tag{font-size:11px;letter-spacing:.22em;color:#b07a5a;font-weight:700}
@@ -35543,7 +35543,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .alb-date span{font-size:11.5px;color:#aaa}
 .na-root .alb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
 .na-root .alb-thumb{position:relative;aspect-ratio:1/1;border-radius:5px;overflow:hidden;padding:0;min-height:0;background:#f2f2f0;text-align:left;display:block;width:100%}
-.na-root .alb-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:na_cover;display:block}
+.na-root .alb-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .na-root .alb-thumb .tag{position:absolute;left:6px;bottom:6px;background:rgba(20,20,22,.55);color:#fff;font-size:10px;border-radius:999px;padding:2.5px 8px;backdrop-filter:blur(4px);z-index:2}
 .na-root .alb-thumb .tag.him{background:#c95d7f}
 .na-root .alb-shotbtn{margin-left:auto;border:1px solid var(--line);background:#222;color:#fff;border-radius:999px;
@@ -35567,7 +35567,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .alb-cats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 .na-root .alb-cat{text-align:left;padding:0;min-height:0}
 .na-root .alb-cat .na_cover{position:relative;height:128px;border-radius:20px;overflow:hidden;background:#f2f2f0}
-.na-root .alb-cat .na_cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:na_cover}
+.na-root .alb-cat .na_cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .na-root .alb-cat .na_cover .alb-shotmini{padding-bottom:10px}
 .na-root .alb-cat b{display:block;font-size:15px;margin-top:9px;color:#222}
 .na-root .alb-cat span{font-size:12px;color:#aaa}
@@ -35586,7 +35586,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .alb-msg.me{align-self:flex-end;background:#222;color:#fff;border-color:#222}
 .na-root .alb-msg.pressing{transform:scale(.965)}
 .na-root .alb-msg.photo{padding:5px;max-width:64%}
-.na-root .alb-msg.photo img{width:100%;height:168px;object-fit:na_cover;border-radius:15px;display:block;pointer-events:none}
+.na-root .alb-msg.photo img{width:100%;height:168px;object-fit:cover;border-radius:15px;display:block;pointer-events:none}
 .na-root .alb-msg small{display:block;font-size:10.5px;color:#c4c4c0;margin-top:5px}
 .na-root .alb-msg.me small{color:#999}
 .na-root .alb-saved{margin-top:14px;background:#f2f8f3;border:1px solid #dcefe2;border-radius:18px;padding:13px 15px;font-size:13px;color:#2e8b57;line-height:1.7;display:none}
@@ -35666,9 +35666,9 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .splash-slogan{position:absolute;left:0;right:0;bottom:calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;font-size:14px;letter-spacing:.34em;text-indent:.34em;opacity:.92}
 .na-root .splash-skip{position:absolute;top:calc(18px + max(env(safe-area-inset-top,0px),0px));right:18px;font-size:12.5px;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:6px 14px}
 .na-root .prof-bg{position:absolute;inset:0;overflow:hidden}
-.na-root .prof-bg>.na_illu,.na-root .prof-bg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:na_cover;display:block}
+.na-root .prof-bg>.na_illu,.na-root .prof-bg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .na-root .avatar{overflow:hidden}
-.na-root .avatar>img{width:100%;height:100%;object-fit:na_cover;display:block;border-radius:50%}
+.na-root .avatar>img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .na-root .xhs-tags{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
 .na-root .xhs-tags span{background:rgba(255,255,255,.24);backdrop-filter:blur(4px);color:#fff;border-radius:6px;padding:4px 10px;font-size:13px}
 .na-root .xhs-tags:empty,.na-root .dy-tags:empty{display:none}
@@ -35706,7 +35706,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .pp-body{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .na-root .pp-body::-webkit-scrollbar{display:none}
 .na-root .pe-bg{position:relative;height:168px;background:#ddd;overflow:hidden}
-.na-root .pe-bg>.na_illu,.na-root .pe-bg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:na_cover;display:block}
+.na-root .pe-bg>.na_illu,.na-root .pe-bg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .na-root .pe-bg .veil{position:absolute;inset:0;background:rgba(20,20,26,.28)}
 .na-root .pe-bg label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,20,26,.55);backdrop-filter:blur(4px);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
 .na-root .pe-bg label svg{width:17px;height:17px}
@@ -35732,7 +35732,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 .na-root .set-row b{font-size:15.5px;display:block;color:#161823;font-weight:600}
 .na-root .set-row .tx>span{font-size:12.5px;color:#a6a7ae;display:block;margin-top:4px;line-height:1.6}
 .na-root .set-thumb{width:46px;height:64px;border-radius:9px;overflow:hidden;flex:0 0 auto;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;letter-spacing:.08em;border:1px solid #eee}
-.na-root .set-thumb img{width:100%;height:100%;object-fit:na_cover;display:block}
+.na-root .set-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .na-root .set-btns{display:flex;gap:9px;flex-wrap:wrap;padding:14px 0 16px}
 .na-root .set-btns button,.na-root .set-btns label{border:1px solid #e6e6ea;background:#fbfbfc;border-radius:999px;padding:9px 16px;font-size:13.5px;color:#55565e;min-height:38px;display:inline-flex;align-items:center;cursor:pointer}
 .na-root .set-btns .primary{background:#161823;color:#fff;border-color:#161823;font-weight:600}
@@ -37235,7 +37235,7 @@ var na_map,na_mePin,na_himPin,na_locLine,na_followHim=false,na_fbZoom=1,na_mapFa
  na_mePos=[31.230,121.474],na_himCur=[39.916,116.410],na_himPlace='北京 · 朝阳公园附近',
  na_himState='停留中',na_himJourney=null,na_himRoamT=null,na_himNearMe=false,na_himComing=false;
 var na_ROAM_SPOTS=['江边步道','地铁站附近','便利店门口','公园长椅','咖啡店','老街口','书店','河边','夜市附近','桥边','梧桐树下','小区门口','商场门口','湖边','车站附近','巷子口'];
-function na_pinIcon(na_cls,txt){return L.divIcon({className:'',na_html:'<div class="pin"><div style="background:'+na_cls+'">'+txt+'</div></div>',iconSize:[44,44],iconAnchor:[22,22]})}
+function na_pinIcon(na_cls,txt){return L.divIcon({className:'',html:'<div class="pin"><div style="background:'+na_cls+'">'+txt+'</div></div>',iconSize:[44,44],iconAnchor:[22,22]})}
 function na_himPos(){return na_himCur}
 function na_distKm(a,b){var R=6371,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180;var s=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);return 2*R*Math.asin(Math.sqrt(s))}
 function na_fmtDist(d){return d<1?Math.round(d*1000)+' 米':d.toFixed(1)+' 公里'}
@@ -37298,7 +37298,7 @@ function na_initMap(){
   na_mePin=L.marker(na_mePos,{icon:na_pinIcon('#c98ba0',na_myIni()),zIndexOffset:500}).addTo(na_map);
   na_himPin=L.marker(na_himCur,{icon:na_pinIcon('#5f748c',na_ini()),zIndexOffset:600}).addTo(na_map);
   na_locLine=L.polyline([na_mePos,na_himCur],{color:'#a9b6a4',weight:2,dashArray:'4 7'}).addTo(na_map);
-  na_map.fitBounds([na_mePos,na_himCur],{padding:[70,70]});
+  na_map.setView(na_mePos,15); /*198 初始穩定縮放,不fitBounds亂跳*/
  }catch(e){na_showMapFallback();return}
  na_updDist();
 }
@@ -37311,7 +37311,7 @@ function na_toggleFollow(){na_followHim=!na_followHim;
  var b1=document.getElementById('followBtn'),b2=document.getElementById('followBtn2');
  b1.classList.toggle('on',na_followHim);b1.innerHTML=na_ico('target')+(na_followHim?'已锁定跟随':'锁定他');
  b2.innerHTML=na_ico('target')+(na_followHim?'已锁定跟随 · 点我解锁':'锁定他跟随');
- if(na_followHim&&na_map)na_map.setView(na_himCur,Math.max(na_map.getZoom(),13),{animate:true})}
+ if(na_followHim&&na_map)na_map.panTo(na_himCur,{animate:true,duration:.6}) /*198 跟隨只平移*/}
 function na_locCheckHim(){var t=document.getElementById('locCheckTx');t.classList.add('on');
  t.innerHTML='<b>'+na_esc(na_hn())+' 交了位置卡</b><br>他在'+na_esc(na_himPlace)+' · 离你 '+na_fmtDist(na_distKm(na_mePos,na_himCur))+' · '+na_himState+'<br><span style="color:#999">“……给你看。只给你。”</span>'}
 function na_travelTo(target,place,coming){
@@ -37336,7 +37336,7 @@ function na_travelTo(target,place,coming){
    na_himState=na_himNearMe?'就在你附近停留':'停留中';
    if(na_himPin)na_himPin.setLatLng(na_himCur);
    na_updDist();
-   if(na_himNearMe&&na_map&&!na_followHim)na_map.setView(na_mePos,14,{animate:true});
+   /*198 到達不改縮放*/
    na_scheduleRoam();
   }
  },110);
@@ -45712,7 +45712,7 @@ window.__na113={fire:fire};
 var setCity=null,applied=false;
 function cs(){try{return na_cstate()}catch(e){return null}}
 function myName(){try{return (na_myCity&&na_myCity.na_name)||'你身边'}catch(e){return '你身边'}}
-function placeHim(center,rKm,label){
+function placeHim(center,rKm,label){if(window.__na198Stay)return;/*198 來/身邊時不瞬移*/
  try{
   na_himCur=na_randomNear(center,rKm);
   na_himPlace=label;
@@ -45808,7 +45808,7 @@ document.head.appendChild(st)}catch(e){}
 
 /* 天氣跟他位置：設定城市（永康）就把他放到該城市，天氣不再抓北京舊位置 */
 function cs114(){try{return na_cstate()}catch(e){return null}}
-function snapHim(center,label){
+function snapHim(center,label){if(window.__na198Stay)return;/*198 來/身邊時不瞬移*/
  try{
   if(typeof na_himJourney!=='undefined'&&na_himJourney){clearInterval(na_himJourney);na_himJourney=null}
   na_himCur=(typeof na_randomNear==='function')?na_randomNear(center,2):center.slice();
@@ -49899,6 +49899,14 @@ function onPos141(pos){
  if(!isFinite(p[0])||!isFinite(p[1]))return;
  var now=Date.now(),moved=lastPos?distKm141(lastPos,p)*1000:9999;
  if(lastPos&&moved<3&&now-lastAt<4000&&!firstFix)return; /* 抖動不刷 */
+ /*198 GPS濾波:異常跳點丟棄,小幅抖動平滑,釘子不亂跳 */
+ if(lastPos&&!firstFix){
+  var dt198=Math.max(1,(now-lastAt)/1000);
+  if(moved>Math.max(120,dt198*70)&&now-lastAt<30000)return; /* 跳點不是真移動 */
+  if(moved<250){var a198=moved<20?.35:.6;
+   p=[lastPos[0]+(p[0]-lastPos[0])*a198,lastPos[1]+(p[1]-lastPos[1])*a198];
+   moved=distKm141(lastPos,p)*1000;}
+ }
  lastPos=p;lastAt=now;
  try{na_mePos=p}catch(e){}
  try{if(typeof na_myCity!=='undefined')na_myCity={na_name:'你现在的位置（精确）',lat:p[0],lon:p[1]}}catch(e){}
@@ -49912,8 +49920,10 @@ function onPos141(pos){
    }
    var followHim=false;try{followHim=!!na_followHim}catch(e){}
    if(followMe&&!followHim){
-    if(firstFix){na_map.setView(p,Math.max(na_map.getZoom()||11,15),{animate:true})}
-    else{na_map.panTo(p,{animate:true,duration:.6})}
+    if(firstFix){na_map.setView(p,na_map.getZoom()||15,{animate:true})}
+    else{var c198=na_map.getCenter&&na_map.getCenter();
+     if(!c198||distKm141([c198.lat,c198.lng],p)*1000>90)
+      na_map.panTo(p,{animate:true,duration:.8})} /*198 只平移不改zoom,中心附近不追 */
    }
   }
  }catch(e){}
@@ -50352,7 +50362,7 @@ function curCid142(){try{return na_char().id}catch(e){return 'default'}}
 function validCity142(c){return !!(c&&typeof c.na_name==='string'&&c.na_name&&isFinite(c.lat)&&isFinite(c.lon))}
 function sameCity142(a,b){return validCity142(a)&&validCity142(b)&&a.na_name===b.na_name&&Math.abs(a.lat-b.lat)<0.01&&Math.abs(a.lon-b.lon)<0.01}
 function setPickInput142(id,name){var el=document.getElementById(id);if(!el)return;var inp=el.querySelector('input');if(inp&&document.activeElement!==inp)inp.value=name||''}
-function placeHim142(center,rKm,label){
+function placeHim142(center,rKm,label){if(window.__na198Stay)return;/*198 來/身邊時不瞬移*/
  try{
   if(typeof na_himJourney!=='undefined'&&na_himJourney){clearInterval(na_himJourney);na_himJourney=null}
   na_himCur=(typeof na_randomNear==='function')?na_randomNear(center,rKm):center.slice();
@@ -50365,7 +50375,7 @@ function placeHim142(center,rKm,label){
  }catch(e){}
 }
 function lockOn142(){try{return !!na_followHim}catch(e){return false}}
-function bringNear142(){
+function bringNear142(){if(window.__na198Mode)return;/*198 鎖定不瞬移貼身*/
  try{
   if(!lockOn142()||typeof na_mePos==='undefined'||typeof na_himCur==='undefined')return;
   if(typeof na_distKm==='function'&&na_distKm(na_mePos,na_himCur)<=0.35)return;
@@ -51528,7 +51538,7 @@ function hisSet146(){
   var cs=na_cstate();return !!(cs&&valid146(cs.himCity));
  }catch(e){return false}}
 function dist146(a,b){try{return na_distKm(a,b)}catch(e){return 9999}}
-function placeHimNear146(){
+function placeHimNear146(){if(window.__na198Stay)return;/*198 來/身邊時不瞬移*/
  try{
   if(typeof na_mePos==='undefined'||typeof na_himCur==='undefined')return;
   if(dist146(na_mePos,na_himCur)<=60&&String(na_himPlace||'').indexOf('北京')!==0)return;
@@ -56004,6 +56014,235 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-197-->
+
+<style id="syMap198Css">
+/*198 抖音/小紅書幾何硬保證:面板不擠底欄,feed全屏一條,瀑布流兩列*/
+.na-root .dy-panel,.na-root .xhs-panel{bottom:calc(57px + env(safe-area-inset-bottom))!important}
+.na-root .dy-nav,.na-root .xhs-nav{flex:none!important;height:calc(57px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box}
+.na-root .dy-panel .p-scroll,.na-root .xhs-panel .p-scroll{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important}
+#dyFeed{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;scroll-snap-type:y mandatory}
+#dyFeed .dy-vid{height:100%!important;min-height:100%}
+.na-root .xhs-feed{flex:1 1 auto!important;min-height:0!important}
+.na-root .water{columns:2!important;column-gap:4px!important}
+.na-root .note{break-inside:avoid!important;display:block!important;width:100%!important}
+.na-root .note .na_cover img,.na-root .dy-img{object-fit:cover}
+.na-root .dy-stats,.na-root .xhs-stats{display:flex!important}
+.na-root .dy-stats .st{flex:1!important;text-align:center}
+#naDM{position:fixed!important;inset:0!important;height:100%!important;display:flex!important;flex-direction:column!important}
+#naDMBody{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important}
+#naDM>div:last-child{margin-top:auto!important;flex:none!important}
+</style>
+<script id="naFix198">
+/*198 地圖單一移動權威:來=單調平滑靠近,到=留在身邊不跑走,
+  隨機走=他城市錨點慢走長停。跟隨只平移不改縮放,拖圖暫停跟隨。*/
+(function(){try{
+var mode='roam',timer=null,pauseT=null,driftT=null,arrivedOnce=false;
+var besideBearing=Math.random()*Math.PI*2,userMap=false,lastPan=0,boundMap=null;
+window.__na198Mode=mode;window.__na198Stay=false;
+function setMode(m){mode=m;window.__na198Mode=m;window.__na198Stay=(m==='stay'||m==='coming')}
+function dist(a,b){try{return na_distKm(a,b)}catch(e){return 9999}}
+function offset(center,meters,bearing){
+ return [center[0]+(meters*Math.cos(bearing)/1000)/111,
+         center[1]+(meters*Math.sin(bearing)/1000)/(111*Math.max(.3,Math.cos(center[0]*Math.PI/180)))]}
+function besidePoint(){return offset(na_mePos,35,besideBearing)}
+function clearAll(){
+ if(timer){clearInterval(timer);timer=null}
+ if(pauseT){clearTimeout(pauseT);pauseT=null}
+ if(driftT){clearTimeout(driftT);driftT=null}
+ try{if(na_himJourney){clearInterval(na_himJourney);na_himJourney=null}}catch(e){}
+ try{if(na_himRoamT){clearTimeout(na_himRoamT);na_himRoamT=null}}catch(e){}
+}
+function bindMap(){
+ try{
+  var m=(typeof na_map!=='undefined')?na_map:null;
+  if(!m||m===boundMap)return;boundMap=m;
+  if(m.on){m.on('dragstart',function(){userMap=true});
+           m.on('zoomstart',function(){userMap=true})}
+ }catch(e){}
+}
+function maybePan(){
+ bindMap();
+ try{
+  if(!na_followHim||userMap||!na_map)return;
+  var now=Date.now();if(now-lastPan<2000)return;
+  var c=na_map.getCenter&&na_map.getCenter();
+  if(c&&dist([c.lat,c.lng],na_himCur)<0.18)return; /* 還在中心附近不平移 */
+  lastPan=now;na_map.panTo(na_himCur,{animate:true,duration:.6}); /* 只平移,永不改zoom */
+ }catch(e){}
+}
+function render(){
+ try{if(na_himPin)na_himPin.setLatLng(na_himCur)}catch(e){}
+ try{na_updDist()}catch(e){}
+ maybePan();
+}
+function journey(target,place,kind){
+ clearAll();
+ var from=[na_himCur[0],na_himCur[1]],d0=dist(from,target)*1000;
+ if(d0<8){finish(target,place,kind);return}
+ /* 速度像人:靠近最快8m/s,漫遊3m/s;跨城封頂120秒但全程單調平滑 */
+ var speed=(kind==='coming')?8:3;
+ var dur=Math.max(kind==='coming'?15000:25000,Math.min(120000,d0/speed*1000));
+ var t0=Date.now();
+ na_himPlace=place;
+ na_himComing=(kind==='coming');
+ na_himState=(kind==='coming')?'正在过来找你':'移动中';
+ render();
+ var r0=dist(na_mePos,from)*1000;
+ var b0=Math.atan2((from[1]-na_mePos[1])*Math.cos(na_mePos[0]*Math.PI/180),from[0]-na_mePos[0]);
+ var db=besideBearing-b0;while(db>Math.PI)db-=2*Math.PI;while(db<-Math.PI)db+=2*Math.PI;
+ timer=setInterval(function(){
+  var k=Math.min(1,(Date.now()-t0)/dur);
+  var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; /* easeInOut */
+  if(kind==='coming'){
+   /* 極座標靠近:半徑單調降到35米,離她距離只減不增,不繞過頭 */
+   var r=r0+(35-r0)*e;
+   na_himCur=offset(na_mePos,Math.max(35,r),b0+db*e);
+   render();
+   if(k>=1)finish(besidePoint(),place,kind);
+   return;
+  }
+  na_himCur=[from[0]+(target[0]-from[0])*e,from[1]+(target[1]-from[1])*e];
+  render();
+  if(k>=1)finish(target,place,kind);
+ },400);
+}
+function finish(target,place,kind){
+ clearAll();
+ na_himCur=[target[0],target[1]];na_himPlace=place;na_himComing=false;
+ if(kind==='coming'){
+  setMode('stay');na_himNearMe=true;na_himState='就在你身边';
+  render();
+  if(!arrivedOnce){arrivedOnce=true;
+   var meet=document.getElementById('locMeet');
+   if(meet){meet.classList.add('on');meet.hidden=false;meet.style.display='block'}}
+  scheduleDrift();
+ }else{
+  na_himNearMe=dist(na_mePos,na_himCur)<0.08;
+  na_himState=na_himNearMe?'就在你身边':'停留中';
+  render();scheduleRoam();
+ }
+}
+function scheduleDrift(){
+ if(driftT)clearTimeout(driftT);
+ driftT=setTimeout(function(){
+  if(mode!=='stay')return;
+  /* 身邊小範圍閒晃:20-55米,慢慢挪,絕不跑走 */
+  var tgt=offset(na_mePos,20+Math.random()*35,Math.random()*Math.PI*2);
+  var from=[na_himCur[0],na_himCur[1]],t0=Date.now(),dur=20000;
+  if(timer)clearInterval(timer);
+  timer=setInterval(function(){
+   if(mode!=='stay'){clearInterval(timer);timer=null;return}
+   var k=Math.min(1,(Date.now()-t0)/dur);
+   na_himCur=[from[0]+(tgt[0]-from[0])*k,from[1]+(tgt[1]-from[1])*k];
+   na_himNearMe=true;na_himState='就在你身边';render();
+   if(k>=1){clearInterval(timer);timer=null;scheduleDrift()}
+  },500);
+ },25000+Math.random()*20000);
+}
+function scheduleRoam(){
+ if(mode==='stay'||mode==='coming')return;
+ if(pauseT)clearTimeout(pauseT);
+ pauseT=setTimeout(function(){pickRoam(false)},90000+Math.random()*150000); /* 長停,不亂跑 */
+}
+function pickRoam(forceNear){
+ if(forceNear){comeToMe();return}
+ if(mode==='stay'||mode==='coming')return; /* 在身邊/路上不被隨機帶走 */
+ setMode('roam');arrivedOnce=false;
+ var city=(typeof na_hisCity!=='undefined'&&na_hisCity&&na_hisCity.lat!=null)?na_hisCity:null;
+ var target,place;
+ if(city){
+  var spots=(typeof na_ROAM_SPOTS!=='undefined')?na_ROAM_SPOTS:['公园附近'];
+  target=(typeof na_randomNear==='function')?na_randomNear([city.lat,city.lon],2.5):[city.lat,city.lon];
+  /* 錨點慢走:目標離現在位置太遠就只走一段,不飛 */
+  if(dist(na_himCur,target)>6){
+   var b=Math.atan2(target[1]-na_himCur[1],target[0]-na_himCur[0]);
+   target=offset(na_himCur,3000,b);
+  }
+  place=city.na_name+' · '+spots[Math.floor(Math.random()*spots.length)];
+ }else{
+  target=offset(na_mePos,800+Math.random()*2200,Math.random()*Math.PI*2);
+  place='你身边附近走走';
+ }
+ journey(target,place,'roam');
+}
+function comeToMe(){
+ if(mode==='stay'){render();return}
+ setMode('coming');arrivedOnce=false;
+ journey(besidePoint(),'你身边','coming');
+}
+/* ---- 接管全部入口(最後權威,舊wrapper不再決定移動) ---- */
+window.na_travelTo=function(target,place,coming){
+ if(coming){comeToMe();return}
+ if(mode==='stay'||mode==='coming'){
+  if(target&&dist(na_mePos,target)>0.6)return; /* 身邊時不被帶走 */
+  return;
+ }
+ setMode('roam');
+ if(target&&dist(na_mePos,target)>2)arrivedOnce=false;
+ journey(target,place||na_himPlace,'roam');
+};
+window.na_pickRoam=pickRoam;
+window.na_scheduleRoam=scheduleRoam;
+window.na_comeToMe=comeToMe;
+window.na_moveHim=function(){ /* 明確按隨機走走才離開身邊 */
+ setMode('roam');arrivedOnce=false;clearAll();pickRoam(false);
+};
+window.na_startRoam=function(){
+ try{na_renderAnchors()}catch(e){}
+ render();
+ if(mode==='roam'&&!timer&&!pauseT)scheduleRoam();
+};
+var origUpd=(typeof na_updDist==='function')?na_updDist:null;
+window.na_updDist=function(){
+ if(origUpd)origUpd();
+ try{
+  var d=dist(na_mePos,na_himCur);
+  var near=(mode==='stay')||d<0.08;
+  var where=document.getElementById('locWhere'),
+      dd=document.getElementById('locDist'),
+      cap=document.getElementById('capDist'),
+      meet=document.getElementById('locMeet'),
+      capsule=document.querySelector('.loc-capsule');
+  if(where)where.textContent=near?na_hn()+' 就在你身边':
+    (mode==='coming'?na_hn()+' 正在来你身边的路上':na_hn()+' 在'+na_himPlace);
+  if(dd)dd.textContent='离你 '+na_fmtDist(d)+' · '+(near?'就在你身边':na_himState);
+  if(cap)cap.textContent=near?'就在你身边 · '+na_fmtDist(d):'离你 '+na_fmtDist(d);
+  if(capsule)capsule.classList.toggle('near',near);
+  if(meet&&mode!=='stay'){meet.classList.remove('on');meet.hidden=true;meet.style.display='none'}
+  /* GPS精確開著時城市欄顯示精確位置,不跟手動城市打架 */
+  var gps=false;try{gps=localStorage.getItem('l_loc_gps_on_v1')==='1'}catch(e){}
+  if(gps)['locMyPick','myCityPick'].forEach(function(id){
+   var el=document.getElementById(id);if(!el)return;
+   var inp=el.querySelector('input');
+   if(inp&&document.activeElement!==inp)inp.value='你现在的位置（精确）';
+  });
+ }catch(e){}
+};
+window.na_toggleFollow=function(){
+ na_followHim=!na_followHim;userMap=false;lastPan=0;
+ var b1=document.getElementById('followBtn'),b2=document.getElementById('followBtn2');
+ if(b1){b1.classList.toggle('on',na_followHim);
+  b1.innerHTML=na_ico('target')+(na_followHim?'已锁定跟随':'锁定他')}
+ if(b2)b2.innerHTML=na_ico('target')+(na_followHim?'已锁定跟随 · 点我解锁':'锁定他跟随');
+ if(na_followHim)maybePan(); /* 只平移,不改zoom,不瞬移他 */
+};
+/* 標記已接管,142 tick 不再重包舊 wrapper 回來 */
+[window.na_travelTo,window.na_pickRoam,window.na_toggleFollow].forEach(function(f){f.__na142=1;f.__na198=1});
+window.__na198={get mode(){return mode},comeToMe:comeToMe,pickRoam:pickRoam,
+ journey:journey,besidePoint:besidePoint,dist:dist};
+/* 切夢角:重置狀態,該夢角位置由既有邏輯套用 */
+var lastCid=null;
+setInterval(function(){
+ bindMap();
+ try{
+  var c=(typeof na_char==='function')?na_char():null,cid=c&&c.id;
+  if(cid&&lastCid&&cid!==lastCid){setMode('roam');arrivedOnce=false;clearAll();scheduleRoam()}
+  if(cid)lastCid=cid;
+ }catch(e){}
+},3000);
+}catch(e){try{console.error('naFix198',e)}catch(_){}}})();
+</script>
+
+<!--SY_MAIN_END_20261226-198-->
 </body>
 </html>
