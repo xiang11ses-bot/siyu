@@ -6,11 +6,11 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v363';
-const SHELL_VER='20261226-204';const SHELL_NUM=20261226204; /*188 markers aligned with index (were 185/182)*/ 
+const VERSION='v364';
+const SHELL_VER='20261226-205';const SHELL_NUM=20261226205; /*188 markers aligned with index (were 185/182)*/ 
 const RESCUE_MIN=20261226110; /* 救援至少要進已修遞迴的 -110，Pages 未同步到 -111 時不卡死等 */
 const BAD_SHELLS=[20261226108,20261226109];
-const STUCK_MAX=20261226203; /*188 known-stuck <=186 rescue-nav once, even auto-update off; 187+ not force-navigated*/ /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
+const STUCK_MAX=20261226204; /*188 known-stuck <=186 rescue-nav once, even auto-update off; 187+ not force-navigated*/ /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
 const IN_APK163=/SiyuApp\//.test((self.navigator&&self.navigator.userAgent)||''); /*163 APK內SW讓路原生*/
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
@@ -193,7 +193,7 @@ async function meta199(k,v){try{const c=await caches.open(CACHE);
  await c.put('./__sy_'+k+'199',new Response(String(v)))}catch(_){return ''}}
 self.addEventListener('message',event=>{
 const d=event.data||{};
-if(d.type==='BOOT_OK199')event.waitUntil(meta199('bootok',d.ver||SHELL_VER)); /*199 新殼啟動成功標記*/
+if(d.type==='ENTERED205')event.waitUntil((async()=>{try{const c=await caches.open(CACHE);await c.put('./__sy_entered205',new Response(String(d.at||Date.now())))}catch(_){}})());if(d.type==='BOOT_OK199')event.waitUntil(meta199('bootok',d.ver||SHELL_VER)); /*199 新殼啟動成功標記*/
 if(d.type==='SKIP_WAITING')self.skipWaiting();
 if(d.type==='GET_VERSION'&&event.source)event.source.postMessage({type:'SW_VERSION',version:VERSION});
 });
@@ -264,7 +264,7 @@ return offlineRes();
 }
 
 let lastShellCheck=0;let rescueNav163At=0;
-async function rescueNav163(cs){const now=Date.now();if(now-rescueNav163At<120000)return;rescueNav163At=now;for(const c of cs){try{await c.navigate(c.url)}catch(_){}}} /*163 救援導航限一次,絕不循環重載*/
+async function rescueNav163(cs){const now=Date.now();if(now-rescueNav163At<120000)return;try{const _ec=await caches.open(CACHE);const _er=await _ec.match('./__sy_entered205');if(_er&&now-(+(await _er.text())||0)<86400000)return}catch(_){} /*205 已进站页面绝不导航重载*/rescueNav163At=now;for(const c of cs){try{await c.navigate(c.url)}catch(_){}}} /*163 救援導航限一次,絕不循環重載*/
 async function autoUpd153(){try{const c=await race(caches.open('sy-update-pref153'),1500,null);if(!c)return true;const r=await race(c.match('./__auto_update'),1500,null);if(!r)return true;return (await race(r.text(),1500,'1'))!=='0'}catch(_){return true}}
 let shell164At=0;
 async function updateShell(urgent164){

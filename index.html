@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-204">
+<meta name="sy-version" content="20261226-205">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#2e2547">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -1441,7 +1441,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive204:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive205:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -29000,7 +29000,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-204',SY_SW_VER=363;
+var SY_VERSION='20261226-205',SY_SW_VER=364;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -29009,7 +29009,7 @@ function inReturn(){return Date.now()<returnUntil}
 var userTouched=false;
 var lastTouchAt=0;function markTouched(){userTouched=true;lastTouchAt=Date.now()}['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){document.addEventListener(ev,markTouched,{capture:true,passive:true})});
 function activeScreenId(){try{var el=document.querySelector('.screen.active');return el?el.id:''}catch(e){return ''}}
-function entered187(){try{if(window.__syEntered175||window.__syGatePassed||window.__earlyUnlocked)return true;var _u=+(localStorage.getItem('sy_entered_until176')||0);return _u>Date.now()}catch(e){return !!window.__syEntered175}}
+function entered187(){try{if(window.__syEntered175||window.__syGatePassed||window.__earlyUnlocked||window.__appReady||window.__syTouched205)return true;var _a205=document.querySelector('.screen.active');if(_a205&&_a205.id&&_a205.id!=='lockScreen')return true;var _u=+(localStorage.getItem('sy_entered_until176')||0);return _u>Date.now()}catch(e){return !!window.__syEntered175}}
 function canApply(manual){if(!manual){try{var _g199=document.getElementById('syGate');
  if(_g199&&!_g199.classList.contains('sy-gate-hide')&&_g199.style.display!=='none')return false; /*199 門在不自動重載,更新等進站/冷啟*/
  var _ae199=document.activeElement;
@@ -29111,7 +29111,8 @@ function maybeReload(v,opts){
  pendingVer=v;
  if(suppressed&&!manual)return;
  /* 使用中：小药丸提示+闲置20秒后自动更新，不打断打字/聊天/设置 */
- if(!canApply(manual)){if(!manual){showUpdPill();clearTimeout(updTimer);updTimer=setTimeout(function(){if(pendingVer&&!reloading)maybeReload(pendingVer,{manual:false})},21000)}return}
+ if(!manual&&(document.hidden||Date.now()-(window.__syReturnAt205||0)<60000||entered187())){pendingVer=v;showUpdPill();clearTimeout(updTimer);return} /*205 回前台60秒内/已进站:只药丸*/
+ if(!canApply(manual)){if(!manual){showUpdPill();clearTimeout(updTimer)}return} /*205 删闲置自动套用计时器*/
  if(!manual&&guard().n>=1){showUpdPill();return} /* -98: 30分钟只自动刷一次，刷回旧版停手，不循环退开屏 */
  try{
   var lastAuto=Number(localStorage.getItem('sy_last_auto_reload')||0);
@@ -29121,7 +29122,7 @@ function maybeReload(v,opts){
   clearTimeout(updTimer);updTimer=setTimeout(function(){maybeReload(pendingVer,{manual:manual})},1000);return;
  }
  var target=v;pendingVer=null;pendingSince=0;
- waitSw().then(function(){if(!canApply(manual)){pendingVer=target;showUpdPill();clearTimeout(updTimer);updTimer=setTimeout(function(){if(pendingVer&&!reloading)maybeReload(pendingVer,{manual:manual})},3000);return}doReload(target,manual)});
+ waitSw().then(function(){if(!manual&&(document.hidden||entered187())){pendingVer=target;showUpdPill();return}if(!canApply(manual)){pendingVer=target;showUpdPill();clearTimeout(updTimer);return}doReload(target,manual)});
 }
 function fetchT(url,asJson,ms){
  var ctl=(typeof AbortController==='function')?new AbortController():null;
@@ -29273,10 +29274,9 @@ document.addEventListener('visibilitychange',function(){
  if(document.hidden){hiddenAt=Date.now();return}
  hiddenAt=0;
  /*187 切後台再回來絕不重載整站:不重置userTouched、不套用pendingVer,只靜默檢查+藥丸*/
- if(pendingVer&&entered187())showUpdPill();
- checkUpdate();
+ if(pendingVer)showUpdPill(); /*205 回来不查更新不重载,药丸手动点*/
 });
-window.addEventListener('pageshow',function(e){if(e&&e.persisted)return;checkUpdate()}); /*187 bfcache回來不重載不檢查*/
+window.addEventListener('pageshow',function(e){if(pendingVer)showUpdPill()}); /*205 pageshow不查不刷*/ /*187 bfcache回來不重載不檢查*/
 window.addEventListener('online',function(){checkUpdate()});
 setInterval(function(){if(!document.hidden)checkUpdate()},45000); /* 使用中只静默检查 */
 var cb=document.getElementById('syCheckUpdate');if(cb)cb.onclick=function(){suppressed=false;window.__syManualUpd153=1;checkUpdate(true)};
@@ -29285,7 +29285,7 @@ if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
 navigator.serviceWorker.addEventListener('message',function(e){
  var d=e.data||{};
  /* 后台下载好新版只记待更新，使用中不立刻刷新 */
- if(d.type==='SHELL_UPDATED'&&(d.shellChanged||d.hash)){var _hn=parseInt(d.hash||'0',10)||0,_cn=(function(){var m=SY_VERSION.match(/^(\d+)-(\d+)$/);return m?+m[1]*1000+ +m[2]:0})();if(_hn&&_cn&&_hn<=_cn)return;var _v='shell-'+(d.hash||d.version||'new');if(canApply(false))maybeReload(_v);else{pendingVer=_v;showUpdPill()}}
+ if(d.type==='SHELL_UPDATED'&&(d.shellChanged||d.hash)){var _hn=parseInt(d.hash||'0',10)||0,_cn=(function(){var m=SY_VERSION.match(/^(\d+)-(\d+)$/);return m?+m[1]*1000+ +m[2]:0})();if(_hn&&_cn&&_hn<=_cn)return;var _v='shell-'+(d.hash||d.version||'new');if(!entered187()&&canApply(false))maybeReload(_v);else{pendingVer=_v;showUpdPill()}}
  else if((d.type==='SHELL_UPDATED'||d.type==='SW_UPDATED')&&d.version&&d.version!==SY_VERSION&&d.version!==('v'+SY_SW_VER))maybeReload('shell-'+d.version);
 });
 navigator.serviceWorker.addEventListener('controllerchange',function(){checkUpdate()}); /*187 SW接管只靜默檢查,不強制重載*/
@@ -56937,6 +56937,80 @@ setInterval(function(){
 }catch(e){try{console.error('naFix198',e)}catch(_){}}})();
 </script>
 
-<!--SY_MAIN_END_20261226-204-->
+<!--SY_MAIN_END_20261226-205-->
+
+<script id="naFix205">
+/*205 切后台回来绝不重新加载:进站后自动更新只出药丸,手动点才套用。
+ 隐藏时存现场(页面/滚动/草稿),系统回收页面回来原地恢复。*/
+(function(){try{
+var hiddenAt205=0,returnAt205=0;
+function entered205(){
+ try{
+  if(window.__syEntered175||window.__syGatePassed||window.__earlyUnlocked)return true;
+  if(window.__appReady||window.__syTouched205)return true;
+  var u=+(localStorage.getItem('sy_entered_until176')||0);
+  if(u>Date.now())return true;
+  var act=document.querySelector('.screen.active');
+  if(act&&act.id&&act.id!=='lockScreen')return true;
+  var h=document.getElementById('homeScreen');
+  if(h&&!h.classList.contains('hidden'))return true;
+ }catch(e){}
+ return false;
+}
+function latch205(){
+ if(!entered205())return;
+ window.__syEntered175=1;
+ try{localStorage.setItem('sy_entered_until176',String(Date.now()+7*24*3600*1000))}catch(e){}
+ try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)
+  navigator.serviceWorker.controller.postMessage({type:'ENTERED205',at:Date.now()})}catch(e){}
+}
+['pointerdown','touchstart','keydown'].forEach(function(ev){
+ document.addEventListener(ev,function(){window.__syTouched205=1;latch205()},
+  {capture:true,passive:true})});
+function snapshot205(){
+ try{
+  var act=document.querySelector('.screen.active');
+  if(act&&act.id)sessionStorage.setItem('sy_screen',act.id);
+  sessionStorage.setItem('sy_resume_until',String(Date.now()+24*3600*1000));
+  var l=document.getElementById('lockScreen');
+  if(l&&l.classList.contains('hidden'))
+   sessionStorage.setItem('sy_unlocked_at',String(Date.now()));
+  var sc={};
+  document.querySelectorAll('.screen.active [id]').forEach(function(el){
+   if(el.scrollTop>0)sc[el.id]=el.scrollTop});
+  sessionStorage.setItem('sy_scroll205',JSON.stringify(sc));
+  var dr=[];
+  document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(function(el,i){
+   var v=(el.value!=null?el.value:el.textContent)||'';
+   if(String(v).trim())dr.push({id:el.id||'',i:i,v:String(v)})});
+  if(dr.length)sessionStorage.setItem('sy_upd_drafts',JSON.stringify(dr));
+ }catch(e){}
+}
+function restore205(){
+ try{
+  var sc=JSON.parse(sessionStorage.getItem('sy_scroll205')||'{}');
+  Object.keys(sc).forEach(function(id){
+   var el=document.getElementById(id);
+   if(el&&Math.abs(el.scrollTop-sc[id])>4)el.scrollTop=sc[id]});
+ }catch(e){}
+}
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){hiddenAt205=Date.now();snapshot205();latch205();return}
+ returnAt205=Date.now();window.__syReturnAt205=returnAt205;
+ latch205();
+ /* 回来先原地恢复滚动,不检查更新、不重载;更新药丸等手动 */
+ setTimeout(restore205,60);setTimeout(restore205,600);
+});
+window.addEventListener('pagehide',function(){snapshot205();latch205()});
+window.addEventListener('pageshow',function(){
+ returnAt205=Date.now();window.__syReturnAt205=returnAt205;
+ latch205();setTimeout(restore205,60);setTimeout(restore205,600);
+});
+window.addEventListener('focus',function(){latch205()});
+setInterval(latch205,30000);latch205();
+window.__na205={entered:entered205,snapshot:snapshot205,restore:restore205,
+ returnAt:function(){return returnAt205}};
+}catch(e){}})();
+</script>
 </body>
 </html>
