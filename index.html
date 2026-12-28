@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-190">
+<meta name="sy-version" content="20261226-191">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -932,7 +932,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive190:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive191:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -6013,7 +6013,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <header class="appbar"><button id="wxBackList">‹ WeChat</button><strong class="spk-titlewrap"><span id="chatTitle">梦角</span><span id="wxSparkHead"></span></strong><span class="wx-head-actions"><button id="chatSettingsOpen" title="聊天设置" aria-label="聊天设置">···</button></span></header> <div class="wx-chat-menu hidden" id="wxChatMenu"><button id="wxMenuPoke" type="button">让他主动说话</button><button id="wxMenuSettings" type="button">聊天设置</button></div>
 <div class="app-body chat-body" id="chatBody"><div class="chat-date" id="chatDate"></div><div id="messages"></div></div>
 <div class="quote-bar hidden" id="quoteBar"><span id="quoteText"></span><button id="quoteCancel">✕</button></div>
-<div class="chat-compose" id="wxCompose"><button type="button" class="wx-voice-btn" id="wxVoiceBtn" title="发语音消息" aria-label="发语音消息"><svg viewBox="0 0 24 24"><circle class="f" cx="7" cy="12" r="1.6"/><path d="M11 8.5a5 5 0 0 1 0 7M14.5 6a8.5 8.5 0 0 1 0 12"/></svg></button><textarea rows="1" class="chat-enter-input" id="messageInput" placeholder="发送消息..."></textarea><button class="wx-hold-btn hidden" id="wxHoldBtn" type="button">按住 说话</button><button class="emo" id="emojiBtn" title="表情包"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg></button><button class="plus" id="plusBtn" aria-label="更多功能"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg></button><button id="messageSend" class="hidden">发送</button></div>
+<div class="chat-compose" id="wxCompose"><button type="button" class="wx-voice-btn" id="wxVoiceBtn" title="发语音消息" aria-label="发语音消息"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><circle class="f" cx="8.6" cy="12" r="1.25"/><path d="M12 8.8a4.6 4.6 0 0 1 0 6.4M15.2 6.4a8 8 0 0 1 0 11.2"/></svg></button><textarea rows="1" class="chat-enter-input" id="messageInput" placeholder="发送消息..."></textarea><button class="wx-hold-btn hidden" id="wxHoldBtn" type="button">按住 说话</button><button class="emo" id="emojiBtn" title="表情包"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg></button><button class="plus" id="plusBtn" aria-label="更多功能"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg></button><button id="messageSend" class="hidden">发送</button></div>
 <div class="plus-menu hidden" id="plusMenu">
 <button data-act="photo"><span class="pi"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span>图片 / 视频</button>
 <button data-act="camera"><span class="pi"><svg viewBox="0 0 24 24"><path d="M4 8h3.2l1.5-2.2h6.6L16.8 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg></span>拍摄</button>
@@ -26575,7 +26575,7 @@ function gBuildCompose(app){
  if(app==='wechat'){
   comp.className='chat-compose';
   const voice=mel('button','wx-voice-btn');voice.type='button';voice.title='语音输入';voice.setAttribute('aria-label','语音输入');
-  voice.innerHTML='<svg viewBox="0 0 24 24"><circle class="f" cx="7" cy="12" r="1.6"/><path d="M11 8.5a5 5 0 0 1 0 7M14.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  voice.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><circle class="f" cx="8.6" cy="12" r="1.25"/><path d="M12 8.8a4.6 4.6 0 0 1 0 6.4M15.2 6.4a8 8 0 0 1 0 11.2"/></svg>';
   const hold=mel('button','wx-hold-btn hidden');hold.type='button';hold.id='grpWxHoldBtn';hold.textContent='按住 说话';
   hold.style.cssText='flex:1 1 auto;width:auto;min-width:0;white-space:nowrap;height:36px;border:0;border-radius:8px;background:#fff;color:#555;font-size:15px;font-weight:600;text-align:center';
   try{ownVoiceHold(hold,()=>{const gid=curGroupId;return (u,d)=>{if(!gid||!gById(gid))return;if(gIsMuted(gById(gid),'me')){toast('你已被禁言，暂时不能发言');return}gPushMsg(gid,{id:uid(),from:'me',k:'v',u,dur:d,t:'',ts:Date.now()});gMembersReply(gid,false,[])}},on=>{comp.classList.toggle('recording',on);hold.textContent=on?'松开 发送':'按住 说话'})}catch(e){}
@@ -28368,7 +28368,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-190',SY_SW_VER=349;
+var SY_VERSION='20261226-191',SY_SW_VER=350;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -33946,7 +33946,7 @@ if(isXmasDay()){
 </style>
 <script>
 (function(){var SM='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg>';
-var VO='<svg viewBox="0 0 24 24"><circle class="f" cx="7" cy="12" r="1.6"/><path d="M11 8.5a5 5 0 0 1 0 7M14.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+var VO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><circle class="f" cx="8.6" cy="12" r="1.25"/><path d="M12 8.8a4.6 4.6 0 0 1 0 6.4M15.2 6.4a8 8 0 0 1 0 11.2"/></svg>'; /*191 語音圖標帶圈,與右邊表情/加號同款*/
 var PL='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>';
 function norm(){document.querySelectorAll('.chat-compose,.im-compose,.moru-compose,.cx-inputbar,.th-compose,.dm-bar,.grp-compose').forEach(function(c){
  c.querySelectorAll('textarea').forEach(function(t){if(t.placeholder&&!/按住|转文字/.test(t.placeholder)&&t.placeholder!=='发送消息...')t.placeholder='发送消息...'});
@@ -33961,7 +33961,7 @@ function norm(){document.querySelectorAll('.chat-compose,.im-compose,.moru-compo
   b.style.order=kind==='v'?'-1':kind==='e'?'2':kind==='p'?'3':'5';
   if(kind==='e'&&!b.querySelector('svg'))b.innerHTML=SM;
   if(kind==='p'&&!b.querySelector('svg'))b.innerHTML=PL;
-  if(kind==='v'&&b.dataset.syVo!=='1'){b.dataset.syVo='1';b.innerHTML=VO}
+  if(kind==='v'&&(b.dataset.syVo!=='1'||!b.querySelector('svg circle[r="8.9"]'))){b.dataset.syVo='1';b.innerHTML=VO} /*191 圈不見就補回*/
  });});}
 var t=null;function soon(){clearTimeout(t);t=setTimeout(norm,60)}
 try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){}
@@ -42872,9 +42872,9 @@ function prepBar(bar){
   var k=kind(b);if(!k)return;
   if(k==='send'){b.classList.add('l79-send');var tx=(b.textContent||'').trim();b.classList.toggle('l79-text',tx.length>1);b.classList.toggle('l79-arrow',tx.length<=1);return}
   b.classList.add('l79-btn','l79-'+k);
-  if(k==='emoji'&&b.dataset.l79!=='e'){b.dataset.l79='e';b.innerHTML=SM}
-  if(k==='plus'&&b.dataset.l79!=='p'){b.dataset.l79='p';b.innerHTML=PL}
-  if(k==='voice'&&b.dataset.l79!=='v'){b.dataset.l79='v';b.innerHTML=VO}
+  if(k==='emoji'&&(b.dataset.l79!=='e'||!b.querySelector('svg circle[r="8.9"]'))){b.dataset.l79='e';b.innerHTML=SM} /*191*/
+  if(k==='plus'&&(b.dataset.l79!=='p'||!b.querySelector('svg circle[r="8.9"]'))){b.dataset.l79='p';b.innerHTML=PL} /*191*/
+  if(k==='voice'&&(b.dataset.l79!=='v'||!b.querySelector('svg circle[r="8.9"]'))){b.dataset.l79='v';b.innerHTML=VO} /*191*/
  });
  if(!inp.dataset.l79){inp.dataset.l79='1';inp.addEventListener('input',function(){syncBar(bar)})}
  syncBar(bar);
@@ -55800,6 +55800,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-190-->
+<!--SY_MAIN_END_20261226-191-->
 </body>
 </html>
