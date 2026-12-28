@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-182">
+<meta name="sy-version" content="20261226-183">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -30,7 +30,7 @@ html.sy-ready body::before{display:none}
 .nav-row .i,.nb-set-row .i{width:34px;height:34px}
 </style>
 <style id="na179EarlyCss">html{background:#7d8087}body{background:#7d8087}#lockScreen{position:fixed;inset:0;z-index:50;overflow:hidden;background:#7d8087 var(--lockwall,var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8cacf 55%,#919299))) center/cover no-repeat}</style>
-<style id="na182EarlyBg">html,body{background:#2e2547!important}</style><script id="na170Early">/*170 白屏保底早盤:主程式解析慢/封面已撤時,6秒後必露鎖屏,不白屏*/
+<style id="na182EarlyBg">html,body{background:#2e2547!important}</style><script>/*183 首幀鎖屏壁紙*/try{var __lw183=localStorage.getItem("l_lock_wall_first")||localStorage.getItem("l_lock_wall");if(__lw183)document.documentElement.style.setProperty("--lockwall",'url("'+__lw183+'")')}catch(e){}</script><script id="na170Early">/*170 白屏保底早盤:主程式解析慢/封面已撤時,6秒後必露鎖屏,不白屏*/
 (function(){try{var t0=Date.now();var iv=setInterval(function(){try{
  if(window.__appReady){clearInterval(iv);document.documentElement.classList.remove('na129boot');return}
  /*179 不等:鎖屏DOM一出現就露,首幀就是鎖屏不白等*/
@@ -86,11 +86,10 @@ function hint(t){var l=document.getElementById('lockScreen');
 function doUnlock(){window.__earlyUnlocked=1;window.__earlyPin=0;
  try{sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}
  var p=document.getElementById('pinEntry');if(p)p.classList.add('hidden');
- if(window.__appReady){var l=document.getElementById('lockScreen');if(l)l.classList.add('hidden');return}
- hint('正在进入…');
- var t1=Date.now(),iv2=setInterval(function(){
-  if(window.__appReady||Date.now()-t1>12000){clearInterval(iv2);hint('点击进入');
-   var l=document.getElementById('lockScreen');if(l)l.classList.add('hidden')}},50)}
+ /*183 點鎖屏立刻進:不等主程式就緒,當場掀鎖屏露桌面(主程式背景繼續載)*/
+ var l=document.getElementById('lockScreen');if(l){l.classList.add('hidden');l.classList.remove('booting')}
+ document.documentElement.classList.remove('na129boot');
+ var h=document.getElementById('homeScreen');if(h){h.classList.add('active');h.style.visibility='visible';h.style.opacity='1';try{if(getComputedStyle(h).display==='none')h.style.display='flex'}catch(e){}}}
 function openPin(){buf='';window.__earlyPin=1;dots();
  var p=document.getElementById('pinEntry');if(p)p.classList.remove('hidden')}
 function press(k){if(!window.__earlyPin)return;
@@ -909,7 +908,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive182:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive183:1')}catch(e){}
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
   if(latched){if(sp&&sp.style.display!=='none'){sp.style.display='none';sp.style.pointerEvents='none'}}
@@ -924,8 +923,9 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
  document.addEventListener('click',function(e){
   try{var t=e.target;if(t&&t.closest&&t.closest('#sySplash')){dismiss();setTimeout(function(){if(!anyVis())showSurface()},60)}}catch(_){}
  },true);
- var iv=setInterval(tick,250);tick(); /*182*/
- setTimeout(function(){clearInterval(iv);setInterval(tick,3000)},90000);
+ var iv=setInterval(tick,250);tick(); /*183 就緒即降頻,不在聊天時每250ms掃DOM*/
+ var _slow183=setInterval(function(){if(window.__appReady&&window.__syEntered175){clearInterval(iv);clearInterval(_slow183);setInterval(tick,3000)}},1000);
+ setTimeout(function(){clearInterval(iv);clearInterval(_slow183);setInterval(tick,3000)},90000);
  /* 新APP寫死Load名補跑na102(原na169第二計時器併入,3秒便宜檢查) */
  setInterval(function(){try{
   if(!window.__appReady||!window.__na102)return;
@@ -7024,10 +7024,11 @@ function syBootRecover(reason){
 }
 function syMainSrc(){var el=document.getElementById('mainApp');return el?el.textContent:''}
 function syMainComplete(src){return src.indexOf('window.__appReady=1')>=0&&src.indexOf('SY_MAIN_END')>=0}
+var _src183=null,_srcOk183=false;
 function start(shim){
 if(started)return;
-var src=syMainSrc();
-if(!syMainComplete(src)){
+var src=_src183||(_src183=syMainSrc()); /*183 快取主程式源,延後輪詢不再每150ms重掃整包*/
+if(!_srcOk183&&!(_srcOk183=syMainComplete(src))){
  pendingShim=shim;hasPending=true;
  var kb=Math.round(src.length/1024);
  syHint('正在读取… '+kb+'KB');
@@ -7043,8 +7044,7 @@ if(!syMainComplete(src)){
  setTimeout(function(){if(hasPending){var p=pendingShim;pendingShim=null;hasPending=false;start(p)}},150);
  return;
  }
-/*182 主程式同步eval延後:開屏/鎖屏/登入門在且使用者還沒進站時不跑,
-  第一下點進入先被處理(不等主程式/數據/網路);進站後背景啟動,上限20秒必跑。*/
+/*183 主程式eval延後只查DOM狀態(源已快取,不重掃);解鎖/登入通過立刻跑,上限20秒*/
 var _g181=document.getElementById('syGate'),_l182=document.getElementById('lockScreen'),_sp182=document.getElementById('sySplash');
 var _entryUp182=(_g181&&!window.__syGatePassed&&!_g181.classList.contains('sy-gate-hide')&&document.getElementById('syGateEmail'))||(_l182&&!_l182.classList.contains('hidden')&&!window.__earlyUnlocked)||(_sp182&&_sp182.style.display!=='none'&&!_sp182.classList.contains('sy-fade')&&!window.__syEntered175);
 if(_entryUp182&&Date.now()-(window.__pageT0||Date.now())<20000){setTimeout(function(){start(shim)},150);return}
@@ -8872,7 +8872,7 @@ box.append(moruWrap);
 function applyWalls(){
 const set=(el,prop,key)=>{if(!el)return;const v=ls(key);v?el.style.setProperty(prop,`url("${v}")`):el.style.removeProperty(prop)};
 set($('phone'),'--wallpaper','l_home_wall');
-set($('lockScreen'),'--lockwall','l_lock_wall');
+set($('lockScreen'),'--lockwall','l_lock_wall');try{var _lw=ls('l_lock_wall');if(_lw&&_lw.length<900000)localStorage.setItem('l_lock_wall_first',_lw);else if(!_lw)localStorage.removeItem('l_lock_wall_first')}catch(e){} /*183 鏡像首幀鎖屏壁紙*/
 const cw=pcGet('l_chat_wall',(wxChar()||{}).id),iw=pcGet('l_im_wall',(imChar()||{}).id);
 const cb=$('chatBody');if(cb){cw?cb.style.setProperty('--chatwall',`url("${cw}")`):cb.style.removeProperty('--chatwall')}
 const ib=$('imsgScreen');if(ib){iw?ib.style.setProperty('--imwall',`url("${iw}")`):ib.style.removeProperty('--imwall')}
@@ -28274,7 +28274,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-182',SY_SW_VER=341;
+var SY_VERSION='20261226-183',SY_SW_VER=342;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -55164,10 +55164,7 @@ function unlock156(){
  var p=$('pinEntry');if(p)p.classList.add('hidden');
  hideRescue();syncMirror();
  var l=$('lockScreen');if(!l)return;
- if(window.__appReady){l.classList.add('hidden');document.body.classList.remove('locked');return}
- var t1=Date.now(),iv=setInterval(function(){
-  if(window.__appReady||Date.now()-t1>12000){clearInterval(iv);
-   l.classList.add('hidden');document.body.classList.remove('locked')}},50);
+ l.classList.add('hidden');l.classList.remove('booting');document.body.classList.remove('locked');document.documentElement.classList.remove('na129boot');var _h183=document.getElementById('homeScreen');if(_h183){_h183.classList.add('active');_h183.style.visibility='visible'} /*183 立刻進*/
 }
 /* 自己監聽密碼盤(window capture 早於早盤的 document capture):
    用真 hash 驗證,鏡像過期/存儲失敗時正確密碼也必進站 */
@@ -55557,6 +55554,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-182-->
+<!--SY_MAIN_END_20261226-183-->
 </body>
 </html>
