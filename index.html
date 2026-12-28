@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-177">
+<meta name="sy-version" content="20261226-178">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -726,10 +726,12 @@ body:has(#syGate:not(.sy-gate-hide)) #syApkUpdateBar{display:none!important}
 (function(){try{
  var busySince=0;
  function $(id){return document.getElementById(id)}
- function gateOn(){var g=$('syGate');return !!(g&&!g.classList.contains('sy-gate-hide')&&vis(g))} /*177*/
+ function gateOn(){var g=$('syGate');return !!(g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none')} /*178 vis不在此作用域,舊寫法整段拋錯*/
  function tick(){try{
   if(gateOn()){
-   /*173:封面由SYBOOT撤,登入門CSS已壓住封面*/
+   var _g=$('syGate');_g.style.zIndex='2147483000';_g.style.pointerEvents='auto'; /*178 不靠:has,榮耀舊WebView也壓得住*/
+   var _sp=$('sySplash');if(_sp){_sp.style.display='none';_sp.style.pointerEvents='none'}
+   var _ins=_g.querySelectorAll('input,button');for(var _i=0;_i<_ins.length;_i++){_ins[_i].style.pointerEvents='auto';_ins[_i].style.touchAction='manipulation'}
    var p=$('pinEntry');if(p&&!p.classList.contains('hidden')){p.classList.add('hidden');p.style.pointerEvents='none'}
    var bar=$('syApkUpdateBar');if(bar)bar.style.display='none';
    var btn=$('syGateSubmit');
@@ -739,13 +741,13 @@ body:has(#syGate:not(.sy-gate-hide)) #syApkUpdateBar{display:none!important}
    else busySince=0;
   }/*173:封面閂鎖收歸SYBOOT*/
  }catch(e){}}
- document.addEventListener('pointerdown',function(e){try{
+ ['pointerdown','touchstart'].forEach(function(_ev){document.addEventListener(_ev,function(e){try{
   if(!gateOn())return;
   var t=e.target;
   if(t&&t.tagName==='INPUT'&&t.closest&&t.closest('#syGate')){
    if(document.activeElement!==t)setTimeout(function(){try{t.focus()}catch(_){}},0);
   }
- }catch(_){}},true);
+ }catch(_){}},{capture:true,passive:true})}); /*178*/
  var iv=setInterval(tick,1000);tick();
  setTimeout(function(){clearInterval(iv);setInterval(tick,3000)},120000);
  window.__na167={tick:tick,gateOn:gateOn};
@@ -777,7 +779,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
  var _si=window.setInterval;
  window.setInterval=function(fn,delay){
   try{
-   if(typeof fn==='function'&&delay>=1500&&delay<=5000){
+   if(typeof fn==='function'&&delay>=400&&delay<=5000){ /*178 400-1000ms掃描也避開操作,發訊息不被搶主線程*/
     var wrapped=function(){
      if(document.hidden)return;
      if(Date.now()-lastAct<900&&Date.now()-bootT0169>25000)return; /*169 開機期不跳過,操作期避開*/
@@ -826,7 +828,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
  function dismiss(){
   var sp=$('sySplash');
   if(sp){sp.classList.add('sy-fade');sp.style.pointerEvents='none';sp.style.display='none'}
-  window.__xzSplashPending=false;window.__na169Entered=1;window.__syEntered175=1;latched=1;try{localStorage.setItem('sy_entered_until176',String(Date.now()+10*60*1000))}catch(e){} /*176*/
+  window.__xzSplashPending=false;window.__na169Entered=1;window.__syEntered175=1;latched=1;try{localStorage.setItem('sy_entered_until176',String(Date.now()+12*60*60*1000))}catch(e){} /*176*/
   try{var l=$('lockScreen');if(l&&!window.__earlyUnlocked)l.classList.remove('booting')}catch(e){}
  }
  function showSurface(){
@@ -857,7 +859,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive177:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive178:1')}catch(e){}
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
   if(latched){if(sp&&sp.style.display!=='none'){sp.style.display='none';sp.style.pointerEvents='none'}}
@@ -28216,7 +28218,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-177',SY_SW_VER=336;
+var SY_VERSION='20261226-178',SY_SW_VER=337;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -32990,7 +32992,7 @@ async function download(uid,remote){
  m.lastHash=remote.hash;m.dirtyAt=0;try{m.lastSig=await signature()}catch(e){}setMeta(m);
  if(window.__syEntered175||window.__appReady){say('已同步云端数据，完全关掉再打开就会载入最新数据');return} /*176 使用中不重載回開屏*/
  say('已同步云端数据，页面即将重新载入…');
- try{sessionStorage.setItem('sy_resume_until',String(Date.now()+5*60*1000));sessionStorage.setItem('sy_unlocked_at',String(Date.now()));localStorage.setItem('sy_entered_until176',String(Date.now()+10*60*1000))}catch(e){}
+ try{sessionStorage.setItem('sy_resume_until',String(Date.now()+5*60*1000));sessionStorage.setItem('sy_unlocked_at',String(Date.now()));localStorage.setItem('sy_entered_until176',String(Date.now()+12*60*60*1000))}catch(e){}
  setTimeout(function(){location.reload()},800);
 }
 async function upload(uid,manual){
@@ -33089,7 +33091,7 @@ var debounceTimer=null;
 function markDirty(){
  dirty=true;var m=meta();if(!m.dirtyAt){m.dirtyAt=Date.now();setMeta(m)}
  clearTimeout(debounceTimer);
- debounceTimer=setTimeout(function _idle168(){try{if(meta().autoSyncPauseUntil&&Date.now()<meta().autoSyncPauseUntil)return}catch(e){}if(window.__na168Act&&window.__na168Act()<3000){debounceTimer=setTimeout(_idle168,5000);return}syncNow(false)},DEBOUNCE); /*168 操作中不同步打包*/
+ debounceTimer=setTimeout(function _idle168(){try{if(meta().autoSyncPauseUntil&&Date.now()<meta().autoSyncPauseUntil)return}catch(e){}if(window.__na168Act&&window.__na168Act()<15000){debounceTimer=setTimeout(_idle168,5000);return}syncNow(false)},DEBOUNCE); /*168 操作中不同步打包*/
 }
 function mountUI(){
  var sec=$('sec-data');if(!sec||$('sySyncCard'))return;
@@ -55479,6 +55481,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-177-->
+<!--SY_MAIN_END_20261226-178-->
 </body>
 </html>
