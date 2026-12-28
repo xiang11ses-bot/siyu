@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-188">
+<meta name="sy-version" content="20261226-189">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -932,7 +932,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive188:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive189:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -7772,15 +7772,21 @@ if(IG&&IG.chats)Object.keys(IG.chats).forEach(k=>rdAll(()=>IG.chats[k],v=>v.m,sa
 },rdDelayMs());
 }
 
-function scrollElToBottom(el){
+function scrollElToBottom(el,force){
+/*189 單一捲底權威:判定歸 __na189(自己發的/底部附近/剛發送/開聊天才貼,
+  滑上去看歷史來訊不搶);重複 pin 到佈局定型,手勢取消,同步錨點不拉回*/
 if(!el)return;
+if(window.__na189&&!window.__na189.shouldPin(el,force))return;
 const tok=(el.__pinTok=(el.__pinTok||0)+1);
-const pin=()=>{if(el.__pinTok===tok)el.scrollTop=el.scrollHeight};
+const pin=()=>{if(el.__pinTok!==tok)return;el.scrollTop=el.scrollHeight;
+try{if(window.__na189)__na189.track(el)}catch(e){}
+try{if(window.__na137b&&__na137b.capture)__na137b.capture(el)}catch(e){}};
 pin();requestAnimationFrame(pin);
-[80,200,420,900,1600].forEach(t=>setTimeout(pin,t));
+[60,160,320,600,1000,1600].forEach(t=>setTimeout(pin,t));
 if(!el.__pinCancelBound){el.__pinCancelBound=1;
 const cancel=()=>{el.__pinTok=(el.__pinTok||0)+1};
 el.addEventListener('touchstart',cancel,{passive:true});
+el.addEventListener('pointerdown',cancel,{passive:true});
 el.addEventListener('wheel',cancel,{passive:true});}
 }
 
@@ -22481,7 +22487,7 @@ bar.append(cam,inp,rec,mic,pic,stk,plus,send);
 cp.append(bar);
 const pb2=mel('div','ig-pinbar hidden');pb2.id='igPinBar';
 const dn=mel('button','ig-down hidden','↓');dn.id='igDown';
-dn.onclick=()=>scrollElToBottom(bd);
+dn.onclick=()=>scrollElToBottom(bd,true);
 bd.addEventListener('scroll',()=>{dn.classList.toggle('hidden',bd.scrollHeight-bd.scrollTop-bd.clientHeight<80)});
 sec.append(hd,pb2,bd,sp,qb,cp,dn);$('phone').append(sec);
 let lp=null;
@@ -28362,7 +28368,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-188',SY_SW_VER=347;
+var SY_VERSION='20261226-189',SY_SW_VER=348;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -34012,6 +34018,158 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
+<!--NA189-START-->
+<script id="naFix189">
+/* naFix189 聊天自動捲底單一權威。
+   根因:自用 scrollElToBottom 只捲一次+rAF+60ms,圖片/引用/語音/鍵盤高度
+   之後才定型就停在半截;siyu 已有重複 pin、自用沒有(兩站不一致)。
+   na137b 錨點 atBottom 只認 gap<28,差一點就每 300ms 把畫面拉回舊位置,
+   跟發送捲底打架;na151 renderLog 包裝 gap>=90 就守原位,自己剛發的
+   新消息也守,最新一條留在輸入欄下方。
+   修法:189 做唯一判定——自己發的必貼底;在底部附近(gap<=180)或剛發送
+   來訊貼底;滑上去看歷史來訊不搶;開聊天貼底;鍵盤開收保持最新可見。
+   pin 重複到佈局定型,使用者手勢取消;pin 後同步 137b 錨點不再拉回。
+   不動 na155/na156 高度與鍵盤機制。 */
+(function(){try{
+var BODY_SEL='#chatBody,#imBody,#moruBody,#cxBody,#naDMBody,#igCBody,#thBody,.ig-body,.th-body,.wb-dm-body,.wb-dm-thread,.group-body';
+var NEAR=180,justSentAt=0,gaps=(typeof WeakMap!=='undefined')?new WeakMap():null;
+var visSet=(typeof WeakSet!=='undefined')?new WeakSet():null;
+function gapOf(el){return el.scrollHeight-el.scrollTop-el.clientHeight}
+function track(el){if(el&&gaps)try{gaps.set(el,gapOf(el))}catch(e){}}
+function tracked(el){if(!el||!gaps)return undefined;try{return gaps.get(el)}catch(e){return undefined}}
+function visible(el){
+ try{return !!(el&&el.isConnected&&el.clientHeight>0&&el.getClientRects&&el.getClientRects().length)}catch(e){return false}
+}
+function shouldPin(el,force){
+ if(!el)return false;
+ if(force)return true;
+ if(Date.now()-justSentAt<5000)return true;
+ if(!visible(el))return true; /* 開聊天前先定位到底 */
+ var g=tracked(el);
+ if(g===undefined)return true;
+ return g<=NEAR;
+}
+function pin(el,force){
+ if(!el||!shouldPin(el,force))return false;
+ var tok=(el.__pinTok=(el.__pinTok||0)+1);
+ var go=function(){
+  if(el.__pinTok!==tok)return;
+  el.scrollTop=el.scrollHeight;
+  track(el);
+  try{if(window.__na137b&&__na137b.capture)__na137b.capture(el)}catch(e){}
+ };
+ go();
+ if(window.requestAnimationFrame)requestAnimationFrame(go);
+ [60,160,320,600,1000].forEach(function(t){setTimeout(go,t)});
+ if(!el.__pinCancelBound189){
+  el.__pinCancelBound189=1;
+  var cancel=function(){el.__pinTok=(el.__pinTok||0)+1};
+  el.addEventListener('touchstart',cancel,{passive:true});
+  el.addEventListener('pointerdown',cancel,{passive:true});
+  el.addEventListener('wheel',cancel,{passive:true});
+ }
+ return true;
+}
+function bodies(){try{return document.querySelectorAll(BODY_SEL)}catch(e){return[]}}
+function visibleBodies(){
+ var out=[];var list=bodies();
+ for(var i=0;i<list.length;i++)if(visible(list[i]))out.push(list[i]);
+ return out;
+}
+/* 捲動位置追蹤:判定用的是渲染前的 gap,不是新消息撐高後的 gap */
+document.addEventListener('scroll',function(e){
+ var t=e.target;
+ if(t&&t.nodeType===1&&t.matches&&t.matches(BODY_SEL))track(t);
+},true);
+/* 發送意圖:發送鈕/Enter/貼圖點擊後 5 秒內的來訊與重建都貼底 */
+function markSent(){justSentAt=Date.now()}
+document.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ var btn=t.closest('button,[role="button"]');
+ if(btn){
+  var tx=(btn.textContent||'').trim();
+  var cls=String(btn.className||'');
+  if(tx==='发送'||tx==='↑'||/send/i.test(cls))markSent();
+ }
+ if(t.closest('[class*="sticker"],[class*="emoji-panel"],[class*="stk"]'))markSent();
+},true);
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Enter'||e.shiftKey)return;
+ var t=e.target;
+ if(t&&(/INPUT|TEXTAREA/.test(t.tagName||'')||t.isContentEditable))markSent();
+},true);
+/* 追加型消息(微信/私信/群聊 append 一行):自己發的必貼底,
+   他來的在底部附近才貼,看歷史不搶。整表重建(加很多行)交給
+   scrollElToBottom 的 shouldPin 判定,不在這裡誤判舊的自己消息。 */
+function isOwn(node){
+ try{
+  if(!node||node.nodeType!==1)return false;
+  if(node.classList&&node.classList.contains('mine'))return true;
+  if(node.dataset&&node.dataset.side==='me')return true;
+  return false;
+ }catch(e){return false}
+}
+function bodyOf(node){
+ try{return node&&node.closest?node.closest(BODY_SEL):null}catch(e){return null}
+}
+if(typeof MutationObserver!=='undefined'){
+ var mo=new MutationObserver(function(muts){
+  for(var i=0;i<muts.length;i++){
+   var m=muts[i];
+   if(!m.addedNodes||!m.addedNodes.length)continue;
+   var body=bodyOf(m.target);
+   if(!body){
+    for(var j=0;j<m.addedNodes.length;j++){
+     var an=m.addedNodes[j];
+     if(an&&an.nodeType===1&&an.matches&&an.matches(BODY_SEL)){if(visSet)visSet.add(an);pin(an,true);break}
+     if(an&&an.querySelector){var nb=an.querySelector(BODY_SEL);if(nb){if(visSet)visSet.add(nb);pin(nb,true);break}}
+    }
+    continue;
+   }
+   if(m.addedNodes.length>3)continue; /* 整表重建 */
+   var own=false,typing=false;
+   for(var k=0;k<m.addedNodes.length;k++){
+    var n=m.addedNodes[k];
+    if(isOwn(n))own=true;
+    if(n&&n.nodeType===1&&/typing/.test(String(n.className||'')))typing=true;
+   }
+   if(own){markSent();pin(body,true)}
+   else if(typing||shouldPin(body))pin(body);
+  }
+ });
+ var startObs=function(){try{if(document.body)mo.observe(document.body,{childList:true,subtree:true})}catch(e){}};
+ if(document.body)startObs();
+ else document.addEventListener('DOMContentLoaded',startObs);
+}
+/* 開聊天貼底:新變可見的聊天區強制貼底 */
+function checkVisible(){
+ var list=bodies();
+ for(var i=0;i<list.length;i++){
+  var el=list[i],v=visible(el);
+  if(v&&visSet&&!visSet.has(el)){visSet.add(el);pin(el,true)}
+  else if(!v&&visSet&&visSet.has(el))visSet.delete(el);
+ }
+}
+setInterval(checkVisible,700);
+document.addEventListener('click',function(){setTimeout(checkVisible,60);setTimeout(checkVisible,280)},true);
+/* 鍵盤開收:原本在底部附近/剛發送,保持最新一條在輸入欄上方;
+   在看歷史不搶。高度本身仍歸 na155/na156,這裡只捲動。 */
+function onResize(){
+ var list=visibleBodies();
+ for(var i=0;i<list.length;i++){
+  if(shouldPin(list[i]))pin(list[i]);
+ }
+}
+if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){
+ setTimeout(onResize,60);setTimeout(onResize,260);
+});
+window.addEventListener('resize',function(){setTimeout(onResize,80)});
+document.addEventListener('focusin',function(){setTimeout(onResize,120);setTimeout(onResize,420)},true);
+window.__na189={pin:pin,shouldPin:shouldPin,track:track,markSent:markSent,
+ justSent:function(){return Date.now()-justSentAt<5000},gapOf:gapOf};
+}catch(e){try{console.error('na189',e)}catch(_){}}})();
+</script>
+<!--NA189-END-->
 <!--SY_MAIN_END_20261226-106-->
 <!--SY_MAIN_END_20261226-106-->
 <!--SY_MAIN_END_20261226-106-->
@@ -49311,7 +49469,7 @@ function bodyFor(el){
 function capture(body){
  if(!body)return;
  var gap=body.scrollHeight-body.scrollTop-body.clientHeight;
- anchor={body:body,top:body.scrollTop,atBottom:gap<28};
+ anchor={body:body,top:body.scrollTop,atBottom:gap<180};
 }
 function restore(){
  if(!anchor||!anchor.body||!anchor.body.isConnected)return;
@@ -49334,7 +49492,7 @@ document.addEventListener('input',function(e){
  requestAnimationFrame(restore);setTimeout(restore,60);
 },true);
 document.addEventListener('touchmove',function(e){
- if(e.target&&e.target.closest&&e.target.closest(BODY_SEL)){userScrollUntil=Date.now()+2600;setTimeout(function(){if(anchor)anchor.body&&(anchor.top=anchor.body.scrollTop,anchor.atBottom=(anchor.body.scrollHeight-anchor.body.scrollTop-anchor.body.clientHeight)<28)},950)}
+ if(e.target&&e.target.closest&&e.target.closest(BODY_SEL)){userScrollUntil=Date.now()+2600;setTimeout(function(){if(anchor)anchor.body&&(anchor.top=anchor.body.scrollTop,anchor.atBottom=(anchor.body.scrollHeight-anchor.body.scrollTop-anchor.body.clientHeight)<180)},950)}
 },{passive:true,capture:true});
 document.addEventListener('wheel',function(e){
  if(e.target&&e.target.closest&&e.target.closest(BODY_SEL))userScrollUntil=Date.now()+2600;
@@ -54218,16 +54376,18 @@ function wrapRenderLog(){
   var active=!!(scr&&scr.classList.contains('active'));
   var top=body?body.scrollTop:0;
   var gap=body?(body.scrollHeight-body.scrollTop-body.clientHeight):0;
-  var atBottom=gap<90;
+  var atBottom=gap<180;
   var n0=0;try{n0=(typeof LOG!=='undefined'&&LOG)?LOG.length:0}catch(e){}
   var r=orig.apply(this,arguments);
-  if(body&&active&&!atBottom){
-   var n1=0;try{n1=(typeof LOG!=='undefined'&&LOG)?LOG.length:0}catch(e){}
-   /* 新消息進來且使用者在看歷史:守原位,不跳底;沒新消息的重建也守原位 */
+  var n1=0;try{n1=(typeof LOG!=='undefined'&&LOG)?LOG.length:0}catch(e){}
+  var ownNew189=n1>n0&&LOG[n1-1]&&LOG[n1-1].m; /*189 自己剛發的必貼底*/
+  if(body&&active&&!atBottom&&!ownNew189){
+   /* 他來的新消息且使用者在看歷史:守原位,不跳底;沒新消息的重建也守原位 */
    body.scrollTop=Math.max(0,Math.min(top,Math.max(0,body.scrollHeight-body.clientHeight)));
    captureSoon(body);
   }else if(body&&active){
-   body.scrollTop=body.scrollHeight;
+   if(window.__na189)__na189.pin(body,true);
+   else body.scrollTop=body.scrollHeight;
    captureSoon(body);
   }
   return r;
@@ -55640,6 +55800,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-188-->
+<!--SY_MAIN_END_20261226-189-->
 </body>
 </html>
