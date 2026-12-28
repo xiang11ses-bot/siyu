@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-178">
+<meta name="sy-version" content="20261226-179">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -29,18 +29,18 @@ html.sy-ready body::before{display:none}
 .nav-row,.nb-set-row{gap:13px}
 .nav-row .i,.nb-set-row .i{width:34px;height:34px}
 </style>
-<style id="na170EarlyCss">html{background:linear-gradient(165deg,#f7f3ee,#e3dcea)}body{background:linear-gradient(165deg,#f7f3ee,#e3dcea)}</style>
+<style id="na179EarlyCss">html{background:#7d8087}body{background:#7d8087}#lockScreen{position:fixed;inset:0;z-index:50;overflow:hidden;background:#7d8087 var(--lockwall,var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8cacf 55%,#919299))) center/cover no-repeat}</style>
 <script id="na170Early">/*170 白屏保底早盤:主程式解析慢/封面已撤時,6秒後必露鎖屏,不白屏*/
 (function(){try{var t0=Date.now();var iv=setInterval(function(){try{
  if(window.__appReady){clearInterval(iv);document.documentElement.classList.remove('na129boot');return}
- if(Date.now()-t0<1200)return; /*177*/
+ /*179 不等:鎖屏DOM一出現就露,首幀就是鎖屏不白等*/
  var sp=document.getElementById('sySplash'),g=document.getElementById('syGate'),l=document.getElementById('lockScreen');
  var spOn=sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade');
  var gOn=g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none';
  if(spOn||gOn)return;
  document.documentElement.classList.remove('na129boot');
- if(l&&!window.__earlyUnlocked){l.classList.remove('hidden');l.classList.remove('booting');l.style.visibility='visible';l.style.opacity='1';if(getComputedStyle(l).display==='none')l.style.display=''}
-}catch(e){}},500);setTimeout(function(){clearInterval(iv)},120000)}catch(e){}})();
+ if(l&&!window.__earlyUnlocked){l.classList.remove('hidden');l.classList.remove('booting');l.style.visibility='visible';l.style.opacity='1';if(getComputedStyle(l).display==='none')l.style.display='';try{var _d=new Date(),_t=document.getElementById('lockTime'),_da=document.getElementById('lockDate');if(_t)_t.textContent=_d.getHours()+':'+String(_d.getMinutes()).padStart(2,'0');if(_da)_da.textContent=(_d.getMonth()+1)+'月'+_d.getDate()+'日'}catch(_){}}
+}catch(e){}},50);setTimeout(function(){clearInterval(iv)},120000)}catch(e){}})();
 </script>
 <style id="na129BootCss">html.na129boot #homeScreen{visibility:hidden!important}</style>
 <script id="na129Boot">
@@ -859,7 +859,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive178:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive179:1')}catch(e){}
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
   if(latched){if(sp&&sp.style.display!=='none'){sp.style.display='none';sp.style.pointerEvents='none'}}
@@ -28218,7 +28218,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-178',SY_SW_VER=337;
+var SY_VERSION='20261226-179',SY_SW_VER=338;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -55481,6 +55481,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-178-->
+<!--SY_MAIN_END_20261226-179-->
 </body>
 </html>
