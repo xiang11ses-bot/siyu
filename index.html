@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-207">
+<meta name="sy-version" content="20261226-208">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#2e2547">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -481,6 +481,235 @@ var poll=setInterval(function(){
 },250);
 setTimeout(function(){clearInterval(poll)},300000);
 })();
+</script>
+
+<style id="syEnter208Css">
+#syOutside208{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:10px;z-index:2147483647;
+ padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.45);
+ background:rgba(46,37,71,.72);color:#fff;font-size:12px;line-height:1;
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);touch-action:manipulation;cursor:pointer}
+</style>
+<script id="syEnter208">
+/*208 APP點不進去(head~28KB,開屏標記後立刻):強制進站權威不依賴尾部解析。
+  點開屏/鎖屏死區立刻進;5秒開屏還在自動進;覆蓋層掃除;版本鈕第一幀。
+  只掀封面/露門露鎖,不繞登入門/密碼,不碰資料佈局。*/
+(function(){try{
+var VER208='20261226-208',t0=Date.now(),forced208=false;
+function $(id){return document.getElementById(id)}
+function vis208(e){return !!(e&&e.style.display!=='none'&&!e.classList.contains('hidden')&&!e.classList.contains('sy-gate-hide')&&!e.classList.contains('sy-fade'))}
+function outside208(){return vis208($('sySplash'))||vis208($('syGate'))||vis208($('lockScreen'))||vis208($('pinEntry'))||!window.__appReady}
+function ensure208(){
+ if(!document.body)return;
+ var b=$('syOutside208');
+ if(!b){b=document.createElement('button');b.id='syOutside208';b.type='button';
+  b.textContent='版本 '+VER208+' · 检查更新';
+  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+   try{if(window.__syOutside207){window.__syOutside207.apply();return}}catch(_){}
+   try{var u=new URL(location.href);u.searchParams.set('syfresh','208');location.replace(u.toString())}catch(_){location.reload()}
+  },true);
+  document.body.appendChild(b);}
+ b.style.display=outside208()?'block':'none';
+}
+function sweep208(){
+ /* 掃掉壓在門/鎖/桌面上的全屏透明覆蓋層(開屏除外,由force處理) */
+ try{
+  var pts=[[innerWidth/2,innerHeight/2],[innerWidth/2,innerHeight*.25],[innerWidth/2,innerHeight*.75]];
+  for(var i=0;i<pts.length;i++)for(var n=0;n<6;n++){
+   var el=document.elementFromPoint(pts[i][0],pts[i][1]);
+   if(!el||el===document.body||el===document.documentElement)break;
+   if(el.id==='syGate'||el.id==='lockScreen'||el.id==='homeScreen'||el.id==='pinEntry'||el.id==='syOutside208')break;
+   if(el.closest&&(el.closest('#syGate')||el.closest('#lockScreen')||el.closest('#pinEntry')||el.closest('.screen.active')))break;
+   var r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+   var full=r.width>innerWidth*.85&&r.height>innerHeight*.7;
+   var ghost=cs.opacity==='0'||cs.visibility==='hidden'||cs.backgroundColor==='rgba(0, 0, 0, 0)'||cs.backgroundColor==='transparent';
+   if(full&&ghost&&el.id!=='sySplash'){el.style.setProperty('pointer-events','none','important');continue}
+   break;
+  }
+ }catch(_){}
+}
+function force208(){
+ try{
+  if(window.__syDismissSplash202)window.__syDismissSplash202();
+  var sp=$('sySplash');
+  if(sp){sp.classList.add('sy-fade');sp.style.display='none';sp.style.pointerEvents='none'}
+  window.__xzSplashPending=false;
+  var g=$('syGate');
+  if(g&&!window.__syGatePassed){g.classList.remove('sy-gate-hide');g.removeAttribute('inert');g.removeAttribute('aria-hidden');
+   g.style.pointerEvents='auto'}
+  sweep208();ensure208();
+  try{if(window.__syKickMain187)window.__syKickMain187();
+   else if(window.__lKickMain187)window.__lKickMain187()}catch(_){}
+  return 1;
+ }catch(_){return 0}
+}
+window.__syForceEnter208=force208;
+window.__syOutside208={ensure:ensure208,outside:outside208,force:force208};
+/* 點哪都進:開屏上任何點按立刻強制進站(capture,最早) */
+['pointerdown','touchend'].forEach(function(ev){
+ document.addEventListener(ev,function(e){try{
+  var t=e.target;
+  if(t&&t.closest&&t.closest('#sySplash'))force208();
+ }catch(_){}},true);});
+var iv208=setInterval(function(){try{
+ ensure208();
+ if(!forced208&&Date.now()-t0>=5000&&vis208($('sySplash'))){forced208=true;force208()}
+ if(window.__appReady&&!vis208($('sySplash'))){ensure208();
+  if(Date.now()-t0>120000)clearInterval(iv208)}
+}catch(_){}},250);
+setTimeout(function(){clearInterval(iv208)},300000);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensure208);
+else ensure208();
+}catch(e){}})();
+</script>
+
+<script id="syChatGuard208">
+/*208 痛吻別卡住聊天記錄又沒了:進站卡住/半載入時save把空記錄蓋掉本機,
+  雲端再把空的同步回來。守護:真載入(__appReady)前,聊天鍵空/腰斬寫入一律擋;
+  鏡像擴到全部聊天鍵(抖音/小紅書DM/微博/IG/群聊),union補回只補缺不蓋有。
+  空永不覆寫有;使用者進站後主動刪不受擋。資料不刪不預設。*/
+(function(){try{
+var LOG208=/^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads_posts_|l_na_dm|l_wb_dms|l_ig$|l_groups_v1|l_cinema_chat_)/;
+function count208(v){try{var a=JSON.parse(v||'null');
+ if(Array.isArray(a))return a.length;
+ if(a&&typeof a==='object'){var n=0;for(var k in a){var x=a[k];
+   if(Array.isArray(x))n+=x.length;
+   else if(x&&Array.isArray(x.msgs))n+=x.msgs.length;
+   else if(x&&typeof x==='object')for(var k2 in x)if(Array.isArray(x[k2]))n+=x[k2].length}
+  return n}return 0}catch(e){return 0}}
+function guard208(store){
+ if(!store||store.__syGuard208)return;store.__syGuard208=1;
+ var orig=store.setItem;
+ store.setItem=function(k,v){
+  try{
+   if(LOG208.test(String(k))&&!window.__appReady){
+    var old=null;try{old=store.getItem.call(this,k)}catch(e){}var oc=count208(old),nc=count208(v);
+    if(oc>0&&(nc===0||nc<oc/2))return; /*卡住半載入:空/腰斬不許蓋*/
+   }
+  }catch(e){}
+  var r=orig.apply(this,arguments);
+  try{if(LOG208.test(String(k)))mirror208(String(k),String(v))}catch(e){}
+  return r;
+ };
+}
+function slim208(m){try{var o={},n=0;for(var f in m){var v=m[f];
+ if(typeof v==='string'&&v.length>2000)v=v.slice(0,2000);o[f]=v;if(++n>24)break}return o}catch(e){return m}}
+function mirror208(k,v){try{
+ var a=JSON.parse(v);if(!a)return;
+ var out=null;
+ if(Array.isArray(a)&&a.length)out=a.slice(-60).map(slim208);
+ else if(a&&typeof a==='object'){out={};var any=false;
+  for(var key in a){var x=a[key];
+   if(Array.isArray(x)&&x.length){out[key]=x.slice(-60).map(slim208);any=true}
+   else if(x&&Array.isArray(x.msgs)&&x.msgs.length){out[key]={msgs:x.msgs.slice(-60).map(slim208)};any=true}}
+  if(!any)out=null}
+ if(out)localStorage.setItem('sy_tail208:'+k,JSON.stringify({ts:Date.now(),data:out}));
+}catch(e){}}
+function key208(m){return m&&(m.id||((m.ts||0)+'|'+(m.m?1:0)+'|'+String(m.t||m.text||'').slice(0,80)))}
+function union208(cur,add){var seen={},out=[];
+ (cur||[]).concat(add||[]).forEach(function(m){if(!m)return;var id=key208(m);
+  if(seen[id])return;seen[id]=1;out.push(m)});
+ return out.sort(function(a,b){return (a.ts||0)-(b.ts||0)})}
+function restore208(){var added=0;try{
+ var store=window.LSX||localStorage;
+ for(var i=0;i<localStorage.length;i++){var tk=localStorage.key(i);
+  if(!tk||tk.indexOf('sy_tail208:')!==0)continue;
+  var k=tk.slice(11),tail=(JSON.parse(localStorage.getItem(tk)||'{}')||{}).data;
+  if(!tail)continue;
+  var cur=null;try{cur=JSON.parse(store.getItem(k)||'null')}catch(e){}
+  if(Array.isArray(tail)){
+   var merged=union208(Array.isArray(cur)?cur:[],tail);
+   if(merged.length>(Array.isArray(cur)?cur.length:0)){added+=merged.length-(Array.isArray(cur)?cur.length:0);
+    store.setItem(k,JSON.stringify(merged))}
+  }else if(tail&&typeof tail==='object'){
+   if(!cur||typeof cur!=='object')cur={};
+   var chg=false;
+   for(var key in tail){
+    if(Array.isArray(tail[key])){
+     var m2=union208(Array.isArray(cur[key])?cur[key]:[],tail[key]);
+     if(m2.length>(Array.isArray(cur[key])?cur[key].length:0)){added+=m2.length-(Array.isArray(cur[key])?cur[key].length:0);cur[key]=m2;chg=true}
+    }else if(tail[key]&&Array.isArray(tail[key].msgs)){
+     if(!cur[key]||typeof cur[key]!=='object')cur[key]={};
+     var m3=union208(Array.isArray(cur[key].msgs)?cur[key].msgs:[],tail[key].msgs);
+     if(m3.length>(Array.isArray(cur[key].msgs)?cur[key].msgs.length:0)){added+=m3.length-(Array.isArray(cur[key].msgs)?cur[key].msgs.length:0);cur[key].msgs=m3;chg=true}
+    }}
+   if(chg)store.setItem(k,JSON.stringify(cur));
+  }
+ }
+}catch(e){}return added}
+try{guard208(Storage.prototype)}catch(e){guard208(localStorage)}
+var iv=setInterval(function(){try{guard208(window.LSX);
+ if(window.__appReady){restore208();clearInterval(iv)}
+}catch(e){}},500);
+setTimeout(function(){clearInterval(iv);try{restore208()}catch(e){}},300000);
+window.__syChatGuard208={guard:guard208,mirror:mirror208,restore:restore208,count:count208,union:union208};
+}catch(e){}})();
+</script>
+
+<script id="sySession208">
+/*208 痛吻別每次進去都要登入:head權威無自動進站(等尾部門腳本)、
+  approved_cached沒存住、門/雲同步併發refresh輪換令牌互踢後清session。
+  修:已批准立刻自動進;session鏡像備份+主鍵丟失自動恢復;
+  非主動登出不許刪session;refresh單飛+靜默,失敗不登出。*/
+(function(){try{
+var LS='siyu_auth_session_v1',BAK='sy_auth_bak208';
+function getS(){try{var s=JSON.parse(localStorage.getItem(LS)||'null');
+ if(s&&s.access_token)return s;
+ var b=JSON.parse(localStorage.getItem(BAK)||'null');
+ if(b&&b.access_token){localStorage.setItem(LS,JSON.stringify(b));return b}
+ return s}catch(e){return null}}
+function putS(s){try{if(s&&s.access_token){localStorage.setItem(LS,JSON.stringify(s));
+ localStorage.setItem(BAK,JSON.stringify(s))}}catch(e){}}
+/* 刪session守衛:只有主動登出(__syLogout208)才許刪 */
+var origRemove=Storage.prototype.removeItem;
+Storage.prototype.removeItem=function(k){
+ if(k===LS&&!window.__syLogout208){var s=getS();
+  if(s&&s.approved_cached)return; /*已批准:網路/refresh失敗不登出*/}
+ return origRemove.call(this,k)};
+/* 寫session鏡像:approved只升不降(明確pending由後端復核處理,不在這降) */
+var origSet=Storage.prototype.setItem;
+Storage.prototype.setItem=function(k,v){
+ if(k===LS&&v){try{var ns=JSON.parse(v),os=getS();
+  if(os&&os.approved_cached&&ns&&!ns.approved_cached&&ns.user_id===os.user_id)
+   ns.approved_cached=true;
+  var r=origSet.call(this,k,JSON.stringify(ns));
+  try{origSet.call(this,BAK,JSON.stringify(ns))}catch(e){}
+  return r}catch(e){}}
+ return origSet.call(this,k,v)};
+function autoEnter208(){try{
+ var s=getS();if(!s||!s.access_token||!s.approved_cached)return false;
+ var g=document.getElementById('syGate');
+ if(g)g.classList.add('sy-gate-hide');
+ window.__syGatePassed=true;window.__syEntered175=1;
+ try{origSet.call(localStorage,'sy_entered_until176',String(Date.now()+12*60*60*1000))}catch(e){}
+ try{if(window.__syBoot){window.__syBoot.dismiss();window.__syBoot.showSurface()}}catch(e){}
+ try{if(window.__syKickMain187)window.__syKickMain187()}catch(e){}
+ return true}catch(e){return false}}
+/* 靜默refresh單飛:快過期才刷,全站共用一個promise,失敗保留session */
+function refresh208(){
+ if(window.__syRefresh208P)return window.__syRefresh208P;
+ var s=getS();if(!s||!s.refresh_token)return Promise.resolve(null);
+ if(s.expires_at&&s.expires_at-Math.floor(Date.now()/1000)>600)
+  return Promise.resolve(s);
+ window.__syRefresh208P=fetch('https://jkkeldipgggwvkzritdk.supabase.co/auth/v1/token?grant_type=refresh_token',
+  {method:'POST',headers:{'apikey':'sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg','Content-Type':'application/json'},
+   body:JSON.stringify({refresh_token:s.refresh_token})})
+  .then(function(r){return r.json().catch(function(){return null}).then(function(j){
+   window.__syRefresh208P=null;
+   if(r.status===200&&j&&j.access_token){
+    var ns={access_token:j.access_token,refresh_token:j.refresh_token||s.refresh_token,
+     expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),
+     user_id:(j.user&&j.user.id)||s.user_id,email:s.email,approved_cached:s.approved_cached};
+    putS(ns);return ns}
+   return s; /*刷失敗不登出,下次再刷*/})})
+  .catch(function(){window.__syRefresh208P=null;return s});
+ return window.__syRefresh208P}
+window.__sySession208={get:getS,put:putS,autoEnter:autoEnter208,refresh:refresh208};
+autoEnter208();
+var iv=setInterval(function(){if(autoEnter208()&&window.__appReady)clearInterval(iv)},500);
+setTimeout(function(){clearInterval(iv)},60000);
+setTimeout(function(){refresh208()},3000);
+setInterval(function(){refresh208()},30*60*1000);
+}catch(e){}})();
 </script>
 
 <script id="syLockTap187">
@@ -1441,7 +1670,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive207:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive208:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -5884,7 +6113,7 @@ document.addEventListener('visibilitychange',function(){
 /*207 入口救援(head第一幀):外面版本+更新不依賴尾部解析;開屏看門狗;
   門 iOS touchstart 掃覆蓋層;同站連結永不白屏。資料/佈局不動。*/
 (function(){try{
-var VER207='20261226-207';
+var VER207='20261226-208';
 function $(id){return document.getElementById(id)}
 function outside207(){
  var sp=$('sySplash'),g=$('syGate'),l=$('lockScreen'),p=$('pinEntry');
@@ -6023,7 +6252,7 @@ function mountAccountRow(){
     document.getElementById('syGateAccountEmail').textContent=email;
     document.getElementById('syGateLogoutBtn').onclick=function(){
       if(!confirm('确定要退出登录吗？退出后需要重新登录才能进入。'))return;
-      lsSet(null);
+      window.__syLogout208=1;try{localStorage.removeItem('sy_auth_bak208')}catch(e){} lsSet(null);
       location.reload();
     };
   }
@@ -6211,7 +6440,7 @@ function showPending(s,msg){
       else setMsg('网络好像不太稳，稍后再试一次');
     });
   };
-  document.getElementById('syGateLogout').onclick=function(){lsSet(null);showForm('login')};
+  document.getElementById('syGateLogout').onclick=function(){window.__syLogout208=1;try{localStorage.removeItem('sy_auth_bak208')}catch(e){} lsSet(null);showForm('login')};
 }
 function forgot187(){
   var em=document.getElementById('syGateEmail');
@@ -29071,7 +29300,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-207',SY_SW_VER=366;
+var SY_VERSION='20261226-208',SY_SW_VER=367;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -33673,13 +33902,13 @@ function syMergeChatStorage(oldSt,newSt){
     if(Array.isArray(b))out[k]=JSON.stringify(merged);else{b.cards=merged;out[k]=JSON.stringify(b)}
    }}catch(e){}
  });
- var logRe=/^(l_chat_log_|l_imsg_log_|l_moru_|l_threads_posts_|l_cx_)/;
+ var logRe=/^(l_chat_log|l_imsg_log_|l_moru_|l_threads_posts_|l_cx_)/; /*208*/
  Object.keys(oldSt).forEach(function(k){
   try{
    if(logRe.test(k)){
     var a=JSON.parse(oldSt[k]||'[]'),b=JSON.parse(out[k]||'[]');
     if(Array.isArray(a)&&a.length)out[k]=JSON.stringify(syMergeMsgs(a,b));
-   }else if(k==='l_ig'||k==='l_wb_dms'){
+   }else if(k==='l_ig'||k==='l_wb_dms'||k==='l_na_dm_v1'){ /*208 DM union*/
     var oa=JSON.parse(oldSt[k]||'{}'),ob=JSON.parse(out[k]||'{}');
     var chatsA=k==='l_ig'?(oa.chats||{}):oa,chatsB=k==='l_ig'?(ob.chats=ob.chats||{}):ob;
     Object.keys(chatsA).forEach(function(ck){
@@ -33877,6 +34106,10 @@ async function upload(uid,manual){
    say('本机梦角名单是空的，已暂停上传避免覆盖云端；正在从云端恢复…');
    var _remote=await fetchRemoteMeta(uid);if(_remote){await download(uid,_remote,manual);return}
    say('本机梦角名单是空的，云端也没有数据，已暂停上传');return}}catch(e){if(e&&/云端/.test(e.message||''))throw e}
+ try{var _ct=0;Object.keys(_st).forEach(function(k){if(/^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads_posts_|l_na_dm|l_wb_dms)/.test(k))_ct+=String(_st[k]||'').length});
+  var _hw=Number(localStorage.getItem('sy_chat_hw208')||0);
+  if(_ct>_hw)localStorage.setItem('sy_chat_hw208',String(_ct));
+  else if(_hw>4000&&_ct<_hw/2&&_m.lastHash){say('本机聊天记录不完整，已暂停上传避免覆盖云端；正在从云端恢复…');var _r3=await fetchRemoteMeta(uid);if(_r3){await download(uid,_r3,manual);return}return}}catch(e){if(e&&/云端/.test(e.message||''))throw e} /*208 聊天腰斬不許上傳蓋雲端*/
  if(!manual&&Date.now()-lastUploadAt<MIN_UPLOAD_GAP){dirty=true;say('已同步 · 稍后自动上传');return}
  lastUploadAt=Date.now();
  say('正在整理全部数据…');
@@ -57008,7 +57241,7 @@ setInterval(function(){
 }catch(e){try{console.error('naFix198',e)}catch(_){}}})();
 </script>
 
-<!--SY_MAIN_END_20261226-207-->
+<!--SY_MAIN_END_20261226-208-->
 
 <script id="naFix205">
 /*205 切后台回来绝不重新加载:进站后自动更新只出药丸,手动点才套用。
