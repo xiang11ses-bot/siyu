@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-233">
+<meta name="sy-version" content="20261226-234">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4998,13 +4998,25 @@ function saveSession(j,email,approvedCached){
     approved_cached:!!approvedCached};
   lsSet(s);return s;
 }
+var __refresh234=null;
 function refresh(s){
-  return req('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.refresh_token}})
+  if(__refresh234)return __refresh234;
+  var cur=lsGet();
+  if(cur&&cur.refresh_token&&(cur.refresh_token!==s.refresh_token||cur.access_token!==s.access_token))s=cur;
+  if(!s||!s.refresh_token)return Promise.resolve(null);
+  __refresh234=req('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.refresh_token}})
     .then(function(r){
-      if(r.status===200&&r.json&&r.json.access_token)return saveSession(r.json,s.email,s.approved_cached);
+      __refresh234=null;
+      if(r.status===200&&r.json&&r.json.access_token){
+        var latest=lsGet();
+        var approved=s.approved_cached||(latest&&latest.approved_cached);
+        return saveSession(r.json,s.email||(latest&&latest.email),approved);
+      }
       return null;
-    });
+    },function(e){__refresh234=null;throw e});
+  return __refresh234;
 }
+window.__syRefresh234=refresh;
 function fetchApproved(s){
   return req('/rest/v1/profiles?select=approved&id=eq.'+encodeURIComponent(s.user_id),{token:s.access_token})
     .then(function(r){
@@ -5020,7 +5032,7 @@ function checkStatus(s,retried){
     if(v===false){s.approved_cached=false;lsSet(s);return'pending'}
     if(v==='unauthorized'&&!retried){
       return refresh(s).then(function(ns){
-        if(!ns)return'unauthorized';
+        if(!ns)return s.approved_cached?'offline':'unauthorized';
         return checkStatus(ns,true);
       }).catch(function(){return s.approved_cached?'offline':'unauthorized'});
     }
@@ -5153,9 +5165,10 @@ function boot(){
     if(sess.approved_cached)enter(); /* 已批准过先进入，复核在后台跑，不卡在开屏/黑屏等网络 */
     checkStatus(sess).then(function(st){
       if(st==='approved'||st==='offline')enter();
-      else if(st==='pending')showPending(sess);
-      else if(st==='unauthorized'){lsSet(null);showForm('login','登录已过期，请重新登录')}
-      else if(!sess.approved_cached)showForm('login','网络好像不太稳，稍后再试一次');
+      else if(st==='pending'&&!__entered)showPending(sess);
+      else if(st==='unauthorized'&&!sess.approved_cached&&!__entered){lsSet(null);showForm('login','登录已过期，请重新登录')}
+      else if(sess.approved_cached||__entered)enter(); /*234 已批准進站後復核失敗不踢不刪登入*/
+      else showForm('login','网络好像不太稳，稍后再试一次');
     });
   };
   if(s.approved_cached)enter();
@@ -5238,7 +5251,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
   'use strict';
 
   /* ★ 以后升级公告：只需修改下面两个值（版本号 + 更新日期），并按需修改正文 */
-  var NB_VERSION = '1.10';
+  var NB_VERSION = '1.11';
   var NB_UPDATED = '2026.12.28';
   var NB_KEY = 'announcement_read_version';
   var NB_WAIT = 5; /* 滑到底部后需等待的秒数 */
@@ -29564,7 +29577,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-233*/
+/*SY_MAIN_END_20261226-234*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29640,7 +29653,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-233',SY_SW_VER=392;
+var SY_VERSION='20261226-234',SY_SW_VER=393;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -34276,6 +34289,15 @@ async function req(path,opts){
 }
 async function refresh(s){
  try{
+  if(window.__syRefresh234){
+   var ns=await window.__syRefresh234(s);
+   if(ns){s.access_token=ns.access_token;s.refresh_token=ns.refresh_token;s.expires_at=ns.expires_at;
+    if(ns.approved_cached)s.approved_cached=true;return true;}
+   var cur=null;try{cur=JSON.parse(localStorage.getItem(AUTH_KEY)||'null')}catch(e){}
+   if(cur&&cur.access_token&&cur.access_token!==s.access_token){
+    s.access_token=cur.access_token;s.refresh_token=cur.refresh_token;s.expires_at=cur.expires_at;return true;}
+   return false;
+  }
   var r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',
    headers:{'apikey':SB_KEY,'Content-Type':'application/json'},
    body:JSON.stringify({refresh_token:s.refresh_token})});
