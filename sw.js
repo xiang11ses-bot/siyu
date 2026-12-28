@@ -6,8 +6,8 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v386';
-const SHELL_VER='20261226-227';const SHELL_NUM=20261226227; /*188 markers aligned with index (were 185/182)*/ 
+const VERSION='v387';
+const SHELL_VER='20261226-228';const SHELL_NUM=20261226228; /*188 markers aligned with index (were 185/182)*/ 
 const RESCUE_MIN=20261226110; /* 救援至少要進已修遞迴的 -110，Pages 未同步到 -111 時不卡死等 */
 const BAD_SHELLS=[20261226108,20261226109];
 const STUCK_MAX=20261226206 /*218 凍結:只救<=206真卡住版,永不再bump,否則每版entered被navigate重載*/; /*188 known-stuck <=186 rescue-nav once, even auto-update off; 187+ not force-navigated*/ /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
@@ -33,7 +33,7 @@ async function actualShellVer(res){try{
 function verNum(v){const m=/^(\d{8})-(\d+)$/.exec(String(v||''));return m?parseInt(m[1],10)*1000+parseInt(m[2],10):0}
 function race(p,ms,fallback){return Promise.race([Promise.resolve(p).catch(()=>fallback),new Promise(r=>setTimeout(()=>r(fallback),ms))])}
 async function validShell(res){if(!res)return false;return race(res.clone().text().then(t=>shellComplete(t)),9000,false)}
-const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:34vh 24px 0;color:#fff;background:#2e2547"><div>正在载入私屿…<br><span style="font-size:13px;color:#8a81a3">资料都在，不要清除网站数据。</span><br><span id="syOffStage" style="font-size:12px;color:#8a81a3">版本 20261226-227 · 正在重新连接</span></div><br><button onclick="syOffGo()" style="font-size:15px;padding:10px 26px;border-radius:20px;border:0;background:#4a4066;color:#fff">重新载入</button><script>function syOffGo(){try{location.replace(location.pathname+"?syfresh="+Date.now())}catch(e){location.reload()}}/*219 離線頁自救:階段可見,cache-bust退避重試20次,不再3次就死*/(function(){var n=0;try{n=+(sessionStorage.getItem("sy219r")||0)}catch(e){}var el=document.getElementById("syOffStage");if(el)el.textContent="版本 20261226-227 · 第"+(n+1)+"次重新连接";if(n<20){try{sessionStorage.setItem("sy219r",n+1)}catch(e){}setTimeout(syOffGo,Math.min(6000,1500+n*500))}else if(el)el.textContent="版本 20261226-227 · 网络还没通，点重新载入再试"})()<\/script></body>';
+const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:34vh 24px 0;color:#fff;background:#2e2547"><div>正在载入私屿…<br><span style="font-size:13px;color:#8a81a3">资料都在，不要清除网站数据。</span><br><span id="syOffStage" style="font-size:12px;color:#8a81a3">版本 20261226-228 · 正在重新连接</span></div><br><button onclick="syOffGo()" style="font-size:15px;padding:10px 26px;border-radius:20px;border:0;background:#4a4066;color:#fff">重新载入</button><script>function syOffGo(){try{location.replace(location.pathname+"?syfresh="+Date.now())}catch(e){location.reload()}}/*219 離線頁自救:階段可見,cache-bust退避重試20次,不再3次就死*/(function(){var n=0;try{n=+(sessionStorage.getItem("sy219r")||0)}catch(e){}var el=document.getElementById("syOffStage");if(el)el.textContent="版本 20261226-228 · 第"+(n+1)+"次重新连接";if(n<20){try{sessionStorage.setItem("sy219r",n+1)}catch(e){}setTimeout(syOffGo,Math.min(6000,1500+n*500))}else if(el)el.textContent="版本 20261226-228 · 网络还没通，点重新载入再试"})()<\/script></body>';
 function offlineRes(){return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;charset=utf-8'}})}
 
 /* 一条线路拉外壳（20261225-33）：只走 jsDelivr，不再多线路竞速/换线路。
@@ -255,6 +255,10 @@ if(cachedOk){
  }catch(_){}
 }
 if(cachedOk&&BAD_SHELLS.includes(cached.ver)){event.waitUntil(updateShell(true));return offlineRes()} /*164 崩殼救援不延後*/ /*162 有殼先進站,不擋門口下載*/
+if(cachedOk&&cached.ver<SHELL_NUM){ /*228 冷啟舊殼(iOS主畫面卡舊版):有界拉新殼,拉不到退回快取進站;已進站session不導航不重載*/
+ const _fresh228=await race(fetchShellOne(SHELL_NUM,0),4000,null);
+ if(_fresh228){event.waitUntil(cacheShell(_fresh228.clone()));return _fresh228}
+ event.waitUntil(updateShell());return cached.res}
 if(cachedOk){event.waitUntil(updateShell());return cached.res}
 if(recovering){
  const res=await fetchShellOne(RESCUE_MIN,0);
@@ -277,7 +281,7 @@ async function autoUpd153(){try{const c=await race(caches.open('sy-update-pref15
 let shell164At=0;
 async function updateShell(urgent164){
 if(IN_APK163)return;
-if(!urgent164&&!shell164At){shell164At=Date.now();const _cv169=await anyCachedShell();if(!_cv169||_cv169.ver>STUCK_MAX)await new Promise(r=>setTimeout(r,25000))} /*169 卡住版立即救援,不等25秒*/ /*164 先進站,背景下殼延後不搶解析*/ /*163 APK內不背景下殼搶解析*/
+if(!urgent164&&!shell164At){shell164At=Date.now();const _cv169=await anyCachedShell();if(!_cv169||_cv169.ver>=SHELL_NUM)await new Promise(r=>setTimeout(r,25000))} /*228 殼已舊不延後背景下新殼,下次冷啟直接新版*/ /*169 卡住版立即救援,不等25秒*/ /*164 先進站,背景下殼延後不搶解析*/ /*163 APK內不背景下殼搶解析*/
 try{
 if(Date.now()-lastShellCheck<60*1000)return; /*163 背景查殼降頻,不跟開機解析搶*/
 lastShellCheck=Date.now();
