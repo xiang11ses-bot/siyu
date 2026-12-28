@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-236">
+<meta name="sy-version" content="20261226-237">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -26992,12 +26992,7 @@ tpRenderAll();
    漏满 3 天熄灭；熄灭后连续聊 3 天恢复之前的总天数（恢复中漏一天重新连）。
    满 52 天主页弹信封，他邀请、我接受后火焰变粉；99/100/200/365 里程碑主页信封拆开对应卡。
    聊天界面只在微信/传讯名字右边加火焰+天数，其他不动。
-   2026-12-24 起重新计数：不按历史聊天记录回填天数，一次性迁移（store.reset20261224 标记，
-   随 l_spark_v1 进云同步）把回填出的天数/情侣/里程碑/邀请状态清掉，只认 2026-12-24 当天起
-   自己发出的聊天；当天聊过 = 第 1 天，没聊 = 0 待续。开关设置保留。
-   起算方式 store.mode 用户自己选（设置→续火花，默认 today）：today=从 2026-12-24 起算；
-   history=按聊天记录回填历史连续天数。随时可切换，切换后每位梦角按所选方式重算
-   天数/情侣/里程碑/邀请状态；选择存 l_spark_v1 随云同步。 */
+   火花一律按聊天记录回填连续天数，没有起算方式选项（237）。 */
 try{(function(){
 const SPK_KEY='l_spark_v1';
 const SPK_MILES=[99,100,200,365];
@@ -27007,7 +27002,6 @@ let store=J(SPK_KEY,null);
 if(!store||typeof store!=='object')store={cfg:{},by:{},sel:null};
 if(!store.cfg||typeof store.cfg!=='object')store.cfg={};
 if(!store.by||typeof store.by!=='object')store.by={};
-const SPK_EPOCH='2026-12-24'; /* 火花计数起点：这天之前聊多少都不算，不回填 */
 function spkCfg(){return Object.assign({on:1,wechat:1,chuanxun:1,widget:1,showDays:1,invite:1,milestone:1,pending:1,extinguish:1},store.cfg)}
 function spkSave(){lsSet(SPK_KEY,JSON.stringify(store));try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}}
 function spkDayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -27019,68 +27013,52 @@ function spkSt(cid){
  if(!Array.isArray(s.milePend))s.milePend=[];
  return s;
 }
-/* 一次性重置迁移：清掉回填天数，只按 SPK_EPOCH 起自己发出的消息重算连续天数。
-   标记存在 store 里随云同步走；旧云端数据（无标记）覆盖回来时迁移会再跑并算出同一结果，
-   且同步合并时带标记的一份优先（见 syMergeChatStorage），不会被旧的回填天数盖回去。 */
-function spkMode(){return 'history'} /* 232:火花一律按聊天记录回填,无从今天开始选项 */
-function spkChatDays(cid,mode){
+/* 237 火花一律按聊天記錄回填:無起算方式選項,每次進站/回前台/開設定/聊天時
+   都按聊天記錄重算連續天數(雲端恢復晚到也補得回來),只增不減,
+   情侶/里程碑/熄滅/心意狀態原樣保留。 */
+function spkMode(){return 'history'}
+function spkChatDays(cid){
  const days=new Set(),today=spkDayKey();
  ['l_chat_log_','l_imsg_log_','l_moru_','l_cx_'].forEach(pre=>{
   const a=J(pre+cid,[]);
   if(!Array.isArray(a))return;
   a.forEach(x=>{
    if(!x||typeof x!=='object'||!x.m||x.k==='sys'||!x.ts)return;
-   const k=spkDayKey(new Date(x.ts));
-   if(k<=today&&(mode==='history'||k>=SPK_EPOCH))days.add(k);
+   let t=+x.ts;if(!isFinite(t)||t<=0)return;if(t<1e11)t*=1000;
+   const k=spkDayKey(new Date(t));
+   if(k<=today)days.add(k);
   });
  });
  return days;
 }
-/* 按所选起算方式重算每位梦角：天数/情侣/里程碑/邀请/熄灭状态全部重算，开关心意小惊喜保留 */
-function spkRecompute(mode){
- const ids=new Set(Object.keys(store.by||{}));
- try{loadCharacters().forEach(c=>ids.add(c.id))}catch(e){}
+function spkStreak(cid){
+ const days=spkChatDays(cid);
+ if(!days.size)return{n:0,last:''};
+ const last=[...days].sort().pop();let n=0,cur=last;
+ while(days.has(cur)){n++;const d=new Date(cur+'T12:00:00');d.setDate(d.getDate()-1);cur=spkDayKey(d)}
+ return{n:n,last:last};
+}
+function spkBackfill(onlyCid){
+ let changed=false;
+ if(store.mode!=='history'){store.mode='history';changed=true}
+ if(!store.hist237){store.hist237=Date.now();changed=true}
+ const ids=new Set(onlyCid?[onlyCid]:Object.keys(store.by||{}));
+ if(!onlyCid)try{loadCharacters().forEach(c=>ids.add(c.id))}catch(e){}
  ids.forEach(cid=>{
-  const s=spkSt(cid),days=spkChatDays(cid,mode);
-  let last='',n=0;
-  if(days.size){
-   last=[...days].sort().pop();
-   let cur=last;
-   while(days.has(cur)){n++;const d=new Date(cur+'T12:00:00');d.setDate(d.getDate()-1);cur=spkDayKey(d);if(mode!=='history'&&cur<SPK_EPOCH)break}
+  const s=spkSt(cid),r=spkStreak(cid);
+  if(!r.n)return;
+  if(s.out){
+   if(r.n>(s.saved||0)&&spkDiff(r.last,spkDayKey())>=4){s.saved=r.n;changed=true}
+   return;
   }
-  s.days=n;s.last=n?last:'';
-  s.couple=0;s.coupleAt='';s.invitePend=0;s.miles={};s.milePend=[];
-  s.out=0;s.saved=0;s.recover=0;s.recoverLast='';s.outPend=0;
+  if(r.n>(s.days||0)){s.days=r.n;changed=true}
+  if(r.last&&(!s.last||r.last>s.last)){s.last=r.last;changed=true}
  });
+ if(changed)spkSave();
+ return 'history';
 }
-function spkSetMode(mode){
- mode=mode==='history'?'history':'today';
- if(spkMode()===mode&&store.reset20261224)return mode;
- store.mode=mode;
- if(!store.reset20261224)store.reset20261224=Date.now();
- spkRecompute(mode);
- spkSave(); /* 选择+重算结果一起进同步队列 */
- try{loadCharacters().forEach(c=>spkNorm(c.id))}catch(e){}
- spkRefresh();
- return mode;
-}
-function spkMigrateReset(){
- if(store.mode==='history'&&store.hist232)return;
- store.mode='history';store.hist232=Date.now();
- if(!store.reset20261224)store.reset20261224=Date.now();
- /* 只按聊天记录重算天数/最后一天,情侣/里程碑/熄灭状态原样保留 */
- const ids=new Set(Object.keys(store.by||{}));
- try{loadCharacters().forEach(c=>ids.add(c.id))}catch(e){}
- ids.forEach(cid=>{
-  const s=spkSt(cid),days=spkChatDays(cid,'history');
-  if(!days.size)return;
-  const last=[...days].sort().pop();let n=0,cur=last;
-  while(days.has(cur)){n++;const d=new Date(cur+'T12:00:00');d.setDate(d.getDate()-1);cur=spkDayKey(d)}
-  if(n>(s.days||0)||!s.last){s.days=n;s.last=last}
- });
- spkSave();
-}
-spkMigrateReset();
+function spkSetMode(){return spkBackfill()}
+spkBackfill();
 /* 状态归一：漏满 3 天熄灭、恢复中漏一天重新连、待弹邀请/里程碑补齐。回传是否有变更 */
 function spkNorm(cid){
  const s=spkSt(cid),today=spkDayKey();let changed=false;
@@ -27109,8 +27087,9 @@ function spkMissed(cid){const s=spkSt(cid);if(!s.last)return 0;return Math.max(0
 function spkTouch(cid){
  if(!cid||!charById(cid))return;
  const cfg=spkCfg();if(!cfg.on)return;
+ spkBackfill(cid);
  const s=spkNorm(cid),today=spkDayKey();
- if(s.last===today)return;
+ if(s.last===today&&!s.out)return;
  if(s.out){
   s.recover=(s.recoverLast&&spkDiff(s.recoverLast,today)===1)?s.recover+1:1;
   s.recoverLast=today;s.last=today;s.outPend=0;
@@ -27119,9 +27098,8 @@ function spkTouch(cid){
    toast('火花重新点亮了，恢复到 '+s.days+' 天');
   }else toast('火花恢复中 '+s.recover+'/3，明天再聊一句');
  }else{
-  const floor=spkMode()==='history'?'':SPK_EPOCH;
-  const gap=(s.last&&s.last>=floor)?spkDiff(s.last,today):999;
-  if(!s.last||s.last<floor||gap>=4){s.days=1}
+  const gap=s.last?spkDiff(s.last,today):999;
+  if(!s.last||gap>=4){s.days=1}
   else s.days=(s.days||0)+1;
   s.last=today;
   if(s.days===52&&!s.couple)toast('火花满 52 天了，回主页看看');
@@ -27213,6 +27191,7 @@ function spkSelId(){
 }
 function spkNextMile(days){return SPK_MILES.find(m=>days<m)||null}
 function spkRenderSpace(){
+ spkBackfill();
  const body=$('spkBody'),chips=$('spkChars');if(!body||!chips)return;
  const l=loadCharacters(),cid=spkSelId();
  chips.innerHTML='';
@@ -27234,7 +27213,7 @@ function spkRenderSpace(){
  const taskTxt=st==='lit'?'今日打卡：已完成 · 连续陪伴 +1 天'
   :st==='pending'?'今日打卡：还没续 · 和他聊一句就续上'+(spkMissed(cid)?'（已漏 '+spkMissed(cid)+' 天，漏满 3 天会熄灭）':'')
   :st==='recovering'?'火花恢复中 '+s.recover+'/3 · 连续聊满 3 天恢复 '+s.saved+' 天'
-  :st==='out'?'火花熄灭了 · 从今天开始连聊 3 天，恢复 '+s.saved+' 天'
+  :st==='out'?'火花熄灭了 · 连聊 3 天，恢复 '+s.saved+' 天'
   :'今天和他聊一句，点亮第一天火花';
  body.innerHTML='';
  const pair=mel('div','spk-pair');
@@ -27381,7 +27360,7 @@ function spkOutCard(cid){
  const ch=charById(cid),s=spkSt(cid);
  spkOverlay(sheet=>{
   sheet.innerHTML='<div class="spk-card2"><div style="font-size:30px;filter:grayscale(1)">🔥</div><h2>火花熄灭了</h2>'
-   +'<p class="spk-body">和 '+cName(ch)+' 的火花漏满 3 天，暂时熄灭了\n之前的 '+s.saved+' 天还留着\n从今天开始连续聊 3 天，就能恢复之前的火花天数</p>'
+   +'<p class="spk-body">和 '+cName(ch)+' 的火花漏满 3 天，暂时熄灭了\n之前的 '+s.saved+' 天还留着\n连续聊 3 天，就能恢复之前的火花天数</p>'
    +'<button class="spk-mainbtn" id="spkOutOk" type="button">知道了</button></div>';
   sheet.querySelector('#spkOutOk').onclick=()=>{s.outPend=0;spkSave();spkCloseOverlay()};
  });
@@ -27410,6 +27389,7 @@ const SPK_SET_ROWS=[
  ['extinguish','熄灭恢复提醒','漏满 3 天熄灭后，主页弹恢复卡，连续点亮三天恢复之前的火花。关掉之后不弹卡，照常聊天也能恢复。']
 ];
 function spkRenderSettings(){
+ spkBackfill();
  const box=$('sparkSetBox');if(!box)return;
  const cfg=spkCfg();
  box.innerHTML='';
@@ -27460,7 +27440,7 @@ function spkRefresh(){
  try{if(typeof renderWgt==='function')renderWgt()}catch(e){}
  try{if(activeScreen==='sparkSpaceScreen')spkRenderSpace()}catch(e){}
 }
-window.__spark={touch:spkTouch,mode:spkMode,setMode:spkSetMode,state:cid=>({s:spkSt(cid),status:spkStatus(cid)}),cfg:spkCfg,checkPop:spkCheckPop,renderSpace:spkRenderSpace,renderSettings:spkRenderSettings};
+window.__spark={touch:spkTouch,mode:spkMode,setMode:spkSetMode,backfill:spkBackfill,streak:spkStreak,state:cid=>({s:spkSt(cid),status:spkStatus(cid)}),cfg:spkCfg,checkPop:spkCheckPop,renderSpace:spkRenderSpace,renderSettings:spkRenderSettings};
 /* 聊天发出消息 = 续火花（只认用户发出的，非系统消息） */
 try{
  const _addMsg=addMsg;
@@ -27491,7 +27471,7 @@ spkPaintHeads();
 try{if(typeof renderWgt==='function')renderWgt()}catch(e){}
 setInterval(()=>{spkPaintHeads();spkCheckPop()},4000);
 setTimeout(spkCheckPop,2500);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkRefresh();setTimeout(spkCheckPop,800)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){spkBackfill();spkRefresh();setTimeout(spkCheckPop,800)}});
 })()}catch(__e){try{__rep(__e,99001)}catch(_){}}
 
 
@@ -29593,7 +29573,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-236*/
+/*SY_MAIN_END_20261226-237*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29669,7 +29649,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-236',SY_SW_VER=395;
+var SY_VERSION='20261226-237',SY_SW_VER=396;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -34228,9 +34208,32 @@ function syMergeChatStorage(oldSt,newSt){
       out[k]=JSON.stringify(cb)}
     }
    }else if(k==='l_spark_v1'){
+    /*237 火花並集:一律按聊天記錄回填,舊的從今天開始那份蓋不回來;
+      每位夢角天數取大、last取新、情侶/里程碑並集。*/
     var spOld=JSON.parse(oldSt[k]||'null'),spNew=JSON.parse(out[k]||'null');
-    if(spOld&&spOld.reset20261224&&!(spNew&&spNew.reset20261224))out[k]=oldSt[k];
-    else if(spOld&&String(oldSt[k]).length>String(out[k]||'').length)out[k]=oldSt[k];
+    if(spOld&&spNew&&typeof spOld==='object'&&typeof spNew==='object'){
+     var spM=Object.assign({},spOld,spNew);
+     spM.cfg=Object.assign({},spOld.cfg||{},spNew.cfg||{});
+     spM.by={};spM.mode='history';spM.hist237=spNew.hist237||spOld.hist237||Date.now();
+     var spIds={};Object.keys(spOld.by||{}).forEach(function(id){spIds[id]=1});
+     Object.keys(spNew.by||{}).forEach(function(id){spIds[id]=1});
+     Object.keys(spIds).forEach(function(id){
+      var a=(spOld.by||{})[id]||{},b=(spNew.by||{})[id]||{},m=Object.assign({},a,b);
+      m.days=Math.max(a.days||0,b.days||0);
+      m.last=[a.last||'',b.last||''].sort().pop();
+      m.couple=(a.couple||b.couple)?1:0;
+      m.coupleAt=a.coupleAt||b.coupleAt||'';
+      m.miles=Object.assign({},a.miles||{},b.miles||{});
+      m.milePend=[].concat(a.milePend||[],b.milePend||[]).filter(function(v,i,arr){return arr.indexOf(v)===i});
+      m.saved=Math.max(a.saved||0,b.saved||0);
+      m.hearts=Math.max(a.hearts||0,b.hearts||0);
+      m.gifts=Math.max(a.gifts||0,b.gifts||0);
+      if(m.days>0&&!m.out)m.invitePend=(a.invitePend||b.invitePend)?1:0;
+      spM.by[id]=m;
+     });
+     out[k]=JSON.stringify(spM);
+    }else if(spOld&&!spNew){spOld.mode='history';out[k]=JSON.stringify(spOld)}
+    else if(spNew){spNew.mode='history';out[k]=JSON.stringify(spNew)}
    }else if(k==='l_groups_v1'){
     var ga=JSON.parse(oldSt[k]||'[]'),gb=JSON.parse(out[k]||'[]');
     if(Array.isArray(ga)&&Array.isArray(gb)){
@@ -35133,46 +35136,190 @@ if(isXmasDay()){
 .spark-head svg{filter:none!important}
 </style>
 
-<style id="syComposeV71">
-.chat-compose,.im-compose,.moru-compose,.cx-inputbar,.th-compose,.dm-bar,.grp-compose{background:#f2f2f2!important;border-top:1px solid #e6e6e6!important;display:flex!important;align-items:center!important;gap:8px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important}
-.chat-compose textarea,.im-compose textarea,.moru-compose textarea,.cx-inputbar textarea,.th-compose textarea,.dm-bar textarea,.grp-compose textarea,.ig-bar textarea{background:#fff!important;border:0!important;border-radius:12px!important;min-height:42px!important;padding:10px 14px!important;box-shadow:none!important;color:#222!important;flex:1!important;min-width:0!important}
-.chat-compose textarea::placeholder,.im-compose textarea::placeholder,.moru-compose textarea::placeholder,.cx-inputbar textarea::placeholder,.th-compose textarea::placeholder,.dm-bar textarea::placeholder,.grp-compose textarea::placeholder{color:#9a9a9a!important}
-.moru-input-pill,.ig-bar{background:transparent!important;border:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;gap:8px!important;flex:1!important;min-width:0!important;padding:0!important}
-.sy-cbtn{flex:none!important;width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%!important;border:1.6px solid #222!important;background:transparent!important;color:#222!important;display:grid!important;place-items:center!important;padding:0!important;font-size:18px!important;line-height:1!important}
-.sy-cbtn svg{width:21px!important;height:21px!important;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.sy-cbtn svg .f{fill:currentColor;stroke:none}
-#chatScreen.wx-dark .chat-compose,#groupChatScreen.wx-dark .chat-compose{background:#1a1a1a!important;border-top-color:#262626!important}/*235 微信深色輸入欄上方白線*/
+<style id="syMoru237">
+/*237 moru全域清透玻璃:壁紙延伸到頂無白色空白條,頂欄透明不留白bar;
+  膠囊/圓鈕/聯絡卡/搜尋/氣泡/輸入膠囊毛玻璃恢復(head-crisp曾關掉moru毛玻璃
+  +moru-appbar白底.72)。氣泡底色不用!important,自訂氣泡CSS照樣能蓋。*/
+#moruChatScreen,#moruContactsScreen{top:0!important}
+.moru-screen .moru-head{padding-top:calc(8px + env(safe-area-inset-top));background:transparent!important}
+.moru-screen .moru-c-head{padding-top:calc(10px + env(safe-area-inset-top));background:transparent!important}
+.moru-appbar{background:transparent!important;border-bottom:0!important;backdrop-filter:blur(var(--mblur,16px)) saturate(1.65)!important;-webkit-backdrop-filter:blur(var(--mblur,16px)) saturate(1.65)!important}
+.moru-screen .moru-capsule,.moru-screen .moru-round-btn,.moru-screen .moru-contact-card,.moru-screen .moru-search,.moru-screen .moru-day,.moru-screen .moru-plus button,.moru-screen .moru-input-pill{backdrop-filter:blur(var(--mblur)) saturate(1.65)!important;-webkit-backdrop-filter:blur(var(--mblur)) saturate(1.65)!important}
+.moru-screen .moru-b,.bub-prev .moru-b{background:linear-gradient(118deg,rgb(255 255 255/var(--mga-hi)),rgb(255 255 255/var(--mga)) 46%,rgb(255 255 255/var(--mga-lo)));backdrop-filter:blur(var(--mblur)) saturate(1.65);-webkit-backdrop-filter:blur(var(--mblur)) saturate(1.65);border:1px solid var(--medge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(255,255,255,.16),0 8px 24px rgba(25,35,30,.10)}
+.moru-screen .moru-row.mine .moru-b{background:linear-gradient(118deg,rgb(255 255 255/calc(var(--mga-hi) + .16)),rgb(255 255 255/calc(var(--mga) + .14)) 55%,rgb(255 255 255/calc(var(--mga-lo) + .1)))}
+</style>
+<style id="syCompose237">
+/*237 各聊天APP輸入欄恢復各自樣式:刪V71統一灰底(全變微信樣)+placeholder改寫+按鈕重排;
+  微信灰底方框/iMessage膠囊/moru玻璃膠囊/傳訊自選樣式/IG膠囊/Threads膠囊/微博膠囊各歸各,
+  只留微信/傳訊深色邊框(白線修復)。*/
+#chatScreen.wx-dark .chat-compose,#groupChatScreen.wx-dark .chat-compose{background:#1a1a1a!important;border-top-color:#262626!important}
 #chatScreen.wx-dark .chat-compose textarea,#groupChatScreen.wx-dark .chat-compose textarea{background:#2a2a2a!important;color:#eee!important}
-#chatScreen.wx-dark .sy-cbtn,#groupChatScreen.wx-dark .sy-cbtn{border-color:#ddd!important;color:#ddd!important}
-.cx-inputbar.cx-input-dark{background:#111!important;border-top-color:#262626!important}/*235 傳訊深色輸入欄白線*/
+.cx-inputbar.cx-input-dark{background:#111!important;border-top-color:#262626!important}
 .cx-inputbar.cx-input-dark textarea{background:#1e1e1e!important;color:#fff!important}
 .cx-inputbar.cx-input-dark textarea::placeholder{color:#888!important}
-.cx-inputbar.cx-input-dark .sy-cbtn{border-color:#ddd!important;color:#ddd!important}
 .cx-inputbar.cx-input-glass{background:transparent!important;border-top-color:transparent!important}
 </style>
-<script>
-(function(){var SM='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg>';
-var VO='<svg viewBox="0 0 24 24"><circle class="f" cx="7" cy="12" r="1.6"/><path d="M11 8.5a5 5 0 0 1 0 7M14.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
-var PL='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>';
-function norm(){document.querySelectorAll('.chat-compose,.im-compose,.moru-compose,.cx-inputbar,.th-compose,.dm-bar,.grp-compose').forEach(function(c){
- c.querySelectorAll('textarea').forEach(function(t){if(t.placeholder&&!/按住|转文字/.test(t.placeholder)&&t.placeholder!=='发送消息...')t.placeholder='发送消息...'});
- c.querySelectorAll('button').forEach(function(b){var ti=(b.title||'')+(b.getAttribute('aria-label')||''),tx=(b.textContent||'').trim();
-  if(/发送|发布|↑|按住|松开/.test(tx)||b.classList.contains('hidden')&&/Send|send/.test(b.id))return;
-  var kind=null;
-  if(/语音|麦克风/.test(ti)||b.id==='moruWaveBtn'||/mic|Mic|Wave/.test(b.id))kind='v';
-  else if(/表情/.test(ti)||tx==='☺'||b.id==='cxEmojiBtn'||b.id==='imEmojiBtn')kind='e';
-  else if(/更多/.test(ti)||tx==='＋'||tx==='+'||/Plus|plus/.test(b.id))kind='p';
-  else if(b.classList.contains('poke-btn'))kind='k';
-  if(!kind)return;b.classList.add('sy-cbtn');
-  b.style.order=kind==='v'?'-1':kind==='e'?'2':kind==='p'?'3':'5';
-  if(kind==='e'&&!b.querySelector('svg'))b.innerHTML=SM;
-  if(kind==='p'&&!b.querySelector('svg'))b.innerHTML=PL;
-  if(kind==='v'&&b.dataset.syVo!=='1'){b.dataset.syVo='1';b.innerHTML=VO}
- });});}
-var t=null;function soon(){clearTimeout(t);t=setTimeout(norm,60)}
+<style id="naFix101a">
+/* -79 每聊天APP輸入欄：單圓不變形，表情/加號放大，有字消失、輸入變長、發送在最右 */
+.l79-bar{align-items:center!important}
+.l79-bar textarea,.l79-bar input[type="text"],.l79-bar input:not([type]){flex:1 1 auto!important;min-width:0!important}
+.l79-bar .moru-input-pill,.l79-bar.ig-bar,.l79-bar .ig-bar{flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important;gap:6px!important}
+.l79-btn{flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;min-height:40px!important;max-height:40px!important;aspect-ratio:1/1!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:50%!important;display:grid!important;place-items:center!important;color:inherit!important;box-sizing:border-box!important}
+.l79-btn svg{width:33px!important;height:33px!important;min-width:33px!important;flex:none!important;display:block!important;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.l79-btn svg .f{fill:currentColor;stroke:none}
+.l79-voice{order:-2!important}
+#moruPlusBtn.l79-plus{order:-3!important}
+.l79-emoji{order:2!important}
+.l79-plus{order:3!important}
+.l79-extra{order:4!important}
+.l79-poke{order:-3!important;border:1.6px solid currentColor!important;font-size:17px!important;line-height:1!important}
+#imPokeBtn.l79-poke{order:4!important}
+.l79-cam{order:-4!important;background:linear-gradient(135deg,#7c5cff,#4b5bff)!important;color:#fff!important}
+.l79-cam svg{width:22px!important;height:22px!important;min-width:22px!important}
+.l79-send{order:10!important;flex:none!important;height:40px!important;min-height:40px!important;display:grid!important;place-items:center!important;box-sizing:border-box!important}
+.l79-send.l79-arrow{flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;aspect-ratio:1/1!important;border-radius:50%!important;padding:0!important;font-size:18px!important}
+.l79-send.l79-text{width:auto!important;min-width:58px!important;border-radius:999px!important;padding:0 16px!important}
+#messageSend.l79-send,#cxSendBtn.l79-text{border-radius:8px!important}
+.l79-has .l79-emoji,.l79-has .l79-plus,.l79-has .l79-extra,.l79-has #imPokeBtn{display:none!important}
+.l79-empty .l79-send{display:none!important}
+.l79-has .l79-send{display:grid!important}
+#naDM .l79-btn{color:#222!important}
+</style>
+<script>/*237 naFix101a per-app input bars*//*naFix101a*/
+(function(){
+var SM='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg>';
+var PL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>';
+var VO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><circle class="f" cx="8.6" cy="12" r="1.25"/><path d="M12 8.8a4.6 4.6 0 0 1 0 6.4M15.2 6.4a8 8 0 0 1 0 11.2"/></svg>';
+var BARSEL='.chat-compose,.im-compose,.moru-compose,.cx-inputbar,.th-compose,.dm-bar,.grp-compose,.cnm-compose';
+function kind(b){
+ var id=b.id||'',ti=(b.title||'')+' '+(b.getAttribute('aria-label')||''),tx=(b.textContent||'').trim(),cl=b.className||'';
+ if(/^(messageSend|imSend|moruSendBtn|cxSendBtn|naDMSend)$/.test(id)||/(^|\s)(ig-send|th-send|cx-send|moru-send)(\s|$)/.test(cl)||tx==='发送'||tx==='发布')return'send';
+ if(id==='naDMEmoji'||/表情/.test(ti)||/(^|\s)(emo|im-emoji|th-stk-btn)(\s|$)/.test(cl)||tx==='☺')return'emoji';
+ if(id==='naDMPlus'||/更多/.test(ti)||id==='moruPlusBtn'||id==='cxPlusBtn'||id==='plusBtn'||/(^|\s)plus(\s|$)/.test(cl)||tx==='＋'||tx==='+')return'plus';
+ if(/语音|麦克风/.test(ti)||/^(wxVoiceBtn|moruWaveBtn|naDMVoice)$/.test(id)||/(mic|Mic|Wave)/.test(id)||/(^|\s)ig-mic(\s|$)/.test(cl))return'voice';
+ if(/(^|\s)ig-cam(\s|$)/.test(cl))return'cam';
+ if(/(^|\s)poke-btn(\s|$)/.test(cl))return'poke';
+ if(/图片/.test(ti))return'extra';
+ return null;
+}
+function prepBar(bar){
+ bar.classList.add('l79-bar');
+ var inp=bar.querySelector('textarea,input#naDMInp,input[type="text"],input:not([type])');
+ if(!inp)return;
+ bar.querySelectorAll('button').forEach(function(b){
+  var k=kind(b);if(!k)return;
+  if(k==='send'){b.classList.add('l79-send');var tx=(b.textContent||'').trim();b.classList.toggle('l79-text',tx.length>1);b.classList.toggle('l79-arrow',tx.length<=1);return}
+  b.classList.add('l79-btn','l79-'+k);
+  if(k==='emoji'&&(b.dataset.l79!=='e'||!b.querySelector('svg circle[r="8.9"]'))){b.dataset.l79='e';b.innerHTML=SM} /*191*/
+  if(k==='plus'&&(b.dataset.l79!=='p'||!b.querySelector('svg circle[r="8.9"]'))){b.dataset.l79='p';b.innerHTML=PL} /*191*/
+  if(k==='voice'&&(b.dataset.l79!=='v'||!b.querySelector('svg circle[r="8.9"]'))){b.dataset.l79='v';b.innerHTML=VO} /*191*/
+ });
+ if(!inp.dataset.l79){inp.dataset.l79='1';inp.addEventListener('input',function(){syncBar(bar)})}
+ syncBar(bar);
+}
+function syncBar(bar){
+ var inp=bar.querySelector('textarea,input#naDMInp,input[type="text"],input:not([type])');
+ if(!inp)return;
+ var has=!!(inp.value||'').trim();
+ bar.classList.toggle('l79-has',has);bar.classList.toggle('l79-empty',!has);
+ bar.querySelectorAll('.l79-emoji,.l79-plus,.l79-extra').forEach(function(b){b.classList.toggle('hidden',has)});
+ bar.querySelectorAll('.l79-send').forEach(function(b){b.classList.toggle('hidden',!has)});
+ var wv=bar.querySelector('#moruWaveBtn,.ig-mic');if(wv)wv.classList.toggle('hidden',has);
+ if(bar.id==='naDM'||bar.querySelector('#naDMInp')){var em=bar.querySelector('#naDMEmoji'),pl=bar.querySelector('#naDMPlus'),sd=bar.querySelector('#naDMSend');
+  if(em)em.style.display=has?'none':'';if(pl)pl.style.display=has?'none':'';if(sd)sd.style.display=has?'':'none'}
+}
+function all(){
+ document.querySelectorAll(BARSEL).forEach(prepBar);
+ var dm=document.getElementById('naDM');
+ if(dm){var inp=dm.querySelector('#naDMInp');if(inp){var bar=inp.parentElement;if(bar)prepBar(bar)}}
+}
+var t=null;function soon(){clearTimeout(t);t=setTimeout(all,40)}
 try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',norm);else norm();setTimeout(norm,800);setTimeout(norm,2500);})();
+document.addEventListener('input',soon,true);
+document.addEventListener('click',function(){setTimeout(all,30);setTimeout(all,180)},true);
+setInterval(all,4000) /*167 降頻防閃*/;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
+setTimeout(all,300);setTimeout(all,1200);
+window.__na79={sync:all};
+})();
 </script>
+<style id="naFix101b237">.l79-bar .l79-plus,#moruPlusBtn.l79-plus{order:3!important}#imPokeBtn.l79-poke{order:3!important;border:0!important;background:transparent!important}</style>
+<script>/*237 naFix101b iMessage plus*//*naFix101b*/
+(function(){
+var PL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>';
+function fix(){var b=document.getElementById('imPokeBtn');if(!b)return;
+ b.classList.add('l79-btn','l79-plus');
+ if(b.dataset.l80!=='p'){b.dataset.l80='p';b.innerHTML=PL}
+ var bar=b.closest('.im-compose'),inp=bar&&bar.querySelector('textarea,input');
+ if(inp)b.classList.toggle('hidden',!!(inp.value||'').trim());}
+var t=null;function soon(){clearTimeout(t);t=setTimeout(fix,40)}
+try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){}
+document.addEventListener('input',soon,true);
+setInterval(fix,4000) /*167 降頻防閃*/;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+setTimeout(fix,300);setTimeout(fix,1200);
+window.__na80={sync:fix};
+})();
+</script>
+<style id="naFix106Css">
+/* 输入框多出来的白线：输入栏上方的分隔线全部删掉 */
+.chat-compose,.im-compose,.moru-compose,.cx-inputbar,.th-compose,.dm-bar,.grp-compose,.cnm-compose,.igc-bottom{
+ border-top:0!important;box-shadow:none!important}
+#naDM .na103-bar{border:0!important;border-top:0!important;box-shadow:none!important}
+#naDM>div:last-child{border-top:0!important;box-shadow:none!important}
+#naDM #naDMInp{border:0!important;outline:none!important;box-shadow:none!important}
+</style>
+<style id="naFix117InputCss">
+/* naFix117b 每APP輸入欄低細精緻:只壓高度/間距/圖標線條,各APP底色圓角風格不動;輸入字號不降避免iOS放大 */
+html body .l79-btn{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;min-height:34px!important;max-height:34px!important}
+html body .l79-btn svg{width:28px!important;height:28px!important;min-width:28px!important;stroke-width:1.5!important}
+html body .l79-cam svg{width:19px!important;height:19px!important;min-width:19px!important}
+html body .l79-send{height:34px!important;min-height:34px!important}
+html body .l79-send.l79-arrow{flex:0 0 34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;font-size:16px!important}
+html body .l79-send.l79-text{min-width:52px!important;padding:0 14px!important}
+/* 微信 */
+html body #chatScreen .chat-compose{padding:5px 9px calc(5px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body #chatScreen .chat-compose input{height:34px!important;padding:0 10px!important;line-height:34px!important}
+html body #chatScreen .chat-compose button.wx-hold-btn{height:34px!important}
+html body #chatScreen .chat-compose #messageSend{height:33px!important;padding:0 13px!important}
+/* iMessage */
+html body .im-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body .im-compose input{height:34px!important;padding:0 13px!important;line-height:34px!important;box-sizing:border-box!important}
+/* moru 玻璃膠囊保留 */
+html body .moru-compose{padding:5px 9px calc(6px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body .moru-input-pill{min-height:36px!important;padding:2px 4px 2px 12px!important}
+html body .moru-input-pill textarea,html body .moru-input-pill input{padding:5px 0!important;line-height:1.35!important;min-height:24px!important}
+html body .moru-input-pill .l79-btn{width:30px!important;height:30px!important;min-width:30px!important;max-width:30px!important;min-height:30px!important;max-height:30px!important}
+html body .moru-input-pill .l79-btn svg{width:25px!important;height:25px!important;min-width:25px!important}
+/* 传讯 */
+html body .cx-inputbar{padding:6px 12px calc(6px + env(safe-area-inset-bottom))!important;gap:7px!important}
+html body .cx-input{height:35px!important;min-height:35px!important;padding:7px 14px!important;line-height:20px!important;box-sizing:border-box!important}
+/* Instagram */
+html body #igChatScreen .chat-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body #igChatScreen .chat-compose input{height:34px!important;padding:0 12px!important;line-height:34px!important}
+html body #igChatScreen .chat-compose .ig-cam{width:36px!important;height:36px!important}
+html body #igChatScreen .chat-compose button.ig-icbtn svg{width:24px!important;height:24px!important}
+html body #igChatScreen .chat-compose button.ig-send{width:32px!important;height:32px!important}
+/* Threads */
+html body .th-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body .th-input{height:34px!important;padding:0 12px!important;line-height:34px!important}
+/* 微博私信 */
+html body .dm-bar{padding:6px 12px calc(6px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body .dm-bar input{height:34px!important;padding:0 12px!important;line-height:34px!important;box-sizing:border-box!important}
+/* 群聊 */
+html body .grp-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;gap:6px!important}
+html body .grp-compose textarea{min-height:34px!important;padding:7px 13px!important;line-height:20px!important;box-sizing:border-box!important}
+/* 一起看 */
+html body .cnm-compose{padding:6px 12px calc(6px + env(safe-area-inset-bottom))!important;gap:7px!important}
+html body .cnm-compose input{height:34px!important;padding:0 14px!important;line-height:34px!important;box-sizing:border-box!important}
+html body .cnm-send{height:34px!important;padding:0 15px!important}
+/* 抖音/小红书私信:各自白條/灰膠囊保留 */
+html body #naDM[data-app="dy"] .na103-bar{padding:4px 6px!important;margin:5px 10px calc(6px + env(safe-area-inset-bottom,0px))!important}
+html body #naDM[data-app="xhs"] .na108-bar{padding:4px 6px!important;margin:5px 10px calc(6px + env(safe-area-inset-bottom,0px))!important}
+html body #naDM #naDMInp{padding:6px 5px!important;line-height:1.35!important}
+/* 引用條(輸入欄上方)一併收細 */
+html body .quote-bar,html body .im-quote-bar,html body .moru-quote-bar{padding-top:5px!important;padding-bottom:5px!important;font-size:11.5px!important}
+</style>
 
 <style id="syChatLayoutV72">
 #chatScreen,#imsgScreen,#moruChatScreen,#igChatScreen,#threadsScreen,#chuanxunChatScreen,#groupChatScreen{overflow:hidden!important;padding-bottom:0!important}
