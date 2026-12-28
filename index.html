@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-180">
+<meta name="sy-version" content="20261226-181">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -741,13 +741,63 @@ body:has(#syGate:not(.sy-gate-hide)) #syApkUpdateBar{display:none!important}
    else busySince=0;
   }/*173:封面閂鎖收歸SYBOOT*/
  }catch(e){}}
+ /*181 透明覆蓋層吃點擊根除:登入門/鎖屏在時,蓋在上面的非本體元素一律不吃點擊;
+   點到覆蓋層也按座標找到底下真正的輸入框/按鈕/鎖屏,當場聚焦/觸發/解鎖救援。*/
+ function sweep181(x,y,root){
+  try{for(var n=0;n<8;n++){var el=document.elementFromPoint(x,y);
+   if(!el||el===root||(root&&root.contains(el)))return el;
+   if(el===document.body||el===document.documentElement)return el;
+   el.style.setProperty('pointer-events','none','important');
+   if(el.id==='sySplash'||el.classList.contains('nb-overlay')||el.id==='sparkOverlay'||el.id==='syApkUpdateBar')el.style.display='none';
+  }}catch(_){}
+  return null;
+ }
+ function sweepGate181(){try{
+  var g=$('syGate');if(!g||!gateOn())return;
+  g.style.setProperty('touch-action','manipulation','important');
+  var card=g.querySelector('.sy-gate-card');if(card){card.style.setProperty('touch-action','manipulation','important');
+   var r=card.getBoundingClientRect();sweep181(r.left+r.width/2,r.top+r.height/2,g);}
+  var ins=g.querySelectorAll('input,button');
+  for(var i=0;i<ins.length;i++){ins[i].style.setProperty('touch-action','manipulation','important');
+   var q=ins[i].getBoundingClientRect();if(q.width&&q.height)sweep181(q.left+q.width/2,q.top+q.height/2,g);}
+ }catch(_){}}
+ function lockOn181(){var l=$('lockScreen');return !!(l&&!l.classList.contains('hidden')&&l.style.display!=='none')}
+ function sweepLock181(){try{
+  var l=$('lockScreen');if(!l||!lockOn181()||gateOn())return;
+  l.style.setProperty('touch-action','manipulation','important');
+  var r=l.getBoundingClientRect();
+  sweep181(r.left+r.width/2,r.top+r.height*0.55,l);
+  sweep181(r.left+r.width/2,r.bottom-70,l);
+ }catch(_){}}
+ var _tap181=null;
  ['pointerdown','touchstart'].forEach(function(_ev){document.addEventListener(_ev,function(e){try{
-  if(!gateOn())return;
-  var t=e.target;
-  if(t&&t.tagName==='INPUT'&&t.closest&&t.closest('#syGate')){
-   if(document.activeElement!==t)setTimeout(function(){try{t.focus()}catch(_){}},0);
+  var t=e.target,pt=(e.touches&&e.touches[0])||e,x=pt.clientX,y=pt.clientY;
+  if(gateOn()){
+   sweepGate181();
+   var under=(x!=null)?sweep181(x,y,$('syGate')):null;
+   var ctl=(t&&t.closest&&t.closest('#syGate input,#syGate button'))||(under&&under.closest&&under.closest('#syGate input,#syGate button'));
+   if(ctl){_tap181={el:ctl,t:Date.now()};
+    if(ctl.tagName==='INPUT')setTimeout(function(){try{ctl.focus()}catch(_){}},0);}
+   return;
   }
- }catch(_){}},{capture:true,passive:true})}); /*178*/
+  if(lockOn181()){
+   sweepLock181();
+   var pin=$('pinEntry');if(pin&&!pin.classList.contains('hidden'))return;
+   if(t&&t.closest&&t.closest('#pinEntry,.lock-round,#na159Rescue'))return;
+   /* 點到透明層也算點鎖屏:350ms後還鎖著就救援解鎖(主程式沒就緒也進) */
+   setTimeout(function(){try{
+    if(lockOn181()&&!gateOn()&&window.__na159&&window.__na159.rescue)window.__na159.rescue();
+   }catch(_){}},350);
+  }
+ }catch(_){}},{capture:true,passive:true})}); /*181*/
+ /* click被吃掉(榮耀舊WebView touch-action全域none)時,pointerup後無click就補觸發一次 */
+ document.addEventListener('click',function(){_tap181=null},true);
+ ['pointerup','touchend'].forEach(function(_ev){document.addEventListener(_ev,function(){try{
+  var tp=_tap181;if(!tp||tp.el.tagName!=='BUTTON')return;
+  setTimeout(function(){try{if(_tap181===tp){_tap181=null;if(!tp.el.disabled)tp.el.click()}}catch(_){}},320);
+ }catch(_){}},{capture:true,passive:true})}); /*181*/
+ var _sw181=setInterval(function(){sweepGate181();sweepLock181()},700);
+ setTimeout(function(){clearInterval(_sw181);setInterval(function(){sweepGate181();sweepLock181()},3000)},180000);
  var iv=setInterval(tick,1000);tick();
  setTimeout(function(){clearInterval(iv);setInterval(tick,3000)},120000);
  window.__na167={tick:tick,gateOn:gateOn};
@@ -859,7 +909,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive180:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive181:1')}catch(e){}
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
   if(latched){if(sp&&sp.style.display!=='none'){sp.style.display='none';sp.style.pointerEvents='none'}}
@@ -6993,6 +7043,9 @@ if(!syMainComplete(src)){
  setTimeout(function(){if(hasPending){var p=pendingShim;pendingShim=null;hasPending=false;start(p)}},150);
  return;
  }
+/*181 登入門表單在時不啟動主程式:同步eval堵主線程,榮耀點按全死;登入通過才啟動*/
+var _g181=document.getElementById('syGate');
+if(_g181&&!window.__syGatePassed&&!_g181.classList.contains('sy-gate-hide')&&document.getElementById('syGateEmail')){setTimeout(function(){start(shim)},300);return}
 started=true;window.__lsxStarted=1;window.__lsxStartTime=Date.now();
 window.LSX=shim||real||memShim();
 try{var sc=document.createElement('script');sc.textContent=src;document.body.append(sc);{
@@ -28218,7 +28271,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-180',SY_SW_VER=339;
+var SY_VERSION='20261226-181',SY_SW_VER=340;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -55501,6 +55554,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-180-->
+<!--SY_MAIN_END_20261226-181-->
 </body>
 </html>

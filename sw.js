@@ -6,11 +6,11 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v339';
-const SHELL_VER='20261226-180';const SHELL_NUM=20261226180;
+const VERSION='v340';
+const SHELL_VER='20261226-181';const SHELL_NUM=20261226181;
 const RESCUE_MIN=20261226110; /* 救援至少要進已修遞迴的 -110，Pages 未同步到 -111 時不卡死等 */
 const BAD_SHELLS=[20261226108,20261226109];
-const STUCK_MAX=20261226179; /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
+const STUCK_MAX=20261226180; /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
 const IN_APK163=/SiyuApp\//.test((self.navigator&&self.navigator.userAgent)||''); /*163 APK內SW讓路原生*/
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
