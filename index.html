@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-191">
+<meta name="sy-version" content="20261226-192">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -47,8 +47,10 @@ function hash187(pin){var h=2166136261;for(var i=0;i<pin.length;i++)h=Math.imul(
 function dots187(){var d=$('pinDots');if(!d)return;
  if(d.children.length!==plen187){var h='';for(var i=0;i<plen187;i++)h+='<i></i>';d.innerHTML=h}
  for(var j=0;j<plen187;j++)d.children[j].className=j<buf187.length?'on':''}
+function latch192(){window.__syEntered175=1;window.__na169Entered=1;
+ try{localStorage.setItem('sy_entered_until176',String(Date.now()+12*60*60*1000))}catch(e){}} /*192 進了就閂鎖,封面/鎖屏不許拉回*/
 function reveal187(){
- ourPin187=false;buf187='';window.__earlyPin=0;window.__earlyUnlocked=1;
+ ourPin187=false;buf187='';window.__earlyPin=0;window.__earlyUnlocked=1;latch192();
  try{sessionStorage.setItem('sy_unlocked_at',String(Date.now()));sessionStorage.setItem('l_unlocked_at',String(Date.now()))}catch(e){}
  var p=$('pinEntry');if(p)p.classList.add('hidden');
  var l=$('lockScreen');if(l){l.classList.add('hidden');l.classList.remove('booting')}
@@ -90,23 +92,39 @@ function readHash187(cb){
  }catch(e){clearTimeout(to);fin('',4)}
 }
 function decide187(){
- if(deciding187||!lockUp187()||pinOpen187()||gateUp187())return; /*190 主程式就緒也接手,正常解鎖壞時點按不死*/
+ if(deciding187||!lockUp187()||pinOpen187())return; /*192 門否決撤掉:點按在門上已在onTap過濾,門腳本沒跑完不許擋鎖屏*/
  deciding187=true;
  readHash187(function(h,len){deciding187=false;
   if(!lockUp187()||pinOpen187())return; /*190*/
   if(h)openPin187(h,len);else reveal187();
  });
 }
+function splashUp192(){var sp=$('sySplash');return !!(sp&&sp.style.display!=='none'&&!sp.classList.contains('sy-fade'))}
+function dismissSplash192(){
+ var sp=$('sySplash');if(sp){sp.classList.add('sy-fade');sp.style.display='none';sp.style.pointerEvents='none'}
+ window.__xzSplashPending=false;latch192();
+ try{if(window.__syBoot&&window.__syBoot.showSurface)window.__syBoot.showSurface()}catch(e){}
+ if(!gateUp187()&&!lockUp187()&&!window.__earlyUnlocked){
+  var l=$('lockScreen');if(l){l.classList.remove('hidden');l.classList.remove('booting');l.style.visibility='visible';l.style.opacity='1'}
+ }
+ try{document.documentElement.classList.remove('na129boot');document.documentElement.classList.add('sy-ready')}catch(e){}
+ try{if(window.__syKickMain187)window.__syKickMain187();else if(window.__lKickMain187)window.__lKickMain187()}catch(e){}
+}
 function onTap187(e){
  try{
-  if(ourPin187)return; /*190 鎖屏還在就接手,不管主程式就緒與否*/
-  if(!lockUp187()||pinOpen187()||gateUp187())return;
   var t=e.target;
-  if(t&&t.closest&&t.closest('#pinEntry,input,textarea,select'))return;
+  if(splashUp192()&&t&&t.closest&&t.closest('#sySplash')){
+   var n0=Date.now();if(n0-last187<700)return;last187=n0;
+   dismissSplash192();return; /*192 開屏點哪都立刻進,不等進度/尾部腳本*/
+  }
+  if(ourPin187)return; /*190 鎖屏還在就接手,不管主程式就緒與否*/
+  if(!lockUp187()||pinOpen187())return;
+  if(t&&t.closest&&t.closest('#syGate,#pinEntry,input,textarea,select'))return; /*192 只擋真點在門上的*/
   var now=Date.now();if(now-last187<700)return;last187=now;
-  setTimeout(decide187,120); /*187 正常路徑先行,120ms沒接手無條件接手,不死鎖*/
+  decide187(); /*192 立刻接手,不延後120ms等正常路徑*/
  }catch(_){}
 }
+window.__syDismissSplash192=dismissSplash192;
 ['pointerdown','touchend','click'].forEach(function(ev){document.addEventListener(ev,onTap187,true)});
 function onKey187(e){
  try{
@@ -132,6 +150,7 @@ function onKey187(e){
 document.addEventListener('pointerdown',onKey187,true);
 document.addEventListener('click',onKey187,true);
 window.__syLockTap187={decide:decide187,reveal:reveal187};
+setTimeout(function(){try{if(splashUp192()&&!window.__appReady)dismissSplash192()}catch(e){}},4000); /*192 開屏停>4秒自動露鎖屏/門/桌面,進度永不擋門*/
 }catch(e){}})();
 </script>
 <style id="na129BootCss">html.na129boot #homeScreen{visibility:hidden!important}</style>
@@ -932,7 +951,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive191:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive192:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -5692,6 +5711,8 @@ function enterIsland(){
 }
 enterBtn.addEventListener('click',enterIsland);enterBtn.addEventListener('touchend',enterIsland);enterBtn.addEventListener('pointerup',enterIsland);
 if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
+splash.addEventListener('pointerdown',enterIsland);splash.addEventListener('touchend',enterIsland);splash.addEventListener('click',enterIsland); /*192 開屏點哪都進*/
+setTimeout(enterIsland,4000); /*192 進度卡住>4秒自動進,開屏永不擋門*/
 }catch(e){
   try{if(!window.__syEntered175){window.__xzSplashPending=true;var s=document.getElementById('sySplash');if(s){s.style.display='';s.classList.remove('sy-fade')}}}catch(_){} /*175*/
 }
@@ -7144,7 +7165,7 @@ var db=r.result,map=new Map();
 var t=db.transaction('kv','readonly'),st169=t.objectStore('kv');
 /*182 getAll一次把整庫(貼圖/語音大字串)結構化克隆堵死主線程,進度凍在41/72%點按排隊;
   改cursor逐條,回調之間讓出主線程,點進入立刻有反應,數據原樣全載不降級。*/
-var __stall182=setTimeout(function(){reject(new Error('idb stall'))},90000);
+var __stall182=null;function __armStall192(){if(__stall182)clearTimeout(__stall182);__stall182=setTimeout(function(){reject(new Error('idb stall'))},30000)}__armStall192(); /*192 停滯計時:有進展就重置,大庫載>90秒不許掐掉重來*/
 /*185 根源:184 cursor中setTimeout讓出主線程會讓IDB交易自動提交失效,
   continue拋錯被當載完,只載前幾十條,壁紙/頭像等後面的鍵全掉。
   改:先getAllKeys(輕),再每批20個鍵開新交易get,批與批之間才讓出;
@@ -7158,7 +7179,7 @@ function _batch185(){
   var tx185=db.transaction('kv','readonly'),st185=tx185.objectStore('kv');
   slice.forEach(function(k){
    var rq=st185.get(k);
-   rq.onsuccess=function(){if(rq.result!==undefined)map.set(k,rq.result);if(--left===0&&!failed)setTimeout(_batch185,0)};
+   rq.onsuccess=function(){__armStall192();if(rq.result!==undefined)map.set(k,rq.result);if(--left===0&&!failed)setTimeout(_batch185,0)};
    rq.onerror=function(){if(!failed){failed=true;clearTimeout(__stall182);reject(rq.error)}};
   });
  }catch(e){clearTimeout(__stall182);reject(e)}
@@ -7204,8 +7225,9 @@ if(force||!window.indexedDB){start(null);return}
 var tries=0,idbInFlight169=false;
 function attempt(){
 if(started||idbInFlight169)return;idbInFlight169=true;tries++;var n=tries;
-var t=setTimeout(function(){idbInFlight169=false;if(started)return;if(n<2)attempt();else{try{var h=document.getElementById('syLoadHint');if(h)h.textContent='载入还没成功，点封面重新载入，资料都在'}catch(e){}try{var sp=document.getElementById('sySplash');if(sp)sp.onclick=function(){location.reload()}}catch(e){}}},90000); /*182 單飛耐心等,不並行掃庫,不降級空庫*/
-initIDB().then(function(shim){clearTimeout(t);idbInFlight169=false;start(shim);try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}).catch(function(){clearTimeout(t);idbInFlight169=false;if(started)return;if(n<2)setTimeout(attempt,800);else{try{var h=document.getElementById('syLoadHint');if(h)h.textContent='载入还没成功，点封面重新载入，资料都在'}catch(e){}}});
+/*192 單飛無限重試:IDB被別頁籤/舊殼連接擋住時,擋的釋放就自己進站,不用重開;
+  不並行掃庫,不降級空庫,不半套進站。入口UI(鎖屏/桌面)先露,數據齊了才跑主程式。*/
+initIDB().then(function(shim){idbInFlight169=false;start(shim);try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}).catch(function(){idbInFlight169=false;if(started)return;if(n>=2){try{var h=document.getElementById('syLoadHint');if(h&&!window.__syEntered175)h.textContent='载入还没成功，资料都在，正在自动重试'}catch(e){}}setTimeout(attempt,Math.min(8000,800*n))});
 }
 attempt();
 /* 退到后台 / 关闭页面前，立刻把待写入的数据落盘 */
@@ -28368,7 +28390,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-191',SY_SW_VER=350;
+var SY_VERSION='20261226-192',SY_SW_VER=351;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -28655,14 +28677,13 @@ navigator.serviceWorker.addEventListener('message',function(e){
 navigator.serviceWorker.addEventListener('controllerchange',function(){checkUpdate()}); /*187 SW接管只靜默檢查,不強制重載*/
 function reg(){
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){
-  regRef=r;if(autoUpd153()){try{var p=r.update();if(p&&p.catch)p.catch(function(){})}catch(e){}}
-  if(r.waiting&&autoUpd153()){try{r.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}checkUpdate(false,true)}
+  regRef=r;try{var p=r.update();if(p&&p.catch)p.catch(function(){})}catch(e){} /*192 SW更新是救援,關自動更新也不擋*/
+  if(r.waiting){try{r.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}checkUpdate(false,true)}
   r.addEventListener('updatefound',function(){var w=r.installing;if(w)w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)checkUpdate(false,true)})});
  }).catch(function(){});
  setTimeout(function(){checkUpdate(false,true)},45000); /*164 开机检查延后:先進站,更新背景查*/
 }
-if(document.readyState==='complete')setTimeout(reg,1200);
-else window.addEventListener('load',function(){setTimeout(reg,1200)});
+reg(); /*192 立刻註冊:等window load時尾部解析堵住救援永遠到不了*/
 })();
 </script>
 <style id="notes-light">
@@ -34289,7 +34310,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 })();
 </script>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onload="this.onload=null;this.rel='stylesheet'"><!--192-->
 <style id="naStyle">
 .na-root{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 .na-root{--bg:#f4f4f2;--card:#fff;--ink:#222;--sub:#9a9a96;--line:#e9e9e6;--pink:#f3c6d3;--blue:#bfd4e6;--yellow:#f2dfae}
@@ -35852,7 +35873,7 @@ var naTries=0;var naIv=setInterval(function(){naTries++;if(naRegister()||naTries
 
 </style>
 <div class="na-root" id="naRoot" style="display:none"><div class="na_phone" id="na_phone"></div><button class="na-back" onclick="NA.close()" aria-label="返回桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><!--192 地圖庫異步,unpkg慢/擋不許凍開屏鎖屏-->
 <script id="naModule">
 
 var na_APPS=[["home","全部预览","十一个"],["douyin","仿抖音","全屏影片"],["na_xhs","仿小红书","双列瀑布流"],["loc","地点","真地图"],["wx","天气","真天气"],["check","双向查岗","图片＋地点"],["emo","情绪条","横线往右涨"],["cook","一起下厨","他做给我吃"],["mix","一起调色","两个人玩"],["album","相簿","按日期存截图"],["food","外卖","他帮你点"],["store","站内商城","获取新APP"]];
@@ -55800,6 +55821,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-191-->
+<!--SY_MAIN_END_20261226-192-->
 </body>
 </html>
