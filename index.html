@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-200">
+<meta name="sy-version" content="20261226-201">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#2e2547">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -1369,7 +1369,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive200:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive201:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -5736,34 +5736,65 @@ padding:17px 0;font-size:16px;font-weight:600;letter-spacing:.14em;text-indent:.
 #naDM>div:last-child{margin-top:auto!important;flex:none!important}
 body:has(#naDM) #na_xhsNav,body:has(#naDM) #na_dyNav{display:none!important}
 </style>
-<script id="syEntry197">
-/*197 不延後:全部模組原順序執行。這裡只留預設桌面踢主程式按鈕+切後台落盤。*/
+<script id="syBoot201">
+/*201 真實啟動階段+停滯看門狗:預設桌面不許停>8秒沒能用的重試。
+  階段由儲存層回報(idb-open/keys/load n/total/main),膠囊顯示真階段;
+  階段8秒沒進展自動重啟該階段(節流10秒),點膠囊立刻重啟。資料不動。*/
 (function(){
+window.__syBootStage201=window.__syBootStage201||{stage:'boot',label:'正在载入你的界面…',at:Date.now(),progressAt:Date.now()};
+window.__syStage201=function(stage,label){
+ var s=window.__syBootStage201;
+ if(s.stage!==stage)s.at=Date.now();
+ s.stage=stage;if(label)s.label=label;s.progressAt=Date.now();};
 function entered(){return !!(window.__syEntered175||window.__earlyUnlocked||window.__syGatePassed)}
 function gateUp(){var g=document.getElementById('syGate');
  return !!(g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none')}
-var enteredAt=0;
+/*201 頭像破圖兜底:無src/載入失敗顯示首字,不露破圖圖標*/
+function avFallback201(img){
+ try{if(!img||img.dataset.syAv201)return;img.dataset.syAv201='1';
+  var ch=((img.alt||'梦').trim().charAt(0))||'梦';
+  img.src='data:image/svg+xml;utf8,'+encodeURIComponent(
+   '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">'+
+   '<rect width="96" height="96" fill="#e6e1f0"/>'+
+   '<text x="48" y="62" font-size="40" text-anchor="middle" fill="#7d6ba3" '+
+   'font-family="sans-serif">'+ch+'</text></svg>');
+ }catch(e){}}
+window.__syAvFallback201=avFallback201;
+document.addEventListener('error',function(e){
+ var t=e&&e.target;
+ if(t&&t.tagName==='IMG'&&(t.id==='homeMeAv'||t.id==='homePetAv'||
+   (t.closest&&t.closest('.avatar,.av,.av-role,.home-char-btn,.hc-item'))))
+  avFallback201(t);
+},true);
+var enteredAt=0,lastRestart=0;
+function restart201(){
+ lastRestart=Date.now();
+ try{if(window.__syRestartBoot201)return window.__syRestartBoot201()}catch(e){}
+ try{if(window.__syKickMain187)window.__syKickMain187();else if(window.__lKickMain187)window.__lKickMain187()}catch(e){}
+ return false;}
+window.__syRestart201=restart201;
 var poll=setInterval(function(){
- if(entered()&&!enteredAt)enteredAt=Date.now();
- if(window.__appReady){clearInterval(poll);
-  var p=document.getElementById('syKick194');if(p)p.remove();return}
- if(!entered()||gateUp()||!enteredAt||Date.now()-enteredAt<2500)return;
- if(document.getElementById('syKick194'))return;
- var d=document.createElement('button');d.id='syKick194';d.type='button';
- d.textContent='正在载入你的界面…点这里进入';
- d.style.cssText='position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483646;background:rgba(74,64,102,.94);color:#fff;font-size:14px;padding:11px 20px;border:0;border-radius:999px;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.25)';
- d.onclick=function(){
-  d.textContent='正在进入…';
-  try{if(window.__syKickMain187)window.__syKickMain187()}catch(_){}
-  setTimeout(function(){
-   if(window.__appReady){try{d.remove()}catch(_){}return}
-   d.textContent='还没好，点这里重试';
-   d.onclick=function(){try{sessionStorage.setItem('sy_kick194','1')}catch(_){}location.reload()};
-  },6000);
- };
- (document.body||document.documentElement).appendChild(d);
+ try{
+  ['homeMeAv','homePetAv'].forEach(function(id){
+   var im=document.getElementById(id);
+   if(im&&!im.getAttribute('src'))avFallback201(im);});
+  if(entered()&&!enteredAt)enteredAt=Date.now();
+  var pill=document.getElementById('syKick194');
+  if(window.__appReady){clearInterval(poll);
+   if(pill)pill.remove();
+   var h=document.getElementById('syKickHint187');if(h)h.remove();return}
+  if(!entered()||gateUp()||!enteredAt||Date.now()-enteredAt<2500)return;
+  var st=window.__syBootStage201,stale=Date.now()-(st.progressAt||enteredAt);
+  if(!pill){
+   pill=document.createElement('button');pill.id='syKick194';pill.type='button';
+   pill.style.cssText='position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483646;background:rgba(74,64,102,.94);color:#fff;font-size:14px;padding:11px 20px;border:0;border-radius:999px;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.25)';
+   pill.onclick=function(){pill.textContent='正在重新载入你的界面…';restart201()};
+   (document.body||document.documentElement).appendChild(pill);}
+  pill.textContent=stale>8000?'载入停住了，点这里重试':((st.label||'正在载入你的界面…')+'点这里进入');
+  if(stale>8000&&Date.now()-lastRestart>10000)restart201();
+ }catch(e){}
 },250);
-setTimeout(function(){clearInterval(poll)},180000);
+setTimeout(function(){clearInterval(poll)},300000);
 document.addEventListener('visibilitychange',function(){
  if(document.hidden&&window.__na157flushSave)try{window.__na157flushSave()}catch(_){}});
 })();
@@ -6470,7 +6501,7 @@ setTimeout(enterIsland,4000); /*192 進度卡住>4秒自動進,開屏永不擋�
 <!-- 主屏幕 -->
 <section class="screen home-screen active" id="homeScreen">
 <div class="home-top">
-<div class="home-title" id="homeTitle">梦角的陪伴空间</div><button id="homeCharBtn" class="home-char-btn" title="梦角管理" aria-label="梦角管理"><img id="homeMeAv" alt="我"><img id="homePetAv" alt="梦角"></button>
+<div class="home-title" id="homeTitle">梦角的陪伴空间</div><button id="homeCharBtn" class="home-char-btn" title="梦角管理" aria-label="梦角管理"><img id="homeMeAv" alt="我" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23e6e1f0%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2238%22%20r%3D%2217%22%20fill%3D%22%23b3a4d4%22%2F%3E%3Cpath%20d%3D%22M16%2096c3-20%2016-30%2032-30s29%2010%2032%2030z%22%20fill%3D%22%23b3a4d4%22%2F%3E%3C%2Fsvg%3E"><img id="homePetAv" alt="梦角" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23e6e1f0%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2238%22%20r%3D%2217%22%20fill%3D%22%23b3a4d4%22%2F%3E%3Cpath%20d%3D%22M16%2096c3-20%2016-30%2032-30s29%2010%2032%2030z%22%20fill%3D%22%23b3a4d4%22%2F%3E%3C%2Fsvg%3E"></button>
 <div class="edit-bar hidden" id="editBar"><button id="addPageBtn">＋ 新增页面</button><button id="delPageBtn">删除本页</button><button id="resetLayout">恢复默认</button><button id="doneEdit">完成</button></div>
 </div>
 <div class="edge-hint l" id="edgeHintL">‹</div><div class="edge-hint r" id="edgeHintR">›</div>
@@ -7542,8 +7573,8 @@ function _kickHint187(){
  try{
   if(document.getElementById('syKickHint187'))return;
   var d=document.createElement('div');d.id='syKickHint187';
-  d.textContent='正在载入，马上好…资料都在';
-  d.style.cssText='position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483646;background:rgba(74,64,102,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;pointer-events:none;white-space:nowrap';
+  d.textContent='正在载入你的界面…点这里进入';d.onclick=function(){try{if(window.__syRestartBoot201)window.__syRestartBoot201()}catch(_){}};
+  d.style.cssText='position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483646;background:rgba(74,64,102,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;pointer-events:auto;border:0;white-space:nowrap';
   document.body.appendChild(d);
   var iv=setInterval(function(){if(window.__appReady){clearInterval(iv);try{d.remove()}catch(e){}}},300);
   setTimeout(function(){clearInterval(iv);try{d.remove()}catch(e){}},60000);
@@ -7594,6 +7625,7 @@ function syMainSrc(){var el=document.getElementById('mainApp');return el?el.text
 function syMainComplete(src){return src.indexOf('window.__appReady=1')>=0&&src.indexOf('SY_MAIN_END')>=0}
 var _src183=null,_srcOk183=false;
 function start(shim){
+try{if(window.__syStage201)window.__syStage201('main-source','正在恢复你的界面…')}catch(_){}
 if(started)return;
 var src=_srcOk183?_src183:syMainSrc(); /*186 只快取完整源:183把解析中的半包快取住,之後永遠等不到完整,鎖屏一直載入中*/
 if(!_srcOk183&&!(_srcOk183=syMainComplete(src))){
@@ -7646,22 +7678,31 @@ var iv=setInterval(function(){if(window.__appReady){clearInterval(iv);if(l){l.cl
 function initIDB(){
 return new Promise(function(resolve,reject){
 if(!window.indexedDB)return reject(new Error('no idb'));
+/*201 IDB open停滯看門狗:舊版計時器只在onsuccess才裝,open無回調就永遠單飛卡死*/
+var _settled201=false;
+function _rej201(e){if(_settled201)return;_settled201=true;reject(e)}
+function _res201(v){if(_settled201)return;_settled201=true;resolve(v)}
+try{if(window.__syStage201)window.__syStage201('idb-open','正在打开你的资料…')}catch(_){}
+var _openTo201=setTimeout(function(){_rej201(new Error('idb open stall'))},8000);
 var r=indexedDB.open('lpc_kv',1);
 r.onupgradeneeded=function(){r.result.createObjectStore('kv')};
-r.onerror=function(){reject(r.error)};
-r.onblocked=function(){reject(new Error('blocked'))};
+r.onerror=function(){clearTimeout(_openTo201);_rej201(r.error)};
+r.onblocked=function(){clearTimeout(_openTo201);_rej201(new Error('blocked'))};
 r.onsuccess=function(){
+clearTimeout(_openTo201);
+if(_settled201){try{r.result.close()}catch(e){}return} /*201 遲到的舊open不雙啟動*/
 var db=r.result,map=new Map();
 var t=db.transaction('kv','readonly'),st169=t.objectStore('kv');
 /*182 getAll一次把整庫(貼圖/語音大字串)結構化克隆堵死主線程,進度凍在41/72%點按排隊;
   改cursor逐條,回調之間讓出主線程,點進入立刻有反應,數據原樣全載不降級。*/
-var __stall182=null;function __armStall192(){if(__stall182)clearTimeout(__stall182);__stall182=setTimeout(function(){reject(new Error('idb stall'))},30000)}__armStall192(); /*192 停滯計時:有進展就重置,大庫載>90秒不許掐掉重來*/
+var __stall182=null;function __armStall192(){if(__stall182)clearTimeout(__stall182);__stall182=setTimeout(function(){_rej201(new Error('idb stall'))},8000) /*201 無進展8秒重啟該階段,大庫有進展照常載完*/}__armStall192(); /*192 停滯計時:有進展就重置,大庫載>90秒不許掐掉重來*/
 /*185 根源:184 cursor中setTimeout讓出主線程會讓IDB交易自動提交失效,
   continue拋錯被當載完,只載前幾十條,壁紙/頭像等後面的鍵全掉。
   改:先getAllKeys(輕),再每批20個鍵開新交易get,批與批之間才讓出;
   全部鍵載完才done,中途出錯整體reject走重試,絕不半套進站。*/
 var _keys185=null,_ki185=0;
 function _batch185(){
+ try{if(window.__syStage201)window.__syStage201('idb-load','正在载入你的界面… '+Math.min(_ki185,_keys185.length)+'/'+_keys185.length+' ')}catch(_){}
  if(_ki185>=_keys185.length){clearTimeout(__stall182);done();return}
  var slice=_keys185.slice(_ki185,_ki185+60);_ki185+=slice.length;
  var left=slice.length,failed=false;
@@ -7670,13 +7711,13 @@ function _batch185(){
   slice.forEach(function(k){
    var rq=st185.get(k);
    rq.onsuccess=function(){__armStall192();if(rq.result!==undefined)map.set(k,rq.result);if(--left===0&&!failed)setTimeout(_batch185,0)};
-   rq.onerror=function(){if(!failed){failed=true;clearTimeout(__stall182);reject(rq.error)}};
+   rq.onerror=function(){if(!failed){failed=true;clearTimeout(__stall182);_rej201(rq.error)}};
   });
- }catch(e){clearTimeout(__stall182);reject(e)}
+ }catch(e){clearTimeout(__stall182);_rej201(e)}
 }
 var _kq185=st169.getAllKeys();
-_kq185.onsuccess=function(){_keys185=_kq185.result||[];_batch185()};
-_kq185.onerror=function(){clearTimeout(__stall182);reject(_kq185.error)};
+_kq185.onsuccess=function(){_keys185=_kq185.result||[];try{if(window.__syStage201)window.__syStage201('idb-keys','正在载入你的界面… 0/'+_keys185.length+' ')}catch(_){}_batch185()};
+_kq185.onerror=function(){clearTimeout(__stall182);_rej201(_kq185.error)};
 var pending=Promise.resolve();
 function bad(){window.__lsxFail=(window.__lsxFail||0)+1;try{window.dispatchEvent(new Event('lsx-fail'))}catch(e){}}
 function run(fn){var p=new Promise(function(res){
@@ -7695,7 +7736,8 @@ var _added188=[];
 for(var i=0;i<real.length;i++){var k=real.key(i);if(k&&!map.has(k)){var _v=real.getItem(k);if(_v!=null){map.set(k,_v);_added188.push(k)}}}
 if(_added188.length)run(function(st){_added188.forEach(function(k){st.put(map.get(k),k)})});
 }
-resolve({
+try{if(window.__syStage201)window.__syStage201('idb-done','正在恢复你的界面…')}catch(_){}
+_res201({
 getItem:function(k){k=String(k);return map.has(k)?map.get(k):null},
 setItem:function(k,v){k=String(k);v=String(v);map.set(k,v);enq({t:0,k:k,v:v})},
 removeItem:function(k){k=String(k);map.delete(k);enq({t:1,k:k})},
@@ -7712,13 +7754,23 @@ var force=/[?&]ls=1/.test(location.search);
 if(force||!window.indexedDB){start(null);return}
 /* 数据都在 IndexedDB 里：重新打开 / 清后台后 IndexedDB 偶尔会慢几秒，绝不能因为慢就改用空的 localStorage（那样聊天记录会“消失”）。
    这里最多重试 4 次、总共等待约 30 秒；只有彻底打不开才降级。 */
-var tries=0,idbInFlight169=false;
-function attempt(){
-if(started||idbInFlight169)return;idbInFlight169=true;tries++;var n=tries;
+var tries=0,idbInFlight169=false,_attemptGen201=0,_attemptAt201=0;
+function attempt(force201){
+if(started)return;if(idbInFlight169&&!force201)return; /*201 force=重啟停滯階段,舊代忽略不雙啟動*/
+var _gen201=++_attemptGen201;idbInFlight169=true;_attemptAt201=Date.now();tries++;var n=tries;
 /*192 單飛無限重試:IDB被別頁籤/舊殼連接擋住時,擋的釋放就自己進站,不用重開;
   不並行掃庫,不降級空庫,不半套進站。入口UI(鎖屏/桌面)先露,數據齊了才跑主程式。*/
-initIDB().then(function(shim){idbInFlight169=false;start(shim);try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}).catch(function(){idbInFlight169=false;if(started)return;if(n>=2){try{var h=document.getElementById('syLoadHint');if(h&&!window.__syEntered175)h.textContent='载入还没成功，资料都在，正在自动重试'}catch(e){}}setTimeout(attempt,Math.min(8000,800*n))});
+initIDB().then(function(shim){if(_gen201!==_attemptGen201||started)return;idbInFlight169=false;start(shim);try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}).catch(function(){if(_gen201!==_attemptGen201)return;idbInFlight169=false;if(started)return;if(n>=2){try{var h=document.getElementById('syLoadHint');if(h&&!window.__syEntered175)h.textContent='载入还没成功，资料都在，正在自动重试'}catch(e){}}setTimeout(function(){attempt()},Math.min(4000,800*n))});
 }
+/*201 重試入口:未啟動=重啟IDB階段;已啟動未跑主程式=kick;主程式跑了沒就緒=守衛重載一次*/
+window.__syRestartBoot201=function(){
+ if(window.__appReady)return true;
+ try{if(window.__syStage201)window.__syStage201('retry','正在重新载入你的界面…')}catch(_){}
+ if(!started){attempt(true);return true}
+ if(!_mainEval187){try{(window.__syKickMain187||window.__lKickMain187)&&((window.__syKickMain187||window.__lKickMain187)())}catch(_){}return true}
+ try{var _lr=+sessionStorage.getItem('sy_boot201_reload')||0;
+  if(Date.now()-_lr>20000){sessionStorage.setItem('sy_boot201_reload',String(Date.now()));location.reload();return true}}catch(_){}
+ return false};
 attempt();
 /* 退到后台 / 关闭页面前，立刻把待写入的数据落盘 */
 function fl(){try{if(window.LSX&&LSX.flush)LSX.flush()}catch(e){}}
@@ -25811,7 +25863,7 @@ if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='NotFoundError'||n===
 try{if(navigator.permissions&&navigator.permissions.query){const q=await navigator.permissions.query({name:'microphone'});if(q&&q.state==='denied'){const e=new Error('denied');e.name='NotAllowedError';throw e}}}catch(e){if(e&&e.name==='NotAllowedError')throw e}
 throw lastErr||new Error('mic');
 }
-function syRecShow(sec){let o=$('syRecOv');if(!o){o=document.createElement('div');o.id='syRecOv';o.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:999;color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;pointer-events:none;white-space:nowrap';document.body.append(o)}const __t=__syRecCancel?'● 松开取消':(__syRecLatched?'● 录音中 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · 点一下发送':'● 录音中 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · 松开发送');if(o.textContent!==__t)o.textContent=__t;o.style.background=__syRecCancel?'rgba(180,40,45,.92)':'rgba(40,42,52,.88)';o.style.display='block'}
+function syRecShow(sec){let o=$('syRecOv');if(!o){o=document.createElement('div');o.id='syRecOv';o.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:999;color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;pointer-events:auto;border:0;white-space:nowrap';document.body.append(o)}const __t=__syRecCancel?'● 松开取消':(__syRecLatched?'● 录音中 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · 点一下发送':'● 录音中 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · 松开发送');if(o.textContent!==__t)o.textContent=__t;o.style.background=__syRecCancel?'rgba(180,40,45,.92)':'rgba(40,42,52,.88)';o.style.display='block'}
 function syRecHide(){const o=$('syRecOv');if(o)o.style.display='none'}
 function syRecUiStop(){if(__syRecUi)__syRecUi(false);__syRecUi=null;__syRecCancel=false;__syRecLatched=false;__syRecBtn=null;syRecHide()}
 function ownVoiceHold(btn,getDone,ui){
@@ -28882,7 +28934,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-200',SY_SW_VER=359;
+var SY_VERSION='20261226-201',SY_SW_VER=360;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -56551,6 +56603,6 @@ setInterval(function(){
 }catch(e){try{console.error('naFix198',e)}catch(_){}}})();
 </script>
 
-<!--SY_MAIN_END_20261226-200-->
+<!--SY_MAIN_END_20261226-201-->
 </body>
 </html>
