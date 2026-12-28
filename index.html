@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-185">
+<meta name="sy-version" content="20261226-186">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -258,7 +258,9 @@ function readHash(cb){
   }catch(e){clearTimeout(to);fin(mir?mir.h:'',mir?mir.len:4)}};
  }catch(e){clearTimeout(to);fin(mir?mir.h:'',mir?mir.len:4)}
 }
+var rescueAt186=0;
 function rescue(){
+ if(Date.now()-rescueAt186<900)return;rescueAt186=Date.now(); /*186 多路點按只接手一次*/
  if(gateBlocking()){ /* 登入門還在:先讓它驗證,轉圈太久由 tick 給出路 */
   if(window.__syGate&&window.__syGate.boot)window.__syGate.boot();
   return;
@@ -508,7 +510,7 @@ window.__na159={rescue:rescue,enter:enter,tick:tick,readHash:readHash};
   try{var l=$('lockScreen');
    if(l&&!window.__earlyUnlocked){l.classList.remove('booting');
     var sh=l.querySelector('.lock-swipe-hint');
-    if(sh&&!window.__appReady)sh.textContent='正在载入，请稍候…';}
+    if(sh&&!window.__appReady)sh.textContent='点击进入';}
   }catch(e){}
  }
  function fixScreens(){
@@ -826,13 +828,14 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive185:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive186:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
   if(latched){if(sp&&sp.style.display!=='none'){sp.style.display='none';sp.style.pointerEvents='none'}}
   else if(window.__appReady||gateOn()||Date.now()-t0>1500)dismiss(); /*182 進站不等主程式/數據/網路:1.5秒必撤開屏露鎖屏/登入門*/
   if(window.__appReady)document.documentElement.classList.remove('na129boot');
+  if(anyVis())document.documentElement.classList.add('sy-ready'); /*186 真界面已露,載入字撤掉不蓋鎖屏*/
   if(!anyVis())showSurface(); /*177 白屏當場露鎖屏/桌面,不等6-15秒*/
   else if(Date.now()-t0>3000&&!window.__appReady&&!vis($('lockScreen'))&&!vis(document.querySelector('.screen.active'))&&!gateOn())showSurface();
   if(gateOn()||vis($('lockScreen'))||vis(document.querySelector('.screen.active')))rmBar();
@@ -6847,7 +6850,7 @@ function memShim(){var m=new Map();return{getItem:function(k){return m.has(k)?m.
    以前会把「还没下载完」误报成「文件不完整」。现在等 mainApp 尾部标记到齐才启动，
    真截断（解析结束仍不完整/长时间停滞）才走有上限的自动重新读取，绝不清网站数据。 */
 var SY_MAIN_EXPECT=1130000,SY_BOOT_MAX=3,bootWaitT0=Date.now(),pendingShim,hasPending=false,bootLastLen=-1,bootLastProgress=Date.now();
-function syHint(t){window.__syHintLock=1;try{var h=document.getElementById('syLoadHint');if(h)h.textContent=t;var sh=document.querySelector('.lock-swipe-hint');if(sh&&!window.__appReady)sh.textContent=t}catch(_){}}
+function syHint(t){window.__syHintLock=1;try{var h=document.getElementById('syLoadHint');if(h)h.textContent=t}catch(_){}} /*186 鎖屏提示不寫載入中,點按永遠可用*/
 function syRetryCount(){try{return Number(sessionStorage.getItem('sy_boot_retry')||0)||0}catch(_){return 0}}
 function syBootRecover(reason){
  var n=syRetryCount();
@@ -6871,7 +6874,7 @@ function syMainComplete(src){return src.indexOf('window.__appReady=1')>=0&&src.i
 var _src183=null,_srcOk183=false;
 function start(shim){
 if(started)return;
-var src=_src183||(_src183=syMainSrc()); /*183 快取主程式源,延後輪詢不再每150ms重掃整包*/
+var src=_srcOk183?_src183:syMainSrc(); /*186 只快取完整源:183把解析中的半包快取住,之後永遠等不到完整,鎖屏一直載入中*/
 if(!_srcOk183&&!(_srcOk183=syMainComplete(src))){
  pendingShim=shim;hasPending=true;
  var kb=Math.round(src.length/1024);
@@ -6888,23 +6891,33 @@ if(!_srcOk183&&!(_srcOk183=syMainComplete(src))){
  setTimeout(function(){if(hasPending){var p=pendingShim;pendingShim=null;hasPending=false;start(p)}},150);
  return;
  }
-/*184 main starts in background immediately (entry never waits, tap never freezes) */
+_src183=src; /*186 complete source cached only now*/
 started=true;window.__lsxStarted=1;window.__lsxStartTime=Date.now();
 window.LSX=shim||real||memShim();
-try{var sc=document.createElement('script');sc.textContent=src;document.body.append(sc);{ /*184 eval after IDB, entry UI already painted*/
+/*186 鎖屏/登入門在前時不跑主程式同步eval搶主線程:第一下點按先解鎖/開密碼盤,
+  解鎖後立刻跑;沒人點上限25秒必跑,不無限等。數據已完整載入,不受影響。*/
+var _wait186=0;
+(function goMain186(){
+ var _g=document.getElementById('syGate'),_l=document.getElementById('lockScreen');
+ var _gateUp=_g&&!_g.classList.contains('sy-gate-hide')&&_g.style.display!=='none';
+ var _lockUp=_l&&!_l.classList.contains('hidden')&&!window.__earlyUnlocked;
+ if((_gateUp||_lockUp)&&_wait186<25000){_wait186+=100;setTimeout(goMain186,100);return}
+ try{var sc=document.createElement('script');sc.textContent=src;document.body.append(sc);
   if(window.__appReady){window.__syHintLock=0;try{sessionStorage.removeItem('sy_boot_retry');sessionStorage.removeItem('sy_white_retry');sessionStorage.removeItem('sy_white_repair')}catch(_){}}
   else setTimeout(function(){if(!window.__appReady)syBootRecover(window.__bootErr||'启动未完成')},3000);
- }}catch(e){syBootRecover(String(e&&e.message||e))}
-var l=document.getElementById('lockScreen');if(l&&window.__appReady)l.classList.remove('booting');
+ }catch(e){syBootRecover(String(e&&e.message||e))}
+ var l=document.getElementById('lockScreen');if(l&&window.__appReady)l.classList.remove('booting');
+})();
 }
-window.__syBoot={complete:syMainComplete,recover:syBootRecover,retryCount:syRetryCount};
+window.__syBoot=Object.assign(window.__syBoot||{},{complete:syMainComplete,recover:syBootRecover,retryCount:syRetryCount}); /*186 merge:覆寫會刪掉SYBOOT dismiss/showSurface*/
 window.addEventListener('error',function(e){if(!window.__bootErr)window.__bootErr=(e.message||'error')+(window.__s?' @L'+window.__s:'');if(!window.__appReady&&window.__showFail)window.__showFail()});
 (function(){
 window.__pageT0=Date.now();var l=document.getElementById('lockScreen'),h=document.getElementById('unlockHint'),e=document.getElementById('lockTime');
 try{var d=new Date();if(e)e.textContent=d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()}catch(x){}
 function fail(){window.__showFail=fail;if(window.__appReady)return;var now=Date.now(),t0=window.__pageT0||now,st=window.__lsxStartTime||0;if(!window.__bootErr){var waitMore=!st?(now-t0<90000):(now-st<30000);if(waitMore){var sh0=document.querySelector('.lock-swipe-hint');if(sh0)sh0.textContent='正在载入，请稍候…';setTimeout(fail,8000);return;}}if(l){l.classList.remove('booting');l.dataset.failed='1'}if(h)h.textContent='加载失败[r8]'+(window.__bootErr?'：'+String(window.__bootErr).slice(0,80):'，请检查文件是否完整')+(h.dataset.warn||'');var sh=document.querySelector('.lock-swipe-hint');if(sh)sh.textContent='加载失败，请重新打开页面'+(window.__bootErr?'：'+String(window.__bootErr).slice(0,60):'')}
 window.__showFail=fail;window.__showWarn=function(){var er=window.__errs&&window.__errs[0];if(h&&er)h.dataset.warn=' ⚠'+window.__errs.length+'处 L'+er.l+' '+String(er.m).slice(0,70)};setTimeout(fail,30000);
-var lockTapPending=false;if(l){l.addEventListener('click',function(e){if(l.dataset.failed==='1'&&!window.__bootErr){window.__lockReloadRequested=true;location.reload();return;}if(window.__appReady)return;if(l.classList.contains('hidden'))return;if(e.target&&e.target.closest&&e.target.closest('#pinEntry,.lock-round'))return;lockTapPending=true;var sh=document.querySelector('.lock-swipe-hint');if(sh)sh.textContent='正在载入，请稍候…';},true);}var iv=setInterval(function(){if(window.__appReady){clearInterval(iv);if(l){l.classList.remove('booting');delete l.dataset.failed}if(h)h.textContent='点击任意位置进入'+(h.dataset.warn||'');if(lockTapPending){lockTapPending=false;var sh2=document.querySelector('.lock-swipe-hint');if(sh2)sh2.textContent='点击进入';try{l.click()}catch(_){}}}},250);
+if(l){l.addEventListener('click',function(e){if(window.__appReady)return;if(l.classList.contains('hidden'))return;if(e.target&&e.target.closest&&e.target.closest('#pinEntry,.lock-round,#na159Rescue'))return;var sh=document.querySelector('.lock-swipe-hint');if(sh)sh.textContent='点击进入';if(window.__na159&&window.__na159.rescue)window.__na159.rescue();},true);} /*186 點鎖屏立刻解鎖/開密碼盤,不等載入完成*/
+var iv=setInterval(function(){if(window.__appReady){clearInterval(iv);if(l){l.classList.remove('booting');delete l.dataset.failed}if(h)h.textContent='点击任意位置进入'+(h.dataset.warn||'');}},250);
 })();
 function initIDB(){
 return new Promise(function(resolve,reject){
@@ -28133,7 +28146,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-185',SY_SW_VER=344;
+var SY_VERSION='20261226-186',SY_SW_VER=345;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -55413,6 +55426,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-185-->
+<!--SY_MAIN_END_20261226-186-->
 </body>
 </html>
