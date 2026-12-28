@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-175">
+<meta name="sy-version" content="20261226-176">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -526,7 +526,7 @@ window.__na159={rescue:rescue,enter:enter,tick:tick,readHash:readHash};
      return r};
    var added=mergeTails(LSX,orig);
    window.__na165Recovered=added;
-   if(added>0&&Date.now()-t0<30000){try{
+   if(added>0&&Date.now()-t0<30000&&!window.__syEntered175&&!window.__appReady){try{ /*176*/
      if(!sessionStorage.getItem('sy_tail165_reloaded')){
        sessionStorage.setItem('sy_tail165_reloaded','1');
        setTimeout(function(){try{location.reload()}catch(e){}},600);
@@ -811,6 +811,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
    數據不動:只管封面/界面可見性。 */
 (function(){try{
  var t0=Date.now(),latched=0,bar=null,err='';
+ try{var _ru=+(localStorage.getItem('sy_entered_until176')||0);if(_ru>Date.now()){latched=1;window.__syEntered175=1;window.__xzSplashPending=false}}catch(e){} /*176 重載/重建後不回開屏*/
  try{window.addEventListener('error',function(e){if(!window.__appReady&&!err)err=String((e&&e.message)||'error').slice(0,80)},true)}catch(e){}
  function $(id){return document.getElementById(id)}
  function vis(el){try{return !!el&&el.style.display!=='none'&&!el.classList.contains('hidden')&&getComputedStyle(el).visibility!=='hidden'&&(el.offsetParent!==null||el.style.display==='flex')}catch(e){return false}}
@@ -825,7 +826,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
  function dismiss(){
   var sp=$('sySplash');
   if(sp){sp.classList.add('sy-fade');sp.style.pointerEvents='none';sp.style.display='none'}
-  window.__xzSplashPending=false;window.__na169Entered=1;window.__syEntered175=1;latched=1; /*175*/
+  window.__xzSplashPending=false;window.__na169Entered=1;window.__syEntered175=1;latched=1;try{localStorage.setItem('sy_entered_until176',String(Date.now()+10*60*1000))}catch(e){} /*176*/
   try{var l=$('lockScreen');if(l&&!window.__earlyUnlocked)l.classList.remove('booting')}catch(e){}
  }
  function showSurface(){
@@ -856,7 +857,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive175:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive176:1')}catch(e){}
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
   if(latched){if(sp&&sp.style.display!=='none'){sp.style.display='none';sp.style.pointerEvents='none'}}
@@ -939,7 +940,7 @@ html.sy-kb-open.na172-nonhome .phone{background:var(--na172-gap,#f4f4f6)!importa
 /* SW 注册在页尾（20261225-28 恢复版：head 早期注册在 APP WebView/慢设备上会干扰启动，已撤） */
 /* 修复载入：注销 SW+只清程序外壳缓存后直拉新版。梦角/聊天在
    localStorage/IndexedDB，不受影响；绝不清网站数据。 */
-window.__syRepairLoad=function(){/* 20261225-44：只用 fetch 拉新版写进当前页，绝不导航主框架
+window.__syRepairLoad=function(){if(window.__syEntered175||window.__appReady)return; /*176*//* 20261225-44：只用 fetch 拉新版写进当前页，绝不导航主框架
    （导航到连不上的原站会落到原生「没能载入」页）。停滞超时：还在下就不掐。 */
 if(window.__syRepairing)return;window.__syRepairing=1;var tries=0;
 function done(){window.__syRepairing=0}
@@ -5619,8 +5620,8 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
   'use strict';
 
   /* ★ 以后升级公告：只需修改下面两个值（版本号 + 更新日期），并按需修改正文 */
-  var NB_VERSION = '1.6';
-  var NB_UPDATED = '2026.12.27';
+  var NB_VERSION = '1.7';
+  var NB_UPDATED = '2026.12.28';
   var NB_KEY = 'announcement_read_version';
   var NB_WAIT = 5; /* 滑到底部后需等待的秒数 */
 
@@ -5693,6 +5694,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 '<h2>灵感借鉴</h2>' +
 '<p>一起看的功能以及美化参考：小红书我要学英语老师 4356852316</p>' +
 '<p>离线补发 / 留言箱功能参考：小红书我要学英语老师 4356852316</p>' +
+'<p>离线补发功能参考：小红书卿卿老师 26138668810</p>' +
 '<p>梦角截图聊天记录功能灵感借鉴参考：小红书我要学英语老师 4356852316</p>' +
 '<p>字卡拾取功能参考：小红书星叩老师 4752873501</p>' +
 '<p>网易云页面美化灵感参考：小红书小狗咖啡猫老师 5435843310</p>' +
@@ -28214,7 +28216,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-175',SY_SW_VER=334;
+var SY_VERSION='20261226-176',SY_SW_VER=335;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -28223,7 +28225,7 @@ function inReturn(){return Date.now()<returnUntil}
 var userTouched=false;
 var lastTouchAt=0;function markTouched(){userTouched=true;lastTouchAt=Date.now()}['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){document.addEventListener(ev,markTouched,{capture:true,passive:true})});
 function activeScreenId(){try{var el=document.querySelector('.screen.active');return el?el.id:''}catch(e){return ''}}
-function canApply(manual){if(!manual&&(!window.__appReady||Date.now()-(window.__pageT0||0)<90000))return false; /*164 進站優先,開機期不重載*/ try{var _pe0=document.getElementById('pinEntry');if(_pe0&&!_pe0.classList.contains('hidden'))return false;/*160 鎖屏不擋套用*/if(manual)return true;if(userTouched)return false;if(window.__xzSplashPending===false)return false;var _sp=document.getElementById('sySplash');if(_sp&&(_sp.style.display==='none'||_sp.classList.contains('sy-fade')))return false;/*160 鎖屏不擋套用*/}catch(e){}try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(!manual&&_ca&&_ca.started&&Date.now()-_ca.started<12*3600*1000)return false;if(_ca&&_ca.started&&Date.now()-_ca.started>=12*3600*1000){try{localStorage.removeItem('l_call_active')}catch(_e){}}var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
+function canApply(manual){if(!manual&&window.__syEntered175)return false; /*176 進站後只提示不自動重載*/ if(!manual&&(!window.__appReady||Date.now()-(window.__pageT0||0)<90000))return false; /*164 進站優先,開機期不重載*/ try{var _pe0=document.getElementById('pinEntry');if(_pe0&&!_pe0.classList.contains('hidden'))return false;/*160 鎖屏不擋套用*/if(manual)return true;if(userTouched)return false;if(window.__xzSplashPending===false)return false;var _sp=document.getElementById('sySplash');if(_sp&&(_sp.style.display==='none'||_sp.classList.contains('sy-fade')))return false;/*160 鎖屏不擋套用*/}catch(e){}try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(!manual&&_ca&&_ca.started&&Date.now()-_ca.started<12*3600*1000)return false;if(_ca&&_ca.started&&Date.now()-_ca.started>=12*3600*1000){try{localStorage.removeItem('l_call_active')}catch(_e){}}var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
    且不在设置等使用中页面时；判定后等待期间一旦碰/滚/打字也取消（doReload前复检）。 */
  return true}
 function saveDrafts(key){try{var out=[];document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(function(el,i){var v=(el.value!=null?el.value:el.textContent)||'';if(!String(v).trim())return;if(el.tagName==='INPUT'&&['text','search','tel','url','email','number',''].indexOf(el.type||'')<0)return;out.push({id:el.id||'',i:i,v:String(v)})});if(out.length)sessionStorage.setItem(key,JSON.stringify(out));else sessionStorage.removeItem(key)}catch(e){}}
@@ -32970,9 +32972,9 @@ async function download(uid,remote){
     旧版梦角名单为空时 upload 转 download、download 后重载、名单还是空、
     又 upload 转 download……页面就 splash→桌面→splash 无限循环。 */
  try{var _dk='sy_dl_'+(remote.hash||remote.updated_at||'');
-  if(sessionStorage.getItem(_dk)&&localHasData()){var _m=meta();_m.user_id=uid;_m.lastSyncedAt=Date.parse(remote.updated_at)||Date.now();_m.lastHash=remote.hash;_m.dirtyAt=0;setMeta(_m);
+  if((localStorage.getItem(_dk)||sessionStorage.getItem(_dk))&&localHasData()){ /*176 同一份雲端永不重複下載重載*/var _m=meta();_m.user_id=uid;_m.lastSyncedAt=Date.parse(remote.updated_at)||Date.now();_m.lastHash=remote.hash;_m.dirtyAt=0;setMeta(_m);
    say('云端数据已同步过，不再重复载入；梦角没恢复的话先别清除数据，到设置点「恢复覆盖前备份」');return}
-  sessionStorage.setItem(_dk,'1')}catch(e){}
+  sessionStorage.setItem(_dk,'1');try{localStorage.setItem(_dk,'1')}catch(_){}}catch(e){}
  var parts=[];
  for(var i=0;i<remote.chunks;i++){
   say('正在下载云端数据 '+(i+1)+'/'+remote.chunks+'…');
@@ -32986,8 +32988,9 @@ async function download(uid,remote){
  await applyAll(payload);
  var m=meta();m.user_id=uid;m.lastSyncedAt=Date.parse(remote.updated_at)||Date.now();
  m.lastHash=remote.hash;m.dirtyAt=0;try{m.lastSig=await signature()}catch(e){}setMeta(m);
+ if(window.__syEntered175||window.__appReady){say('已同步云端数据，完全关掉再打开就会载入最新数据');return} /*176 使用中不重載回開屏*/
  say('已同步云端数据，页面即将重新载入…');
- try{sessionStorage.setItem('sy_resume_until',String(Date.now()+5*60*1000));sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}
+ try{sessionStorage.setItem('sy_resume_until',String(Date.now()+5*60*1000));sessionStorage.setItem('sy_unlocked_at',String(Date.now()));localStorage.setItem('sy_entered_until176',String(Date.now()+10*60*1000))}catch(e){}
  setTimeout(function(){location.reload()},800);
 }
 async function upload(uid,manual){
@@ -55456,7 +55459,7 @@ function restoreLayoutIfLost(){
   try{if(window.LSX)LSX.setItem('l_free_layout_v1',raw)}catch(e){}
   try{localStorage.setItem('l_free_layout_v1',raw)}catch(e){}
   try{if(window.LSX&&LSX.flush)LSX.flush()}catch(e){}
-  setTimeout(function(){location.reload()},350);
+  if(!window.__syEntered175&&!window.__appReady)setTimeout(function(){location.reload()},350); /*176 進站後不因布局還原重載*/
  }catch(e){}
 }
 setTimeout(restoreLayoutIfLost,2500);
@@ -55472,6 +55475,6 @@ window.__na158={clearBlockers:clearBlockers,rescueUnlock:rescueUnlock,
 }catch(e){try{console.error('na158',e)}catch(_){}}})();
 </script>
 <!--NA158-END-->
-<!--SY_MAIN_END_20261226-175-->
+<!--SY_MAIN_END_20261226-176-->
 </body>
 </html>

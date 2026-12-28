@@ -6,11 +6,11 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v334';
-const SHELL_VER='20261226-175';const SHELL_NUM=20261226175;
+const VERSION='v335';
+const SHELL_VER='20261226-176';const SHELL_NUM=20261226176;
 const RESCUE_MIN=20261226110; /* 救援至少要進已修遞迴的 -110，Pages 未同步到 -111 時不卡死等 */
 const BAD_SHELLS=[20261226108,20261226109];
-const STUCK_MAX=20261226174; /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
+const STUCK_MAX=20261226175; /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
 const IN_APK163=/SiyuApp\//.test((self.navigator&&self.navigator.userAgent)||''); /*163 APK內SW讓路原生*/
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
@@ -267,7 +267,7 @@ cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION,shellChanged:t
 /* -83 已白屏舊殼自動恢復：快取無完整性 meta（ownVer=0）代表舊殼壞/缺，
    新殼驗證寫入後把窗口原地導到新殼一次；meta 已寫，下次不再導，不循環。
    正常使用中（ownVer>0）只通知頁面彈藥丸，不打斷。不清用戶數據。 */
-if(!ownVer||BAD_SHELLS.includes(ownVer)||ownVer<=STUCK_MAX){await rescueNav163(cs)}
+if(!ownVer||BAD_SHELLS.includes(ownVer)||ownVer<=STUCK_MAX){try{const _rc=await caches.open(CACHE);const _rk='./__sy_rescue_nav_'+newVer;if(!await _rc.match(_rk)){await _rc.put(_rk,new Response('1'));await rescueNav163(cs)}}catch(_){}} /*176 救援導航每版只一次,SW重啟不重複*/
 return newVer;
 }catch(_){return 0}
 }
