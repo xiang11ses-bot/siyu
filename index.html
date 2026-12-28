@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-237">
+<meta name="sy-version" content="20261226-238">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5687,7 +5687,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="sticker-grid" id="imStickerGrid"></div>
 </div>
 <div class="im-quote-bar hidden" id="imQuoteBar"><span id="imQuoteText"></span><button id="imQuoteCancel">✕</button></div>
-<div class="im-compose"><button class="poke-btn" id="imPokeBtn" title="让他先说话" aria-label="让他先说话">⋯</button><button class="im-emoji" id="imEmojiBtn" title="表情包">＋</button><textarea rows="1" class="chat-enter-input" id="imInput" placeholder="iMessage信息"></textarea><button id="imMicBtn" type="button" title="按住发语音" aria-label="按住发语音" style="flex:none;width:36px;height:36px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0"></button><button id="imSend">↑</button></div>
+<div class="im-compose"><button class="poke-btn" id="imPokeBtn" title="让他先说话" aria-label="让他先说话">⋯</button><button class="im-emoji" id="imEmojiBtn" title="表情包">＋</button><textarea rows="1" class="chat-enter-input" id="imInput" placeholder="iMessage"></textarea><button id="imMicBtn" type="button" title="按住发语音" aria-label="按住发语音" style="flex:none;width:36px;height:36px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0"></button><button id="imSend">↑</button></div>
 </section>
 
 <!-- iMessage：信息与气泡样式设置页 -->
@@ -21688,7 +21688,7 @@ const cp=mel('div','chat-compose ig-compose no-text');
 const cam=mel('button','ig-cam');cam.innerHTML=IG_ICONS.cam;cam.title='拍照';
 cam.onclick=()=>igSendImg();
 const bar=mel('div','ig-bar');
-const inp=mel('textarea','chat-enter-input');inp.rows=1;inp.id='igInput';inp.placeholder='发送讯息…';
+const inp=mel('textarea','chat-enter-input');inp.rows=1;inp.id='igInput';inp.placeholder='发送讯息......';
 inp.addEventListener('keydown',e=>{if(e.key==='Enter')igSend()});
 inp.addEventListener('input',()=>{const has=!!inp.value.trim();cp.classList.toggle('has-text',has);cp.classList.toggle('no-text',!has)});
 const mic=mel('button','ig-icbtn ig-mic');mic.innerHTML=IG_ICONS.mic;mic.title='语音讯息';
@@ -29573,7 +29573,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-237*/
+/*SY_MAIN_END_20261226-238*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29649,7 +29649,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-237',SY_SW_VER=396;
+var SY_VERSION='20261226-238',SY_SW_VER=397;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -35190,7 +35190,7 @@ if(isXmasDay()){
 var SM='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg>';
 var PL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>';
 var VO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><circle class="f" cx="8.6" cy="12" r="1.25"/><path d="M12 8.8a4.6 4.6 0 0 1 0 6.4M15.2 6.4a8 8 0 0 1 0 11.2"/></svg>';
-var BARSEL='.chat-compose,.im-compose,.moru-compose,.cx-inputbar,.th-compose,.dm-bar,.grp-compose,.cnm-compose';
+var BARSEL='.chat-compose:not(.ig-compose),.moru-compose,.cx-inputbar,.th-compose,.dm-bar,.grp-compose,.cnm-compose'; /*238 IG/iMessage各自樣式,不進通用重排*/
 function kind(b){
  var id=b.id||'',ti=(b.title||'')+' '+(b.getAttribute('aria-label')||''),tx=(b.textContent||'').trim(),cl=b.className||'';
  if(/^(messageSend|imSend|moruSendBtn|cxSendBtn|naDMSend)$/.test(id)||/(^|\s)(ig-send|th-send|cx-send|moru-send)(\s|$)/.test(cl)||tx==='发送'||tx==='发布')return'send';
@@ -35203,6 +35203,7 @@ function kind(b){
  return null;
 }
 function prepBar(bar){
+ if(bar.classList.contains('ig-compose')||bar.classList.contains('im-compose'))return; /*238*/
  bar.classList.add('l79-bar');
  var inp=bar.querySelector('textarea,input#naDMInp,input[type="text"],input:not([type])');
  if(!inp)return;
@@ -35243,24 +35244,7 @@ setTimeout(all,300);setTimeout(all,1200);
 window.__na79={sync:all};
 })();
 </script>
-<style id="naFix101b237">.l79-bar .l79-plus,#moruPlusBtn.l79-plus{order:3!important}#imPokeBtn.l79-poke{order:3!important;border:0!important;background:transparent!important}</style>
-<script>/*237 naFix101b iMessage plus*//*naFix101b*/
-(function(){
-var PL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>';
-function fix(){var b=document.getElementById('imPokeBtn');if(!b)return;
- b.classList.add('l79-btn','l79-plus');
- if(b.dataset.l80!=='p'){b.dataset.l80='p';b.innerHTML=PL}
- var bar=b.closest('.im-compose'),inp=bar&&bar.querySelector('textarea,input');
- if(inp)b.classList.toggle('hidden',!!(inp.value||'').trim());}
-var t=null;function soon(){clearTimeout(t);t=setTimeout(fix,40)}
-try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){}
-document.addEventListener('input',soon,true);
-setInterval(fix,4000) /*167 降頻防閃*/;
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
-setTimeout(fix,300);setTimeout(fix,1200);
-window.__na80={sync:fix};
-})();
-</script>
+<!--238 naFix101b off: iMessage bar restored exact -->
 <style id="naFix106Css">
 /* 输入框多出来的白线：输入栏上方的分隔线全部删掉 */
 .chat-compose,.im-compose,.moru-compose,.cx-inputbar,.th-compose,.dm-bar,.grp-compose,.cnm-compose,.igc-bottom{
@@ -35371,6 +35355,129 @@ html body .quote-bar,html body .im-quote-bar,html body .moru-quote-bar{padding-t
 .bubble:not(.voice-b) *,.chat-bubble:not(.voice-b) *,.cx-bubble:not(.voice-b) *,.ig-b:not(.voice-b) *,.grp-bub:not(.voice-b) *,.dm-row .t *,.wb-dm-thread .t *{
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:normal!important}
 </style>
+
+<style id="syIgIm238Css">
+/*238 IG長訊息溢出:氣泡守衛 width:max-content+max-width:76vw 比 .ig-wrap 寬,
+  長句直接衝出畫面。IG氣泡上限改回容器寬,照圖二長按版換行;mine恢復直欄。*/
+#igCBody .ig-row{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#igCBody .ig-row:not(.mine){flex-direction:row!important;justify-content:flex-start!important}
+#igCBody .ig-row.mine{flex-direction:column!important;align-items:flex-end!important;justify-content:flex-start!important}
+#igCBody .ig-wrap{min-width:0!important;max-width:76%!important;box-sizing:border-box!important}
+#igCBody .ig-row:not(.mine) .ig-wrap{max-width:calc(76% - 38px)!important}
+#igCBody .ig-b,#igCBody .ig-qb,.ig-mcol .ig-b,.ig-mcol .ig-qb{width:max-content!important;max-width:100%!important;min-width:0!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important;box-sizing:border-box!important}
+.ig-mcol .ig-wrap{min-width:0!important;max-width:76%!important}
+/*238 Instagram輸入欄照圖三:單一淺灰膠囊,紫相機在膠囊內左,
+  发送讯息......,右依序麥克風/圖片/貼圖留言泡/加號圓;不重畫不重排。*/
+html body #igChatScreen .ig-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;gap:0!important;background:#fff!important;align-items:center!important}
+html body #igChatScreen .ig-bar{flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important;gap:10px!important;background:#f2f2f7!important;border-radius:28px!important;padding:5px 12px 5px 5px!important;box-sizing:border-box!important}
+html body #igChatScreen .ig-bar .ig-cam{order:0!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;border-radius:50%!important;border:0!important;background:linear-gradient(135deg,#7c5cff,#4b5bff)!important;color:#fff!important;display:grid!important;place-items:center!important;padding:0!important;box-shadow:none!important}
+html body #igChatScreen .ig-bar .ig-cam svg{width:21px!important;height:21px!important;min-width:21px!important;display:block!important}
+html body #igChatScreen .ig-bar #igInput{order:1!important;flex:1 1 auto!important;min-width:0!important;border:0!important;outline:0!important;background:transparent!important;font-size:16px!important;line-height:1.35!important;color:#111!important;padding:0!important;min-height:22px!important;max-height:96px!important}
+html body #igChatScreen .ig-bar #igInput::placeholder{color:#8e8e93!important}
+html body #igChatScreen .ig-bar .ig-icbtn{flex:0 0 28px!important;width:28px!important;height:34px!important;min-width:28px!important;max-width:28px!important;background:transparent!important;border:0!important;border-radius:0!important;color:#111!important;padding:0!important;display:grid!important;place-items:center!important;box-shadow:none!important}
+html body #igChatScreen .ig-bar .ig-icbtn svg{width:26px!important;height:26px!important;min-width:26px!important;display:block!important}
+html body #igChatScreen .ig-bar .ig-mic{order:2!important}
+html body #igChatScreen .ig-bar .ig-pic238{order:3!important}
+html body #igChatScreen .ig-bar .ig-stk238{order:4!important}
+html body #igChatScreen .ig-bar .ig-plus238{order:5!important}
+html body #igChatScreen .ig-bar .ig-send{order:6!important;flex:0 0 34px!important;width:34px!important;height:34px!important;border-radius:50%!important;border:0!important;background:linear-gradient(135deg,#8b5cf6,#7c3aed)!important;color:#fff!important;font-size:17px!important;padding:0!important;display:grid!important;place-items:center!important}
+html body #igChatScreen .ig-compose.no-text .ig-send{display:none!important}
+html body #igChatScreen .ig-compose.has-text .ig-mic{display:none!important}
+html body #igChatScreen .ig-compose.recording .ig-bar .ig-icbtn:not(.ig-mic),html body #igChatScreen .ig-compose.recording .ig-bar .ig-cam,html body #igChatScreen .ig-compose.recording #igInput{display:none!important}
+/*238 iMessage輸入欄照圖:左加號圓,白膠囊 iMessage,波形在膠囊內右;
+  有字波形換藍色發送圓。poke功能保留在加號長按,不佔版面。*/
+html body .im-compose{position:relative!important;padding:6px 12px calc(6px + env(safe-area-inset-bottom))!important;gap:8px!important;background:#fff!important;align-items:center!important;border-top:0!important;box-shadow:none!important}
+html body .im-compose #imPokeBtn{display:none!important}
+html body .im-compose #imEmojiBtn{order:1!important;flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;border-radius:50%!important;border:1px solid #e3e3e6!important;background:#f7f7f8!important;color:#111!important;font-size:24px!important;font-weight:300!important;line-height:1!important;padding:0 0 2px!important;display:grid!important;place-items:center!important;box-shadow:none!important}
+html body .im-compose #imInput{order:2!important;flex:1 1 auto!important;min-width:0!important;border:1px solid #d1d1d6!important;border-radius:22px!important;background:#fff!important;font-size:16px!important;line-height:1.35!important;color:#111!important;padding:8px 42px 8px 14px!important;min-height:40px!important;max-height:110px!important;box-sizing:border-box!important;outline:none!important}
+html body .im-compose #imInput::placeholder{color:#8e8e93!important}
+html body .im-compose #imMicBtn{order:3!important;position:absolute!important;right:20px!important;bottom:calc(6px + env(safe-area-inset-bottom) + 4px)!important;flex:none!important;width:32px!important;height:32px!important;border:0!important;background:transparent!important;color:#8e8e93!important;display:grid!important;place-items:center!important;padding:0!important;z-index:2!important}
+html body .im-compose #imMicBtn svg{width:22px!important;height:22px!important;display:block!important}
+html body .im-compose #imSend{order:3!important;position:absolute!important;right:18px!important;bottom:calc(6px + env(safe-area-inset-bottom) + 5px)!important;flex:none!important;width:30px!important;height:30px!important;border-radius:50%!important;border:0!important;background:#0a84ff!important;color:#fff!important;font-size:16px!important;padding:0!important;display:grid!important;place-items:center!important;z-index:2!important}
+html body .im-compose.sy238-empty #imSend{display:none!important}
+html body .im-compose.sy238-has #imMicBtn{display:none!important}
+/*238 传讯导航栏恢复自有:白底,左返回,头像+名字+在线,右 poke/···;不是微信灰底居中无头像*/
+html body #chuanxunChatScreen .cx-head.cx-nav-chuanxun{background:#fff!important;border-bottom:1px solid #efefed!important;display:flex!important;grid-template-columns:none!important;min-height:58px!important;align-items:center!important;gap:6px!important;padding:8px 10px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #chuanxunChatScreen .cx-nav-chuanxun .cx-head-center{flex:1!important;min-width:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:10px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html body #chuanxunChatScreen .cx-nav-chuanxun .cx-av{display:block!important;width:40px!important;height:40px!important}
+html body #chuanxunChatScreen .cx-nav-chuanxun .cx-head-sub{display:block!important}
+html body #chuanxunChatScreen .cx-nav-chuanxun .cx-head-name{font-size:15.5px!important;font-weight:600!important}
+html body #chuanxunChatScreen .cx-nav-chuanxun .cx-actions{justify-self:auto!important}
+</style>
+<script>/*238 IG/iMessage input bars exact + IG long bubble*/
+(function(){
+var WAVE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>';
+function stripL79(bar){if(!bar)return;bar.classList.remove('l79-bar','l79-has','l79-empty');
+ bar.querySelectorAll('.l79-btn,.l79-emoji,.l79-plus,.l79-extra,.l79-voice,.l79-cam,.l79-send,.l79-arrow,.l79-text,.l79-poke').forEach(function(b){
+  b.classList.remove('l79-btn','l79-emoji','l79-plus','l79-extra','l79-voice','l79-cam','l79-send','l79-arrow','l79-text','l79-poke')})}
+function fixIg(){
+ var cp=document.querySelector('#igChatScreen .ig-compose');if(!cp)return;
+ stripL79(cp);
+ var inp=document.getElementById('igInput');if(!inp)return;
+ if(inp.placeholder!=='发送讯息......')inp.placeholder='发送讯息......';
+ var btns=cp.querySelectorAll('.ig-bar .ig-icbtn');
+ btns.forEach(function(b){
+  var t=b.title||'';
+  b.classList.toggle('ig-pic238',t==='图片');
+  b.classList.toggle('ig-stk238',t==='表情包');
+  b.classList.toggle('ig-plus238',t==='更多');
+  if(!cp.classList.contains('recording'))b.classList.remove('hidden');
+ });
+ var has=!!(inp.value||'').trim();
+ cp.classList.toggle('has-text',has);cp.classList.toggle('no-text',!has);
+ var send=cp.querySelector('.ig-send');if(send)send.classList.remove('hidden');
+}
+function fixIm(){
+ var bar=document.querySelector('.im-compose');if(!bar)return;
+ stripL79(bar);
+ var inp=document.getElementById('imInput');if(!inp)return;
+ if(inp.placeholder!=='iMessage')inp.placeholder='iMessage';
+ var plus=document.getElementById('imEmojiBtn');
+ if(plus&&plus.textContent.trim()!=='＋')plus.textContent='＋';
+ if(plus&&!plus.dataset.sy238){plus.dataset.sy238='1';plus.title='表情包（长按让他先说话）';
+  var timer=null,long=false;
+  plus.addEventListener('pointerdown',function(){long=false;timer=setTimeout(function(){long=true;
+   var p=document.getElementById('imPokeBtn');if(p)p.click()},550)});
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+   plus.addEventListener(ev,function(){clearTimeout(timer)})});
+  plus.addEventListener('click',function(e){if(long){e.preventDefault();e.stopImmediatePropagation();long=false}},true);
+ }
+ var mic=document.getElementById('imMicBtn');
+ if(mic&&mic.dataset.sy238!=='w'){mic.dataset.sy238='w';mic.innerHTML=WAVE}
+ var has=!!(inp.value||'').trim();
+ bar.classList.toggle('sy238-has',has);bar.classList.toggle('sy238-empty',!has);
+ var send=document.getElementById('imSend');if(send)send.classList.remove('hidden');
+}
+function fixCxNav(){
+ try{
+  var done=false;try{done=localStorage.getItem('l_cx_nav238')==='1'}catch(e){}
+  if(!done){
+   var stores=[];if(window.LSX)stores.push(window.LSX);stores.push(localStorage);
+   stores.forEach(function(st){try{
+    for(var i=0;i<st.length;i++){var k=st.key(i);if(!k||k.indexOf('l_cx_cfg_')!==0)continue;
+     var v=JSON.parse(st.getItem(k)||'null');
+     if(v&&v.nav==='wechat'){v.nav='chuanxun';st.setItem(k,JSON.stringify(v))}}
+   }catch(e){}});
+   try{localStorage.setItem('l_cx_nav238','1')}catch(e){}
+   if(window.LSX)try{window.LSX.setItem('l_cx_nav238','1')}catch(e){}
+  }
+  var head=document.getElementById('cxHead');
+  if(head&&head.classList.contains('cx-nav-wechat')&&localStorage.getItem('l_cx_nav238')==='1'&&!head.dataset.sy238user){
+   head.classList.remove('cx-nav-wechat');head.classList.add('cx-nav-chuanxun')}
+ }catch(e){}
+}
+function all(){fixIg();fixIm();fixCxNav()}
+var t=null;function soon(){clearTimeout(t);t=setTimeout(all,30)}
+try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){}
+document.addEventListener('input',soon,true);
+document.addEventListener('click',function(){setTimeout(all,30)},true);
+setInterval(all,4000);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
+setTimeout(all,300);setTimeout(all,1200);
+window.__sy238={sync:all};
+})();
+</script>
+
 <!--NA155-START-->
 <style id="naFix155Css">
 /* na155 底部空白根除+全屏適配全機型:
