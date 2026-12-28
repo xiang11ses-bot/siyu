@@ -6,15 +6,15 @@
  * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
  * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
  * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v357';
-const SHELL_VER='20261226-198';const SHELL_NUM=20261226198; /*188 markers aligned with index (were 185/182)*/ 
+const VERSION='v358';
+const SHELL_VER='20261226-199';const SHELL_NUM=20261226199; /*188 markers aligned with index (were 185/182)*/ 
 const RESCUE_MIN=20261226110; /* 救援至少要進已修遞迴的 -110，Pages 未同步到 -111 時不卡死等 */
 const BAD_SHELLS=[20261226108,20261226109];
-const STUCK_MAX=20261226197; /*188 known-stuck <=186 rescue-nav once, even auto-update off; 187+ not force-navigated*/ /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
+const STUCK_MAX=20261226198; /*188 known-stuck <=186 rescue-nav once, even auto-update off; 187+ not force-navigated*/ /* <=159 鎖屏卡住時更新永遠套不上,導航走救援直拉新殼 */ /* -108 開站即無限遞迴崩潰；-109 救殼未接管成功，一律走救援頁直拉新殼，絕不再餵 */
 const IN_APK163=/SiyuApp\//.test((self.navigator&&self.navigator.userAgent)||''); /*163 APK內SW讓路原生*/
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
-const KEEP=[CACHE,RUNTIME];
+const PREV199='pocket-companion-prev199';const KEEP=[CACHE,RUNTIME,PREV199]; /*199 上一版可用殼備份,壞殼回滾*/
 const RUNTIME_MAX=150;
 const CORE=['./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-192.png','./icon-maskable-512.png'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
@@ -141,6 +141,12 @@ event.waitUntil(self.skipWaiting());
 
 async function cacheShell(res){
 const ver=res.headers.get('x-sy-ver')||'';
+try{if(ver&&ver===await meta199('badshell'))return false}catch(_){} /*199 回滾過的壞版不重快取*/
+try{const _cur=await anyCachedShell();
+ if(_cur&&_cur.ver&&String(_cur.ver)!==ver){const _pc=await caches.open(PREV199);
+  await _pc.put('./index.html',_cur.res.clone());
+  await _pc.put('./__sy_shell_ver',new Response(JSON.stringify({ver:_cur.ver,ok:1})))}
+}catch(_){} /*199 換殼前備份上一版可用殼*/
 const put=async()=>{
  const cache=await caches.open(CACHE);
  await cache.put('./index.html',res.clone());
@@ -182,8 +188,12 @@ try{await updateShell()}catch(_){} /* -83: 新 SW 激活就修殼，白屏舊殼
 })());
 });
 
+async function meta199(k,v){try{const c=await caches.open(CACHE);
+ if(v===undefined){const r=await c.match('./__sy_'+k+'199');return r?await r.text():''}
+ await c.put('./__sy_'+k+'199',new Response(String(v)))}catch(_){return ''}}
 self.addEventListener('message',event=>{
 const d=event.data||{};
+if(d.type==='BOOT_OK199')event.waitUntil(meta199('bootok',d.ver||SHELL_VER)); /*199 新殼啟動成功標記*/
 if(d.type==='SKIP_WAITING')self.skipWaiting();
 if(d.type==='GET_VERSION'&&event.source)event.source.postMessage({type:'SW_VERSION',version:VERSION});
 });
@@ -221,6 +231,26 @@ const cachedOk=!!cached;
    页面收到通知后在开机窗口自动换上，或弹可点的小提示。 */
 /* 20261225-44：有缓存一律立刻进站（包括 syboot/syfresh 恢复跳转），
    绝不先等网络拉新版——等不到就白屏/落到原生没能载入页。新版后台下。 */
+if(cachedOk){
+ try{const _att=await meta199('bootattempt'),_ok=await meta199('bootok');
+  const _cv='20261226-'+String(cached.ver).slice(-3);
+  if(_att===_cv&&_ok!==_cv){
+   const _pc=await caches.open(PREV199);const _prev=await _pc.match('./index.html');
+   const _pv=_prev?await actualShellVer(_prev.clone()):0;
+   if(_prev&&_pv&&_pv<cached.ver){
+    await meta199('badshell',String(cached.ver));
+    const _keys=await caches.keys();
+    for(const _k of _keys){if(_k===PREV199||!_k.startsWith('pocket-companion-'))continue;
+     try{const _c=await caches.open(_k);const _h=await _c.match('./index.html');
+      if(_h&&await actualShellVer(_h.clone())===cached.ver){await _c.delete('./index.html');await _c.delete('./__sy_shell_ver')}}catch(_){}}
+    await meta199('bootattempt','20261226-'+String(_pv).slice(-3));
+    event.waitUntil(updateShell());
+    return _prev; /*199 新殼沒啟動成功:回滾上一版可用殼,數據不動*/
+   }
+  }
+  await meta199('bootattempt',_cv);
+ }catch(_){}
+}
 if(cachedOk&&BAD_SHELLS.includes(cached.ver)){event.waitUntil(updateShell(true));return offlineRes()} /*164 崩殼救援不延後*/ /*162 有殼先進站,不擋門口下載*/
 if(cachedOk){event.waitUntil(updateShell());return cached.res}
 if(recovering){
@@ -269,7 +299,7 @@ cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION,shellChanged:t
 /* -83 已白屏舊殼自動恢復：快取無完整性 meta（ownVer=0）代表舊殼壞/缺，
    新殼驗證寫入後把窗口原地導到新殼一次；meta 已寫，下次不再導，不循環。
    正常使用中（ownVer>0）只通知頁面彈藥丸，不打斷。不清用戶數據。 */
-if(!ownVer||BAD_SHELLS.includes(ownVer)||ownVer<=STUCK_MAX){try{const _rc=await caches.open(CACHE);const _rk='./__sy_rescue_nav_'+newVer;if(!await _rc.match(_rk)){await _rc.put(_rk,new Response('1'));await rescueNav163(cs)}}catch(_){}} /*176 救援導航每版只一次,SW重啟不重複*/
+if(!ownVer||BAD_SHELLS.includes(ownVer)){ /*199 可用舊殼不中途導航打斷門/打字,下次冷啟用新殼*/try{const _rc=await caches.open(CACHE);const _rk='./__sy_rescue_nav_'+newVer;if(!await _rc.match(_rk)){await _rc.put(_rk,new Response('1'));await rescueNav163(cs)}}catch(_){}} /*176 救援導航每版只一次,SW重啟不重複*/
 return newVer;
 }catch(_){return 0}
 }

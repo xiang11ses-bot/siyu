@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-198">
+<meta name="sy-version" content="20261226-199">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#2e2547">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -116,6 +116,262 @@ try{window.stop()}catch(e){}
 </script>
 <style id="na179EarlyCss">html{background:#7d8087}body{background:#7d8087}#lockScreen{position:fixed;inset:0;z-index:50;overflow:hidden;background:#7d8087 var(--lockwall,var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8cacf 55%,#919299))) center/cover no-repeat}</style>
 <style id="na182EarlyBg">html,body{background:#2e2547!important}</style><style id="na190EarlyCss">html:not(.sy-ready),html:not(.sy-ready) body{background:#2e2547!important;background-image:none!important}#lockScreen:not(.hidden){visibility:visible!important;opacity:1!important}</style><!--190 首幀不裸白,真界面露了才撤--><script>/*183 首幀鎖屏壁紙*/try{var __lw183=localStorage.getItem("l_lock_wall_first")||localStorage.getItem("l_lock_wall");if(__lw183)document.documentElement.style.setProperty("--lockwall",'url("'+__lw183+'")')}catch(e){}</script><!--184 na170Early removed: SYBOOT single entry authority-->
+
+<style id="syPin199Css">
+/*199 膠囊永不壓PIN/門/鎖屏底部*/
+body:has(#pinEntry:not(.hidden)) #syUpdPill,body:has(#pinEntry:not(.hidden)) #lUpdBanner,
+body:has(#pinEntry:not(.hidden)) #syKick194,body:has(#pinEntry:not(.hidden)) #syApkUpdateBar,
+body:has(#pinEntry:not(.hidden)) #na159Rescue,body:has(#pinEntry:not(.hidden)) #na158Rescue,
+body:has(#pinEntry:not(.hidden)) #na156Rescue,
+body:has(#syGate:not(.sy-gate-hide)) #syUpdPill,body:has(#syGate:not(.sy-gate-hide)) #syKick194,
+body:has(#syGate:not(.sy-gate-hide)) #syApkUpdateBar,body:has(#syGate:not(.sy-gate-hide)) #lUpdBanner,
+body:has(#lockScreen:not(.hidden)) #syUpdPill,body:has(#lockScreen:not(.hidden)) #syKick194,
+body:has(#lockScreen:not(.hidden)) #lUpdBanner,
+html.sy-pin-open199 #syUpdPill,html.sy-pin-open199 #lUpdBanner,html.sy-pin-open199 #syKick194,
+html.sy-pin-open199 #syApkUpdateBar,html.sy-pin-open199 #na159Rescue,
+html.sy-pin-open199 #na158Rescue,html.sy-pin-open199 #na156Rescue{display:none!important}
+</style>
+<script id="syPin199">
+/*199 PIN單一去重權威(head最早):一點=一位。pointerdown先到算一位,
+  同一按鈕隨後的touchend/click是同一次點按的尾巴,吞掉不重複計數;
+  連按同一數字每次都有新的pointerdown,照常計數。無pointerdown的純click只計一次。*/
+(function(){try{
+window.__syPin199=1;
+var lastBtn=null,lastDown=0,lastClickBtn=null,lastClick=0;
+function btnOf(e){var t=e.target;return(t&&t.closest)?t.closest('#keypad button[data-k],#cancelPin'):null}
+document.addEventListener('pointerdown',function(e){
+ var b=btnOf(e);if(!b)return;lastBtn=b;lastDown=Date.now();
+ try{b.__pdAt=lastDown}catch(_){}
+},true);
+['touchend','click'].forEach(function(ev){
+ document.addEventListener(ev,function(e){
+  var b=btnOf(e);if(!b)return;
+  var now=Date.now();
+  if(b===lastBtn&&now-lastDown<900){
+   e.preventDefault();e.stopPropagation();
+   if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+   return; /* 同一次點按的尾巴,不重複計一位 */
+  }
+  if(ev==='click'&&b===lastClickBtn&&now-lastClick<500){
+   e.preventDefault();e.stopPropagation();
+   if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+   return;
+  }
+  if(ev==='click'){lastClickBtn=b;lastClick=now}
+ },true);
+});
+/*199 取消單一狀態權威:取消回鎖屏一次穩定,不閃。根源:取消pointerdown藏盤後,
+  同一次點按的touchend/click落到鎖屏上,onTap187/救援又重開PIN,來回閃。
+  取消後900ms內鎖屏點按尾巴全吞,自動救援5秒不重開;之後真點鎖屏開一次。*/
+var cancelAt199=0;
+document.addEventListener('pointerdown',function(e){
+ try{var t=e.target;if(!t||!t.closest||!t.closest('#cancelPin'))return;
+  cancelAt199=Date.now();window.__pinCancelledAt199=cancelAt199;
+  window.__earlyPin=0;
+  var p=document.getElementById('pinEntry');if(p)p.classList.add('hidden');
+  var l=document.getElementById('lockScreen');
+  if(l){l.classList.remove('hidden');l.classList.remove('booting');
+   l.style.visibility='visible';l.style.opacity='1'}
+  e.preventDefault();e.stopPropagation();
+  if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+ }catch(_){}
+},true);
+['touchend','click','pointerdown'].forEach(function(ev){
+ document.addEventListener(ev,function(e){
+  try{if(!cancelAt199)return;
+   var dt=Date.now()-cancelAt199;
+   var t=e.target;
+   var onLock=t&&t.closest&&t.closest('#lockScreen');
+   var onCancel=t&&t.closest&&t.closest('#cancelPin');
+   if((onLock||onCancel)&&dt<900){
+    e.preventDefault();e.stopPropagation();
+    if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+   }
+  }catch(_){}
+ },true);
+});
+window.__pinCancelRecent199=function(ms){return cancelAt199&&(Date.now()-cancelAt199<(ms||5000))};
+/* 膠囊避讓JS兜底(:has不支援的舊WebView) */
+setInterval(function(){try{
+ var p=document.getElementById('pinEntry');
+ var open=!!(p&&!p.classList.contains('hidden'));
+ document.documentElement.classList.toggle('sy-pin-open199',open);
+}catch(_){}},400);
+}catch(e){}})();
+</script>
+
+
+<style id="syGate199Css">
+#syGate{z-index:2147483646!important;pointer-events:auto!important}
+#syGate .sy-gate-card,#syGate input,#syGate button{pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent}
+#syGate input{font-size:16px!important;-webkit-user-select:text!important;user-select:text!important}
+#syGate button{cursor:pointer}
+</style>
+<script id="syGate199">
+/*199 登入門單一權威(head最早,尾部解析前就活):靜態表單點按/打字/提交
+  立刻有反應,不等門腳本(484KB)更不等5MB尾部。門腳本後到不重繪打字中表單。
+  流程與門腳本一致:登入/註冊+邀請碼核銷/忘記密碼/批准檢查/離線已批准放行。*/
+(function(){try{
+var SB='https://jkkeldipgggwvkzritdk.supabase.co';
+var KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
+var LS='siyu_auth_session_v1',busy=false,lastTap=0,lastId='';
+window.__syGate199=1;
+function $(id){return document.getElementById(id)}
+function gateOn(){var g=$('syGate');return !!(g&&!g.classList.contains('sy-gate-hide')&&g.style.display!=='none')}
+function msg(t,ok){var m=$('syGateMsg');if(m){m.textContent=t||'';m.className='sy-gate-msg'+(ok?' ok':'')}}
+function setBusy(b,label){busy=b;var btn=$('syGateSubmit');if(btn){btn.disabled=b;if(label)btn.textContent=label}}
+function lsGet(){try{var s=localStorage.getItem(LS);return s?JSON.parse(s):null}catch(e){return null}}
+function lsSet(v){try{if(v)localStorage.setItem(LS,JSON.stringify(v));else localStorage.removeItem(LS)}catch(e){}}
+function req(path,opts){opts=opts||{};var hd={'apikey':KEY,'Content-Type':'application/json'};
+ if(opts.token)hd['Authorization']='Bearer '+opts.token;
+ var ctrl=null,tm=null;try{ctrl=new AbortController();tm=setTimeout(function(){ctrl.abort()},8000)}catch(e){}
+ return fetch(SB+path,{method:opts.method||'GET',headers:hd,body:opts.body?JSON.stringify(opts.body):undefined,signal:ctrl?ctrl.signal:undefined})
+ .then(function(r){if(tm)clearTimeout(tm);return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}return{status:r.status,json:j}})})}
+function saveSession(j,email,approved){var s={access_token:j.access_token,refresh_token:j.refresh_token||'',
+ expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),
+ user_id:(j.user&&j.user.id)||'',email:email||(j.user&&j.user.email)||'',approved_cached:!!approved};
+ lsSet(s);return s}
+function enter199(){var g=$('syGate');if(g)g.classList.add('sy-gate-hide');
+ window.__syGatePassed=true;window.__syEntered175=1;
+ try{localStorage.setItem('sy_entered_until176',String(Date.now()+12*60*60*1000))}catch(e){}
+ try{if(window.__syBoot){window.__syBoot.dismiss();window.__syBoot.showSurface()}}catch(e){}
+ try{if(window.__syKickMain187)window.__syKickMain187()}catch(e){}
+ bootOk199();}
+function refresh199(s){return req('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.refresh_token}})
+ .then(function(r){return(r.status===200&&r.json&&r.json.access_token)?saveSession(r.json,s.email,s.approved_cached):null})}
+function check199(s,retried){
+ return req('/rest/v1/profiles?select=approved&id=eq.'+encodeURIComponent(s.user_id),{token:s.access_token})
+ .then(function(r){
+  if(r.status===200&&Array.isArray(r.json)){var ok=r.json.length?!!r.json[0].approved:false;
+   s.approved_cached=ok;lsSet(s);return ok?'approved':'pending'}
+  if((r.status===401||r.status===403)&&!retried)
+   return refresh199(s).then(function(ns){return ns?check199(ns,true):'unauthorized'})
+    .catch(function(){return s.approved_cached?'offline':'unauthorized'});
+  return s.approved_cached?'offline':'error';
+ }).catch(function(){return s.approved_cached?'offline':'error'})}
+function errText(r,fb){var j=r&&r.json||{};var m=String(j.msg||j.message||j.error_description||j.error||'');
+ if(/invalid login credentials/i.test(m))return'邮箱或密码不对，再检查一下';
+ if(/already registered|already been registered|user already exists/i.test(m))return'这个邮箱已经注册过了，直接登录就好';
+ if(/password/i.test(m)&&/least|short|weak/i.test(m))return'密码至少要 6 位';
+ if(/invalid email|unable to validate email/i.test(m))return'邮箱格式看起来不对';
+ if(/only request this after|over_email_send_rate_limit|email rate limit/i.test(m))return'发送太频繁了，等一会儿再点忘记密码';
+ if(/rate limit|too many/i.test(m))return'尝试太频繁了，等一会儿再试';
+ if(/email not confirmed/i.test(m))return'邮箱还没验证，请先去邮箱点验证链接，或联系站长';
+ return fb+(m?'（'+m+'）':'')}
+function mode199(){var g=$('syGate');return(g&&g.dataset.mode==='register')?'register':'login'}
+function setMode199(reg){var g=$('syGate');if(!g)return;g.dataset.mode=reg?'register':'login';
+ var tl=$('syGateTabLogin'),tr=$('syGateTabReg'),cw=$('syGateCodeWrap'),sb=$('syGateSubmit'),fg=$('syGateForgot');
+ if(tl)tl.className=reg?'':'on';if(tr)tr.className=reg?'on':'';
+ if(cw)cw.style.display=reg?'':'none';
+ if(sb&&!busy)sb.textContent=reg?'注册并进入岛屿':'进入岛屿';
+ if(fg)fg.style.display=reg?'none':'';msg('')}
+function submit199(){
+ if(busy)return;
+ var mode=mode199();
+ var email=(($('syGateEmail')||{}).value||'').trim();
+ var pass=(($('syGatePass')||{}).value||'');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('请填一个有效的邮箱');return}
+ if(pass.length<6){msg('密码至少要 6 位');return}
+ if(mode==='login'){
+  setBusy(true,'登录中…');msg('');
+  req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:email,password:pass}})
+  .then(function(r){
+   if(r.status===200&&r.json&&r.json.access_token){
+    var s=saveSession(r.json,email,false);
+    return check199(s).then(function(st){
+     if(st==='approved'||st==='offline'){enter199();return}
+     setBusy(false,'进入岛屿');
+     if(st==='pending')msg('账号还没有开通，有邀请码的话切到注册页填，或者等站长批准后再登录');
+     else if(st==='unauthorized'){lsSet(null);msg('登录已过期，请重新登录')}
+     else msg('网络好像不太稳，稍后再试一次');
+    });
+   }
+   setBusy(false,'进入岛屿');msg(errText(r,'登录失败'));
+  }).catch(function(){setBusy(false,'进入岛屿');msg('连不上服务器，检查一下网络再重试')});
+  return;
+ }
+ var code=(($('syGateCode')||{}).value||'').trim().toUpperCase();
+ if(!code){msg('注册需要邀请码，找站长要一枚');return}
+ setBusy(true,'注册中…');msg('');
+ req('/auth/v1/signup',{method:'POST',body:{email:email,password:pass}})
+ .then(function(r){
+  if(!(r.status===200||r.status===201)||!r.json){setBusy(false,'注册并进入岛屿');msg(errText(r,'注册失败'));return}
+  if(!r.json.access_token){setBusy(false,'注册并进入岛屿');
+   msg('注册成功，但需要先去邮箱点验证链接，验证后再回来登录并在页面里补填邀请码',true);return}
+  var s=saveSession(r.json,email,false);
+  return req('/rest/v1/rpc/redeem_invite',{method:'POST',token:s.access_token,body:{p_code:code}})
+  .then(function(rr){
+   var res=(rr.status===200&&rr.json)?rr.json:{ok:false,reason:'server',detail:(rr.json&&(rr.json.message||rr.json.hint))||('HTTP '+rr.status)};
+   if(res.ok){s.approved_cached=true;lsSet(s);enter199();return}
+   setBusy(false,'注册并进入岛屿');
+   if(res.reason==='used')msg('这枚邀请码已经被用过了（一人一码），找站长换一枚新的');
+   else if(res.reason==='invalid')msg('邀请码不对，再核对一下有没有打错');
+   else msg('账号建好了，但邀请码核销失败'+(res.detail?'（'+res.detail+'）':'')+'，可以登录后在页面里补填');
+  });
+ }).catch(function(){setBusy(false,'注册并进入岛屿');msg('连不上服务器，检查一下网络再重试')});
+}
+function forgot199(){
+ var email=(($('syGateEmail')||{}).value||'').trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('先填你注册的邮箱，再点忘记密码');return}
+ var btn=$('syGateForgot');if(btn){btn.disabled=true;btn.textContent='发送中…'}msg('发送中…',true);
+ req('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email:email}})
+ .then(function(r){if(btn){btn.disabled=false;btn.textContent='忘记密码？'}
+  if(r.status===200)msg('重置邮件已发到你的邮箱，点邮件里的链接就能改新密码（没收到看垃圾邮件）',true);
+  else msg(errText(r,'重置邮件发送失败'));
+ }).catch(function(){if(btn){btn.disabled=false;btn.textContent='忘记密码？'}msg('连不上服务器，检查一下网络再重试')});
+}
+function sweep199(x,y){
+ try{for(var n=0;n<8;n++){var el=document.elementFromPoint(x,y);
+  if(!el||el===document.body||el===document.documentElement)return;
+  var g=$('syGate');if(g&&(el===g||g.contains(el)))return;
+  var r=el.getBoundingClientRect();
+  var full=r.width>innerWidth*.7&&r.height>innerHeight*.5;
+  if(!full&&el.id!=='sySplash'&&!(el.classList&&el.classList.contains('nb-overlay')))return;
+  el.style.setProperty('pointer-events','none','important');
+  if(el.id==='sySplash'||(el.classList&&el.classList.contains('nb-overlay'))||el.id==='syApkUpdateBar')el.style.display='none';
+ }}catch(_){}}
+function onTap199(e){
+ try{
+  if(!gateOn()||window.__syGatePassed)return;
+  var t=e.target;if(!t||!t.closest)return;
+  var ctl=t.closest('#syGateTabLogin,#syGateTabReg,#syGateSubmit,#syGateForgot');
+  if(!ctl){
+   var pt=(e.changedTouches&&e.changedTouches[0])||e;
+   if(pt.clientX==null)return;
+   sweep199(pt.clientX,pt.clientY);
+   var under=document.elementFromPoint(pt.clientX,pt.clientY);
+   ctl=under&&under.closest&&under.closest('#syGateTabLogin,#syGateTabReg,#syGateSubmit,#syGateForgot,#syGate input');
+   if(!ctl)return;
+   if(ctl.tagName==='INPUT'){try{ctl.focus()}catch(_){}return}
+  }
+  var now=Date.now();
+  if(ctl.id===lastId&&now-lastTap<700){e.preventDefault();e.stopPropagation();return}
+  lastId=ctl.id;lastTap=now;
+  e.preventDefault();e.stopPropagation();
+  if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+  var g=$('syGate');if(g){g.removeAttribute('inert');g.removeAttribute('aria-hidden')}
+  if(ctl.id==='syGateTabLogin')setMode199(false);
+  else if(ctl.id==='syGateTabReg')setMode199(true);
+  else if(ctl.id==='syGateSubmit')submit199();
+  else if(ctl.id==='syGateForgot')forgot199();
+ }catch(_){}}
+['touchend','click'].forEach(function(ev){document.addEventListener(ev,onTap199,true)});
+document.addEventListener('keydown',function(e){try{
+ if(e.key==='Enter'&&gateOn()&&e.target&&e.target.id==='syGatePass'){e.preventDefault();submit199()}
+}catch(_){}},true);
+var bootOkSent=false;
+function bootOk199(){if(bootOkSent)return;
+ try{if(navigator.serviceWorker&&navigator.serviceWorker.controller){
+  navigator.serviceWorker.controller.postMessage({type:'BOOT_OK199',ver:window.SY_VERSION||''});
+  bootOkSent=true;}}catch(_){}}
+window.__syBootOk199=bootOk199;
+var iv199=setInterval(function(){
+ if(gateOn()||window.__syGatePassed||window.__appReady){bootOk199();if(bootOkSent)clearInterval(iv199)}
+},1000);
+setTimeout(function(){clearInterval(iv199)},120000);
+}catch(e){}})();
+</script>
+
 <script id="syLockTap187">
 /*187 最早無依賴鎖屏點按:na159只聽pointerdown且要求target在鎖屏內,透明覆蓋層吃點擊就死;
   本處理器head最先註冊,capture+pointerdown/touchend/click,不要求target位置,不用vis()否決,
@@ -233,8 +489,7 @@ function onKey187(e){
    var p=$('pinEntry');if(p)p.classList.add('hidden');return}
  }catch(_){}
 }
-document.addEventListener('pointerdown',onKey187,true);
-document.addEventListener('click',onKey187,true);
+document.addEventListener('pointerdown',onKey187,true); /*199 click尾巴由syPin199吞,不重複計位*/
 window.__syLockTap187={decide:decide187,reveal:reveal187};
 setTimeout(function(){try{if(splashUp192()&&!window.__appReady)dismissSplash192()}catch(e){}},4000); /*192 開屏停>4秒自動露鎖屏/門/桌面,進度永不擋門*/
 }catch(e){}})();
@@ -1073,7 +1328,7 @@ html,body{background:#e9eaec var(--wallpaper,linear-gradient(150deg,#f5f6f8,#c8c
   for(var i=1;i<bs.length;i++)bs[i].remove();
  }catch(e){}}
  function tick(){try{
-  try{console.log('SIYU_CMD:bootAlive198:1')}catch(e){}
+  try{console.log('SIYU_CMD:bootAlive199:1')}catch(e){}
   if(latched&&window.__appReady&&Date.now()-t0>30000)return; /*184 entered+ready: no DOM scans in chat*/
   var sp=$('sySplash');
   if(window.__syEntered175)latched=1; /*175*/
@@ -5624,6 +5879,14 @@ function authErrText(r,fallback){
   return fallback+(m?'（'+m+'）':'');
 }
 function showForm(mode,msg,msgOk){
+  /*199 打字/聚焦中不重繪表單:boot重繪丟焦點正是iPhone門點不動感*/
+  try{var _ex=document.getElementById('syGateSubmit');
+   var _typed=['syGateEmail','syGatePass','syGateCode'].some(function(id){var e=document.getElementById(id);return e&&e.value});
+   var _foc=gate.contains(document.activeElement);
+   if(_ex&&gate.dataset.mode===mode&&(_typed||_foc)&&!msg){
+    gate.classList.remove('sy-gate-hide');gate.style.display='';gate.style.pointerEvents='auto';
+    gate.removeAttribute('inert');return}
+  }catch(e){}
   gate.dataset.mode=mode; /*193*/
   gate.classList.remove('sy-gate-hide');gate.style.display='';gate.style.pointerEvents='auto'; /*167*/
   var _keep167={};['syGateEmail','syGatePass','syGateCode'].forEach(function(id){var e=document.getElementById(id);if(e&&e.value)_keep167[id]=e.value});
@@ -28578,7 +28841,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-198',SY_SW_VER=357;
+var SY_VERSION='20261226-199',SY_SW_VER=358;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function autoUpd153(){try{return localStorage.getItem('auto_update_pref_v1')!=='0'}catch(e){return true}} /* -153 自動更新開關，預設開 */
@@ -28588,7 +28851,11 @@ var userTouched=false;
 var lastTouchAt=0;function markTouched(){userTouched=true;lastTouchAt=Date.now()}['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){document.addEventListener(ev,markTouched,{capture:true,passive:true})});
 function activeScreenId(){try{var el=document.querySelector('.screen.active');return el?el.id:''}catch(e){return ''}}
 function entered187(){try{if(window.__syEntered175||window.__syGatePassed||window.__earlyUnlocked)return true;var _u=+(localStorage.getItem('sy_entered_until176')||0);return _u>Date.now()}catch(e){return !!window.__syEntered175}}
-function canApply(manual){if(!manual&&entered187())return false; /*187 已進站回前台絕不自動重載*/ /*176 進站後只提示不自動重載*/ if(!manual&&(!window.__appReady||Date.now()-(window.__pageT0||0)<90000))return false; /*164 進站優先,開機期不重載*/ try{var _pe0=document.getElementById('pinEntry');if(_pe0&&!_pe0.classList.contains('hidden'))return false;/*160 鎖屏不擋套用*/if(manual)return true;if(userTouched)return false;if(window.__xzSplashPending===false)return false;var _sp=document.getElementById('sySplash');if(_sp&&(_sp.style.display==='none'||_sp.classList.contains('sy-fade')))return false;/*160 鎖屏不擋套用*/}catch(e){}try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(!manual&&_ca&&_ca.started&&Date.now()-_ca.started<12*3600*1000)return false;if(_ca&&_ca.started&&Date.now()-_ca.started>=12*3600*1000){try{localStorage.removeItem('l_call_active')}catch(_e){}}var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
+function canApply(manual){if(!manual){try{var _g199=document.getElementById('syGate');
+ if(_g199&&!_g199.classList.contains('sy-gate-hide')&&_g199.style.display!=='none')return false; /*199 門在不自動重載,更新等進站/冷啟*/
+ var _ae199=document.activeElement;
+ if(_ae199&&(_ae199.tagName==='INPUT'||_ae199.tagName==='TEXTAREA'||_ae199.isContentEditable))return false; /*199 打字中不重載*/
+ }catch(e){}}if(!manual&&entered187())return false; /*187 已進站回前台絕不自動重載*/ /*176 進站後只提示不自動重載*/ if(!manual&&(!window.__appReady||Date.now()-(window.__pageT0||0)<90000))return false; /*164 進站優先,開機期不重載*/ try{var _pe0=document.getElementById('pinEntry');if(_pe0&&!_pe0.classList.contains('hidden'))return false;/*160 鎖屏不擋套用*/if(manual)return true;if(userTouched)return false;if(window.__xzSplashPending===false)return false;var _sp=document.getElementById('sySplash');if(_sp&&(_sp.style.display==='none'||_sp.classList.contains('sy-fade')))return false;/*160 鎖屏不擋套用*/}catch(e){}try{var _ca=JSON.parse(localStorage.getItem('l_call_active')||'null');if(!manual&&_ca&&_ca.started&&Date.now()-_ca.started<12*3600*1000)return false;if(_ca&&_ca.started&&Date.now()-_ca.started>=12*3600*1000){try{localStorage.removeItem('l_call_active')}catch(_e){}}var _ids=['fullCall','videoCall','miniCall','incomingCall'];for(var _i=0;_i<_ids.length;_i++){var _e=document.getElementById(_ids[_i]);if(_e&&!_e.classList.contains('hidden'))return false}}catch(e){}/* 20261226-53 无尽夏页面不停刷新：自动刷新只在刚打开/切回且完全没碰过、
    且不在设置等使用中页面时；判定后等待期间一旦碰/滚/打字也取消（doReload前复检）。 */
  return true}
 function saveDrafts(key){try{var out=[];document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(function(el,i){var v=(el.value!=null?el.value:el.textContent)||'';if(!String(v).trim())return;if(el.tagName==='INPUT'&&['text','search','tel','url','email','number',''].indexOf(el.type||'')<0)return;out.push({id:el.id||'',i:i,v:String(v)})});if(out.length)sessionStorage.setItem(key,JSON.stringify(out));else sessionStorage.removeItem(key)}catch(e){}}
@@ -56243,6 +56510,6 @@ setInterval(function(){
 }catch(e){try{console.error('naFix198',e)}catch(_){}}})();
 </script>
 
-<!--SY_MAIN_END_20261226-198-->
+<!--SY_MAIN_END_20261226-199-->
 </body>
 </html>
