@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-265">
+<meta name="sy-version" content="20261226-266">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5920,6 +5920,14 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #zyCssMask265 .zy-css-btns button{border-radius:999px;padding:12px;font-size:14px;min-height:46px;font-family:inherit;cursor:pointer}
 #zyCssMask265 .zy-css-cancel{flex:1;border:1px solid #ece2d2;color:#9a8a76;background:#fff}
 #zyCssMask265 .zy-css-apply{flex:1.5;border:0;background:#2b2622;color:#fff;font-weight:600}
+</style>
+<style id="zyPro266">/*266 枕语主动发消息+对方正在输入中(名字下面,打完名字恢复)*/
+#zyChatTitle .zy-tname{display:block;line-height:1.15}
+#zyChatTitle .zy-typing266{display:block;font-size:15px;font-weight:600;color:#8a8175;letter-spacing:.02em;line-height:1.15}
+#zyChatTitle .zy-typing266 i{font-style:normal;animation:zyTy266 1.2s infinite}
+#zyChatTitle .zy-typing266 i:nth-child(2){animation-delay:.2s}
+#zyChatTitle .zy-typing266 i:nth-child(3){animation-delay:.4s}
+@keyframes zyTy266{0%,60%,100%{opacity:.25}30%{opacity:1}}
 </style></head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -30797,7 +30805,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-265*/
+/*SY_MAIN_END_20261226-266*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -30873,7 +30881,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-265',SY_SW_VER=424;
+var SY_VERSION='20261226-266',SY_SW_VER=425;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -38103,7 +38111,7 @@ function zyRenderSel(){
 function zyOpenChat(cid){
  var c=zyChar(cid);if(!c)return;
  zyCid=c.id;window.__zyCid=c.id;zyQuote=null;zyQuoteChip();
- $('zyChatTitle').textContent=c.name;
+ zyTitle266();
  $('zySelView').classList.add('hidden');
  $('zyChatView').classList.remove('hidden');
  var st=zyState(),cs=zyCharState(st,c.id);
@@ -38217,7 +38225,8 @@ function zyScheduleReply(cid){
  var delay=1200;
  try{delay=isMulti()?randomReplyDelayMs(cid):randomReplyDelayMs()}catch(e){}
  if(!(delay>=0))delay=1200;
- zyTimers[cid]=setTimeout(function(){delete zyTimers[cid];zyReplyNow(cid)},delay);
+ if(zyHasPool266(cid))zySetTyping266(cid,true);
+ zyTimers[cid]=setTimeout(function(){delete zyTimers[cid];zySetTyping266(cid,false);zyReplyNow(cid)},delay);
 }
 function zySendText(text){
  text=String(text||'').trim();
@@ -38523,12 +38532,85 @@ function zyDotsRender(){
  row('时间显示',cs.timeOn===false?'关':'开',function(){
   var s2=zyState(),c2=zyCharState(s2,zyCid);c2.timeOn=c2.timeOn===false?true:false;zySave(s2);zyApplyWall265();zyDotsRender();
  });
+ row('主动发消息',cs.proactiveOn===false?'关':'开',function(){
+  var s2=zyState(),c2=zyCharState(s2,zyCid);c2.proactiveOn=c2.proactiveOn===false?true:false;
+  if(c2.proactiveOn){c2.proJudgedFor=0;c2.proSince=Date.now()}
+  zySave(s2);zyDotsRender();
+ });
+ row('对方正在输入中',cs.typingOn===false?'关':'开',function(){
+  var s2=zyState(),c2=zyCharState(s2,zyCid);c2.typingOn=c2.typingOn===false?true:false;zySave(s2);zyTitle266();zyDotsRender();
+ });
 }
 function zyDotsToggle(){
  var mn=$('zyDotsMenu265');if(!mn)return;
  if(mn.classList.contains('on')){mn.classList.remove('on');return}
  zyClosePanel();zyDotsRender();mn.classList.add('on');
 }
+
+/*266 主动发消息(···里开关,按梦角;概率/离线分钟走机率设置 proactive/proactiveMin,同一次闲置只判一次,字卡空池不发)
+   对方正在输入中:名字下面显示,回复到达后消失、名字恢复原样;···里可关 */
+var zyTyping266={};
+function zyTitle266(){
+ var t=$('zyChatTitle');if(!t||!zyCid)return;
+ var c=zyChar(zyCid),st=zyState(),cs=zyCharState(st,zyCid);
+ var on=!!zyTyping266[zyCid]&&cs.typingOn!==false;
+ t.innerHTML='';
+ if(on){var ty=document.createElement('span');ty.className='zy-typing266';ty.innerHTML='对方正在输入中<i>.</i><i>.</i><i>.</i>';t.append(ty)}
+ else{var nm=document.createElement('span');nm.className='zy-tname';nm.textContent=c?c.name:'';t.append(nm)}
+ t.classList.toggle('zy-typing-on',on);
+}
+function zySetTyping266(cid,on){
+ if(on)zyTyping266[cid]=1;else delete zyTyping266[cid];
+ if(cid===zyCid)zyTitle266();
+}
+function zyHasPool266(cid){
+ try{
+  if(isMulti()){var a=(typeof getCards==='function')?getCards(cid):[];return !!(a&&a.length)}
+  var n=0;
+  try{(CL.cards||[]).forEach(function(x){if(x&&x.t&&String(x.t).trim())n++})}catch(e){}
+  try{(PCL.cards||[]).forEach(function(x){if(x&&x.t&&String(x.t).trim())n++})}catch(e){}
+  return n>0;
+ }catch(e){return false}
+}
+function zyProCfg266(cid){
+ var p=30,m=30;
+ try{p=Number(isMulti()?cfg('proactive',cid):cfg('proactive'))}catch(e){}
+ try{m=Number(isMulti()?cfg('proactiveMin',cid):cfg('proactiveMin'))}catch(e){}
+ if(!(p>=0))p=30;if(!(m>=0))m=30;
+ return{p:p,m:m};
+}
+function zyProFire266(cid){
+ if(!zyHasPool266(cid))return false;
+ zySetTyping266(cid,true);
+ var wait=1800+Math.random()*2600;
+ setTimeout(function(){
+  zySetTyping266(cid,false);
+  zyReplyNow(cid);
+ },wait);
+ return true;
+}
+window.zy266ProFire=zyProFire266;
+function zyProCheck266(){
+ try{
+  var st=zyState(),now=Date.now(),dirty=false;
+  zyChars().forEach(function(c){
+   var cs=zyCharState(st,c.id);
+   if(cs.proactiveOn===false)return;
+   var cfgv=zyProCfg266(c.id);
+   var last=cs.msgs.length?(cs.msgs[cs.msgs.length-1].ts||0):0;
+   if(!last){if(!cs.proSince){cs.proSince=now;dirty=true}last=cs.proSince}
+   if(now-last<cfgv.m*60000)return;
+   if(cs.proJudgedFor===last)return;
+   cs.proJudgedFor=last;dirty=true;
+   if(Math.random()*100<cfgv.p)zyProFire266(c.id);
+  });
+  if(dirty)zySave(st);
+ }catch(e){}
+}
+window.zy266ProCheck=zyProCheck266;
+setInterval(zyProCheck266,45000);
+setTimeout(zyProCheck266,6000);
+try{document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(zyProCheck266,1200)})}catch(e){}
 /* ---- 初始化:等主程式就绪后绑事件;进画面时刷新选角页 ---- */
 var zyBound=false;
 function zyBind(){
