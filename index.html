@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-244">
+<meta name="sy-version" content="20261226-245">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4898,7 +4898,13 @@ padding:17px 0;font-size:16px;font-weight:600;letter-spacing:.14em;text-indent:.
 #na204Card .na226-prob-row input[type=number]{flex:0 0 84px;width:84px;max-width:84px;margin:0;padding:9px 8px;text-align:center;border:1px solid #e8e8ec;border-radius:10px}
 #na204Card .na226-prob-row small{flex:0 0 28px;width:28px;white-space:nowrap;color:#9a9aa0}
 </style>
-<style id="naHide243">.app-icon[data-app^="na"],.dock button[data-app^="na"]{display:none!important}</style></head>
+<style id="naHide245">[data-app="nadouyin"],[data-app="naxhs"],[data-app="naloc"],[data-app="nawx"],[data-app="nacheck"],[data-app="naemo"],[data-app="nacook"],[data-app="namix"],[data-app="naalbum"],[data-app="nafood"],[data-app="nastore"],[data-free="app:nadouyin"],[data-free="app:naxhs"],[data-free="app:naloc"],[data-free="app:nawx"],[data-free="app:nacheck"],[data-free="app:naemo"],[data-free="app:nacook"],[data-free="app:namix"],[data-free="app:naalbum"],[data-free="app:nafood"],[data-free="app:nastore"],.app-icon[data-app^="na"],.dock button[data-app^="na"]{display:none!important;visibility:hidden!important;pointer-events:none!important}</style><script>/*245 大APP下架強隱藏:第一幀起清殘留圖標,不等renderPager;布局/數據不刪*/
+(function(){var H={nadouyin:1,naxhs:1,naloc:1,nawx:1,nacheck:1,naemo:1,nacook:1,namix:1,naalbum:1,nafood:1,nastore:1};function bad(el){if(!el||el.nodeType!==1)return false;var a=el.getAttribute&&el.getAttribute('data-app'),f=el.getAttribute&&el.getAttribute('data-free');if(a&&H[a])return true;if(f&&f.indexOf('app:')===0&&H[f.slice(4)])return true;if(el.classList&&(el.classList.contains('app-icon'))&&(el.textContent||'').trim()==='App Store')return true;return false}
+function sweep(root){try{(root||document).querySelectorAll('[data-app],[data-free^="app:"],.app-icon').forEach(function(el){if(bad(el))el.remove()})}catch(e){}}
+window.__naHide245=sweep;
+try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes&&m.addedNodes.forEach(function(n){if(bad(n))n.remove();else if(n.querySelectorAll)sweep(n)})})}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+document.addEventListener('DOMContentLoaded',function(){sweep()});sweep();})();
+</script></head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
 <style id="sy-gate-css">
@@ -7965,7 +7971,7 @@ if(typeof renderWgt==='function')renderWgt();
 if(typeof renderHbWidget==='function')renderHbWidget();
 fillHomeWidgets();
 addWidgetDelButtons();
-document.querySelectorAll('.app-icon[data-app^="na"],.dock button[data-app^="na"]').forEach(el=>{if(NA_HIDDEN243.has(el.dataset.app))el.remove()}); /*243 清舊殼殘留圖標*/
+if(window.__naHide245)__naHide245(); /*245 清舊殼殘留圖標(強隱藏掃描)*/
 }
 function fillHomeWidgets(){
  const hw=document.querySelector('.home-widgets');if(!hw)return;
@@ -29577,7 +29583,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-244*/
+/*SY_MAIN_END_20261226-245*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29653,7 +29659,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-244',SY_SW_VER=403;
+var SY_VERSION='20261226-245',SY_SW_VER=404;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -35910,5 +35916,51 @@ try{new MutationObserver(function(){var t=document.getElementById('tarotScreen')
 #cxInputBar.cx-input-dark #cxPlusBtn,#cxInputBar.cx-input-dark #cxSendBtn{background:#262626!important;color:#fff!important}
 #cxInputBar.cx-input-dark #cxMicBtn{color:#fff!important}
 </style>
+<style id="syFix245Css">/*245 表情包面板貼底:body absolute的App(moru)面板不再飛頂*/
+.screen>.sticker-panel{margin-top:auto!important}
+#moruChatScreen>.moru-plus,#moruChatScreen>.moru-quote-bar{margin-top:auto!important}
+#syApkUpdateBar button,#syCheckUpdate,#apiCloneCopy{pointer-events:auto!important;touch-action:manipulation}
+</style>
+<script id="syFix245">/*245 更新/複製鈕 capture委派:繞過吞點擊攔截,必有反饋*/
+(function(){if(window.__syFix245)return;window.__syFix245=1;
+function fb(btn,txt,back){try{btn.textContent=txt;clearTimeout(btn.__fbT);btn.__fbT=setTimeout(function(){btn.textContent=back},2600)}catch(e){}}
+function copyText(url,btn,back){
+ function done(ok){fb(btn,ok?'链接已复制':'长按链接手动复制',back);
+  var sub=document.getElementById('syApkUrlTxt');if(sub)sub.textContent=url+'（粘贴到浏览器打开下载，覆盖安装）';}
+ function fallback(){var ok=false;try{var ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;left:0;bottom:0;opacity:0';document.body.appendChild(ta);
+  ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);ok=document.execCommand('copy');ta.remove()}catch(e){}
+  done(ok)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(function(){done(true)},fallback);
+ }else fallback();
+}
+document.addEventListener('click',function(e){
+ var t=e.target&&e.target.closest?e.target.closest('#syCheckUpdate,#syOutsideUpd204,#syUpdPill,#syApkCopyBtn,#apiCloneCopy'):null;
+ if(!t)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ if(t.id==='syApkCopyBtn'||t.id==='apiCloneCopy'){
+  var url=t.id==='apiCloneCopy'
+   ?'https://vercel.com/new/clone?repository-url=https://github.com/NeteaseCloudMusicApiEnhanced/api-vercel-init'
+   :'https://xiang11ses-bot.github.io/siyu/app/siyu.apk';
+  var sub=document.getElementById('syApkUrlTxt');
+  if(sub){var m=(sub.textContent||'').match(/https?:\/\/[^\s（]+/);if(m)url=m[0]}
+  copyText(url,t,t.id==='apiCloneCopy'?'复制链接':'复制下载链接');return;
+ }
+ var back=t.textContent;fb(t,'正在检查更新…',back);
+ try{
+  if(t.id==='syOutsideUpd204'||t.id==='syUpdPill'){
+   if(window.__syUpdate&&__syUpdate.force){__syUpdate.force();return}
+  }
+  if(window.__syUpdate&&__syUpdate.check){
+   var p=__syUpdate.check(true);
+   if(p&&p.then)p.then(function(){fb(t,'检查完成',back)},function(){fb(t,'检查失败，再点一次',back)});
+   return;
+  }
+ }catch(err){}
+ fb(t,'更新模块没载好，完全关掉再打开',back);
+},true);
+})();
+</script>
 </body>
 </html>

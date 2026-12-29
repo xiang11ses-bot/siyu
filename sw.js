@@ -1,8 +1,8 @@
-/* 私屿 Service Worker v402 — 簡化版
+/* 私屿 Service Worker v404 — 簡化版
  * 原則:有快取殼立刻進站(絕不等網路),新版背景下好下次換;
  * 殼完整性驗證後才寫快取,截斷殼永不餵頁面;資產快取優先,
  * assets/(塔羅拆檔)進 runtime 快取跨版保留,離線照用。 */
-const VERSION='v403';
+const VERSION='v404';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -81,11 +81,22 @@ async function cachedShell(){
       await cache.delete('./__sy_shell_ver')}catch(_){}
     return null;
   }
-  const any=await race(caches.match('./index.html'),2500,null);
-  if(any){
-    const t=await race(any.clone().text(),9000,'');
-    if(shellComplete(t))return{res:any,ver:shellVer(t)};
-  }
+  /*245 多份舊快取並存時取最高版,舊殼不再影子蓋新殼*/
+  try{
+    const keys=await race(caches.keys(),2500,[]);
+    let best=null;
+    for(const k of keys){
+      if(!k.startsWith('pocket-companion-')&&!k.startsWith('l-companion-'))continue;
+      const c=await race(caches.open(k),2000,null);if(!c)continue;
+      const m=await race(c.match('./index.html'),2000,null);if(!m)continue;
+      const mv=await metaVer(c);
+      let ver=mv,res=m;
+      if(!ver){const t=await race(m.clone().text(),9000,'');
+        if(!shellComplete(t))continue;ver=shellVer(t)}
+      if(ver&&(!best||ver>best.ver))best={res,ver};
+    }
+    if(best)return best;
+  }catch(_){}
   return null;
 }
 async function cleanupOld(){
@@ -161,9 +172,31 @@ async function updateShell(cachedVer){
   }catch(_){}
 }
 
+async function latestVer(){
+  try{
+    const ctl=(()=>{try{return new AbortController()}catch(_){return null}})();
+    const to=ctl?setTimeout(()=>{try{ctl.abort()}catch(_){}},1500):null;
+    const r=await fetch('./app/version.json?t='+Date.now(),
+      {cache:'no-store',signal:ctl?ctl.signal:undefined});
+    if(to)clearTimeout(to);
+    if(r&&r.ok){const j=await r.json();return verNum(j&&j.webVersion)}
+  }catch(_){}
+  return 0;
+}
 async function handleNavigate(event){
   const cached=await cachedShell();
-  if(cached){event.waitUntil(updateShell(cached.ver));return cached.res}
+  if(cached){
+    /*245 快取殼已過期就當次換新殼,不再「下次打開才生效」
+      (ning更新-243仍看到App Store=舊殼被餵);查不到/拉不到照舊殼進站*/
+    const latest=await race(latestVer(),1800,0);
+    if(latest&&cached.ver&&latest>cached.ver){
+      const got=await fetchShell(latest);
+      if(got&&got.ver>cached.ver){
+        event.waitUntil(cacheShell(got));
+        return got.res;
+      }
+    }
+    event.waitUntil(updateShell(cached.ver));return cached.res}
   const got=await fetchShell(0);
   if(got){event.waitUntil(cacheShell(got));return got.res}
   return offlineRes();
