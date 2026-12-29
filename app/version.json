@@ -1,14 +1,14 @@
 {
- "versionCode": 359,
- "versionName": "20261226-253",
+ "versionCode": 360,
+ "versionName": "20261226-254",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了存储空间不足、表情包和立绘传不上去、新消息显示不出来：数据改走大容量存储并压缩旧表情包，保存失败先清缓存再直写数据库。修复了微信搜索搜不到已有聊天记录：现在搜全部记录。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-253。",
- "webVersion": "20261226-253",
- "swVer": 412,
- "size": 2602185,
- "sha256": "363fd349bfcb41bccdd9681347a3a10f6eb26983616d08dc0d42caff54030183"
+ "notes": "存储层换成专用存储库：聊天、字卡、表情包、布局、设置统一走大容量存储，写入排队合并保存，保存失败先清缓存重试，不再轻易报存储空间不足。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-254。",
+ "webVersion": "20261226-254",
+ "swVer": 413,
+ "size": 2610377,
+ "sha256": "5af97816103ec91aa7f563f8b5d49cb182bb66394669ffc701f5d3d49b928b62"
 }
