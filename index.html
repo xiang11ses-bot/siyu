@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-248">
+<meta name="sy-version" content="20261226-249">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -29583,7 +29583,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-248*/
+/*SY_MAIN_END_20261226-249*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29659,7 +29659,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-248',SY_SW_VER=407;
+var SY_VERSION='20261226-249',SY_SW_VER=408;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -36086,6 +36086,44 @@ html body #imsgScreen .im-body{padding-top:calc(env(safe-area-inset-top,0px) + 1
 }catch(e){}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
  setTimeout(fix,800);setTimeout(fix,2500);
+})();
+</script>
+
+<style id="syMoruGlass249Css">
+/*249 moru預設氣泡真玻璃:更透+強毛玻璃+高光邊,毛玻璃/玻璃度滑桿可調(CSS變量)*/
+html body #moruChatScreen{--mg-blur:22px;--mg-op:.28}
+html body #moruChatScreen.sy-moru-glass .moru-b{background:linear-gradient(118deg,rgba(255,255,255,var(--mg-op)),rgba(255,255,255,calc(var(--mg-op)*.55)) 48%,rgba(255,255,255,calc(var(--mg-op)*.32)))!important;backdrop-filter:blur(var(--mg-blur)) saturate(1.85) brightness(1.07)!important;-webkit-backdrop-filter:blur(var(--mg-blur)) saturate(1.85) brightness(1.07)!important;border:1px solid rgba(255,255,255,.78)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.45),0 10px 28px rgba(25,35,30,.14)!important}
+html body #moruChatScreen.sy-moru-glass .moru-row.mine .moru-b{background:linear-gradient(118deg,rgba(255,255,255,calc(var(--mg-op) + .14)),rgba(255,255,255,calc(var(--mg-op)*.7 + .08)) 55%,rgba(255,255,255,calc(var(--mg-op)*.45 + .04)))!important}
+html body #moruChatScreen.sy-moru-glass .moru-quote-b{background:linear-gradient(118deg,rgba(255,255,255,calc(var(--mg-op)*.8)),rgba(255,255,255,calc(var(--mg-op)*.4)))!important;backdrop-filter:blur(var(--mg-blur)) saturate(1.7)!important;-webkit-backdrop-filter:blur(var(--mg-blur)) saturate(1.7)!important;border:1px solid rgba(255,255,255,.6)!important}
+#moruMenu .mg249{padding:10px 14px 12px;border-top:1px solid rgba(0,0,0,.06);text-align:left}
+#moruMenu .mg249 label{display:flex;justify-content:space-between;font-size:13px;color:#333;margin:8px 0 4px}
+#moruMenu .mg249 label b{font-weight:600;color:#888}
+#moruMenu .mg249 input[type=range]{width:100%;accent-color:#8a93a6;margin:2px 0 6px}
+#moruMenu .mg249 .mg249-note{font-size:11px;color:#999;line-height:1.5}
+</style>
+<script>/*249 moru玻璃滑桿:毛玻璃0-40/玻璃度5-80,存本機,拖動即時變*/
+(function(){function $(id){return document.getElementById(id)}
+ function get(k,d){try{var v=parseFloat(localStorage.getItem(k));return isFinite(v)?v:d}catch(e){return d}}
+ var blur=Math.min(40,Math.max(0,get('l_moru_glass_blur',22)));
+ var op=Math.min(80,Math.max(5,get('l_moru_glass_op',28)));
+ function apply(){var sc=$('moruChatScreen');if(!sc)return;
+  sc.style.setProperty('--mg-blur',blur+'px');
+  sc.style.setProperty('--mg-op',String(op/100));
+  var b=$('mgBlur249'),o=$('mgOp249');
+  if(b&&document.activeElement!==b)b.value=blur;
+  if(o&&document.activeElement!==o)o.value=op;
+  var bv=$('mgBlurVal249'),ov=$('mgOpVal249');
+  if(bv)bv.textContent=blur+'px';if(ov)ov.textContent=op+'%';}
+ function build(){var menu=$('moruMenu');if(!menu||$('mgBlur249')){apply();return}
+  var box=document.createElement('div');box.className='mg249';
+  box.innerHTML='<label>毛玻璃 <b id="mgBlurVal249"></b></label><input type="range" id="mgBlur249" min="0" max="40" step="1"><label>玻璃度 <b id="mgOpVal249"></b></label><input type="range" id="mgOp249" min="5" max="80" step="1"><div class="mg249-note">玻璃度越小越透、越大越實。預設氣泡才生效，開了自訂 CSS 以自訂為準。</div>';
+  menu.appendChild(box);
+  ['click','touchstart','pointerdown'].forEach(function(ev){box.addEventListener(ev,function(e){e.stopPropagation()})});
+  $('mgBlur249').addEventListener('input',function(e){blur=+e.target.value;try{localStorage.setItem('l_moru_glass_blur',blur)}catch(x){}apply()});
+  $('mgOp249').addEventListener('input',function(e){op=+e.target.value;try{localStorage.setItem('l_moru_glass_op',op)}catch(x){}apply()});
+  apply();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+ setTimeout(build,800);setTimeout(build,2500);setInterval(apply,1200);
 })();
 </script>
 </body>
