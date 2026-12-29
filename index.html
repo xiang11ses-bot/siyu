@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-250">
+<meta name="sy-version" content="20261226-251">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4933,6 +4933,24 @@ window.addEventListener('load',sweep);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)sweep()});
 setInterval(sweep,1500);
 })();
+</script>
+
+<style id="callTop251Css">
+/*251 來電全屏置頂:原 .full-call z30 且困在 .phone isolation 層內,
+  被公告/鎖屏/更新條等外層高 z 蓋住,APP 內只剩通知欄。*/
+#incomingCall,#fullCall{position:fixed!important;inset:0!important;z-index:2147483400!important}
+#incomingCall:not(.hidden),#fullCall:not(.hidden){display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#incomingCall.hidden,#fullCall.hidden{display:none!important}
+#incBanner{position:fixed!important;z-index:2147483401!important}
+#incBanner.hidden{display:none!important}
+</style>
+<script>/*251 把來電層搬到 body 最外層,脫離 .phone 隔離層,誰都蓋不住*/
+(function(){function lift(){try{['incBanner','incomingCall','fullCall'].forEach(function(id){
+ var el=document.getElementById(id);if(el&&el.parentNode!==document.body)document.body.appendChild(el);});}catch(e){}}
+window.__callTop251=lift;
+document.addEventListener('DOMContentLoaded',lift);window.addEventListener('load',lift);
+try{new MutationObserver(function(){lift()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+setInterval(lift,1000);})();
 </script>
 </head>
 <body>
@@ -10859,7 +10877,7 @@ ringCallId='c'+Date.now();
    一个界面，网页不再同时开；原生没弹出来（页面还看得见）才用网页界面兜底。 */
 ringNative=!!((callForceOn()||document.hidden)&&window.__syIsApp&&window.SiyuNative&&SiyuNative.showIncomingCall);
 if(ringNative){hideInc();
-clearTimeout(ringFallbackTimer);ringFallbackTimer=setTimeout(()=>{if(callState==='ringing'&&ringNative&&!document.hidden){ringNative=false;showOverlay('incBanner',false);showOverlay('incomingCall',true)}},2500);
+clearTimeout(ringFallbackTimer);ringFallbackTimer=setTimeout(()=>{if(callState==='ringing'&&ringNative&&!document.hidden){ringNative=false;showOverlay('incBanner',false);showOverlay('incomingCall',true)}},700);
 }else if(callForceOn()){showOverlay('incBanner',false);showOverlay('incomingCall',true)}else showOverlay('incBanner',true);
 if(!ringNative&&navigator.vibrate)navigator.vibrate([400,250,400,250,400]);
 clearInterval(ringVibrateTimer);if(!ringNative)ringVibrateTimer=setInterval(()=>{if(callState!=='ringing'){stopRingFx();return}try{navigator.vibrate&&navigator.vibrate([400,250,400])}catch(e){}},3000);
@@ -29613,7 +29631,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-250*/
+/*SY_MAIN_END_20261226-251*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29689,7 +29707,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-250',SY_SW_VER=409;
+var SY_VERSION='20261226-251',SY_SW_VER=410;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
