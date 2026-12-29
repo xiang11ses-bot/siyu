@@ -1,14 +1,14 @@
 {
- "versionCode": 376,
- "versionName": "20261226-270",
+ "versionCode": 377,
+ "versionName": "20261226-271",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复部分安卓机型更新后卡在载入10%、点开任意功能就紫屏进不去：慢机解析时不再被误判空白反复重载，界面出来前点按也不会露出紫底。情绪条、地点、天气、相簿、双向查岗、枕语照常，其余六个大功能仍暂时下架。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-270。",
- "webVersion": "20261226-270",
- "swVer": 429,
+ "notes": "修复安卓版更新后紫屏空白、网页无法打开进不去：APK直接用内置外壳进站，不再依赖连上github.io，网络连不上该站也能进。情绪条、地点、天气、相簿、双向查岗、枕语照常，其余六个大功能仍暂时下架。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-271。",
+ "webVersion": "20261226-271",
+ "swVer": 430,
  "size": 2675913,
- "sha256": "c0ce3591acf04eea4b233713d9875b94277df814f9eb11d09dfb6c1a9e752a05"
+ "sha256": "af1800f068353384ed70adc0e250135f467d63984c89b6ad392d2c68a6e8c111"
 }
