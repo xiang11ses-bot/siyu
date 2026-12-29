@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-269">
+<meta name="sy-version" content="20261226-270">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -95,7 +95,7 @@ function uiVisible(){var g=el('syGate');if(vis(g)&&!g.classList.contains('sy-gat
  return false}
 function showCover(){try{document.documentElement.classList.remove('sy-ready');var sp=el('sySplash');if(sp){sp.style.display='';sp.classList.remove('sy-fade');sp.style.pointerEvents='';window.__xzSplashPending=true}}catch(_){}}
 window.__syShowCover=showCover;
-function showRescue(){/* 20261226-63：无救援卡；界面没真出来就恢复封面并自动直拉完整版，绝不裸白。 */
+function showRescue(){if(document.readyState==='loading')return;/*270 解析中不救援重載*/ /* 20261226-63：无救援卡；界面没真出来就恢复封面并自动直拉完整版，绝不裸白。 */
  var hint=el('syBootHint');if(hint)hint.remove();
  if(window.__syBooted||uiVisible()||window.__syAutoRecovering)return;
  showCover();
@@ -239,6 +239,7 @@ function entered(){try{
 window.__syEntered230=entered;
 function surface(){
  try{
+  if(document.readyState==='loading')return 'splash'; /*270 解析中=載入中,不是blank*/
   if(window.__appReady&&(lockUp()||document.querySelector('.screen.active')))return 'entered';
   if(gateUp()&&!splashUp())return 'gate';
   if(lockUp()&&!splashUp())return 'lock';
@@ -252,6 +253,7 @@ window.__sySurface215=surface;
 function stage(){
  try{
   if(window.__appReady)return 'entered';
+  if(document.readyState==='loading')return 'splash-loading'; /*270*/
   if(window.__bootErr)return 'boot-error';
   if(gateUp())return 'gate';
   if(lockUp())return 'lock';
@@ -6556,7 +6558,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
   'use strict';
 
   /* ★ 以后升级公告：只需修改下面两个值（版本号 + 更新日期），并按需修改正文 */
-  var NB_VERSION = '1.12';
+  var NB_VERSION = '1.13';
   var NB_UPDATED = '2026.12.29';
   var NB_KEY = 'announcement_read_version';
   var NB_WAIT = 5; /* 滑到底部后需等待的秒数 */
@@ -6574,7 +6576,8 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 
   var BODY_HTML =
 '<h2>00. 本次更新说明</h2>' +
-'<p>私屿已退回 App Store 上架前的稳定版本。情绪条、地点、天气、相簿、双向查岗已经重新上架，新的聊天功能「枕语」也上架了。仿抖音、仿小红书、一起下厨、App Store、一起调色、外卖这六个大功能先暂时下架，之后会一个一个重新做好再上。</p>' +
+'<p>修复了部分安卓机型更新后卡在载入、点开任意功能就紫屏进不去的问题：慢机解析时不再被误判空白反复重载，载入层也不会在界面出来前被点掉露出紫底。聊天和字卡数据不受影响，不要卸载、不要清除网站数据。</p>' +
+ '<p>私屿已退回 App Store 上架前的稳定版本。情绪条、地点、天气、相簿、双向查岗已经重新上架，新的聊天功能「枕语」也上架了。仿抖音、仿小红书、一起下厨、App Store、一起调色、外卖这六个大功能先暂时下架，之后会一个一个重新做好再上。</p>' +
 '<p>聊天、字卡、梦角、桌面布局和美化都保留，不要卸载，不要清除网站数据。十一个大功能的数据也保留在你的设备里，重新上架后原样回来。</p>' +
  '<p>枕语：先选梦角再聊天，每位梦角的聊天分开存，回复只抽你自己的字卡。方气泡有七款预设配色，也能在设置里换自定义 CSS；选角页和每位梦角的聊天壁纸都能自己上传，头像和昵称在设置→头像→枕语里改。长按消息可以引用、复制、撤回、删除，语音可以转文字。</p>' +
  '<p>拉黑、昵称库、梦角截图、离线补发、字卡拾取保留。续火花按聊天记录回填。</p>' +
@@ -31149,7 +31152,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-269*/
+/*SY_MAIN_END_20261226-270*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -31225,7 +31228,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-269',SY_SW_VER=428;
+var SY_VERSION='20261226-270',SY_SW_VER=429;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
