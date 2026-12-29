@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-242">
+<meta name="sy-version" content="20261226-243">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4898,7 +4898,7 @@ padding:17px 0;font-size:16px;font-weight:600;letter-spacing:.14em;text-indent:.
 #na204Card .na226-prob-row input[type=number]{flex:0 0 84px;width:84px;max-width:84px;margin:0;padding:9px 8px;text-align:center;border:1px solid #e8e8ec;border-radius:10px}
 #na204Card .na226-prob-row small{flex:0 0 28px;width:28px;white-space:nowrap;color:#9a9aa0}
 </style>
-</head>
+<style id="naHide243">.app-icon[data-app^="na"],.dock button[data-app^="na"]{display:none!important}</style></head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
 <style id="sy-gate-css">
@@ -7909,6 +7909,7 @@ function addWidgetDelButtons(){
   slot.append(b);
  });
 }
+const NA_HIDDEN243=new Set(["nadouyin", "naxhs", "naloc", "nawx", "nacheck", "naemo", "nacook", "namix", "naalbum", "nafood", "nastore"]); /*243 暫下架11大APP*/
 function renderPager(){
 freeLoad();measureDeskRows();
 const __before=JSON.stringify(__free.pages);normalizeOverflow();
@@ -7931,7 +7932,7 @@ grid.className='app-grid'+(free?' free':'');
 const sorted=[...items].sort((a,b)=>a.y-b.y||a.x-b.x);
 sorted.forEach(it=>{
  if(it.k.startsWith('app:')){
-  const id=it.k.slice(4);if(!APPS[id])return;
+  const id=it.k.slice(4);if(!APPS[id]||NA_HIDDEN243.has(id))return; /*243 大APP下架期間圖標不渲染，布局條目保留原位，重新上架自動回來*/
   const b=document.createElement('button');
   b.className='app-icon';b.dataset.app=id;b.dataset.free=it.k;
   const g=document.createElement('span');g.className='glyph';g.innerHTML=insIcon(APP_ICON[id]||'sticker');
@@ -7964,6 +7965,7 @@ if(typeof renderWgt==='function')renderWgt();
 if(typeof renderHbWidget==='function')renderHbWidget();
 fillHomeWidgets();
 addWidgetDelButtons();
+document.querySelectorAll('.app-icon[data-app^="na"],.dock button[data-app^="na"]').forEach(el=>{if(NA_HIDDEN243.has(el.dataset.app))el.remove()}); /*243 清舊殼殘留圖標*/
 }
 function fillHomeWidgets(){
  const hw=document.querySelector('.home-widgets');if(!hw)return;
@@ -29575,7 +29577,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-242*/
+/*SY_MAIN_END_20261226-243*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29651,7 +29653,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-242',SY_SW_VER=401;
+var SY_VERSION='20261226-243',SY_SW_VER=402;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
