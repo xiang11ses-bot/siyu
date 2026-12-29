@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-252">
+<meta name="sy-version" content="20261226-253">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4967,6 +4967,68 @@ window.win252=function(arr,key,container,rerender){var n=window[key]||50;var st=
   container.append(more)}
  return arr.slice(st)};
 </script>
+
+<script>/*253 存儲救援:保存失敗先清可再生緩存重試,再直寫IndexedDB+記憶覆寫,新消息/貼圖/立繪不因localStorage滿丟失;貼圖壓webp*/
+window.__ls253=window.__ls253||{};
+window.__store253=(function(){
+ function idbPut(k,v){return new Promise(function(res){try{
+  var r=indexedDB.open('lpc_kv',1);
+  r.onupgradeneeded=function(){try{r.result.createObjectStore('kv')}catch(e){}};
+  r.onsuccess=function(){try{var tx=r.result.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);
+   tx.oncomplete=function(){res(true)};tx.onabort=function(){res(false)};tx.onerror=function(){res(false)}}catch(e){res(false)}};
+  r.onerror=function(){res(false)};r.onblocked=function(){res(false)};
+ }catch(e){res(false)}})}
+ function evict(){var n=0;try{var rm=[];
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k)continue;
+   if(/^sy_tail(165|208):/.test(k)||k==='l_cinema_cache'||k==='l_free_layout_bak_v1')rm.push(k)}
+  rm.forEach(function(k){try{localStorage.removeItem(k);n++}catch(e){}});
+ }catch(e){}
+  /* 音樂離線緩存可重新聯網緩存,配額滿時讓位給聊天/貼圖 */
+  try{if(window.indexedDB)indexedDB.deleteDatabase('l_music_audio')}catch(e){}
+  return n}
+ function shrink(src,max){return new Promise(function(res){
+  if(!src||typeof src!=='string'||!/^data:image\/(png|jpeg|jpg);/i.test(src)||src.length<40000)return res(src);
+  try{var im=new Image();im.onload=function(){try{
+   var s=Math.min(1,(max||240)/Math.max(im.width,im.height));
+   var c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   var out=c.toDataURL('image/webp',0.82);
+   if(!/^data:image\/webp/i.test(out))out=c.toDataURL('image/png');
+   res(out&&out.length<src.length?out:src)}catch(e){res(src)}};
+  im.onerror=function(){res(src)};im.src=src}catch(e){res(src)}})}
+ function shrinkVal(v){ /* l_stickers JSON 內逐張壓;單張 dataURL 直接壓 */
+  try{var a=JSON.parse(v);
+   if(Array.isArray(a)&&a.length&&a[0]&&typeof a[0]==='object'&&'src' in a[0]){
+    return Promise.all(a.map(function(x){return shrink(x.src,240).then(function(s){x.src=s;return x})}))
+     .then(function(b){return JSON.stringify(b)})}
+  }catch(e){}
+  return shrink(v,900)}
+ function rescue(k,v){
+  window.__ls253[k]=v; /* 本次開啟內讀得到,新消息立刻顯示 */
+  var p=(v&&v.length>150000)?shrinkVal(v):Promise.resolve(v);
+  return p.then(function(v2){
+   if(v2&&v2.length<v.length){window.__ls253[k]=v2;
+    try{window.LSX.setItem(k,v2);return true}catch(e){}}
+   return idbPut(k,v2||v).then(function(ok){
+    if(!ok&&window.toast)try{toast('存储空间不足，未能保存')}catch(e){}
+    return ok})})}
+ /* 舊貼圖背景壓縮一次:png原圖塞爆配額是主因之一 */
+ var tries=0,iv=setInterval(function(){tries++;
+  if(!window.__appReady||!window.LSX){if(tries>40)clearInterval(iv);return}
+  clearInterval(iv);
+  try{if(window.LSX.getItem('sy253_shrunk'))return;
+   var raw=window.LSX.getItem('l_stickers')||'';
+   if(raw.length<800000){window.LSX.setItem('sy253_shrunk','1');return}
+   shrinkVal(raw).then(function(v2){
+    if(v2&&v2.length<raw.length){try{window.LSX.setItem('l_stickers',v2)}catch(e){idbPut('l_stickers',v2)}
+     window.__ls253['l_stickers']=v2}
+    try{window.LSX.setItem('sy253_shrunk','1')}catch(e){}});
+  }catch(e){}
+ },800);
+ return{idbPut:idbPut,evict:evict,shrink:shrink,rescue:rescue};
+})();
+window.shrink253=function(src){return window.__store253.shrink(src,240)};
+</script>
 </head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -6740,9 +6802,9 @@ r.onerror=function(){reject(r.error)};
 r.onblocked=function(){reject(new Error('blocked'))};
 r.onsuccess=function(){
 var db=r.result,map=new Map();
-var t=db.transaction('kv','readonly'),c=t.objectStore('kv').openCursor();
-c.onsuccess=function(){var cur=c.result;if(cur){map.set(cur.key,cur.value);cur.continue()}else done()};
-c.onerror=function(){reject(c.error)};
+var t=db.transaction('kv','readonly'),st253=t.objectStore('kv'),kk253=st253.getAllKeys(),vv253=st253.getAll();
+var _done253=0;function _fin253(){if(++_done253<2)return;var ks=kk253.result||[],vs=vv253.result||[];for(var i=0;i<ks.length;i++)map.set(ks[i],vs[i]);done()}
+kk253.onsuccess=_fin253;vv253.onsuccess=_fin253;kk253.onerror=function(){reject(kk253.error)};vv253.onerror=function(){reject(vv253.error)}; /*253 getAll一次拿,大庫不逐條cursor逾時降級*/
 var pending=Promise.resolve();
 function bad(){window.__lsxFail=(window.__lsxFail||0)+1;try{window.dispatchEvent(new Event('lsx-fail'))}catch(e){}}
 function run(fn){var p=new Promise(function(res){
@@ -6778,8 +6840,23 @@ if(force||!window.indexedDB){start(null);return}
 var tries=0;
 function attempt(){
 tries++;var n=tries;
-var t=setTimeout(function(){if(started)return;if(n<3)attempt();else{window.__lsxDegraded=1;start(null)}},4000);
-initIDB().then(function(shim){clearTimeout(t);start(shim);try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}).catch(function(){clearTimeout(t);if(started)return;if(n<3&&tries<=n){setTimeout(attempt,600)}else if(tries<=n){window.__lsxDegraded=1;start(null)}});
+var t=setTimeout(function(){if(started)return;if(n<2)attempt();else{window.__lsxDegraded=1;start(null)}},15000); /*253 大庫慢載入不等於沒數據,不輕易降級localStorage*/
+initIDB().then(function(shim){clearTimeout(t);
+if(started&&window.__lsxDegraded&&shim){ /*253 IDB晚到:把降級期間寫進localStorage的合併回IDB(聊天取並集),重載一次回到大容量 */
+ try{if(!sessionStorage.getItem('sy253_recovered')){sessionStorage.setItem('sy253_recovered','1');
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||!/^l_/.test(k))continue;var v=localStorage.getItem(k);if(v==null)continue;
+   var cur=shim.getItem(k);
+   if(cur==null){shim.setItem(k,v);continue}
+   try{var a=JSON.parse(cur),b=JSON.parse(v);
+    if(Array.isArray(a)&&Array.isArray(b)){var seen={},out=[];
+     a.concat(b).forEach(function(m){if(!m||typeof m!=='object')return;var id=m.id||((m.ts||0)+'|'+(m.t||'')+'|'+(m.m||m.from||''));if(seen[id])return;seen[id]=1;out.push(m)});
+     out.sort(function(x,y){return (x.ts||0)-(y.ts||0)});shim.setItem(k,JSON.stringify(out))}
+    else if(v.length>cur.length)shim.setItem(k,v);
+   }catch(e){}}
+  var p=shim.flush?shim.flush():Promise.resolve();
+  Promise.resolve(p).then(function(){location.reload()});return;
+ }}catch(e){}}
+start(shim);try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}).catch(function(){clearTimeout(t);if(started)return;if(n<3&&tries<=n){setTimeout(attempt,600)}else if(tries<=n){window.__lsxDegraded=1;start(null)}});
 }
 attempt();
 /* 退到后台 / 关闭页面前，立刻把待写入的数据落盘 */
@@ -6852,8 +6929,11 @@ try{
 window.__errs=window.__errs||[];function __rep(e,l){try{window.__errs.push({l:l,m:String(e&&e.message||e),s:String(e&&e.stack||'').split('\n').slice(0,3).join(' | ')});if(window.__showWarn)window.__showWarn()}catch(x){}}
 
 window.__s=2;const $=id=>document.getElementById(id);
-window.__s=3;const ls=k=>{try{return LSX.getItem(k)}catch{return null}};
-window.__s=4;const lsSet=(k,v)=>{try{LSX.setItem(k,v);try{if(/^(l_chat_log_|l_imsg_log_|l_moru_|l_threads_posts_|l_cx_|l_wb_dms|l_groups_v1)/.test(k)||k==='l_ig'){if(window.__syMarkDirty)window.__syMarkDirty()}}catch(_){}return true}catch{return false}};
+window.__s=3;const ls=k=>{try{if(window.__ls253&&k in window.__ls253)return window.__ls253[k]}catch(_){}try{return LSX.getItem(k)}catch{return null}};
+window.__s=4;const lsSet=(k,v)=>{try{LSX.setItem(k,v);try{if(window.__ls253)delete window.__ls253[k]}catch(_){}try{if(/^(l_chat_log_|l_imsg_log_|l_moru_|l_threads_posts_|l_cx_|l_wb_dms|l_groups_v1)/.test(k)||k==='l_ig'){if(window.__syMarkDirty)window.__syMarkDirty()}}catch(_){}return true}catch(e){
+ try{window.__store253&&window.__store253.evict();LSX.setItem(k,v);return true}catch(_){}
+ try{if(window.__store253){window.__store253.rescue(k,v);return true}}catch(_){}
+ return false}}; /*253 滿了先清緩存重試,再直寫IDB,不直接報存儲不足*/
 window.__s=5;const DEFAULT_API='https://zm.wwoyun.cn';
 window.__s=5.1;const FALLBACK_APIS=['https://zm.wwoyun.cn','https://wyyapi.9ll.uk','https://ncm-api.vercel.app','https://netease-cloud-music-api.vercel.app','https://api-netease.vercel.app','https://ncm-api-enhanced.vercel.app'];/* 非 Vercel 优先（内地 vercel.app 常超时）：zm.wwoyun.cn 公开实例、wyyapi.9ll.uk 自订域名；其后 vercel 备援。只放回显 Origin 的实例 */
 let apiIdx=(()=>{try{const n=parseInt(ls('l_netease_api_idx2')||'0',10);return isNaN(n)?0:((n%FALLBACK_APIS.length)+FALLBACK_APIS.length)%FALLBACK_APIS.length}catch(e){return 0}})();
@@ -9598,7 +9678,7 @@ let src;
 if(isGif||isWebp){
 if(f.size>3*1024*1024){big++;continue}
 src=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
-}else src=await readImage(f,200,true);
+}else src=await shrink253(await readImage(f,240,true)); /*253 貼圖壓webp省配額*/
 list.push({id:uid(),src});ok++;
 }catch{fail++}
 }
@@ -14350,11 +14430,17 @@ chars.forEach(c=>{
 const clog=loadLog(c.id);
 const last=clog.length?clog[clog.length-1]:null;
 const nameStr=wechatName(c);
-const subStr=last?(last.k==='sys'?last.t:((last.m?'我：':'')+preview(last))):'点击开始聊天';
+let subStr=last?(last.k==='sys'?last.t:((last.m?'我：':'')+preview(last))):'点击开始聊天';
+let __hit253=null;
+if(wxSearchQ){const q=wxSearchQ.toLowerCase();
+ for(let i=clog.length-1;i>=0;i--){const m=clog[i];if(!m)continue;
+  const txt=String(m.t||m.text||'')+' '+String((m.q&&(m.q.t||m.q.text))||'');
+  if(txt.toLowerCase().includes(q)){__hit253=m;break}}
+ if(__hit253&&!nameStr.toLowerCase().includes(q))subStr=(__hit253.m?'我：':'')+String(__hit253.t||__hit253.text||preview(__hit253));}
 const timeStr=last&&last.ts?fmtClockOnly(last.ts):'';
 const unread=unreadN(wxUnreadKey(c.id));
 const wxPinned=pinGet('wx:'+c.id);
-if(wxSearchQ&&!(nameStr.toLowerCase().includes(wxSearchQ.toLowerCase())||subStr.toLowerCase().includes(wxSearchQ.toLowerCase())))return;
+if(wxSearchQ&&!__hit253&&!(nameStr.toLowerCase().includes(wxSearchQ.toLowerCase())||subStr.toLowerCase().includes(wxSearchQ.toLowerCase())))return; /*253 搜全部記錄*/
 const row=mel('button','wx-contact-row'+(wxPinned?' pinned':''));
 const av=mel('img','av');av.alt=nameStr;setImg(av,cAvatar(c));
 const main=mel('div','wx-contact-main');
@@ -29665,7 +29751,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-252*/
+/*SY_MAIN_END_20261226-253*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29741,7 +29827,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-252',SY_SW_VER=411;
+var SY_VERSION='20261226-253',SY_SW_VER=412;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
