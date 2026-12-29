@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-271">
+<meta name="sy-version" content="20261226-272">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4940,14 +4940,17 @@ setInterval(sweep,1500);
 <style id="callTop251Css">
 /*251 來電全屏置頂:原 .full-call z30 且困在 .phone isolation 層內,
   被公告/鎖屏/更新條等外層高 z 蓋住,APP 內只剩通知欄。*/
-#incomingCall,#fullCall{position:fixed!important;inset:0!important;z-index:2147483400!important}
+#incomingCall,#fullCall,#videoCall{position:fixed!important;inset:0!important;z-index:2147483400!important}
 #incomingCall:not(.hidden),#fullCall:not(.hidden){display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
-#incomingCall.hidden,#fullCall.hidden{display:none!important}
+#videoCall:not(.hidden){display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#incomingCall.hidden,#fullCall.hidden,#videoCall.hidden{display:none!important}
+#videoCall .vc-input{position:relative;z-index:5;pointer-events:auto}
+#videoCall #vcInput{pointer-events:auto;touch-action:manipulation;font-size:16px}
 #incBanner{position:fixed!important;z-index:2147483401!important}
 #incBanner.hidden{display:none!important}
 </style>
 <script>/*251 把來電層搬到 body 最外層,脫離 .phone 隔離層,誰都蓋不住*/
-(function(){function lift(){try{['incBanner','incomingCall','fullCall'].forEach(function(id){
+(function(){function lift(){try{['incBanner','incomingCall','fullCall','videoCall','miniCall'].forEach(function(id){
  var el=document.getElementById(id);if(el&&el.parentNode!==document.body)document.body.appendChild(el);});}catch(e){}}
 window.__callTop251=lift;
 document.addEventListener('DOMContentLoaded',lift);window.addEventListener('load',lift);
@@ -12134,11 +12137,17 @@ callTimer=setInterval(tick,1000);
 }
 
 function pickPortrait(){
-const list=portPool(callChar());
+const list=portPool(callChar()).filter(Boolean);
 const pool=list.length>1?list.filter(v=>v!==lastPortrait):list;
-const src=pick(pool);
+const src=pick(pool.length?pool:[PLACEHOLDER_STAND]);
 lastPortrait=src;
-setImg($('vcPortrait'),src);
+const img=$('vcPortrait');if(!img)return;
+const chain=[src,callImg(callChar()),(callChar()||{}).avatar,PLACEHOLDER_STAND].filter((v,i,a)=>v&&a.indexOf(v)===i);
+let ci=0;
+img.style.visibility='visible';img.style.opacity='1';
+img.onerror=()=>{ci++;if(ci<chain.length)img.src=chain[ci];else img.onerror=null};
+img.src=chain[0];
+if(!PORT.length&&typeof loadPortraits==='function'){loadPortraits().then(()=>{if(callState==='active'&&callKind==='video'&&!$('videoCall').classList.contains('hidden')&&portPool(callChar()).some(v=>v&&v!==PLACEHOLDER_STAND))pickPortrait()}).catch(()=>{})}
 }
 function addVc(who,text,typing){
 const box=$(who==='me'?'vcMeMsgs':'vcPetMsgs');
@@ -12156,12 +12165,15 @@ pickPortrait();
 $('vcPetMsgs').replaceChildren();
 $('vcMeMsgs').replaceChildren();
 $('vcInput').value='';
+}else{
+const _vp=$('vcPortrait');if(!_vp||!_vp.getAttribute('src')||_vp.naturalWidth===0)pickPortrait();
+}
 setVcInput(callState==='active');
 $('vcClock').textContent=currentCallClockText();
-}else{
-$('vcClock').textContent=currentCallClockText();
-}
 showOverlay('videoCall',true);
+/*272 小窗無條件先顯示(鏡頭關也顯示已關狀態),不再等startCam成功才出現*/
+$('vcSelf').classList.remove('hidden');$('vcCamBtns').classList.remove('hidden');
+if(!camOn){$('vcSelfOff').classList.remove('hidden');$('vcSelfOff').textContent='镜头已关';$('vcCamToggle').textContent='开镜头'}
 if(callState==='active')startCam();
 }
 function vcSend(){
@@ -12184,16 +12196,18 @@ try{$('vcInput').addEventListener('keydown',e=>{if(e.key==='Enter')vcSend()});
 
 let camStream=null,camFacing='user',camOn=true,camStarting=false;
 async function startCam(){
-if(camStream||camStarting||!camOn)return;
+if(!camOn){$('vcSelf').classList.remove('hidden');$('vcCamBtns').classList.remove('hidden');$('vcSelfOff').classList.remove('hidden');$('vcSelfOff').textContent='镜头已关';$('vcCamToggle').textContent='开镜头';return}
+if(camStream){$('vcSelf').classList.remove('hidden');$('vcCamBtns').classList.remove('hidden');return}
+if(camStarting)return;
 if(callState!=='active'||callKind!=='video'||$('videoCall').classList.contains('hidden'))return;
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('这个浏览器开不了镜头，先用立绘通话');return}
 camStarting=true;
 try{
 camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:false});
-if(callState!=='active'||callKind!=='video'||$('videoCall').classList.contains('hidden')||!camOn){stopCam();return}
+if(callState!=='active'||callKind!=='video'||$('videoCall').classList.contains('hidden')||!camOn){stopCam();camStarting=false;return}
 const v=$('vcSelfVideo');v.srcObject=camStream;$('vcSelf').classList.toggle('back',camFacing!=='user');$('vcSelf').classList.remove('hidden');$('vcCamBtns').classList.remove('hidden');$('vcSelfOff').classList.add('hidden');$('vcCamToggle').textContent='关镜头';
 try{await v.play()}catch(e){}
-}catch(e){camStream=null;$('vcSelf').classList.remove('hidden');$('vcCamBtns').classList.remove('hidden');$('vcSelfOff').classList.remove('hidden');$('vcSelfOff').textContent='镜头未允许';$('vcCamToggle').textContent='开镜头';toast('镜头没开成：去系统设置允许相机，通话照常')}
+}catch(e){camStream=null;camStarting=false;$('vcSelf').classList.remove('hidden');$('vcCamBtns').classList.remove('hidden');$('vcSelfOff').classList.remove('hidden');$('vcSelfOff').textContent='镜头未允许';$('vcCamToggle').textContent='开镜头';toast('镜头没开成：去系统设置允许相机，通话照常')}
 camStarting=false;
 }
 function stopCam(){try{if(camStream)camStream.getTracks().forEach(t=>t.stop())}catch(e){}camStream=null;try{$('vcSelfVideo').srcObject=null}catch(e){}}
@@ -31228,7 +31242,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-271',SY_SW_VER=430;
+var SY_VERSION='20261226-272',SY_SW_VER=431;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
