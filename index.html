@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-274">
+<meta name="sy-version" content="20261226-275">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5052,6 +5052,44 @@ window.win252=function(arr,key,container,rerender){var n=window[key]||50;var st=
     if (primary === incoming) return primary;
     if (isEmptyVal(primary) && !isEmptyVal(incoming)) return incoming;
     if (isEmptyVal(incoming)) return primary;
+    if (key === 'l_cardlib' || key === 'l_cardlib_chars_v1' || key === 'l_cardlib_pet') {
+      /*275 字卡分組聯集:空/未分組永不蓋有分組的;cats 並集+由卡片 c 還原組名*/
+      var ca = parse(primary), cb = parse(incoming);
+      var unionCards275 = function (x, y) {
+        var by = {}, out = [];
+        (Array.isArray(x) ? x : []).concat(Array.isArray(y) ? y : []).forEach(function (c) {
+          if (!c || typeof c !== 'object') return;
+          var id = c.id || ('t:' + (c.t || ''));
+          if (!by[id]) { var cp = Object.assign({}, c); by[id] = cp; out.push(cp); }
+          else if (!by[id].c && c.c) by[id].c = c.c;
+        });
+        return out;
+      };
+      if (ca && cb && typeof ca === 'object' && typeof cb === 'object') {
+        var cout;
+        if (key === 'l_cardlib_chars_v1') {
+          cout = {};
+          [ca, cb].forEach(function (src) {
+            Object.keys(src).forEach(function (cid) {
+              var sp = src[cid] || {};
+              if (!cout[cid]) cout[cid] = Object.assign({}, sp, { cards: [] });
+              cout[cid].cards = unionCards275(cout[cid].cards, sp.cards);
+            });
+          });
+        } else {
+          var cards275 = unionCards275(ca.cards, cb.cards);
+          var cats275 = [];
+          [].concat(ca.cats || [], cb.cats || [],
+            cards275.map(function (c) { return c.c; })).forEach(function (n) {
+            n = String(n || '').trim();
+            if (n && cats275.indexOf(n) < 0) cats275.push(n);
+          });
+          cout = Object.assign({}, ca, cb, { cats: cats275, cards: cards275 });
+        }
+        if (report) report.unioned.push({ key: key });
+        return JSON.stringify(cout);
+      }
+    }
     if (key === 'l_zhenyu_v1') {
       var za = parse(primary), zb = parse(incoming);
       if (za && zb && typeof za === 'object' && typeof zb === 'object') {
@@ -5533,13 +5571,34 @@ window.win252=function(arr,key,container,rerender){var n=window[key]||50;var st=
   __store253 相容層保留舊呼叫(rescue/evict/shrink),底層改走模組,不再兩套打架*/
 window.__ls253=window.__ls253||{};
 window.__store253=(function(){
- function idbPut(k,v){return new Promise(function(res){try{
-  var r=indexedDB.open('lpc_kv',1);
+ function idbPutOnce275(k,v){return new Promise(function(res){try{
+  var r=indexedDB.open('lpc_kv',1),done=false;
+  var fin=function(ok){if(!done){done=true;res(ok)}};
   r.onupgradeneeded=function(){try{r.result.createObjectStore('kv')}catch(e){}};
   r.onsuccess=function(){try{var tx=r.result.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);
-   tx.oncomplete=function(){res(true)};tx.onabort=function(){res(false)};tx.onerror=function(){res(false)}}catch(e){res(false)}};
-  r.onerror=function(){res(false)};r.onblocked=function(){res(false)};
+   tx.oncomplete=function(){fin(true)};tx.onabort=function(){fin(false)};tx.onerror=function(){fin(false)}}catch(e){fin(false)}};
+  r.onerror=function(){fin(false)};
+  /*275 blocked 不是失敗:等連線釋放,8秒還沒好才算失敗(舊版立刻回false跳儲存不足)*/
+  r.onblocked=function(){setTimeout(function(){fin(false)},8000)};
  }catch(e){res(false)}})}
+ function evictIdb275(){return new Promise(function(res){try{
+  /*275 配額滿時清 IDB 裡可再生緩存(影廳/音樂/字體/tail),聊天字卡貼圖一律不碰*/
+  var r=indexedDB.open('lpc_kv',1);
+  r.onsuccess=function(){try{
+   var tx=r.result.transaction('kv','readwrite'),st=tx.objectStore('kv'),q=st.getAllKeys();
+   q.onsuccess=function(){(q.result||[]).forEach(function(k){
+    if(/^(sy_tail|l_cinema_cache$|l_music_cache|.*_cache$|l_free_layout_bak_v1$)/.test(String(k)))try{st.delete(k)}catch(e){}})};
+   tx.oncomplete=function(){res(true)};tx.onabort=function(){res(false)};tx.onerror=function(){res(false)};
+  }catch(e){res(false)}};
+  r.onerror=function(){res(false)};r.onblocked=function(){setTimeout(function(){res(false)},8000)};
+ }catch(e){res(false)}})}
+ function idbPut(k,v){
+  return idbPutOnce275(k,v).then(function(ok){
+   if(ok)return true;
+   try{evict()}catch(e){}
+   return evictIdb275().then(function(){return idbPutOnce275(k,v)});
+  });
+ }
  function evict(){var n=0;try{var rm=[];
   for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k)continue;
    if(/^sy_tail(165|208):/.test(k)||k==='l_cinema_cache'||k==='l_free_layout_bak_v1')rm.push(k)}
@@ -9985,7 +10044,17 @@ return lib;
 }
 let CL;try{CL=loadLib()
 }catch(__e){__rep(__e,671)}
-function saveLib(){if(!lsSet('l_cardlib',JSON.stringify(CL)))toast('存储空间不足，字卡未能保存')}
+function saveLib(){
+ /*275 存前與已存聯集:記憶體是空分組/未分組時不蓋掉已存分組(使用者明說刪組除外)*/
+ try{if(!window.__grpDel275){var _st=J('l_cardlib',null);
+  if(_st&&Array.isArray(_st.cards)){
+   var _by={};CL.cards.forEach(function(c){if(c)_by[c.id||('t:'+c.t)]=c});
+   _st.cards.forEach(function(c){if(!c)return;var m=_by[c.id||('t:'+c.t)];
+    if(m){if(!m.c&&c.c)m.c=c.c}else{CL.cards.push(c);_by[c.id||('t:'+c.t)]=c}});
+   [].concat(_st.cats||[],CL.cards.map(function(c){return c&&c.c})).forEach(function(n){
+    n=String(n||'').trim();if(n&&!CL.cats.includes(n))CL.cats.push(n)});
+  }}}catch(e){}
+ if(!lsSet('l_cardlib',JSON.stringify(CL)))toast('存储空间不足，字卡未能保存')}
 /* ===== v10 Part 5：字卡库分池 =====
  * `l_cardlib` 是公共池（所有梦角共用，旧版的整库原样就是它，不迁移、不改 key）。
  * 每位梦角另有自己的专属池，存在 `l_cardlib_chars_v1`：{charId:{cards:[{id,t,c}]}}，
@@ -9995,7 +10064,17 @@ const CHAR_LIB_KEY='l_cardlib_chars_v1';
 function loadCharLibs(){try{const o=J(CHAR_LIB_KEY,null);return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch{return{}}}
 let CHAR_LIBS;try{CHAR_LIBS=loadCharLibs();{let _chg=false;Object.values(CHAR_LIBS).forEach(pool=>{if(pool&&Array.isArray(pool.cards)){const b=pool.cards.length;pool.cards=syCleanCards(pool.cards);if(pool.cards.length!==b)_chg=true}});if(_chg)lsSet(CHAR_LIB_KEY,JSON.stringify(CHAR_LIBS))}
 }catch(__e){__rep(__e,672)}
-function saveCharLibs(){if(!lsSet(CHAR_LIB_KEY,JSON.stringify(CHAR_LIBS)))toast('存储空间不足，字卡未能保存')}
+function saveCharLibs(){
+ /*275 專屬池存前聯集:按夢角分開,空池/未分組不蓋已存分組(明說刪組除外)*/
+ try{if(!window.__grpDel275){var _st=J(CHAR_LIB_KEY,null);
+  if(_st&&typeof _st==='object')Object.keys(_st).forEach(function(cid){
+   var sp=_st[cid]||{},mp=charPool(cid),by={};
+   mp.cards.forEach(function(c){if(c)by[c.id||('t:'+c.t)]=c});
+   (Array.isArray(sp.cards)?sp.cards:[]).forEach(function(c){if(!c)return;
+    var m=by[c.id||('t:'+c.t)];
+    if(m){if(!m.c&&c.c)m.c=c.c}else{mp.cards.push(c);by[c.id||('t:'+c.t)]=c}});
+  })}}catch(e){}
+ if(!lsSet(CHAR_LIB_KEY,JSON.stringify(CHAR_LIBS)))toast('存储空间不足，字卡未能保存')}
 function charPool(id){if(!CHAR_LIBS[id]||typeof CHAR_LIBS[id]!=='object')CHAR_LIBS[id]={cards:[]};if(!Array.isArray(CHAR_LIBS[id].cards))CHAR_LIBS[id].cards=[];return CHAR_LIBS[id]}
 /* 当前在字卡管理里打开的池：null=还没选（选池界面），'pub'=公共池，charId=某位梦角的专属池 */
 let cardPoolSel=null;
@@ -10081,7 +10160,7 @@ d.append(rn);
 const x=document.createElement('button');x.textContent='✕';
 x.onclick=()=>{
 if(!confirm(`删除分类「${c}」？其中的字卡会回到「未分组」。`))return;
-CL.cats=CL.cats.filter(v=>v!==c);
+window.__grpDel275=Date.now();CL.cats=CL.cats.filter(v=>v!==c);
 CL.cards.forEach(k=>{if(k.c===c)k.c=''});
 Object.values(CHAR_LIBS).forEach(p=>{if(p&&Array.isArray(p.cards))p.cards.forEach(k=>{if(k.c===c)k.c=''})});
 saveLib();saveCharLibs();refreshCatSelects();renderCards();renderCardPoolPicker();
@@ -31378,7 +31457,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-274',SY_SW_VER=433;
+var SY_VERSION='20261226-275',SY_SW_VER=434;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -35750,11 +35829,30 @@ function syMergeChatStorage(oldSt,newSt){
    var arrA=Array.isArray(a)?a:(a&&Array.isArray(a.cards)?a.cards:null);
    var arrB=Array.isArray(b)?b:(b&&Array.isArray(b.cards)?b.cards:null);
    if(arrA&&arrA.length&&arrB){
+    /*275 有分組的贏未分組;cats 並集並由卡片 c 還原組名,不再整包取雲端那份*/
     var seen={},merged=[];
-    arrB.concat(arrA).forEach(function(c){var id=(c&&(c.id||c.t||c.text))||JSON.stringify(c);if(seen[id])return;seen[id]=1;merged.push(c)});
-    if(Array.isArray(b))out[k]=JSON.stringify(merged);else{b.cards=merged;out[k]=JSON.stringify(b)}
+    arrB.concat(arrA).forEach(function(c){var id=(c&&(c.id||c.t||c.text))||JSON.stringify(c);
+     if(seen[id]){if(!seen[id].c&&c&&c.c)seen[id].c=c.c;return}
+     var cp=(c&&typeof c==='object')?Object.assign({},c):c;seen[id]=cp;merged.push(cp)});
+    if(Array.isArray(b))out[k]=JSON.stringify(merged);
+    else{var cats275=[];[].concat((a&&a.cats)||[],b.cats||[],merged.map(function(c){return c&&c.c}))
+      .forEach(function(n){n=String(n||'').trim();if(n&&cats275.indexOf(n)<0)cats275.push(n)});
+     b.cats=cats275;b.cards=merged;out[k]=JSON.stringify(b)}
    }}catch(e){}
  });
+ /*275 專屬池雲端聯集:按夢角分開,空池/未分組不蓋本機分組*/
+ try{var _ca=JSON.parse(oldSt['l_cardlib_chars_v1']||'null'),_cb=JSON.parse(out['l_cardlib_chars_v1']||'null');
+  if(_ca&&typeof _ca==='object'){
+   if(!_cb||typeof _cb!=='object')out['l_cardlib_chars_v1']=oldSt['l_cardlib_chars_v1'];
+   else{Object.keys(_ca).forEach(function(cid){
+     var sp=_ca[cid]||{};if(!_cb[cid]){_cb[cid]=sp;return}
+     var mp=_cb[cid];if(!Array.isArray(mp.cards))mp.cards=[];
+     var by={};mp.cards.forEach(function(c){if(c)by[c.id||('t:'+c.t)]=c});
+     (Array.isArray(sp.cards)?sp.cards:[]).forEach(function(c){if(!c)return;
+      var m=by[c.id||('t:'+c.t)];
+      if(m){if(!m.c&&c.c)m.c=c.c}else{mp.cards.push(c);by[c.id||('t:'+c.t)]=c}});
+    });out['l_cardlib_chars_v1']=JSON.stringify(_cb)}
+  }}catch(e){}
  var logRe=/^(l_chat_log_|l_imsg_log_|l_moru_|l_threads_posts_|l_cx_)/;
  Object.keys(oldSt).forEach(function(k){
   try{
@@ -38610,10 +38708,35 @@ function zyState(){
  try{merged=zyMerge269(merged,zyParse269(localStorage.getItem('sy_store_mirror:'+ZY_KEY)))}catch(e){}
  return merged||{selWall:'',chars:{}};
 }
-function zySave(st){
- var merged;
- try{merged=zyMerge269(zyState(),st)}catch(e){merged=st}
- var val=JSON.stringify(merged);
+ function zyShrink275(st){
+  /*275 枕語整包重寫:壁紙/貼圖原圖塞在包裡,大數據機每次發送都爆配額。
+    超大內嵌圖先壓(壁紙1080/貼圖480)再寫,記錄本身不動。*/
+  try{
+   var jobs=[];
+   var shrink=function(get,set,max){
+     var v=get();
+     if(typeof v==='string'&&v.length>250000&&/^data:image\//.test(v)&&window.__store253)
+      jobs.push(window.__store253.shrink(v,max).then(function(s){if(s&&s.length<v.length)set(s)}));
+   };
+   shrink(function(){return st.selWall},function(s){st.selWall=s},1080);
+   Object.keys(st.chars||{}).forEach(function(cid){
+    var c=st.chars[cid]||{};
+    shrink(function(){return c.wall},function(s){c.wall=s},1080);
+    (c.msgs||[]).forEach(function(m){
+     if(m)shrink(function(){return m.src},function(s){m.src=s},480);
+    });
+   });
+   return jobs.length?Promise.all(jobs).then(function(){return st}):Promise.resolve(st);
+  }catch(e){return Promise.resolve(st)}
+ }
+ function zySave(st){
+  var merged;
+  try{merged=zyMerge269(zyState(),st)}catch(e){merged=st}
+  try{window.__ls253=window.__ls253||{};window.__ls253[ZY_KEY]=JSON.stringify(merged)}catch(e){}
+  return zyShrink275(merged).then(function(merged2){return zySaveWrite275(merged2)});
+ }
+ function zySaveWrite275(merged){
+  var val=JSON.stringify(merged);
  try{window.__ls253=window.__ls253||{};window.__ls253[ZY_KEY]=val}catch(e){}
  function directIdb(){
   try{
