@@ -1,240 +1,231 @@
-/* Pocket Companion — Service Worker（离线优先 · 安全更新）
- * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。
- * 20261225-25（潘寒 iPhone 网页版流量也白屏）：导航处理绝不挂死/抛错——
- * 旧版每次打开都并行拉 4 份 4MB 外壳+整份读缓存校验，iOS 上 SW 被系统
- * 杀掉或缓存操作卡住，页面就一直纯白、连重新载入卡都出不来。
- * 现在：缓存外壳直接给（写入时已校验，不再整份重读）；后台更新先查
- * 小小的 version.json，真有新版才拉外壳；多源错峰启动不并行轰炸；
- * 所有缓存操作带超时，任何一步卡住都退回缓存/自救页，绝不白屏。 */
-const VERSION='v398';
+/* 私屿 Service Worker v399 — 簡化版
+ * 原則:有快取殼立刻進站(絕不等網路),新版背景下好下次換;
+ * 殼完整性驗證後才寫快取,截斷殼永不餵頁面;資產快取優先,
+ * assets/(塔羅拆檔)進 runtime 快取跨版保留,離線照用。 */
+const VERSION='v399';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
 const RUNTIME_MAX=150;
-const CORE=['./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-192.png','./icon-maskable-512.png'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 const NO_CACHE=/^\/(api|v1|ai|chat|completions?)(\/|$)/i;
-function shellComplete(t){return typeof t==='string'&&t.length>500000&&t.includes('id="mainApp"')&&t.includes('window.__appReady=1')&&/SY_MAIN_END_\d{8}/.test(t)&&/<\/html>\s*$/.test(t)}
-function shellVer(t){const m=/SY_VERSION='(\d{8})-(\d+)'/.exec(t||'');return m?parseInt(m[1],10)*1000+parseInt(m[2],10):0}
-function verNum(v){const m=/^(\d{8})-(\d+)$/.exec(String(v||''));return m?parseInt(m[1],10)*1000+parseInt(m[2],10):0}
-function race(p,ms,fallback){return Promise.race([Promise.resolve(p).catch(()=>fallback),new Promise(r=>setTimeout(()=>r(fallback),ms))])}
-async function validShell(res){if(!res)return false;return race(res.clone().text().then(t=>shellComplete(t)),9000,false)}
-const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:30vh 24px 0;color:#4a4066;background:#f6f7f9">正在载入私屿…<br><span style="font-size:13px;color:#8a81a3">资料不会丢，不要清除网站数据。</span><script>setTimeout(function(){location.replace(location.pathname+"?syboot="+Date.now())},4000)<\/script></body>';
-function offlineRes(){return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;charset=utf-8'}})}
 
-/* 一条线路拉外壳（20261225-33）：只走 jsDelivr，不再多线路竞速/换线路。
- * 镜像若比本机缓存旧就不用，绝不降级；拉不到退回缓存/自救页。 */
-async function fetchShellOne(minVer,ms){
- /* 20261225-43 根治升不上去：旧版用总时长超时，4.2MB 外壳在慢网络下
-    还没下完就被掐断、每次从零重下，永远升不上去。改成停滞超时：
-    只要还在下就不掐，20 秒没数据才断。 */
- const ctl=(()=>{try{return new AbortController()}catch(_){return null}})();
- let stall=null;
- const arm=()=>{if(stall)clearTimeout(stall);stall=setTimeout(()=>{try{ctl&&ctl.abort()}catch(_){}},20000)};
- try{
-  arm();
-  const res=await fetch('./index.html?__vcheck='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined});
-  if(!res||!res.ok)return null;
-  arm();
-  let text='';
-  if(res.body&&res.body.getReader&&typeof TextDecoder!=='undefined'){
-   const rd=res.body.getReader(),dec=new TextDecoder();let parts=[];
-   for(;;){const x=await rd.read();if(x.done)break;arm();parts.push(dec.decode(x.value,{stream:true}))}
-   parts.push(dec.decode());text=parts.join('');
-  }else{text=await res.text()}
-  if(!shellComplete(text))return null;
-  if(minVer&&shellVer(text)<minVer)return null;
-  return new Response(text,{status:200,headers:{'Content-Type':'text/html;charset=utf-8','x-sy-ver':String(shellVer(text))}});
- }catch(_){return null}finally{if(stall)clearTimeout(stall)}
+const race=(p,ms,fb)=>Promise.race([Promise.resolve(p).catch(()=>fb),
+  new Promise(r=>setTimeout(()=>r(fb),ms))]);
+function shellComplete(t){return typeof t==='string'&&t.length>500000
+  &&t.includes('id="mainApp"')&&t.includes('window.__appReady=1')
+  &&/SY_MAIN_END_\d{8}/.test(t)&&/<\/html>\s*$/.test(t)}
+function shellVer(t){const m=/SY_VERSION='(\d{8})-(\d+)'/.exec(t||'');
+  return m?parseInt(m[1],10)*1000+parseInt(m[2],10):0}
+function verNum(v){const m=/^(\d{8})-(\d+)$/.exec(String(v||''));
+  return m?parseInt(m[1],10)*1000+parseInt(m[2],10):0}
+const OFFLINE_HTML='<!doctype html><meta charset="utf-8">'
+  +'<meta name="viewport" content="width=device-width,initial-scale=1"><title>私屿</title>'
+  +'<body style="font-family:-apple-system,sans-serif;text-align:center;padding:30vh 24px 0;'
+  +'color:#4a4066;background:#f6f7f9">正在载入私屿…<br>'
+  +'<span style="font-size:13px;color:#8a81a3">资料不会丢，不要清除网站数据。</span>'
+  +'<script>setTimeout(function(){location.replace(location.pathname+"?syboot="+Date.now())},4000)<\/script></body>';
+const offlineRes=()=>new Response(OFFLINE_HTML,
+  {status:200,headers:{'Content-Type':'text/html;charset=utf-8'}});
+
+/* 拉殼:停滯逾時(20秒沒數據才斷),慢網路下得完;驗完整+不降級才收 */
+async function fetchShell(minVer){
+  const ctl=(()=>{try{return new AbortController()}catch(_){return null}})();
+  let stall=null;
+  const arm=()=>{if(stall)clearTimeout(stall);
+    stall=setTimeout(()=>{try{ctl&&ctl.abort()}catch(_){}},20000)};
+  try{
+    arm();
+    const res=await fetch('./index.html?__vcheck='+Date.now(),
+      {cache:'no-store',signal:ctl?ctl.signal:undefined});
+    if(!res||!res.ok)return null;
+    arm();
+    let text='';
+    if(res.body&&res.body.getReader&&typeof TextDecoder!=='undefined'){
+      const rd=res.body.getReader(),dec=new TextDecoder(),parts=[];
+      for(;;){const x=await rd.read();if(x.done)break;arm();
+        parts.push(dec.decode(x.value,{stream:true}))}
+      parts.push(dec.decode());text=parts.join('');
+    }else text=await res.text();
+    if(!shellComplete(text))return null;
+    const ver=shellVer(text);
+    if(minVer&&ver<minVer)return null;
+    return{res:new Response(text,{status:200,
+      headers:{'Content-Type':'text/html;charset=utf-8'}}),ver};
+  }catch(_){return null}finally{if(stall)clearTimeout(stall)}
 }
-async function cachedMetaVer(cache){
- try{
-  const m=cache?await race(cache.match('./__sy_shell_ver'),1500,null):null;
-  if(m){const t=await race(m.text(),1500,'0');try{const j=JSON.parse(t);return j&&j.ok?(parseInt(j.ver,10)||0):0}catch(_){return 0}}
- }catch(_){}
- return 0;
+async function metaVer(cache){
+  try{
+    const m=await race(cache.match('./__sy_shell_ver'),1500,null);
+    if(m){const j=JSON.parse(await race(m.text(),1500,'{}'));
+      return j&&j.ok?(parseInt(j.ver,10)||0):0}
+  }catch(_){}
+  return 0;
 }
-async function anyMetaVer(){
- try{
-  const keys=await race(caches.keys(),2500,[]);
-  let best=0;
-  for(const k of keys){if(!(k.startsWith('pocket-companion-')||k.startsWith('l-companion-')))continue;
-   const c=await race(caches.open(k),1500,null);if(!c)continue;
-   const v=await cachedMetaVer(c);if(v>best)best=v}
-  return best;
- }catch(_){return 0}
-}
-async function anyCachedShell(){if(!self.caches)return null;
- /* 20261226-63 白屏根治：缓存外壳必须有完整性 meta 才直接给。
-    旧版任何缓存（包括写入被系统掐断的截断外壳）都直接喂页面，
-    meta 又写着最新版，后台更新就永远不修，白屏重开多少次都在。
-    无 meta 的缓存先校验一次：完整才补 meta 给页面，不完整就丢弃直拉。 */
- const cache=await race(caches.open(CACHE),2500,null);
- const own=cache?await race(cache.match('./index.html'),2500,null):null;
- if(own){
-  const mv=await cachedMetaVer(cache);
-  if(mv>0)return{res:own,own:true};
-  if(await validShell(own)){
-   try{const t=await race(own.clone().text(),9000,'');await cache.put('./__sy_shell_ver',new Response(JSON.stringify({ver:shellVer(t),ok:1})))}catch(_){}
-   return{res:own,own:true};
+/* 快取殼:自己快取有完整性 meta 直接給;無 meta 驗一次,完整補 meta,
+   截斷就丟棄直拉(舊截斷殼鎖死用戶的根源) */
+async function cachedShell(){
+  const cache=await race(caches.open(CACHE),2500,null);
+  const own=cache&&await race(cache.match('./index.html'),2500,null);
+  if(own){
+    const mv=await metaVer(cache);
+    if(mv>0)return{res:own,ver:mv};
+    const t=await race(own.clone().text(),9000,'');
+    if(shellComplete(t)){
+      const ver=shellVer(t);
+      try{await cache.put('./__sy_shell_ver',
+        new Response(JSON.stringify({ver,ok:1})))}catch(_){}
+      return{res:own,ver};
+    }
+    try{await cache.delete('./index.html');
+      await cache.delete('./__sy_shell_ver')}catch(_){}
+    return null;
   }
-  try{await cache.delete('./index.html');await cache.delete('./__sy_shell_ver')}catch(_){}
+  const any=await race(caches.match('./index.html'),2500,null);
+  if(any){
+    const t=await race(any.clone().text(),9000,'');
+    if(shellComplete(t))return{res:any,ver:shellVer(t)};
+  }
   return null;
- }
- const any=await race(caches.match('./index.html'),2500,null)||await race(caches.match('./'),2500,null);
- if(any&&await validShell(any))return{res:any,own:false};
- return null;
+}
+async function cleanupOld(){
+  try{
+    const keys=await race(caches.keys(),3000,[]);
+    await Promise.all(keys.filter(k=>
+      (k.startsWith('pocket-companion-')||k.startsWith('l-companion-'))
+      &&!KEEP.includes(k)).map(k=>race(caches.delete(k),3000,null)));
+  }catch(_){}
+}
+async function cacheShell(got){
+  try{
+    const cache=await caches.open(CACHE);
+    await cache.put('./index.html',got.res.clone());
+    const back=await cache.match('./index.html');
+    const t=back&&await race(back.clone().text(),9000,'');
+    if(!shellComplete(t)){
+      await cache.delete('./index.html');
+      await cache.delete('./__sy_shell_ver');
+      return false;
+    }
+    await cache.put('./__sy_shell_ver',
+      new Response(JSON.stringify({ver:got.ver,ok:1})));
+    await cleanupOld();
+    return true;
+  }catch(_){return false}
 }
 
-self.addEventListener('install',event=>{
-/* 20261225-44 根治升不上去：旧版 install 要先下完 4.2MB 外壳+图标才
-   skipWaiting，慢网络下新 SW 永远激活不了，旧 SW 一直喂旧页面（救援卡/
-   白屏怎么重开都在）。现在 install 立刻激活，外壳更新走后台 updateShell，
-   打开页面先用缓存进站，绝不拿激活去等下载。 */
-event.waitUntil(self.skipWaiting());
+self.addEventListener('install',e=>{e.waitUntil(self.skipWaiting())});
+self.addEventListener('activate',e=>{
+  e.waitUntil((async()=>{
+    await self.clients.claim();
+    try{
+      const cache=await race(caches.open(CACHE),3000,null);
+      if(cache&&await race(cache.match('./index.html'),2000,null)
+        &&await metaVer(cache)>0)await cleanupOld();
+    }catch(_){}
+    try{
+      const cs=await self.clients.matchAll({type:'window'});
+      cs.forEach(c=>c.postMessage({type:'SW_UPDATED',version:VERSION}));
+    }catch(_){}
+  })());
+});
+self.addEventListener('message',e=>{
+  const d=e.data||{};
+  if(d.type==='SKIP_WAITING')self.skipWaiting();
+  if(d.type==='GET_VERSION'&&e.source)
+    e.source.postMessage({type:'SW_VERSION',version:VERSION});
 });
 
-async function cacheShell(res){
-const ver=res.headers.get('x-sy-ver')||'';
-const put=async()=>{
- const cache=await caches.open(CACHE);
- await cache.put('./index.html',res.clone());
- const back=await cache.match('./index.html');
- if(!back||!await validShell(back)){await cache.delete('./index.html');await cache.delete('./__sy_shell_ver');throw new Error('shell readback invalid')}
- if(ver)await cache.put('./__sy_shell_ver',new Response(JSON.stringify({ver:parseInt(ver,10)||0,ok:1})));
-};
-/* 不用 race 掐写入：掐了写入还在后台跑、旧缓存又被清掉，
-   iOS 上就留下没 meta/截断的外壳。等写完+读回校验才清旧缓存。 */
-try{await put();await cleanupOldShellCaches();return true}
-catch(_){
- try{await cleanupOldShellCaches();await put();return true}
- catch(__){return false}
-}
-}
-async function cleanupOldShellCaches(){
-try{
-const keys=await race(caches.keys(),3000,[]);
-await Promise.all(keys.filter(k=>(k.startsWith('l-companion-')||k.startsWith('pocket-companion-'))&&!KEEP.includes(k)).map(k=>race(caches.delete(k),3000,null)));
-}catch(_){}
+let lastCheck=0;
+async function updateShell(cachedVer){
+  try{
+    if(Date.now()-lastCheck<15000)return;
+    lastCheck=Date.now();
+    /* 先查小小的 version.json,真有新版才拉殼 */
+    let latest=0;
+    try{
+      const ctl=(()=>{try{return new AbortController()}catch(_){return null}})();
+      const to=ctl?setTimeout(()=>{try{ctl.abort()}catch(_){}},6000):null;
+      const r=await fetch('./app/version.json?t='+Date.now(),
+        {cache:'no-store',signal:ctl?ctl.signal:undefined});
+      if(to)clearTimeout(to);
+      if(r&&r.ok){const j=await r.json();latest=verNum(j&&j.webVersion)}
+    }catch(_){}
+    if(latest&&cachedVer&&latest<=cachedVer)return;
+    const got=await fetchShell(latest>cachedVer?latest:(cachedVer||0));
+    if(!got||(cachedVer&&got.ver<=cachedVer))return;
+    if(!await cacheShell(got))return;
+    const cs=await self.clients.matchAll({type:'window'});
+    cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION,
+      shellChanged:true,hash:String(got.ver)}));
+  }catch(_){}
 }
 
-self.addEventListener('activate',event=>{
-event.waitUntil((async()=>{
-await self.clients.claim();
-try{
-const cache=await race(caches.open(CACHE),3000,null);
-if(cache&&await race(cache.match('./index.html'),2000,null)&&await cachedMetaVer(cache)>0)await cleanupOldShellCaches();
-}catch(_){}
-try{const cs=await self.clients.matchAll({type:'window'});
-cs.forEach(c=>c.postMessage({type:'SW_UPDATED',version:VERSION}));}catch(_){}
-})());
-});
-
-self.addEventListener('message',event=>{
-const d=event.data||{};
-if(d.type==='SKIP_WAITING')self.skipWaiting();
-if(d.type==='GET_VERSION'&&event.source)event.source.postMessage({type:'SW_VERSION',version:VERSION});
-});
+async function handleNavigate(event){
+  const cached=await cachedShell();
+  if(cached){event.waitUntil(updateShell(cached.ver));return cached.res}
+  const got=await fetchShell(0);
+  if(got){event.waitUntil(cacheShell(got));return got.res}
+  return offlineRes();
+}
+/* 資產:快取優先+背景刷新;assets/ 拆檔進 runtime 跨版保留不淘汰 */
+async function handleAsset(event,req){
+  const cached=await race(caches.match(req),2500,null);
+  const fetching=fetch(req,{cache:'no-cache'}).then(async res=>{
+    if(res&&(res.status===200||res.type==='opaque')){
+      try{
+        const cache=await caches.open(RUNTIME);
+        await race(cache.put(req,res.clone()),5000,null);
+        trimRuntime(cache);
+      }catch(_){}
+    }
+    return res;
+  }).catch(()=>null);
+  if(cached){event.waitUntil(fetching);return cached}
+  const res=await race(fetching,15000,null);
+  return res||new Response('',{status:504,statusText:'Offline'});
+}
+async function trimRuntime(cache){
+  try{
+    const keys=await cache.keys();
+    const droppable=keys.filter(r=>!new URL(r.url).pathname.includes('/assets/'));
+    for(let i=0;i<keys.length-RUNTIME_MAX&&i<droppable.length;i++)
+      await cache.delete(droppable[i]);
+  }catch(_){}
+}
 
 self.addEventListener('fetch',event=>{
-if(!self.caches||typeof fetch!=='function')return; /* 老平板浏览器缺 API 就不拦截，页面直连网络，不白屏 */
-const req=event.request;
-if(req.method!=='GET')return;
-if(req.headers.has('range'))return;
-const url=new URL(req.url);
-const sameOrigin=url.origin===self.location.origin;
-if(!sameOrigin&&!FONT_HOSTS.includes(url.hostname))return;
-if(sameOrigin&&NO_CACHE.test(url.pathname))return;
-if(sameOrigin&&(url.pathname.endsWith('/sw.js')||url.pathname.endsWith('/app/version.json')||url.searchParams.has('__vcheck')))return;
-if(req.mode==='navigate'){event.respondWith(handleNavigate(event).catch(()=>offlineRes()));return}
-event.respondWith(handleAsset(event,req,sameOrigin).catch(()=>new Response('',{status:504,statusText:'Offline'})));
+  if(!self.caches||typeof fetch!=='function')return;
+  const req=event.request;
+  if(req.method!=='GET'||req.headers.has('range'))return;
+  const url=new URL(req.url);
+  const sameOrigin=url.origin===self.location.origin;
+  if(!sameOrigin&&!FONT_HOSTS.includes(url.hostname))return;
+  if(sameOrigin&&NO_CACHE.test(url.pathname))return;
+  if(sameOrigin&&(url.pathname.endsWith('/sw.js')
+    ||url.pathname.endsWith('/app/version.json')
+    ||url.pathname.endsWith('.apk')
+    ||url.searchParams.has('__vcheck')))return;
+  if(req.mode==='navigate'){
+    event.respondWith(handleNavigate(event).catch(()=>offlineRes()));
+    return;
+  }
+  event.respondWith(handleAsset(event,req)
+    .catch(()=>new Response('',{status:504,statusText:'Offline'})));
 });
 
-const isCore=url=>CORE.some(f=>new URL(f,self.location).href===url)||url===new URL('./',self.location).href;
-
-/* 打开页面：缓存外壳立刻给（写入时已校验完整，不再整份重读），
- * 后台先查 version.json 小文件，真有新版才拉外壳。
- * 更新跳转（syboot/syfresh）直拉网络新版，拉不到退回缓存进站。
- * 全程带超时：任何一步卡住都退回缓存/自救页，绝不白屏挂死。 */
-async function handleNavigate(event){
-const recovering=new URL(event.request.url).searchParams.has('syboot')||new URL(event.request.url).searchParams.has('syfresh');
-const cached=await anyCachedShell();
-const cachedOk=!!cached;
-/* 20261225-43：有缓存立刻给缓存进站，绝不先等网络（旧版等 8~10 秒拉新版，
-   慢网络拉不到又退回旧版，用户干等还升不上去）。新版在后台下好，
-   页面收到通知后在开机窗口自动换上，或弹可点的小提示。 */
-/* 20261225-44：有缓存一律立刻进站（包括 syboot/syfresh 恢复跳转），
-   绝不先等网络拉新版——等不到就白屏/落到原生没能载入页。新版后台下。 */
-if(cachedOk){event.waitUntil(updateShell());return cached.res}
-if(recovering){
- const res=await fetchShellOne(0,0);
- if(res){event.waitUntil(cacheShell(res.clone()));return res}
- return offlineRes();
-}
-const res=await fetchShellOne(0,0); /* 无缓存：停滞超时拉取，拉不到给自救页自动重试 */
-if(res){event.waitUntil(cacheShell(res.clone()));return res}
-return offlineRes();
-}
-
-let lastShellCheck=0;
-async function updateShell(){
-try{
-if(Date.now()-lastShellCheck<15*1000)return;
-lastShellCheck=Date.now();
-const cache=await race(caches.open(CACHE),3000,null);
-const ownVer=await anyMetaVer();
-const ctl=(()=>{try{return new AbortController()}catch(_){return null}})();
-const to=ctl?setTimeout(()=>{try{ctl.abort()}catch(_){}},6000):null;
-let latest=0;
-try{
- const r=await fetch('./app/version.json?t='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined});
- if(r&&r.ok){const j=await r.json();latest=verNum(j&&j.webVersion)}
-}catch(_){}
-if(to)clearTimeout(to);
-if(latest&&ownVer&&latest<=ownVer)return; /* ownVer=0（无 meta/外壳坏）必须直拉修复，不许跳过 */
-const res=await fetchShellOne(latest>ownVer?latest:(ownVer||0),0);
-if(!res)return;
-const newVer=parseInt(res.headers.get('x-sy-ver')||'0',10)||0;
-if(ownVer&&newVer<ownVer)return;
-const saved=await cacheShell(res.clone());
-if(!saved)return;
-if(ownVer&&newVer<=ownVer)return; /* 同版不通知，避免页面无意义重载闪白 */
-const cs=await self.clients.matchAll({type:'window'});
-cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION,shellChanged:true,hash:String(newVer)}));
-}catch(_){}
-}
-
-async function handleAsset(event,req,sameOrigin){
-const cached=await race(caches.match(req),2500,null);
-const fetching=fetch(req,{cache:'no-cache'}).then(async res=>{
-if(res&&(res.status===200||res.type==='opaque')){
-const name=sameOrigin&&isCore(req.url)?CACHE:RUNTIME;
-try{
-const cache=await caches.open(name);
-await race(cache.put(req,res.clone()),5000,null);
-if(name===RUNTIME)trimRuntime(cache);
-}catch(_){}
-}
-return res;
-}).catch(()=>null);
-if(cached){event.waitUntil(fetching);return cached}
-const res=await race(fetching,15000,null);
-return res||new Response('',{status:504,statusText:'Offline'});
-}
-
-async function trimRuntime(cache){
-try{
-const keys=await cache.keys();
-for(let i=0;i<keys.length-RUNTIME_MAX;i++)await cache.delete(keys[i]);
-}catch(_){}
-}
-
 self.addEventListener('notificationclick',event=>{
-event.notification.close();
-const d=event.notification.data||{};
-event.waitUntil((async()=>{
-const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-for(const c of cs){try{await c.focus();c.postMessage(d.call?{type:'SY_CALL_CLICK',callId:d.callId}:{type:'SY_NOTICE_CLICK',app:d.app,key:d.key});return}catch(_){}}
-await self.clients.openWindow('./');
-})());
+  event.notification.close();
+  const d=event.notification.data||{};
+  event.waitUntil((async()=>{
+    const cs=await self.clients.matchAll(
+      {type:'window',includeUncontrolled:true});
+    for(const c of cs){
+      try{await c.focus();
+        c.postMessage(d.call?{type:'SY_CALL_CLICK',callId:d.callId}
+          :{type:'SY_NOTICE_CLICK',app:d.app,key:d.key});
+        return}catch(_){}
+    }
+    await self.clients.openWindow('./');
+  })());
 });
