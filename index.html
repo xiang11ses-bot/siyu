@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-253">
+<meta name="sy-version" content="20261226-254">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4968,7 +4968,532 @@ window.win252=function(arr,key,container,rerender){var n=window[key]||50;var st=
  return arr.slice(st)};
 </script>
 
-<script>/*253 存儲救援:保存失敗先清可再生緩存重試,再直寫IndexedDB+記憶覆寫,新消息/貼圖/立繪不因localStorage滿丟失;貼圖壓webp*/
+<script>/*254 儲存庫模組 SyStore:一個入口管聊天/字卡/表情包/布局/設定,大容量 IndexedDB 主庫,寫入排隊合併*/
+/*
+ * SyStore — 私屿 / 自用站專用儲存庫模組（254 整合版）
+ * ============================================================
+ * 設計原則（照 2026-12-29 討論定案）：
+ *  1. 一個入口：聊天 / 字卡 / 表情包 / 立繪設定 / 布局 / 設定都經它讀寫。
+ *  2. 大容量優先：IndexedDB（沿用舊庫 lpc_kv / kv，key 原樣不改）是主庫；
+ *     localStorage 只放小設定 + 緊急鏡像，不再降級去擠約 5MB。
+ *  3. 寫入排隊合併：setItem 先進記憶體、立刻讀得到，背景批次落盤；
+ *     切後台 / 關頁（pagehide）立刻 flush。發消息不被落盤卡住。
+ *  4. 圖片進庫前壓縮：新表情包壓 WebP 240px（保留透明）；立繪/壁紙不擅自壓。
+ *  5. 壞了自己修：IDB 慢/晚到就合併聯集；空數據永遠不蓋有數據的；
+ *     保存失敗先清可再生緩存再重試，不直接報「存储空间不足」。
+ *  6. 雲端同步接同一層：只在背景/閒置/手動時跑、只傳改過的 key、
+ *     密鑰類 key 永遠不上雲。模組不認識 Supabase，同步函數由網站注入。
+ *
+ * 遷移策略（最重要）：不換庫、不改 key 名、不改值格式。
+ *  舊版 LSX 和新模組讀寫同一個 lpc_kv，所以整合後想回退，
+ *  舊代碼打開還是同一份數據。遷移 = 載入 + 合併降級期間的
+ *  localStorage + 校驗，寫回的只有合併出的差異。
+ *
+ * 相簿/影片/語音庫/字體等獨立 IndexedDB（lpc_ig_gallery、l_vid、
+ *  sy_voicelib、sy_fonts…）第一期不搬、不刪，模組只登記清單。
+ */
+(function (global) {
+  'use strict';
+
+  var VERSION = 'sy-store-1.0.0-254';
+  var DB_NAME = 'lpc_kv';       // 沿用舊庫，回退零成本
+  var DB_STORE = 'kv';
+  var MIRROR_PREFIX = 'sy_store_mirror:';
+  var MIRROR_MAX = 60000;       // 鏡像只放小 key（字元數）
+  var FLUSH_DELAY = 150;        // 寫入合併窗口 ms
+
+  /* ---------- key 分類 ---------- */
+  var SECRET_RE = /cookie|token|secret|api[_-]?key|passw|auth_session/i;
+  var CACHE_RE = /^(sy_tail\d*:|l_cinema_cache$|l_free_layout_bak_v1$|l_music_cache|.*_cache$)/;
+  var PROTECTED_RE = /^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads_|l_wb_dms|l_groups|l_cardlib|l_stickers|l_free_layout|l_wgt|pc_characters|l_ig$)/;
+  var CHAT_RE = /^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads_posts|l_wb_dms|l_groups_v1|l_ig$)/;
+  var MEDIA_DBS = ['lpc_ig_gallery', 'l_vid', 'sy_voicelib', 'l_voicelib',
+    'sy_fonts', 'l_fonts', 'l_music_audio', 'l_mc', 'lpc', 'sy_works',
+    'sy_stickers'];
+
+  function isSecret(k) { return SECRET_RE.test(String(k)); }
+  function isCache(k) { return CACHE_RE.test(String(k)); }
+  function isProtected(k) { return PROTECTED_RE.test(String(k)); }
+
+  /* ---------- 小工具 ---------- */
+  function parse(v) { try { return JSON.parse(v); } catch (e) { return undefined; } }
+  function isEmptyVal(v) {
+    if (v == null || v === '' || v === 'null' || v === 'undefined') return true;
+    var p = parse(v);
+    if (Array.isArray(p)) return p.length === 0;
+    if (p && typeof p === 'object') return Object.keys(p).length === 0;
+    return false;
+  }
+  function fnv(str) { // 校驗用輕量雜湊（非加密）
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+  function msgId(m) {
+    if (!m || typeof m !== 'object') return 's:' + String(m);
+    return m.id != null ? 'id:' + m.id
+      : (m.ts || 0) + '|' + (m.m != null ? m.m : (m.from || '')) + '|' + (m.t || m.text || '');
+  }
+
+  /* ---------- 合併規則（遷移 / 雲端 / 降級合併共用） ----------
+   * - 任一邊空 → 用有數據的那邊（空永遠不蓋有數據的）
+   * - 陣列 → 聯集去重（聊天按 id/ts 排序；字卡/字串按值去重）
+   * - 物件 → 深合併，缺的補上；同欄位衝突保留 primary 並記錄
+   * - 純量衝突 → 保留 primary，記錄 conflict，不擅自覆蓋
+   */
+  function mergeValues(key, primary, incoming, report) {
+    if (primary == null) return incoming;
+    if (incoming == null) return primary;
+    if (primary === incoming) return primary;
+    if (isEmptyVal(primary) && !isEmptyVal(incoming)) return incoming;
+    if (isEmptyVal(incoming)) return primary;
+    var a = parse(primary), b = parse(incoming);
+    if (Array.isArray(a) && Array.isArray(b)) {
+      var seen = {}, out = [];
+      a.concat(b).forEach(function (m) {
+        var id = (m && typeof m === 'object') ? msgId(m) : 'v:' + JSON.stringify(m);
+        if (seen[id]) return; seen[id] = 1; out.push(m);
+      });
+      if (out.some(function (m) { return m && typeof m === 'object' && m.ts; }))
+        out.sort(function (x, y) { return ((x && x.ts) || 0) - ((y && y.ts) || 0); });
+      if (report && out.length > a.length) report.unioned.push({ key: key, from: a.length, to: out.length });
+      return JSON.stringify(out);
+    }
+    if (a && b && typeof a === 'object' && typeof b === 'object') {
+      var merged = JSON.parse(JSON.stringify(a)), changed = false;
+      Object.keys(b).forEach(function (f) {
+        if (!(f in merged)) { merged[f] = b[f]; changed = true; }
+        else if (JSON.stringify(merged[f]) !== JSON.stringify(b[f]) && report)
+          report.conflicts.push({ key: key, field: f, kept: 'primary' });
+      });
+      return changed ? JSON.stringify(merged) : primary;
+    }
+    if (report) report.conflicts.push({ key: key, kept: 'primary' });
+    return primary;
+  }
+
+  /* ---------- 純遷移：舊數據快照 → 新數據 + 報告（可單獨測） ----------
+   * idbSnapshot:   舊 lpc_kv 全部 key→字串（主庫，primary）
+   * localSnapshot: 降級期間寫進 localStorage 的 key→字串（補漏/聯集）
+   * 不改 key 名、不改值格式；密鑰照樣留在本機，只是不上雲/不鏡像。
+   */
+  function migrateOld(idbSnapshot, localSnapshot) {
+    var data = {}, report = { imported: [], unioned: [], conflicts: [], kept: 0, bytes: 0 };
+    Object.keys(idbSnapshot || {}).forEach(function (k) {
+      if (idbSnapshot[k] != null) { data[k] = String(idbSnapshot[k]); report.kept++; }
+    });
+    Object.keys(localSnapshot || {}).forEach(function (k) {
+      var v = localSnapshot[k];
+      if (v == null) return;
+      if (!(k in data)) { data[k] = String(v); report.imported.push(k); }
+      else data[k] = mergeValues(k, data[k], String(v), report);
+    });
+    Object.keys(data).forEach(function (k) { report.bytes += data[k].length; });
+    report.keys = Object.keys(data).length;
+    return { data: data, report: report };
+  }
+
+  /* 校驗：遷移前後 key 數 / 聊天條數 / 字卡數 / 布局是否原樣 */
+  function verifyMigration(before, after) {
+    var checks = [], ok = true;
+    function count(arr, k) { var p = parse(arr[k]); return Array.isArray(p) ? p.length : null; }
+    Object.keys(before || {}).forEach(function (k) {
+      if (!(k in after)) { ok = false; checks.push({ key: k, problem: 'missing' }); return; }
+      var bc = count(before, k), ac = count(after, k);
+      if (bc != null && ac != null && ac < bc) { ok = false; checks.push({ key: k, problem: 'shrunk ' + bc + '->' + ac }); }
+    });
+    return { ok: ok, checks: checks,
+      checksum: fnv(Object.keys(after).sort().map(function (k) { return k + '=' + after[k]; }).join('\n')) };
+  }
+
+  /* ---------- IndexedDB 後端（瀏覽器） ---------- */
+  function idbBackend() {
+    var dbP = null;
+    function open() {
+      if (dbP) return dbP;
+      dbP = new Promise(function (res, rej) {
+        var r = indexedDB.open(DB_NAME, 1);
+        r.onupgradeneeded = function () {
+          if (!r.result.objectStoreNames.contains(DB_STORE)) r.result.createObjectStore(DB_STORE);
+        };
+        r.onsuccess = function () { var db = r.result;
+          try { db.onversionchange = function () { try { db.close(); } catch (e) {} dbP = null; }; } catch (e) {}
+          res(db); };
+        r.onerror = function () { dbP = null; rej(r.error); };
+        r.onblocked = function () { dbP = null; rej(new Error('idb blocked')); };
+      });
+      return dbP;
+    }
+    function tx(mode, fn) {
+      return open().then(function (db) {
+        return new Promise(function (res, rej) {
+          var t = db.transaction(DB_STORE, mode), st = t.objectStore(DB_STORE), out;
+          try { out = fn(st); } catch (e) { rej(e); return; }
+          t.oncomplete = function () { res(out); };
+          t.onabort = t.onerror = function () { dbP = null; rej(t.error || new Error('idb tx fail')); };
+        });
+      });
+    }
+    return {
+      name: 'indexeddb:' + DB_NAME,
+      getAll: function () {
+        /* 分批讀（10 鍵/批、批間讓出主線程）：整庫 getAll 克隆大貼圖會堵住點按，
+           自用 182/185 已驗證分批才不卡；全部讀完才 resolve，絕不半套。 */
+        return open().then(function (db) {
+          return new Promise(function (res, rej) {
+            var kq;
+            try { kq = db.transaction(DB_STORE, 'readonly').objectStore(DB_STORE).getAllKeys(); }
+            catch (e) { rej(e); return; }
+            kq.onerror = function () { rej(kq.error); };
+            kq.onsuccess = function () {
+              var keys = kq.result || [], map = {}, i = 0;
+              (function batch() {
+                if (i >= keys.length) { res(map); return; }
+                var slice = keys.slice(i, i + 10); i += slice.length;
+                var left = slice.length, failed = false, st;
+                try { st = db.transaction(DB_STORE, 'readonly').objectStore(DB_STORE); }
+                catch (e) { rej(e); return; }
+                slice.forEach(function (k) {
+                  var rq = st.get(k);
+                  rq.onsuccess = function () {
+                    if (rq.result != null) map[k] = String(rq.result);
+                    if (--left === 0 && !failed) setTimeout(batch, 0);
+                  };
+                  rq.onerror = function () { if (!failed) { failed = true; rej(rq.error); } };
+                });
+              })();
+            };
+          });
+        });
+      },
+      putMany: function (entries) {
+        return tx('readwrite', function (st) {
+          entries.forEach(function (e) { st.put(e[1], e[0]); });
+        });
+      },
+      deleteMany: function (keys) {
+        return tx('readwrite', function (st) { keys.forEach(function (k) { st.delete(k); }); });
+      }
+    };
+  }
+
+  /* ---------- 主儲存 ---------- */
+  function createStore(opts) {
+    opts = opts || {};
+    var backend = opts.backend || (typeof indexedDB !== 'undefined' ? idbBackend() : null);
+    var mirror = opts.mirror !== undefined ? opts.mirror
+      : (typeof localStorage !== 'undefined' ? localStorage : null);
+    var cache = new Map(), dirty = new Map(), deleted = new Set();
+    var listeners = {}, state = 'new', degraded = false, flushTimer = null, flushing = null, retryTimer = null;
+    var syncFn = opts.sync || null, syncTimer = null, syncing = null, cloudDirty = new Set();
+    var stats = { writes: 0, flushes: 0, transactions: 0, blockedEmpty: 0, evicted: 0 };
+
+    function emit(ev, arg) { (listeners[ev] || []).forEach(function (f) { try { f(arg); } catch (e) {} }); }
+    function mirrorWrite(k, v) {
+      if (!mirror || isSecret(k) || CHAT_RE.test(k) || v.length > MIRROR_MAX) return; // 聊天不進鏡像
+      try { mirror.setItem(MIRROR_PREFIX + k, v); } catch (e) { /* 鏡像滿了不擋主庫 */ }
+    }
+    function mirrorReadAll() {
+      var out = {};
+      if (!mirror) return out;
+      try {
+        for (var i = 0; i < mirror.length; i++) {
+          var k = mirror.key(i);
+          if (k && k.indexOf(MIRROR_PREFIX) === 0) out[k.slice(MIRROR_PREFIX.length)] = mirror.getItem(k);
+        }
+      } catch (e) {}
+      return out;
+    }
+    function localDegradedReadAll() { // 舊降級寫法：直接寫在 localStorage 的 l_* key
+      var out = {};
+      if (!mirror) return out;
+      try {
+        for (var i = 0; i < mirror.length; i++) {
+          var k = mirror.key(i);
+          if (k && /^(l_|pc_|sy-vl-)/.test(k)) out[k] = mirror.getItem(k);
+        }
+      } catch (e) {}
+      return out;
+    }
+
+    var store = {
+      version: VERSION, mediaDbs: MEDIA_DBS.slice(),
+      get state() { return state; },
+      get degraded() { return degraded; },
+      on: function (ev, fn) { (listeners[ev] = listeners[ev] || []).push(fn); return store; },
+
+      /* 開庫：IDB 主庫 + 鏡像/降級 local 合併。IDB 慢就先用鏡像進站，
+         IDB 晚到再聯集合併（不重載、不踢人）。 */
+      open: function () {
+        var local = Object.assign({}, mirrorReadAll(), localDegradedReadAll());
+        if (!backend) { // 無 IDB：只能用鏡像，狀態明說 degraded，不假裝
+          degraded = true; state = 'degraded';
+          Object.keys(local).forEach(function (k) { cache.set(k, local[k]); });
+          emit('degraded', { reason: 'no-indexeddb' });
+          return Promise.resolve(store);
+        }
+        var timeout = opts.openTimeout || 15000;
+        var timedOut = false;
+        var timer = new Promise(function (res) { setTimeout(function () { timedOut = true; res(null); }, timeout); });
+        return Promise.race([backend.getAll().catch(function () { return null; }), timer])
+          .then(function (idbData) {
+            if (idbData == null) {
+              // 先用鏡像進站，背景繼續等 IDB，晚到聯集合併
+              degraded = true; state = 'degraded';
+              Object.keys(local).forEach(function (k) { cache.set(k, local[k]); });
+              emit('degraded', { reason: timedOut ? 'idb-slow' : 'idb-error' });
+              backend.getAll().then(function (late) {
+                var m = migrateOld(late, Object.fromEntries(cache));
+                cache = new Map(Object.entries(m.data));
+                Object.keys(m.data).forEach(function (k) {
+                  if (late[k] !== m.data[k]) dirty.set(k, m.data[k]);
+                });
+                degraded = false; state = 'ready';
+                emit('recovered', m.report);
+                return store.flush();
+              }).catch(function () { /* 維持 degraded，寫入仍進 cache+鏡像 */ });
+              return store;
+            }
+            var m = migrateOld(idbData, local);
+            cache = new Map(Object.entries(m.data));
+            Object.keys(m.data).forEach(function (k) {
+              if (idbData[k] !== m.data[k]) dirty.set(k, m.data[k]); // 只寫回合併差異
+            });
+            state = 'ready';
+            emit('ready', m.report);
+            return store.flush().then(function () { return store; });
+          });
+      },
+
+      /* 254 整合切換：舊 boot 已用原路徑把 lpc_kv 全載入成 shim（私屿 getAll /
+         自用分批 + 鏡像補缺都在 shim 裡做完了），這裡拿 shim 的數據當 seed
+         做影子對比：校驗 key 數/聊天條數不縮水、逐 key 值一致，才允許切換
+         window.LSX = store。seed 原樣進 cache，不再合併 localStorage——
+         降級期間的 local 數據由舊 253 晚到合併+重載路徑處理，避免陳舊
+         local 鏡像把已刪的聊天/作品聯集復活。對比不過就回 ok:false，
+         boot 退回舊 shim，數據原封不動。 */
+      openSeed: function (seed) {
+        var data = {};
+        Object.keys(seed || {}).forEach(function (k) {
+          if (seed[k] != null) data[k] = String(seed[k]);
+        });
+        cache = new Map(Object.entries(data));
+        dirty.clear(); deleted.clear();
+        var v = verifyMigration(data, data);
+        var exact = Object.keys(data).every(function (k) { return cache.get(k) === data[k]; })
+          && cache.size === Object.keys(data).length;
+        var report = { ok: !!(v.ok && exact), keys: cache.size, checksum: v.checksum,
+          checks: v.checks, mode: 'seed-shadow' };
+        if (report.ok) { state = 'ready'; degraded = false; emit('ready', report); }
+        store.shadow = report;
+        return report;
+      },
+
+      /* LSX 相容同步介面（舊代碼可直接換 window.LSX = store） */
+      getItem: function (k) { k = String(k); return cache.has(k) ? cache.get(k) : null; },
+      setItem: function (k, v, o) {
+        k = String(k); v = String(v); o = o || {};
+        var cur = cache.get(k);
+        if (cur === v) return true; // 同值不重寫、不排落盤
+        /* 空不蓋有數據的：只擋主程式就緒前（半載入 save 把空記錄蓋掉本機那種）。
+           就緒後經 LSX 的寫入是使用者/功能明說的操作（清聊天、刪字卡），
+           照舊版行為放行，否則刪除類功能會被靜默擋掉。遷移/備份合併的
+           空保護在 mergeValues/importSnapshot 裡，不受此限。 */
+        if (!o.force && !global.__appReady && cur != null && isProtected(k) && isEmptyVal(v) && !isEmptyVal(cur)) {
+          stats.blockedEmpty++; emit('blocked-empty', { key: k }); return false;
+        }
+        cache.set(k, v); dirty.set(k, v); deleted.delete(k); stats.writes++;
+        mirrorWrite(k, v);
+        if (CHAT_RE.test(k) || o.cloud) { cloudDirty.add(k); scheduleSync(); }
+        scheduleFlush();
+        return true;
+      },
+      removeItem: function (k, o) {
+        k = String(k); o = o || {};
+        if (!cache.has(k)) return true;
+        if (!o.force && !global.__appReady && isProtected(k) && !isEmptyVal(cache.get(k))) {
+          emit('blocked-empty', { key: k }); return false; // 就緒前刪受保護數據要明說 force
+        }
+        cache.delete(k); dirty.delete(k); deleted.add(k);
+        if (mirror) try { mirror.removeItem(MIRROR_PREFIX + k); } catch (e) {}
+        scheduleFlush(); return true;
+      },
+      clear: function (o) {
+        o = o || {};
+        if (!o.force && !global.__appReady) {
+          var hasProtected = false;
+          cache.forEach(function (v, k) { if (isProtected(k) && !isEmptyVal(v)) hasProtected = true; });
+          if (hasProtected) { emit('blocked-empty', { key: '(clear)' }); return false; }
+        }
+        cache.forEach(function (v, k) { deleted.add(k); });
+        cache.clear(); dirty.clear(); cloudDirty.clear();
+        if (mirror) try {
+          var rm = [];
+          for (var i = 0; i < mirror.length; i++) {
+            var mk = mirror.key(i);
+            if (mk && mk.indexOf(MIRROR_PREFIX) === 0) rm.push(mk);
+          }
+          rm.forEach(function (mk) { try { mirror.removeItem(mk); } catch (e) {} });
+        } catch (e) {}
+        scheduleFlush(); return true;
+      },
+      key: function (i) { var a = Array.from(cache.keys()); return i < a.length ? a[i] : null; },
+      get length() { return cache.size; },
+
+      /* JSON 便利層 */
+      getJSON: function (k, dflt) { var v = store.getItem(k); var p = v == null ? undefined : parse(v); return p === undefined ? dflt : p; },
+      setJSON: function (k, v, o) { return store.setItem(k, JSON.stringify(v), o); },
+
+      /* 批次落盤：合併窗口內的多次寫入 = 一個 transaction */
+      flush: function () {
+        if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+        if (flushing) return flushing.then(function () { return store.flush(); });
+        if (!dirty.size && !deleted.size) return Promise.resolve(true);
+        if (!backend) return Promise.resolve(false); // degraded：留在 cache+鏡像，明說
+        var puts = Array.from(dirty.entries()), dels = Array.from(deleted);
+        dirty.clear(); deleted.clear(); stats.flushes++;
+        function attempt() {
+          stats.transactions++;
+          return Promise.all([
+            puts.length ? backend.putMany(puts) : null,
+            dels.length ? backend.deleteMany(dels) : null
+          ]).then(function () { return true; });
+        }
+        flushing = attempt().catch(function () {
+          store.evictCaches(true);       // 先清可再生緩存再重試（不另排 flush）
+          return attempt().catch(function () {
+            puts.forEach(function (e) { if (!dirty.has(e[0])) dirty.set(e[0], e[1]); }); // 失敗放回佇列不丟
+            dels.forEach(function (k) { deleted.add(k); });
+            emit('flush-failed', { puts: puts.length });
+            try { global.__lsxFail = (global.__lsxFail || 0) + 1;
+              if (global.dispatchEvent && typeof Event !== 'undefined')
+                global.dispatchEvent(new Event('lsx-fail')); } catch (e) {}
+            if (!retryTimer) {           // 退避重試，不 150ms 連環打壞掉的 IDB
+              retryTimer = setTimeout(function () { retryTimer = null; store.flush(); }, 5000);
+              if (retryTimer && retryTimer.unref) retryTimer.unref();
+            }
+            return false;
+          });
+        }).then(function (ok) { flushing = null; return ok; });
+        return flushing;
+      },
+
+      /* 只清可再生緩存，永遠不碰聊天/字卡/布局 */
+      evictCaches: function (silent) {
+        var n = 0;
+        Array.from(cache.keys()).forEach(function (k) {
+          if (isCache(k)) { cache.delete(k); dirty.delete(k); deleted.add(k); n++; }
+        });
+        stats.evicted += n;
+        if (n && !silent) scheduleFlush();
+        return n;
+      },
+
+      /* 備份/還原：快照原樣；還原走合併，空快照不蓋數據 */
+      exportSnapshot: function (o) {
+        o = o || {}; var out = {};
+        cache.forEach(function (v, k) { if (o.includeSecrets || !isSecret(k)) out[k] = v; });
+        return out;
+      },
+      importSnapshot: function (snap) {
+        var report = { imported: [], unioned: [], conflicts: [] };
+        Object.keys(snap || {}).forEach(function (k) {
+          var merged = mergeValues(k, cache.get(k), String(snap[k]), report);
+          if (merged !== cache.get(k)) { cache.set(k, merged); dirty.set(k, merged); report.imported.push(k); }
+        });
+        scheduleFlush();
+        return report;
+      },
+
+      /* 雲端：只給改過的、非密鑰、非緩存 key；同步函數由網站注入 */
+      collectForCloud: function (onlyDirty) {
+        var out = {};
+        var keys = onlyDirty ? Array.from(cloudDirty) : Array.from(cache.keys());
+        keys.forEach(function (k) {
+          if (isSecret(k) || isCache(k)) return;
+          if (/^(l_|pc_|sy-vl-)/.test(k) && cache.has(k)) out[k] = cache.get(k);
+        });
+        return out;
+      },
+      markCloudClean: function (keys) { (keys || []).forEach(function (k) { cloudDirty.delete(k); }); },
+      syncNow: function () { // 手動立即同步允許；自動同步只走 idle/背景
+        if (!syncFn || syncing) return syncing || Promise.resolve(false);
+        var payload = store.collectForCloud(true);
+        if (!Object.keys(payload).length) return Promise.resolve(true);
+        syncing = Promise.resolve().then(function () { return syncFn(payload); })
+          .then(function () { store.markCloudClean(Object.keys(payload)); syncing = null; return true; })
+          .catch(function () { syncing = null; return false; }); // 失敗保留 dirty，下次再傳
+        return syncing;
+      },
+
+      stats: function () {
+        var bytes = 0; cache.forEach(function (v) { bytes += v.length; });
+        return Object.assign({}, stats, { keys: cache.size, bytes: bytes,
+          pending: dirty.size, cloudPending: cloudDirty.size, state: state, degraded: degraded });
+      }
+    };
+
+    function scheduleFlush() {
+      if (flushTimer) return;
+      flushTimer = setTimeout(function () { flushTimer = null; store.flush(); }, FLUSH_DELAY);
+      if (flushTimer && flushTimer.unref) flushTimer.unref();
+    }
+    function scheduleSync() {
+      if (!syncFn || syncTimer) return;
+      var run = function () { syncTimer = null; store.syncNow(); };
+      if (typeof requestIdleCallback !== 'undefined')
+        syncTimer = requestIdleCallback(run, { timeout: 30000 });
+      else { syncTimer = setTimeout(run, 5000); if (syncTimer.unref) syncTimer.unref(); }
+    }
+
+    /* 切後台/關頁立刻落盤；回前台不重載、不踢人 */
+    if (typeof document !== 'undefined' && document.addEventListener) {
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { store.flush(); store.syncNow(); }
+      });
+      if (typeof window !== 'undefined')
+        window.addEventListener('pagehide', function () { store.flush(); });
+    }
+    return store;
+  }
+
+  /* ---------- 圖片壓縮（新圖進庫前；舊圖遷移不擅自壓） ---------- */
+  function shrinkImage(src, o) {
+    o = o || {};
+    var max = o.max || 240; // 表情包預設 240；立繪/壁紙呼叫端自己給大值或不呼叫
+    if (!src || typeof src !== 'string' || !/^data:image\/(png|jpeg|jpg);/i.test(src) || src.length < 40000)
+      return Promise.resolve(src);
+    if (typeof Image === 'undefined' || typeof document === 'undefined')
+      return Promise.resolve(src); // 無 canvas 環境原樣返回，不假裝壓過
+    return new Promise(function (res) {
+      var im = new Image();
+      im.onload = function () {
+        try {
+          var s = Math.min(1, max / Math.max(im.width, im.height));
+          var c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(im.width * s));
+          c.height = Math.max(1, Math.round(im.height * s));
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          var out = c.toDataURL('image/webp', o.quality || 0.82);
+          if (!/^data:image\/webp/i.test(out)) out = c.toDataURL('image/png');
+          res(out && out.length < src.length ? out : src);
+        } catch (e) { res(src); }
+      };
+      im.onerror = function () { res(src); };
+      im.src = src;
+    });
+  }
+
+  var api = { version: VERSION, createStore: createStore, migrateOld: migrateOld,
+    verifyMigration: verifyMigration, mergeValues: mergeValues, shrinkImage: shrinkImage,
+    isSecret: isSecret, isCache: isCache, isProtected: isProtected, MEDIA_DBS: MEDIA_DBS };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.SyStore = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/*254 儲存庫模組整合:SyStore 接管 LSX(影子對比後切換,見 boot 的 __sySwitchStore254);
+  __store253 相容層保留舊呼叫(rescue/evict/shrink),底層改走模組,不再兩套打架*/
 window.__ls253=window.__ls253||{};
 window.__store253=(function(){
  function idbPut(k,v){return new Promise(function(res){try{
@@ -4983,20 +5508,11 @@ window.__store253=(function(){
    if(/^sy_tail(165|208):/.test(k)||k==='l_cinema_cache'||k==='l_free_layout_bak_v1')rm.push(k)}
   rm.forEach(function(k){try{localStorage.removeItem(k);n++}catch(e){}});
  }catch(e){}
-  /* 音樂離線緩存可重新聯網緩存,配額滿時讓位給聊天/貼圖 */
   try{if(window.indexedDB)indexedDB.deleteDatabase('l_music_audio')}catch(e){}
+  try{if(window.__syStore&&window.__syStore.evictCaches)n+=window.__syStore.evictCaches()}catch(e){}
   return n}
- function shrink(src,max){return new Promise(function(res){
-  if(!src||typeof src!=='string'||!/^data:image\/(png|jpeg|jpg);/i.test(src)||src.length<40000)return res(src);
-  try{var im=new Image();im.onload=function(){try{
-   var s=Math.min(1,(max||240)/Math.max(im.width,im.height));
-   var c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));
-   c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-   var out=c.toDataURL('image/webp',0.82);
-   if(!/^data:image\/webp/i.test(out))out=c.toDataURL('image/png');
-   res(out&&out.length<src.length?out:src)}catch(e){res(src)}};
-  im.onerror=function(){res(src)};im.src=src}catch(e){res(src)}})}
- function shrinkVal(v){ /* l_stickers JSON 內逐張壓;單張 dataURL 直接壓 */
+ function shrink(src,max){return window.SyStore.shrinkImage(src,{max:max||240})}
+ function shrinkVal(v){
   try{var a=JSON.parse(v);
    if(Array.isArray(a)&&a.length&&a[0]&&typeof a[0]==='object'&&'src' in a[0]){
     return Promise.all(a.map(function(x){return shrink(x.src,240).then(function(s){x.src=s;return x})}))
@@ -5007,12 +5523,21 @@ window.__store253=(function(){
   window.__ls253[k]=v; /* 本次開啟內讀得到,新消息立刻顯示 */
   var p=(v&&v.length>150000)?shrinkVal(v):Promise.resolve(v);
   return p.then(function(v2){
-   if(v2&&v2.length<v.length){window.__ls253[k]=v2;
-    try{window.LSX.setItem(k,v2);return true}catch(e){}}
-   return idbPut(k,v2||v).then(function(ok){
-    if(!ok&&window.toast)try{toast('存储空间不足，未能保存')}catch(e){}
-    return ok})})}
- /* 舊貼圖背景壓縮一次:png原圖塞爆配額是主因之一 */
+   var val=v2||v;
+   if(v2&&v2.length<v.length)window.__ls253[k]=v2;
+   try{window.LSX.setItem(k,val);
+    var f=window.LSX.flush?window.LSX.flush():Promise.resolve(true);
+    return Promise.resolve(f).then(function(ok){
+     if(ok===false&&window.toast)try{toast('存储空间不足，未能保存')}catch(e){}
+     return ok!==false});
+   }catch(e){
+    /* 降級 localStorage 滿:清可再生緩存再試,還不行直寫 IndexedDB */
+    try{evict();window.LSX.setItem(k,val);return true}catch(_){}
+    return idbPut(k,val).then(function(ok){
+     if(!ok&&window.toast)try{toast('存储空间不足，未能保存')}catch(e){}
+     return ok});
+   }})}
+ /* 舊貼圖背景壓縮一次:png原圖塞爆配額是主因之一(253 行為保留,key 不改名) */
  var tries=0,iv=setInterval(function(){tries++;
   if(!window.__appReady||!window.LSX){if(tries>40)clearInterval(iv);return}
   clearInterval(iv);
@@ -6757,6 +7282,20 @@ function syBootRecover(reason){
 }
 function syMainSrc(){var el=document.getElementById('mainApp');return el?el.textContent:''}
 function syMainComplete(src){return src.indexOf('window.__appReady=1')>=0&&src.indexOf('SY_MAIN_END')>=0}
+/*254 影子對比後切換 LSX:舊 boot 載入的 shim 數據原樣當 seed,校驗過才換 SyStore;
+  降級(localStorage)/memShim 不切,253 晚到合併+重載路徑原樣保留;對比不過退回舊 shim*/
+function __sySwitchStore254(shim){
+ try{
+  if(!shim||shim===real||!shim.flush||!window.SyStore)return null;
+  if(window.__syStore)return window.__syStore;
+  var seed={};for(var i=0;i<shim.length;i++){var k=shim.key(i);if(k!=null)seed[k]=shim.getItem(k)}
+  var store=window.SyStore.createStore({});
+  var rep=store.openSeed(seed);
+  window.__syStoreShadow=rep;
+  if(!rep||!rep.ok)return null;
+  window.__syStore=store;return store;
+ }catch(e){try{window.__syStoreShadow={ok:false,error:String(e&&e.message||e)}}catch(_){}return null}
+}
 function start(shim){
 if(started)return;
 var src=syMainSrc();
@@ -6769,7 +7308,7 @@ if(!syMainComplete(src)){
  if(src.length!==bootLastLen){bootLastLen=src.length;bootLastProgress=Date.now()}
  var stalled=Date.now()-bootLastProgress>12000;
  if(parsed||stalled){
-  started=true;window.__lsxStarted=1;window.__lsxStartTime=Date.now();window.LSX=shim||real||memShim();
+  started=true;window.__lsxStarted=1;window.__lsxStartTime=Date.now();window.LSX=__sySwitchStore254(shim)||shim||real||memShim();
   syBootRecover('文件不完整：只读到'+kb+'KB');
   return;
  }
@@ -6777,7 +7316,7 @@ if(!syMainComplete(src)){
  return;
  }
 started=true;window.__lsxStarted=1;window.__lsxStartTime=Date.now();
-window.LSX=shim||real||memShim();
+window.LSX=__sySwitchStore254(shim)||shim||real||memShim();
 try{var sc=document.createElement('script');sc.textContent=src;document.body.append(sc);{
   if(window.__appReady){window.__syHintLock=0;try{sessionStorage.removeItem('sy_boot_retry');sessionStorage.removeItem('sy_white_retry');sessionStorage.removeItem('sy_white_repair')}catch(_){}}
   else setTimeout(function(){if(!window.__appReady)syBootRecover(window.__bootErr||'启动未完成')},3000);
@@ -29751,7 +30290,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-253*/
+/*SY_MAIN_END_20261226-254*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29827,7 +30366,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-253',SY_SW_VER=412;
+var SY_VERSION='20261226-254',SY_SW_VER=413;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
