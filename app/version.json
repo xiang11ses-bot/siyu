@@ -1,14 +1,14 @@
 {
- "versionCode": 360,
- "versionName": "20261226-254",
+ "versionCode": 361,
+ "versionName": "20261226-255",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "存储层换成专用存储库：聊天、字卡、表情包、布局、设置统一走大容量存储，写入排队合并保存，保存失败先清缓存重试，不再轻易报存储空间不足。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-254。",
- "webVersion": "20261226-254",
- "swVer": 413,
+ "notes": "修复了一起看自己发的气泡竖排成一字一行，一起看气泡可以自定义 CSS（设置→APP 气泡更换→一起看）；Threads 输入栏改成参考图样式：左边自己的头像、新增回复、右边图片/贴图/GIF/展开图标。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-255。",
+ "webVersion": "20261226-255",
+ "swVer": 414,
  "size": 2610377,
- "sha256": "5af97816103ec91aa7f563f8b5d49cb182bb66394669ffc701f5d3d49b928b62"
+ "sha256": "23ede6bcedf9054b6bf1847492a8ac921766f85726743954c93332a3589198d4"
 }
