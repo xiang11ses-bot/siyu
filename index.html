@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-268">
+<meta name="sy-version" content="20261226-269">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5005,8 +5005,8 @@ window.win252=function(arr,key,container,rerender){var n=window[key]||50;var st=
   /* ---------- key 分類 ---------- */
   var SECRET_RE = /cookie|token|secret|api[_-]?key|passw|auth_session/i;
   var CACHE_RE = /^(sy_tail\d*:|l_cinema_cache$|l_free_layout_bak_v1$|l_music_cache|.*_cache$)/;
-  var PROTECTED_RE = /^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads_|l_wb_dms|l_groups|l_cardlib|l_stickers|l_free_layout|l_wgt|pc_characters|l_ig$)/;
-  var CHAT_RE = /^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads_posts|l_wb_dms|l_groups_v1|l_ig$)/;
+  var PROTECTED_RE = /^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads_|l_wb_dms|l_groups|l_cardlib|l_stickers|l_free_layout|l_wgt|pc_characters|l_ig$|l_zhenyu_v1$)/;
+  var CHAT_RE = /^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads_posts|l_wb_dms|l_groups_v1|l_ig$|l_zhenyu_v1$)/;
   var MEDIA_DBS = ['lpc_ig_gallery', 'l_vid', 'sy_voicelib', 'l_voicelib',
     'sy_fonts', 'l_fonts', 'l_music_audio', 'l_mc', 'lpc', 'sy_works',
     'sy_stickers'];
@@ -5047,6 +5047,38 @@ window.win252=function(arr,key,container,rerender){var n=window[key]||50;var st=
     if (primary === incoming) return primary;
     if (isEmptyVal(primary) && !isEmptyVal(incoming)) return incoming;
     if (isEmptyVal(incoming)) return primary;
+    if (key === 'l_zhenyu_v1') {
+      var za = parse(primary), zb = parse(incoming);
+      if (za && zb && typeof za === 'object' && typeof zb === 'object') {
+        var zout = { selWall: zb.selWall || za.selWall || '', chars: {} };
+        [za, zb].forEach(function (src) {
+          Object.keys(src.chars || {}).forEach(function (cid) {
+            var sc = src.chars[cid] || {}, c = zout.chars[cid];
+            if (!c) c = zout.chars[cid] = { msgs: [], wall: '', preset: 'cream', del: [] };
+            ['preset','timeOn','typingOn','proactiveOn','wallIdx','css'].forEach(function (f) {
+              if (sc[f] !== undefined) c[f] = sc[f]; });
+            if (sc.wall) c.wall = sc.wall;
+            (Array.isArray(sc.del) ? sc.del : []).forEach(function (id) {
+              if (c.del.indexOf(id) < 0) c.del.push(id); });
+            var byId = {}; c.msgs.forEach(function (m) { if (m && m.id) byId[m.id] = m; });
+            (Array.isArray(sc.msgs) ? sc.msgs : []).forEach(function (m) {
+              if (!m || typeof m !== 'object') return;
+              var id = m.id || ((m.ts || 0) + '|' + (m.who || '') + '|' + (m.text || m.src || ''));
+              if (!byId[id]) { var cp = Object.assign({}, m); cp.id = id; c.msgs.push(cp); byId[id] = cp; }
+              else if (m.kind === 'sys' && byId[id].kind !== 'sys') Object.assign(byId[id], m);
+            });
+          });
+        });
+        Object.keys(zout.chars).forEach(function (cid) {
+          var c = zout.chars[cid], del = {};
+          c.del.forEach(function (id) { del[id] = 1; });
+          c.msgs = c.msgs.filter(function (m) { return !del[m.id]; })
+            .sort(function (x, y) { return (x.ts || 0) - (y.ts || 0); });
+        });
+        if (report) report.unioned.push({ key: key });
+        return JSON.stringify(zout);
+      }
+    }
     var a = parse(primary), b = parse(incoming);
     if (Array.isArray(a) && Array.isArray(b)) {
       var seen = {}, out = [];
@@ -6156,6 +6188,10 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #ckScreen268 .alb-create .row2{display:flex;gap:9px;margin-top:11px}
 #ckScreen268 .wxpay .mrow .sub2{color:#999;font-size:12.5px;display:block;margin-top:2px}
 #ckScreen268 .pill svg{width:15px;height:15px}
+</style>
+<style id="wx269Css">
+#messages .wx-time269{align-self:center;flex:none;margin:2px auto;padding:3px 10px;border-radius:6px;background:rgba(0,0,0,.12);color:#fff;font-size:12px;line-height:1.5;text-align:center}
+#chatBody.wall-dark #messages .wx-time269{background:rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -8073,6 +8109,32 @@ if(started&&window.__lsxDegraded&&shim){ /*253 IDB晚到:把降級期間寫進lo
     if(Array.isArray(a)&&Array.isArray(b)){var seen={},out=[];
      a.concat(b).forEach(function(m){if(!m||typeof m!=='object')return;var id=m.id||((m.ts||0)+'|'+(m.t||'')+'|'+(m.m||m.from||''));if(seen[id])return;seen[id]=1;out.push(m)});
      out.sort(function(x,y){return (x.ts||0)-(y.ts||0)});shim.setItem(k,JSON.stringify(out))}
+    else if(k==='l_zhenyu_v1'){
+     var za2=a,zb2=b,zm2={selWall:zb2.selWall||za2.selWall||'',chars:{}};
+     [za2,zb2].forEach(function(src){
+      Object.keys(src.chars||{}).forEach(function(cid){
+       var sc=src.chars[cid]||{},c=zm2.chars[cid];
+       if(!c)c=zm2.chars[cid]={msgs:[],wall:'',preset:'cream',del:[]};
+       if(sc.wall)c.wall=sc.wall;
+       if(sc.preset)c.preset=sc.preset;
+       (Array.isArray(sc.del)?sc.del:[]).forEach(function(id){
+        if(c.del.indexOf(id)<0)c.del.push(id)});
+       var byId={};c.msgs.forEach(function(m){if(m&&m.id)byId[m.id]=m});
+       (Array.isArray(sc.msgs)?sc.msgs:[]).forEach(function(m){
+        if(!m||typeof m!=='object')return;
+        var id=m.id||((m.ts||0)+'|'+(m.who||'')+'|'+(m.text||m.src||''));
+        if(!byId[id]){var cp=Object.assign({},m);cp.id=id;c.msgs.push(cp);byId[id]=cp}
+       });
+      });
+     });
+     Object.keys(zm2.chars).forEach(function(cid){
+      var c=zm2.chars[cid],del={};
+      c.del.forEach(function(id){del[id]=1});
+      c.msgs=c.msgs.filter(function(m){return !del[m.id]})
+       .sort(function(x,y){return (x.ts||0)-(y.ts||0)});
+     });
+     shim.setItem(k,JSON.stringify(zm2));
+    }
     else if(v.length>cur.length)shim.setItem(k,v);
    }catch(e){}}
   var p=shim.flush?shim.flush():Promise.resolve();
@@ -8152,7 +8214,7 @@ window.__errs=window.__errs||[];function __rep(e,l){try{window.__errs.push({l:l,
 
 window.__s=2;const $=id=>document.getElementById(id);
 window.__s=3;const ls=k=>{try{if(window.__ls253&&k in window.__ls253)return window.__ls253[k]}catch(_){}try{return LSX.getItem(k)}catch{return null}};
-window.__s=4;const lsSet=(k,v)=>{try{LSX.setItem(k,v);try{if(window.__ls253)delete window.__ls253[k]}catch(_){}try{if(/^(l_chat_log_|l_imsg_log_|l_moru_|l_threads_posts_|l_cx_|l_wb_dms|l_groups_v1)/.test(k)||k==='l_ig'){if(window.__syMarkDirty)window.__syMarkDirty()}}catch(_){}return true}catch(e){
+window.__s=4;const lsSet=(k,v)=>{try{LSX.setItem(k,v);try{if(window.__ls253)delete window.__ls253[k]}catch(_){}try{if(/^(l_chat_log_|l_imsg_log_|l_moru_|l_threads_posts_|l_cx_|l_wb_dms|l_groups_v1|l_zhenyu_v1)/.test(k)||k==='l_ig'){if(window.__syMarkDirty)window.__syMarkDirty()}}catch(_){}return true}catch(e){
  try{window.__store253&&window.__store253.evict();LSX.setItem(k,v);return true}catch(_){}
  try{if(window.__store253){window.__store253.rescue(k,v);return true}}catch(_){}
  return false}}; /*253 滿了先清緩存重試,再直寫IDB,不直接報存儲不足*/
@@ -11291,11 +11353,11 @@ return r+1;
 function renderMsg(x,fresh){
 const p=getWxPrefs();
 if(x.k==='sys'){
-const d=document.createElement('div');d.className='chat-sys';d.dataset.id=x.id;d.textContent=x.t;if(x.go){d.style.cssText='cursor:pointer;color:#576b95';d.onclick=()=>gotoLink(x.go)}return d;
+const d=document.createElement('div');d.className='chat-sys';d.dataset.id=x.id;d.dataset.ts=x.ts||0;d.textContent=x.t;if(x.go){d.style.cssText='cursor:pointer;color:#576b95';d.onclick=()=>gotoLink(x.go)}return d;
 }
 const row=document.createElement('div');
 row.className='chat-message'+(x.m?' mine':'');
-row.dataset.id=x.id;syRefBadge(row,x);
+row.dataset.id=x.id;row.dataset.ts=x.ts||0;syRefBadge(row,x);
 const av=document.createElement('img');
 av.className='av';av.dataset.side=x.m?'me':'pet';av.alt=x.m?'我':'梦角';
 setImg(av,x.m?meAv():petAv(wxChar()));
@@ -11360,7 +11422,7 @@ return x;
 if(x.m&&x.k!=='sys')x.rd=0;else if(!x.m&&x.k!=='sys')rdAll(()=>LOG,v=>v.m,saveLog);
 LOG.push(x);
 if(x.rd===0){const _cid=cid,_id=x.id;setTimeout(()=>{const a=loadLog(_cid);const i=a.findIndex(v=>v&&v.id===_id);if(i>=0)rdMark(a,v=>v.m,i,()=>lsSet(wxLogKey(_cid),JSON.stringify(a)));},rdDelayMs());}
-$('messages').append(renderMsg(x,true));
+$('messages').append(renderMsg(x,true));wxStrips269();
 scrollElToBottom($('chatBody'));
 saveLog();
 if(!x.m&&x.k!=='sys'){
@@ -11373,6 +11435,38 @@ if(opts.notify)sySysNotify('wx',cid,wechatName(ch)+' 发来一条消息',preview
 }
 return x;
 }
+/*269 微信時間條:置中時間 pill,只在與上一條間隔>5分鐘或跨天時出現(照真微信),
+  不是每條都有;尊重微信設定裡的時間顯示開關(時分/時分秒都關就不顯示)與12/24小時制。*/
+function wxStripLabel269(prev,ts){
+ if(!ts)return '';
+ try{var p=getWxPrefs();if(p.showMin===false&&p.showSec===false)return ''}catch(e){}
+ var d=new Date(ts),now=new Date();
+ function day(x){return x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate()}
+ var sameDay=prev&&day(new Date(prev))===day(d);
+ if(prev&&sameDay&&ts-prev<=5*60*1000)return '';
+ if(day(d)===day(now))return fmtClockOnly(ts);
+ var yest=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1);
+ if(day(d)===day(yest))return '昨天 '+fmtClockOnly(ts);
+ return (d.getFullYear()!==now.getFullYear()?d.getFullYear()+'年':'')+fmtTime(ts);
+}
+function wxStrips269(){
+ try{
+  var box=$('messages');if(!box)return;
+  box.querySelectorAll('.wx-time269').forEach(function(e){e.remove()});
+  var prev=0;
+  Array.prototype.slice.call(box.children).forEach(function(el){
+   if(!el.dataset||!el.dataset.id)return;
+   var ts=Number(el.dataset.ts||0);if(!ts)return;
+   var label=wxStripLabel269(prev,ts);
+   if(label){
+    var s=document.createElement('div');s.className='wx-time269';s.textContent=label;
+    box.insertBefore(s,el);
+   }
+   prev=ts;
+  });
+ }catch(e){}
+}
+window.wxStrips269=wxStrips269;
 function renderLog(){
 applyWxVisualPrefs();
 try{applyWalls()}catch(e){}try{bubApplyAllSafe()}catch(e){}
@@ -11383,11 +11477,11 @@ if(__wxStart>0){const more=mel('button','empty-tip','查看更早的消息（还
 more.onclick=()=>{const end=window.__wxWinStart||0;const st=Math.max(0,end-80);if(end<=0){more.remove();return}
 const body=$('chatBody');const h0=body.scrollHeight;const frag=document.createDocumentFragment();
 LOG.slice(st,end).forEach(x=>frag.append(renderMsg(x,false)));
-more.after(frag);window.__wxWinStart=st;
+more.after(frag);wxStrips269();window.__wxWinStart=st;
 if(st<=0)more.remove();else more.textContent='查看更早的消息（还有 '+st+' 条）';
 body.scrollTop+=body.scrollHeight-h0;};
 $('messages').append(more);}
-const __frag=document.createDocumentFragment();LOG.slice(__wxStart).forEach(x=>__frag.append(renderMsg(x,false)));$('messages').append(__frag);
+const __frag=document.createDocumentFragment();LOG.slice(__wxStart).forEach(x=>__frag.append(renderMsg(x,false)));$('messages').append(__frag);wxStrips269();
 scrollElToBottom($('chatBody'));
 if(activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite();
 }
@@ -31055,7 +31149,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-268*/
+/*SY_MAIN_END_20261226-269*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -31131,7 +31225,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-268',SY_SW_VER=427;
+var SY_VERSION='20261226-269',SY_SW_VER=428;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -35556,6 +35650,36 @@ function syMergeChatStorage(oldSt,newSt){
      out[k]=JSON.stringify(spM);
     }else if(spOld&&!spNew){spOld.mode='history';out[k]=JSON.stringify(spOld)}
     else if(spNew){spNew.mode='history';out[k]=JSON.stringify(spNew)}
+   }else if(k==='l_zhenyu_v1'){
+    var zo=JSON.parse(oldSt[k]||'null'),zn=JSON.parse(out[k]||'null');
+    if(zo&&zn&&typeof zo==='object'&&typeof zn==='object'){
+     var zm={selWall:zn.selWall||zo.selWall||'',chars:{}};
+     [zo,zn].forEach(function(src){
+      Object.keys(src.chars||{}).forEach(function(cid){
+       var sc=src.chars[cid]||{},c=zm.chars[cid];
+       if(!c)c=zm.chars[cid]={msgs:[],wall:'',preset:'cream',del:[]};
+       ['preset','timeOn','typingOn','proactiveOn','wallIdx','css'].forEach(function(f){
+        if(sc[f]!==undefined)c[f]=sc[f]});
+       if(sc.wall)c.wall=sc.wall;
+       (Array.isArray(sc.del)?sc.del:[]).forEach(function(id){
+        if(c.del.indexOf(id)<0)c.del.push(id)});
+       var byId={};c.msgs.forEach(function(m){if(m&&m.id)byId[m.id]=m});
+       (Array.isArray(sc.msgs)?sc.msgs:[]).forEach(function(m){
+        if(!m||typeof m!=='object')return;
+        var id=m.id||((m.ts||0)+'|'+(m.who||'')+'|'+(m.text||m.src||''));
+        if(!byId[id]){var cp=Object.assign({},m);cp.id=id;c.msgs.push(cp);byId[id]=cp}
+        else if(m.kind==='sys'&&byId[id].kind!=='sys')Object.assign(byId[id],m);
+       });
+      });
+     });
+     Object.keys(zm.chars).forEach(function(cid){
+      var c=zm.chars[cid],del={};
+      c.del.forEach(function(id){del[id]=1});
+      c.msgs=c.msgs.filter(function(m){return !del[m.id]})
+       .sort(function(x,y){return (x.ts||0)-(y.ts||0)});
+     });
+     out[k]=JSON.stringify(zm);
+    }else if(zo&&!zn)out[k]=oldSt[k];
    }else if(k==='l_groups_v1'){
     var ga=JSON.parse(oldSt[k]||'[]'),gb=JSON.parse(out[k]||'[]');
     if(Array.isArray(ga)&&Array.isArray(gb)){
@@ -38286,8 +38410,81 @@ var zyRec=null,zyRecChunks=[],zyRecStart=0,zyRecTranscript='',zyRecog=null,zyAud
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function isMulti(){try{return typeof loadCharacters==='function'}catch(e){return false}}
-function zyState(){try{var v=JSON.parse(ls(ZY_KEY)||'null');if(v&&typeof v==='object'){if(!v.chars)v.chars={};return v}}catch(e){}return{selWall:'',chars:{}}}
-function zySave(st){try{lsSet(ZY_KEY,JSON.stringify(st))}catch(e){try{toast('存储空间不足，枕语未能保存')}catch(_){}}}
+/*269 枕语落盤修:整包 l_zhenyu_v1 以前不算聊天 key——SyStore 鏡像擠 localStorage、
+  空覆寫保護/雲端 dirty 都沒它;降級 localStorage 滿時 lsSet 回 false 被 zySave 吞掉,
+  只剩 __ls253 本次開啟內讀得到,退出就沒了,還跳儲存不足。
+  現在:讀三處(LSX/IDB、localStorage、鏡像)聯集、存前與已存聯集(空永不蓋有數據的,
+  刪除走 del 墓碑不復活),lsSet 回 false 或 flush 失敗就直寫 IndexedDB,
+  真的都失敗才提示。*/
+function zyParse269(v){try{var o=JSON.parse(v||'null');if(o&&typeof o==='object'){if(!o.chars||typeof o.chars!=='object')o.chars={};return o}}catch(e){}return null}
+function zyMerge269(a,b){
+ var out={selWall:'',chars:{}};
+ [a,b].forEach(function(src){
+  if(!src||typeof src!=='object')return;
+  if(src.selWall)out.selWall=src.selWall;
+  Object.keys(src.chars||{}).forEach(function(cid){
+   var s=src.chars[cid]||{},c=out.chars[cid];
+   if(!c)c=out.chars[cid]={msgs:[],wall:'',preset:'cream',del:[]};
+   ['preset','timeOn','typingOn','proactiveOn','wallIdx','css'].forEach(function(f){
+    if(s[f]!==undefined)c[f]=s[f]});
+   if(s.wall)c.wall=s.wall;
+   (Array.isArray(s.del)?s.del:[]).forEach(function(id){
+    if(c.del.indexOf(id)<0)c.del.push(id)});
+   var byId={};c.msgs.forEach(function(m){if(m&&m.id)byId[m.id]=m});
+   (Array.isArray(s.msgs)?s.msgs:[]).forEach(function(m){
+    if(!m||typeof m!=='object')return;
+    var id=m.id||((m.ts||0)+'|'+(m.who||'')+'|'+(m.text||m.src||''));
+    var old=byId[id];
+    if(!old){var cp=Object.assign({},m);cp.id=id;c.msgs.push(cp);byId[id]=cp}
+    else if(m.kind==='sys'&&old.kind!=='sys'){Object.assign(old,m)}
+    else if(src===b){Object.assign(old,m)}
+   });
+  });
+ });
+ Object.keys(out.chars).forEach(function(cid){
+  var c=out.chars[cid];
+  if(c.del.length>500)c.del=c.del.slice(-500);
+  var del={};c.del.forEach(function(id){del[id]=1});
+  c.msgs=c.msgs.filter(function(m){return !del[m.id]});
+  c.msgs.sort(function(x,y){return (x.ts||0)-(y.ts||0)});
+ });
+ return out;
+}
+function zyState(){
+ var merged=null;
+ try{merged=zyMerge269(merged,zyParse269(ls(ZY_KEY)))}catch(e){}
+ try{merged=zyMerge269(merged,zyParse269(localStorage.getItem(ZY_KEY)))}catch(e){}
+ try{merged=zyMerge269(merged,zyParse269(localStorage.getItem('sy_store_mirror:'+ZY_KEY)))}catch(e){}
+ return merged||{selWall:'',chars:{}};
+}
+function zySave(st){
+ var merged;
+ try{merged=zyMerge269(zyState(),st)}catch(e){merged=st}
+ var val=JSON.stringify(merged);
+ try{window.__ls253=window.__ls253||{};window.__ls253[ZY_KEY]=val}catch(e){}
+ function directIdb(){
+  try{
+   if(window.__store253&&window.__store253.idbPut)
+    return window.__store253.idbPut(ZY_KEY,val).then(function(ok){
+     if(!ok)try{toast('存储空间不足，枕语未能保存')}catch(_){}
+     return ok});
+  }catch(e){}
+  try{toast('存储空间不足，枕语未能保存')}catch(_){}
+  return Promise.resolve(false);
+ }
+ var ok=false;
+ try{ok=lsSet(ZY_KEY,val)!==false}catch(e){ok=false}
+ if(!ok)return directIdb();
+ /* 降級 localStorage 時本機那份隨時擠爆/被清,另外直寫一份 IndexedDB 才算存住 */
+ try{if(window.LSX&&window.LSX===localStorage)return directIdb()}catch(e){}
+ try{
+  if(window.LSX&&LSX.flush)
+   return Promise.resolve(LSX.flush()).then(function(f){
+    return f===false?directIdb():true},function(){return directIdb()});
+ }catch(e){return directIdb()}
+ return Promise.resolve(true);
+}
+window.zy269Merge=zyMerge269;window.zy269Save=zySave;window.zy269State=zyState;
 function zyCharState(st,cid){if(!st.chars[cid])st.chars[cid]={msgs:[],wall:'',preset:'cream'};var c=st.chars[cid];if(!Array.isArray(c.msgs))c.msgs=[];return c}
 function zyChars(){
  if(isMulti()){
@@ -38561,7 +38758,7 @@ function zyCopyFallback(t){
 }
 function zyMutateMsg(id,fn){
  var st=zyState(),cs=zyCharState(st,zyCid);
- for(var i=0;i<cs.msgs.length;i++)if(cs.msgs[i].id===id){fn(cs.msgs,i);break}
+ for(var i=0;i<cs.msgs.length;i++)if(cs.msgs[i].id===id){fn(cs.msgs,i,cs);break}
  zySave(st);zyRenderMsgs(false);
 }
 function zyDoRecall(m){
@@ -38570,7 +38767,7 @@ function zyDoRecall(m){
  });
 }
 function zyDoDelete(m){
- zyMutateMsg(m.id,function(msgs,i){msgs.splice(i,1)});
+ zyMutateMsg(m.id,function(msgs,i,cs){msgs.splice(i,1);cs.del=Array.isArray(cs.del)?cs.del:[];if(cs.del.indexOf(m.id)<0)cs.del.push(m.id)});
 }
 function zyDoTrans(m){
  zyMutateMsg(m.id,function(msgs,i){msgs[i].showTrans=!msgs[i].showTrans});
