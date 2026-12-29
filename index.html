@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-240">
+<meta name="sy-version" content="20261226-241">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -407,7 +407,7 @@ button{cursor:pointer}
 .dm-row.me>.sy-ref-badge{order:3}.dm-row.me>*:nth-child(2){order:1}.dm-row.me>*:nth-child(3){order:2}
 .im-row.mine:has(>.sy-ref-badge),.ig-row.mine:has(>.sy-ref-badge){flex-direction:row;align-items:flex-start;justify-content:flex-end;gap:6px}
 .moru-row.mine>.sy-ref-badge{margin-right:6px;margin-top:10px}
-.th-post>.th-rail{order:1}.th-post>.sy-ref-badge{order:2;margin-top:14px}.th-post>.th-main{order:3}
+.th-post>.th-rail{order:1}.th-post>.sy-ref-badge{order:2!important;margin-top:14px}.th-post>.th-main{order:3}
 #thBody .chat-sys{margin:0;padding:10px 14px;line-height:1.5;border-bottom:1px solid #ededed;background:#fff}
 .chat-sys{line-height:1.5}
 .sy-sel{width:100%;padding:8px;border-radius:8px;border:1px solid #ddd;margin:8px 0;font-size:13px;background:#fff}
@@ -3280,7 +3280,7 @@ body{background:#eceef2}
 /* ===== moru 精致版（ins 清透玻璃）：无紫灰/奶油色，玻璃无色、透出壁纸；中档=定稿尺寸 ===== */
 .moru-screen,.bub-prev{--mink:#161616;--mink2:rgba(22,22,22,.56);--mink3:rgba(22,22,22,.38);--mga:.26;--mga-hi:.40;--mga-lo:.12;--mblur:16px;--medge:rgba(255,255,255,.62);--medge-soft:rgba(255,255,255,.42);--mfs:12.5px;--mav:30px;--mbp:6px 10px;--mradius:14px;--mgname:12px;--mgtime:10px;--mheart:8.5px;--mheart-gap:8.5px;--mrbtn:34px;--mcap-av:25px;--mcap-name:12px;--mcap-status:9px;--mcap-h:34px;--mpill-h:35px;--mc-av:40px;--mc-name:13px;--mc-pv:11.5px;--minput:14px;--miph:12.5px;--mpillbtn:32px;color:var(--mink)}
 .moru-screen.moru-screen.moru-sz-tiny{--mfs:11.5px;--mav:27px;--mbp:5px 9px;--mradius:13px;--mgname:11px;--mgtime:9.5px;--mheart:7.5px;--mheart-gap:7px;--mrbtn:31px;--mcap-av:23px;--mcap-name:11px;--mcap-status:8.5px;--mcap-h:31px;--mpill-h:32px;--mc-av:36px;--mc-name:12px;--mc-pv:10.5px;--minput:13px;--miph:11.5px;--mpillbtn:29px}
-.moru-screen.moru-sz-roomy{--mfs:15px;--mav:38px;--mbp:9px 13px;--mradius:19px;--mgname:14px;--mgtime:11.5px;--mheart:11px;--mheart-gap:11px;--mrbtn:42px;--mcap-av:34px;--mcap-name:14.5px;--mcap-status:11px;--mcap-h:44px;--mpill-h:46px;--mc-av:48px;--mc-name:15px;--mc-pv:13px;--minput:15.5px;--miph:14px;--mpillbtn:38px}
+.moru-screen.moru-sz-roomy{--mfs:15px;--mav:38px;--mbp:9px 13px;--mradius:19px;--mgname:14px;--mgtime:11.5px;--mheart:11px;--mheart-gap:11px;--mrbtn:42px;--mcap-av:34px;--mcap-name:14.5px;--mcap-status:11px;--mcap-h:44px;--mpill-h:38px;--mc-av:48px;--mc-name:15px;--mc-pv:13px;--minput:15.5px;--miph:14px;--mpillbtn:38px}
 .moru-screen.moru-ink-light{--mink:#fff;--mink2:rgba(255,255,255,.74);--mink3:rgba(255,255,255,.52);--medge:rgba(255,255,255,.5);--medge-soft:rgba(255,255,255,.32)}
 .screen.app-screen.moru-screen{background-color:#eef1f0;background-image:var(--moru-wall,radial-gradient(120% 70% at 18% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 55%),radial-gradient(90% 60% at 86% 12%,rgba(255,255,255,.65),rgba(255,255,255,0) 60%),linear-gradient(180deg,#f7f9f8,#e4eae7));background-size:cover;background-position:center;padding-bottom:0}
 .moru-screen .moru-contact-card,.moru-screen .moru-capsule,.moru-screen .moru-round-btn,.moru-screen .moru-input-pill,.moru-screen .moru-b,.bub-prev .moru-b,.moru-screen .moru-plus button,.moru-screen .moru-day,.moru-screen .moru-search{background:linear-gradient(118deg,rgb(255 255 255/var(--mga-hi)),rgb(255 255 255/var(--mga)) 46%,rgb(255 255 255/var(--mga-lo)));backdrop-filter:blur(var(--mblur)) saturate(1.65);-webkit-backdrop-filter:blur(var(--mblur)) saturate(1.65);border:1px solid var(--medge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(255,255,255,.16),0 8px 24px rgba(25,35,30,.10)}
@@ -4789,7 +4789,7 @@ padding:17px 0;font-size:16px;font-weight:600;letter-spacing:.14em;text-indent:.
 #igCBody .ig-wrap.hasrx .ig-b{padding-bottom:14px!important}
 #igCBody .ig-row.mine{flex-direction:column!important;align-items:flex-end!important}
 #igCBody .ig-row.mine>.ig-wrap{order:1}
-#igCBody .ig-row.mine>.rd-tag{order:2;align-self:flex-end!important;margin-top:4px!important;text-align:right!important}
+#igCBody .ig-row.mine>.rd-tag{order:2!important;align-self:flex-end!important;margin-top:4px!important;text-align:right!important}
 #igCBody .ig-row.mine:has(.ig-rx)>.rd-tag{margin-top:11px!important}
 /* -125 设置标签横排看得懂: 输入框被 .settings-card input{width:100%} 撑满把标签挤成竖排 */
 #sec-probs .na103-frow{display:flex!important;align-items:center!important;gap:10px!important}
@@ -29573,7 +29573,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-240*/
+/*SY_MAIN_END_20261226-241*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29649,7 +29649,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-240',SY_SW_VER=399;
+var SY_VERSION='20261226-241',SY_SW_VER=400;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -35806,18 +35806,18 @@ html body #moruChatScreen .moru-cap-meta small{font-size:11px!important;line-hei
 html body #moruChatScreen .moru-head-actions{justify-self:end;display:flex!important}
 html body #moruChatScreen #moruPokeBtn{display:none!important}
 html body .moru-screen .moru-capsule,html body .moru-screen .moru-round-btn,html body .moru-screen .moru-contact-card,html body .moru-screen .moru-search,html body .moru-screen .moru-input-pill,html body .moru-screen .moru-plus button,html body .moru-screen .moru-day{background:linear-gradient(118deg,rgba(255,255,255,.52),rgba(255,255,255,.30) 46%,rgba(255,255,255,.18))!important;backdrop-filter:blur(18px) saturate(1.65)!important;-webkit-backdrop-filter:blur(18px) saturate(1.65)!important;border:1px solid rgba(255,255,255,.65)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 24px rgba(25,35,30,.12)!important}
-html body #moruChatScreen .moru-round-btn{width:46px!important;height:46px!important;min-width:46px!important;border-radius:50%!important;color:#161616!important;font-size:19px!important;display:grid!important;place-items:center!important;padding:0!important}
+html body #moruChatScreen .moru-round-btn{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;color:#161616!important;font-size:19px!important;display:grid!important;place-items:center!important;padding:0!important}
 html body #moruChatScreen .moru-body{position:absolute!important;inset:0!important;padding:66px 12px 76px!important;padding:calc(env(safe-area-inset-top) + 66px) 12px calc(76px + env(safe-area-inset-bottom))!important;overflow-y:auto!important;background:transparent!important}
 html body #moruChatScreen .moru-b{background:linear-gradient(118deg,rgba(255,255,255,.52),rgba(255,255,255,.30) 46%,rgba(255,255,255,.18));backdrop-filter:blur(18px) saturate(1.65);-webkit-backdrop-filter:blur(18px) saturate(1.65);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 24px rgba(25,35,30,.10);border-radius:20px}
 html body #moruChatScreen .moru-row.mine .moru-b{background:linear-gradient(118deg,rgba(255,255,255,.68),rgba(255,255,255,.44) 55%,rgba(255,255,255,.28))}
 html body #moruChatScreen .moru-compose{position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:8!important;display:flex!important;align-items:center!important;gap:8px!important;padding:6px 12px 10px!important;padding:6px 12px calc(10px + env(safe-area-inset-bottom))!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}
 html body #moruChatScreen .moru-compose>*{pointer-events:auto}
-html body #moruChatScreen .moru-compose .moru-round-btn{flex:0 0 46px!important}
+html body #moruChatScreen .moru-compose .moru-round-btn{flex:0 0 38px!important}
 html body #moruChatScreen .moru-input-pill{flex:1 1 auto!important;min-width:0!important;min-height:48px!important;display:flex!important;align-items:center!important;gap:4px!important;border-radius:999px!important;padding:4px 8px 4px 18px!important;box-sizing:border-box!important}
 html body #moruChatScreen #moruInput{flex:1 1 auto!important;min-width:0!important;border:0!important;outline:0!important;background:transparent!important;font-size:16px!important;color:#161616!important;padding:0!important;max-height:96px!important}
 html body #moruChatScreen #moruInput::placeholder{color:rgba(22,22,22,.45)!important}
-html body #moruChatScreen .moru-pill-btn{flex:0 0 34px!important;width:34px!important;height:38px!important;border:0!important;background:transparent!important;color:#161616!important;display:grid!important;place-items:center!important;padding:0!important;box-shadow:none!important}
-html body #moruChatScreen .moru-pill-btn svg{width:24px!important;height:24px!important;display:block}
+html body #moruChatScreen .moru-pill-btn{flex:0 0 30px!important;width:30px!important;height:34px!important;border:0!important;background:transparent!important;color:#161616!important;display:grid!important;place-items:center!important;padding:0!important;box-shadow:none!important}
+html body #moruChatScreen .moru-pill-btn svg{width:21px!important;height:21px!important;display:block}
 html body #moruChatScreen .moru-send{border-radius:50%!important;background:rgba(22,22,22,.85)!important;color:#fff!important}
 html body #moruContactsScreen .moru-c-head,html body #moruContactsScreen .moru-appbar{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding-top:calc(10px + env(safe-area-inset-top))!important}
 html body #moruChatScreen .moru-quote-bar,html body #moruChatScreen .moru-plus,html body #moruChatScreen .moru-sticker-panel{position:relative;z-index:7;margin-bottom:calc(64px + env(safe-area-inset-bottom))}
@@ -35891,5 +35891,19 @@ try{new MutationObserver(function(){var t=document.getElementById('tarotScreen')
 })();
 </script>
 
+<style id="cxBar219">
+/*219 传讯输入栏照图二:+圆钮|发消息胶囊|麦克风|↑圆钮,不是微信式*/
+#cxInputBar{background:#fff!important;border-top:1px solid #eee!important;gap:8px!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important}
+#cxInputBar #cxPlusBtn{order:1!important;display:grid!important;place-items:center;width:40px!important;height:40px!important;border-radius:50%!important;background:#f4f4f4!important;border:0!important;color:#161616!important;font-size:20px!important;flex:none}
+#cxInputBar #cxInput{order:2!important;flex:1!important;min-width:0;height:42px!important;min-height:42px!important;border:0!important;border-radius:999px!important;background:#f7f7f7!important;padding:11px 16px!important;font-size:14.5px!important;color:#161616!important}
+#cxInputBar #cxMicBtn{order:3!important;width:34px!important;height:40px!important;color:#161616!important;flex:none}
+#cxInputBar #cxMicBtn svg{width:22px;height:22px}
+#cxInputBar #cxSendBtn{order:4!important;display:grid!important;place-items:center;width:40px!important;height:40px!important;border-radius:50%!important;background:#f4f4f4!important;border:0!important;color:#161616!important;font-size:17px!important;flex:none;padding:0!important}
+#cxInputBar #cxEmojiBtn{display:none!important}
+#cxInputBar.cx-input-dark{background:#111!important;border-top-color:#262626!important}
+#cxInputBar.cx-input-dark #cxInput{background:#1e1e1e!important;color:#fff!important}
+#cxInputBar.cx-input-dark #cxPlusBtn,#cxInputBar.cx-input-dark #cxSendBtn{background:#262626!important;color:#fff!important}
+#cxInputBar.cx-input-dark #cxMicBtn{color:#fff!important}
+</style>
 </body>
 </html>
