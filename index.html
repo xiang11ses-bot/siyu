@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-260">
+<meta name="sy-version" content="20261226-261">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -30490,7 +30490,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-260*/
+/*SY_MAIN_END_20261226-261*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -30566,7 +30566,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-260',SY_SW_VER=419;
+var SY_VERSION='20261226-261',SY_SW_VER=420;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -37515,5 +37515,59 @@ function na_useGPS(){if(!navigator.geolocation)return;navigator.geolocation.getC
 <link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
 <script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>/*260 地点開啟渲染*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='locScreen260'&&last!=='locScreen260'&&window.loc260Open)window.loc260Open();last=id}try{new MutationObserver(chk).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="naloc"]');if(ic)setTimeout(chk,60)},true);})();</script>
+
+<style id="pg263Css">
+/* -263 桌面一頁一頁吸附:頁寬=容器寬,不重疊不停半頁 */
+#pager{scroll-snap-type:x mandatory!important;overflow-x:auto!important;overflow-y:hidden!important}
+#pager>.page{flex:0 0 100%!important;width:100%!important;min-width:100%!important;max-width:100%!important;box-sizing:border-box!important;scroll-snap-align:start!important;scroll-snap-stop:always!important}
+#pager.dragging{scroll-snap-type:none!important}
+</style>
+<script id="pg263">
+(function(){try{
+/* -263 一起看 iframe 吃掉 touchend 後 dragging/desk-dragging 殘留,
+   snap 被關停半頁兩頁重疊;發消息被邊緣右滑/自救 interval 踢回主頁。
+   修:無觸摸時清殘留並吸附最近頁;打字中禁邊緣返回。 */
+var touching=0,lastTouchEnd=0;
+function pager(){return document.getElementById('pager')}
+function snapHome(){
+  var pg=pager();if(!pg||!pg.clientWidth)return;
+  var hs=document.getElementById('homeScreen');
+  if(!hs||!hs.classList.contains('active'))return;
+  var w=pg.clientWidth,target=Math.round(pg.scrollLeft/w)*w;
+  if(Math.abs(pg.scrollLeft-target)>2){
+    try{pg.scrollTo({left:target,behavior:'smooth'})}catch(e){pg.scrollLeft=target}
+    setTimeout(function(){if(!touching&&Math.abs(pg.scrollLeft-target)>2)pg.scrollLeft=target},420);
+  }
+}
+function unstick(){
+  if(touching>0)return;
+  var pg=pager(),hs=document.getElementById('homeScreen'),changed=false;
+  if(pg&&pg.classList.contains('dragging')){pg.classList.remove('dragging');changed=true}
+  if(hs&&hs.classList.contains('desk-dragging')&&!(typeof drag!=='undefined'&&drag)){
+    hs.classList.remove('desk-dragging');changed=true;
+  }
+  if(changed)snapHome();
+}
+document.addEventListener('touchstart',function(e){touching=e.touches?e.touches.length:1},{passive:true,capture:true});
+function end(e){touching=e.touches?e.touches.length:0;lastTouchEnd=Date.now();setTimeout(unstick,60);setTimeout(snapHome,260)}
+document.addEventListener('touchend',end,{passive:true,capture:true});
+document.addEventListener('touchcancel',end,{passive:true,capture:true});
+window.addEventListener('blur',function(){touching=0;unstick()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){touching=0;setTimeout(unstick,120)}});
+/* 殘留看門狗:沒在摸卻掛著 dragging 超過一輪就清(不掃 DOM,只查兩個 class) */
+setInterval(function(){if(!touching&&Date.now()-lastTouchEnd>900)unstick()},1500);
+/* 打字/發消息中:左邊緣右滑不觸發返回,不把人踹回主頁 */
+document.addEventListener('touchstart',function(e){
+  try{
+    var ae=document.activeElement;
+    if(ae&&/INPUT|TEXTAREA/.test(ae.tagName||'')){
+      var ind=document.getElementById('edgeBackIndicator');
+      if(ind){ind.style.opacity='0';ind.style.transform='translate3d(-100%,-50%,0)'}
+    }
+  }catch(_){}
+},{passive:true,capture:true});
+window.__pg263={unstick:unstick,snapHome:snapHome};
+}catch(e){}})();
+</script>
 </body>
 </html>
