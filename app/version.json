@@ -1,14 +1,14 @@
 {
- "versionCode": 375,
- "versionName": "20261226-269",
+ "versionCode": 376,
+ "versionName": "20261226-270",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复枕语发消息提示存储空间不足、退出后聊天记录不见：枕语记录改走大容量存储并联集保存，空的不会盖掉有记录的。微信聊天新增时间条，间隔久了或跨天才在中间显示时间，不会每条都有。情绪条、地点、天气、相簿、双向查岗、枕语照常，其余六个大功能仍暂时下架。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-269。",
- "webVersion": "20261226-269",
- "swVer": 428,
+ "notes": "修复部分安卓机型更新后卡在载入10%、点开任意功能就紫屏进不去：慢机解析时不再被误判空白反复重载，界面出来前点按也不会露出紫底。情绪条、地点、天气、相簿、双向查岗、枕语照常，其余六个大功能仍暂时下架。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-270。",
+ "webVersion": "20261226-270",
+ "swVer": 429,
  "size": 2675913,
- "sha256": "72b72d5a75a2d28334edf0f7b3e527417852ad892c32dbec6288011b14353d49"
+ "sha256": "c0ce3591acf04eea4b233713d9875b94277df814f9eb11d09dfb6c1a9e752a05"
 }
