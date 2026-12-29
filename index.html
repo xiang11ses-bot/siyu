@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-258">
+<meta name="sy-version" content="20261226-259">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5587,6 +5587,13 @@ window.shrink253=function(src){return window.__store253.shrink(src,240)};
 #emoScreen258 .switch.on{background:#222}
 #emoScreen258 .switch.on:after{left:22px}
 #emoScreen258 .emo258-back{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:60;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);display:grid;place-items:center;color:#333;box-shadow:0 2px 10px rgba(0,0,0,.1);border:0;font-size:20px;cursor:pointer}
+</style>
+
+<style id="kb259Css">
+html.kb259-ios .chat-enter-input,html.kb259-ios #messageInput,html.kb259-ios #imInput,
+html.kb259-ios #moruInput,html.kb259-ios #cxInput,html.kb259-ios #thInput,
+html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not([type]){
+ font-size:16px!important;outline:none!important;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
@@ -30400,7 +30407,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-258*/
+/*SY_MAIN_END_20261226-259*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -30476,7 +30483,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-258',SY_SW_VER=417;
+var SY_VERSION='20261226-259',SY_SW_VER=418;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -36229,7 +36236,7 @@ function measure(){
  }
  var full=Math.max(cand,maxFull);
  if(!kbGuess&&cap&&full>cap)full=cap;
- var kb=!!(ed&&vv&&full&&((full-vv.height)>80||(vv.offsetTop||0)>40));
+ var kb=!!(ed&&vv&&full&&(full-vv.height)>80); /*259 offsetTop不當鍵盤*/
  var target;
  if(kb&&overlayCtx(ed))target=full;
  else if(kb)target=vvb||full;
@@ -36292,7 +36299,7 @@ window.addEventListener('orientationchange',function(){
 if(window.visualViewport){
  window.visualViewport.addEventListener('resize',enforce);
  window.visualViewport.addEventListener('scroll',function(){
-  if(editable()&&window.scrollY>2)window.scrollTo(0,0);
+  if(editable()&&window.scrollY>2&&!/iPhone|iPad|iPod/.test(navigator.userAgent||''))window.scrollTo(0,0); /*259*/
   enforce();
  });
 }
@@ -36386,6 +36393,7 @@ document.addEventListener('focusin',function(e){
              (focusInfo.ih0&&ih&&focusInfo.ih0-ih>40)||
              (vv2&&focusInfo.ih0&&(focusInfo.ih0-vv2.height)>80);
   if(shrunk){focusInfo.shrinkSeen=true;return}
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent||''))return; /*259 iOS不估算鍵盤高*/
   if(!coarseTouch())return;
   /* 輸入欄在下半屏才會被覆蓋;在上半屏不縮,避免誤縮留白 */
   var r=null;try{r=ed.getBoundingClientRect()}catch(_){}
@@ -37087,5 +37095,37 @@ window.emo258Bump=function(cid,idx,delta,logTx){
 </script>
 
 <script>/*258 情緒條開啟渲染*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='emoScreen258'&&last!=='emoScreen258'&&window.emo258Open)window.emo258Open();last=id}try{new MutationObserver(chk).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="naemo"]');if(ic)setTimeout(chk,60)},true);})();</script>
+
+<script id="kb259Js">/*259 iOS鍵盤:已聚焦無鍵盤再點先blur,原生點按重新聚焦升鍵盤*/
+(function(){try{
+var ua=navigator.userAgent||'';
+var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
+if(!isIOS)return;
+document.documentElement.classList.add('kb259-ios');
+var focusAt=0,focusEl=null;
+function editableOf(a){return (a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName||'')||a.isContentEditable))?a:null}
+function kbUp(){
+ var vv=window.visualViewport;if(!vv)return false;
+ var full=Math.max(window.innerHeight||0,document.documentElement.clientHeight||0);
+ return full-vv.height>80;
+}
+document.addEventListener('focusin',function(e){
+ var ed=editableOf(e.target);if(ed){focusEl=ed;focusAt=Date.now()}
+},true);
+document.addEventListener('focusout',function(e){
+ if(e.target===focusEl){focusEl=null;focusAt=0}
+},true);
+/* 已聚焦超過700ms鍵盤還沒升(vv沒縮)=鍵盤卡住;再點先blur,
+   不preventDefault,這次點按的原生聚焦會重新升鍵盤 */
+document.addEventListener('pointerdown',function(e){
+ var ed=editableOf(e.target);if(!ed)return;
+ if(ed===document.activeElement&&focusEl===ed&&focusAt&&Date.now()-focusAt>700&&!kbUp()){
+  try{ed.blur()}catch(_){}
+  focusEl=null;focusAt=0;
+ }
+},true);
+window.__kb259={isIOS:true,kbUp:kbUp};
+}catch(e){}})();
+</script>
 </body>
 </html>
