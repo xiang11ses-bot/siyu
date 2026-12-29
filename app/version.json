@@ -1,14 +1,14 @@
 {
- "versionCode": 358,
- "versionName": "20261226-252",
+ "versionCode": 359,
+ "versionName": "20261226-253",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了发消息卡卡的：聊天记录延后合并保存、只绘制最近50条、离屏消息不参与绘制，发送立刻有反应。拉黑他之后，他会主动换到其他没被拉黑的APP求解开。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-252。",
- "webVersion": "20261226-252",
- "swVer": 411,
- "size": 2598089,
- "sha256": "601130cf16a30c15e9932906ffbd0a78b801bd0c8d2d39b6171aad8d1dab9955"
+ "notes": "修复了存储空间不足、表情包和立绘传不上去、新消息显示不出来：数据改走大容量存储并压缩旧表情包，保存失败先清缓存再直写数据库。修复了微信搜索搜不到已有聊天记录：现在搜全部记录。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-253。",
+ "webVersion": "20261226-253",
+ "swVer": 412,
+ "size": 2602185,
+ "sha256": "363fd349bfcb41bccdd9681347a3a10f6eb26983616d08dc0d42caff54030183"
 }
