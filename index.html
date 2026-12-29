@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-247">
+<meta name="sy-version" content="20261226-248">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -29583,7 +29583,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-247*/
+/*SY_MAIN_END_20261226-248*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29659,7 +29659,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-247',SY_SW_VER=406;
+var SY_VERSION='20261226-248',SY_SW_VER=407;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -36027,10 +36027,17 @@ function sync(){
  }
 }
 setInterval(sync,400);sync();
+var lastTg={},openedAt=0;
 document.addEventListener('click',function(e){
  var t=e.target.closest&&e.target.closest('#moruDotsBtn,#moruMore,#moruPlusBtn');
- if(!t)return;
+ if(!t){
+  /*248:剛打開的同一次點按(補發+原生/外點關閉)不許立刻關掉*/
+  if(openedAt&&Date.now()-openedAt<800&&(($('moruMenu')&&!$('moruMenu').classList.contains('hidden'))||($('moruPlus')&&!$('moruPlus').classList.contains('hidden')))&&!(e.target.closest&&e.target.closest('#moruMenu,#moruPlus,#moruStickerPanel'))){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()}
+  return;
+ }
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ /*248:同鈕800ms內第二次click是同一次點按的補發/原生重複,不再切換*/
+ var now=Date.now();if(lastTg[t.id]&&now-lastTg[t.id]<800)return;lastTg[t.id]=now;openedAt=now;
  if(t.id==='moruPlusBtn'){
   var p=$('moruPlus'),st=$('moruStickerPanel');
   if(st)st.classList.add('hidden');
@@ -36050,6 +36057,35 @@ document.addEventListener('click',function(e){
  }
 },true);
 window.__sy246={sync:sync};
+})();
+</script>
+
+<style id="syIm248Css">
+/*248 iMessage頂欄照真機圖:返回玻璃圓/中間頭像+名字玻璃膠囊/視訊玻璃圓,壁紙透到底,訊息從玻璃下滾*/
+html body #imsgScreen{position:relative!important}
+html body #imsgScreen .im-head{position:absolute!important;top:0!important;left:0!important;right:0!important;z-index:6!important;display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:start!important;background:transparent!important;background-image:none!important;border-bottom:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 4px!important;pointer-events:none!important}
+html body #imsgScreen .im-head>*{pointer-events:auto!important}
+html body #imsgScreen .im-back,html body #imsgScreen .im-vc-btn{width:44px!important;height:44px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.65)!important;background:linear-gradient(118deg,rgba(255,255,255,.58),rgba(255,255,255,.34) 55%,rgba(255,255,255,.22))!important;backdrop-filter:blur(18px) saturate(1.65)!important;-webkit-backdrop-filter:blur(18px) saturate(1.65)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 24px rgba(25,35,30,.12)!important;color:#111!important;display:grid!important;place-items:center!important;padding:0!important;margin-top:6px!important}
+html body #imsgScreen .im-back{justify-self:start!important}
+html body #imsgScreen .im-vc-btn{justify-self:end!important}
+html body #imsgScreen .im-back svg,html body #imsgScreen .im-vc-btn svg{width:24px;height:24px;display:block}
+html body #imsgScreen .im-center-profile{justify-self:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;min-width:0!important}
+html body #imsgScreen .im-center-profile img{width:62px!important;height:62px!important;border-radius:50%!important;object-fit:cover!important;box-shadow:0 6px 20px rgba(25,35,30,.16)!important;position:relative!important;z-index:1!important}
+html body #imsgScreen .im-name-link{position:relative!important;z-index:2!important;margin-top:-13px!important;border:1px solid rgba(255,255,255,.65)!important;background:linear-gradient(118deg,rgba(255,255,255,.62),rgba(255,255,255,.38) 55%,rgba(255,255,255,.26))!important;backdrop-filter:blur(18px) saturate(1.65)!important;-webkit-backdrop-filter:blur(18px) saturate(1.65)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 24px rgba(25,35,30,.12)!important;border-radius:999px!important;padding:5px 15px!important;font-size:15px!important;font-weight:600!important;color:#111!important;display:inline-flex!important;align-items:center!important;gap:3px!important;max-width:62vw!important}
+html body #imsgScreen .im-name-link #imName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #imsgScreen .im-typing-sub{margin-top:5px!important;font-size:11px!important;color:#333!important;background:rgba(255,255,255,.5)!important;backdrop-filter:blur(14px) saturate(1.5)!important;-webkit-backdrop-filter:blur(14px) saturate(1.5)!important;border-radius:999px!important;padding:2px 10px!important}
+html body #imsgScreen .im-typing-sub:empty{display:none!important}
+html body #imsgScreen .im-body{padding-top:calc(env(safe-area-inset-top,0px) + 122px)!important}
+</style>
+<script>/*248 iMessage頂欄圖標:返回/視訊換細線SVG,不動原按鈕綁定*/
+(function(){function fix(){try{
+ var b=document.getElementById('imBackContacts');
+ if(b&&!b.querySelector('svg'))b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>';
+ var v=document.getElementById('imQuickVideo');
+ if(v&&!v.querySelector('svg'))v.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="13" height="10" rx="2.5"/><path d="M15.5 10.8 21.5 7.5v9l-6-3.3"/></svg>';
+}catch(e){}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ setTimeout(fix,800);setTimeout(fix,2500);
 })();
 </script>
 </body>
