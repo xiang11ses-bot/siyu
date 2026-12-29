@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-262">
+<meta name="sy-version" content="20261226-263">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5717,6 +5717,117 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #wxScreen262 .city-list .none{padding:12px;color:#aaa;font-size:13px;text-align:center}
 #wxScreen262 .wx262-back{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:60;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);display:grid;place-items:center;color:#333;box-shadow:0 2px 10px rgba(0,0,0,.1);border:0;font-size:20px;cursor:pointer}
 </style>
+<style id="zy263Css">
+/*263 枕语:冷灰白选角页 + 方气泡(她奶油/他浅灰,7px上下内边距)*/
+.app-icon[data-app="zhenyu"] .glyph:not(.custom){color:#6f7482}
+#zyScreen263{background:#f2f3f5;color:#23252b;font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;overflow:hidden}
+#zyScreen263 .zy-view{position:absolute;inset:0;display:flex;flex-direction:column;background-size:cover;background-position:center}
+#zyScreen263 .zy-view.hidden{display:none}
+#zySelView{background-color:#f2f3f5}
+#zyChatView{background-color:#f7f7f5}
+#zyScreen263 .zy-head{flex:none;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 10px;background:rgba(247,248,250,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(35,37,43,.06);z-index:3}
+#zyScreen263 .zy-back{flex:none;width:36px;height:36px;border:0;background:none;font-size:26px;line-height:1;color:#3a3d45;cursor:pointer;padding:0}
+#zyScreen263 .zy-title{flex:1;min-width:0;text-align:center;font-size:16px;font-weight:600;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zyScreen263 .zy-headbtn{flex:none;width:36px;height:36px;border:0;background:none;color:#6f7482;cursor:pointer;display:grid;place-items:center;padding:0}
+#zyScreen263 .zy-headbtn svg{width:21px;height:21px}
+#zyScreen263 .zy-sel-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 22px);scrollbar-width:none}
+#zyScreen263 .zy-sel-scroll::-webkit-scrollbar{display:none}
+#zyScreen263 .zy-card{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;background:#fff;border:1px solid rgba(35,37,43,.05);border-radius:20px;padding:14px 16px;margin:0 0 12px;text-align:left;cursor:pointer;box-shadow:0 6px 20px rgba(35,37,43,.05);color:#23252b;font-family:inherit}
+#zyScreen263 .zy-card:active{transform:scale(.99)}
+#zyScreen263 .zy-card img{flex:none;width:54px;height:54px;border-radius:50%;object-fit:cover;border:0;box-shadow:none;background:#e8eaee}
+#zyScreen263 .zy-card .zy-cname{flex:1;min-width:0;font-size:16px;font-weight:600;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zyScreen263 .zy-card .zy-chev{flex:none;color:#b9bcc4;font-size:22px;line-height:1}
+#zyScreen263 .zy-empty{text-align:center;color:#9aa0ab;font-size:13.5px;padding:56px 20px}
+#zyScreen263 .zy-msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 10px;scrollbar-width:none;overscroll-behavior:contain}
+#zyScreen263 .zy-msgs::-webkit-scrollbar{display:none}
+#zyScreen263 .zy-date{display:flex;justify-content:center;margin:12px 0 10px}
+#zyScreen263 .zy-date span{background:rgba(35,37,43,.07);color:#8a8f99;font-size:11px;padding:3px 11px;border-radius:999px;letter-spacing:.04em}
+#zyScreen263 .zy-sys{text-align:center;color:#a3a8b2;font-size:11.5px;margin:8px 0}
+#zyScreen263 .zy-row{display:flex;align-items:flex-end;gap:7px;margin:0 0 9px}
+#zyScreen263 .zy-row.mine{flex-direction:row-reverse}
+#zyScreen263 .zy-row>img.zy-av{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover;border:0;box-shadow:none;background:#e8eaee;align-self:flex-start}
+#zyScreen263 .zy-col{display:flex;flex-direction:column;max-width:74%;min-width:0}
+#zyScreen263 .zy-row.mine .zy-col{align-items:flex-end}
+#zyScreen263 .zy-row:not(.mine) .zy-col{align-items:flex-start}
+#zyScreen263 .zy-bline{display:flex;align-items:flex-end;gap:6px;max-width:100%}
+#zyScreen263 .zy-row.mine .zy-bline{flex-direction:row-reverse}
+#zyScreen263 .zy-time{flex:none;font-size:10.5px;color:#a9adb6;padding-bottom:2px}
+#zyScreen263 .zy-b{box-sizing:border-box;padding:7px 11px;border-radius:5px;font-size:14.5px;line-height:1.45;word-break:break-word;white-space:pre-wrap;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#zyScreen263 .zy-row.mine .zy-b{background:#f6ead2;color:#4a3f2a}
+#zyScreen263 .zy-row:not(.mine) .zy-b{background:#e9eaed;color:#2c2e34}
+#zyChatView[data-zy-preset="coldgrey"] .zy-row.mine .zy-b{background:#e3e6ec;color:#333842}
+#zyChatView[data-zy-preset="coldgrey"] .zy-row:not(.mine) .zy-b{background:#f4f5f7;color:#2c2e34;border:1px solid #e4e6ea}
+#zyChatView[data-zy-preset="mistblue"] .zy-row.mine .zy-b{background:#dce8f4;color:#33465c}
+#zyChatView[data-zy-preset="mistblue"] .zy-row:not(.mine) .zy-b{background:#eef1f4;color:#39404a}
+#zyChatView[data-zy-preset="sakura"] .zy-row.mine .zy-b{background:#fbe3e8;color:#6b4250}
+#zyChatView[data-zy-preset="sakura"] .zy-row:not(.mine) .zy-b{background:#f3ecec;color:#4c4448}
+#zyChatView[data-zy-preset="mint"] .zy-row.mine .zy-b{background:#dff0e4;color:#33523f}
+#zyChatView[data-zy-preset="mint"] .zy-row:not(.mine) .zy-b{background:#ecefec;color:#3a423c}
+#zyChatView[data-zy-preset="apricot"] .zy-row.mine .zy-b{background:#fbe8d3;color:#63482c}
+#zyChatView[data-zy-preset="apricot"] .zy-row:not(.mine) .zy-b{background:#f0ebe4;color:#4a443c}
+#zyChatView[data-zy-preset="night"] .zy-row.mine .zy-b{background:#3a3d46;color:#f2f3f5}
+#zyChatView[data-zy-preset="night"] .zy-row:not(.mine) .zy-b{background:#d8dade;color:#26282e}
+#zyScreen263 .zy-b.zy-sticker{background:transparent!important;padding:0;border:0!important;box-shadow:none!important}
+#zyScreen263 .zy-b.zy-sticker img{display:block;width:112px;height:112px;object-fit:contain}
+#zyScreen263 .zy-b.zy-voice{display:flex;align-items:center;gap:7px;cursor:pointer;min-width:74px}
+#zyScreen263 .zy-b.zy-voice svg{width:16px;height:16px;flex:none}
+#zyScreen263 .zy-b.zy-voice .zy-vdur{font-size:12.5px}
+#zyScreen263 .zy-trans{margin-top:4px;font-size:12.5px;color:#7d828c;background:rgba(255,255,255,.72);border-radius:8px;padding:5px 9px;max-width:100%;box-sizing:border-box}
+#zyScreen263 .zy-quote-wrap{display:flex;align-items:flex-start;gap:3px;margin-top:4px;max-width:100%}
+#zyScreen263 .zy-row.mine .zy-quote-wrap{flex-direction:row-reverse}
+#zyScreen263 .zy-qmark{flex:none;width:13px;height:15px;color:#b4b8c0;margin-top:1px}
+#zyScreen263 .zy-row.mine .zy-qmark{transform:scaleX(-1)}
+#zyScreen263 .zy-quote{background:#eef0f2;color:#7d828c;font-size:12px;line-height:1.45;border-radius:10px;padding:5px 10px;word-break:break-word;white-space:pre-wrap;min-width:0}
+#zyScreen263 .zy-quote b{font-weight:600;color:#5f646e}
+#zyScreen263 .zy-quotechip{flex:none;display:none;align-items:center;gap:8px;margin:0 12px;padding:7px 12px;background:#eef0f2;border-radius:12px 12px 0 0;color:#7d828c;font-size:12.5px}
+#zyScreen263 .zy-quotechip.on{display:flex}
+#zyScreen263 .zy-quotechip span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zyScreen263 .zy-quotechip button{flex:none;border:0;background:none;color:#9aa0ab;font-size:15px;cursor:pointer;padding:0 2px}
+#zyScreen263 .zy-inputbar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(247,248,250,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(35,37,43,.06)}
+#zyScreen263 .zy-plus{flex:none;width:34px;height:34px;border:0;background:none;color:#555a64;cursor:pointer;display:grid;place-items:center;padding:0}
+#zyScreen263 .zy-plus svg{width:25px;height:25px}
+#zyScreen263 .zy-pill{flex:1;min-width:0;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid rgba(35,37,43,.08);border-radius:999px;padding:4px 6px 4px 16px;box-shadow:0 4px 16px rgba(35,37,43,.05)}
+#zyScreen263 .zy-pill input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:14.5px;color:#23252b;font-family:inherit;padding:6px 0}
+#zyScreen263 .zy-pill input::placeholder{color:#b3b7bf}
+#zyScreen263 .zy-mic,#zyScreen263 .zy-send{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:none;color:#555a64;cursor:pointer;display:grid;place-items:center;padding:0}
+#zyScreen263 .zy-mic svg{width:20px;height:20px}
+#zyScreen263 .zy-mic.rec{color:#d84a4a;animation:zyPulse 1s ease-in-out infinite}
+@keyframes zyPulse{0%,100%{opacity:1}50%{opacity:.45}}
+#zyScreen263 .zy-send{background:#23252b;color:#fff}
+#zyScreen263 .zy-send svg{width:17px;height:17px;margin-left:-2px}
+#zyScreen263 .zy-panel{flex:none;display:none;background:rgba(250,250,251,.97);border-top:1px solid rgba(35,37,43,.06);padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
+#zyScreen263 .zy-panel.on{display:block}
+#zyScreen263 .zy-tabs{display:flex;gap:8px;margin-bottom:10px}
+#zyScreen263 .zy-tabs button{border:1px solid rgba(35,37,43,.09);background:#fff;color:#555a64;border-radius:999px;padding:6px 15px;font-size:13px;cursor:pointer;font-family:inherit}
+#zyScreen263 .zy-tabs button.on{background:#23252b;color:#fff;border-color:#23252b}
+#zyScreen263 .zy-cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+#zyScreen263 .zy-cats::-webkit-scrollbar{display:none}
+#zyScreen263 .zy-cats button{flex:none;border:0;background:rgba(35,37,43,.06);color:#6f7482;border-radius:999px;padding:4px 11px;font-size:12px;cursor:pointer;font-family:inherit}
+#zyScreen263 .zy-cats button.on{background:#dfe2e8;color:#23252b}
+#zyScreen263 .zy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:196px;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#zyScreen263 .zy-grid::-webkit-scrollbar{display:none}
+#zyScreen263 .zy-grid.zy-emo{grid-template-columns:repeat(8,1fr)}
+#zyScreen263 .zy-grid button{border:0;background:rgba(35,37,43,.045);border-radius:12px;padding:8px 4px;cursor:pointer;font-family:inherit;color:#2c2e34;font-size:13.5px;line-height:1.3;word-break:break-all}
+#zyScreen263 .zy-grid.zy-emo button{font-size:21px;padding:7px 0}
+#zyScreen263 .zy-grid .zy-stk{background:none;padding:2px}
+#zyScreen263 .zy-grid .zy-stk img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+#zyScreen263 .zy-panel-empty{grid-column:1/-1;text-align:center;color:#9aa0ab;font-size:13px;padding:26px 10px}
+#zyMenu263{position:fixed;z-index:2147483200;display:none;background:rgba(38,40,46,.96);border-radius:14px;padding:5px;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+#zyMenu263.on{display:flex}
+#zyMenu263 button{border:0;background:none;color:#f4f5f7;font-size:13.5px;padding:8px 13px;cursor:pointer;font-family:inherit;border-radius:9px;white-space:nowrap}
+#zyMenu263 button:active{background:rgba(255,255,255,.14)}
+#zyWallMenu263{position:fixed;z-index:2147483200;display:none;background:#fff;border-radius:16px;padding:6px;box-shadow:0 14px 38px rgba(35,37,43,.2);min-width:150px}
+#zyWallMenu263.on{display:block}
+#zyWallMenu263 button{display:block;width:100%;box-sizing:border-box;border:0;background:none;text-align:left;color:#2c2e34;font-size:14px;padding:10px 12px;cursor:pointer;font-family:inherit;border-radius:10px}
+#zyWallMenu263 button:active{background:#f0f1f4}
+.bub-prev .zy-row{display:flex;align-items:flex-end;gap:7px;margin:0 0 9px}
+.bub-prev .zy-row.mine{flex-direction:row-reverse}
+.bub-prev .zy-col{display:flex;flex-direction:column;max-width:74%}
+.bub-prev .zy-b{padding:7px 11px;border-radius:5px;font-size:14.5px;line-height:1.45}
+.bub-prev .zy-row.mine .zy-b{background:#f6ead2;color:#4a3f2a}
+.bub-prev .zy-row:not(.mine) .zy-b{background:#e9eaed;color:#2c2e34}
+.bub-prev .zy-quote{background:#eef0f2;color:#7d828c;font-size:12px;border-radius:10px;padding:5px 10px;margin-top:4px}
+</style>
 </head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -6080,8 +6191,8 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
   'use strict';
 
   /* ★ 以后升级公告：只需修改下面两个值（版本号 + 更新日期），并按需修改正文 */
-  var NB_VERSION = '1.11';
-  var NB_UPDATED = '2026.12.28';
+  var NB_VERSION = '1.12';
+  var NB_UPDATED = '2026.12.29';
   var NB_KEY = 'announcement_read_version';
   var NB_WAIT = 5; /* 滑到底部后需等待的秒数 */
 
@@ -6098,8 +6209,9 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 
   var BODY_HTML =
 '<h2>00. 本次更新说明</h2>' +
-'<p>私屿已退回 App Store 上架前的稳定版本。情绪条、地点、天气已经重新上架。仿抖音、仿小红书、双向查岗、一起下厨、App Store、一起调色、相簿、外卖这八个大功能先暂时下架，之后会一个一个重新做好再上。</p>' +
+'<p>私屿已退回 App Store 上架前的稳定版本。情绪条、地点、天气已经重新上架，新的聊天功能「枕语」也上架了。仿抖音、仿小红书、双向查岗、一起下厨、App Store、一起调色、相簿、外卖这八个大功能先暂时下架，之后会一个一个重新做好再上。</p>' +
 '<p>聊天、字卡、梦角、桌面布局和美化都保留，不要卸载，不要清除网站数据。十一个大功能的数据也保留在你的设备里，重新上架后原样回来。</p>' +
+ '<p>枕语：先选梦角再聊天，每位梦角的聊天分开存，回复只抽你自己的字卡。方气泡有七款预设配色，也能在设置里换自定义 CSS；选角页和每位梦角的聊天壁纸都能自己上传，头像和昵称在设置→头像→枕语里改。长按消息可以引用、复制、撤回、删除，语音可以转文字。</p>' +
  '<p>拉黑、昵称库、梦角截图、离线补发、字卡拾取保留。续火花按聊天记录回填。</p>' +
 '<h2>01. 关于本站</h2>' +
 '<p>欢迎来到我的个人网站。</p>' +
@@ -7156,6 +7268,30 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div id="wxMyCard"></div><div id="wxHisCard"></div>
 <div class="card" id="wxPack"></div>
 <p class="note-line" style="margin-top:14px">温度、降雨、逐小时都是即时抓的真数据，不是站里随机编的。抓不到就手动选城市，不编假天气。座标只拿去查天气，不上传。</p></div></section>
+<section class="screen app-screen" id="zyScreen263">
+<div class="zy-view" id="zySelView">
+<div class="zy-head"><button class="zy-back" data-home type="button" aria-label="返回主屏幕">‹</button><div class="zy-title">枕语</div><button class="zy-headbtn" id="zySelWallBtn" type="button" aria-label="选角页壁纸"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5 9.5 12l3.5 3.5 2.5-2.5 4.5 4.5"/></svg></button></div>
+<div class="zy-sel-scroll" id="zySelList"></div>
+</div>
+<div class="zy-view hidden" id="zyChatView" data-zy-preset="cream">
+<div class="zy-head"><button class="zy-back" id="zyChatBack" type="button" aria-label="返回选角页">‹</button><div class="zy-title" id="zyChatTitle"></div><button class="zy-headbtn" id="zyChatWallBtn" type="button" aria-label="聊天壁纸"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5 9.5 12l3.5 3.5 2.5-2.5 4.5 4.5"/></svg></button></div>
+<div class="zy-msgs" id="zyMsgs"></div>
+<div class="zy-quotechip" id="zyQuoteChip"><span id="zyQuoteChipTx"></span><button id="zyQuoteChipX" type="button" aria-label="取消引用">✕</button></div>
+<div class="zy-inputbar">
+<button class="zy-plus" id="zyPlusBtn" type="button" aria-label="表情包"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12h7.2"/></svg></button>
+<div class="zy-pill"><input id="zyInput" type="text" placeholder="记录一下此时的奇思妙想" autocomplete="off"><button class="zy-mic" id="zyMicBtn" type="button" aria-label="语音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></div>
+<button class="zy-send" id="zySendBtn" type="button" aria-label="发送"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l2.7 6.9L17 12 6.1 13.5z"/></svg></button>
+</div>
+<div class="zy-panel" id="zyPanel">
+<div class="zy-tabs"><button type="button" data-zy-tab="sticker" class="on">表情包</button><button type="button" data-zy-tab="kao">颜文字</button><button type="button" data-zy-tab="emo">emoji</button></div>
+<div class="zy-cats" id="zyCats"></div>
+<div class="zy-grid" id="zyGrid"></div>
+</div>
+</div>
+<input type="file" id="zyWallFile" accept="image/*" style="display:none">
+</section>
+<div id="zyMenu263" role="menu"></div>
+<div id="zyWallMenu263"></div>
 <section class="screen app-screen" id="sparkSpaceScreen">
 <div class="spk-wrap" id="spkWrap">
 <div class="spk-head"><button class="spk-back" data-home type="button" aria-label="返回主屏幕">‹</button><div class="spk-title">情侣火花空间</div><span style="width:36px"></span></div>
@@ -7611,7 +7747,7 @@ window.addEventListener('pagehide',fl);
 </script>
 <script type="text/plain" id="mainApp">
 /* Ins line icon set (preview insxian-tiao-tu-biao-yu-lan; wechat B, moru C, tarot B, moonCal A) */
-var INS_P={"speaker": "<path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M15.5 9.2a4 4 0 0 1 0 5.6\"/><path d=\"M18 6.8a7.4 7.4 0 0 1 0 10.4\"/>", "hisPhone": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2.6\"/><path d=\"M12 14.8c-1.6-1.1-2.6-2-2.6-3.1 0-.9.7-1.5 1.5-1.5.5 0 .9.2 1.1.6.2-.4.6-.6 1.1-.6.8 0 1.5.6 1.5 1.5 0 1.1-1 2-2.6 3.1z\"/><path d=\"M10.8 18.4h2.4\"/>", "appearance": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><circle cx=\"7.6\" cy=\"10.6\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"9.8\" cy=\"7.4\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.8\" cy=\"7.2\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.4\" cy=\"10\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M16.6 14.8c-1.6 1-3.8.4-5.2 1.6-1 .9-.3 2.4 1.1 2.5\"/>", "iconChange": "<rect x=\"4.5\" y=\"4.5\" width=\"15\" height=\"15\" rx=\"4.2\"/><path d=\"M12 8.2l1.05 2.75L15.8 12l-2.75 1.05L12 15.8l-1.05-2.75L8.2 12l2.75-1.05z\"/>", "widgets": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/>", "flame": "<path d=\"M8.5 14.6A2.5 2.5 0 0 0 11 12.1c0-1.4-.5-2-1-3C8.9 7 9.8 5.1 12 3c.5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.6z\"/>", "avatar": "<circle cx=\"12\" cy=\"12\" r=\"8.8\"/><circle cx=\"12\" cy=\"9.8\" r=\"2.9\"/><path d=\"M6.6 18.4c1-2.4 3-3.5 5.4-3.5s4.4 1.1 5.4 3.5\"/>", "bubbleChange": "<path d=\"M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 19 15.5h-8.6L6 19.6v-4.1H5A1.5 1.5 0 0 1 3.5 14V7A1.5 1.5 0 0 1 5 5.5z\"/><path d=\"M7.6 9.4h7.2M12.8 7.4l2 2-2 2M16.4 12.8H9.2M11.2 10.8l-2 2 2 2\"/>", "fontLib": "<path d=\"M5.2 19.2L12 4.8l6.8 14.4M7.9 14.2h8.2M3.6 19.2h3.2M17.2 19.2h3.2\"/>", "chatBg": "<rect x=\"3.8\" y=\"5\" width=\"16.4\" height=\"14\" rx=\"2.2\"/><circle cx=\"8.8\" cy=\"9.8\" r=\"1.7\"/><path d=\"M3.8 16.8l5.2-5 3.4 3.4 3-3 4.8 4.6\"/>", "nameTag": "<path d=\"M4 4.2h6.8L20 13.4a1.8 1.8 0 0 1 0 2.6l-4 4a1.8 1.8 0 0 1-2.6 0L4.2 10.8z\"/><circle cx=\"8.2\" cy=\"8.4\" r=\"1.25\"/>", "momentsSet": "<rect x=\"3.8\" y=\"4.8\" width=\"16.4\" height=\"13\" rx=\"2.2\"/><path d=\"M3.8 12.6h16.4\"/><circle cx=\"8.6\" cy=\"16.6\" r=\"3.2\"/><path d=\"M13.8 15.4h5M13.8 18.4h3.4\"/>", "dreamManage": "<circle cx=\"9\" cy=\"8.8\" r=\"3.1\"/><path d=\"M3.8 19.4c.7-3 2.7-4.4 5.2-4.4s4.5 1.4 5.2 4.4\"/><circle cx=\"17.2\" cy=\"10\" r=\"2.4\"/><path d=\"M15.6 15.3c2.2-.3 4 1 4.6 3.5\"/>", "probability": "<rect x=\"4.8\" y=\"4.8\" width=\"14.4\" height=\"14.4\" rx=\"4\"/><circle cx=\"9\" cy=\"9\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"9\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"9\" cy=\"15\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"15\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/>", "lockPhone": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2.6\"/><rect x=\"9.7\" y=\"12.2\" width=\"4.6\" height=\"3.8\" rx=\"1\"/><path d=\"M10.7 12.2V10.7a1.3 1.3 0 0 1 2.6 0v1.5\"/><circle cx=\"12\" cy=\"14.1\" r=\".85\" fill=\"currentColor\" stroke=\"none\"/>", "ban": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M6 6l12 12\"/>", "cardLib": "<path d=\"M8.4 5.2h9.4a2 2 0 0 1 2 2v9.4\"/><rect x=\"4.2\" y=\"8.2\" width=\"13.6\" height=\"11.6\" rx=\"2.2\"/><path d=\"M7.6 12.2h6.8M7.6 15.6h4.6\"/>", "voiceLib": "<path d=\"M5.5 10v4M9 7v10M12.5 9v6M16 5.8v12.4M19.5 10.4v3.2\"/>", "sticker": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><circle cx=\"9\" cy=\"10\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"10\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M8.4 13.9a5 5 0 0 0 7.2 0\"/>", "standeeLib": "<path d=\"M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16\"/><circle cx=\"12\" cy=\"7.4\" r=\"2.1\"/><path d=\"M12 9.8v4.6M8.8 12.2L12 11l3.2 1.2M12 14.4L9.7 19.6M12 14.4l2.3 5.2\"/>", "chatReply": "<path d=\"M8.5 4.6h9A2.4 2.4 0 0 1 19.9 7v6.4a2.4 2.4 0 0 1-2.4 2.4h-6.2l-3.4 3v-3H8.5A2.4 2.4 0 0 1 6.1 13.4V7A2.4 2.4 0 0 1 8.5 4.6z\"/><path d=\"M15.6 8.6h-3.4a2.4 2.4 0 0 0-2.4 2.4v1.6M12.4 6.8L10.6 8.6l1.8 1.8\"/>", "lockPwd": "<rect x=\"5.8\" y=\"10.8\" width=\"12.4\" height=\"9.2\" rx=\"2.2\"/><path d=\"M8.8 10.8V8a3.2 3.2 0 0 1 6.4 0v2.8\"/><circle cx=\"9.2\" cy=\"15.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"15.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.8\" cy=\"15.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "bell": "<path d=\"M6 16.4v-5.2a6 6 0 0 1 12 0v5.2l1.4 2.6H4.6z\"/><path d=\"M10 21a2.2 2.2 0 0 0 4 0\"/>", "neteaseCloud": "<path d=\"M7 19.4h9.4a4.2 4.2 0 0 0 .6-8.35A5.8 5.8 0 0 0 6.1 12.6 3.6 3.6 0 0 0 7 19.4z\"/><path d=\"M13.6 15.8V11l3.4-1v4.4\"/><circle cx=\"12\" cy=\"16\" r=\"1.6\"/><circle cx=\"15.4\" cy=\"14.6\" r=\"1.6\"/>", "dataBackup": "<ellipse cx=\"12\" cy=\"5.8\" rx=\"7\" ry=\"2.9\"/><path d=\"M5 5.8v12.4c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9V5.8M5 12c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9\"/>", "announce": "<path d=\"M4 10.6v3.2l10.6 4.6V6z\"/><path d=\"M7 14.4V18a2 2 0 0 0 4 0v-1.6M17.6 9.4a4.4 4.4 0 0 1 0 5.6M19.8 7.2a7.6 7.6 0 0 1 0 10\"/>", "addDesktop": "<rect x=\"5.4\" y=\"3.6\" width=\"13.2\" height=\"16.8\" rx=\"3\"/><path d=\"M12 9v6M9 12h6M10.6 17.6h2.8\"/>", "clearData": "<ellipse cx=\"10.4\" cy=\"6\" rx=\"6.2\" ry=\"2.6\"/><path d=\"M4.2 6v10.6c0 1.45 2.8 2.6 6.2 2.6 1.5 0 2.9-.2 4-.6M4.2 11.3c0 1.45 2.8 2.6 6.2 2.6 1.5 0 2.9-.2 4-.6\"/><circle cx=\"17.6\" cy=\"17.6\" r=\"3.6\"/><path d=\"M16.2 16.2l2.8 2.8M19 16.2l-2.8 2.8\"/>", "wechat": "<rect x=\"3.6\" y=\"4.6\" width=\"12.4\" height=\"9.6\" rx=\"4.8\"/><path d=\"M6.8 13.9L5.9 16.9l3.5-2.7\"/><rect class=\"fillbg\" x=\"9.8\" y=\"10.6\" width=\"10.6\" height=\"8.6\" rx=\"4.3\"/><path d=\"M16.8 19l1 2.5-3.2-2.3\"/><circle cx=\"7.2\" cy=\"9.4\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"10.8\" cy=\"9.4\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.4\" cy=\"14.9\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.8\" cy=\"14.9\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/>", "imessage": "<path d=\"M12 4.2c4.9 0 8.6 3.1 8.6 7.1s-3.7 7.1-8.6 7.1c-1 0-2-.14-2.9-.4L4.6 19.8l1-3.2C4.2 15.2 3.4 13.4 3.4 11.3c0-4 3.7-7.1 8.6-7.1z\"/><circle cx=\"8\" cy=\"11.3\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"11.3\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16\" cy=\"11.3\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>", "moru": "<path d=\"M4.2 18.6c.6-5.6 1.8-11 3.6-11 1.8 0 1.4 4.8 3 4.8s1.8-4.8 3.8-4.8c2 0 1.6 6.2 3.2 8.6 1 1.5 2.6 1.2 3.2-.4\"/><path d=\"M19.8 3.4c.25 1.1.8 1.65 1.9 1.9-1.1.25-1.65.8-1.9 1.9-.25-1.1-.8-1.65-1.9-1.9 1.1-.25 1.65-.8 1.9-1.9z\" fill=\"currentColor\" stroke=\"none\"/>", "chuanxun": "<path d=\"M20.6 3.6L10.8 13.4M20.6 3.6l-6.4 16.8-3.4-7L3.8 9.9z\"/>", "threads": "<path d=\"M19.2 12.4a7.4 7.4 0 1 1-2.3-5.4\"/><circle cx=\"12\" cy=\"12.2\" r=\"3.3\"/><path d=\"M15.3 8.9v5.6a2.2 2.2 0 0 0 4.4 0v-2.1\"/>", "instagram": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4.8\"/><circle cx=\"12\" cy=\"12\" r=\"3.9\"/><circle cx=\"16.9\" cy=\"7.1\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>", "weibo": "<path d=\"M2.8 12.4c2.6-4.1 5.7-6.1 9.2-6.1s6.6 2 9.2 6.1c-2.6 4.1-5.7 6.1-9.2 6.1s-6.6-2-9.2-6.1z\"/><circle cx=\"12\" cy=\"12.4\" r=\"3\"/><path d=\"M16.4 4.6a5.4 5.4 0 0 1 3 3\"/>", "neteaseMusic": "<circle cx=\"11\" cy=\"13\" r=\"7.6\"/><circle cx=\"11\" cy=\"13\" r=\"2.5\"/><path d=\"M14.6 9.6V4.4l4.6-1.1v5\"/><circle cx=\"17.6\" cy=\"8.6\" r=\"1.7\"/>", "call": "<path d=\"M5.2 4h3.6l1.8 4.6-2.3 1.7a12.4 12.4 0 0 0 5.4 5.4l1.7-2.3L20 15.2v3.6a2 2 0 0 1-2.1 2A16.6 16.6 0 0 1 3.2 6.1 2 2 0 0 1 5.2 4z\"/>", "companion": "<path d=\"M4.2 11L12 4.2 19.8 11M6.4 9.2V19a1.4 1.4 0 0 0 1.4 1.4h8.4A1.4 1.4 0 0 0 17.6 19V9.2\"/><path d=\"M12 16.6c-1.9-1.3-3-2.3-3-3.6 0-1 .8-1.7 1.7-1.7.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7.9 0 1.7.7 1.7 1.7 0 1.3-1.1 2.3-3 3.6z\"/>", "letter": "<rect x=\"3.6\" y=\"6\" width=\"16.8\" height=\"12\" rx=\"2.2\"/><path d=\"M4.4 7.2L12 12.8l7.6-5.6\"/>", "questionnaire": "<rect x=\"6\" y=\"4.6\" width=\"12\" height=\"16\" rx=\"2.2\"/><rect x=\"9.4\" y=\"2.8\" width=\"5.2\" height=\"3.6\" rx=\"1.4\"/><path d=\"M8.6 11.4l1.4 1.4 2.4-2.8M14.4 11.2h1.8M8.6 16.6l1.4 1.4 2.4-2.8M14.4 16.4h1.8\"/>", "icity": "<path d=\"M4.6 20.4V9.6h5.6v10.8M10.2 20.4V4.4h6.4v16M16.6 20.4v-7h3v7M3.2 20.4h17.6\"/><circle cx=\"7.4\" cy=\"12.6\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.4\" cy=\"8\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.4\" cy=\"12\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/>", "together": "<rect x=\"3.8\" y=\"7.4\" width=\"16.4\" height=\"11.2\" rx=\"2.6\"/><path d=\"M9.2 7.4L6.2 3.8M14.8 7.4l3-3.6M10.4 10.6l4.4 2.4-4.4 2.4zM8.8 21.2h6.4\"/>", "memo": "<rect x=\"6\" y=\"3.6\" width=\"12\" height=\"16.8\" rx=\"2.2\"/><path d=\"M9.4 8.4h5.2M9.4 12h5.2M9.4 15.6h3.2\"/><circle cx=\"9.4\" cy=\"5.6\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"5.6\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.6\" cy=\"5.6\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/>", "tarot": "<rect x=\"6.6\" y=\"3.4\" width=\"10.8\" height=\"17.2\" rx=\"2.1\"/><rect x=\"8.5\" y=\"5.3\" width=\"7\" height=\"13.4\" rx=\"1.5\"/><path d=\"M12 7.6c.5 2.1 1.3 2.9 3.4 3.4-2.1.5-2.9 1.3-3.4 3.4-.5-2.1-1.3-2.9-3.4-3.4 2.1-.5 2.9-1.3 3.4-3.4z\"/><circle cx=\"9.9\" cy=\"16.6\" r=\".65\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"16.6\" r=\".65\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.1\" cy=\"16.6\" r=\".65\" fill=\"currentColor\" stroke=\"none\"/>", "moonCal": "<rect x=\"4.2\" y=\"5.6\" width=\"15.6\" height=\"14.8\" rx=\"3\"/><path d=\"M4.2 10.2h15.6M8.4 3.8V7M15.6 3.8V7\"/><path d=\"M14.6 18.2A3.9 3.9 0 1 1 9.2 12a3 3 0 0 0 5.4 6.2z\"/><path d=\"M16.4 12.2c.2.95.65 1.4 1.6 1.6-.95.2-1.4.65-1.6 1.6-.2-.95-.65-1.4-1.6-1.6.95-.2 1.4-.65 1.6-1.6z\" fill=\"currentColor\" stroke=\"none\"/>", "sync": "<circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M8.8 8.8a4.5 4.5 0 0 0 0 6.4M15.2 8.8a4.5 4.5 0 0 1 0 6.4M6.2 6.2a8.2 8.2 0 0 0 0 11.6M17.8 6.2a8.2 8.2 0 0 1 0 11.6\"/>", "coupleFlame": "<path d=\"M8.5 14.6A2.5 2.5 0 0 0 11 12.1c0-1.4-.5-2-1-3C8.9 7 9.8 5.1 12 3c.5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.6z\"/><path d=\"M12 17.6c-1.5-1-2.4-1.9-2.4-2.9 0-.8.6-1.4 1.4-1.4.4 0 .8.2 1 .6.2-.4.6-.6 1-.6.8 0 1.4.6 1.4 1.4 0 1-.9 1.9-2.4 2.9z\"/>", "camera": "<rect x=\"3.6\" y=\"7\" width=\"16.8\" height=\"12.6\" rx=\"2.6\"/><path d=\"M9 7l1.3-2.6h3.4L15 7\"/><circle cx=\"12\" cy=\"13.3\" r=\"3.5\"/>", "album": "<path d=\"M8.2 4.4h9.6a2 2 0 0 1 2 2v9.6\"/><rect x=\"4.2\" y=\"8\" width=\"13.6\" height=\"11.6\" rx=\"2.2\"/><circle cx=\"8.6\" cy=\"12\" r=\"1.4\"/><path d=\"M4.2 17.2l4-3.6 2.8 2.6 2.4-2.2 4.4 3.8\"/>", "redPacket": "<rect x=\"7\" y=\"3.4\" width=\"10\" height=\"17.2\" rx=\"2.2\"/><path d=\"M7 8.2c1.8 1.6 8.2 1.6 10 0\"/><circle cx=\"12\" cy=\"12.8\" r=\"2.7\"/><rect x=\"11\" y=\"11.8\" width=\"2\" height=\"2\"/>", "transfer": "<path d=\"M4 8.2h12.6M13.8 5.4L16.6 8.2l-2.8 2.8M20 15.8H7.4M10.2 13l-2.8 2.8 2.8 2.8\"/>", "voice": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.8 11a6.2 6.2 0 0 0 12.4 0M12 17.2v3.6M8.8 20.8h6.4\"/>", "location": "<path d=\"M12 21s-6.6-5.4-6.6-10.6a6.6 6.6 0 0 1 13.2 0C18.6 15.6 12 21 12 21z\"/><circle cx=\"12\" cy=\"10.4\" r=\"2.4\"/>", "contacts": "<rect x=\"5.4\" y=\"3.8\" width=\"12.4\" height=\"16.4\" rx=\"2.2\"/><path d=\"M9.2 3.8v16.4M17.8 8h1.8M17.8 12h1.8M17.8 16h1.8\"/><circle cx=\"13.4\" cy=\"10\" r=\"1.9\"/><path d=\"M10.6 16.6c.5-1.7 1.5-2.5 2.8-2.5s2.3.8 2.8 2.5\"/>", "discover": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M15.6 8.4l-2 5.2-5.2 2 2-5.2z\"/><circle cx=\"12\" cy=\"12\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/>", "me": "<circle cx=\"12\" cy=\"8.2\" r=\"3.6\"/><path d=\"M5 20.2c.8-3.9 3.6-5.7 7-5.7s6.2 1.8 7 5.7\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6.4\"/><path d=\"M15.8 15.8L20.4 20.4\"/>", "more": "<circle cx=\"5\" cy=\"12\" r=\"1.35\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.35\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19\" cy=\"12\" r=\"1.35\" fill=\"currentColor\" stroke=\"none\"/>", "video": "<rect x=\"3.4\" y=\"7\" width=\"12\" height=\"10\" rx=\"2.6\"/><path d=\"M15.4 10.6l5.2-3.4v9.6l-5.2-3.4\"/>", "back": "<path d=\"M14.6 4.8L8 12l6.6 7.2\"/>", "cart": "<path d=\"M3.4 4.8h2.1l2.3 10.8a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2l1.7-7.1H6.6\"/><circle cx=\"9.6\" cy=\"20\" r=\"1.3\"/><circle cx=\"17\" cy=\"20\" r=\"1.3\"/>", "order": "<path d=\"M6.4 3.6h11.2v16.8l-1.9-1.3-1.8 1.3-1.9-1.3-1.8 1.3-1.9-1.3-1.9 1.3z\"/><path d=\"M9.2 8.4h5.6M9.2 12h5.6M9.2 15.6h3.4\"/>", "shipWait": "<path d=\"M4 8l8-4 8 4v8l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v8M8 6l8 4\"/>", "receiveWait": "<path d=\"M12 3.4v6M8.8 6.6L12 9.8l3.2-3.2\"/><path d=\"M4.2 13.2L12 10l7.8 3.2v6.6H4.2zM4.2 13.2h15.6\"/>", "truck": "<rect x=\"3\" y=\"7\" width=\"11\" height=\"9\"/><path d=\"M14 10.2h3.4l3.2 3.2V16H14\"/><circle cx=\"7.2\" cy=\"18.4\" r=\"1.9\"/><circle cx=\"16.8\" cy=\"18.4\" r=\"1.9\"/><path d=\"M9.1 18.4h5.8M3 18.4h2.3M18.7 18.4h1.9\"/>", "favorite": "<path d=\"M7 4h10v16.2l-5-3.9-5 3.9z\"/>", "play": "<path d=\"M8.4 5.2L19 12 8.4 18.8z\"/>", "pause": "<rect x=\"7.4\" y=\"5\" width=\"2.8\" height=\"14\" rx=\"1.2\"/><rect x=\"13.8\" y=\"5\" width=\"2.8\" height=\"14\" rx=\"1.2\"/>", "prev": "<path d=\"M6.4 5.6v12.8M18.6 6L10 12l8.6 6z\"/>", "next": "<path d=\"M17.6 5.6v12.8M5.4 6L14 12l-8.6 6z\"/>", "loop": "<path d=\"M16.8 4.2l3 3-3 3M19.8 7.2H8.4a4 4 0 0 0-4 4v1M7.2 19.8l-3-3 3-3M4.2 16.8h11.4a4 4 0 0 0 4-4v-1\"/>", "shuffle": "<path d=\"M4 6.4h3.4c4.8 0 4.8 11.2 9.6 11.2h3M17.4 14.8l2.8 2.8-2.8 2.8M4 17.6h3.4c1.8 0 2.9-1.6 3.9-3.6M13.2 9.8c.9-1.9 2-3.4 3.8-3.4h3M17.4 3.6l2.8 2.8-2.8 2.8\"/>", "download": "<path d=\"M12 4v10.6M7.6 10.4L12 14.8l4.4-4.4M5 16.4v3.4h14v-3.4\"/>", "cached": "<rect x=\"7\" y=\"3.6\" width=\"10\" height=\"16.8\" rx=\"2.2\"/><path d=\"M9.8 12.4l1.8 1.8 3-3.4\"/>", "like": "<path d=\"M12 20.2C7 16.8 4.2 13.9 4.2 10.4 4.2 8 6 6.2 8.3 6.2c1.5 0 2.9.8 3.7 2 .8-1.2 2.2-2 3.7-2 2.3 0 4.1 1.8 4.1 4.2 0 3.5-2.8 6.4-7.8 9.8z\"/>", "comment": "<path d=\"M5 5.2h14a1.6 1.6 0 0 1 1.6 1.6v7.4a1.6 1.6 0 0 1-1.6 1.6h-8.2L6.4 19.6v-3.8H5a1.6 1.6 0 0 1-1.6-1.6V6.8A1.6 1.6 0 0 1 5 5.2z\"/><path d=\"M7.4 9.4h9.2M7.4 12.6h5.8\"/>", "repost": "<circle cx=\"6\" cy=\"12\" r=\"2.6\"/><circle cx=\"17.4\" cy=\"5.8\" r=\"2.6\"/><circle cx=\"17.4\" cy=\"18.2\" r=\"2.6\"/><path d=\"M8.3 10.7l6.8-3.7M8.3 13.3l6.8 3.7\"/>", "publish": "<rect x=\"4.8\" y=\"4.8\" width=\"14.4\" height=\"14.4\" rx=\"3.4\"/><path d=\"M12 8.8v6.4M8.8 12h6.4\"/>", "trash": "<path d=\"M4.6 7h14.8M9.4 7V5a1.6 1.6 0 0 1 1.6-1.6h2A1.6 1.6 0 0 1 14.6 5v2M6.8 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.4h5.4a1.6 1.6 0 0 0 1.6-1.4L17.2 7M10 11v5.4M14 11v5.4\"/>", "edit": "<path d=\"M5 19.2l1-4.1L16.4 4.7a2.1 2.1 0 0 1 3 3L9.1 18.2z\"/><path d=\"M14.6 6.5l3 3\"/>", "add": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M12 8.6v6.8M8.6 12h6.8\"/>", "save": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"16\" rx=\"2.2\"/><path d=\"M8.4 4v5h7.2V4M8.4 20v-6.4h7.2V20\"/>", "backup": "<path d=\"M7 19.6h9.4a4.2 4.2 0 0 0 .6-8.35A5.8 5.8 0 0 0 6.1 12.8 3.6 3.6 0 0 0 7 19.6z\"/><path d=\"M12 16.4V11M9.6 13.2L12 10.8l2.4 2.4\"/>", "restore": "<path d=\"M4.6 9.4A8.4 8.4 0 1 1 3.8 14\"/><path d=\"M3.8 4.8v4.8h4.8M12 8.2V12l2.8 1.8\"/>", "merge": "<circle cx=\"6.4\" cy=\"5\" r=\"2.2\"/><circle cx=\"17.6\" cy=\"5\" r=\"2.2\"/><path d=\"M6.4 7.2v3.4c0 3.4 5.6 3.6 5.6 7v1.6M17.6 7.2v3.4c0 3.4-5.6 3.6-5.6 7\"/><path d=\"M9.2 16.6L12 19.4l2.8-2.8\"/>", "eraser": "<path d=\"M6.2 15.8l7.6-9.4a1.9 1.9 0 0 1 2.8-.2l2.6 2.6a1.9 1.9 0 0 1 .1 2.7l-4.9 5.3H8.6z\"/><path d=\"M4 20.2h16.4\"/>", "lock": "<rect x=\"5.8\" y=\"10.8\" width=\"12.4\" height=\"9.2\" rx=\"2.2\"/><path d=\"M8.8 10.8V8a3.2 3.2 0 0 1 6.4 0v2.8\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.15\"/><path d=\"M12 15.7v1.6\"/>", "toggle": "<rect x=\"3.4\" y=\"8\" width=\"17.2\" height=\"8\" rx=\"4\"/><circle cx=\"16.2\" cy=\"12\" r=\"2.6\"/>", "importIcon": "<path d=\"M12 3.8v9M8.6 9.6L12 13l3.4-3.4\"/><path d=\"M4.6 14.6v4.2a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-4.2\"/>", "exportIcon": "<path d=\"M12 12.8v-9M8.6 7L12 3.6 15.4 7\"/><path d=\"M4.6 14.6v4.2a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-4.2\"/>", "folder": "<path d=\"M3.8 7.4a1.8 1.8 0 0 1 1.8-1.8h4l2.2 2.6h6.6a1.8 1.8 0 0 1 1.8 1.8v7.6a1.8 1.8 0 0 1-1.8 1.8H5.6a1.8 1.8 0 0 1-1.8-1.8z\"/><path d=\"M12 11.4v4M10 13.4h4\"/>", "settings": "<polygon points=\"21.20,12.00 21.16,12.90 21.02,13.79 18.70,14.03 18.47,14.68 18.17,15.30 17.82,15.89 17.41,16.44 18.51,18.51 17.84,19.11 17.11,19.65 15.30,18.17 14.68,18.47 14.03,18.70 13.37,18.87 12.69,18.97 12.00,21.20 11.10,21.16 10.21,21.02 9.97,18.70 9.32,18.47 8.70,18.17 8.11,17.82 7.56,17.41 5.49,18.51 4.89,17.84 4.35,17.11 5.83,15.30 5.53,14.68 5.30,14.03 5.13,13.37 5.03,12.69 2.80,12.00 2.84,11.10 2.98,10.21 5.30,9.97 5.53,9.32 5.83,8.70 6.18,8.11 6.59,7.56 5.49,5.49 6.16,4.89 6.89,4.35 8.70,5.83 9.32,5.53 9.97,5.30 10.63,5.13 11.31,5.03 12.00,2.80 12.90,2.84 13.79,2.98 14.03,5.30 14.68,5.53 15.30,5.83 15.89,6.18 16.44,6.59 18.51,5.49 19.11,6.16 19.65,6.89 18.17,8.70 18.47,9.32 18.70,9.97 18.87,10.63 18.97,11.31\"/><circle cx=\"12\" cy=\"12\" r=\"3.1\"/>"};
+var INS_P={"zhenyu": "<path d=\"M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z\"/><path d=\"M4 19.5c2.5-1 5.5-1 8 0s5.5 1 8 0\"/>", "speaker": "<path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M15.5 9.2a4 4 0 0 1 0 5.6\"/><path d=\"M18 6.8a7.4 7.4 0 0 1 0 10.4\"/>", "hisPhone": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2.6\"/><path d=\"M12 14.8c-1.6-1.1-2.6-2-2.6-3.1 0-.9.7-1.5 1.5-1.5.5 0 .9.2 1.1.6.2-.4.6-.6 1.1-.6.8 0 1.5.6 1.5 1.5 0 1.1-1 2-2.6 3.1z\"/><path d=\"M10.8 18.4h2.4\"/>", "appearance": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><circle cx=\"7.6\" cy=\"10.6\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"9.8\" cy=\"7.4\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.8\" cy=\"7.2\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.4\" cy=\"10\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M16.6 14.8c-1.6 1-3.8.4-5.2 1.6-1 .9-.3 2.4 1.1 2.5\"/>", "iconChange": "<rect x=\"4.5\" y=\"4.5\" width=\"15\" height=\"15\" rx=\"4.2\"/><path d=\"M12 8.2l1.05 2.75L15.8 12l-2.75 1.05L12 15.8l-1.05-2.75L8.2 12l2.75-1.05z\"/>", "widgets": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/>", "flame": "<path d=\"M8.5 14.6A2.5 2.5 0 0 0 11 12.1c0-1.4-.5-2-1-3C8.9 7 9.8 5.1 12 3c.5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.6z\"/>", "avatar": "<circle cx=\"12\" cy=\"12\" r=\"8.8\"/><circle cx=\"12\" cy=\"9.8\" r=\"2.9\"/><path d=\"M6.6 18.4c1-2.4 3-3.5 5.4-3.5s4.4 1.1 5.4 3.5\"/>", "bubbleChange": "<path d=\"M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 19 15.5h-8.6L6 19.6v-4.1H5A1.5 1.5 0 0 1 3.5 14V7A1.5 1.5 0 0 1 5 5.5z\"/><path d=\"M7.6 9.4h7.2M12.8 7.4l2 2-2 2M16.4 12.8H9.2M11.2 10.8l-2 2 2 2\"/>", "fontLib": "<path d=\"M5.2 19.2L12 4.8l6.8 14.4M7.9 14.2h8.2M3.6 19.2h3.2M17.2 19.2h3.2\"/>", "chatBg": "<rect x=\"3.8\" y=\"5\" width=\"16.4\" height=\"14\" rx=\"2.2\"/><circle cx=\"8.8\" cy=\"9.8\" r=\"1.7\"/><path d=\"M3.8 16.8l5.2-5 3.4 3.4 3-3 4.8 4.6\"/>", "nameTag": "<path d=\"M4 4.2h6.8L20 13.4a1.8 1.8 0 0 1 0 2.6l-4 4a1.8 1.8 0 0 1-2.6 0L4.2 10.8z\"/><circle cx=\"8.2\" cy=\"8.4\" r=\"1.25\"/>", "momentsSet": "<rect x=\"3.8\" y=\"4.8\" width=\"16.4\" height=\"13\" rx=\"2.2\"/><path d=\"M3.8 12.6h16.4\"/><circle cx=\"8.6\" cy=\"16.6\" r=\"3.2\"/><path d=\"M13.8 15.4h5M13.8 18.4h3.4\"/>", "dreamManage": "<circle cx=\"9\" cy=\"8.8\" r=\"3.1\"/><path d=\"M3.8 19.4c.7-3 2.7-4.4 5.2-4.4s4.5 1.4 5.2 4.4\"/><circle cx=\"17.2\" cy=\"10\" r=\"2.4\"/><path d=\"M15.6 15.3c2.2-.3 4 1 4.6 3.5\"/>", "probability": "<rect x=\"4.8\" y=\"4.8\" width=\"14.4\" height=\"14.4\" rx=\"4\"/><circle cx=\"9\" cy=\"9\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"9\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"9\" cy=\"15\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"15\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/>", "lockPhone": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2.6\"/><rect x=\"9.7\" y=\"12.2\" width=\"4.6\" height=\"3.8\" rx=\"1\"/><path d=\"M10.7 12.2V10.7a1.3 1.3 0 0 1 2.6 0v1.5\"/><circle cx=\"12\" cy=\"14.1\" r=\".85\" fill=\"currentColor\" stroke=\"none\"/>", "ban": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M6 6l12 12\"/>", "cardLib": "<path d=\"M8.4 5.2h9.4a2 2 0 0 1 2 2v9.4\"/><rect x=\"4.2\" y=\"8.2\" width=\"13.6\" height=\"11.6\" rx=\"2.2\"/><path d=\"M7.6 12.2h6.8M7.6 15.6h4.6\"/>", "voiceLib": "<path d=\"M5.5 10v4M9 7v10M12.5 9v6M16 5.8v12.4M19.5 10.4v3.2\"/>", "sticker": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><circle cx=\"9\" cy=\"10\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"10\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M8.4 13.9a5 5 0 0 0 7.2 0\"/>", "standeeLib": "<path d=\"M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16\"/><circle cx=\"12\" cy=\"7.4\" r=\"2.1\"/><path d=\"M12 9.8v4.6M8.8 12.2L12 11l3.2 1.2M12 14.4L9.7 19.6M12 14.4l2.3 5.2\"/>", "chatReply": "<path d=\"M8.5 4.6h9A2.4 2.4 0 0 1 19.9 7v6.4a2.4 2.4 0 0 1-2.4 2.4h-6.2l-3.4 3v-3H8.5A2.4 2.4 0 0 1 6.1 13.4V7A2.4 2.4 0 0 1 8.5 4.6z\"/><path d=\"M15.6 8.6h-3.4a2.4 2.4 0 0 0-2.4 2.4v1.6M12.4 6.8L10.6 8.6l1.8 1.8\"/>", "lockPwd": "<rect x=\"5.8\" y=\"10.8\" width=\"12.4\" height=\"9.2\" rx=\"2.2\"/><path d=\"M8.8 10.8V8a3.2 3.2 0 0 1 6.4 0v2.8\"/><circle cx=\"9.2\" cy=\"15.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"15.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.8\" cy=\"15.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "bell": "<path d=\"M6 16.4v-5.2a6 6 0 0 1 12 0v5.2l1.4 2.6H4.6z\"/><path d=\"M10 21a2.2 2.2 0 0 0 4 0\"/>", "neteaseCloud": "<path d=\"M7 19.4h9.4a4.2 4.2 0 0 0 .6-8.35A5.8 5.8 0 0 0 6.1 12.6 3.6 3.6 0 0 0 7 19.4z\"/><path d=\"M13.6 15.8V11l3.4-1v4.4\"/><circle cx=\"12\" cy=\"16\" r=\"1.6\"/><circle cx=\"15.4\" cy=\"14.6\" r=\"1.6\"/>", "dataBackup": "<ellipse cx=\"12\" cy=\"5.8\" rx=\"7\" ry=\"2.9\"/><path d=\"M5 5.8v12.4c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9V5.8M5 12c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9\"/>", "announce": "<path d=\"M4 10.6v3.2l10.6 4.6V6z\"/><path d=\"M7 14.4V18a2 2 0 0 0 4 0v-1.6M17.6 9.4a4.4 4.4 0 0 1 0 5.6M19.8 7.2a7.6 7.6 0 0 1 0 10\"/>", "addDesktop": "<rect x=\"5.4\" y=\"3.6\" width=\"13.2\" height=\"16.8\" rx=\"3\"/><path d=\"M12 9v6M9 12h6M10.6 17.6h2.8\"/>", "clearData": "<ellipse cx=\"10.4\" cy=\"6\" rx=\"6.2\" ry=\"2.6\"/><path d=\"M4.2 6v10.6c0 1.45 2.8 2.6 6.2 2.6 1.5 0 2.9-.2 4-.6M4.2 11.3c0 1.45 2.8 2.6 6.2 2.6 1.5 0 2.9-.2 4-.6\"/><circle cx=\"17.6\" cy=\"17.6\" r=\"3.6\"/><path d=\"M16.2 16.2l2.8 2.8M19 16.2l-2.8 2.8\"/>", "wechat": "<rect x=\"3.6\" y=\"4.6\" width=\"12.4\" height=\"9.6\" rx=\"4.8\"/><path d=\"M6.8 13.9L5.9 16.9l3.5-2.7\"/><rect class=\"fillbg\" x=\"9.8\" y=\"10.6\" width=\"10.6\" height=\"8.6\" rx=\"4.3\"/><path d=\"M16.8 19l1 2.5-3.2-2.3\"/><circle cx=\"7.2\" cy=\"9.4\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"10.8\" cy=\"9.4\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.4\" cy=\"14.9\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.8\" cy=\"14.9\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/>", "imessage": "<path d=\"M12 4.2c4.9 0 8.6 3.1 8.6 7.1s-3.7 7.1-8.6 7.1c-1 0-2-.14-2.9-.4L4.6 19.8l1-3.2C4.2 15.2 3.4 13.4 3.4 11.3c0-4 3.7-7.1 8.6-7.1z\"/><circle cx=\"8\" cy=\"11.3\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"11.3\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16\" cy=\"11.3\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>", "moru": "<path d=\"M4.2 18.6c.6-5.6 1.8-11 3.6-11 1.8 0 1.4 4.8 3 4.8s1.8-4.8 3.8-4.8c2 0 1.6 6.2 3.2 8.6 1 1.5 2.6 1.2 3.2-.4\"/><path d=\"M19.8 3.4c.25 1.1.8 1.65 1.9 1.9-1.1.25-1.65.8-1.9 1.9-.25-1.1-.8-1.65-1.9-1.9 1.1-.25 1.65-.8 1.9-1.9z\" fill=\"currentColor\" stroke=\"none\"/>", "chuanxun": "<path d=\"M20.6 3.6L10.8 13.4M20.6 3.6l-6.4 16.8-3.4-7L3.8 9.9z\"/>", "threads": "<path d=\"M19.2 12.4a7.4 7.4 0 1 1-2.3-5.4\"/><circle cx=\"12\" cy=\"12.2\" r=\"3.3\"/><path d=\"M15.3 8.9v5.6a2.2 2.2 0 0 0 4.4 0v-2.1\"/>", "instagram": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4.8\"/><circle cx=\"12\" cy=\"12\" r=\"3.9\"/><circle cx=\"16.9\" cy=\"7.1\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>", "weibo": "<path d=\"M2.8 12.4c2.6-4.1 5.7-6.1 9.2-6.1s6.6 2 9.2 6.1c-2.6 4.1-5.7 6.1-9.2 6.1s-6.6-2-9.2-6.1z\"/><circle cx=\"12\" cy=\"12.4\" r=\"3\"/><path d=\"M16.4 4.6a5.4 5.4 0 0 1 3 3\"/>", "neteaseMusic": "<circle cx=\"11\" cy=\"13\" r=\"7.6\"/><circle cx=\"11\" cy=\"13\" r=\"2.5\"/><path d=\"M14.6 9.6V4.4l4.6-1.1v5\"/><circle cx=\"17.6\" cy=\"8.6\" r=\"1.7\"/>", "call": "<path d=\"M5.2 4h3.6l1.8 4.6-2.3 1.7a12.4 12.4 0 0 0 5.4 5.4l1.7-2.3L20 15.2v3.6a2 2 0 0 1-2.1 2A16.6 16.6 0 0 1 3.2 6.1 2 2 0 0 1 5.2 4z\"/>", "companion": "<path d=\"M4.2 11L12 4.2 19.8 11M6.4 9.2V19a1.4 1.4 0 0 0 1.4 1.4h8.4A1.4 1.4 0 0 0 17.6 19V9.2\"/><path d=\"M12 16.6c-1.9-1.3-3-2.3-3-3.6 0-1 .8-1.7 1.7-1.7.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7.9 0 1.7.7 1.7 1.7 0 1.3-1.1 2.3-3 3.6z\"/>", "letter": "<rect x=\"3.6\" y=\"6\" width=\"16.8\" height=\"12\" rx=\"2.2\"/><path d=\"M4.4 7.2L12 12.8l7.6-5.6\"/>", "questionnaire": "<rect x=\"6\" y=\"4.6\" width=\"12\" height=\"16\" rx=\"2.2\"/><rect x=\"9.4\" y=\"2.8\" width=\"5.2\" height=\"3.6\" rx=\"1.4\"/><path d=\"M8.6 11.4l1.4 1.4 2.4-2.8M14.4 11.2h1.8M8.6 16.6l1.4 1.4 2.4-2.8M14.4 16.4h1.8\"/>", "icity": "<path d=\"M4.6 20.4V9.6h5.6v10.8M10.2 20.4V4.4h6.4v16M16.6 20.4v-7h3v7M3.2 20.4h17.6\"/><circle cx=\"7.4\" cy=\"12.6\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.4\" cy=\"8\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.4\" cy=\"12\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/>", "together": "<rect x=\"3.8\" y=\"7.4\" width=\"16.4\" height=\"11.2\" rx=\"2.6\"/><path d=\"M9.2 7.4L6.2 3.8M14.8 7.4l3-3.6M10.4 10.6l4.4 2.4-4.4 2.4zM8.8 21.2h6.4\"/>", "memo": "<rect x=\"6\" y=\"3.6\" width=\"12\" height=\"16.8\" rx=\"2.2\"/><path d=\"M9.4 8.4h5.2M9.4 12h5.2M9.4 15.6h3.2\"/><circle cx=\"9.4\" cy=\"5.6\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"5.6\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.6\" cy=\"5.6\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/>", "tarot": "<rect x=\"6.6\" y=\"3.4\" width=\"10.8\" height=\"17.2\" rx=\"2.1\"/><rect x=\"8.5\" y=\"5.3\" width=\"7\" height=\"13.4\" rx=\"1.5\"/><path d=\"M12 7.6c.5 2.1 1.3 2.9 3.4 3.4-2.1.5-2.9 1.3-3.4 3.4-.5-2.1-1.3-2.9-3.4-3.4 2.1-.5 2.9-1.3 3.4-3.4z\"/><circle cx=\"9.9\" cy=\"16.6\" r=\".65\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"16.6\" r=\".65\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.1\" cy=\"16.6\" r=\".65\" fill=\"currentColor\" stroke=\"none\"/>", "moonCal": "<rect x=\"4.2\" y=\"5.6\" width=\"15.6\" height=\"14.8\" rx=\"3\"/><path d=\"M4.2 10.2h15.6M8.4 3.8V7M15.6 3.8V7\"/><path d=\"M14.6 18.2A3.9 3.9 0 1 1 9.2 12a3 3 0 0 0 5.4 6.2z\"/><path d=\"M16.4 12.2c.2.95.65 1.4 1.6 1.6-.95.2-1.4.65-1.6 1.6-.2-.95-.65-1.4-1.6-1.6.95-.2 1.4-.65 1.6-1.6z\" fill=\"currentColor\" stroke=\"none\"/>", "sync": "<circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M8.8 8.8a4.5 4.5 0 0 0 0 6.4M15.2 8.8a4.5 4.5 0 0 1 0 6.4M6.2 6.2a8.2 8.2 0 0 0 0 11.6M17.8 6.2a8.2 8.2 0 0 1 0 11.6\"/>", "coupleFlame": "<path d=\"M8.5 14.6A2.5 2.5 0 0 0 11 12.1c0-1.4-.5-2-1-3C8.9 7 9.8 5.1 12 3c.5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.6z\"/><path d=\"M12 17.6c-1.5-1-2.4-1.9-2.4-2.9 0-.8.6-1.4 1.4-1.4.4 0 .8.2 1 .6.2-.4.6-.6 1-.6.8 0 1.4.6 1.4 1.4 0 1-.9 1.9-2.4 2.9z\"/>", "camera": "<rect x=\"3.6\" y=\"7\" width=\"16.8\" height=\"12.6\" rx=\"2.6\"/><path d=\"M9 7l1.3-2.6h3.4L15 7\"/><circle cx=\"12\" cy=\"13.3\" r=\"3.5\"/>", "album": "<path d=\"M8.2 4.4h9.6a2 2 0 0 1 2 2v9.6\"/><rect x=\"4.2\" y=\"8\" width=\"13.6\" height=\"11.6\" rx=\"2.2\"/><circle cx=\"8.6\" cy=\"12\" r=\"1.4\"/><path d=\"M4.2 17.2l4-3.6 2.8 2.6 2.4-2.2 4.4 3.8\"/>", "redPacket": "<rect x=\"7\" y=\"3.4\" width=\"10\" height=\"17.2\" rx=\"2.2\"/><path d=\"M7 8.2c1.8 1.6 8.2 1.6 10 0\"/><circle cx=\"12\" cy=\"12.8\" r=\"2.7\"/><rect x=\"11\" y=\"11.8\" width=\"2\" height=\"2\"/>", "transfer": "<path d=\"M4 8.2h12.6M13.8 5.4L16.6 8.2l-2.8 2.8M20 15.8H7.4M10.2 13l-2.8 2.8 2.8 2.8\"/>", "voice": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.8 11a6.2 6.2 0 0 0 12.4 0M12 17.2v3.6M8.8 20.8h6.4\"/>", "location": "<path d=\"M12 21s-6.6-5.4-6.6-10.6a6.6 6.6 0 0 1 13.2 0C18.6 15.6 12 21 12 21z\"/><circle cx=\"12\" cy=\"10.4\" r=\"2.4\"/>", "contacts": "<rect x=\"5.4\" y=\"3.8\" width=\"12.4\" height=\"16.4\" rx=\"2.2\"/><path d=\"M9.2 3.8v16.4M17.8 8h1.8M17.8 12h1.8M17.8 16h1.8\"/><circle cx=\"13.4\" cy=\"10\" r=\"1.9\"/><path d=\"M10.6 16.6c.5-1.7 1.5-2.5 2.8-2.5s2.3.8 2.8 2.5\"/>", "discover": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M15.6 8.4l-2 5.2-5.2 2 2-5.2z\"/><circle cx=\"12\" cy=\"12\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/>", "me": "<circle cx=\"12\" cy=\"8.2\" r=\"3.6\"/><path d=\"M5 20.2c.8-3.9 3.6-5.7 7-5.7s6.2 1.8 7 5.7\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6.4\"/><path d=\"M15.8 15.8L20.4 20.4\"/>", "more": "<circle cx=\"5\" cy=\"12\" r=\"1.35\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.35\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19\" cy=\"12\" r=\"1.35\" fill=\"currentColor\" stroke=\"none\"/>", "video": "<rect x=\"3.4\" y=\"7\" width=\"12\" height=\"10\" rx=\"2.6\"/><path d=\"M15.4 10.6l5.2-3.4v9.6l-5.2-3.4\"/>", "back": "<path d=\"M14.6 4.8L8 12l6.6 7.2\"/>", "cart": "<path d=\"M3.4 4.8h2.1l2.3 10.8a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2l1.7-7.1H6.6\"/><circle cx=\"9.6\" cy=\"20\" r=\"1.3\"/><circle cx=\"17\" cy=\"20\" r=\"1.3\"/>", "order": "<path d=\"M6.4 3.6h11.2v16.8l-1.9-1.3-1.8 1.3-1.9-1.3-1.8 1.3-1.9-1.3-1.9 1.3z\"/><path d=\"M9.2 8.4h5.6M9.2 12h5.6M9.2 15.6h3.4\"/>", "shipWait": "<path d=\"M4 8l8-4 8 4v8l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v8M8 6l8 4\"/>", "receiveWait": "<path d=\"M12 3.4v6M8.8 6.6L12 9.8l3.2-3.2\"/><path d=\"M4.2 13.2L12 10l7.8 3.2v6.6H4.2zM4.2 13.2h15.6\"/>", "truck": "<rect x=\"3\" y=\"7\" width=\"11\" height=\"9\"/><path d=\"M14 10.2h3.4l3.2 3.2V16H14\"/><circle cx=\"7.2\" cy=\"18.4\" r=\"1.9\"/><circle cx=\"16.8\" cy=\"18.4\" r=\"1.9\"/><path d=\"M9.1 18.4h5.8M3 18.4h2.3M18.7 18.4h1.9\"/>", "favorite": "<path d=\"M7 4h10v16.2l-5-3.9-5 3.9z\"/>", "play": "<path d=\"M8.4 5.2L19 12 8.4 18.8z\"/>", "pause": "<rect x=\"7.4\" y=\"5\" width=\"2.8\" height=\"14\" rx=\"1.2\"/><rect x=\"13.8\" y=\"5\" width=\"2.8\" height=\"14\" rx=\"1.2\"/>", "prev": "<path d=\"M6.4 5.6v12.8M18.6 6L10 12l8.6 6z\"/>", "next": "<path d=\"M17.6 5.6v12.8M5.4 6L14 12l-8.6 6z\"/>", "loop": "<path d=\"M16.8 4.2l3 3-3 3M19.8 7.2H8.4a4 4 0 0 0-4 4v1M7.2 19.8l-3-3 3-3M4.2 16.8h11.4a4 4 0 0 0 4-4v-1\"/>", "shuffle": "<path d=\"M4 6.4h3.4c4.8 0 4.8 11.2 9.6 11.2h3M17.4 14.8l2.8 2.8-2.8 2.8M4 17.6h3.4c1.8 0 2.9-1.6 3.9-3.6M13.2 9.8c.9-1.9 2-3.4 3.8-3.4h3M17.4 3.6l2.8 2.8-2.8 2.8\"/>", "download": "<path d=\"M12 4v10.6M7.6 10.4L12 14.8l4.4-4.4M5 16.4v3.4h14v-3.4\"/>", "cached": "<rect x=\"7\" y=\"3.6\" width=\"10\" height=\"16.8\" rx=\"2.2\"/><path d=\"M9.8 12.4l1.8 1.8 3-3.4\"/>", "like": "<path d=\"M12 20.2C7 16.8 4.2 13.9 4.2 10.4 4.2 8 6 6.2 8.3 6.2c1.5 0 2.9.8 3.7 2 .8-1.2 2.2-2 3.7-2 2.3 0 4.1 1.8 4.1 4.2 0 3.5-2.8 6.4-7.8 9.8z\"/>", "comment": "<path d=\"M5 5.2h14a1.6 1.6 0 0 1 1.6 1.6v7.4a1.6 1.6 0 0 1-1.6 1.6h-8.2L6.4 19.6v-3.8H5a1.6 1.6 0 0 1-1.6-1.6V6.8A1.6 1.6 0 0 1 5 5.2z\"/><path d=\"M7.4 9.4h9.2M7.4 12.6h5.8\"/>", "repost": "<circle cx=\"6\" cy=\"12\" r=\"2.6\"/><circle cx=\"17.4\" cy=\"5.8\" r=\"2.6\"/><circle cx=\"17.4\" cy=\"18.2\" r=\"2.6\"/><path d=\"M8.3 10.7l6.8-3.7M8.3 13.3l6.8 3.7\"/>", "publish": "<rect x=\"4.8\" y=\"4.8\" width=\"14.4\" height=\"14.4\" rx=\"3.4\"/><path d=\"M12 8.8v6.4M8.8 12h6.4\"/>", "trash": "<path d=\"M4.6 7h14.8M9.4 7V5a1.6 1.6 0 0 1 1.6-1.6h2A1.6 1.6 0 0 1 14.6 5v2M6.8 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.4h5.4a1.6 1.6 0 0 0 1.6-1.4L17.2 7M10 11v5.4M14 11v5.4\"/>", "edit": "<path d=\"M5 19.2l1-4.1L16.4 4.7a2.1 2.1 0 0 1 3 3L9.1 18.2z\"/><path d=\"M14.6 6.5l3 3\"/>", "add": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M12 8.6v6.8M8.6 12h6.8\"/>", "save": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"16\" rx=\"2.2\"/><path d=\"M8.4 4v5h7.2V4M8.4 20v-6.4h7.2V20\"/>", "backup": "<path d=\"M7 19.6h9.4a4.2 4.2 0 0 0 .6-8.35A5.8 5.8 0 0 0 6.1 12.8 3.6 3.6 0 0 0 7 19.6z\"/><path d=\"M12 16.4V11M9.6 13.2L12 10.8l2.4 2.4\"/>", "restore": "<path d=\"M4.6 9.4A8.4 8.4 0 1 1 3.8 14\"/><path d=\"M3.8 4.8v4.8h4.8M12 8.2V12l2.8 1.8\"/>", "merge": "<circle cx=\"6.4\" cy=\"5\" r=\"2.2\"/><circle cx=\"17.6\" cy=\"5\" r=\"2.2\"/><path d=\"M6.4 7.2v3.4c0 3.4 5.6 3.6 5.6 7v1.6M17.6 7.2v3.4c0 3.4-5.6 3.6-5.6 7\"/><path d=\"M9.2 16.6L12 19.4l2.8-2.8\"/>", "eraser": "<path d=\"M6.2 15.8l7.6-9.4a1.9 1.9 0 0 1 2.8-.2l2.6 2.6a1.9 1.9 0 0 1 .1 2.7l-4.9 5.3H8.6z\"/><path d=\"M4 20.2h16.4\"/>", "lock": "<rect x=\"5.8\" y=\"10.8\" width=\"12.4\" height=\"9.2\" rx=\"2.2\"/><path d=\"M8.8 10.8V8a3.2 3.2 0 0 1 6.4 0v2.8\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.15\"/><path d=\"M12 15.7v1.6\"/>", "toggle": "<rect x=\"3.4\" y=\"8\" width=\"17.2\" height=\"8\" rx=\"4\"/><circle cx=\"16.2\" cy=\"12\" r=\"2.6\"/>", "importIcon": "<path d=\"M12 3.8v9M8.6 9.6L12 13l3.4-3.4\"/><path d=\"M4.6 14.6v4.2a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-4.2\"/>", "exportIcon": "<path d=\"M12 12.8v-9M8.6 7L12 3.6 15.4 7\"/><path d=\"M4.6 14.6v4.2a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-4.2\"/>", "folder": "<path d=\"M3.8 7.4a1.8 1.8 0 0 1 1.8-1.8h4l2.2 2.6h6.6a1.8 1.8 0 0 1 1.8 1.8v7.6a1.8 1.8 0 0 1-1.8 1.8H5.6a1.8 1.8 0 0 1-1.8-1.8z\"/><path d=\"M12 11.4v4M10 13.4h4\"/>", "settings": "<polygon points=\"21.20,12.00 21.16,12.90 21.02,13.79 18.70,14.03 18.47,14.68 18.17,15.30 17.82,15.89 17.41,16.44 18.51,18.51 17.84,19.11 17.11,19.65 15.30,18.17 14.68,18.47 14.03,18.70 13.37,18.87 12.69,18.97 12.00,21.20 11.10,21.16 10.21,21.02 9.97,18.70 9.32,18.47 8.70,18.17 8.11,17.82 7.56,17.41 5.49,18.51 4.89,17.84 4.35,17.11 5.83,15.30 5.53,14.68 5.30,14.03 5.13,13.37 5.03,12.69 2.80,12.00 2.84,11.10 2.98,10.21 5.30,9.97 5.53,9.32 5.83,8.70 6.18,8.11 6.59,7.56 5.49,5.49 6.16,4.89 6.89,4.35 8.70,5.83 9.32,5.53 9.97,5.30 10.63,5.13 11.31,5.03 12.00,2.80 12.90,2.84 13.79,2.98 14.03,5.30 14.68,5.53 15.30,5.83 15.89,6.18 16.44,6.59 18.51,5.49 19.11,6.16 19.65,6.89 18.17,8.70 18.47,9.32 18.70,9.97 18.87,10.63 18.97,11.31\"/><circle cx=\"12\" cy=\"12\" r=\"3.1\"/>"};
 Object.assign(INS_P,{
 kinCard:'<rect x="3" y="6" width="18" height="13" rx="2.6"/><path d="M3 10h18"/><path d="M16.8 16.6c-1.3-.9-2-1.6-2-2.5 0-.7.5-1.2 1.2-1.2.4 0 .7.2.8.5.2-.3.5-.5.8-.5.7 0 1.2.5 1.2 1.2 0 .9-.7 1.6-2 2.5z"/><path d="M6 15.8h4.4"/>',
 wallet:'<path d="M4 7.4A2.4 2.4 0 0 1 6.4 5h11.2a2 2 0 0 1 2 2v1.6"/><rect x="3.6" y="8.6" width="16.8" height="10" rx="2.4"/><path d="M16.4 13.6h.01" stroke-width="2.6"/>',
@@ -7625,7 +7761,7 @@ crown:'<path d="M4.4 17.6L3.6 8l5 3.6L12 5.4l3.4 6.2 5-3.6-.8 9.6z"/><path d="M5
 doc:'<path d="M7 3.6h6.4L18 8.2v12.2H7z"/><path d="M13.2 3.6v4.8H18M9.8 12.4h4.8M9.8 15.8h4.8"/>',
 qq:'<path d="M12 3.8c3 0 5.2 2.6 5.2 6.2 0 2 .8 3.4 1.6 4.6.6.9.4 2-.6 2.4-1.2.5-2.6.2-3.6-.4a7.6 7.6 0 0 1-5.2 0c-1 .6-2.4.9-3.6.4-1-.4-1.2-1.5-.6-2.4.8-1.2 1.6-2.6 1.6-4.6 0-3.6 2.2-6.2 5.2-6.2z"/><circle cx="9.6" cy="9.8" r=".95" fill="currentColor" stroke="none"/><circle cx="14.4" cy="9.8" r=".95" fill="currentColor" stroke="none"/><path d="M10.2 13.2c.6.5 3 .5 3.6 0M8.6 20.4c1-.7 2.2-1 3.4-1s2.4.3 3.4 1"/>'
 });
-var APP_ICON={"wechat": "wechat", "imessage": "imessage", "moru": "moru", "chuanxun": "chuanxun", "threads": "threads", "instagram": "instagram", "weibo": "weibo", "music": "neteaseMusic", "call": "call", "pet": "companion", "settings": "settings", "letter": "letter", "survey": "questionnaire", "icity": "icity", "phone": "hisPhone", "cinema": "together", "notes": "memo", "tarot": "tarot", "period": "moonCal", "tongpin": "sync", "sparkspace": "coupleFlame", "huohua": "coupleFlame", "naemo": "coupleFlame", "naloc": "icity", "nawx": "icity"};
+var APP_ICON={"wechat": "wechat", "imessage": "imessage", "moru": "moru", "chuanxun": "chuanxun", "threads": "threads", "instagram": "instagram", "weibo": "weibo", "music": "neteaseMusic", "call": "call", "pet": "companion", "settings": "settings", "letter": "letter", "survey": "questionnaire", "icity": "icity", "phone": "hisPhone", "cinema": "together", "notes": "memo", "tarot": "tarot", "period": "moonCal", "tongpin": "sync", "sparkspace": "coupleFlame", "huohua": "coupleFlame", "naemo": "coupleFlame", "naloc": "icity", "nawx": "icity", "zhenyu": "zhenyu"};
 function insIcon(k){return '<svg class="ins-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(INS_P[k]||INS_P.sticker)+'</svg>'}
 var INS_EMOJI={"📷": "camera", "🖼": "album", "🧧": "redPacket", "💸": "transfer", "📋": "questionnaire", "😊": "sticker", "🎙": "voice", "📍": "location", "🔍": "search", "⚙": "settings", "🎥": "video", "🛒": "cart", "🛍": "cart", "🧾": "order", "📦": "shipWait", "📥": "receiveWait", "🚚": "truck", "⭐": "favorite", "☆": "favorite", "🔖": "favorite", "▶": "play", "⏸": "pause", "⏮": "prev", "⏭": "next", "🔁": "loop", "🔀": "shuffle", "⬇": "download", "❤": "like", "♥": "like", "💬": "comment", "🗑": "trash", "✎": "edit", "💾": "save", "📁": "folder", "🔒": "lock", "🔐": "lockPwd", "🔔": "bell", "🎀": "iconChange", "🧩": "widgets", "👤": "avatar", "👥": "contacts", "🧭": "discover", "💭": "bubbleChange", "🌄": "chatBg", "🏷": "nameTag", "🎲": "probability", "🚫": "ban", "🗂": "cardLib", "📲": "addDesktop", "📜": "announce", "♫": "neteaseMusic", "📱": "hisPhone", "🫧": "moru", "📝": "memo", "✉": "letter", "☎": "call", "✆": "call", "📞": "call", "🎁": "redPacket", "📌": "favorite", "🏪": "cart", "💌": "letter", "🔊": "speaker", "🎵": "neteaseMusic", "🎶": "neteaseMusic", "☁": "neteaseCloud", "📅": "moonCal", "🌙": "moonCal", "☾": "tarot", "☽": "moonCal", "∞": "sync", "◎": "instagram", "◉": "weibo", "✦": "icity", "☰": "questionnaire", "♡": "like"};
 
@@ -8493,9 +8629,10 @@ tongpin:{n:'同频',g:'∞',open:'tongpinScreen'},
 sparkspace:{n:'情侣火花',g:'♡',open:'sparkSpaceScreen'},
 naemo:{n:'情绪条',g:'♡',open:'emoScreen258'},
 naloc:{n:'地点',g:'◎',open:'locScreen260'},
-nawx:{n:'天气',g:'☀',open:'wxScreen262'}
+nawx:{n:'天气',g:'☀',open:'wxScreen262'},
+zhenyu:{n:'枕语',g:'☾',open:'zyScreen263'}
 };
-window.__s=339;const DEF_LAYOUT=[['wechat','imessage','music','pet','moru','instagram','weibo','call'],['letter','survey','icity','settings','phone','notes','cinema','tarot'],['threads','chuanxun','period','tongpin','sparkspace','naemo','naloc','nawx']];
+window.__s=339;const DEF_LAYOUT=[['wechat','imessage','music','pet','moru','instagram','weibo','call'],['letter','survey','icity','settings','phone','notes','cinema','tarot'],['threads','chuanxun','period','tongpin','sparkspace','naemo','naloc','nawx','zhenyu']];
 function loadLayout(){
 const saved=J('l_layout',null);
 const pages=[[],[],[]];
@@ -12015,7 +12152,8 @@ if(who==='me'){
   av259Row('微博共同','共同账号头像','me',()=>wbAv('co'),()=>wbName('co')),
   av259Row('iCity','头像','me',()=>icMyAv(),()=>IC_PROF.nick||me),
   av259Row('网易云','一起听头像','me',()=>youMusicAv(),()=>{try{return duoMeName()}catch(e){return me}}),
-  av259Row('一起看','头像','me',()=>youMusicAv(),me)
+  av259Row('一起看','头像','me',()=>youMusicAv(),me),
+  av259Row('枕语','头像','me',()=>meAv(),me)
  ];}
 const ch=charObj(who)||firstChar();
 if(!ch)return [];
@@ -12035,6 +12173,7 @@ return [
  av259Row('情绪条','头像',id,base,nm),
  av259Row('地点','头像',id,base,nm),
  av259Row('天气','头像',id,base,nm),
+ av259Row('枕语','头像',id,base,nm),
  av259Row('通话','来电 / 通话头像',id,()=>cCallImg(charById(id)),()=>pcGetOwn('l_call_name',id)||nm)
 ];
 }
@@ -25091,7 +25230,8 @@ im:{n:'iMessage',ic:'✉️',me:'.im-row.mine .im-b,.im-preview-row.mine .im-pre
 wb:{n:'微博 · 私信',ic:'◉',me:'.dm-row.me .dm-bub',him:'.dm-row:not(.me) .dm-bub'},
 ig:{n:'Instagram',ic:'◎',me:'.ig-row.mine .ig-b,.ig-row .ig-qb.ig-qb-me',him:'.ig-row:not(.mine) .ig-b,.ig-row .ig-qb.ig-qb-pet'},
 cnm:{n:'一起看',ic:'▶',me:'.cnm-row.me .cnm-bubble',him:'.cnm-row.him .cnm-bubble'},
-moru:{n:'moru',ic:'🫧',me:'.moru-row.mine .moru-b:not(.moru-money-b):not(.moru-card-b):not(.voice-b):not(.moru-quote-b),.moru-row .moru-quote-b.moru-q-me',him:'.moru-row:not(.mine) .moru-b:not(.moru-money-b):not(.moru-card-b):not(.voice-b):not(.moru-quote-b),.moru-row .moru-quote-b.moru-q-pet'}
+moru:{n:'moru',ic:'🫧',me:'.moru-row.mine .moru-b:not(.moru-money-b):not(.moru-card-b):not(.voice-b):not(.moru-quote-b),.moru-row .moru-quote-b.moru-q-me',him:'.moru-row:not(.mine) .moru-b:not(.moru-money-b):not(.moru-card-b):not(.voice-b):not(.moru-quote-b),.moru-row .moru-quote-b.moru-q-pet'},
+zy:{n:'枕语',ic:'☾',me:'.zy-row.mine .zy-b',him:'.zy-row:not(.mine) .zy-b'}
 };
 var BUB_DRAFT=null,bubView='',bubTab='preset',bubCharId=null,bubDraftChar=null;
 /* v11：气泡按梦角分开。key 是 l_bub_<app>_<charId>，读不到就用旧的全域 l_bub_<app> 当备援；
@@ -25100,7 +25240,8 @@ var BUB_DRAFT=null,bubView='',bubTab='preset',bubCharId=null,bubDraftChar=null;
 function bubStyleCid(a){
 try{
 if(typeof bubView!=='undefined'&&bubView===a&&bubCharId)return bubCharId;
-if(a==='cnm')return (window.__cinema&&window.__cinema.char())||(firstChar()||{}).id||null;
+if(a==='zy')return window.__zyCid||(firstChar()||{}).id||null;
+ if(a==='cnm')return (window.__cinema&&window.__cinema.char())||(firstChar()||{}).id||null;
 if(a==='moru')return MORU_CHAR||(firstChar()||{}).id||null;
 if(a==='im')return (imChar()||{}).id||null;
 if(a==='ig')return (igChar()||{}).id||null;
@@ -25216,7 +25357,7 @@ return out;
 function bubCssText(){
 let css='';
 Object.keys(BUB_APPS).forEach(a=>{try{const e=bubEff(a);
-if(bubSaved(a).quoteFollow===false){const QS={wx:'.chat-message .chat-quote',im:'.im-row .im-quote',wb:'.dm-row .im-quote,.dm-row .quote-block',ig:'.ig-row .ig-qb,.ig-row .im-quote',moru:'.moru-row .moru-quote-b,.moru-row .moru-quote'}[a];
+if(bubSaved(a).quoteFollow===false){const QS={wx:'.chat-message .chat-quote',im:'.im-row .im-quote',wb:'.dm-row .im-quote,.dm-row .quote-block',ig:'.ig-row .ig-qb,.ig-row .im-quote',moru:'.moru-row .moru-quote-b,.moru-row .moru-quote',zy:'.zy-row .zy-quote'}[a];
 if(QS)css+=QS+'{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important}\n';}
 if(e.on&&e.css.trim()){const A=BUB_APPS[a],rs=':where('+A.me+','+A.him+')';
 css+=rs+'::before,'+rs+'::after{content:none!important;position:static!important;display:inline!important;width:auto!important;height:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;border:0 none!important;background:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;filter:none!important}\n';
@@ -25249,6 +25390,7 @@ if(a==='im'){const id=imBubbleStyle(cid);return (IM_BUBBLE_STYLES.find(s=>s.id==
 if(a==='ig')return (IG_THEMES.find(t=>t.id===igThemeId(cid))||{}).name||'默认';
 if(a==='wb')return (WB_THEMES.find(t=>t.id===wbThemeId(cid))||{}).name||'默认';
 }catch(e){}
+if(a==='zy')return window.zy263PresetName?window.zy263PresetName(typeof cid!=='undefined'?cid:null):'奶油灰';
 if(a==='cnm')return '一起看默认';
 if(a==='moru')return 'moru 玻璃';
 return '微信经典';
@@ -25294,7 +25436,7 @@ home.append(mel('div','bub-tip','先选一位梦角，再选要更换气泡的 A
 const list=loadCharacters();
 if(!bubCharId||!charById(bubCharId))bubCharId=list.length?list[0].id:null;
 if(!list.length){home.append(mel('div','subnote','还没有梦角：先去「梦角管理」新增一位，就能给他换气泡。'));return}
-list.forEach(ch=>{home.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:ch.name,sub:'微信 · iMessage · 微博 · Instagram · moru · 一起看'+(ch.id===bubCharId?' · 正在设置':''),on:ch.id===bubCharId,fn:()=>{bubCharId=ch.id;bubRenderHome()}}))});
+list.forEach(ch=>{home.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:ch.name,sub:'微信 · iMessage · 微博 · Instagram · moru · 一起看 · 枕语'+(ch.id===bubCharId?' · 正在设置':''),on:ch.id===bubCharId,fn:()=>{bubCharId=ch.id;bubRenderHome()}}))});
 Object.keys(BUB_APPS).forEach(a=>{
 const A=BUB_APPS[a];const b=mel('button','bub-app');
 const tx=mel('div');tx.append(mel('b','',A.n),mel('small','',bubStatus(a,bubCharId)));
@@ -25322,6 +25464,7 @@ else if(a==='im'){const r=mel('div','im-row'+(me?' mine':''));const b=mel('div',
 else if(a==='ig'){const r=mel('div','ig-row'+(me?' mine':''));const wp=mel('div','ig-wrap');if(me)wp.append(mel('div','ig-qb ig-qb-pet','引用他的消息'));wp.append(mel('div','ig-b',t));r.append(wp);box.append(r)}
 else if(a==='cnm'){const r=mel('div','cnm-row '+(me?'me':'him'));if(!me)r.append(mel('div','cnm-av','梦'));r.append(mel('div','cnm-bubble',t));box.append(r)}
 else if(a==='moru'){const r=mel('div','moru-row'+(me?' mine':''));const col=mel('div','moru-col');if(me)col.append(mel('div','moru-quote-b moru-q-pet','引用他的消息'));col.append(mel('div','moru-b',t));r.append(col);box.append(r)}
+else if(a==='zy'){const r=mel('div','zy-row'+(me?' mine':''));const col=mel('div','zy-col');col.append(mel('div','zy-b',t));if(me)col.append(mel('div','zy-quote','引用他的消息'));r.append(col);box.append(r)}
 else{const r=mel('div','dm-row'+(me?' me':''));const av=mel('img');setImg(av,me?meAv():petAv());r.append(av,mel('div','dm-bub',t));box.append(r)}
 });
 return box;
@@ -25355,6 +25498,8 @@ const b=btn('使用一起看默认气泡',()=>{bubSet('cnm',{on:false});bubApply
 }else if(a==='moru'){
 card.append(mel('h3','','moru 玻璃气泡'),mel('p','','moru 聊天气泡是自用站原样的半透玻璃样式。想换成别的样子，切到「自定义 CSS」，里面有现成模板可以一键套用。'));
 const b=btn('使用 moru 玻璃样式',()=>{bubSet('moru',{on:false});bubApplyAll();bubDrawEditor('moru');toast('已切回 moru 玻璃气泡')});b.style.marginTop='10px';card.append(b);
+}else if(a==='zy'){
+if(window.zy263Presets)window.zy263Presets(card,typeof bubCharId!=='undefined'?bubCharId:null);
 }else{
 const list=a==='im'?IM_BUBBLE_STYLES:a==='ig'?IG_THEMES:WB_THEMES;
 const cur=a==='im'?imBubbleStyle():a==='ig'?igThemeId():wbThemeId();
@@ -30564,7 +30709,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-262*/
+/*SY_MAIN_END_20261226-263*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -30640,7 +30785,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-262',SY_SW_VER=421;
+var SY_VERSION='20261226-263',SY_SW_VER=422;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -37774,5 +37919,524 @@ window.wx262Open=wx262Open;
 
 <script>/*262 天气開啟渲染+預設包落盤*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='wxScreen262'&&last!=='wxScreen262'&&window.wx262Open)window.wx262Open();last=id}try{new MutationObserver(chk).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="nawx"]');if(ic)setTimeout(chk,60)},true);
 var _r=na_renderWxPack;na_renderWxPack=function(){_r();wx262SavePack()};})();</script>
+<script>
+/*263 枕语:选角页(冷灰白白卡)->按梦角独立聊天;回复只抽用户自己的字卡池,空池不发,无预设句。
+ 数据 l_zhenyu_v1 经 lsSet(LSX/SyStore)落盘,按梦角隔离;头像/昵称走 av259/nick259「枕语」行;
+ 气泡预设在本模块,自定义 CSS 走 BUB_APPS.zy(.me/.him)。*/
+(function(){
+'use strict';
+var ZY_KEY='l_zhenyu_v1';
+var ZY_PRESETS=[
+ {id:'cream',n:'奶油灰'},
+ {id:'coldgrey',n:'冷灰白'},
+ {id:'mistblue',n:'雾蓝'},
+ {id:'sakura',n:'樱粉'},
+ {id:'mint',n:'薄荷'},
+ {id:'apricot',n:'暖杏'},
+ {id:'night',n:'深灰夜'}
+];
+var zyCid=null,zyQuote=null,zyTab='sticker',zyCat='',zyTimers={},zyMenuMsg=null;
+var zyRec=null,zyRecChunks=[],zyRecStart=0,zyRecTranscript='',zyRecog=null,zyAudio=null;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function isMulti(){try{return typeof loadCharacters==='function'}catch(e){return false}}
+function zyState(){try{var v=JSON.parse(ls(ZY_KEY)||'null');if(v&&typeof v==='object'){if(!v.chars)v.chars={};return v}}catch(e){}return{selWall:'',chars:{}}}
+function zySave(st){try{lsSet(ZY_KEY,JSON.stringify(st))}catch(e){try{toast('存储空间不足，枕语未能保存')}catch(_){}}}
+function zyCharState(st,cid){if(!st.chars[cid])st.chars[cid]={msgs:[],wall:'',preset:'cream'};var c=st.chars[cid];if(!Array.isArray(c.msgs))c.msgs=[];return c}
+function zyChars(){
+ if(isMulti()){
+  return loadCharacters().map(function(c){
+   var av='',nm=c.name||'梦角';
+   try{av=av259Get('枕语',c.id,cAvatar(charById(c.id)))}catch(e){av=c.avatar||''}
+   try{nm=nick259Get('枕语',c.id,nm)||nm}catch(e){}
+   return{id:c.id,name:nm,avatar:av};
+  });
+ }
+ var nm2='L',av2='';
+ try{nm2=nick259Get('枕语','pet',petName())||petName()}catch(e){try{nm2=petName()}catch(_){}}
+ try{av2=av259Get('枕语','pet',petAv())}catch(e){try{av2=petAv()}catch(_){}}
+ return[{id:'pet',name:nm2,avatar:av2}];
+}
+function zyMeAvatar(){try{return av259Get('枕语','me',meAv())}catch(e){try{return meAv()}catch(_){return ''}}}
+function zyChar(cid){var l=zyChars();for(var i=0;i<l.length;i++)if(l[i].id===cid)return l[i];return l[0]||null}
+function zyPresetOf(cid){
+ var st=zyState(),c=st.chars[cid||zyCid||'pet'];
+ var id=(c&&c.preset)||'cream';
+ for(var i=0;i<ZY_PRESETS.length;i++)if(ZY_PRESETS[i].id===id)return ZY_PRESETS[i];
+ return ZY_PRESETS[0];
+}
+window.zy263PresetName=function(cid){return zyPresetOf(cid||zyCid).n};
+/* 设置->APP气泡更换->枕语 预设页(由 bubDrawPresets 分支调用) */
+window.zy263Presets=function(card,cid){
+ var target=cid||zyCid||(zyChars()[0]||{}).id;
+ var h=document.createElement('h3');h.textContent='枕语预设气泡（共 '+ZY_PRESETS.length+' 款）';card.append(h);
+ var p=document.createElement('p');p.textContent='方气泡配色，选一款就用在枕语聊天里；想自己改，切到「自定义 CSS」。';card.append(p);
+ var pills=document.createElement('div');pills.className='ig-style-pills';
+ var cur=zyPresetOf(target).id;
+ ZY_PRESETS.forEach(function(t){
+  var b=document.createElement('button');b.className='im-style-pill'+(t.id===cur?' on':'');b.textContent=t.n;
+  b.onclick=function(){
+   var st=zyState();zyCharState(st,target).preset=t.id;zySave(st);
+   try{bubSet('zy',{on:false})}catch(e){}
+   try{bubApplyAll()}catch(e){}
+   try{bubDrawEditor('zy')}catch(e){}
+   zyApplyPreset();
+   try{toast('已切换为「'+t.n+'」')}catch(e){}
+  };
+  pills.append(b);
+ });
+ card.append(pills);
+};
+function zyApplyPreset(){
+ var v=$('zyChatView');if(!v)return;
+ v.setAttribute('data-zy-preset',zyPresetOf(zyCid).id);
+}
+function zyRenderSel(){
+ var list=$('zySelList');if(!list)return;
+ try{if(typeof ls==='undefined')return}catch(e){return}
+ var st=zyState();
+ var sel=$('zySelView');
+ if(sel)sel.style.backgroundImage=st.selWall?'url("'+st.selWall+'")':'';
+ list.innerHTML='';
+ var chars=zyChars();
+ if(!chars.length){
+  var e=document.createElement('div');e.className='zy-empty';e.textContent='还没有梦角，先去梦角管理新增一位。';list.append(e);return;
+ }
+ chars.forEach(function(c){
+  var b=document.createElement('button');b.className='zy-card';b.type='button';b.setAttribute('data-zy-char',c.id);
+  var im=document.createElement('img');im.alt='';im.src=c.avatar||'';
+  var nm=document.createElement('span');nm.className='zy-cname';nm.textContent=c.name;
+  var ch=document.createElement('span');ch.className='zy-chev';ch.textContent='›';
+  b.append(im,nm,ch);
+  b.onclick=function(){zyOpenChat(c.id)};
+  list.append(b);
+ });
+}
+function zyOpenChat(cid){
+ var c=zyChar(cid);if(!c)return;
+ zyCid=c.id;window.__zyCid=c.id;zyQuote=null;zyQuoteChip();
+ $('zyChatTitle').textContent=c.name;
+ $('zySelView').classList.add('hidden');
+ $('zyChatView').classList.remove('hidden');
+ var st=zyState(),cs=zyCharState(st,c.id);
+ $('zyChatView').style.backgroundImage=cs.wall?'url("'+cs.wall+'")':'';
+ zyApplyPreset();
+ zyRenderMsgs(true);
+}
+window.zy263OpenChat=zyOpenChat;
+function zyBackSel(){
+ zyCid=null;window.__zyCid=null;zyQuote=null;zyQuoteChip();zyClosePanel();zyHideMenu();
+ $('zyChatView').classList.add('hidden');
+ $('zySelView').classList.remove('hidden');
+ zyRenderSel();
+}
+function zyDayLabel(ts){
+ var d=new Date(ts),now=new Date();
+ var same=function(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()};
+ if(same(d,now))return '今天';
+ var y=new Date(now.getTime()-86400000);
+ if(same(d,y))return '昨天';
+ return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';
+}
+function zyTime(ts){var d=new Date(ts);return (d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()}
+var ZY_QMARK='<svg class="zy-qmark" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 1.5v8q0 5 5 5h4"/></svg>';
+var ZY_VOICE_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>';
+function zyMsgText(m){
+ if(m.kind==='sticker')return '[表情包]';
+ if(m.kind==='voice')return '[语音]';
+ return m.text||'';
+}
+function zyRenderMsgs(scroll){
+ var box=$('zyMsgs');if(!box||!zyCid)return;
+ var st=zyState(),cs=zyCharState(st,zyCid);
+ var c=zyChar(zyCid),meAvSrc=zyMeAvatar();
+ box.innerHTML='';
+ var lastDay='';
+ cs.msgs.forEach(function(m){
+  var day=zyDayLabel(m.ts||Date.now());
+  if(day!==lastDay){
+   lastDay=day;
+   var dp=document.createElement('div');dp.className='zy-date';
+   var ds=document.createElement('span');ds.textContent=day;dp.append(ds);box.append(dp);
+  }
+  if(m.kind==='sys'){
+   var sy=document.createElement('div');sy.className='zy-sys';sy.textContent=m.text||'';box.append(sy);return;
+  }
+  var mine=m.who==='me';
+  var row=document.createElement('div');row.className='zy-row'+(mine?' mine':'');row.setAttribute('data-zy-msg',m.id);
+  var av=document.createElement('img');av.className='zy-av';av.alt='';av.src=mine?meAvSrc:(c?c.avatar:'');
+  var col=document.createElement('div');col.className='zy-col';
+  var line=document.createElement('div');line.className='zy-bline';
+  var bub=document.createElement('div');bub.className='zy-b';
+  if(m.kind==='sticker'){
+   bub.classList.add('zy-sticker');
+   var sim=document.createElement('img');sim.alt='表情包';sim.src=m.src||'';bub.append(sim);
+  }else if(m.kind==='voice'){
+   bub.classList.add('zy-voice');
+   bub.innerHTML=ZY_VOICE_ICO+'<span class="zy-vdur">'+Math.max(1,Math.round(m.dur||1))+'″</span>';
+   bub.onclick=function(){zyPlayVoice(m)};
+  }else{
+   bub.textContent=m.text||'';
+  }
+  var tm=document.createElement('span');tm.className='zy-time';tm.textContent=zyTime(m.ts||Date.now());
+  line.append(bub,tm);col.append(line);
+  if(m.quote&&m.quote.text){
+   var qw=document.createElement('div');qw.className='zy-quote-wrap';
+   var q=document.createElement('div');q.className='zy-quote';
+   q.innerHTML='<b>'+esc(m.quote.name||'')+'</b> '+esc(m.quote.text);
+   qw.innerHTML=ZY_QMARK;qw.append(q);col.append(qw);
+  }
+  if(m.kind==='voice'&&m.showTrans){
+   var tr=document.createElement('div');tr.className='zy-trans';
+   tr.textContent=m.transcript||'这条语音没有转写文字。';col.append(tr);
+  }
+  row.append(av,col);box.append(row);
+  zyBindLongPress(bub,m);
+ });
+ if(scroll!==false)box.scrollTop=box.scrollHeight;
+}
+function zyPush(cid,msg){
+ var st=zyState(),cs=zyCharState(st,cid);
+ msg.id=msg.id||('zy'+Date.now().toString(36)+Math.random().toString(36).slice(2,7));
+ msg.ts=msg.ts||Date.now();
+ cs.msgs.push(msg);zySave(st);
+ if(cid===zyCid)zyRenderMsgs(true);
+ return msg;
+}
+function zyPoolReply(cid){
+ /* 只抽用户自己的字卡:私屿 randomCard(cid) 本就按梦角池;自用 getCards 空池会兜底默认句,必须绕开,只读 CL/PCL。 */
+ try{
+  if(isMulti()){
+   var t=randomCard(cid);
+   return (typeof t==='string'&&t.trim())?t:'';
+  }
+  var pool=[];
+  try{(CL.cards||[]).forEach(function(x){if(x&&x.t&&String(x.t).trim())pool.push(x.t)})}catch(e){}
+  try{(PCL.cards||[]).forEach(function(x){if(x&&x.t&&String(x.t).trim())pool.push(x.t)})}catch(e){}
+  if(!pool.length)return '';
+  return pool[Math.floor(Math.random()*pool.length)];
+ }catch(e){return ''}
+}
+function zyReplyNow(cid){
+ var t=zyPoolReply(cid);
+ if(!t)return null;
+ return zyPush(cid,{who:'him',kind:'text',text:t});
+}
+window.zy263ReplyNow=zyReplyNow;
+function zyScheduleReply(cid){
+ if(zyTimers[cid])clearTimeout(zyTimers[cid]);
+ var delay=1200;
+ try{delay=isMulti()?randomReplyDelayMs(cid):randomReplyDelayMs()}catch(e){}
+ if(!(delay>=0))delay=1200;
+ zyTimers[cid]=setTimeout(function(){delete zyTimers[cid];zyReplyNow(cid)},delay);
+}
+function zySendText(text){
+ text=String(text||'').trim();
+ if(!text||!zyCid)return null;
+ var msg={who:'me',kind:'text',text:text};
+ if(zyQuote)msg.quote=zyQuote;
+ zyQuote=null;zyQuoteChip();
+ var m=zyPush(zyCid,msg);
+ zyScheduleReply(zyCid);
+ return m;
+}
+window.zy263Send=zySendText;
+function zySendSticker(src){
+ if(!src||!zyCid)return;
+ var msg={who:'me',kind:'sticker',src:src};
+ if(zyQuote)msg.quote=zyQuote;
+ zyQuote=null;zyQuoteChip();
+ zyPush(zyCid,msg);
+ zyScheduleReply(zyCid);
+}
+function zyQuoteChip(){
+ var chip=$('zyQuoteChip');if(!chip)return;
+ if(zyQuote){
+  chip.classList.add('on');
+  $('zyQuoteChipTx').textContent='引用 '+(zyQuote.name||'')+'：'+zyQuote.text;
+ }else chip.classList.remove('on');
+}
+/* ---- 长按菜单:引用/复制/撤回/删除(+语音转文字) ---- */
+function zyBindLongPress(el,m){
+ var timer=0,sx=0,sy=0;
+ el.addEventListener('pointerdown',function(e){
+  sx=e.clientX;sy=e.clientY;
+  clearTimeout(timer);
+  timer=setTimeout(function(){zyShowMenu(m,el)},480);
+ });
+ ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+  el.addEventListener(ev,function(){clearTimeout(timer)});
+ });
+ el.addEventListener('pointermove',function(e){
+  if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)clearTimeout(timer);
+ });
+ el.addEventListener('contextmenu',function(e){e.preventDefault();zyShowMenu(m,el)});
+}
+function zyHideMenu(){var mn=$('zyMenu263');if(mn)mn.classList.remove('on');zyMenuMsg=null}
+function zyShowMenu(m,el){
+ var mn=$('zyMenu263');if(!mn)return;
+ zyMenuMsg=m;mn.innerHTML='';
+ var items=[['引用',function(){zyDoQuote(m)}],['复制',function(){zyDoCopy(m)}]];
+ if(m.who==='me')items.push(['撤回',function(){zyDoRecall(m)}]);
+ if(m.kind==='voice')items.push(['转文字',function(){zyDoTrans(m)}]);
+ items.push(['删除',function(){zyDoDelete(m)}]);
+ items.forEach(function(it){
+  var b=document.createElement('button');b.type='button';b.textContent=it[0];
+  b.onclick=function(){zyHideMenu();it[1]()};
+  mn.append(b);
+ });
+ mn.classList.add('on');
+ var r=el.getBoundingClientRect();
+ var mw=mn.offsetWidth,mh=mn.offsetHeight;
+ var x=Math.min(Math.max(8,r.left+r.width/2-mw/2),window.innerWidth-mw-8);
+ var y=r.top-mh-8;if(y<8)y=r.bottom+8;
+ mn.style.left=x+'px';mn.style.top=y+'px';
+}
+function zyDoQuote(m){
+ var c=zyChar(zyCid);
+ zyQuote={text:zyMsgText(m),name:m.who==='me'?(function(){try{return userName()}catch(e){return '我'}})():(c?c.name:'')};
+ zyQuoteChip();
+ var inp=$('zyInput');if(inp)inp.focus();
+}
+function zyDoCopy(m){
+ var t=zyMsgText(m);
+ function done(){try{toast('已复制')}catch(e){}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(t).then(done,function(){zyCopyFallback(t);done()});
+ }else{zyCopyFallback(t);done()}
+}
+function zyCopyFallback(t){
+ var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';
+ document.body.append(ta);ta.select();
+ try{document.execCommand('copy')}catch(e){}
+ ta.remove();
+}
+function zyMutateMsg(id,fn){
+ var st=zyState(),cs=zyCharState(st,zyCid);
+ for(var i=0;i<cs.msgs.length;i++)if(cs.msgs[i].id===id){fn(cs.msgs,i);break}
+ zySave(st);zyRenderMsgs(false);
+}
+function zyDoRecall(m){
+ zyMutateMsg(m.id,function(msgs,i){
+  msgs[i]={id:m.id,who:'sys',kind:'sys',text:'你撤回了一条消息',ts:m.ts};
+ });
+}
+function zyDoDelete(m){
+ zyMutateMsg(m.id,function(msgs,i){msgs.splice(i,1)});
+}
+function zyDoTrans(m){
+ zyMutateMsg(m.id,function(msgs,i){msgs[i].showTrans=!msgs[i].showTrans});
+}
+/* ---- 表情包 / 颜文字 / emoji 面板 ---- */
+function zyClosePanel(){var p=$('zyPanel');if(p)p.classList.remove('on')}
+function zyRenderPanel(){
+ var grid=$('zyGrid'),cats=$('zyCats');if(!grid)return;
+ document.querySelectorAll('#zyPanel [data-zy-tab]').forEach(function(b){
+  b.classList.toggle('on',b.getAttribute('data-zy-tab')===zyTab);
+ });
+ grid.innerHTML='';cats.innerHTML='';
+ grid.className='zy-grid'+(zyTab==='emo'?' zy-emo':'');
+ if(zyTab==='sticker'){
+  var list=[];
+  try{list=getStickers()||[]}catch(e){}
+  if(!list.length){
+   var e=document.createElement('div');e.className='zy-panel-empty';
+   e.textContent='还没有表情包，去设置里导入后就能在这里发。';grid.append(e);return;
+  }
+  list.forEach(function(s){
+   if(!s||!s.src)return;
+   var b=document.createElement('button');b.type='button';b.className='zy-stk';
+   var im=document.createElement('img');im.alt='表情包';im.src=s.src;b.append(im);
+   b.onclick=function(){zySendSticker(s.src)};
+   grid.append(b);
+  });
+  return;
+ }
+ var data=[];
+ try{data=(zyTab==='kao'?KAO_CATS:EMO_CATS)||[]}catch(e){}
+ if(!data.length)return;
+ if(!zyCat||!data.some(function(c){return c[0]===zyCat}))zyCat=data[0][0];
+ data.forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.textContent=c[0];
+  if(c[0]===zyCat)b.classList.add('on');
+  b.onclick=function(){zyCat=c[0];zyRenderPanel()};
+  cats.append(b);
+ });
+ var cur=data.filter(function(c){return c[0]===zyCat})[0];
+ (cur?cur[1]:[]).forEach(function(t){
+  var b=document.createElement('button');b.type='button';b.textContent=t;
+  b.onclick=function(){
+   var inp=$('zyInput');if(!inp)return;
+   inp.value+=t;inp.focus();
+  };
+  grid.append(b);
+ });
+}
+/* ---- 语音:点麦克风开始/停止录音;有语音识别时同步转写 ---- */
+function zyPlayVoice(m){
+ if(!m.src)return;
+ try{
+  if(zyAudio){zyAudio.pause();zyAudio=null}
+  zyAudio=new Audio(m.src);zyAudio.play();
+ }catch(e){}
+}
+function zyMicToggle(){
+ var btn=$('zyMicBtn');
+ if(zyRec&&zyRec.state==='recording'){zyRec.stop();return}
+ if(typeof MediaRecorder==='undefined'||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){
+  try{toast('这个浏览器不支持录音，请用 Safari 或 Chrome 打开')}catch(e){}
+  return;
+ }
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  zyRecChunks=[];zyRecTranscript='';zyRecStart=Date.now();
+  zyRec=new MediaRecorder(stream);
+  zyRec.ondataavailable=function(e){if(e.data&&e.data.size)zyRecChunks.push(e.data)};
+  zyRec.onstop=function(){
+   stream.getTracks().forEach(function(t){t.stop()});
+   if(btn)btn.classList.remove('rec');
+   if(zyRecog){try{zyRecog.stop()}catch(e){}zyRecog=null}
+   var dur=Math.max(1,Math.round((Date.now()-zyRecStart)/1000));
+   var blob=new Blob(zyRecChunks,{type:zyRec.mimeType||'audio/webm'});
+   var rd=new FileReader();
+   rd.onload=function(){
+    if(!zyCid)return;
+    var msg={who:'me',kind:'voice',src:String(rd.result||''),dur:dur,transcript:zyRecTranscript||''};
+    if(zyQuote)msg.quote=zyQuote;
+    zyQuote=null;zyQuoteChip();
+    zyPush(zyCid,msg);
+    zyScheduleReply(zyCid);
+   };
+   rd.readAsDataURL(blob);
+   zyRec=null;
+  };
+  zyRec.start();
+  if(btn)btn.classList.add('rec');
+  try{toast('正在录音，再点一次麦克风发送')}catch(e){}
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){
+   try{
+    zyRecog=new SR();zyRecog.lang='zh-CN';zyRecog.interimResults=false;zyRecog.continuous=true;
+    zyRecog.onresult=function(e){
+     for(var i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal)zyRecTranscript+=e.results[i][0].transcript;
+     }
+    };
+    zyRecog.onerror=function(){};
+    zyRecog.start();
+   }catch(e){zyRecog=null}
+  }
+  setTimeout(function(){if(zyRec&&zyRec.state==='recording')zyRec.stop()},60000);
+ }).catch(function(){
+  try{toast('没有拿到麦克风权限，录不了语音')}catch(e){}
+ });
+}
+/* ---- 壁纸:选角页一份,每位梦角聊天各一份 ---- */
+var zyWallTarget='sel';
+function zyWallMenu(anchor,target){
+ var mn=$('zyWallMenu263');if(!mn)return;
+ zyWallTarget=target;mn.innerHTML='';
+ var st=zyState();
+ var has=target==='sel'?!!st.selWall:!!(zyCid&&st.chars[zyCid]&&st.chars[zyCid].wall);
+ var items=[['更换壁纸',function(){var f=$('zyWallFile');if(f)f.click()}]];
+ if(has)items.push(['清除壁纸',function(){
+  var s2=zyState();
+  if(zyWallTarget==='sel')s2.selWall='';
+  else if(zyCid)zyCharState(s2,zyCid).wall='';
+  zySave(s2);zyRenderSel();
+  if(zyCid)$('zyChatView').style.backgroundImage='';
+ }]);
+ items.forEach(function(it){
+  var b=document.createElement('button');b.type='button';b.textContent=it[0];
+  b.onclick=function(){mn.classList.remove('on');it[1]()};
+  mn.append(b);
+ });
+ mn.classList.add('on');
+ var r=anchor.getBoundingClientRect();
+ mn.style.top=(r.bottom+6)+'px';
+ mn.style.left=Math.min(r.left,window.innerWidth-166)+'px';
+}
+function zyWallFileChanged(file){
+ if(!file)return;
+ var url=URL.createObjectURL(file);
+ var im=new Image();
+ im.onload=function(){
+  URL.revokeObjectURL(url);
+  var max=1200,scale=Math.min(1,max/Math.max(im.width,im.height));
+  var cv=document.createElement('canvas');
+  cv.width=Math.max(1,Math.round(im.width*scale));
+  cv.height=Math.max(1,Math.round(im.height*scale));
+  cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+  var data=cv.toDataURL('image/jpeg',0.82);
+  var st=zyState();
+  if(zyWallTarget==='sel'){st.selWall=data;zySave(st);zyRenderSel()}
+  else if(zyCid){
+   zyCharState(st,zyCid).wall=data;zySave(st);
+   $('zyChatView').style.backgroundImage='url("'+data+'")';
+  }
+  try{toast('壁纸已更换')}catch(e){}
+ };
+ im.onerror=function(){URL.revokeObjectURL(url);try{toast('这张图片读不出来')}catch(e){}};
+ im.src=url;
+}
+/* ---- 初始化:等主程式就绪后绑事件;进画面时刷新选角页 ---- */
+var zyBound=false;
+function zyBind(){
+ if(zyBound)return;
+ var scr=$('zyScreen263');if(!scr)return;
+ zyBound=true;
+ $('zyChatBack').onclick=zyBackSel;
+ $('zySelWallBtn').onclick=function(){zyWallMenu(this,'sel')};
+ $('zyChatWallBtn').onclick=function(){zyWallMenu(this,'chat')};
+ $('zyWallFile').addEventListener('change',function(){
+  zyWallFileChanged(this.files&&this.files[0]);this.value='';
+ });
+ $('zyQuoteChipX').onclick=function(){zyQuote=null;zyQuoteChip()};
+ $('zySendBtn').onclick=function(){
+  var inp=$('zyInput');
+  if(zySendText(inp.value))inp.value='';
+ };
+ $('zyInput').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){e.preventDefault();$('zySendBtn').click()}
+ });
+ $('zyInput').addEventListener('focus',zyClosePanel);
+ $('zyPlusBtn').onclick=function(){
+  var p=$('zyPanel');
+  var on=!p.classList.contains('on');
+  p.classList.toggle('on',on);
+  if(on)zyRenderPanel();
+ };
+ document.querySelectorAll('#zyPanel [data-zy-tab]').forEach(function(b){
+  b.onclick=function(){zyTab=b.getAttribute('data-zy-tab');zyCat='';zyRenderPanel()};
+ });
+ $('zyMicBtn').onclick=zyMicToggle;
+ document.addEventListener('click',function(e){
+  var mn=$('zyMenu263');
+  if(mn&&mn.classList.contains('on')&&!mn.contains(e.target))zyHideMenu();
+  var wm=$('zyWallMenu263');
+  if(wm&&wm.classList.contains('on')&&!wm.contains(e.target)&&e.target.id!=='zySelWallBtn'&&e.target.id!=='zyChatWallBtn'&&!(e.target.closest&&e.target.closest('#zySelWallBtn,#zyChatWallBtn')))wm.classList.remove('on');
+ },true);
+ var last='';
+ function chk(){
+  var a=document.querySelector('.screen.active');
+  var id=a?a.id:'';
+  if(id==='zyScreen263'&&last!=='zyScreen263'){
+   if(!zyCid)zyRenderSel();else zyRenderMsgs(true);
+  }
+  if(id!=='zyScreen263'&&last==='zyScreen263'){zyClosePanel();zyHideMenu()}
+  last=id;
+ }
+ try{new MutationObserver(chk).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}
+ document.addEventListener('click',function(e){
+  var ic=e.target.closest&&e.target.closest('[data-app="zhenyu"]');
+  if(ic)setTimeout(chk,60);
+ },true);
+ zyRenderSel();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',zyBind);
+else zyBind();
+window.zy263RenderSel=zyRenderSel;
+})();
+</script>
+
 </body>
 </html>
