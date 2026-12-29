@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-255">
+<meta name="sy-version" content="20261226-256">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -10589,7 +10589,7 @@ let LOG=[],LOG_CHAR=null;
 let __saveLogT252=0;function __saveLogNow252(){const _id=WX_CHAR||LOG_CHAR;if(!_id)return;lsSet(wxLogKey(_id),JSON.stringify(LOG));if(activeScreen==='wechatScreen'&&wxTab==='chats'&&!wxSubPage)renderWechatSuite()}
 function saveLog(){clearTimeout(__saveLogT252);__saveLogT252=setTimeout(__saveLogNow252,150)} /*252 發送不阻塞*/
 window.__saveLogFlush252=()=>{clearTimeout(__saveLogT252);__saveLogNow252()};
-window.__s=1146;const preview=x=>x.k==='v'?'[语音消息]':x.k==='s'?'[表情包]':x.k==='d'?'[骰子]':x.k==='rp'?'[红包]':x.k==='tf'||x.k==='tfr'?'[转账]':x.k==='img'?'[图片]':x.k==='vid'?'[视频]':x.k==='cg'?'[查岗照片]':x.k==='logi'?'[物流]':x.k==='tg'?'[一起听结算]':String(x.t).slice(0,40);
+window.__s=1146;const preview=x=>x.k==='v'?'[语音消息]':x.k==='s'?'[表情包]':x.k==='d'?'[骰子]':x.k==='rp'?'[红包]':x.k==='tf'||x.k==='tfr'?'[转账]':x.k==='img'?'[图片]':x.k==='vid'?'[视频]':x.k==='cg'?'[查岗照片]':x.k==='logi'?'[物流]':x.k==='tg'?'[一起听结算]':x.k==='cn'?'[一起看邀请]':String(x.t).slice(0,40);
 
 try{$('wxBackList').onclick=()=>{wxSubPage=null;setScreen('wechatScreen')};
 }catch(__e){__rep(__e,1148)}
@@ -10613,7 +10613,7 @@ setImg(av,x.m?meAv():petAv(wxChar()));
 
 const colWrap=document.createElement('div');
 let body;
-if(x.k==='sv'){body=qsvCardEl(x)}else if(x.k==='rp'||x.k==='tf'||x.k==='tfr'){try{body=moneyCard(x)}catch(err){body=document.createElement('div');body.className='chat-bubble';body.textContent='[转账/红包显示异常]'}}else if(x.k==='logi'){body=logiCard(x)}else if(x.k==='tg'){body=tgCard(x)}else if(x.k==='mu'){body=muCard(x)}else if(x.k==='cg'){
+if(x.k==='sv'){body=qsvCardEl(x)}else if(x.k==='rp'||x.k==='tf'||x.k==='tfr'){try{body=moneyCard(x)}catch(err){body=document.createElement('div');body.className='chat-bubble';body.textContent='[转账/红包显示异常]'}}else if(x.k==='logi'){body=logiCard(x)}else if(x.k==='tg'){body=tgCard(x)}else if(x.k==='mu'){body=muCard(x)}else if(x.k==='cn'){body=cnInviteCard(x)}else if(x.k==='cg'){
 body=document.createElement('div');body.className='chat-cg';
 const gi=document.createElement(x.src?'img':'div');if(x.src){gi.src=x.src;gi.onclick=()=>chatImgView(x.src)}else{gi.textContent='🖼 照片数据缺失（可用「合并旧备份」补回）';gi.style.cssText='padding:18px 12px;font-size:12px;color:#94969e;text-align:center'}
 body.append(mel('div','cgh','📍 '+(x.nm||'查岗')+' · 查岗回传'),mel('div','cgp',x.ph||''),gi,mel('div','cgf','现场拍摄 · '+fmtClockOnly(x.ts||Date.now())));
@@ -16539,6 +16539,44 @@ addMsg({m:0,k:'t',t:pick(['这次先不送啦，下次吧。','嗯……这个�
 window.muEvText=function(ev,me){const pn=cName(muChar());
 return({invite:me?'我邀请 '+pn+' 一起听':pn+' 邀请你一起听',accept:me?'我同意了 '+pn+' 的听歌邀请':pn+' 同意了你的听歌邀请',switch:me?'我切了一首歌':pn+' 切了一首歌',pause:me?'我暂停了歌曲':pn+' 暂停了歌曲',play:me?'我开始播放了歌曲':pn+' 开始播放歌曲',decline:me?'我婉拒了 '+pn+' 的听歌邀请':pn+' 暂时没空，婉拒了你的听歌邀请'})[ev]||'一起听歌';
 };
+
+/*256 一起看邀请卡片(跟网易云邀请卡同款):点卡直接接受加入,拒绝在卡上*/
+function cnInvPending(x){try{const p=JSON.parse(ls('l_cinema_his_invite')||'null');return !!(p&&p.item&&x&&p.ts===x.invTs)}catch(e){return false}}
+function cnInviteCard(x){
+const v=x.vid||{};const nm=(typeof cName==='function'&&x.charId?cName(x.charId):'他');
+const d=mel('div','mu-card cn-inv');
+const dt=new Date(x.ts||Date.now()),pd2=n=>String(n).padStart(2,'0');
+const top=mel('div','mu-top');top.append(mel('span','mu-hh','♡♡'),mel('span','','WATCH TOGETHER'),mel('span','mu-time',pd2(dt.getHours())+':'+pd2(dt.getMinutes())));
+const main=mel('div','mu-main');
+const cv=mel('div','mu-cv','▶');
+if(v.pic){const im=document.createElement('img');im.loading='lazy';im.referrerPolicy='no-referrer';im.src=String(v.pic).replace(/^http:/,'https:');im.onerror=()=>im.remove();cv.append(im)}
+cv.append(mel('span','mu-ico','▶'));
+const tx=mel('div','mu-tx');
+const er=mel('div','mu-evrow');const eq=mel('span','mu-eq');eq.append(mel('i'),mel('i'),mel('i'));er.append(eq,mel('div','mu-ev',nm+' 邀请你一起看'));tx.append(er);
+tx.append(mel('div','mu-song',v.title||'一起看影片'),mel('div','mu-art',v.up?('UP '+v.up):'哔哩哔哩'));
+main.append(cv,tx);
+const foot=mel('div','mu-foot');
+const pend=cnInvPending(x);
+foot.append(mel('span','',pend?'接受一起看':'在哔哩哔哩一起看里打开'));
+if(pend){const no=mel('button','cn-inv-no','拒绝');no.type='button';
+no.onclick=e=>{e.stopPropagation();try{if(window.__cinema&&window.__cinema.declineHisInvite)window.__cinema.declineHisInvite()}catch(err){}
+ foot.replaceChildren(mel('span','','已拒绝'),mel('span','','›'))};
+foot.append(no)}else foot.append(mel('span','','›'));
+d.append(top,main,foot);
+d.onclick=()=>{try{
+ if(cnInvPending(x)&&window.__cinema&&window.__cinema.acceptHisInvite&&window.__cinema.acceptHisInvite())return;
+ setScreen('cinemaScreen');
+ if(window.__cinema){try{window.__cinema.setTogether(true,x.charId||undefined)}catch(e){} if(v.bvid||v.aid)window.__cinema.openVideo(v)}
+}catch(e){}};
+return d;
+}
+function cnInviteSend(item,cid,ts){
+const v={bvid:item.bvid||'',aid:item.aid||'',page:item.page||1,title:item.title||'',pic:item.pic||'',up:item.up||''};
+const nm=(typeof cName==='function'&&cid?cName(cid):'他');
+addMsg({k:'cn',m:0,ev:'invite',vid:v,invTs:ts,charId:cid||null,
+ t:'[一起看] '+nm+' 邀请你一起看《'+(v.title||'影片')+'》',ts:Date.now()},{notify:true,charId:cid});
+}
+
 function muCard(x){
 const me=!!x.m,s=x.song||null,pn=petName(wxChar());
 const d=mel('div','mu-card'+(me?' me':''));
@@ -23867,9 +23905,9 @@ wrap.append(moneyCard(x));
 col.append(wrap);
 }else if(x.k==='v'){
 col.append(voiceBubble(x,'moru-b'));
-}else if(x.k==='mu'||x.k==='tg'||x.k==='logi'){
+}else if(x.k==='mu'||x.k==='tg'||x.k==='logi'||x.k==='cn'){
 const wrap=mel('div','moru-b moru-card-b');
-try{wrap.append(x.k==='mu'?muCard(x):x.k==='tg'?tgCard(x):logiCard(x))}catch(err){wrap.append(mel('div','',x.t||''))}
+try{wrap.append(x.k==='mu'?muCard(x):x.k==='cn'?cnInviteCard(x):x.k==='tg'?tgCard(x):logiCard(x))}catch(err){wrap.append(mel('div','',x.t||''))}
 col.append(wrap);
 }else{
 const bub=mel('div','moru-b');
@@ -30297,7 +30335,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-255*/
+/*SY_MAIN_END_20261226-256*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -30373,7 +30411,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-255',SY_SW_VER=414;
+var SY_VERSION='20261226-256',SY_SW_VER=415;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -33507,7 +33545,7 @@ let danmaku=ls('l_cinema_danmaku')==='1';
 let dmTimer=null,feedTab='rec',feedKw='',jsonpMs=8000;
 let together=false,togetherChar=null,inviteBusy=false,inviteMs=null,hisInviteBusy=false,inviteChar=null;
 let hisInvite=J('l_cinema_his_invite',null);
-if(!hisInvite||!hisInvite.item||!(hisInvite.item.bvid||hisInvite.item.aid)||!hisInvite.charId||!charById(hisInvite.charId))hisInvite=null;
+if(!hisInvite||!hisInvite.item||!(hisInvite.item.bvid||hisInvite.item.aid)||!hisInvite.charId||!charById(hisInvite.charId))hisInvite=null;if(hisInvite&&!hisInvite.cardSent){try{cnInviteSend(hisInvite.item,hisInvite.charId,hisInvite.ts);hisInvite.cardSent=1;lsSet('l_cinema_his_invite',JSON.stringify(hisInvite))}catch(e){}}
 const cnId=()=>{if(togetherChar&&charById(togetherChar))return togetherChar;if(typeof CN_CHAR!=='undefined'&&CN_CHAR&&charById(CN_CHAR))return CN_CHAR;const f=firstChar();return f?f.id:null};
 const cnName=id=>cName(id||cnId());
 const cnCard=id=>randomCard(id||cnId());
@@ -34044,11 +34082,11 @@ let item=null;
 try{item=await pickHisInviteVideo()}catch(e){}
 hisInviteBusy=false;
 if(!item||together||hisInvite||!charById(cid))return false;
-hisInvite={item,ts:Date.now(),charId:cid};lsSet('l_cinema_his_invite',JSON.stringify(hisInvite));
+hisInvite={item,ts:Date.now(),charId:cid};try{cnInviteSend(item,cid,hisInvite.ts);hisInvite.cardSent=1}catch(e){}lsSet('l_cinema_his_invite',JSON.stringify(hisInvite));
 ensureHomeBanner();renderHisInvite();
 try{badges()}catch(e){}
 toast(cnName(cid)+' 邀请你一起看影片');
-try{if(typeof inNotice==='function')inNotice({app:'一起看',ic:'🎬',name:cnName(cid),
+try{if(false&&typeof inNotice==='function')inNotice({app:'一起看',ic:'🎬',name:cnName(cid),
 av:cAvatar(charById(cid)),
 text:'邀请你一起看《'+(item.title||defTitle(item))+'》',
 go:()=>{setScreen('cinemaScreen');showView('home');ensureHomeBanner()}})}catch(e){}
@@ -36911,5 +36949,12 @@ setTimeout(build,800);setTimeout(build,2500);setInterval(build,1500);
 try{new MutationObserver(function(){build()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 })();
 </script>
+
+<style id="sy256-css">
+/*256 一起看邀请卡:封面 16:9,标题两行,拒绝小钮*/
+.cn-inv .mu-cv{width:78px;height:56px;border-radius:12px}
+.cn-inv .mu-song{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.cn-inv-no{border:0;background:none;color:#b5b7be;font-size:11px;padding:2px 0 2px 10px;cursor:pointer}
+</style>
 </body>
 </html>
