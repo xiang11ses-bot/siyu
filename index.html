@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-263">
+<meta name="sy-version" content="20261226-264">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5828,7 +5828,58 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 .bub-prev .zy-row:not(.mine) .zy-b{background:#e9eaed;color:#2c2e34}
 .bub-prev .zy-quote{background:#eef0f2;color:#7d828c;font-size:12px;border-radius:10px;padding:5px 10px;margin-top:4px}
 </style>
-</head>
+<style id="zyPreview264">/*264 枕语照预览 fig1选角/fig2聊天原样*/
+#zyScreen263{background:#f3f1ee;color:#1d1d1f}
+#zySelView{background:#fbfbfc}
+#zySelView .zy-head{background:none;backdrop-filter:none;border:0;padding:calc(env(safe-area-inset-top,0px) + 16px) 22px 0}
+#zySelView .zy-back{width:38px;height:38px;font-size:30px;font-weight:300;color:#111114;margin-left:-9px}
+#zySelView .zy-title{display:none}
+#zySelView .zy-headbtn{width:34px;height:34px;color:#55555c}
+#zySelView .zy-headbtn svg{width:19px;height:19px}
+.zy-pick-tag{margin-left:auto;font-size:10px;font-weight:600;letter-spacing:.32em;color:#a7a7ad}
+.zy-pick-head{padding:34px 22px 0}
+.zy-pick-kicker{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;letter-spacing:.14em;color:#9a9aa1}
+.zy-pick-head h2{font-size:38px;line-height:1.15;font-weight:700;letter-spacing:.01em;color:#0d0d0f;margin:8px 0 0}
+.zy-pick-sec{display:flex;align-items:baseline;justify-content:space-between;margin:40px 22px 0;padding-bottom:11px;border-bottom:1px solid #111114}
+.zy-pick-sec .lab{font-size:10.5px;font-weight:700;letter-spacing:.3em;color:#111114}
+.zy-pick-sec .cnt{font-size:11px;letter-spacing:.18em;color:#a7a7ad}
+#zyScreen263 .zy-sel-scroll{padding:0 22px calc(env(safe-area-inset-bottom,0px) + 36px)}
+#zyScreen263 .zy-card{background:transparent;border:0;border-bottom:1px solid #e9e9ec;border-radius:0;box-shadow:none;padding:18px 0;margin:0;gap:14px}
+#zyScreen263 .zy-card:active{background:#f4f4f6;transform:none}
+#zyScreen263 .zy-card img{width:54px;height:54px}
+#zyScreen263 .zy-card .zy-cname{font-size:16px;font-weight:600;color:#111114}
+#zyScreen263 .zy-card .zy-chev{color:#c9c9cf;font-size:20px}
+#zyChatView{background:#f3f1ee}
+#zyChatView .zy-head{background:none;backdrop-filter:none;border:0;padding:calc(env(safe-area-inset-top,0px) + 14px) 10px 8px}
+#zyChatView .zy-back{width:40px;height:40px;font-size:32px;font-weight:300;color:#111}
+#zyChatView .zy-title{font-size:17px;font-weight:600;letter-spacing:.02em}
+#zyChatView .zy-headbtn{width:40px;height:40px;color:#111}
+#zyScreen263 .zy-msgs{padding:4px 12px 16px}
+#zyScreen263 .zy-date{margin:6px 0 4px}
+#zyScreen263 .zy-date span{background:rgba(255,255,255,.68);color:#8d8d90;font-size:12.5px;padding:4px 13px}
+#zyScreen263 .zy-row{align-items:flex-start;gap:7px;margin:15px 0 0}
+#zyScreen263 .zy-row>img.zy-av{width:38px;height:38px}
+#zyScreen263 .zy-col{max-width:calc(100% - 74px)}
+#zyScreen263 .zy-b{padding:7px 11px;border-radius:3px;font-size:15px;line-height:1.45;color:#1d1d1f}
+#zyScreen263 .zy-row.mine .zy-b{background:#f7eed9;color:#1d1d1f}
+#zyScreen263 .zy-row:not(.mine) .zy-b{background:#e9eaee;color:#1d1d1f}
+#zyScreen263 .zy-time{font-size:11px;color:#9b9b9e}
+#zyScreen263 .zy-quote{background:#f2f2f4;border:1px solid rgba(17,17,20,.035);border-radius:15px;padding:6px 11px;font-size:12px;color:#8e8e94}
+#zyScreen263 .zy-inputbar{gap:4px;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 16px);background:none;backdrop-filter:none;border:0}
+#zyScreen263 .zy-plus{width:40px;height:44px;color:#a9a9ad;background:rgba(255,255,255,.94);border-radius:28px 0 0 28px;box-shadow:0 8px 26px rgba(80,70,60,.13)}
+#zyScreen263 .zy-plus svg{width:26px;height:26px}
+#zyScreen263 .zy-pill{background:rgba(255,255,255,.94);border:0;border-radius:0;padding:5px 5px 5px 2px;box-shadow:0 8px 26px rgba(80,70,60,.13)}
+#zyScreen263 .zy-pill input{font-size:15px;padding:11px 2px;color:#222}
+#zyScreen263 .zy-pill input::placeholder{color:#b5b5b9}
+#zyScreen263 .zy-mic{width:40px;height:44px;color:#a9a9ad}
+#zyScreen263 .zy-send{width:52px;height:44px;border-radius:0 28px 28px 0;background:#eceef2;color:#a9adb6;box-shadow:0 8px 26px rgba(80,70,60,.13)}
+#zyScreen263 .zy-send.ready{background:#f3e7cf;color:#8a6d3b}
+#zyScreen263 .zy-send svg{width:23px;height:23px}
+#zyScreen263 .zy-panel{margin:0 12px 2px;background:rgba(255,255,255,.97);border:1px solid #ece5da;border-radius:22px;padding:12px 14px 14px;box-shadow:0 12px 32px rgba(60,50,40,.12)}
+#zyScreen263 .zy-tabs{background:#f5efe6;border-radius:999px;padding:3px;gap:0}
+#zyScreen263 .zy-tabs button{flex:1;border:0;background:none;border-radius:999px;padding:8px 4px;font-size:13.5px;color:#9a8a76}
+#zyScreen263 .zy-tabs button.on{background:#fff;color:#2b2622;font-weight:600;box-shadow:0 2px 8px rgba(146,116,84,.13)}
+</style></head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
 <style id="sy-gate-css">
@@ -7270,8 +7321,8 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <p class="note-line" style="margin-top:14px">温度、降雨、逐小时都是即时抓的真数据，不是站里随机编的。抓不到就手动选城市，不编假天气。座标只拿去查天气，不上传。</p></div></section>
 <section class="screen app-screen" id="zyScreen263">
 <div class="zy-view" id="zySelView">
-<div class="zy-head"><button class="zy-back" data-home type="button" aria-label="返回主屏幕">‹</button><div class="zy-title">枕语</div><button class="zy-headbtn" id="zySelWallBtn" type="button" aria-label="选角页壁纸"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5 9.5 12l3.5 3.5 2.5-2.5 4.5 4.5"/></svg></button></div>
-<div class="zy-sel-scroll" id="zySelList"></div>
+<div class="zy-head"><button class="zy-back" data-home type="button" aria-label="返回主屏幕">‹</button><span class="zy-pick-tag">PILLOW TALK</span><button class="zy-headbtn" id="zySelWallBtn" type="button" aria-label="选角页壁纸"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5 9.5 12l3.5 3.5 2.5-2.5 4.5 4.5"/></svg></button></div>
+<div class="zy-pick-head"><div class="zy-pick-kicker">pillow talk</div><h2>枕语</h2></div><div class="zy-pick-sec"><span class="lab">SELECT</span><span class="cnt" id="zyPickCount">03</span></div><div class="zy-sel-scroll" id="zySelList"></div>
 </div>
 <div class="zy-view hidden" id="zyChatView" data-zy-preset="cream">
 <div class="zy-head"><button class="zy-back" id="zyChatBack" type="button" aria-label="返回选角页">‹</button><div class="zy-title" id="zyChatTitle"></div><button class="zy-headbtn" id="zyChatWallBtn" type="button" aria-label="聊天壁纸"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5 9.5 12l3.5 3.5 2.5-2.5 4.5 4.5"/></svg></button></div>
@@ -30709,7 +30760,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-263*/
+/*SY_MAIN_END_20261226-264*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -30785,7 +30836,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-263',SY_SW_VER=422;
+var SY_VERSION='20261226-264',SY_SW_VER=423;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -38438,5 +38489,37 @@ window.zy263RenderSel=zyRenderSel;
 })();
 </script>
 
+<script>/*264 枕语桌面补位:已更新仍看不到——自由布局补缺把新图标塞进满页最底半排被clip232藏掉,或落到没翻到的新页。
+ 缺失/底排半截就移到完整可见空位(优先第二页起 y<=rows-2),落盘重绘;已在可见位不动,不重排其他图标。*/
+(function(){var done=false;
+function spot(fl){var rows=7;try{rows=deskRows()}catch(e){}var maxY=Math.max(0,rows-2);
+ for(var pg=1;pg<fl.pages.length;pg++)for(var y=0;y<=maxY;y++)for(var x=0;x<4;x++){
+  var c={k:'app:zhenyu',x:x,y:y,w:1,h:1};
+  if(!fl.pages[pg].some(function(o){return o.k!=='app:zhenyu'&&freeOverlap(c,o)}))return{pg:pg,x:x,y:y}}
+ return null}
+function ensure(){try{
+ if(done||!window.__appReady||typeof freeLoad!=='function')return;
+ var fl=freeLoad(),found=null;
+ fl.pages.forEach(function(pg,i){pg.forEach(function(it){if(it.k==='app:zhenyu')found={pg:i,it:it}})});
+ var rows=7;try{rows=deskRows()}catch(e){}
+ var dom=document.querySelector('[data-app="zhenyu"]');
+ var bad=!found||found.it.y>rows-2||!dom||dom.classList.contains('clip232');
+ if(!bad){done=true;return}
+ var s=spot(fl);
+ if(found)fl.pages[found.pg]=fl.pages[found.pg].filter(function(it){return it.k!=='app:zhenyu'});
+ if(!s){fl.pages.push([]);s={pg:fl.pages.length-1,x:0,y:0}}
+ fl.pages[s.pg].push({k:'app:zhenyu',x:s.x,y:s.y,w:1,h:1});
+ try{freePersist()}catch(e){}
+ try{renderPager()}catch(e){}
+ try{if(window.__clip232)window.__clip232()}catch(e){}
+ window.__zyEnsure264={page:s.pg+1,x:s.x,y:s.y};
+ done=!!document.querySelector('[data-app="zhenyu"]:not(.clip232)');
+}catch(e){}}
+window.__zyEnsure264Run=ensure;setInterval(function(){try{var c=document.querySelectorAll('#zySelList .zy-card').length,e=document.getElementById('zyPickCount');if(e)e.textContent=String(c).padStart(2,'0');var i=document.getElementById('zyInput'),b=document.getElementById('zySendBtn');if(i&&b)b.classList.toggle('ready',!!i.value.trim())}catch(e){}},600);
+var n=0,iv=setInterval(function(){ensure();if(done||++n>40)clearInterval(iv)},500);
+document.addEventListener('DOMContentLoaded',ensure);
+window.addEventListener('pageshow',ensure);
+})();
+</script>
 </body>
 </html>
