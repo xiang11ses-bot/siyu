@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-254">
+<meta name="sy-version" content="20261226-255">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -24351,7 +24351,7 @@ const bd=$('thBody');
 bd.replaceChildren();
 if(!TH_CHAR){bd.append(mel('div','th-empty','还没有梦角：先去「梦角管理」新增一位吧。'));return}
 if(!TH.length){
-bd.append(mel('div','th-empty','这里是你和'+cName(TH_CHAR)+'的 Threads。\n发一条串文，他会在下面回你；\n也可以点输入栏左边的 ⋯ 让他先开口。'));
+bd.append(mel('div','th-empty','这里是你和'+cName(TH_CHAR)+'的 Threads。\n发一条串文，他会在下面回你；\n也可以点右上角 ⋯ 让他先开口。'));
 }
 const replyCounts={};
 TH.forEach(v=>{if(v.q&&v.q.id)replyCounts[v.q.id]=(replyCounts[v.q.id]||0)+1});
@@ -24823,6 +24823,7 @@ wx:{n:'微信',ic:'💬',me:'.chat-message.mine .chat-bubble',him:'.chat-message
 im:{n:'iMessage',ic:'✉️',me:'.im-row.mine .im-b,.im-preview-row.mine .im-preview-bub',him:'.im-row:not(.mine) .im-b,.im-preview-row:not(.mine) .im-preview-bub'},
 wb:{n:'微博 · 私信',ic:'◉',me:'.dm-row.me .dm-bub',him:'.dm-row:not(.me) .dm-bub'},
 ig:{n:'Instagram',ic:'◎',me:'.ig-row.mine .ig-b,.ig-row .ig-qb.ig-qb-me',him:'.ig-row:not(.mine) .ig-b,.ig-row .ig-qb.ig-qb-pet'},
+cnm:{n:'一起看',ic:'▶',me:'.cnm-row.me .cnm-bubble',him:'.cnm-row.him .cnm-bubble'},
 moru:{n:'moru',ic:'🫧',me:'.moru-row.mine .moru-b:not(.moru-money-b):not(.moru-card-b):not(.voice-b):not(.moru-quote-b),.moru-row .moru-quote-b.moru-q-me',him:'.moru-row:not(.mine) .moru-b:not(.moru-money-b):not(.moru-card-b):not(.voice-b):not(.moru-quote-b),.moru-row .moru-quote-b.moru-q-pet'}
 };
 var BUB_DRAFT=null,bubView='',bubTab='preset',bubCharId=null,bubDraftChar=null;
@@ -24832,6 +24833,7 @@ var BUB_DRAFT=null,bubView='',bubTab='preset',bubCharId=null,bubDraftChar=null;
 function bubStyleCid(a){
 try{
 if(typeof bubView!=='undefined'&&bubView===a&&bubCharId)return bubCharId;
+if(a==='cnm')return (window.__cinema&&window.__cinema.char())||(firstChar()||{}).id||null;
 if(a==='moru')return MORU_CHAR||(firstChar()||{}).id||null;
 if(a==='im')return (imChar()||{}).id||null;
 if(a==='ig')return (igChar()||{}).id||null;
@@ -24980,6 +24982,7 @@ if(a==='im'){const id=imBubbleStyle(cid);return (IM_BUBBLE_STYLES.find(s=>s.id==
 if(a==='ig')return (IG_THEMES.find(t=>t.id===igThemeId(cid))||{}).name||'默认';
 if(a==='wb')return (WB_THEMES.find(t=>t.id===wbThemeId(cid))||{}).name||'默认';
 }catch(e){}
+if(a==='cnm')return '一起看默认';
 if(a==='moru')return 'moru 玻璃';
 return '微信经典';
 }
@@ -25024,7 +25027,7 @@ home.append(mel('div','bub-tip','先选一位梦角，再选要更换气泡的 A
 const list=loadCharacters();
 if(!bubCharId||!charById(bubCharId))bubCharId=list.length?list[0].id:null;
 if(!list.length){home.append(mel('div','subnote','还没有梦角：先去「梦角管理」新增一位，就能给他换气泡。'));return}
-list.forEach(ch=>{home.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:ch.name,sub:'微信 · iMessage · 微博 · Instagram · moru'+(ch.id===bubCharId?' · 正在设置':''),on:ch.id===bubCharId,fn:()=>{bubCharId=ch.id;bubRenderHome()}}))});
+list.forEach(ch=>{home.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:ch.name,sub:'微信 · iMessage · 微博 · Instagram · moru · 一起看'+(ch.id===bubCharId?' · 正在设置':''),on:ch.id===bubCharId,fn:()=>{bubCharId=ch.id;bubRenderHome()}}))});
 Object.keys(BUB_APPS).forEach(a=>{
 const A=BUB_APPS[a];const b=mel('button','bub-app');
 const tx=mel('div');tx.append(mel('b','',A.n),mel('small','',bubStatus(a,bubCharId)));
@@ -25050,6 +25053,7 @@ const me=w==='me';
 if(a==='wx'){const r=mel('div','chat-message'+(me?' mine':''));const av=mel('img','av');setImg(av,me?meAv():petAv());const col=mel('div');if(me)col.append(mel('div','chat-quote','引用他的消息'));col.append(mel('div','chat-bubble',t));r.append(av,col);box.append(r)}
 else if(a==='im'){const r=mel('div','im-row'+(me?' mine':''));const b=mel('div','im-b');if(me)b.append(mel('div','im-quote','引用他的消息'));b.append(document.createTextNode(t));r.append(b);box.append(r)}
 else if(a==='ig'){const r=mel('div','ig-row'+(me?' mine':''));const wp=mel('div','ig-wrap');if(me)wp.append(mel('div','ig-qb ig-qb-pet','引用他的消息'));wp.append(mel('div','ig-b',t));r.append(wp);box.append(r)}
+else if(a==='cnm'){const r=mel('div','cnm-row '+(me?'me':'him'));if(!me)r.append(mel('div','cnm-av','梦'));r.append(mel('div','cnm-bubble',t));box.append(r)}
 else if(a==='moru'){const r=mel('div','moru-row'+(me?' mine':''));const col=mel('div','moru-col');if(me)col.append(mel('div','moru-quote-b moru-q-pet','引用他的消息'));col.append(mel('div','moru-b',t));r.append(col);box.append(r)}
 else{const r=mel('div','dm-row'+(me?' me':''));const av=mel('img');setImg(av,me?meAv():petAv());r.append(av,mel('div','dm-bub',t));box.append(r)}
 });
@@ -25078,6 +25082,9 @@ const sv=bubSaved(a),active=sv.on&&sv.css.trim();
 if(a==='wx'){
 card.append(mel('h3','','微信经典气泡'),mel('p','','微信聊天气泡现在是经典样式：他是白色气泡、我是绿色气泡（带小尖角）。想换成别的样子，切到「自定义 CSS」，里面有现成模板可以一键套用。'));
 const b=btn('使用微信经典样式',()=>{bubSet('wx',{on:false});bubApplyAll();bubDrawEditor('wx');toast('已切回微信经典气泡')});b.style.marginTop='10px';card.append(b);
+}else if(a==='cnm'){
+card.append(mel('h3','','一起看默认气泡'),mel('p','','一起看聊天气泡默认是他白色、我紫色。想换成别的样子，切到「自定义 CSS」，里面有现成模板可以一键套用。'));
+const b=btn('使用一起看默认气泡',()=>{bubSet('cnm',{on:false});bubApplyAll();bubDrawEditor('cnm');toast('已切回一起看默认气泡')});b.style.marginTop='10px';card.append(b);
 }else if(a==='moru'){
 card.append(mel('h3','','moru 玻璃气泡'),mel('p','','moru 聊天气泡是自用站原样的半透玻璃样式。想换成别的样子，切到「自定义 CSS」，里面有现成模板可以一键套用。'));
 const b=btn('使用 moru 玻璃样式',()=>{bubSet('moru',{on:false});bubApplyAll();bubDrawEditor('moru');toast('已切回 moru 玻璃气泡')});b.style.marginTop='10px';card.append(b);
@@ -30290,7 +30297,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-254*/
+/*SY_MAIN_END_20261226-255*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -30366,7 +30373,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-254',SY_SW_VER=413;
+var SY_VERSION='20261226-255',SY_SW_VER=414;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -35747,7 +35754,7 @@ if(isXmasDay()){
 var SM='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg>';
 var PL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>';
 var VO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.9"/><circle class="f" cx="8.6" cy="12" r="1.25"/><path d="M12 8.8a4.6 4.6 0 0 1 0 6.4M15.2 6.4a8 8 0 0 1 0 11.2"/></svg>';
-var BARSEL='.chat-compose:not(.ig-compose),.cx-inputbar,.th-compose,.dm-bar,.grp-compose,.cnm-compose'; /*238 IG/iMessage各自樣式,不進通用重排*/
+var BARSEL='.chat-compose:not(.ig-compose),.cx-inputbar,.dm-bar,.grp-compose,.cnm-compose'; /*255 Threads自己的樣式,不進通用重排*/ /*238 IG/iMessage各自樣式,不進通用重排*/
 function kind(b){
  var id=b.id||'',ti=(b.title||'')+' '+(b.getAttribute('aria-label')||''),tx=(b.textContent||'').trim(),cl=b.className||'';
  if(/^(messageSend|imSend|moruSendBtn|cxSendBtn|naDMSend)$/.test(id)||/(^|\s)(ig-send|th-send|cx-send|moru-send)(\s|$)/.test(cl)||tx==='发送'||tx==='发布')return'send';
@@ -35760,7 +35767,7 @@ function kind(b){
  return null;
 }
 function prepBar(bar){
- if(bar.classList.contains('ig-compose')||bar.classList.contains('im-compose')||bar.classList.contains('moru-compose'))return; /*238*/
+ if(bar.classList.contains('ig-compose')||bar.classList.contains('im-compose')||bar.classList.contains('moru-compose')||bar.classList.contains('th-compose'))return; /*238*/
  bar.classList.add('l79-bar');
  var inp=bar.querySelector('textarea,input#naDMInp,input[type="text"],input:not([type])');
  if(!inp)return;
@@ -36831,6 +36838,77 @@ html body #moruChatScreen.sy-moru-glass .moru-quote-b{background:linear-gradient
   apply();}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
  setTimeout(build,800);setTimeout(build,2500);setInterval(apply,1200);
+})();
+</script>
+
+<style id="sy255-css">
+/*255 一起看氣泡橫排:自己那邊不再被壓成一字寬;自訂 CSS 只改美化,幾何守衛照舊*/
+#cinemaScreen .cnm-chat{align-items:stretch!important}
+#cinemaScreen .cnm-row{width:fit-content!important;max-width:min(86%,560px)!important;min-width:0!important}
+#cinemaScreen .cnm-row.me{align-self:flex-end!important;margin-left:auto!important}
+#cinemaScreen .cnm-row.him{align-self:flex-start!important;margin-right:auto!important}
+#cinemaScreen .cnm-bubble{width:fit-content!important;min-width:2.8em!important;max-width:min(72vw,520px)!important;
+ writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+ word-break:normal!important;overflow-wrap:anywhere!important;white-space:pre-wrap!important;flex:0 1 auto!important}
+/*255 Threads 輸入欄照參考圖:灰色圓角條,左頭像,右圖標*/
+#threadsScreen .th-compose{margin:6px 10px calc(8px + env(safe-area-inset-bottom))!important;padding:7px 8px 7px 9px!important;
+ background:#efefef!important;border:0!important;border-radius:26px!important;display:flex!important;align-items:center!important;gap:2px!important;flex:none!important}
+#threadsScreen .th-bar-av{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#ddd;display:grid;place-items:center;margin-right:4px}
+#threadsScreen .th-bar-av img{width:100%;height:100%;object-fit:cover;display:block}
+#threadsScreen .th-input{flex:1!important;min-width:0!important;background:transparent!important;border:0!important;outline:none!important;
+ font-size:16px!important;color:#111!important;padding:7px 4px!important;min-height:34px!important;height:auto!important;line-height:1.35!important;resize:none!important}
+#threadsScreen .th-input::placeholder{color:#8e8e93!important}
+#threadsScreen .th-compose .th-ic255{flex:none;width:36px;height:36px;border:0;background:none;color:#111;display:grid;place-items:center;padding:0;cursor:pointer}
+#threadsScreen .th-compose .th-ic255 svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#threadsScreen .th-compose .th-gif255{font-size:10px;font-weight:700;border:1.7px solid #111;border-radius:5px;width:27px;height:19px;display:grid;place-items:center;letter-spacing:.2px}
+#threadsScreen .th-compose .th-mic-btn{width:32px!important;height:32px!important;color:#111!important}
+#threadsScreen .th-compose .th-send{flex:none;border:0;background:#111;color:#fff;border-radius:999px;padding:7px 13px;font-size:13.5px;cursor:pointer}
+#threadsScreen .th-compose .th-send.hidden{display:none!important}
+#threadsScreen .th-compose.th-expanded .th-input{min-height:96px!important}
+</style>
+<script>/*255 Threads 輸入欄照參考圖重排:頭像+新增回复+圖片/貼圖/GIF/語音/展開,有字才出現發布;功能都接真的*/
+(function(){
+var IMG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.6" cy="9.6" r="1.7"/><path d="m4.5 17.5 4.8-4.8 3.2 3.2 3-3 4 4"/></svg>';
+var STK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8L19 8.5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6 3.5Z"/><path d="M14 3.5v5h5"/><circle cx="10" cy="12.5" r=".4" fill="currentColor"/><circle cx="15" cy="12.5" r=".4" fill="currentColor"/><path d="M9.6 16.2c.8 1 1.6 1.4 2.7 1.4s1.9-.4 2.7-1.4"/></svg>';
+var EXP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4H20v5.5M20 4l-6.2 6.2M9.5 20H4v-5.5M4 20l6.2-6.2"/></svg>';
+function build(){
+ var cp=document.querySelector('#threadsScreen .th-compose');if(!cp)return;
+ var inp=document.getElementById('thInput');if(!inp)return;
+ inp.placeholder='新增回复…';
+ var send=cp.querySelector('.th-send');
+ function syncSend(){if(send)send.classList.toggle('hidden',!(inp.value||'').trim())}
+ if(!cp.dataset.th255){
+  cp.dataset.th255='1';
+  var av=document.createElement('span');av.className='th-bar-av';av.id='thBarAv255';
+  var imgB=document.createElement('button');imgB.type='button';imgB.className='th-ic255';imgB.id='thImg255';
+  imgB.title='添加照片';imgB.setAttribute('aria-label','添加照片');imgB.innerHTML=IMG;
+  imgB.onclick=function(){var f=document.getElementById('thStFile');if(f)f.click()};
+  var gifB=document.createElement('button');gifB.type='button';gifB.className='th-ic255';gifB.id='thGif255';
+  gifB.title='GIF';gifB.setAttribute('aria-label','GIF');gifB.innerHTML='<span class="th-gif255">GIF</span>';
+  gifB.onclick=function(){var stk=cp.querySelector('.th-stk-btn');if(stk)stk.click()};
+  var expB=document.createElement('button');expB.type='button';expB.className='th-ic255';expB.id='thExp255';
+  expB.title='展开输入框';expB.setAttribute('aria-label','展开输入框');expB.innerHTML=EXP;
+  expB.onclick=function(){cp.classList.toggle('th-expanded');inp.focus()};
+  var stk=cp.querySelector('.th-stk-btn');
+  if(stk){stk.classList.add('th-ic255');stk.innerHTML=STK}
+  var mic=cp.querySelector('.th-mic-btn');
+  /* 順序:頭像 輸入 圖片 貼圖 GIF 語音 展開 發布;戳他 ⋯ 移到頂欄右邊保留 */
+  cp.insertBefore(av,cp.firstChild);
+  cp.appendChild(inp);cp.appendChild(imgB);if(stk)cp.appendChild(stk);cp.appendChild(gifB);
+  if(mic)cp.appendChild(mic);cp.appendChild(expB);if(send)cp.appendChild(send);
+  var poke=document.getElementById('thPokeBtn');
+  var hd=document.querySelector('#threadsScreen .th-head,#threadsScreen header');
+  if(poke&&hd){poke.style.cssText='flex:none;width:32px;height:32px;border:0;background:none;font-size:16px;color:inherit;cursor:pointer';hd.appendChild(poke)}
+  inp.addEventListener('input',syncSend);
+ }
+ /* 頭像跟自己的頭像同步(使用者自己設的) */
+ var avEl=document.getElementById('thBarAv255'),src=document.querySelector('#thPromptAv img');
+ if(avEl&&src&&src.src&&avEl.dataset.src!==src.src){avEl.dataset.src=src.src;avEl.innerHTML='';var im=document.createElement('img');im.src=src.src;im.alt='';avEl.appendChild(im)}
+ syncSend();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+setTimeout(build,800);setTimeout(build,2500);setInterval(build,1500);
+try{new MutationObserver(function(){build()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 })();
 </script>
 </body>
