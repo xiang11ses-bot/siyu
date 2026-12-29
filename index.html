@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-243">
+<meta name="sy-version" content="20261226-244">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -9609,7 +9609,7 @@ async function fontFetchGallery(force){
 if(fontGalleryLoading)return;fontGalleryLoading=true;
 const st=$('fontGalleryState');if(st&&force)st.textContent='正在拉取画廊字体…';
 const api='https://gallery-cf.milk-gallery.workers.dev/api/items?page=1&pageSize=200&type=font';
-const routes=[api,'https://api.allorigins.win/raw?url='+encodeURIComponent(api),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(api),'https://corsproxy.io/?url='+encodeURIComponent(api)];
+const routes=[api,'https://siyu-proxy.xiang11ses.workers.dev/?url='+encodeURIComponent(api),'https://api.allorigins.win/raw?url='+encodeURIComponent(api),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(api),'https://corsproxy.io/?url='+encodeURIComponent(api)];
 let rows=null;
 for(const u of routes){
 try{
@@ -9658,7 +9658,7 @@ if(done===true){try{document.fonts.add(ff)}catch(e){}fontLoadTried[f.id]='ok';re
 if(done==='timeout'){try{delete fontLoadTried[f.id]}catch(e){}ff.load().then(()=>{try{document.fonts.add(ff);applyFonts(true)}catch(e){}}).catch(()=>{});return 'timeout';}
 }catch(e){}
 /* 直连被跨域挡住时走代理拉文件本体再注册 */
-const routes=['https://api.allorigins.win/raw?url='+encodeURIComponent(f.url),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(f.url),'https://corsproxy.io/?url='+encodeURIComponent(f.url)];
+const routes=['https://siyu-proxy.xiang11ses.workers.dev/?url='+encodeURIComponent(f.url),'https://api.allorigins.win/raw?url='+encodeURIComponent(f.url),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(f.url),'https://corsproxy.io/?url='+encodeURIComponent(f.url)];
 for(const u of routes){
 try{
 const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),30000);
@@ -29577,7 +29577,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-243*/
+/*SY_MAIN_END_20261226-244*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29653,7 +29653,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-243',SY_SW_VER=402;
+var SY_VERSION='20261226-244',SY_SW_VER=403;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -33037,6 +33037,7 @@ async function fetchProxy(url){
 /* 2026-12-17 服务器端实测：corsproxy.link/.site/.net 与 allorigins 成功回 B站数据；
    corsproxy.io 回 401 已移除，codetabs 521 降为最后。真机网络可能不同，整条链逐个试。 */
 const proxies=[
+['siyu-proxy','https://siyu-proxy.xiang11ses.workers.dev/?url='],
 ['corsproxy.link','https://corsproxy.link/?'],
 ['corsproxy.site','https://corsproxy.site/?'],
 ['corsproxy.net','https://corsproxy.net/?'],
