@@ -1,14 +1,14 @@
 {
- "versionCode": 357,
- "versionName": "20261226-251",
+ "versionCode": 358,
+ "versionName": "20261226-252",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了来电全屏在应用内不显示、只能点通知栏才出现：来电界面置于最上层，原生全屏没弹出时立刻显示网页全屏来电。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-251。",
- "webVersion": "20261226-251",
- "swVer": 410,
+ "notes": "修复了发消息卡卡的：聊天记录延后合并保存、只绘制最近50条、离屏消息不参与绘制，发送立刻有反应。拉黑他之后，他会主动换到其他没被拉黑的APP求解开。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-252。",
+ "webVersion": "20261226-252",
+ "swVer": 411,
  "size": 2598089,
- "sha256": "7b9a7a9c2799892ebd424b4be9174408d4c59b73776ea34c630d0cafed1d8bec"
+ "sha256": "601130cf16a30c15e9932906ffbd0a78b801bd0c8d2d39b6171aad8d1dab9955"
 }
