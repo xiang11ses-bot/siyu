@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-273">
+<meta name="sy-version" content="20261226-274">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -6195,8 +6195,9 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #ckScreen268 .pill svg{width:15px;height:15px}
 </style>
 <style id="wx269Css">
-#messages .wx-time269{align-self:center;flex:none;margin:2px auto;padding:3px 10px;border-radius:6px;background:rgba(0,0,0,.12);color:#fff;font-size:12px;line-height:1.5;text-align:center}
-#chatBody.wall-dark #messages .wx-time269{background:rgba(0,0,0,.35)}
+/*274 時間條淺灰:照真微信淺灰小條,不再深灰白字*/
+#messages .wx-time269{align-self:center;flex:none;margin:2px auto;padding:3px 10px;border-radius:6px;background:rgba(0,0,0,.05);color:#9a9a9a;font-size:12px;line-height:1.5;text-align:center}
+#chatBody.wall-dark #messages .wx-time269{background:rgba(255,255,255,.14);color:#e8e8e8}
 </style>
 </head>
 <body>
@@ -8758,6 +8759,7 @@ time12:true,
 showSec:false,
 showMin:true,
 showAmPm:false,
+timeStrip:true,
 themeMode:'system',
 fontSize:14,
 replyAnim:true
@@ -9301,11 +9303,23 @@ function freeInsert(pg,it){
  }
 }
 function freeFind(k){for(let pg=0;pg<__free.pages.length;pg++){const it=__free.pages[pg].find(i=>i.k===k);if(it)return{pg,it}}return null}
-function freePlace(pg,it,x,y){
+function freeNearestSpot(pg,o,avoid,origin){
+ const cands=[];const y0=(pg===0&&standeeOn()&&o.k.startsWith('app:'))?1:0,y1=(pg===0&&standeeOn()&&o.k.startsWith('app:'))?2:deskRows()-o.h;
+ for(let y=y0;y<=y1;y++)for(let x=0;x<=4-o.w;x++){
+  const cand={...o,x,y};
+  if(avoid&&freeOverlap(cand,avoid))continue;
+  if(__free.pages[pg].some(q=>q!==o&&freeOverlap(cand,q)))continue;
+  const d0=origin?Math.abs(x-origin.x)+Math.abs(y-origin.y):99;
+  cands.push({x,y,d:Math.abs(x-o.x)+Math.abs(y-o.y),d0});
+ }
+ cands.sort((a,b)=>a.d0-b.d0||a.d-b.d||a.y-b.y||a.x-b.x);
+ return cands[0]||null;
+}
+function freePlace(pg,it,x,y,origin){
  x=Math.max(0,Math.min(4-it.w,x));y=Math.max(0,Math.min(deskRows()-it.h,y));
  it.x=x;it.y=y;
  __free.pages[pg].filter(o=>o!==it&&freeOverlap(it,o)).forEach(o=>{
-  const s=freeSpot(pg,o,it);
+  const s=freeNearestSpot(pg,o,it,origin&&origin.pg===pg?origin:null); /*274 被擠的優先去原位=交換,不去第一個空位*/
   if(s){o.x=s.x;o.y=s.y}
   else{__free.pages[pg]=__free.pages[pg].filter(i=>i!==o);freeInsert(pg+1,o)}
  });
@@ -9388,12 +9402,12 @@ sorted.forEach(it=>{
   const cu=iconGet(id);
   if(cu){g.textContent='';g.classList.add('custom');g.style.background='url("'+cu+'") center/cover no-repeat';try{const im=new Image();im.src=cu;if(im.decode)im.decode().catch(()=>{})}catch(e){}}
   b.append(g,APPS[id].n);
-  if(free){b.style.gridColumn=(it.x+1)+' / span 1';b.style.gridRow=(it.y+1)+' / span 1'}
+  b.style.gridColumn=(it.x+1)+' / span 1';b.style.gridRow=(it.y+1)+' / span 1'; /*274 第一頁也顯式格位:空位留得住,不再按順序壓緊*/
   grid.append(b);
  }else if(free||wgIsHbK(it.k)||it.k.startsWith('wg:')){
   const w=document.createElement('div');w.className='free-item';w.dataset.free=it.k;
   if(free){w.style.gridColumn=(it.x+1)+' / span '+it.w;w.style.gridRow=(it.y+1)+' / span '+it.h}
-  else{w.style.gridColumn='span '+it.w;w.style.gridRow='span '+it.h}
+  else{w.style.gridColumn=(it.x+1)+' / span '+it.w;w.style.gridRow=(it.y+1)+' / span '+it.h}
   grid.append(w);
  }
 });
@@ -9544,7 +9558,7 @@ document.body.append(g);
 ic.classList.add('dragging');
 $('homeScreen').classList.add('desk-dragging');
 try{if(pid!=null)ic.setPointerCapture(pid)}catch(e){}
-drag={ic,ghost:g,edge:0,gx:x-r0.left,gy:y-r0.top,x,y,raf:0,pg:f.pg,tx:f.it.x,ty:f.it.y,ph:null,preview:[],pid};
+drag={ic,ghost:g,edge:0,gx:x-r0.left,gy:y-r0.top,x,y,raf:0,pg:f.pg,tx:f.it.x,ty:f.it.y,ph:null,preview:[],pid,origin:{pg:f.pg,x:f.it.x,y:f.it.y}}; /*274 記原位:落到別人身上就跟他交換*/
 moveDrag(x,y);
 }
 function dragItem(){return drag&&drag.ic.dataset.free?freeFind(drag.ic.dataset.free):null}
@@ -9552,10 +9566,8 @@ function applyFreePos(){
  __free.pages.forEach((items,pg)=>{
   const grid=dragGrid(pg);if(!grid)return;
   if(pg===0&&standeeOn()){
-   [...items].filter(it=>!it.k.startsWith('home:')).sort((a,b)=>a.y-b.y||a.x-b.x).forEach(it=>{
-    const el=grid.querySelector('[data-free="'+it.k+'"]');
-    if(el){if(it.k.startsWith('app:')){el.style.gridColumn='';el.style.gridRow=''}else{el.style.gridColumn='span '+it.w;el.style.gridRow='span '+it.h}grid.append(el)}
-   });return;
+   items.forEach(it=>{const el=grid.querySelector('[data-free="'+it.k+'"]');
+    if(el){el.style.gridColumn=(it.x+1)+' / span '+it.w;el.style.gridRow=(it.y+1)+' / span '+it.h}});return;
   }
   items.forEach(it=>{const el=grid.querySelector('[data-free="'+it.k+'"]');
    if(el){el.style.gridColumn=(it.x+1)+' / span '+it.w;el.style.gridRow=(it.y+1)+' / span '+it.h}});
@@ -9581,9 +9593,9 @@ function planPreview(pg,tx,ty){
  /* 只算不改資料：被擠到的鄰居用 transform 預覽新位置，放不下的淡出（落下時去下一頁） */
  clearPreview();
  const f=dragItem();if(!f)return;
- const grid=dragGrid(pg);if(!grid||!grid.classList.contains('free'))return;
+ const grid=dragGrid(pg);if(!grid||(!grid.classList.contains('free')&&!(pg===0&&standeeOn())))return; /*274 第一頁也要佔位預覽*/
  const gr=grid.getBoundingClientRect();
- const cellW=(gr.width||390)/4,cellH=(gr.height||560)/Math.max(1,deskRows());
+ const cellW=(gr.width||390)/4,cellH=(pg===0&&standeeOn())?88:(gr.height||560)/Math.max(1,deskRows());
  const ph=document.createElement('div');ph.className='drag-ph';
  ph.style.gridColumn=(tx+1)+' / span '+f.it.w;ph.style.gridRow=(ty+1)+' / span '+f.it.h;
  grid.append(ph);drag.ph=ph;
@@ -9592,11 +9604,13 @@ function planPreview(pg,tx,ty){
  const displaced=items.filter(o=>freeOverlap(target,o));
  const occ=[target,...items.filter(o=>!displaced.includes(o))];
  displaced.forEach(o=>{
-  let spot=null;
-  for(let yy=0;yy<=deskRows()-o.h&&!spot;yy++)for(let xx=0;xx<=4-o.w;xx++){
+  let spot=null;const cands=[];
+  const yy0=(pg===0&&standeeOn()&&o.k.startsWith('app:'))?1:0,yy1=(pg===0&&standeeOn()&&o.k.startsWith('app:'))?2:deskRows()-o.h;
+  for(let yy=yy0;yy<=yy1;yy++)for(let xx=0;xx<=4-o.w;xx++){
    const c={...o,x:xx,y:yy};
-   if(!occ.some(q=>freeOverlap(c,q))){spot={x:xx,y:yy};break}
+   if(!occ.some(q=>freeOverlap(c,q)))cands.push({x:xx,y:yy,d:Math.abs(xx-o.x)+Math.abs(yy-o.y),d0:(drag.origin&&drag.origin.pg===pg)?Math.abs(xx-drag.origin.x)+Math.abs(yy-drag.origin.y):99});
   }
+  cands.sort((a,b)=>a.d0-b.d0||a.d-b.d||a.y-b.y||a.x-b.x);spot=cands[0]||null;
   const el=grid.querySelector('[data-free="'+o.k+'"]');if(!el)return;
   if(spot){occ.push({...o,x:spot.x,y:spot.y});
    el.style.transform='translate3d('+((spot.x-o.x)*cellW)+'px,'+((spot.y-o.y)*cellH)+'px,0)';
@@ -9643,7 +9657,7 @@ function dragFrame(){
  let tx,ty;
  if(pg===0&&standeeOn()){
   tx=Math.max(0,Math.min(4-f.it.w,Math.round((x-drag.gx-gr.left)/cellW)));
-  ty=f.it.k.startsWith('app:')?Math.max(1,Math.min(2,Math.round((y-drag.gy-gr.top-12)/94)+1)):Math.max(0,Math.min(Math.max(0,deskRows()-f.it.h),Math.round((y-drag.gy-gr.top-12)/94)+1));
+  ty=f.it.k.startsWith('app:')?Math.max(1,Math.min(2,2-Math.round((gr.bottom-86-(y-drag.gy))/88))):Math.max(0,Math.min(Math.max(0,deskRows()-f.it.h),Math.round((y-drag.gy-gr.top-12)/94)+1));
  }else{
   if(!grid.classList.contains('free'))return;
   const cellH=(gr.height||560)/Math.max(1,deskRows());
@@ -9674,9 +9688,8 @@ function endDrag(cancel){
    __free.pages[f.pg]=__free.pages[f.pg].filter(i=>i!==it);
    while(__free.pages.length<=d.pg)__free.pages.push([]);
    __free.pages[d.pg].push(it);
-   freePlace(d.pg,it,d.tx,d.ty);
-   if(d.pg===0&&standeeOn())normalizePage1();
-   deoverlapLayout();normalizeOverflow();
+   freePlace(d.pg,it,d.tx,d.ty,d.origin);
+   /*274 落下只動被拖的與被擠的:不收緊第一頁(normalizePage1壓掉空位/換位)、不全域去重疊溢出搬頁,其他圖標原地不動*/
    freeCfgFromDrag(it.k,freeFind(it.k).pg);
    saveLayout();renderPager();goPage(Math.min(d.pg,deskPageCount()-1),false);updateDots();
   }
@@ -11445,7 +11458,7 @@ return x;
   不是每條都有;尊重微信設定裡的時間顯示開關(時分/時分秒都關就不顯示)與12/24小時制。*/
 function wxStripLabel269(prev,ts){
  if(!ts)return '';
- try{var p=getWxPrefs();if(p.showMin===false&&p.showSec===false)return ''}catch(e){}
+ try{var p=getWxPrefs();if(p.timeStrip===false)return '';if(p.showMin===false&&p.showSec===false)return ''}catch(e){}
  var d=new Date(ts),now=new Date();
  function day(x){return x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate()}
  var sameDay=prev&&day(new Date(prev))===day(d);
@@ -11456,19 +11469,29 @@ function wxStripLabel269(prev,ts){
  return (d.getFullYear()!==now.getFullYear()?d.getFullYear()+'年':'')+fmtTime(ts);
 }
 function wxStrips269(){
+ /*274 差異更新:舊版每次全刪再全插,發消息/重渲染就閃、還會時有時無。
+   現在按消息id複用已有時間條,只補缺的、刪不該有的、改文字,位置不動不閃。*/
  try{
   var box=$('messages');if(!box)return;
-  box.querySelectorAll('.wx-time269').forEach(function(e){e.remove()});
-  var prev=0;
+  var want={},prev=0;
   Array.prototype.slice.call(box.children).forEach(function(el){
-   if(!el.dataset||!el.dataset.id)return;
+   if(!el.dataset||!el.dataset.id||el.classList.contains('wx-time269'))return;
    var ts=Number(el.dataset.ts||0);if(!ts)return;
    var label=wxStripLabel269(prev,ts);
-   if(label){
-    var s=document.createElement('div');s.className='wx-time269';s.textContent=label;
-    box.insertBefore(s,el);
-   }
+   if(label)want[el.dataset.id]={el:el,label:label};
    prev=ts;
+  });
+  var have={};
+  box.querySelectorAll('.wx-time269').forEach(function(s){
+   var k=s.dataset&&s.dataset.for;
+   if(k&&want[k]&&!have[k]){have[k]=s;if(s.textContent!==want[k].label)s.textContent=want[k].label;
+    if(s.nextSibling!==want[k].el)box.insertBefore(s,want[k].el);}
+   else s.remove();
+  });
+  Object.keys(want).forEach(function(k){
+   if(have[k])return;
+   var s=document.createElement('div');s.className='wx-time269';s.dataset.for=k;
+   s.textContent=want[k].label;box.insertBefore(s,want[k].el);
   });
  }catch(e){}
 }
@@ -16049,7 +16072,8 @@ return r;
 timeGroup.append(
 addSwitchRow('每条消息显示时间（时分秒）','示例 16:07:19',p.showSec,v=>{p.showSec=v;saveWxPrefs(p);renderWechatSuite();renderLog()}),
 addSwitchRow('每条消息显示时间（时分）','示例 16:07 / 下午 04:07',p.showMin,v=>{p.showMin=v;saveWxPrefs(p);renderWechatSuite();renderLog()}),
-addSwitchRow('每条消息显示时间（AM/PM）','示例 '+fmtAmPmSample(Date.now()),p.showAmPm,v=>{p.showAmPm=v;saveWxPrefs(p)})
+addSwitchRow('每条消息显示时间（AM/PM）','示例 '+fmtAmPmSample(Date.now()),p.showAmPm,v=>{p.showAmPm=v;saveWxPrefs(p)}),
+addSwitchRow('聊天时间条','间隔久了才显示一条置中时间',p.timeStrip!==false,v=>{p.timeStrip=v;saveWxPrefs(p);renderWechatSuite();renderLog()})
 );
 box.append(timeGroup);
 
@@ -31354,7 +31378,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-273',SY_SW_VER=432;
+var SY_VERSION='20261226-274',SY_SW_VER=433;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
