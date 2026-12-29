@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-246">
+<meta name="sy-version" content="20261226-247">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -29583,7 +29583,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-246*/
+/*SY_MAIN_END_20261226-247*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -29659,7 +29659,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-246',SY_SW_VER=405;
+var SY_VERSION='20261226-247',SY_SW_VER=406;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -29778,7 +29778,7 @@ function fetchT(url,asJson,ms){
   return asJson?r.json():r.text();
  }).catch(function(){if(to)clearTimeout(to);return null});
 }
-function appInfo(){var ua=navigator.userAgent||'';var m=ua.match(/SiyuApp\/([\d.-]+)\s*\((\d+)\)/);var code=m?+m[2]:0,name=m?m[1]:'';try{if(window.__syAppCode)code=+window.__syAppCode||code;var av=String(window.__syAppVer||'');var m2=av.match(/SiyuApp\/([\d.-]+)\s*\((\d+)\)/);if(m2){name=m2[1];code=+m2[2]||code}}catch(e){}var isApp=/SiyuApp\//.test(ua)||!!window.__syIsApp||!!window.SiyuNative;return{isApp:isApp,code:code,name:name}}
+function appInfo(){var ua=navigator.userAgent||'';var m=ua.match(/SiyuApp\/([\d.-]+)\s*\((\d+)\)/);var code=m?+m[2]:0,name=m?m[1]:'';try{if(window.__syAppCode)code=+window.__syAppCode||code;var av=String(window.__syAppVer||'');var m2=av.match(/SiyuApp\/([\d.-]+)\s*\((\d+)\)/);if(m2){name=m2[1];code=+m2[2]||code}}catch(e){}try{var _b=window.SiyuNative;if(_b){if(typeof _b.ping==='function'){var _pm=String(_b.ping()||'').match(/SiyuApp\/([\d.-]+)\s*\((\d+)\)/);if(_pm){name=_pm[1];code=+_pm[2]||code}}if(!name&&typeof _b.version==='function'){var _vm=String(_b.version()||'').match(/SiyuApp\/([\d.-]+)\s*\((\d+)\)/);if(_vm){name=_vm[1];code=+_vm[2]||code}}}}catch(e){}var isApp=/SiyuApp\//.test(ua)||!!window.__syIsApp||!!window.SiyuNative||!!window.__syAppVer||!!window.__syAppCode||(/Android/i.test(ua)&&/;\s*wv\)/.test(ua));return{isApp:isApp,code:code,name:name}}
 function apkNewer(j){if(!j)return false;var a=appInfo();if(!a.isApp)return false;var lc=+j.versionCode||0;if(a.code&&lc)return lc>a.code;if(a.name&&j.versionName)return verNewer(j.versionName,a.name);return false}
 function showApkBar(j,manual){
  try{
@@ -29888,7 +29888,23 @@ window.addEventListener('pageshow',function(){checkUpdate()});
 window.addEventListener('online',function(){checkUpdate()});
 setInterval(function(){if(!document.hidden)checkUpdate()},45000); /* 使用中只静默检查 */
 var cb=document.getElementById('syCheckUpdate');if(cb)cb.onclick=function(){suppressed=false;checkUpdate(true)};
-try{var vi=document.getElementById('syVerInfo');if(vi){var _av='';try{_av=String(window.__syAppVer||'')}catch(e){}if(!_av){var _m=String(navigator.userAgent||'').match(/SiyuApp\/([\d.-]+)\s*\((\d+)\)/);if(_m)_av=_m[1];}else{var _m2=_av.match(/SiyuApp\/([\d.-]+)/);if(_m2)_av=_m2[1];}var _isApp=/SiyuApp\//.test(navigator.userAgent||'')||!!window.__syIsApp;vi.textContent='网页版本：私屿 '+SY_VERSION+(_isApp?('｜安卓版本：'+(_av||'读不到（可能是旧版）')):'｜安卓版本：网页版没有');}}catch(e){}
+/*247 安卓版多路检测+持续刷新:旧写法进站早期只写一次且只认UA/__syIsApp,
+ 原生桥晚注入就被写死「网页版没有」永不刷新(APP被误判网页)。*/
+try{
+window.__syAppDetect247=function(){
+ var ua=navigator.userAgent||'',name='',code=0,isApp=false;
+ function parse(s){var m=String(s||'').match(/SiyuApp\/([\d.-]+)(?:\s*\((\d+)\))?/);if(m){isApp=true;if(m[1])name=m[1];if(m[2])code=+m[2]||code;return true}return false}
+ parse(ua);
+ try{if(window.__syIsApp)isApp=true;if(window.__syAppCode){isApp=true;code=+window.__syAppCode||code}parse(window.__syAppVer)}catch(e){}
+ try{var b=window.SiyuNative;if(b){isApp=true;if(typeof b.ping==='function')parse(b.ping());if(!name&&typeof b.version==='function')parse(b.version())}}catch(e){}
+ try{if(window.SiyuApp||window.Android)isApp=true}catch(e){}
+ if(/Android/i.test(ua)&&/;\s*wv\)/.test(ua))isApp=true;
+ return{isApp:isApp,name:name,code:code};
+};
+window.__syVer247=function(){try{var vi=document.getElementById('syVerInfo');if(!vi)return null;var a=window.__syAppDetect247();var t='网页版本：私屿 '+SY_VERSION+(a.isApp?('｜安卓版本：'+(a.name||'读不到（覆盖安装最新版后会显示）')):'｜安卓版本：网页版没有');if(vi.textContent!==t)vi.textContent=t;return a}catch(e){return null}};
+window.__syVer247();setInterval(window.__syVer247,1500);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)window.__syVer247()});
+}catch(e){}
 if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
 navigator.serviceWorker.addEventListener('message',function(e){
  var d=e.data||{};
