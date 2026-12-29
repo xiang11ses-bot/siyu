@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-264">
+<meta name="sy-version" content="20261226-265">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5757,10 +5757,10 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #zyScreen263 .zy-row:not(.mine) .zy-b{background:#e9eaed;color:#2c2e34}
 #zyChatView[data-zy-preset="coldgrey"] .zy-row.mine .zy-b{background:#e3e6ec;color:#333842}
 #zyChatView[data-zy-preset="coldgrey"] .zy-row:not(.mine) .zy-b{background:#f4f5f7;color:#2c2e34;border:1px solid #e4e6ea}
-#zyChatView[data-zy-preset="mistblue"] .zy-row.mine .zy-b{background:#dce8f4;color:#33465c}
-#zyChatView[data-zy-preset="mistblue"] .zy-row:not(.mine) .zy-b{background:#eef1f4;color:#39404a}
-#zyChatView[data-zy-preset="sakura"] .zy-row.mine .zy-b{background:#fbe3e8;color:#6b4250}
-#zyChatView[data-zy-preset="sakura"] .zy-row:not(.mine) .zy-b{background:#f3ecec;color:#4c4448}
+#zyChatView[data-zy-preset="mistblue"] .zy-row.mine .zy-b{background:#e2edf8;color:#1d1d1f}
+#zyChatView[data-zy-preset="mistblue"] .zy-row:not(.mine) .zy-b{background:#f0f0f2;color:#1d1d1f}
+#zyChatView[data-zy-preset="sakura"] .zy-row.mine .zy-b{background:#fbe9ee;color:#1d1d1f}
+#zyChatView[data-zy-preset="sakura"] .zy-row:not(.mine) .zy-b{background:#ffffff;color:#1d1d1f}
 #zyChatView[data-zy-preset="mint"] .zy-row.mine .zy-b{background:#dff0e4;color:#33523f}
 #zyChatView[data-zy-preset="mint"] .zy-row:not(.mine) .zy-b{background:#ecefec;color:#3a423c}
 #zyChatView[data-zy-preset="apricot"] .zy-row.mine .zy-b{background:#fbe8d3;color:#63482c}
@@ -5875,10 +5875,51 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #zyScreen263 .zy-send{width:52px;height:44px;border-radius:0 28px 28px 0;background:#eceef2;color:#a9adb6;box-shadow:0 8px 26px rgba(80,70,60,.13)}
 #zyScreen263 .zy-send.ready{background:#f3e7cf;color:#8a6d3b}
 #zyScreen263 .zy-send svg{width:23px;height:23px}
-#zyScreen263 .zy-panel{margin:0 12px 2px;background:rgba(255,255,255,.97);border:1px solid #ece5da;border-radius:22px;padding:12px 14px 14px;box-shadow:0 12px 32px rgba(60,50,40,.12)}
+#zyScreen263 .zy-panel{margin:0 12px 8px;background:rgba(255,255,255,.97);border:1px solid #ece5da;border-radius:22px;padding:12px 14px 14px;box-shadow:0 12px 32px rgba(60,50,40,.12)}
 #zyScreen263 .zy-tabs{background:#f5efe6;border-radius:999px;padding:3px;gap:0}
 #zyScreen263 .zy-tabs button{flex:1;border:0;background:none;border-radius:999px;padding:8px 4px;font-size:13.5px;color:#9a8a76}
 #zyScreen263 .zy-tabs button.on{background:#fff;color:#2b2622;font-weight:600;box-shadow:0 2px 8px rgba(146,116,84,.13)}
+</style>
+<style id="zyInput265">/*265 枕语输入栏照预览:一整条白色胶囊,⊖在胶囊内左侧,麦克风,灰色发送胶囊在胶囊内右侧*/
+#zyScreen263 .zy-inputbar{display:block;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 14px);background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+#zyScreen263 .zy-pill{display:flex;align-items:center;gap:2px;width:100%;box-sizing:border-box;height:54px;background:#fff;border:0;border-radius:999px;padding:5px;box-shadow:0 10px 30px rgba(80,70,60,.14)}
+#zyScreen263 .zy-plus{flex:none;width:42px;height:44px;border:0;background:none;box-shadow:none;border-radius:999px;color:#a9a9ad;display:grid;place-items:center;padding:0;cursor:pointer}
+#zyScreen263 .zy-plus svg{width:27px;height:27px}
+#zyScreen263 .zy-pill input{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;box-shadow:none;border-radius:0;font-size:16px;line-height:44px;color:#222;font-family:inherit;padding:0 2px}
+#zyScreen263 .zy-pill input::placeholder{color:#b5b5b9;font-size:15px}
+#zyScreen263 .zy-mic{flex:none;width:38px;height:44px;border:0;background:none;box-shadow:none;border-radius:999px;color:#a9a9ad;display:grid;place-items:center;padding:0;cursor:pointer}
+#zyScreen263 .zy-mic svg{width:21px;height:21px}
+#zyScreen263 .zy-send{flex:none;width:60px;height:44px;border:0;border-radius:999px;background:#eceef2;color:#a9adb6;box-shadow:none;display:grid;place-items:center;padding:0;cursor:pointer}
+#zyScreen263 .zy-send.ready{background:#f3e7cf;color:#8a6d3b}
+#zyScreen263 .zy-send svg{width:23px;height:23px;margin-left:2px}
+#zyChatView .zy-headbtn.zy-dots{font-size:21px;font-weight:700;letter-spacing:1px;color:#111;line-height:1}
+</style>
+<style id="zyMenu265">/*265 枕语···菜单照预览*/
+#zyChatView .zy-dotsmenu{position:absolute;top:calc(env(safe-area-inset-top,0px) + 58px);right:12px;z-index:8;background:rgba(255,255,255,.97);border:1px solid #eceae6;border-radius:18px;padding:8px;box-shadow:0 16px 40px rgba(60,50,40,.16);display:none;width:242px;box-sizing:border-box}
+#zyChatView .zy-dotsmenu.on{display:block}
+#zyChatView .zy-dotsmenu button{display:flex;width:100%;box-sizing:border-box;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:11px 12px;font-size:14px;color:#333;border:0;background:none;border-radius:12px;min-height:0;font-family:inherit;cursor:pointer}
+#zyChatView .zy-dotsmenu button:active{background:#f6f3ee}
+#zyChatView .zy-dotsmenu button.on{background:#faf4ea}
+#zyChatView .zy-dotsmenu small{color:#b3aca2;font-size:11.5px;flex:none}
+#zyChatView .zy-dotsmenu .sec-lab{font-size:11px;letter-spacing:.1em;color:#b3aca2;padding:11px 12px 4px}
+#zyChatView .zy-sw{display:inline-flex;gap:3px;flex:none}
+#zyChatView .zy-sw i{width:19px;height:15px;border-radius:3px;border:1px solid rgba(90,70,50,.12);display:block}
+#zyChatView .zy-tick{margin-left:auto;color:#a8845c;font-weight:700;font-size:13px;visibility:hidden;flex:none}
+#zyChatView .zy-dotsmenu button.on .zy-tick{visibility:visible}
+#zyChatView.zy-no-time .zy-time{display:none}
+#zyChatView.zy-no-time .zy-col{max-width:calc(100% - 45px)}
+#zyCssMask265{position:absolute;inset:0;z-index:20;background:rgba(43,38,34,.38);display:none;align-items:flex-end}
+#zyCssMask265.on{display:flex}
+#zyCssMask265 .zy-cssbox{background:#fffdf9;border-radius:26px 26px 0 0;padding:21px 20px calc(env(safe-area-inset-bottom,0px) + 26px);width:100%;box-sizing:border-box;box-shadow:0 -14px 40px rgba(60,50,40,.18)}
+#zyCssMask265 h4{font-size:16px;margin:0 0 6px;color:#2b2622}
+#zyCssMask265 p{font-size:12.5px;line-height:1.75;color:#a89a8a;margin:0 0 13px}
+#zyCssMask265 code{background:#f5efe6;border-radius:6px;padding:1px 6px;font-size:11.5px;color:#8a6d3b}
+#zyCssMask265 textarea{width:100%;height:152px;border:1px solid #ece2d2;border-radius:16px;padding:12px 13px;font:12.5px/1.65 ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#333;resize:none;outline:none;box-sizing:border-box}
+#zyCssMask265 textarea:focus{border-color:#d9c3a5}
+#zyCssMask265 .zy-css-btns{display:flex;gap:10px;margin-top:14px}
+#zyCssMask265 .zy-css-btns button{border-radius:999px;padding:12px;font-size:14px;min-height:46px;font-family:inherit;cursor:pointer}
+#zyCssMask265 .zy-css-cancel{flex:1;border:1px solid #ece2d2;color:#9a8a76;background:#fff}
+#zyCssMask265 .zy-css-apply{flex:1.5;border:0;background:#2b2622;color:#fff;font-weight:600}
 </style></head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -7325,19 +7366,15 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div class="zy-pick-head"><div class="zy-pick-kicker">pillow talk</div><h2>枕语</h2></div><div class="zy-pick-sec"><span class="lab">SELECT</span><span class="cnt" id="zyPickCount">03</span></div><div class="zy-sel-scroll" id="zySelList"></div>
 </div>
 <div class="zy-view hidden" id="zyChatView" data-zy-preset="cream">
-<div class="zy-head"><button class="zy-back" id="zyChatBack" type="button" aria-label="返回选角页">‹</button><div class="zy-title" id="zyChatTitle"></div><button class="zy-headbtn" id="zyChatWallBtn" type="button" aria-label="聊天壁纸"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5 9.5 12l3.5 3.5 2.5-2.5 4.5 4.5"/></svg></button></div>
+<div class="zy-head"><button class="zy-back" id="zyChatBack" type="button" aria-label="返回选角页">‹</button><div class="zy-title" id="zyChatTitle"></div><button class="zy-headbtn zy-dots" id="zyChatWallBtn" type="button" aria-label="更多">···</button></div><div class="zy-dotsmenu" id="zyDotsMenu265"></div><div id="zyCssMask265"><div class="zy-cssbox"><h4>自定义气泡 CSS</h4><p>贴上你自己的气泡 CSS，只管这个聊天室的气泡。<code>.me</code> 是我的气泡，<code>.him</code> 是他的；也可以直接贴 <code>.nc-bub</code> 的写法。套用后和预设二选一，切回预设也不会丢。</p><textarea id="zyCssText265" spellcheck="false" aria-label="气泡 CSS"></textarea><div class="zy-css-btns"><button type="button" class="zy-css-cancel" id="zyCssCancel265">取消</button><button type="button" class="zy-css-apply" id="zyCssApply265">套用这份 CSS</button></div></div></div>
 <div class="zy-msgs" id="zyMsgs"></div>
 <div class="zy-quotechip" id="zyQuoteChip"><span id="zyQuoteChipTx"></span><button id="zyQuoteChipX" type="button" aria-label="取消引用">✕</button></div>
-<div class="zy-inputbar">
-<button class="zy-plus" id="zyPlusBtn" type="button" aria-label="表情包"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12h7.2"/></svg></button>
-<div class="zy-pill"><input id="zyInput" type="text" placeholder="记录一下此时的奇思妙想" autocomplete="off"><button class="zy-mic" id="zyMicBtn" type="button" aria-label="语音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></div>
-<button class="zy-send" id="zySendBtn" type="button" aria-label="发送"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l2.7 6.9L17 12 6.1 13.5z"/></svg></button>
-</div>
 <div class="zy-panel" id="zyPanel">
 <div class="zy-tabs"><button type="button" data-zy-tab="sticker" class="on">表情包</button><button type="button" data-zy-tab="kao">颜文字</button><button type="button" data-zy-tab="emo">emoji</button></div>
 <div class="zy-cats" id="zyCats"></div>
 <div class="zy-grid" id="zyGrid"></div>
 </div>
+<div class="zy-inputbar"><div class="zy-pill"><button class="zy-plus" id="zyPlusBtn" type="button" aria-label="表情包"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12h7.2"/></svg></button><input id="zyInput" type="text" placeholder="记录一下此时的奇思妙想" autocomplete="off"><button class="zy-mic" id="zyMicBtn" type="button" aria-label="语音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><button class="zy-send" id="zySendBtn" type="button" aria-label="发送"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l2.7 6.9L17 12 6.1 13.5z"/></svg></button></div></div>
 </div>
 <input type="file" id="zyWallFile" accept="image/*" style="display:none">
 </section>
@@ -30760,7 +30797,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261226-264*/
+/*SY_MAIN_END_20261226-265*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -30836,7 +30873,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-264',SY_SW_VER=423;
+var SY_VERSION='20261226-265',SY_SW_VER=424;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -38070,13 +38107,14 @@ function zyOpenChat(cid){
  $('zySelView').classList.add('hidden');
  $('zyChatView').classList.remove('hidden');
  var st=zyState(),cs=zyCharState(st,c.id);
- $('zyChatView').style.backgroundImage=cs.wall?'url("'+cs.wall+'")':'';
+ zyApplyWall265();
+ var dm=$('zyDotsMenu265');if(dm)dm.classList.remove('on');
  zyApplyPreset();
  zyRenderMsgs(true);
 }
 window.zy263OpenChat=zyOpenChat;
 function zyBackSel(){
- zyCid=null;window.__zyCid=null;zyQuote=null;zyQuoteChip();zyClosePanel();zyHideMenu();
+ zyCid=null;window.__zyCid=null;zyQuote=null;zyQuoteChip();zyClosePanel();zyHideMenu();var dm2=$('zyDotsMenu265');if(dm2)dm2.classList.remove('on');var cm=$('zyCssMask265');if(cm)cm.classList.remove('on');
  $('zyChatView').classList.add('hidden');
  $('zySelView').classList.remove('hidden');
  zyRenderSel();
@@ -38421,13 +38459,75 @@ function zyWallFileChanged(file){
   var st=zyState();
   if(zyWallTarget==='sel'){st.selWall=data;zySave(st);zyRenderSel()}
   else if(zyCid){
-   zyCharState(st,zyCid).wall=data;zySave(st);
-   $('zyChatView').style.backgroundImage='url("'+data+'")';
+   zyCharState(st,zyCid).wall=data;zySave(st);zyApplyWall265();
   }
-  try{toast('壁纸已更换')}catch(e){}
+  try{toast(zyWallTarget==='chat'?'已换上你的壁纸':'壁纸已更换')}catch(e){}
  };
  im.onerror=function(){URL.revokeObjectURL(url);try{toast('这张图片读不出来')}catch(e){}};
  im.src=url;
+}
+
+/*265 ···菜单照预览:换一张壁纸/上传我的壁纸/移除自订壁纸/气泡配色/自定义CSS/时间显示*/
+var ZY_WALLS=['奶白房间','粉雾','雾蓝','纯白'];
+var ZY_WALL_BG=[
+ 'linear-gradient(90deg,rgba(255,255,255,.55) 0 31%,rgba(227,221,213,.35) 31% 34%,rgba(250,247,243,.75) 65% 100%),linear-gradient(180deg,#f6f4f1 0%,#efeae5 55%,#e6ded6 100%)',
+ 'linear-gradient(90deg,rgba(255,255,255,.5) 0 31%,rgba(240,220,224,.4) 31% 34%,rgba(253,247,248,.75) 65% 100%),linear-gradient(180deg,#f8f1f2 0%,#f3e6e8 55%,#ead9dc 100%)',
+ 'linear-gradient(90deg,rgba(255,255,255,.5) 0 31%,rgba(218,228,238,.4) 31% 34%,rgba(247,250,252,.75) 65% 100%),linear-gradient(180deg,#f2f5f8 0%,#e8eef4 55%,#dbe5ee 100%)',
+ ''];
+var ZY_MENU_PRESETS=[{id:'cream',n:'奶油＋浅灰',me:'#f7eed9',him:'#e9eaee'},{id:'sakura',n:'粉＋白',me:'#fbe9ee',him:'#ffffff'},{id:'mistblue',n:'雾蓝＋浅灰',me:'#e2edf8',him:'#f0f0f2'}];
+var ZY_CSS_TPL='/* 我的气泡：.me 是我，.him 是他 */\n.me {\n  background: #f7eed9;\n  color: #1d1d1f;\n  border-radius: 3px;\n}\n.him {\n  background: #e9eaee;\n  color: #1d1d1f;\n  border-radius: 3px;\n}';
+function zyApplyWall265(){
+ var v=$('zyChatView');if(!v||!zyCid)return;
+ var st=zyState(),cs=zyCharState(st,zyCid);
+ if(cs.wall){v.style.backgroundImage='url("'+cs.wall+'")';v.style.backgroundColor=''}
+ else{var i=(cs.wallIdx||0)%4;v.style.backgroundImage=ZY_WALL_BG[i];v.style.backgroundColor=i===3?'#ffffff':''}
+ v.classList.toggle('zy-no-time',cs.timeOn===false);
+}
+function zyDotsRender(){
+ var mn=$('zyDotsMenu265');if(!mn||!zyCid)return;
+ var st=zyState(),cs=zyCharState(st,zyCid);
+ var cssOn=false;try{cssOn=!!(typeof bubOn==='function'&&bubOn('zy'))}catch(e){}
+ mn.innerHTML='';
+ function row(label,small,fn,cls){
+  var b=document.createElement('button');b.type='button';if(cls)b.className=cls;
+  b.innerHTML=label+(small?'<small>'+small+'</small>':'');
+  b.onclick=fn;mn.append(b);return b;
+ }
+ row('换一张壁纸',cs.wall?'自订':ZY_WALLS[(cs.wallIdx||0)%4],function(){
+  var s2=zyState(),c2=zyCharState(s2,zyCid);c2.wall='';c2.wallIdx=((c2.wallIdx||0)+1)%4;zySave(s2);zyApplyWall265();zyDotsRender();
+ });
+ row(cs.wall?'换一张我的壁纸':'上传我的壁纸','自订',function(){
+  mn.classList.remove('on');zyWallTarget='chat';var f=$('zyWallFile');if(f)f.click();
+ });
+ if(cs.wall)row('移除自订壁纸','恢复默认',function(){
+  var s2=zyState();zyCharState(s2,zyCid).wall='';zySave(s2);zyApplyWall265();mn.classList.remove('on');
+  try{toast('已恢复默认壁纸')}catch(e){}
+ });
+ var lab=document.createElement('div');lab.className='sec-lab';lab.textContent='气泡配色';mn.append(lab);
+ ZY_MENU_PRESETS.forEach(function(pr){
+  var on=!cssOn&&zyPresetOf(zyCid).id===pr.id;
+  row('<span class="zy-sw"><i style="background:'+pr.me+'"></i><i style="background:'+pr.him+'"></i></span>'+pr.n+'<span class="zy-tick">✓</span>','',function(){
+   var s2=zyState();zyCharState(s2,zyCid).preset=pr.id;zySave(s2);
+   try{bubSet('zy',{on:false})}catch(e){}
+   try{bubApplyAll()}catch(e){}
+   zyApplyPreset();zyDotsRender();
+  },on?'on':'');
+ });
+ row('自定义 CSS<span class="zy-tick">✓</span>','',function(){
+  mn.classList.remove('on');
+  var cur='';try{cur=(typeof bubSaved==='function'&&bubSaved('zy').css)||''}catch(e){}
+  $('zyCssText265').value=cur||ZY_CSS_TPL;
+  $('zyCssMask265').classList.add('on');
+ },cssOn?'on':'');
+ var lab2=document.createElement('div');lab2.className='sec-lab';lab2.textContent='其他';mn.append(lab2);
+ row('时间显示',cs.timeOn===false?'关':'开',function(){
+  var s2=zyState(),c2=zyCharState(s2,zyCid);c2.timeOn=c2.timeOn===false?true:false;zySave(s2);zyApplyWall265();zyDotsRender();
+ });
+}
+function zyDotsToggle(){
+ var mn=$('zyDotsMenu265');if(!mn)return;
+ if(mn.classList.contains('on')){mn.classList.remove('on');return}
+ zyClosePanel();zyDotsRender();mn.classList.add('on');
 }
 /* ---- 初始化:等主程式就绪后绑事件;进画面时刷新选角页 ---- */
 var zyBound=false;
@@ -38437,10 +38537,19 @@ function zyBind(){
  zyBound=true;
  $('zyChatBack').onclick=zyBackSel;
  $('zySelWallBtn').onclick=function(){zyWallMenu(this,'sel')};
- $('zyChatWallBtn').onclick=function(){zyWallMenu(this,'chat')};
+ $('zyChatWallBtn').onclick=zyDotsToggle;
  $('zyWallFile').addEventListener('change',function(){
   zyWallFileChanged(this.files&&this.files[0]);this.value='';
  });
+ $('zyCssCancel265').onclick=function(){$('zyCssMask265').classList.remove('on')};
+ $('zyCssApply265').onclick=function(){
+  var v=$('zyCssText265').value.trim();
+  if(!v){try{toast('先贴上你的气泡 CSS')}catch(e){}return}
+  try{bubSet('zy',{on:true,css:v});bubApplyAll()}catch(e){}
+  $('zyCssMask265').classList.remove('on');
+  try{toast('已套用你的气泡 CSS')}catch(e){}
+ };
+ $('zyCssMask265').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
  $('zyQuoteChipX').onclick=function(){zyQuote=null;zyQuoteChip()};
  $('zySendBtn').onclick=function(){
   var inp=$('zyInput');
@@ -38463,6 +38572,7 @@ function zyBind(){
  document.addEventListener('click',function(e){
   var mn=$('zyMenu263');
   if(mn&&mn.classList.contains('on')&&!mn.contains(e.target))zyHideMenu();
+  var dm3=$('zyDotsMenu265');if(dm3&&dm3.classList.contains('on')&&!dm3.contains(e.target)&&!(e.target.closest&&e.target.closest('#zyChatWallBtn')))dm3.classList.remove('on');
   var wm=$('zyWallMenu263');
   if(wm&&wm.classList.contains('on')&&!wm.contains(e.target)&&e.target.id!=='zySelWallBtn'&&e.target.id!=='zyChatWallBtn'&&!(e.target.closest&&e.target.closest('#zySelWallBtn,#zyChatWallBtn')))wm.classList.remove('on');
  },true);
