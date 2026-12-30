@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-280">
+<meta name="sy-version" content="20261226-281">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -10537,7 +10537,7 @@ const row=mel('div','char-row');const im=mel('img');im.src=c.avatar||PLACEHOLDER
 const meta=mel('div','char-meta');const b=mel('b','',c.name);meta.append(b,mel('small','',[c.wxName&&c.wxName!==c.name?('微信：'+c.wxName):'',c.imName&&c.imName!==c.name?('iMessage：'+c.imName):'',c.standing?'已上传立绘':'立绘：占位图'].filter(Boolean).join(' · ')||'尚未上传图片'));
 const btns=mel('div','char-btns');
 const chatBtn=btn('微信聊',()=>{openWxThread(c.id)});
-const editBtn=btn('编辑',()=>{charDetailId=c.id;renderCharManager();document.querySelector('#settingsScreen .app-body').scrollTop=document.querySelector('#sec-characters').offsetTop});
+const editBtn=btn('编辑',()=>{var _ch0=document.querySelector('#settingsScreen .app-body');if(_ch0)__setScroll.__charList=_ch0.scrollTop;charDetailId=c.id;renderCharManager();document.querySelector('#settingsScreen .app-body').scrollTop=document.querySelector('#sec-characters').offsetTop});
 const delBtn=btn('删除',()=>{if(!confirm('删除梦角「'+c.name+'」吗？\n他 / 她的微信与 iMessage 对话纪录也会一起删除，其他梦角不受影响。'))return;charDelete(c.id);if(charDetailId===c.id)charDetailId=null;refreshAll();toast('已删除「'+c.name+'」')});
 btns.append(chatBtn,editBtn,delBtn);row.append(im,meta,btns);listEl.append(row);
 });
@@ -10885,7 +10885,16 @@ badges();
 }
 window.__s=168;let lastScreenId='';
 let callFrom='homeScreen';
-function setScreen(id){
+/*281 捲動位置保存:列表進詳情返回不跳頂,單一權威,不疊救援*/
+var __scrMem={};
+function __scrSig(el){return el.tagName+'#'+(el.id||'')+'.'+String(el.className||'').replace(/\s+/g,'.')}
+function __scrSkip(el){return /^(chatBody|imBody|moruBody|cxBody|igCBody|thBody|naDMBody|dyFeed|pager)$/.test(el.id||'')||/(^|\s)(zy-body|wb-dm-thread|dy276-dm-body|xh277-dm-body)(\s|$)/.test(String(el.className||''))}
+function __scrSaveEl(root,key){if(!root)return;var m={};try{if(root.scrollTop>0)m.__self=root.scrollTop;root.querySelectorAll('*').forEach(function(el){if(el.scrollTop>0&&el.scrollHeight>el.clientHeight+4&&!__scrSkip(el))m[__scrSig(el)]=el.scrollTop})}catch(e){}__scrMem[key]=m}
+function __scrRestoreEl(root,key){var m=__scrMem[key];if(!root||!m)return;var apply=function(){try{if(m.__self&&root.scrollTop===0)root.scrollTop=m.__self;root.querySelectorAll('*').forEach(function(el){var v=m[__scrSig(el)];if(v&&el.scrollTop===0&&!__scrSkip(el))el.scrollTop=v})}catch(e){}};apply();requestAnimationFrame(apply);setTimeout(apply,80)}
+function __scrSaveScreen(id){if(id&&id!=='homeScreen'&&id!=='lockScreen'&&id!=='settingsScreen')__scrSaveEl(document.getElementById(id),'scr:'+id)}
+function __scrRestoreScreen(id){if(id&&id!=='homeScreen'&&id!=='lockScreen'&&id!=='settingsScreen')__scrRestoreEl(document.getElementById(id),'scr:'+id)}
+function setScreen(id){__scrSaveScreen(typeof activeScreen!=='undefined'?activeScreen:null);
+
 try{sessionStorage.setItem('sy_screen',id);
 const __cm={chatScreen:()=>WX_CHAR,imsgScreen:()=>IM_CHAR,moruChatScreen:()=>MORU_CHAR,threadsScreen:()=>TH_CHAR,chuanxunChatScreen:()=>CX_CHAR,igChatScreen:()=>IG_CHAR,weiboScreen:()=>wbDmContact};
 if(__cm[id]){const __cv=__cm[id]();if(__cv)sessionStorage.setItem('sy_screen_char',String(__cv))}}catch(e){}
@@ -10915,6 +10924,7 @@ if(id==='chatScreen')scrollElToBottom($('chatBody'));
 if(id==='imsgScreen')scrollElToBottom($('imBody'));
 if(id!=='chatScreen'){hideMenu();$('plusMenu').classList.add('hidden')}
 if(id!=='imsgScreen'){hideMenu();$('imStickerPanel').classList.add('hidden');imStManage=false}
+__scrRestoreScreen(id);
 }
 try{document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{if(editing&&b.closest('.dock'))return;setScreen(b.dataset.open)}));
 }catch(__e){__rep(__e,190)}
@@ -14800,7 +14810,7 @@ if(curSec==='avatars'){
 $('setTitle').textContent=avView==='me'?'我的头像':avView?((charById(avView)||{}).name||'梦角')+' 的头像':'头像';
 $('setBack').textContent=avView?'‹ 头像':'‹ 设置';
 }
-document.querySelector('#settingsScreen .app-body').scrollTop=0;
+{var _ab=document.querySelector('#settingsScreen .app-body');if(_ab){if(avView){__setScroll.__avList=_ab.scrollTop;_ab.scrollTop=0}else _ab.scrollTop=__setScroll.__avList||0}}
 renderAvHub();
 }
 
@@ -14818,7 +14828,7 @@ if(__nb&&__sm&&__sm.firstElementChild!==__nb)__sm.insertBefore(__nb,__sm.firstEl
 $('setTitle').textContent=curSec?SEC_TITLES[curSec]:'总设置';
 $('setBack').textContent=curSec?'‹ 设置':'‹ 主屏幕';
 if(curSec==='chat'&&setFromChat)$('setBack').textContent='‹ WeChat';
-{var __bd=__setBd();if(__bd)__bd.scrollTop=curSec?0:(__setScroll.__menu||0)}
+{var __bd=__setBd();if(__bd)__bd.scrollTop=curSec?(__setScroll[curSec]||0):(__setScroll.__menu||0)}
 if(curSec==='avatars'){avView='';showAvView('')}
 if(curSec==='names')fillSettings();
 if(curSec==='appearance')renderChatWallRow();
@@ -14849,7 +14859,7 @@ box.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:'「'+ch.name+'」的专�
 if(!loadCharacters().length)box.append(mel('div','subnote','还没有梦角：先去「梦角管理」新增一位，就能给他建专属字卡池。'));
 }
 function openCardPool(sel){
-cardPoolSel=sel;
+{var _cb0=document.querySelector('#settingsScreen .app-body');if(_cb0)__setScroll.__cardPicker=_cb0.scrollTop}cardPoolSel=sel;
 const pool=curCardPool();
 $('cardPoolPicker').classList.add('hidden');
 $('cardPoolView').classList.remove('hidden');
@@ -14860,7 +14870,7 @@ document.querySelector('#settingsScreen .app-body').scrollTop=0;
 }
 function showCardPoolPicker(){
 cardPoolSel=null;
-renderCardPoolPicker();
+renderCardPoolPicker();{var _cb=document.querySelector('#settingsScreen .app-body');if(_cb)requestAnimationFrame(()=>{_cb.scrollTop=__setScroll.__cardPicker||0})}
 const pk=$('cardPoolPicker'),vw=$('cardPoolView');
 if(pk)pk.classList.remove('hidden');
 if(vw)vw.classList.add('hidden');
@@ -14873,13 +14883,13 @@ try{document.querySelectorAll('.nav-row').forEach(b=>b.onclick=()=>showSec(b.dat
 window.__s=1954;if($('pinWx'))$('pinWx').onchange=()=>{const _id=WX_CHAR||(firstChar()||{}).id||'';pinSet('wx:'+_id,$('pinWx').checked);toast($('pinWx').checked?'已置顶该聊天室':'已取消置顶')};
 try{$('setBack').onclick=()=>{
 if(curSec==='chat'&&setFromChat){setFromChat=false;setScreen('chatScreen');return}
-if(curSec==='voicelib'&&vlCharId){vlCharId=null;vlRenderLib();return}
+if(curSec==='voicelib'&&vlCharId){vlCharId=null;vlRenderLib();{var _vb=document.querySelector('#settingsScreen .app-body');if(_vb)requestAnimationFrame(()=>{_vb.scrollTop=__setScroll.__vlList||0})}return}
 if(curSec==='avatars'&&avView){showAvView('');return}
-if(curSec==='bubbles'&&bubView){bubRenderHome();return}
+if(curSec==='bubbles'&&bubView){bubRenderHome();{var _bub=document.querySelector('#settingsScreen .app-body');if(_bub)requestAnimationFrame(()=>{_bub.scrollTop=__setScroll.__bubList||0})}return}
 if(curSec==='probs'&&curPG){curPG='';renderProbs();const bd=document.querySelector('#settingsScreen .app-body');if(bd)bd.scrollTop=(typeof __setScroll!=='undefined'&&__setScroll.__probs)||0;return}
-if(curSec==='portraits'&&portCharId){portCharId=null;renderPortraits();return}
+if(curSec==='portraits'&&portCharId){portCharId=null;renderPortraits();{var _pb=document.querySelector('#settingsScreen .app-body');if(_pb)requestAnimationFrame(()=>{_pb.scrollTop=__setScroll.__portList||0})}return}
 if(curSec==='cards'&&cardPoolSel){showCardPoolPicker();return}
-if(curSec==='characters'&&charDetailId){charDetailId=null;renderCharManager();return}
+if(curSec==='characters'&&charDetailId){charDetailId=null;renderCharManager();{var _chb=document.querySelector('#settingsScreen .app-body');if(_chb)requestAnimationFrame(()=>{_chb.scrollTop=__setScroll.__charList||0})}return}
 curSec?showSec(''):setScreen('homeScreen');
 };
 }catch(__e){__rep(__e,1955)}
@@ -15901,7 +15911,7 @@ return;
 $('portPickerHint').textContent='';
 list.forEach(c=>{
 const n=portCountFor(c.id);
-box.append(pkCard({av:c.avatar||PLACEHOLDER_AV,title:'「'+c.name+'」的立绘库',sub:n?('共 '+n+' 张'+(c.standing?' · 已设当前立绘':'')):'还没有立绘，使用占位立绘',fn:()=>{portCharId=c.id;renderPortraits()}}));
+box.append(pkCard({av:c.avatar||PLACEHOLDER_AV,title:'「'+c.name+'」的立绘库',sub:n?('共 '+n+' 张'+(c.standing?' · 已设当前立绘':'')):'还没有立绘，使用占位立绘',fn:()=>{var _pb0=document.querySelector('#settingsScreen .app-body');if(_pb0)__setScroll.__portList=_pb0.scrollTop;portCharId=c.id;renderPortraits()}}));
 });
 return;
 }
@@ -15939,7 +15949,7 @@ renderPortraits();showMood(moodIndex);refreshAll()}catch{toast('删除失败')}
 g.append(d);
 });
 }
-try{$('portBackBtn').onclick=()=>{portCharId=null;renderPortraits()};
+try{$('portBackBtn').onclick=()=>{portCharId=null;renderPortraits();var _pb=document.querySelector('#settingsScreen .app-body');if(_pb)requestAnimationFrame(()=>{_pb.scrollTop=__setScroll.__portList||0})};
 }catch(__e){__rep(__e,2746)}
 try{$('portFile').onchange=async e=>{
 const ch=portCharId?charById(portCharId):null;
@@ -16266,13 +16276,17 @@ plOpen(page,true);
 window.__s=3013;var PL={stack:[],el:null};
 function plEnsure(){if(PL.el)return;const d=mel('div','pl-layer hidden');d.id='plLayer';$('phone').append(d);PL.el=d}
 function plRender(){
+try{if(PL.__curFn&&PL.__curFn.__scrId)__scrSaveEl(PL.el,'pl:'+PL.__curFn.__scrId)}catch(e){}
 plEnsure();
 const fn=PL.stack[PL.stack.length-1];
+PL.__curFn=fn||null;
+if(fn&&!fn.__scrId)fn.__scrId='p'+(window.__plScrN=(window.__plScrN||0)+1);
 PL.el.replaceChildren();
 PL.el.classList.remove('white');
 if(!fn){PL.el.classList.add('hidden');return}
 PL.el.classList.remove('hidden');
 fn(PL.el);
+__scrRestoreEl(PL.el,'pl:'+fn.__scrId);
 }
 function plOpen(fn,live){fn.live=!!live;PL.stack.push(fn);plRender()}
 function plReplace(fn,live){fn.live=!!live;PL.stack[PL.stack.length-1]=fn;plRender()}
@@ -18192,6 +18206,8 @@ function renderWechatSuite(){
 applyWxVisualPrefs();
 const scroll=$('wxMainScroll');
 if(!scroll)return;
+if(window.__wxScrKey)__scrSaveEl(scroll,'wx:'+window.__wxScrKey);
+window.__wxScrKey=wxSubPage||wxTab;
 scroll.replaceChildren();
 
 if(wxSubPage==='moments'){
@@ -18218,6 +18234,7 @@ const _wxNav=$('wxBottomNav');if(_wxNav)_wxNav.style.display=wxSubPage==='moment
 document.querySelectorAll('#wxBottomNav button').forEach(b=>{
 b.classList.toggle('on',!wxSubPage&&b.dataset.wxtab===wxTab);
 });
+__scrRestoreEl(scroll,'wx:'+window.__wxScrKey);
 }
 try{RENDER.wechatScreen=renderWechatSuite;
 }catch(__e){__rep(__e,4650)}
@@ -22812,6 +22829,7 @@ $('phone').append(scr);
 
 const bd=$('icBody');
 icApplyTheme();
+if(window.__icScrKey)__scrSaveEl(bd,'ic:'+window.__icScrKey);window.__icScrKey=IC_TAB;
 bd.replaceChildren();
 document.querySelectorAll('#icityScreen .icity-nav button[data-ictab]').forEach(b=>{
 b.classList.toggle('on',b.dataset.ictab===IC_TAB);
@@ -22833,6 +22851,7 @@ favs.forEach(p=>bd.append(renderIcFeedCard(p)));
 }else if(IC_TAB==='me'){
 renderIcityMe(bd);
 }
+__scrRestoreEl(bd,'ic:'+window.__icScrKey);
 }
 try{RENDER.icityScreen=renderIcity;
 }catch(__e){__rep(__e,8567)}
@@ -24252,7 +24271,7 @@ sec.append(hd,bd,tb);$('phone').append(sec);
 }
 function renderIg(){
 ensureIg();
-const bd=$('igBody');bd.replaceChildren();
+const bd=$('igBody');if(window.__igScrKey)__scrSaveEl(bd,'ig:'+window.__igScrKey);window.__igScrKey=igTab+':'+igAcct;bd.replaceChildren();
 document.querySelectorAll('#igScreen .ig-tabs button').forEach(b=>{
 b.classList.toggle('on',b.dataset.k===igTab);
 b.querySelectorAll('.tab-dot').forEach(x=>x.remove());
@@ -24260,6 +24279,7 @@ if(b.dataset.k==='dm'&&igUnreadTotal()>0)b.append(mel('span','tab-dot',bdgTxt(ig
 if(b.dataset.k==='notif'&&igTab!=='notif'&&igNotifUnread()>0)b.append(mel('span','tab-dot',bdgTxt(igNotifUnread())));
 });
 if(igTab==='home')igHome(bd);else if(igTab==='notif')igNotifPage(bd);else if(igTab==='dm')igDm(bd);else igProfile(bd);
+__scrRestoreEl(bd,'ig:'+window.__igScrKey);
 }
 try{RENDER.igScreen=renderIg;
 }catch(__e){__rep(__e,9460)}
@@ -26253,7 +26273,7 @@ try{pv.append(wgPrevEl(k))}catch(e){}
 const row=mel('div','wgwall-row');
 row.append(mel('span','wgwall-name',m.name),mel('span','wgwall-st'+(m.added?' on':''),m.added?'已添加 '+m.count:'点击添加'));
 t.append(pv,row);
-t.onclick=()=>{if(window.__wgBackAt&&Date.now()-window.__wgBackAt<700)return;wgDetailKey=k;renderWgtSet();scrollTop()};
+t.onclick=()=>{if(window.__wgBackAt&&Date.now()-window.__wgBackAt<700)return;{var _wb0=box.closest('.app-body')||box.closest('.screen');if(_wb0&&typeof __setScroll!=='undefined')__setScroll.__wgList=_wb0.scrollTop}wgDetailKey=k;renderWgtSet();scrollTop()};
 wall.append(t);
 });
 box.append(wall);
@@ -26269,7 +26289,7 @@ if(k!=='__standee'&&k!=='__top'){
  if(__baseK!=='__hb'){if(!c[k]){c[k]=__instCfg;S('l_wgt',c)}c[__baseK]=c[k]}
 }
 const back=mel('button','wgdetail-back','‹ 返回小组件列表');back.type='button';back.style.cssText='position:relative;z-index:5;pointer-events:auto;touch-action:manipulation;padding:12px 10px;margin:-6px 0';
-const __wgBack=()=>{if(window.__wgBackAt&&Date.now()-window.__wgBackAt<700)return;window.__wgBackAt=Date.now();if(window.__wgDraft===k){wgDeleteInstCfg(k);window.__wgDraft=null}wgDetailKey=null;renderWgtSet();scrollTop()};
+const __wgBack=()=>{if(window.__wgBackAt&&Date.now()-window.__wgBackAt<700)return;window.__wgBackAt=Date.now();if(window.__wgDraft===k){wgDeleteInstCfg(k);window.__wgDraft=null}wgDetailKey=null;renderWgtSet();{var _wb=box.closest('.app-body')||box.closest('.screen');if(_wb)_wb.scrollTop=(typeof __setScroll!=='undefined'&&__setScroll.__wgList)||0}};
 back.onclick=__wgBack;
 back.addEventListener('pointerup',e=>{e.preventDefault();e.stopPropagation();__wgBack()});
 box.append(back);
@@ -27729,7 +27749,7 @@ const chars=loadCharacters();
 if(!chars.length)picker.append(mel('div','subnote','还没有梦角：先去「梦角管理」新增一位，就能给他建语音库。'));
 chars.forEach(ch=>{
 const list=vlList(ch.id);
-picker.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:'「'+ch.name+'」的语音库',sub:'只属于 '+ch.name+' · '+list.length+' 条语音',fn:()=>{vlCharId=ch.id;vlRenderLib();document.querySelector('#settingsScreen .app-body').scrollTop=0}}));
+picker.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:'「'+ch.name+'」的语音库',sub:'只属于 '+ch.name+' · '+list.length+' 条语音',fn:()=>{var _vb0=document.querySelector('#settingsScreen .app-body');if(_vb0)__setScroll.__vlList=_vb0.scrollTop;vlCharId=ch.id;vlRenderLib();document.querySelector('#settingsScreen .app-body').scrollTop=0}}));
 });
 return;
 }
@@ -27991,7 +28011,7 @@ list.forEach(ch=>{home.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:ch.name
 Object.keys(BUB_APPS).forEach(a=>{
 const A=BUB_APPS[a];const b=mel('button','bub-app');
 const tx=mel('div');tx.append(mel('b','',A.n),mel('small','',bubStatus(a,bubCharId)));
-b.append(mel('span','bi',A.ic),tx);b.onclick=()=>bubOpenApp(a);home.append(b);
+b.append(mel('span','bi',A.ic),tx);b.onclick=()=>{var _bb=document.querySelector('#settingsScreen .app-body');if(_bb)__setScroll.__bubList=_bb.scrollTop;bubOpenApp(a)};home.append(b);
 });
 }
 function bubOpenApp(a){
@@ -29141,7 +29161,7 @@ try{
   $("pd-tileCycle").addEventListener("click",function(){showPage("pd-sec-stats");});
   function showPage(id){
     Array.prototype.forEach.call(document.querySelectorAll("#periodScreen .page"), function(pg){
-      var on = pg.id===id; pg.classList.toggle("active",on); if(on) pg.scrollTop=0;
+      var on = pg.id===id; pg.classList.toggle("active",on);
     });
     Array.prototype.forEach.call(document.querySelectorAll("#periodScreen .bottom-nav a"), function(a){
       a.classList.toggle("active", a.getAttribute("href")==="#"+id);
@@ -33447,7 +33467,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-280*/
+/*SY_MAIN_END_20261230-281*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33523,7 +33543,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-280',SY_SW_VER=439;
+var SY_VERSION='20261226-281',SY_SW_VER=440;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -33891,7 +33911,7 @@ APPS.notes={n:'备忘录',g:'📝',open:'notesScreen'};if(!DEF_LAYOUT.flat().inc
 const S=document.createElement('section');S.className='screen app-screen';S.id='notesScreen';$('phone').append(S);
 let D;try{D=JSON.parse(ls('l_notes'))}catch(e){}
 D=D||{list:[],last:0};D.last=D.last||0;
-let view='home',folder='me',cur=null,allow=false,asked=0,q='';
+let view='home',folder='me',cur=null,allow=false,asked=0,q='';const ntScr={};const ntKey=()=>view+':'+folder;let ntPrev='home:me';
 const save=()=>lsSet('l_notes',JSON.stringify(D));
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const B=(x,f,c)=>{const b=el('button',c,x);b.onclick=f;b.onpointerdown=b.onmousedown=e=>e.preventDefault();return b};
@@ -34016,15 +34036,15 @@ i.oninput=()=>{q=i.value;if(view==='home'&&q){view='list';folder='all';render();
 w.append(i,I('mic',()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return i.focus();const r=new R();r.lang='zh-CN';r.onresult=e=>{i.value=e.results[0][0].transcript;i.oninput()};r.start()}));
 f.append(w,I('pen',create,'nt-pill'));return f}
 function addFolder(){const i=el('input');i.placeholder='名称';dlg('新增档案夹',[['储存',()=>{const v=i.value.trim();if(v&&!['all','me','load','bin',...D.dirs].includes(v)&&v.indexOf('load:')!==0){D.dirs.push(v);save();render()}}],['取消']],i)}
-function render(){S.replaceChildren();S.classList.toggle('ed',view==='edit');S.classList.remove('typing','marking');const body=el('div','nt-body');
+function render(){const _ob=S.querySelector('.nt-body');if(_ob)ntScr[ntPrev]=_ob.scrollTop;if(view==='home'||view==='list')ntPrev=ntKey();S.replaceChildren();S.classList.toggle('ed',view==='edit');S.classList.remove('typing','marking');const body=el('div','nt-body');const ntRestore=()=>{const v=ntScr[ntKey()];if(v)requestAnimationFrame(()=>{body.scrollTop=v})};
 if(view==='home'){const e=B(editing?'完成':'编辑',()=>{editing=!editing;render()},'nt-pill nt-txt');
 const c=el('div','nt-card');['all','me',...loadCharacters().map(ch=>'load:'+ch.id),...D.dirs,'bin'].forEach(f=>{const lock=(typeof f==='string'&&f.indexOf('load')===0)&&!allow,custom=D.dirs.includes(f);
 const b=B('',()=>{if(editing&&custom){D.list.forEach(n=>{if(n.f===f)n.f='me'});D.dirs=D.dirs.filter(x=>x!==f);save();render();return}folder=f;view='list';q='';render()},'nt-fold');b.innerHTML=svg(f==='bin'?'trash':'folder');
 const sp=el('span','',nameOf(f)),n=el('em','',editing&&custom?'删除':lock?'🔒':inF(f).length);sp.append(n);sp.insertAdjacentHTML('beforeend',svg('go'));b.append(sp);c.append(b)});
-body.append(el('h1','','档案夹'),el('h3','','iCloud'),c);S.append(bar(I('back',()=>setScreen('homeScreen'),'nt-pill'),el('i'),I('newf',addFolder,'nt-pill'),e),body,footer(el('div')));return}
+body.append(el('h1','','档案夹'),el('h3','','iCloud'),c);S.append(bar(I('back',()=>setScreen('homeScreen'),'nt-pill'),el('i'),I('newf',addFolder,'nt-pill'),e),body,footer(el('div')));ntRestore();return}
 if(view==='list'){const top=bar(I('back',()=>{view='home';q='';render()},'nt-pill'),el('i'),I('more',()=>dlg('排序方式',[['编辑日期',()=>{byTitle=false;render()}],['标题',()=>{byTitle=true;render()}],['取消']]),'nt-pill'));body.append(el('h1','',nameOf(folder)));
 if(typeof folder==='string'&&folder.indexOf('load')===0&&!allow){const _fc=folderChar()||firstChar();body.append(el('h3','','🔒 '+(_fc?_fc.name:petName())+' 写了 '+inF(folder).length+' 则秘密'),B('请求查看权限',request,'nt-pill'));S.append(top,body);return}
-const box=el('div');groups(box);body.append(box);S.append(top,body,footer(box));return}
+const box=el('div');groups(box);body.append(box);S.append(top,body,footer(box));ntRestore();return}
 const mine=mineF(cur),live=mine&&!cur.del,wrap=el('div','nt-wrap '+(cur.paper||'')),ed=el('div'),ink=el('img','nt-ink');ed.id='ntEd';ed.className=cur.small?'sm':'';ed.contentEditable=live;ed.innerHTML=cur.h;ink.hidden=!cur.ink;if(cur.ink)ink.src=cur.ink;wrap.append(ed,ink);
 const top=bar(I('back',leave,'nt-pill'),el('i'));S.append(top,wrap);if(!mine)return;
 const done=I('ok',()=>{const c=wrap.querySelector('canvas');if(c)c.end();ed.blur();S.classList.remove('typing')},'nt-pill nt-done nt-type');
@@ -36438,9 +36458,10 @@ function renderRecords(){if(!wordsReady()){if(window.__loadTarotIMG)window.__loa
     el.addEventListener("click",function(){openRecord(r);});
     host.appendChild(el);
   });
+  if(window.__trRecScr)requestAnimationFrame(function(){bodyEl.scrollTop=window.__trRecScr});
 }
 function openRecord(r){
-  curRec=r;
+  curRec=r;window.__trRecScr=bodyEl.scrollTop;
   $("tr-recList").style.display="none";$("tr-recDetail").style.display="block";
   $("tr-recMeta").textContent=fmtDate(r.date)+(r.q?(" · 「"+r.q+"」"):"");
   $("tr-recPanel").innerHTML="";
@@ -37486,7 +37507,7 @@ function showPage(p){
   if(p==='follow')renderFollow();
   if(p==='msg')renderMsg();
   if(p==='me')renderMe();
-  home.scrollTop=0;syncNav();
+  syncNav();
 }
 /* 卡片 ⋯ 加稍后再看（事件代理，卡片本身是 button） */
 feed.addEventListener('click',e=>{
