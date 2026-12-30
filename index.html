@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-294">
+<meta name="sy-version" content="20261226-295">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -28932,7 +28932,7 @@ try{$('cxEmojiBtn').onclick=()=>{renderCxStickers();$('cxPlusPanel').classList.r
 try{const __cxSyncSend=()=>{const has=!!$('cxInput').value.trim();$('cxSendBtn').classList.toggle('hidden',!has);$('cxPlusBtn').classList.toggle('hidden',has)};$('cxInput').addEventListener('input',__cxSyncSend);__cxSyncSend()}catch(e){}
 $('cxPlusPhoto').onclick=()=>$('cxPhotoFile').click();
 $('cxPhotoFile').onchange=e=>{const f=e.target.files[0];if(!f||!CX_CHAR)return;readImage(f,1200).then(v=>{addCxMsg(1,'',{k:'img',src:v});$('cxPlusPanel').classList.remove('show');cxScheduleReply(CX_CHAR)})};
-function renderCxStickers(){const g=$('cxStickerGrid');if(g)renderStickerGridInto(g,false,sid=>{addCxMsg(1,'',{k:'s',sid});cxScheduleReply(CX_CHAR)})}
+function renderCxStickers(){const g=$('cxStickerGrid');if(g)renderStickerGridInto(g,false,sid=>{const q=cxQuoteRef;cxQuoteRef=null;addCxMsg(1,'',{k:'s',sid,q});$('cxQuoteBar').classList.add('hidden');cxScheduleReply(CX_CHAR)})} /*299 引用消息發表情包帶引用*/
 $('cxPlusSticker').onclick=()=>{renderCxStickers();$('cxPlusPanel').classList.remove('show');$('cxStickerPanel').classList.toggle('hidden')};
 try{$('cxStClose').onclick=()=>$('cxStickerPanel').classList.add('hidden')}catch(e){}
 $('cxPlusHeart').onclick=()=>{addCxMsg(1,'♡');$('cxPlusPanel').classList.remove('show');cxScheduleReply(CX_CHAR)};
@@ -33672,7 +33672,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-294*/
+/*SY_MAIN_END_20261230-295*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33748,7 +33748,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-294',SY_SW_VER=453;
+var SY_VERSION='20261226-295',SY_SW_VER=454;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
