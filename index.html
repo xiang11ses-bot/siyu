@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-311">
+<meta name="sy-version" content="20261226-312">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -2829,7 +2829,7 @@ body{background:#eceef2}
 .dots button.on i{background:#7b86a3}
 .app-icon{color:#3a3d46;text-shadow:0 1px 3px #ffffffcc}
 .app-icon .glyph{background:#fff;color:#6a7592;box-shadow:0 6px 16px #3a3f5420,inset 0 0 0 1px #eceef3}
-.dock{background:#ffffffc7;border:1px solid #ffffffee;box-shadow:0 10px 28px #3a3f5418}
+.dock{background:#fffffff2;overflow:hidden;position:relative;z-index:2;border:1px solid #ffffffee;box-shadow:0 10px 28px #3a3f5418}
 .dock button{background:#fff;box-shadow:0 3px 10px #3a3f5418,inset 0 0 0 1px #eceef3}
 .pet-stage img{filter:drop-shadow(0 10px 18px #3a3f5433)}
 .pet-caption{background:#ffffffe6;color:#3a3d46;box-shadow:0 4px 14px #3a3f5414}
@@ -3794,19 +3794,19 @@ html,body,.phone,.phone *{-webkit-user-select:none!important;user-select:none!im
 .wg-anniv .big{font-size:64px;font-weight:800;line-height:1.08;letter-spacing:.01em;color:#fff;margin-top:4%}
 .wg-anniv .days{align-self:flex-end;margin-right:14%;font-size:15px;font-weight:700;letter-spacing:.14em;color:#fff}
 .wg-anniv .cap{margin-top:auto;font-size:10px;font-style:italic;opacity:.92;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wg-couple{justify-content:flex-start;padding:12px 14px}
-.wg-couple .avs{position:relative;display:flex;justify-content:center;margin-top:2px}
+.wg-couple{justify-content:flex-start;padding:9px 14px}
+.wg-couple .avs{position:relative;display:flex;justify-content:center;flex:none;margin-top:0}
 .wg-couple .avs:before{content:"";position:absolute;left:6%;right:6%;top:52%;height:44px;border:1.6px solid rgba(90,92,100,.4);border-top:0;border-radius:0 0 60px 60px}
 .wg-couple .avs img{position:relative;width:66px!important;height:66px!important;flex:none;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(58,63,84,.22);background:#e8e9ee}
 .wg-couple .avs img+img{margin-left:-7px}
-.wg-couple .love{display:flex;justify-content:space-between;align-items:baseline;width:100%;margin-top:10px;font-size:14px;color:#4a4d55;white-space:nowrap}
+.wg-couple .love{display:flex;justify-content:space-between;align-items:baseline;flex:none;width:100%;margin-top:5px;font-size:13.5px;line-height:1.3;color:#4a4d55;white-space:nowrap}
 .wg-couple .love b{font-size:17px;font-weight:600;color:#55585f}
-.wg-couple .mini{margin-top:auto;width:100%;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.95);border-radius:14px;padding:7px 10px;text-align:left;box-shadow:0 3px 12px rgba(58,63,84,.14)}
+.wg-couple .mini{margin-top:auto;flex:none;width:100%;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.95);border-radius:14px;padding:6px 10px;text-align:left;box-shadow:0 3px 12px rgba(58,63,84,.14)}
 .wg-couple .mini img{width:42px;height:42px;border-radius:6px;object-fit:cover;background:#dfe1e8;flex:none}
 .wg-couple .mini .mt{min-width:0;flex:1}
-.wg-couple .mini .mt b{display:block;font-size:13.5px;font-weight:600;color:#33353c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wg-couple .mini .mt small{display:block;font-size:10.5px;color:#9a9da6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.wg-couple .mini .pl{display:block;font-size:12px;color:#55585f;letter-spacing:.3em;margin-top:3px}
+.wg-couple .mini .mt b{display:block;font-size:13px;line-height:1.25;font-weight:600;color:#33353c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-couple .mini .mt small{display:block;font-size:10px;line-height:1.25;color:#9a9da6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.wg-couple .mini .pl{display:block;font-size:11px;line-height:1.2;color:#55585f;letter-spacing:.3em;margin-top:2px}
 .wg-polaroid{padding:10px 10px 6px;background:#fff;transform:rotate(-1.2deg);box-shadow:5px 6px 0 rgba(255,255,255,.55),0 10px 22px rgba(58,63,84,.18)}
 .wg-polaroid .ph{flex:1;min-height:0;border-radius:2px;background:linear-gradient(145deg,#eef0f4,#e2e4ea) center/cover no-repeat;display:grid;place-items:center;color:#b9bcc6;font-size:24px}
 .wg-polaroid .cp{font-style:italic;font-size:12.5px;text-align:center;padding:8px 2px 5px;color:#777980;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3884,11 +3884,11 @@ html,body,.phone,.phone *{-webkit-user-select:none!important;user-select:none!im
 .wg-profile .pfnm{font-size:17px;font-weight:700;color:#33353c}
 .wg-profile .pfloc{font-size:12px;color:#8a8d96;margin-top:4px}
 .wg-profile .pfpill{margin-top:9px;background:rgba(255,255,255,.85);border-radius:999px;padding:5px 16px;font-size:11.5px;font-style:italic;color:#7d7f88;box-shadow:0 2px 8px rgba(58,63,84,.12)}
-.wg-belong{align-items:center;justify-content:center;padding:14px}
-.wg-belong .blav{width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 5px 16px rgba(58,63,84,.22);background:#e8e9ee}
-.wg-belong .blpill{margin-top:12px;width:100%;text-align:center;background:rgba(255,255,255,.5);border-radius:999px;padding:9px 10px;font-size:15px;color:#8a8d96;letter-spacing:.08em}
-.wg-belong .blpill.sub{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 18px;font-size:13px}
-.wg-belong .blsmall{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#e8e9ee}
+.wg-belong{align-items:center;justify-content:center;padding:7px 14px;gap:4px}
+.wg-belong .blav{flex:none;width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 5px 16px rgba(58,63,84,.22);background:#e8e9ee}
+.wg-belong .blpill{flex:none;width:100%;text-align:center;background:rgba(255,255,255,.5);border-radius:999px;padding:5px 10px;font-size:14px;line-height:1.3;color:#8a8d96;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-belong .blpill.sub{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 5px 3px 12px;font-size:12.5px;line-height:1.25;white-space:nowrap}
+.wg-belong .blsmall{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#e8e9ee}
 .wg-vinyl{align-items:center;justify-content:center;overflow:hidden}
 .wg-couple .pl .wg-plbtn{padding:2px 9px 2px 0}
 .wg-vinyl .disc{width:78%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#f4f4f6 0 2px,#d9dade 3px 4px);box-shadow:0 10px 26px rgba(58,63,84,.28),inset 0 0 0 2px rgba(255,255,255,.9);display:grid;place-items:center;animation:vinylspin 9s linear infinite}
@@ -7113,7 +7113,7 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .wg-quote .rings i:nth-child(2){top:20%}
 #dyScreen276 .wg-quote .rings i:nth-child(3){top:74%}
 #dyScreen276 .wg-quote .rings i:nth-child(4){top:81%}
-#dyScreen276 .wg-belong .blpill.sub{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 18px;font-size:13px}
+#dyScreen276 .wg-belong .blpill.sub{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 5px 3px 12px;font-size:12.5px;line-height:1.25;white-space:nowrap}
 #dyScreen276 body.app-active[data-screen="chuanxunContactsScreen"] .phone, #dyScreen276 body.app-active[data-screen="chuanxunContactsScreen"] .statusbar, #dyScreen276 body.app-active[data-screen="chuanxunChatScreen"] .phone, #dyScreen276 body.app-active[data-screen="chuanxunChatScreen"] .statusbar{background:#fff;color:#111}
 #dyScreen276 #periodScreen .page .card{margin-bottom:0;min-height:100%}
 #dyScreen276 #periodScreen .card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
@@ -8476,7 +8476,7 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .wg-quote .rings i:nth-child(2){top:20%}
 #xhScreen277 .wg-quote .rings i:nth-child(3){top:74%}
 #xhScreen277 .wg-quote .rings i:nth-child(4){top:81%}
-#xhScreen277 .wg-belong .blpill.sub{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 18px;font-size:13px}
+#xhScreen277 .wg-belong .blpill.sub{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 5px 3px 12px;font-size:12.5px;line-height:1.25;white-space:nowrap}
 #xhScreen277 body.app-active[data-screen="chuanxunContactsScreen"] .phone, #xhScreen277 body.app-active[data-screen="chuanxunContactsScreen"] .statusbar, #xhScreen277 body.app-active[data-screen="chuanxunChatScreen"] .phone, #xhScreen277 body.app-active[data-screen="chuanxunChatScreen"] .statusbar{background:#fff;color:#111}
 #xhScreen277 #periodScreen .page .card{margin-bottom:0;min-height:100%}
 #xhScreen277 #periodScreen .card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
@@ -9255,7 +9255,7 @@ html body .grp-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!
 #ck301Screen .avatar>img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *), #ck301Screen .avatar img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *), #ck301Screen .grp-avs>img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *), #ck301Screen .grp-avs img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *), #ck301Screen .ig-ring>img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *){width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-width:0!important;padding:0!important;object-fit:cover!important;object-position:center!important;display:block!important}
 #ck301Screen .avatar:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *), #ck301Screen .grp-avs{overflow:hidden!important}
 #ck301Screen .wg-datewg .sub{margin-top:auto;font-size:10.5px;font-style:italic;opacity:.55;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#ck301Screen .wg-belong .blpill.sub{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 18px;font-size:13px}
+#ck301Screen .wg-belong .blpill.sub{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 5px 3px 12px;font-size:12.5px;line-height:1.25;white-space:nowrap}
 #ck301Screen #phone #musicScreen :is(.appbar button, #ck301Screen .m-search input, #ck301Screen .solo-head *, #ck301Screen .together-copy *, #ck301Screen .duo-music, #ck301Screen .duo-dist, #ck301Screen .subnote, #ck301Screen .lyric-box, #ck301Screen .lyric-box *, #ck301Screen .song-title, #ck301Screen .song-artist, #ck301Screen .time-row, #ck301Screen .song-row button, #ck301Screen .player-controls button:not(.play), #ck301Screen .settings-card){color:#3a3d46!important;text-shadow:none}
 #ck301Screen .nt-pal .row{display:flex;align-items:center;gap:8px;padding:0 14px}
 #ck301Screen #phone #musicScreen.mdark :is(.solo-head *, #ck301Screen .together-copy *, #ck301Screen .duo-music, #ck301Screen .duo-dist, #ck301Screen .subnote, #ck301Screen .song-title, #ck301Screen .song-artist, #ck301Screen .time-row, #ck301Screen .time-row *, #ck301Screen .song-row button:not(.me):not(.both), #ck301Screen .player-controls button:not(.play)){color:#fff!important;text-shadow:0 1px 4px #000a}
@@ -35555,7 +35555,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-311*/
+/*SY_MAIN_END_20261230-312*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -35631,7 +35631,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-311',SY_SW_VER=470;
+var SY_VERSION='20261226-312',SY_SW_VER=471;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
