@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-291">
+<meta name="sy-version" content="20261226-292">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -3004,7 +3004,7 @@ body{background:#eceef2}
 </style>
 
 <style id="wx-chat-beauty">
-/*291 全站頭像內圖填滿:容器正方形但內圖窄條,內圖100%x100%裁切填滿不留灰邊*/img.av,img[class*="-av"],img[class*="avatar"],.duo-avatars img,.contact img,.char-row img,.home-char-row img{aspect-ratio:1/1!important;flex-shrink:0!important;object-fit:cover!important;object-position:center!important;padding:0!important}.avatar>img,.avatar img,.grp-avs>img,.grp-avs img,.ig-ring>img,.wx-me-av-btn>img,.avs>img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-width:0!important;padding:0!important;object-fit:cover!important;object-position:center!important;display:block!important}.avatar,.grp-avs{overflow:hidden!important}.wx-contact-row img.av{width:52px!important;height:52px!important;min-width:52px!important;max-width:52px!important;flex:0 0 52px!important;border-radius:8px!important;padding:0!important;object-fit:cover!important;object-position:center!important}
+/*291 全站頭像內圖填滿:容器正方形但內圖窄條,內圖100%x100%裁切填滿不留灰邊*/img.av:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *),img[class*="-av"]:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *),img[class*="avatar"]:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *),.duo-avatars img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *),.contact img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *),.char-row img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *),.home-char-row img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *){aspect-ratio:1/1!important;flex-shrink:0!important;object-fit:cover!important;object-position:center!important;padding:0!important}.avatar>img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *),.avatar img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *),.grp-avs>img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *),.grp-avs img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *),.ig-ring>img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *),.wx-me-av-btn>img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *),.avs>img:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *){width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-width:0!important;padding:0!important;object-fit:cover!important;object-position:center!important;display:block!important}.avatar:not(#dyScreen276 *):not(#xhScreen277 *):not(#v-douyin *):not(#v-xhs *),.grp-avs{overflow:hidden!important}.wx-contact-row img.av{width:52px!important;height:52px!important;min-width:52px!important;max-width:52px!important;flex:0 0 52px!important;border-radius:8px!important;padding:0!important;object-fit:cover!important;object-position:center!important}
 
 /* 微信聊天室美化：浅色 / 深色（自定义气泡 CSS 与聊天背景仍优先） */
 #chatScreen{--wxb-bg:#ededed;--wxb-bar:#f7f7f7;--wxb-line:#e3e3e3;--wxb-ink:#111;--wxb-sub:#8a8a8a;--wxb-me:#95ec69;--wxb-him:#fff;--wxb-input:#fff;--wxb-pill:rgba(255,255,255,.55);--wxb-pill-ink:#6a7268;--wxb-pill-me-ink:#49603f;--wxb-sys:rgba(255,255,255,.72);--wxb-sys-line:rgba(0,0,0,.08);--wxb-trans:#3a3a3a;color:var(--wxb-ink)}
@@ -7205,6 +7205,28 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyMenu276.below .dy276-arrow{bottom:auto;top:-7px}
 #dyReport276 .dy276-sheet{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
 #dyReport276 .dy276-reason{display:block;width:100%;text-align:left;background:#f5f5f5;border:0;border-radius:12px;padding:13px 14px;margin-top:8px;font-size:14.5px;color:#161823;cursor:pointer;font-family:inherit}
+/*292 恢复285误删抖音小红书美化规则(作用域内)*/
+#dyScreen276 .sh-card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid #eceef3}
+#dyScreen276 .set-right{display:flex;gap:5px}
+#dyScreen276 .st-hero{border-radius:20px;overflow:hidden;color:#fff;background:linear-gradient(180deg,#616266,#363637);position:relative;padding:12px 12px 14px}
+#dyScreen276 .appbar, #dyScreen276 .im-head, #dyScreen276 .moru-appbar, #dyScreen276 .moru-head, #dyScreen276 .moru-c-head, #dyScreen276 .moru-capsule, #dyScreen276 .moru-round-btn, #dyScreen276 .cx-head, #dyScreen276 .cx-nav-imessage, #dyScreen276 .cx-nav-moru .cx-back, #dyScreen276 .cx-nav-moru .cx-dots, #dyScreen276 .cx-nav-moru .cx-poke, #dyScreen276 .cx-nav-moru .cx-head-center, #dyScreen276 .kl-top, #dyScreen276 .ig-head, #dyScreen276 .ig-chead, #dyScreen276 .th-head, #dyScreen276 .wb-head, #dyScreen276 .wb-dm-head, #dyScreen276 .cb-head, #dyScreen276 .home-top, #dyScreen276 .home-duo, #dyScreen276 .edit-bar, #dyScreen276 .edit-bar button, #dyScreen276 .home-widgets .widget, #dyScreen276 .statusbar, #dyScreen276 .mini-call{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#dyScreen276 .switch{width:50px;height:30px;border-radius:999px;background:#ddd;position:relative;flex:0 0 auto;min-height:30px}
+#dyScreen276 .dy-top{padding:16px 12px 8px;gap:8px}
+#dyScreen276 .store{background:#fff}
+#dyScreen276 .prof-menu{position:absolute;inset:0;z-index:26;visibility:hidden;pointer-events:none;transition:visibility 0s .32s}
+#dyScreen276 .prof-page{position:absolute;inset:0;z-index:27;background:#f7f7f8;color:#161823;display:none;flex-direction:column}
+#dyDreamPanel .dy-sheet>div:first-child{align-items:flex-start!important}
+#dyScreen276 .alb-head, #dyScreen276 .arc-head, #dyScreen276 .cal-head, #dyScreen276 .cb-head, #dyScreen276 .cx-head, #dyScreen276 .dt-head, #dyScreen276 .dy-msg-head, #dyScreen276 .dy-prof-head, #dyScreen276 .emo-head, #dyScreen276 .fd-head, #dyScreen276 .game-head, #dyScreen276 .grp-head, #dyScreen276 .ig-head, #dyScreen276 .im-head, #dyScreen276 .m-head, #dyScreen276 .mkt-head, #dyScreen276 .moru-c-head, #dyScreen276 .moru-head, #dyScreen276 .n-head, #dyScreen276 .na103-head, #dyScreen276 .na108-head, #dyScreen276 .nb-head, #dyScreen276 .pack-head, #dyScreen276 .pl-head, #dyScreen276 .pm-head, #dyScreen276 .pp-head, #dyScreen276 .q-head, #dyScreen276 .qsv-head, #dyScreen276 .rec-head, #dyScreen276 .sd-head, #dyScreen276 .sh-head, #dyScreen276 .solo-head, #dyScreen276 .spark-head, #dyScreen276 .spk-head, #dyScreen276 .store-head, #dyScreen276 .th-head, #dyScreen276 .tp-noise-head, #dyScreen276 .wb-dm-head, #dyScreen276 .wb-head, #dyScreen276 .wb2-sh-head, #dyScreen276 .xhs-msg-head, #dyScreen276 .xhs-prof-head, #dyScreen276 .appbar, #dyScreen276 .kl-top, #dyScreen276 .moru-appbar, #dyScreen276 .cx-nav-imessage, #dyScreen276 .cx-nav-moru, #dyScreen276 .grp-head{background:#f7f7f7!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;opacity:1!important}
+#v-douyin .dy-feed, #dyScreen276 #v-xhs .xhs-feed{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#dyEditPage .pp-head, #dyScreen276 #xhsEditPage .pp-head{padding:8px 12px;min-height:50px}
+#dyEditPage .e-ava, #xhsEditPage .x-pv-ava{
+ border:0!important;outline:0!important;box-shadow:none!important}
+#dySheet.na149-dy-cmt{height:68%;max-height:94%;border-radius:18px 18px 0 0;overflow:hidden}
+#dyFeed .dy-vid.na149-white-work{background:#fff!important}
+#dyMenu276{position:fixed;z-index:2147483600;background:#4b4b4d;border-radius:18px;color:#fff;width:min(94vw,560px);padding:16px 10px 12px;box-shadow:0 14px 40px rgba(0,0,0,.28);box-sizing:border-box;user-select:none;-webkit-touch-callout:none}
+#dyMulti276{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483601;background:#161823;color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:14px}
+#dyMulti276 b{flex:1}#dyMulti276 button{border:0;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+#dyReport276{position:fixed;inset:0;z-index:2147483602;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
 </style>
 <style id="xh277Css">
 #xhScreen277{--line:#f0f0ee;--sub:#999;background:#fff;color:#222;overflow:hidden;display:none;flex-direction:column}
@@ -8349,6 +8371,34 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #naDM[data-app="xhs"] .xh277-him .xh277-col{align-items:flex-start}
 #naDM[data-app="xhs"] .xh277-quote{width:fit-content;max-width:min(70vw,440px);background:#f0f0f0;color:#8a8a8a;border-radius:10px;padding:7px 12px;font-size:13.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
 #naDM[data-app="xhs"] .xh277-bub{position:relative;max-width:100%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.55;word-break:break-word;-webkit-touch-callout:none;user-select:none}
+/*292 恢复285误删抖音小红书美化规则(作用域内)*/
+#xhScreen277 .wx-suite{background:#f2f2f2;color:#111;padding-bottom:0}
+#xhScreen277 .chat-money.back{--mc:#b7b7b9;--mc2:#aaaaac}
+#xhScreen277 .sh-card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid #eceef3}
+#xhScreen277 .set-right{display:flex;gap:5px}
+#xhScreen277 .st-hero{border-radius:20px;overflow:hidden;color:#fff;background:linear-gradient(180deg,#616266,#363637);position:relative;padding:12px 12px 14px}
+#xhScreen277 .txp{--bg:#fff;--fg:#111;--sub:#888;--line:#ececec;--ic:#4baef2;--amt:#111;--link:#576b95;--go:#57c361;--dlg:#fff;--mask:#0006;--dlgline:#e5e5e5;position:absolute;inset:0;z-index:5;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;align-items:center;padding:0 22px calc(22px + env(safe-area-inset-bottom));overflow:auto}
+#xhScreen277 .wx-suite.wx-dark{background:#111;color:#ededed}
+#xhScreen277 .appbar, #xhScreen277 .im-head, #xhScreen277 .moru-appbar, #xhScreen277 .moru-head, #xhScreen277 .moru-c-head, #xhScreen277 .moru-capsule, #xhScreen277 .moru-round-btn, #xhScreen277 .cx-head, #xhScreen277 .cx-nav-imessage, #xhScreen277 .cx-nav-moru .cx-back, #xhScreen277 .cx-nav-moru .cx-dots, #xhScreen277 .cx-nav-moru .cx-poke, #xhScreen277 .cx-nav-moru .cx-head-center, #xhScreen277 .kl-top, #xhScreen277 .ig-head, #xhScreen277 .ig-chead, #xhScreen277 .th-head, #xhScreen277 .wb-head, #xhScreen277 .wb-dm-head, #xhScreen277 .cb-head, #xhScreen277 .home-top, #xhScreen277 .home-duo, #xhScreen277 .edit-bar, #xhScreen277 .edit-bar button, #xhScreen277 .home-widgets .widget, #xhScreen277 .statusbar, #xhScreen277 .mini-call{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#xhScreen277 .bubble:not(.voice-b), #xhScreen277 .chat-bubble:not(.voice-b), #xhScreen277 .cx-bubble:not(.voice-b), #xhScreen277 .ig-b:not(.voice-b), #xhScreen277 .im-b:not(.voice-b), #xhScreen277 .moru-b:not(.voice-b), #xhScreen277 .msg-bubble, #xhScreen277 .cnm-bubble, #xhScreen277 .dm-bub:not(.voice-b), #xhScreen277 .grp-bub:not(.voice-b), #xhScreen277 .dm-row .t, #xhScreen277 .wb-dm-thread .t{
+#xhScreen277 .wx-card{border-radius:28px;padding:22px;color:#2b3540;margin-bottom:14px;border:1px solid var(--line)}
+#xhScreen277 .switch{width:50px;height:30px;border-radius:999px;background:#ddd;position:relative;flex:0 0 auto;min-height:30px}
+#xhScreen277 .wx-ctrl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:15px 16px;margin-bottom:14px}
+#xhScreen277 .mkt-head{padding:14px 14px 8px;background:#fff}
+#xhScreen277 .store{background:#fff}
+#xhScreen277 .prof-menu{position:absolute;inset:0;z-index:26;visibility:hidden;pointer-events:none;transition:visibility 0s .32s}
+#xhScreen277 .prof-page{position:absolute;inset:0;z-index:27;background:#f7f7f8;color:#161823;display:none;flex-direction:column}
+#xhScreen277 .bubble, #xhScreen277 .chat-bubble, #xhScreen277 .wx-bubble, #xhScreen277 .cx-bubble, #xhScreen277 .ig-b, #xhScreen277 .msg-bubble, #xhScreen277 .cnm-bubble, #xhScreen277 .dm-row .t, #xhScreen277 .wb-dm-thread .t, #xhScreen277 .grp-msg .bubble, #xhScreen277 .th-post .t{
+#xhScreen277 .chat-compose, #xhScreen277 .im-compose, #xhScreen277 .moru-compose, #xhScreen277 .cx-inputbar, #xhScreen277 .th-compose, #xhScreen277 .dm-bar, #xhScreen277 .grp-compose, #xhScreen277 .cnm-compose, #xhScreen277 .igc-bottom{
+#xhScreen277 .alb-head, #xhScreen277 .arc-head, #xhScreen277 .cal-head, #xhScreen277 .cb-head, #xhScreen277 .cx-head, #xhScreen277 .dt-head, #xhScreen277 .dy-msg-head, #xhScreen277 .dy-prof-head, #xhScreen277 .emo-head, #xhScreen277 .fd-head, #xhScreen277 .game-head, #xhScreen277 .grp-head, #xhScreen277 .ig-head, #xhScreen277 .im-head, #xhScreen277 .m-head, #xhScreen277 .mkt-head, #xhScreen277 .moru-c-head, #xhScreen277 .moru-head, #xhScreen277 .n-head, #xhScreen277 .na103-head, #xhScreen277 .na108-head, #xhScreen277 .nb-head, #xhScreen277 .pack-head, #xhScreen277 .pl-head, #xhScreen277 .pm-head, #xhScreen277 .pp-head, #xhScreen277 .q-head, #xhScreen277 .qsv-head, #xhScreen277 .rec-head, #xhScreen277 .sd-head, #xhScreen277 .sh-head, #xhScreen277 .solo-head, #xhScreen277 .spark-head, #xhScreen277 .spk-head, #xhScreen277 .store-head, #xhScreen277 .th-head, #xhScreen277 .tp-noise-head, #xhScreen277 .wb-dm-head, #xhScreen277 .wb-head, #xhScreen277 .wb2-sh-head, #xhScreen277 .xhs-msg-head, #xhScreen277 .xhs-prof-head, #xhScreen277 .appbar, #xhScreen277 .kl-top, #xhScreen277 .moru-appbar, #xhScreen277 .cx-nav-imessage, #xhScreen277 .cx-nav-moru, #xhScreen277 .grp-head{background:#f7f7f7!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;opacity:1!important}
+#v-douyin .dy-feed, #xhScreen277 .xhs-feed{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#dyEditPage .pp-head, #xhScreen277 #xhsEditPage .pp-head{padding:8px 12px;min-height:50px}
+#dyEditPage .e-ava, #xhsEditPage .x-pv-ava{
+ border:0!important;outline:0!important;box-shadow:none!important}
+#xhsDetail.na149-detail{background:#fff;color:#161823;display:none;flex-direction:column}
+#xhMenu277{position:fixed;z-index:2147483600;background:#fff;border-radius:16px;color:#222;width:min(92vw,420px);padding:8px;box-shadow:0 14px 40px rgba(0,0,0,.22);box-sizing:border-box;user-select:none;-webkit-touch-callout:none}
+#xhMenu277 button{display:block;width:100%;text-align:left;background:none;border:0;padding:13px 14px;font-size:15px;border-radius:10px;cursor:pointer;font-family:inherit;color:#222}
+#xhMenu277 button:active{background:#f5f5f5}
 </style>
 </head>
 <body>
@@ -33624,7 +33674,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-291*/
+/*SY_MAIN_END_20261230-292*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33700,7 +33750,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-291',SY_SW_VER=450;
+var SY_VERSION='20261226-292',SY_SW_VER=451;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
