@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-317">
+<meta name="sy-version" content="20261226-318">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -10265,6 +10265,149 @@ html body .grp-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!
 #fd311Screen{position:absolute;inset:0;background:#fbfbfa;color:#222;font-family:"Noto Sans TC","Noto Sans SC",sans-serif;overflow:hidden}
 #fd311Screen .na_view-home{display:none!important}
 </style>
+<style id="gz318Css">
+#gz318Screen{display:none;flex-direction:column;overflow:hidden}
+#gz318Screen.active{display:flex}
+#gz318Screen button{cursor:pointer;font:inherit;background:none;border:0}
+#gz318Screen .gz318-scroll{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+#gz318Screen .gz318-chars button{display:flex;align-items:center;justify-content:center;gap:7px}
+#gz318Screen .gz318-cav{width:26px;height:26px;border-radius:50%;overflow:hidden;flex:0 0 auto;display:grid;place-items:center;background:#dfe2e6;color:#6d7076;font-size:12px}
+#gz318Screen .gz318-cav img{width:100%;height:100%;object-fit:cover;display:block}
+#gz318Screen .gz318-toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:rgba(20,22,26,.86);color:#fff;font-size:13px;border-radius:999px;padding:9px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:60;white-space:nowrap}
+#gz318Screen .gz318-toast.on{opacity:1;transform:translateX(-50%)}
+/* ===== 屿柜 APP 预览（立体展示柜 · 冷灰白韩系） ===== */
+#gz318Screen{background:#f4f5f6;color:#141518;font-family:"Noto Sans SC","Noto Sans TC",sans-serif}
+#gz318Screen .gz318-scroll{flex:1;overflow-y:auto;padding:16px 20px 118px;scrollbar-width:none;overscroll-behavior:contain}
+#gz318Screen .gz318-scroll::-webkit-scrollbar{display:none}
+#gz318Screen .gz318-top{display:flex;align-items:center;justify-content:space-between;min-height:38px}
+#gz318Screen .gz318-top .bk{width:38px;height:38px;display:grid;place-items:center;color:#141518;padding:0;min-height:38px;margin-left:-9px}
+#gz318Screen .gz318-top .bk svg{width:21px;height:21px;stroke-width:1.6}
+#gz318Screen .gz318-tag{font-size:10px;font-weight:600;letter-spacing:.32em;color:#a7aab0;text-indent:.32em}
+#gz318Screen .gz318-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:20px}
+#gz318Screen .gz318-kicker{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;letter-spacing:.14em;color:#9a9da3}
+#gz318Screen .gz318-head h2{font-size:31px;line-height:1.18;font-weight:700;letter-spacing:.01em;color:#0d0e10;margin:7px 0 0}
+#gz318Screen .gz318-head h2 span{font-size:13px;font-weight:400;color:#a7aab0;letter-spacing:.04em;margin-left:5px}
+#gz318Screen .gz318-count{text-align:right;flex:0 0 auto;padding-bottom:2px}
+#gz318Screen .gz318-count b{font-size:30px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums;color:#141518}
+#gz318Screen .gz318-count small{display:block;font-size:9.5px;letter-spacing:.26em;color:#a7aab0;margin-top:5px}
+#gz318Screen .gz318-stats{font-size:12px;color:#9a9da3;margin-top:10px;letter-spacing:.03em}
+#gz318Screen .gz318-stats b{color:#55585e;font-weight:600}
+#gz318Screen .gz318-chars{display:flex;background:#e9eaec;border-radius:999px;padding:3px;margin-top:18px}
+#gz318Screen .gz318-chars button{flex:1;border-radius:999px;padding:9px 4px;font-size:13.5px;color:#8b8e94;min-height:38px;transition:background .18s,color .18s}
+#gz318Screen .gz318-chars button small{font-size:11px;color:#b4b7bc;margin-left:5px;font-variant-numeric:tabular-nums}
+#gz318Screen .gz318-chars button.on{background:#fff;color:#141518;font-weight:600;box-shadow:0 3px 10px rgba(30,34,40,.10)}
+#gz318Screen .gz318-chars button.on small{color:#a7aab0}
+#gz318Screen .gz318-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e6e7ea;border-radius:999px;padding:0 8px 0 15px;margin-top:12px;color:#a7aab0}
+#gz318Screen .gz318-search svg{width:17px;height:17px;flex:0 0 auto}
+#gz318Screen .gz318-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:#141518;padding:12px 0}
+#gz318Screen .gz318-search input::placeholder{color:#b9bcc1}
+#gz318Screen .gz318-search .clr{width:30px;height:30px;border-radius:50%;background:#f0f1f3;color:#8b8e94;display:none;place-items:center;padding:0;min-height:30px;flex:0 0 auto}
+#gz318Screen .gz318-search .clr svg{width:13px;height:13px}
+#gz318Screen .gz318-search.has .clr{display:grid}
+#gz318Screen .gz318-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+#gz318Screen .gz318-chips button{border:1px solid #e2e3e6;background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;color:#6d7076;min-height:34px;transition:background .16s,color .16s,border-color .16s}
+#gz318Screen .gz318-chips button.on{background:#141518;color:#fff;border-color:#141518;font-weight:600}
+/* 柜子：背墙 + 层板 + 纵深 */
+#gz318Screen .gz318-cabinet{--gz318T:0;position:relative;margin-top:18px;border-radius:26px;border:1px solid #e1e4e8;overflow:hidden;
+ background:linear-gradient(180deg,#e8ebee 0%,#f4f6f7 34%,#eef0f2 72%,#e6e9ec 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -26px 44px rgba(120,130,142,.12),0 18px 40px rgba(40,46,54,.08);
+ perspective:920px;touch-action:pan-y;cursor:grab}
+#gz318Screen .gz318-cabinet:active{cursor:grabbing}
+#gz318Screen .gz318-cabinet:before{content:"";position:absolute;inset:-4% -8%;pointer-events:none;
+ background:repeating-linear-gradient(90deg,transparent 0 86px,rgba(140,150,162,.13) 86px 87px,transparent 87px 172px);
+ transform:translateX(calc(var(--gz318T)*7px))}
+#gz318Screen .gz318-cabinet:after{content:"";position:absolute;left:0;right:0;top:0;height:120px;pointer-events:none;
+ background:radial-gradient(ellipse 78% 100% at 50% -30%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
+#gz318Screen .gz318-stage{position:relative;z-index:1;padding:30px 17px 6px;transform-style:preserve-3d;will-change:transform}
+#gz318Screen .gz318-stage.settle{transition:transform .55s cubic-bezier(.2,.8,.25,1)}
+#gz318Screen .gz318-shelf{margin-bottom:20px}
+#gz318Screen .gz318-row{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;align-items:end;padding:0 5px}
+#gz318Screen .gz318-item{padding:0;min-height:0;text-align:center;transform:translateZ(16px)}
+#gz318Screen .gz318-photo{display:block;position:relative;aspect-ratio:4/5;border-radius:12px 12px 5px 5px;overflow:hidden;
+ border:3px solid #fff;background:linear-gradient(165deg,#eef0f2,#dde1e6 58%,#cfd5dc);
+ box-shadow:0 12px 20px rgba(35,42,52,.16),0 2px 5px rgba(35,42,52,.10);transform-origin:50% 100%}
+#gz318Screen .gz318-item:active .gz318-photo{transform:scale(.975)}
+#gz318Screen .gz318-photo img{width:100%;height:100%;object-fit:cover;display:block}
+#gz318Screen .gz318-photo .ph{position:absolute;inset:0;display:grid;place-items:center;color:#a9aeb6}
+#gz318Screen .gz318-photo .ph svg{width:46px;height:46px}
+#gz318Screen .gz318-photo:after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.34) 46%,transparent 60%)}
+#gz318Screen .gz318-photo.v1{background:linear-gradient(165deg,#eef1f4,#d9e0e7 58%,#c7d0da)}
+#gz318Screen .gz318-photo.v2{background:linear-gradient(165deg,#f2eff1,#e2dde0 58%,#d2c9cd)}
+#gz318Screen .gz318-photo.v3{background:linear-gradient(165deg,#eff1ee,#dde3dc 58%,#ccd5ca)}
+#gz318Screen .gz318-shadow{display:block;width:80%;height:9px;margin:3px auto 0;border-radius:50%;
+ background:radial-gradient(ellipse at center,rgba(35,42,52,.30),rgba(35,42,52,0) 68%);
+ transform:translateX(calc(var(--gz318T)*5px))}
+#gz318Screen .gz318-board{height:11px;margin-top:1px;border-radius:3px;position:relative;
+ background:linear-gradient(180deg,#ffffff 0%,#f4f6f8 34%,#dde1e6 36%,#ccd1d8 78%,#b9bfc8 100%);
+ box-shadow:0 16px 20px rgba(40,46,54,.17),0 3px 5px rgba(40,46,54,.12)}
+#gz318Screen .gz318-labels{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:9px 5px 0}
+#gz318Screen .gz318-labels span{text-align:center;font-size:12px;color:#55585e;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gz318Screen .gz318-labels span.ph{color:#a9acb1}
+#gz318Screen .gz318-empty{text-align:center;padding:34px 10px 8px;color:#9a9da3}
+#gz318Screen .gz318-empty .t{font-size:15px;color:#55585e;font-weight:600}
+#gz318Screen .gz318-empty p{font-size:12.5px;line-height:1.8;margin:7px 0 0}
+#gz318Screen .gz318-hint{text-align:center;font-size:11px;letter-spacing:.14em;color:#b4b7bc;margin-top:14px}
+#gz318Screen .gz318-fab{position:absolute;right:20px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:15;
+ width:57px;height:57px;border-radius:50%;color:#fff;display:grid;place-items:center;padding:0;min-height:57px;
+ background:linear-gradient(150deg,#f79ebb,#ef6f9c);box-shadow:0 14px 28px rgba(239,111,156,.38),0 3px 8px rgba(239,111,156,.30)}
+#gz318Screen .gz318-fab svg{width:26px;height:26px;stroke-width:2.2}
+#gz318Screen .gz318-fab:active{transform:scale(.94)}
+/* 详情 */
+#gz318Screen .gz318-detail{position:absolute;inset:0;z-index:20;background:#f7f8f9;display:none;flex-direction:column}
+#gz318Screen .gz318-detail.on{display:flex}
+#gz318Screen .gz318-dscroll{flex:1;overflow-y:auto;padding:16px 22px 40px;scrollbar-width:none}
+#gz318Screen .gz318-dscroll::-webkit-scrollbar{display:none}
+#gz318Screen .gz318-dtop{display:flex;align-items:center;justify-content:space-between;min-height:38px}
+#gz318Screen .gz318-dtop .bk{width:38px;height:38px;display:grid;place-items:center;color:#141518;padding:0;min-height:38px;margin-left:-9px}
+#gz318Screen .gz318-dtop .bk svg{width:21px;height:21px;stroke-width:1.6}
+#gz318Screen .gz318-dstage{margin-top:16px;border-radius:26px;border:1px solid #e1e4e8;padding:34px 34px 20px;position:relative;overflow:hidden;
+ background:linear-gradient(180deg,#e9ecef,#f5f7f8 42%,#eceef0);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -22px 38px rgba(120,130,142,.12)}
+#gz318Screen .gz318-dstage .gz318-photo{aspect-ratio:4/5;border-radius:16px 16px 6px 6px;box-shadow:0 20px 34px rgba(35,42,52,.20),0 3px 8px rgba(35,42,52,.10)}
+#gz318Screen .gz318-dstage .gz318-photo .ph svg{width:84px;height:84px}
+#gz318Screen .gz318-dstage .gz318-shadow{height:13px;margin-top:5px}
+#gz318Screen .gz318-dname{font-size:22px;font-weight:700;color:#0d0e10;margin:24px 0 0;letter-spacing:.01em}
+#gz318Screen .gz318-dname.ph{color:#a9acb1;font-weight:600}
+#gz318Screen .gz318-drows{margin-top:16px;border-top:1px solid #e6e7ea}
+#gz318Screen .gz318-drow{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid #ececee;font-size:14px}
+#gz318Screen .gz318-drow .k{width:44px;flex:0 0 auto;font-size:11px;letter-spacing:.18em;color:#a7aab0}
+#gz318Screen .gz318-drow .v{color:#2b2d31;line-height:1.65;word-break:break-word}
+#gz318Screen .gz318-dbtns{display:flex;gap:10px;margin-top:24px}
+#gz318Screen .gz318-dbtns button{flex:1;border-radius:999px;padding:14px;font-size:14.5px;min-height:50px}
+#gz318Screen .gz318-dbtns .edit{background:#141518;color:#fff;font-weight:600}
+#gz318Screen .gz318-dbtns .del{border:1px solid #e6d5da;color:#c25e7c;background:#fff}
+#gz318Screen .gz318-dbtns .del.arm{background:#c94f6d;border-color:#c94f6d;color:#fff;font-weight:600}
+/* 添加 / 编辑 */
+#gz318Screen .gz318-mask{position:absolute;inset:0;z-index:30;background:rgba(20,22,26,.38);display:none;align-items:flex-end}
+#gz318Screen .gz318-mask.on{display:flex}
+#gz318Screen .gz318-sheet{background:#fff;border-radius:26px 26px 0 0;width:100%;max-height:93%;overflow-y:auto;padding:12px 20px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));scrollbar-width:none}
+#gz318Screen .gz318-sheet::-webkit-scrollbar{display:none}
+#gz318Screen .gz318-sheet .handle{width:42px;height:4.5px;border-radius:3px;background:#e3e4e7;margin:0 auto 16px}
+#gz318Screen .gz318-sheet h4{font-size:17px;margin:0;color:#0d0e10}
+#gz318Screen .gz318-sheet .sub2{font-size:12px;color:#a7aab0;margin:5px 0 0}
+#gz318Screen .gz318-pick{position:relative;width:100%;height:158px;margin-top:17px;border:1.5px dashed #d6d8dc;border-radius:19px;
+ background:linear-gradient(165deg,#f2f3f5,#e6e9ed);display:grid;place-items:center;color:#9a9da3;padding:0;min-height:158px;overflow:hidden}
+#gz318Screen .gz318-pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gz318Screen .gz318-pick .in{text-align:center;font-size:13px;line-height:1.7}
+#gz318Screen .gz318-pick .in svg{width:30px;height:30px;display:block;margin:0 auto 6px;stroke-width:1.4}
+#gz318Screen .gz318-pick .chg{position:absolute;right:10px;bottom:10px;background:rgba(20,22,26,.62);color:#fff;font-size:11.5px;border-radius:999px;padding:5px 11px}
+#gz318Screen .gz318-rmphoto{font-size:12px;color:#a7aab0;padding:7px 2px;min-height:32px}
+#gz318Screen .gz318-lab{font-size:11px;letter-spacing:.16em;color:#a7aab0;margin:17px 0 8px}
+#gz318Screen .gz318-in{width:100%;border:1px solid transparent;background:#f4f5f6;border-radius:14px;padding:13px 14px;
+ font:inherit;font-size:14.5px;color:#141518;outline:none;box-sizing:border-box}
+#gz318Screen .gz318-in:focus{background:#fff;border-color:#d8dade}
+#gz318Screen .gz318-in::placeholder{color:#b9bcc1}
+textarea.gz318-in{height:74px;resize:none;line-height:1.6}
+#gz318Screen .gz318-seg{display:flex;flex-wrap:wrap;gap:7px}
+#gz318Screen .gz318-seg button{border:1px solid #e2e3e6;background:#fff;border-radius:999px;padding:8px 15px;font-size:13px;color:#6d7076;min-height:37px}
+#gz318Screen .gz318-seg button.on{background:#141518;color:#fff;border-color:#141518;font-weight:600}
+#gz318Screen .gz318-fbtns{display:flex;gap:10px;margin-top:24px}
+#gz318Screen .gz318-fbtns button{border-radius:999px;padding:14px;font-size:14.5px;min-height:50px}
+#gz318Screen .gz318-fbtns .cancel{flex:1;border:1px solid #e6e7ea;color:#8b8e94;background:#fff}
+#gz318Screen .gz318-fbtns .save{flex:1.6;background:#141518;color:#fff;font-weight:600}
+@media (prefers-reduced-motion:reduce){#gz318Screen .gz318-stage.settle,#gz318Screen .gz318-chars button,#gz318Screen .gz318-chips button{transition:none}#gz318Screen .gz318-fab:active{transform:none}}
+</style>
 </head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -10648,7 +10791,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
   var BODY_HTML =
 '<h2>00. 本次更新说明</h2>' +
 '<p>修复了部分安卓机型更新后卡在载入、点开任意功能就紫屏进不去的问题：慢机解析时不再被误判空白反复重载，载入层也不会在界面出来前被点掉露出紫底。聊天和字卡数据不受影响，不要卸载、不要清除网站数据。</p>' +
- '<p>私屿已退回 App Store 上架前的稳定版本。情绪条、地点、天气、相簿、双向查岗、仿抖音、仿小红书、一起下厨、一起调色、外卖已经重新上架，新的聊天功能「枕语」也上架了。App Store 这个大功能先暂时下架。字卡删除修好了，删掉不会再回来；主动消息到点会在后台直接弹通知，不用等回站里（通知要在系统设置里允许私屿）；锁屏第一帧就是完整日期和时间；微信设置可以开关气泡上方显示名字，聊天时间条浅色壁纸上也看得清；仿抖音、仿小红书私信未读有红点了，点开就清；他截图跟你当前页面一样，顶栏、火花、输入栏都在，之后会一个一个重新做好再上。</p>' +
+ '<p>私屿已退回 App Store 上架前的稳定版本。情绪条、地点、天气、相簿、双向查岗、仿抖音、仿小红书、一起下厨、一起调色、外卖已经重新上架，新的聊天功能「枕语」和谷子展示柜「屿柜」也上架了。App Store 这个大功能先暂时下架。字卡删除修好了，删掉不会再回来；主动消息到点会在后台直接弹通知，不用等回站里（通知要在系统设置里允许私屿）；锁屏第一帧就是完整日期和时间；微信设置可以开关气泡上方显示名字，聊天时间条浅色壁纸上也看得清；仿抖音、仿小红书私信未读有红点了，点开就清；他截图跟你当前页面一样，顶栏、火花、输入栏都在，之后会一个一个重新做好再上。</p>' +
 '<p>聊天、字卡、梦角、桌面布局和美化都保留，不要卸载，不要清除网站数据。十一个大功能的数据也保留在你的设备里，重新上架后原样回来。</p>' +
  '<p>枕语：先选梦角再聊天，每位梦角的聊天分开存，回复只抽你自己的字卡。方气泡有七款预设配色，也能在设置里换自定义 CSS；选角页和每位梦角的聊天壁纸都能自己上传，头像和昵称在设置→头像→枕语里改。长按消息可以引用、复制、撤回、删除，语音可以转文字。</p>' +
  '<p>拉黑、昵称库、梦角截图、离线补发、字卡拾取保留。续火花按聊天记录回填。</p>' +
@@ -11756,6 +11899,36 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <section class="screen app-screen" id="mx310Screen"><button class="mx310-back" data-home type="button" aria-label="返回主屏幕">‹</button><button class="mx310-switch" type="button" onclick="mx310CharsToggle()">换梦角</button><div class="mx310-chars" id="mx310Chars"></div><div id="mx310Root" style="position:absolute;inset:0"></div></section>
 
 <section class="screen app-screen" id="fd311Screen"><button class="fd311-back" data-home type="button" aria-label="返回主屏幕">‹</button><button class="fd311-switch" type="button" onclick="fd311CharsToggle()">换梦角</button><div class="fd311-chars" id="fd311Chars"></div><div id="fd311Root" style="position:absolute;inset:0"></div></section>
+
+<section class="screen app-screen gz318" id="gz318Screen"><div class="gz318-scroll">
+<div class="gz318-top"><button class="bk" data-home aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+<span class="gz318-tag">COLLECTION</span></div>
+<div class="gz318-head"><div><div class="gz318-kicker">my collection</div>
+<h2>屿柜</h2></div>
+<div class="gz318-count"><b id="gz318Count">0</b><small>PIECES</small></div></div>
+<div class="gz318-stats" id="gz318Stats"></div>
+<div class="gz318-chars" id="gz318Chars"></div>
+<div class="gz318-search" id="gz318SearchBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+<input id="gz318Search" type="text" placeholder="搜谷子名称" oninput="gz318SearchInput(this)" aria-label="搜谷子名称">
+<button class="clr" onclick="gz318ClearSearch()" aria-label="清除搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="gz318-chips" id="gz318Chips"></div>
+<div class="gz318-cabinet" id="gz318Cabinet"><div class="gz318-stage" id="gz318Stage"><div id="gz318Shelves"></div></div></div>
+<div class="gz318-hint">轻拖左右 · 换个角度看</div>
+</div>
+<button class="gz318-fab" onclick="gz318OpenAdd()" aria-label="添加谷子"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<div class="gz318-detail" id="gz318Detail"></div>
+<div class="gz318-mask" id="gz318Mask"><div class="gz318-sheet"><div class="handle"></div>
+<h4 id="gz318FormTitle">添加谷子</h4><p class="sub2" id="gz318FormSub"></p>
+<button class="gz318-pick" id="gz318Pick" onclick="document.getElementById('gz318File').click()" aria-label="上传照片"></button>
+<div id="gz318RmWrap"></div>
+<div class="gz318-lab">名称</div><input class="gz318-in" id="gz318Name" type="text" placeholder="名称（可以不填）" maxlength="40">
+<div class="gz318-lab">分类</div><div class="gz318-seg" id="gz318FormCats"></div>
+<div class="gz318-lab">备注</div><textarea class="gz318-in" id="gz318Note" placeholder="备注（可以不填）" maxlength="200"></textarea>
+<div class="gz318-fbtns"><button class="cancel" onclick="gz318CloseForm()">取消</button>
+<button class="save" onclick="gz318Save()">放进柜子</button></div>
+</div></div>
+<input type="file" id="gz318File" accept="image/*" style="display:none" onchange="gz318FilePick(this)">
+<div class="gz318-toast" id="gz318Toast"></div></section>
 <section class="screen app-screen" id="sparkSpaceScreen">
 <div class="spk-wrap" id="spkWrap">
 <div class="spk-head"><button class="spk-back" data-home type="button" aria-label="返回主屏幕">‹</button><div class="spk-title">情侣火花空间</div><span style="width:36px"></span></div>
@@ -12311,7 +12484,7 @@ window.addEventListener('pagehide',fl);
 </script>
 <script type="text/plain" id="mainApp">
 /* Ins line icon set (preview insxian-tiao-tu-biao-yu-lan; wechat B, moru C, tarot B, moonCal A) */
-var INS_P={"food": "<path d=\"M4 11h16\"/><path d=\"M5 11a7 7 0 0 1 14 0\"/><path d=\"M12 4v1\"/><path d=\"M3 17h18\"/><path d=\"M5 21h14\"/>", "mix": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"8.5\" cy=\"10\" r=\"1.3\"/><circle cx=\"12\" cy=\"7.5\" r=\"1.3\"/><circle cx=\"15.5\" cy=\"10\" r=\"1.3\"/><path d=\"M12 21c-1 0-1.5-.8-1.5-1.7 0-1.3 1.2-1.8 2.5-1.8H17a4 4 0 0 0 4-4\"/>", "cook": "<path d=\"M7 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3\"/><path d=\"M9 3v18\"/><path d=\"M17 3c-1.5 1.5-2 4-2 6 0 2 .8 3 2 3v9\"/>", "xhs": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"5\"/><path d=\"M8.5 15.5c1.2-3.8 2.4-5.7 3.5-5.7s2.3 1.9 3.5 5.7\"/>", "douyin": "<path d=\"M9 18V6l10-2v11\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"16.5\" cy=\"15\" r=\"2.5\"/>", "zhenyu": "<path d=\"M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z\"/><path d=\"M4 19.5c2.5-1 5.5-1 8 0s5.5 1 8 0\"/>", "speaker": "<path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M15.5 9.2a4 4 0 0 1 0 5.6\"/><path d=\"M18 6.8a7.4 7.4 0 0 1 0 10.4\"/>", "hisPhone": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2.6\"/><path d=\"M12 14.8c-1.6-1.1-2.6-2-2.6-3.1 0-.9.7-1.5 1.5-1.5.5 0 .9.2 1.1.6.2-.4.6-.6 1.1-.6.8 0 1.5.6 1.5 1.5 0 1.1-1 2-2.6 3.1z\"/><path d=\"M10.8 18.4h2.4\"/>", "appearance": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><circle cx=\"7.6\" cy=\"10.6\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"9.8\" cy=\"7.4\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.8\" cy=\"7.2\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.4\" cy=\"10\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M16.6 14.8c-1.6 1-3.8.4-5.2 1.6-1 .9-.3 2.4 1.1 2.5\"/>", "iconChange": "<rect x=\"4.5\" y=\"4.5\" width=\"15\" height=\"15\" rx=\"4.2\"/><path d=\"M12 8.2l1.05 2.75L15.8 12l-2.75 1.05L12 15.8l-1.05-2.75L8.2 12l2.75-1.05z\"/>", "widgets": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/>", "flame": "<path d=\"M8.5 14.6A2.5 2.5 0 0 0 11 12.1c0-1.4-.5-2-1-3C8.9 7 9.8 5.1 12 3c.5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.6z\"/>", "avatar": "<circle cx=\"12\" cy=\"12\" r=\"8.8\"/><circle cx=\"12\" cy=\"9.8\" r=\"2.9\"/><path d=\"M6.6 18.4c1-2.4 3-3.5 5.4-3.5s4.4 1.1 5.4 3.5\"/>", "bubbleChange": "<path d=\"M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 19 15.5h-8.6L6 19.6v-4.1H5A1.5 1.5 0 0 1 3.5 14V7A1.5 1.5 0 0 1 5 5.5z\"/><path d=\"M7.6 9.4h7.2M12.8 7.4l2 2-2 2M16.4 12.8H9.2M11.2 10.8l-2 2 2 2\"/>", "fontLib": "<path d=\"M5.2 19.2L12 4.8l6.8 14.4M7.9 14.2h8.2M3.6 19.2h3.2M17.2 19.2h3.2\"/>", "chatBg": "<rect x=\"3.8\" y=\"5\" width=\"16.4\" height=\"14\" rx=\"2.2\"/><circle cx=\"8.8\" cy=\"9.8\" r=\"1.7\"/><path d=\"M3.8 16.8l5.2-5 3.4 3.4 3-3 4.8 4.6\"/>", "nameTag": "<path d=\"M4 4.2h6.8L20 13.4a1.8 1.8 0 0 1 0 2.6l-4 4a1.8 1.8 0 0 1-2.6 0L4.2 10.8z\"/><circle cx=\"8.2\" cy=\"8.4\" r=\"1.25\"/>", "momentsSet": "<rect x=\"3.8\" y=\"4.8\" width=\"16.4\" height=\"13\" rx=\"2.2\"/><path d=\"M3.8 12.6h16.4\"/><circle cx=\"8.6\" cy=\"16.6\" r=\"3.2\"/><path d=\"M13.8 15.4h5M13.8 18.4h3.4\"/>", "dreamManage": "<circle cx=\"9\" cy=\"8.8\" r=\"3.1\"/><path d=\"M3.8 19.4c.7-3 2.7-4.4 5.2-4.4s4.5 1.4 5.2 4.4\"/><circle cx=\"17.2\" cy=\"10\" r=\"2.4\"/><path d=\"M15.6 15.3c2.2-.3 4 1 4.6 3.5\"/>", "probability": "<rect x=\"4.8\" y=\"4.8\" width=\"14.4\" height=\"14.4\" rx=\"4\"/><circle cx=\"9\" cy=\"9\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"9\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"9\" cy=\"15\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"15\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/>", "lockPhone": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2.6\"/><rect x=\"9.7\" y=\"12.2\" width=\"4.6\" height=\"3.8\" rx=\"1\"/><path d=\"M10.7 12.2V10.7a1.3 1.3 0 0 1 2.6 0v1.5\"/><circle cx=\"12\" cy=\"14.1\" r=\".85\" fill=\"currentColor\" stroke=\"none\"/>", "ban": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M6 6l12 12\"/>", "cardLib": "<path d=\"M8.4 5.2h9.4a2 2 0 0 1 2 2v9.4\"/><rect x=\"4.2\" y=\"8.2\" width=\"13.6\" height=\"11.6\" rx=\"2.2\"/><path d=\"M7.6 12.2h6.8M7.6 15.6h4.6\"/>", "voiceLib": "<path d=\"M5.5 10v4M9 7v10M12.5 9v6M16 5.8v12.4M19.5 10.4v3.2\"/>", "sticker": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><circle cx=\"9\" cy=\"10\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"10\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M8.4 13.9a5 5 0 0 0 7.2 0\"/>", "standeeLib": "<path d=\"M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16\"/><circle cx=\"12\" cy=\"7.4\" r=\"2.1\"/><path d=\"M12 9.8v4.6M8.8 12.2L12 11l3.2 1.2M12 14.4L9.7 19.6M12 14.4l2.3 5.2\"/>", "chatReply": "<path d=\"M8.5 4.6h9A2.4 2.4 0 0 1 19.9 7v6.4a2.4 2.4 0 0 1-2.4 2.4h-6.2l-3.4 3v-3H8.5A2.4 2.4 0 0 1 6.1 13.4V7A2.4 2.4 0 0 1 8.5 4.6z\"/><path d=\"M15.6 8.6h-3.4a2.4 2.4 0 0 0-2.4 2.4v1.6M12.4 6.8L10.6 8.6l1.8 1.8\"/>", "lockPwd": "<rect x=\"5.8\" y=\"10.8\" width=\"12.4\" height=\"9.2\" rx=\"2.2\"/><path d=\"M8.8 10.8V8a3.2 3.2 0 0 1 6.4 0v2.8\"/><circle cx=\"9.2\" cy=\"15.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"15.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.8\" cy=\"15.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "bell": "<path d=\"M6 16.4v-5.2a6 6 0 0 1 12 0v5.2l1.4 2.6H4.6z\"/><path d=\"M10 21a2.2 2.2 0 0 0 4 0\"/>", "neteaseCloud": "<path d=\"M7 19.4h9.4a4.2 4.2 0 0 0 .6-8.35A5.8 5.8 0 0 0 6.1 12.6 3.6 3.6 0 0 0 7 19.4z\"/><path d=\"M13.6 15.8V11l3.4-1v4.4\"/><circle cx=\"12\" cy=\"16\" r=\"1.6\"/><circle cx=\"15.4\" cy=\"14.6\" r=\"1.6\"/>", "dataBackup": "<ellipse cx=\"12\" cy=\"5.8\" rx=\"7\" ry=\"2.9\"/><path d=\"M5 5.8v12.4c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9V5.8M5 12c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9\"/>", "announce": "<path d=\"M4 10.6v3.2l10.6 4.6V6z\"/><path d=\"M7 14.4V18a2 2 0 0 0 4 0v-1.6M17.6 9.4a4.4 4.4 0 0 1 0 5.6M19.8 7.2a7.6 7.6 0 0 1 0 10\"/>", "addDesktop": "<rect x=\"5.4\" y=\"3.6\" width=\"13.2\" height=\"16.8\" rx=\"3\"/><path d=\"M12 9v6M9 12h6M10.6 17.6h2.8\"/>", "clearData": "<ellipse cx=\"10.4\" cy=\"6\" rx=\"6.2\" ry=\"2.6\"/><path d=\"M4.2 6v10.6c0 1.45 2.8 2.6 6.2 2.6 1.5 0 2.9-.2 4-.6M4.2 11.3c0 1.45 2.8 2.6 6.2 2.6 1.5 0 2.9-.2 4-.6\"/><circle cx=\"17.6\" cy=\"17.6\" r=\"3.6\"/><path d=\"M16.2 16.2l2.8 2.8M19 16.2l-2.8 2.8\"/>", "wechat": "<rect x=\"3.6\" y=\"4.6\" width=\"12.4\" height=\"9.6\" rx=\"4.8\"/><path d=\"M6.8 13.9L5.9 16.9l3.5-2.7\"/><rect class=\"fillbg\" x=\"9.8\" y=\"10.6\" width=\"10.6\" height=\"8.6\" rx=\"4.3\"/><path d=\"M16.8 19l1 2.5-3.2-2.3\"/><circle cx=\"7.2\" cy=\"9.4\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"10.8\" cy=\"9.4\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.4\" cy=\"14.9\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.8\" cy=\"14.9\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/>", "imessage": "<path d=\"M12 4.2c4.9 0 8.6 3.1 8.6 7.1s-3.7 7.1-8.6 7.1c-1 0-2-.14-2.9-.4L4.6 19.8l1-3.2C4.2 15.2 3.4 13.4 3.4 11.3c0-4 3.7-7.1 8.6-7.1z\"/><circle cx=\"8\" cy=\"11.3\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"11.3\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16\" cy=\"11.3\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>", "moru": "<path d=\"M4.2 18.6c.6-5.6 1.8-11 3.6-11 1.8 0 1.4 4.8 3 4.8s1.8-4.8 3.8-4.8c2 0 1.6 6.2 3.2 8.6 1 1.5 2.6 1.2 3.2-.4\"/><path d=\"M19.8 3.4c.25 1.1.8 1.65 1.9 1.9-1.1.25-1.65.8-1.9 1.9-.25-1.1-.8-1.65-1.9-1.9 1.1-.25 1.65-.8 1.9-1.9z\" fill=\"currentColor\" stroke=\"none\"/>", "chuanxun": "<path d=\"M20.6 3.6L10.8 13.4M20.6 3.6l-6.4 16.8-3.4-7L3.8 9.9z\"/>", "threads": "<path d=\"M19.2 12.4a7.4 7.4 0 1 1-2.3-5.4\"/><circle cx=\"12\" cy=\"12.2\" r=\"3.3\"/><path d=\"M15.3 8.9v5.6a2.2 2.2 0 0 0 4.4 0v-2.1\"/>", "instagram": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4.8\"/><circle cx=\"12\" cy=\"12\" r=\"3.9\"/><circle cx=\"16.9\" cy=\"7.1\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>", "weibo": "<path d=\"M2.8 12.4c2.6-4.1 5.7-6.1 9.2-6.1s6.6 2 9.2 6.1c-2.6 4.1-5.7 6.1-9.2 6.1s-6.6-2-9.2-6.1z\"/><circle cx=\"12\" cy=\"12.4\" r=\"3\"/><path d=\"M16.4 4.6a5.4 5.4 0 0 1 3 3\"/>", "neteaseMusic": "<circle cx=\"11\" cy=\"13\" r=\"7.6\"/><circle cx=\"11\" cy=\"13\" r=\"2.5\"/><path d=\"M14.6 9.6V4.4l4.6-1.1v5\"/><circle cx=\"17.6\" cy=\"8.6\" r=\"1.7\"/>", "call": "<path d=\"M5.2 4h3.6l1.8 4.6-2.3 1.7a12.4 12.4 0 0 0 5.4 5.4l1.7-2.3L20 15.2v3.6a2 2 0 0 1-2.1 2A16.6 16.6 0 0 1 3.2 6.1 2 2 0 0 1 5.2 4z\"/>", "companion": "<path d=\"M4.2 11L12 4.2 19.8 11M6.4 9.2V19a1.4 1.4 0 0 0 1.4 1.4h8.4A1.4 1.4 0 0 0 17.6 19V9.2\"/><path d=\"M12 16.6c-1.9-1.3-3-2.3-3-3.6 0-1 .8-1.7 1.7-1.7.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7.9 0 1.7.7 1.7 1.7 0 1.3-1.1 2.3-3 3.6z\"/>", "letter": "<rect x=\"3.6\" y=\"6\" width=\"16.8\" height=\"12\" rx=\"2.2\"/><path d=\"M4.4 7.2L12 12.8l7.6-5.6\"/>", "questionnaire": "<rect x=\"6\" y=\"4.6\" width=\"12\" height=\"16\" rx=\"2.2\"/><rect x=\"9.4\" y=\"2.8\" width=\"5.2\" height=\"3.6\" rx=\"1.4\"/><path d=\"M8.6 11.4l1.4 1.4 2.4-2.8M14.4 11.2h1.8M8.6 16.6l1.4 1.4 2.4-2.8M14.4 16.4h1.8\"/>", "icity": "<path d=\"M4.6 20.4V9.6h5.6v10.8M10.2 20.4V4.4h6.4v16M16.6 20.4v-7h3v7M3.2 20.4h17.6\"/><circle cx=\"7.4\" cy=\"12.6\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.4\" cy=\"8\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.4\" cy=\"12\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/>", "together": "<rect x=\"3.8\" y=\"7.4\" width=\"16.4\" height=\"11.2\" rx=\"2.6\"/><path d=\"M9.2 7.4L6.2 3.8M14.8 7.4l3-3.6M10.4 10.6l4.4 2.4-4.4 2.4zM8.8 21.2h6.4\"/>", "memo": "<rect x=\"6\" y=\"3.6\" width=\"12\" height=\"16.8\" rx=\"2.2\"/><path d=\"M9.4 8.4h5.2M9.4 12h5.2M9.4 15.6h3.2\"/><circle cx=\"9.4\" cy=\"5.6\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"5.6\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.6\" cy=\"5.6\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/>", "tarot": "<rect x=\"6.6\" y=\"3.4\" width=\"10.8\" height=\"17.2\" rx=\"2.1\"/><rect x=\"8.5\" y=\"5.3\" width=\"7\" height=\"13.4\" rx=\"1.5\"/><path d=\"M12 7.6c.5 2.1 1.3 2.9 3.4 3.4-2.1.5-2.9 1.3-3.4 3.4-.5-2.1-1.3-2.9-3.4-3.4 2.1-.5 2.9-1.3 3.4-3.4z\"/><circle cx=\"9.9\" cy=\"16.6\" r=\".65\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"16.6\" r=\".65\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.1\" cy=\"16.6\" r=\".65\" fill=\"currentColor\" stroke=\"none\"/>", "moonCal": "<rect x=\"4.2\" y=\"5.6\" width=\"15.6\" height=\"14.8\" rx=\"3\"/><path d=\"M4.2 10.2h15.6M8.4 3.8V7M15.6 3.8V7\"/><path d=\"M14.6 18.2A3.9 3.9 0 1 1 9.2 12a3 3 0 0 0 5.4 6.2z\"/><path d=\"M16.4 12.2c.2.95.65 1.4 1.6 1.6-.95.2-1.4.65-1.6 1.6-.2-.95-.65-1.4-1.6-1.6.95-.2 1.4-.65 1.6-1.6z\" fill=\"currentColor\" stroke=\"none\"/>", "sync": "<circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M8.8 8.8a4.5 4.5 0 0 0 0 6.4M15.2 8.8a4.5 4.5 0 0 1 0 6.4M6.2 6.2a8.2 8.2 0 0 0 0 11.6M17.8 6.2a8.2 8.2 0 0 1 0 11.6\"/>", "coupleFlame": "<path d=\"M8.5 14.6A2.5 2.5 0 0 0 11 12.1c0-1.4-.5-2-1-3C8.9 7 9.8 5.1 12 3c.5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.6z\"/><path d=\"M12 17.6c-1.5-1-2.4-1.9-2.4-2.9 0-.8.6-1.4 1.4-1.4.4 0 .8.2 1 .6.2-.4.6-.6 1-.6.8 0 1.4.6 1.4 1.4 0 1-.9 1.9-2.4 2.9z\"/>", "camera": "<rect x=\"3.6\" y=\"7\" width=\"16.8\" height=\"12.6\" rx=\"2.6\"/><path d=\"M9 7l1.3-2.6h3.4L15 7\"/><circle cx=\"12\" cy=\"13.3\" r=\"3.5\"/>", "album": "<path d=\"M8.2 4.4h9.6a2 2 0 0 1 2 2v9.6\"/><rect x=\"4.2\" y=\"8\" width=\"13.6\" height=\"11.6\" rx=\"2.2\"/><circle cx=\"8.6\" cy=\"12\" r=\"1.4\"/><path d=\"M4.2 17.2l4-3.6 2.8 2.6 2.4-2.2 4.4 3.8\"/>", "redPacket": "<rect x=\"7\" y=\"3.4\" width=\"10\" height=\"17.2\" rx=\"2.2\"/><path d=\"M7 8.2c1.8 1.6 8.2 1.6 10 0\"/><circle cx=\"12\" cy=\"12.8\" r=\"2.7\"/><rect x=\"11\" y=\"11.8\" width=\"2\" height=\"2\"/>", "transfer": "<path d=\"M4 8.2h12.6M13.8 5.4L16.6 8.2l-2.8 2.8M20 15.8H7.4M10.2 13l-2.8 2.8 2.8 2.8\"/>", "voice": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.8 11a6.2 6.2 0 0 0 12.4 0M12 17.2v3.6M8.8 20.8h6.4\"/>", "location": "<path d=\"M12 21s-6.6-5.4-6.6-10.6a6.6 6.6 0 0 1 13.2 0C18.6 15.6 12 21 12 21z\"/><circle cx=\"12\" cy=\"10.4\" r=\"2.4\"/>", "contacts": "<rect x=\"5.4\" y=\"3.8\" width=\"12.4\" height=\"16.4\" rx=\"2.2\"/><path d=\"M9.2 3.8v16.4M17.8 8h1.8M17.8 12h1.8M17.8 16h1.8\"/><circle cx=\"13.4\" cy=\"10\" r=\"1.9\"/><path d=\"M10.6 16.6c.5-1.7 1.5-2.5 2.8-2.5s2.3.8 2.8 2.5\"/>", "discover": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M15.6 8.4l-2 5.2-5.2 2 2-5.2z\"/><circle cx=\"12\" cy=\"12\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/>", "me": "<circle cx=\"12\" cy=\"8.2\" r=\"3.6\"/><path d=\"M5 20.2c.8-3.9 3.6-5.7 7-5.7s6.2 1.8 7 5.7\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6.4\"/><path d=\"M15.8 15.8L20.4 20.4\"/>", "more": "<circle cx=\"5\" cy=\"12\" r=\"1.35\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.35\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19\" cy=\"12\" r=\"1.35\" fill=\"currentColor\" stroke=\"none\"/>", "video": "<rect x=\"3.4\" y=\"7\" width=\"12\" height=\"10\" rx=\"2.6\"/><path d=\"M15.4 10.6l5.2-3.4v9.6l-5.2-3.4\"/>", "back": "<path d=\"M14.6 4.8L8 12l6.6 7.2\"/>", "cart": "<path d=\"M3.4 4.8h2.1l2.3 10.8a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2l1.7-7.1H6.6\"/><circle cx=\"9.6\" cy=\"20\" r=\"1.3\"/><circle cx=\"17\" cy=\"20\" r=\"1.3\"/>", "order": "<path d=\"M6.4 3.6h11.2v16.8l-1.9-1.3-1.8 1.3-1.9-1.3-1.8 1.3-1.9-1.3-1.9 1.3z\"/><path d=\"M9.2 8.4h5.6M9.2 12h5.6M9.2 15.6h3.4\"/>", "shipWait": "<path d=\"M4 8l8-4 8 4v8l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v8M8 6l8 4\"/>", "receiveWait": "<path d=\"M12 3.4v6M8.8 6.6L12 9.8l3.2-3.2\"/><path d=\"M4.2 13.2L12 10l7.8 3.2v6.6H4.2zM4.2 13.2h15.6\"/>", "truck": "<rect x=\"3\" y=\"7\" width=\"11\" height=\"9\"/><path d=\"M14 10.2h3.4l3.2 3.2V16H14\"/><circle cx=\"7.2\" cy=\"18.4\" r=\"1.9\"/><circle cx=\"16.8\" cy=\"18.4\" r=\"1.9\"/><path d=\"M9.1 18.4h5.8M3 18.4h2.3M18.7 18.4h1.9\"/>", "favorite": "<path d=\"M7 4h10v16.2l-5-3.9-5 3.9z\"/>", "play": "<path d=\"M8.4 5.2L19 12 8.4 18.8z\"/>", "pause": "<rect x=\"7.4\" y=\"5\" width=\"2.8\" height=\"14\" rx=\"1.2\"/><rect x=\"13.8\" y=\"5\" width=\"2.8\" height=\"14\" rx=\"1.2\"/>", "prev": "<path d=\"M6.4 5.6v12.8M18.6 6L10 12l8.6 6z\"/>", "next": "<path d=\"M17.6 5.6v12.8M5.4 6L14 12l-8.6 6z\"/>", "loop": "<path d=\"M16.8 4.2l3 3-3 3M19.8 7.2H8.4a4 4 0 0 0-4 4v1M7.2 19.8l-3-3 3-3M4.2 16.8h11.4a4 4 0 0 0 4-4v-1\"/>", "shuffle": "<path d=\"M4 6.4h3.4c4.8 0 4.8 11.2 9.6 11.2h3M17.4 14.8l2.8 2.8-2.8 2.8M4 17.6h3.4c1.8 0 2.9-1.6 3.9-3.6M13.2 9.8c.9-1.9 2-3.4 3.8-3.4h3M17.4 3.6l2.8 2.8-2.8 2.8\"/>", "download": "<path d=\"M12 4v10.6M7.6 10.4L12 14.8l4.4-4.4M5 16.4v3.4h14v-3.4\"/>", "cached": "<rect x=\"7\" y=\"3.6\" width=\"10\" height=\"16.8\" rx=\"2.2\"/><path d=\"M9.8 12.4l1.8 1.8 3-3.4\"/>", "like": "<path d=\"M12 20.2C7 16.8 4.2 13.9 4.2 10.4 4.2 8 6 6.2 8.3 6.2c1.5 0 2.9.8 3.7 2 .8-1.2 2.2-2 3.7-2 2.3 0 4.1 1.8 4.1 4.2 0 3.5-2.8 6.4-7.8 9.8z\"/>", "comment": "<path d=\"M5 5.2h14a1.6 1.6 0 0 1 1.6 1.6v7.4a1.6 1.6 0 0 1-1.6 1.6h-8.2L6.4 19.6v-3.8H5a1.6 1.6 0 0 1-1.6-1.6V6.8A1.6 1.6 0 0 1 5 5.2z\"/><path d=\"M7.4 9.4h9.2M7.4 12.6h5.8\"/>", "repost": "<circle cx=\"6\" cy=\"12\" r=\"2.6\"/><circle cx=\"17.4\" cy=\"5.8\" r=\"2.6\"/><circle cx=\"17.4\" cy=\"18.2\" r=\"2.6\"/><path d=\"M8.3 10.7l6.8-3.7M8.3 13.3l6.8 3.7\"/>", "publish": "<rect x=\"4.8\" y=\"4.8\" width=\"14.4\" height=\"14.4\" rx=\"3.4\"/><path d=\"M12 8.8v6.4M8.8 12h6.4\"/>", "trash": "<path d=\"M4.6 7h14.8M9.4 7V5a1.6 1.6 0 0 1 1.6-1.6h2A1.6 1.6 0 0 1 14.6 5v2M6.8 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.4h5.4a1.6 1.6 0 0 0 1.6-1.4L17.2 7M10 11v5.4M14 11v5.4\"/>", "edit": "<path d=\"M5 19.2l1-4.1L16.4 4.7a2.1 2.1 0 0 1 3 3L9.1 18.2z\"/><path d=\"M14.6 6.5l3 3\"/>", "add": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M12 8.6v6.8M8.6 12h6.8\"/>", "save": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"16\" rx=\"2.2\"/><path d=\"M8.4 4v5h7.2V4M8.4 20v-6.4h7.2V20\"/>", "backup": "<path d=\"M7 19.6h9.4a4.2 4.2 0 0 0 .6-8.35A5.8 5.8 0 0 0 6.1 12.8 3.6 3.6 0 0 0 7 19.6z\"/><path d=\"M12 16.4V11M9.6 13.2L12 10.8l2.4 2.4\"/>", "restore": "<path d=\"M4.6 9.4A8.4 8.4 0 1 1 3.8 14\"/><path d=\"M3.8 4.8v4.8h4.8M12 8.2V12l2.8 1.8\"/>", "merge": "<circle cx=\"6.4\" cy=\"5\" r=\"2.2\"/><circle cx=\"17.6\" cy=\"5\" r=\"2.2\"/><path d=\"M6.4 7.2v3.4c0 3.4 5.6 3.6 5.6 7v1.6M17.6 7.2v3.4c0 3.4-5.6 3.6-5.6 7\"/><path d=\"M9.2 16.6L12 19.4l2.8-2.8\"/>", "eraser": "<path d=\"M6.2 15.8l7.6-9.4a1.9 1.9 0 0 1 2.8-.2l2.6 2.6a1.9 1.9 0 0 1 .1 2.7l-4.9 5.3H8.6z\"/><path d=\"M4 20.2h16.4\"/>", "lock": "<rect x=\"5.8\" y=\"10.8\" width=\"12.4\" height=\"9.2\" rx=\"2.2\"/><path d=\"M8.8 10.8V8a3.2 3.2 0 0 1 6.4 0v2.8\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.15\"/><path d=\"M12 15.7v1.6\"/>", "toggle": "<rect x=\"3.4\" y=\"8\" width=\"17.2\" height=\"8\" rx=\"4\"/><circle cx=\"16.2\" cy=\"12\" r=\"2.6\"/>", "importIcon": "<path d=\"M12 3.8v9M8.6 9.6L12 13l3.4-3.4\"/><path d=\"M4.6 14.6v4.2a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-4.2\"/>", "exportIcon": "<path d=\"M12 12.8v-9M8.6 7L12 3.6 15.4 7\"/><path d=\"M4.6 14.6v4.2a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-4.2\"/>", "folder": "<path d=\"M3.8 7.4a1.8 1.8 0 0 1 1.8-1.8h4l2.2 2.6h6.6a1.8 1.8 0 0 1 1.8 1.8v7.6a1.8 1.8 0 0 1-1.8 1.8H5.6a1.8 1.8 0 0 1-1.8-1.8z\"/><path d=\"M12 11.4v4M10 13.4h4\"/>", "settings": "<polygon points=\"21.20,12.00 21.16,12.90 21.02,13.79 18.70,14.03 18.47,14.68 18.17,15.30 17.82,15.89 17.41,16.44 18.51,18.51 17.84,19.11 17.11,19.65 15.30,18.17 14.68,18.47 14.03,18.70 13.37,18.87 12.69,18.97 12.00,21.20 11.10,21.16 10.21,21.02 9.97,18.70 9.32,18.47 8.70,18.17 8.11,17.82 7.56,17.41 5.49,18.51 4.89,17.84 4.35,17.11 5.83,15.30 5.53,14.68 5.30,14.03 5.13,13.37 5.03,12.69 2.80,12.00 2.84,11.10 2.98,10.21 5.30,9.97 5.53,9.32 5.83,8.70 6.18,8.11 6.59,7.56 5.49,5.49 6.16,4.89 6.89,4.35 8.70,5.83 9.32,5.53 9.97,5.30 10.63,5.13 11.31,5.03 12.00,2.80 12.90,2.84 13.79,2.98 14.03,5.30 14.68,5.53 15.30,5.83 15.89,6.18 16.44,6.59 18.51,5.49 19.11,6.16 19.65,6.89 18.17,8.70 18.47,9.32 18.70,9.97 18.87,10.63 18.97,11.31\"/><circle cx=\"12\" cy=\"12\" r=\"3.1\"/>"};
+var INS_P={"guzi": "<rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"2.5\"/><path d=\"M4 9h16M4 14.5h16\"/><circle cx=\"8.5\" cy=\"6.2\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"11.7\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M7 20.5v-2.5M17 20.5v-2.5\"/>", "food": "<path d=\"M4 11h16\"/><path d=\"M5 11a7 7 0 0 1 14 0\"/><path d=\"M12 4v1\"/><path d=\"M3 17h18\"/><path d=\"M5 21h14\"/>", "mix": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"8.5\" cy=\"10\" r=\"1.3\"/><circle cx=\"12\" cy=\"7.5\" r=\"1.3\"/><circle cx=\"15.5\" cy=\"10\" r=\"1.3\"/><path d=\"M12 21c-1 0-1.5-.8-1.5-1.7 0-1.3 1.2-1.8 2.5-1.8H17a4 4 0 0 0 4-4\"/>", "cook": "<path d=\"M7 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3\"/><path d=\"M9 3v18\"/><path d=\"M17 3c-1.5 1.5-2 4-2 6 0 2 .8 3 2 3v9\"/>", "xhs": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"5\"/><path d=\"M8.5 15.5c1.2-3.8 2.4-5.7 3.5-5.7s2.3 1.9 3.5 5.7\"/>", "douyin": "<path d=\"M9 18V6l10-2v11\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"16.5\" cy=\"15\" r=\"2.5\"/>", "zhenyu": "<path d=\"M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z\"/><path d=\"M4 19.5c2.5-1 5.5-1 8 0s5.5 1 8 0\"/>", "speaker": "<path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M15.5 9.2a4 4 0 0 1 0 5.6\"/><path d=\"M18 6.8a7.4 7.4 0 0 1 0 10.4\"/>", "hisPhone": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2.6\"/><path d=\"M12 14.8c-1.6-1.1-2.6-2-2.6-3.1 0-.9.7-1.5 1.5-1.5.5 0 .9.2 1.1.6.2-.4.6-.6 1.1-.6.8 0 1.5.6 1.5 1.5 0 1.1-1 2-2.6 3.1z\"/><path d=\"M10.8 18.4h2.4\"/>", "appearance": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><circle cx=\"7.6\" cy=\"10.6\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"9.8\" cy=\"7.4\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.8\" cy=\"7.2\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.4\" cy=\"10\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M16.6 14.8c-1.6 1-3.8.4-5.2 1.6-1 .9-.3 2.4 1.1 2.5\"/>", "iconChange": "<rect x=\"4.5\" y=\"4.5\" width=\"15\" height=\"15\" rx=\"4.2\"/><path d=\"M12 8.2l1.05 2.75L15.8 12l-2.75 1.05L12 15.8l-1.05-2.75L8.2 12l2.75-1.05z\"/>", "widgets": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/>", "flame": "<path d=\"M8.5 14.6A2.5 2.5 0 0 0 11 12.1c0-1.4-.5-2-1-3C8.9 7 9.8 5.1 12 3c.5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.6z\"/>", "avatar": "<circle cx=\"12\" cy=\"12\" r=\"8.8\"/><circle cx=\"12\" cy=\"9.8\" r=\"2.9\"/><path d=\"M6.6 18.4c1-2.4 3-3.5 5.4-3.5s4.4 1.1 5.4 3.5\"/>", "bubbleChange": "<path d=\"M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 19 15.5h-8.6L6 19.6v-4.1H5A1.5 1.5 0 0 1 3.5 14V7A1.5 1.5 0 0 1 5 5.5z\"/><path d=\"M7.6 9.4h7.2M12.8 7.4l2 2-2 2M16.4 12.8H9.2M11.2 10.8l-2 2 2 2\"/>", "fontLib": "<path d=\"M5.2 19.2L12 4.8l6.8 14.4M7.9 14.2h8.2M3.6 19.2h3.2M17.2 19.2h3.2\"/>", "chatBg": "<rect x=\"3.8\" y=\"5\" width=\"16.4\" height=\"14\" rx=\"2.2\"/><circle cx=\"8.8\" cy=\"9.8\" r=\"1.7\"/><path d=\"M3.8 16.8l5.2-5 3.4 3.4 3-3 4.8 4.6\"/>", "nameTag": "<path d=\"M4 4.2h6.8L20 13.4a1.8 1.8 0 0 1 0 2.6l-4 4a1.8 1.8 0 0 1-2.6 0L4.2 10.8z\"/><circle cx=\"8.2\" cy=\"8.4\" r=\"1.25\"/>", "momentsSet": "<rect x=\"3.8\" y=\"4.8\" width=\"16.4\" height=\"13\" rx=\"2.2\"/><path d=\"M3.8 12.6h16.4\"/><circle cx=\"8.6\" cy=\"16.6\" r=\"3.2\"/><path d=\"M13.8 15.4h5M13.8 18.4h3.4\"/>", "dreamManage": "<circle cx=\"9\" cy=\"8.8\" r=\"3.1\"/><path d=\"M3.8 19.4c.7-3 2.7-4.4 5.2-4.4s4.5 1.4 5.2 4.4\"/><circle cx=\"17.2\" cy=\"10\" r=\"2.4\"/><path d=\"M15.6 15.3c2.2-.3 4 1 4.6 3.5\"/>", "probability": "<rect x=\"4.8\" y=\"4.8\" width=\"14.4\" height=\"14.4\" rx=\"4\"/><circle cx=\"9\" cy=\"9\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"9\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"9\" cy=\"15\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"15\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/>", "lockPhone": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2.6\"/><rect x=\"9.7\" y=\"12.2\" width=\"4.6\" height=\"3.8\" rx=\"1\"/><path d=\"M10.7 12.2V10.7a1.3 1.3 0 0 1 2.6 0v1.5\"/><circle cx=\"12\" cy=\"14.1\" r=\".85\" fill=\"currentColor\" stroke=\"none\"/>", "ban": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M6 6l12 12\"/>", "cardLib": "<path d=\"M8.4 5.2h9.4a2 2 0 0 1 2 2v9.4\"/><rect x=\"4.2\" y=\"8.2\" width=\"13.6\" height=\"11.6\" rx=\"2.2\"/><path d=\"M7.6 12.2h6.8M7.6 15.6h4.6\"/>", "voiceLib": "<path d=\"M5.5 10v4M9 7v10M12.5 9v6M16 5.8v12.4M19.5 10.4v3.2\"/>", "sticker": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><circle cx=\"9\" cy=\"10\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"10\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M8.4 13.9a5 5 0 0 0 7.2 0\"/>", "standeeLib": "<path d=\"M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16\"/><circle cx=\"12\" cy=\"7.4\" r=\"2.1\"/><path d=\"M12 9.8v4.6M8.8 12.2L12 11l3.2 1.2M12 14.4L9.7 19.6M12 14.4l2.3 5.2\"/>", "chatReply": "<path d=\"M8.5 4.6h9A2.4 2.4 0 0 1 19.9 7v6.4a2.4 2.4 0 0 1-2.4 2.4h-6.2l-3.4 3v-3H8.5A2.4 2.4 0 0 1 6.1 13.4V7A2.4 2.4 0 0 1 8.5 4.6z\"/><path d=\"M15.6 8.6h-3.4a2.4 2.4 0 0 0-2.4 2.4v1.6M12.4 6.8L10.6 8.6l1.8 1.8\"/>", "lockPwd": "<rect x=\"5.8\" y=\"10.8\" width=\"12.4\" height=\"9.2\" rx=\"2.2\"/><path d=\"M8.8 10.8V8a3.2 3.2 0 0 1 6.4 0v2.8\"/><circle cx=\"9.2\" cy=\"15.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"15.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.8\" cy=\"15.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "bell": "<path d=\"M6 16.4v-5.2a6 6 0 0 1 12 0v5.2l1.4 2.6H4.6z\"/><path d=\"M10 21a2.2 2.2 0 0 0 4 0\"/>", "neteaseCloud": "<path d=\"M7 19.4h9.4a4.2 4.2 0 0 0 .6-8.35A5.8 5.8 0 0 0 6.1 12.6 3.6 3.6 0 0 0 7 19.4z\"/><path d=\"M13.6 15.8V11l3.4-1v4.4\"/><circle cx=\"12\" cy=\"16\" r=\"1.6\"/><circle cx=\"15.4\" cy=\"14.6\" r=\"1.6\"/>", "dataBackup": "<ellipse cx=\"12\" cy=\"5.8\" rx=\"7\" ry=\"2.9\"/><path d=\"M5 5.8v12.4c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9V5.8M5 12c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9\"/>", "announce": "<path d=\"M4 10.6v3.2l10.6 4.6V6z\"/><path d=\"M7 14.4V18a2 2 0 0 0 4 0v-1.6M17.6 9.4a4.4 4.4 0 0 1 0 5.6M19.8 7.2a7.6 7.6 0 0 1 0 10\"/>", "addDesktop": "<rect x=\"5.4\" y=\"3.6\" width=\"13.2\" height=\"16.8\" rx=\"3\"/><path d=\"M12 9v6M9 12h6M10.6 17.6h2.8\"/>", "clearData": "<ellipse cx=\"10.4\" cy=\"6\" rx=\"6.2\" ry=\"2.6\"/><path d=\"M4.2 6v10.6c0 1.45 2.8 2.6 6.2 2.6 1.5 0 2.9-.2 4-.6M4.2 11.3c0 1.45 2.8 2.6 6.2 2.6 1.5 0 2.9-.2 4-.6\"/><circle cx=\"17.6\" cy=\"17.6\" r=\"3.6\"/><path d=\"M16.2 16.2l2.8 2.8M19 16.2l-2.8 2.8\"/>", "wechat": "<rect x=\"3.6\" y=\"4.6\" width=\"12.4\" height=\"9.6\" rx=\"4.8\"/><path d=\"M6.8 13.9L5.9 16.9l3.5-2.7\"/><rect class=\"fillbg\" x=\"9.8\" y=\"10.6\" width=\"10.6\" height=\"8.6\" rx=\"4.3\"/><path d=\"M16.8 19l1 2.5-3.2-2.3\"/><circle cx=\"7.2\" cy=\"9.4\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"10.8\" cy=\"9.4\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.4\" cy=\"14.9\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.8\" cy=\"14.9\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/>", "imessage": "<path d=\"M12 4.2c4.9 0 8.6 3.1 8.6 7.1s-3.7 7.1-8.6 7.1c-1 0-2-.14-2.9-.4L4.6 19.8l1-3.2C4.2 15.2 3.4 13.4 3.4 11.3c0-4 3.7-7.1 8.6-7.1z\"/><circle cx=\"8\" cy=\"11.3\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"11.3\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16\" cy=\"11.3\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>", "moru": "<path d=\"M4.2 18.6c.6-5.6 1.8-11 3.6-11 1.8 0 1.4 4.8 3 4.8s1.8-4.8 3.8-4.8c2 0 1.6 6.2 3.2 8.6 1 1.5 2.6 1.2 3.2-.4\"/><path d=\"M19.8 3.4c.25 1.1.8 1.65 1.9 1.9-1.1.25-1.65.8-1.9 1.9-.25-1.1-.8-1.65-1.9-1.9 1.1-.25 1.65-.8 1.9-1.9z\" fill=\"currentColor\" stroke=\"none\"/>", "chuanxun": "<path d=\"M20.6 3.6L10.8 13.4M20.6 3.6l-6.4 16.8-3.4-7L3.8 9.9z\"/>", "threads": "<path d=\"M19.2 12.4a7.4 7.4 0 1 1-2.3-5.4\"/><circle cx=\"12\" cy=\"12.2\" r=\"3.3\"/><path d=\"M15.3 8.9v5.6a2.2 2.2 0 0 0 4.4 0v-2.1\"/>", "instagram": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4.8\"/><circle cx=\"12\" cy=\"12\" r=\"3.9\"/><circle cx=\"16.9\" cy=\"7.1\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>", "weibo": "<path d=\"M2.8 12.4c2.6-4.1 5.7-6.1 9.2-6.1s6.6 2 9.2 6.1c-2.6 4.1-5.7 6.1-9.2 6.1s-6.6-2-9.2-6.1z\"/><circle cx=\"12\" cy=\"12.4\" r=\"3\"/><path d=\"M16.4 4.6a5.4 5.4 0 0 1 3 3\"/>", "neteaseMusic": "<circle cx=\"11\" cy=\"13\" r=\"7.6\"/><circle cx=\"11\" cy=\"13\" r=\"2.5\"/><path d=\"M14.6 9.6V4.4l4.6-1.1v5\"/><circle cx=\"17.6\" cy=\"8.6\" r=\"1.7\"/>", "call": "<path d=\"M5.2 4h3.6l1.8 4.6-2.3 1.7a12.4 12.4 0 0 0 5.4 5.4l1.7-2.3L20 15.2v3.6a2 2 0 0 1-2.1 2A16.6 16.6 0 0 1 3.2 6.1 2 2 0 0 1 5.2 4z\"/>", "companion": "<path d=\"M4.2 11L12 4.2 19.8 11M6.4 9.2V19a1.4 1.4 0 0 0 1.4 1.4h8.4A1.4 1.4 0 0 0 17.6 19V9.2\"/><path d=\"M12 16.6c-1.9-1.3-3-2.3-3-3.6 0-1 .8-1.7 1.7-1.7.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7.9 0 1.7.7 1.7 1.7 0 1.3-1.1 2.3-3 3.6z\"/>", "letter": "<rect x=\"3.6\" y=\"6\" width=\"16.8\" height=\"12\" rx=\"2.2\"/><path d=\"M4.4 7.2L12 12.8l7.6-5.6\"/>", "questionnaire": "<rect x=\"6\" y=\"4.6\" width=\"12\" height=\"16\" rx=\"2.2\"/><rect x=\"9.4\" y=\"2.8\" width=\"5.2\" height=\"3.6\" rx=\"1.4\"/><path d=\"M8.6 11.4l1.4 1.4 2.4-2.8M14.4 11.2h1.8M8.6 16.6l1.4 1.4 2.4-2.8M14.4 16.4h1.8\"/>", "icity": "<path d=\"M4.6 20.4V9.6h5.6v10.8M10.2 20.4V4.4h6.4v16M16.6 20.4v-7h3v7M3.2 20.4h17.6\"/><circle cx=\"7.4\" cy=\"12.6\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.4\" cy=\"8\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.4\" cy=\"12\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/>", "together": "<rect x=\"3.8\" y=\"7.4\" width=\"16.4\" height=\"11.2\" rx=\"2.6\"/><path d=\"M9.2 7.4L6.2 3.8M14.8 7.4l3-3.6M10.4 10.6l4.4 2.4-4.4 2.4zM8.8 21.2h6.4\"/>", "memo": "<rect x=\"6\" y=\"3.6\" width=\"12\" height=\"16.8\" rx=\"2.2\"/><path d=\"M9.4 8.4h5.2M9.4 12h5.2M9.4 15.6h3.2\"/><circle cx=\"9.4\" cy=\"5.6\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"5.6\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.6\" cy=\"5.6\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/>", "tarot": "<rect x=\"6.6\" y=\"3.4\" width=\"10.8\" height=\"17.2\" rx=\"2.1\"/><rect x=\"8.5\" y=\"5.3\" width=\"7\" height=\"13.4\" rx=\"1.5\"/><path d=\"M12 7.6c.5 2.1 1.3 2.9 3.4 3.4-2.1.5-2.9 1.3-3.4 3.4-.5-2.1-1.3-2.9-3.4-3.4 2.1-.5 2.9-1.3 3.4-3.4z\"/><circle cx=\"9.9\" cy=\"16.6\" r=\".65\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"16.6\" r=\".65\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.1\" cy=\"16.6\" r=\".65\" fill=\"currentColor\" stroke=\"none\"/>", "moonCal": "<rect x=\"4.2\" y=\"5.6\" width=\"15.6\" height=\"14.8\" rx=\"3\"/><path d=\"M4.2 10.2h15.6M8.4 3.8V7M15.6 3.8V7\"/><path d=\"M14.6 18.2A3.9 3.9 0 1 1 9.2 12a3 3 0 0 0 5.4 6.2z\"/><path d=\"M16.4 12.2c.2.95.65 1.4 1.6 1.6-.95.2-1.4.65-1.6 1.6-.2-.95-.65-1.4-1.6-1.6.95-.2 1.4-.65 1.6-1.6z\" fill=\"currentColor\" stroke=\"none\"/>", "sync": "<circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M8.8 8.8a4.5 4.5 0 0 0 0 6.4M15.2 8.8a4.5 4.5 0 0 1 0 6.4M6.2 6.2a8.2 8.2 0 0 0 0 11.6M17.8 6.2a8.2 8.2 0 0 1 0 11.6\"/>", "coupleFlame": "<path d=\"M8.5 14.6A2.5 2.5 0 0 0 11 12.1c0-1.4-.5-2-1-3C8.9 7 9.8 5.1 12 3c.5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.6z\"/><path d=\"M12 17.6c-1.5-1-2.4-1.9-2.4-2.9 0-.8.6-1.4 1.4-1.4.4 0 .8.2 1 .6.2-.4.6-.6 1-.6.8 0 1.4.6 1.4 1.4 0 1-.9 1.9-2.4 2.9z\"/>", "camera": "<rect x=\"3.6\" y=\"7\" width=\"16.8\" height=\"12.6\" rx=\"2.6\"/><path d=\"M9 7l1.3-2.6h3.4L15 7\"/><circle cx=\"12\" cy=\"13.3\" r=\"3.5\"/>", "album": "<path d=\"M8.2 4.4h9.6a2 2 0 0 1 2 2v9.6\"/><rect x=\"4.2\" y=\"8\" width=\"13.6\" height=\"11.6\" rx=\"2.2\"/><circle cx=\"8.6\" cy=\"12\" r=\"1.4\"/><path d=\"M4.2 17.2l4-3.6 2.8 2.6 2.4-2.2 4.4 3.8\"/>", "redPacket": "<rect x=\"7\" y=\"3.4\" width=\"10\" height=\"17.2\" rx=\"2.2\"/><path d=\"M7 8.2c1.8 1.6 8.2 1.6 10 0\"/><circle cx=\"12\" cy=\"12.8\" r=\"2.7\"/><rect x=\"11\" y=\"11.8\" width=\"2\" height=\"2\"/>", "transfer": "<path d=\"M4 8.2h12.6M13.8 5.4L16.6 8.2l-2.8 2.8M20 15.8H7.4M10.2 13l-2.8 2.8 2.8 2.8\"/>", "voice": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.8 11a6.2 6.2 0 0 0 12.4 0M12 17.2v3.6M8.8 20.8h6.4\"/>", "location": "<path d=\"M12 21s-6.6-5.4-6.6-10.6a6.6 6.6 0 0 1 13.2 0C18.6 15.6 12 21 12 21z\"/><circle cx=\"12\" cy=\"10.4\" r=\"2.4\"/>", "contacts": "<rect x=\"5.4\" y=\"3.8\" width=\"12.4\" height=\"16.4\" rx=\"2.2\"/><path d=\"M9.2 3.8v16.4M17.8 8h1.8M17.8 12h1.8M17.8 16h1.8\"/><circle cx=\"13.4\" cy=\"10\" r=\"1.9\"/><path d=\"M10.6 16.6c.5-1.7 1.5-2.5 2.8-2.5s2.3.8 2.8 2.5\"/>", "discover": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M15.6 8.4l-2 5.2-5.2 2 2-5.2z\"/><circle cx=\"12\" cy=\"12\" r=\".95\" fill=\"currentColor\" stroke=\"none\"/>", "me": "<circle cx=\"12\" cy=\"8.2\" r=\"3.6\"/><path d=\"M5 20.2c.8-3.9 3.6-5.7 7-5.7s6.2 1.8 7 5.7\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6.4\"/><path d=\"M15.8 15.8L20.4 20.4\"/>", "more": "<circle cx=\"5\" cy=\"12\" r=\"1.35\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.35\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19\" cy=\"12\" r=\"1.35\" fill=\"currentColor\" stroke=\"none\"/>", "video": "<rect x=\"3.4\" y=\"7\" width=\"12\" height=\"10\" rx=\"2.6\"/><path d=\"M15.4 10.6l5.2-3.4v9.6l-5.2-3.4\"/>", "back": "<path d=\"M14.6 4.8L8 12l6.6 7.2\"/>", "cart": "<path d=\"M3.4 4.8h2.1l2.3 10.8a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2l1.7-7.1H6.6\"/><circle cx=\"9.6\" cy=\"20\" r=\"1.3\"/><circle cx=\"17\" cy=\"20\" r=\"1.3\"/>", "order": "<path d=\"M6.4 3.6h11.2v16.8l-1.9-1.3-1.8 1.3-1.9-1.3-1.8 1.3-1.9-1.3-1.9 1.3z\"/><path d=\"M9.2 8.4h5.6M9.2 12h5.6M9.2 15.6h3.4\"/>", "shipWait": "<path d=\"M4 8l8-4 8 4v8l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v8M8 6l8 4\"/>", "receiveWait": "<path d=\"M12 3.4v6M8.8 6.6L12 9.8l3.2-3.2\"/><path d=\"M4.2 13.2L12 10l7.8 3.2v6.6H4.2zM4.2 13.2h15.6\"/>", "truck": "<rect x=\"3\" y=\"7\" width=\"11\" height=\"9\"/><path d=\"M14 10.2h3.4l3.2 3.2V16H14\"/><circle cx=\"7.2\" cy=\"18.4\" r=\"1.9\"/><circle cx=\"16.8\" cy=\"18.4\" r=\"1.9\"/><path d=\"M9.1 18.4h5.8M3 18.4h2.3M18.7 18.4h1.9\"/>", "favorite": "<path d=\"M7 4h10v16.2l-5-3.9-5 3.9z\"/>", "play": "<path d=\"M8.4 5.2L19 12 8.4 18.8z\"/>", "pause": "<rect x=\"7.4\" y=\"5\" width=\"2.8\" height=\"14\" rx=\"1.2\"/><rect x=\"13.8\" y=\"5\" width=\"2.8\" height=\"14\" rx=\"1.2\"/>", "prev": "<path d=\"M6.4 5.6v12.8M18.6 6L10 12l8.6 6z\"/>", "next": "<path d=\"M17.6 5.6v12.8M5.4 6L14 12l-8.6 6z\"/>", "loop": "<path d=\"M16.8 4.2l3 3-3 3M19.8 7.2H8.4a4 4 0 0 0-4 4v1M7.2 19.8l-3-3 3-3M4.2 16.8h11.4a4 4 0 0 0 4-4v-1\"/>", "shuffle": "<path d=\"M4 6.4h3.4c4.8 0 4.8 11.2 9.6 11.2h3M17.4 14.8l2.8 2.8-2.8 2.8M4 17.6h3.4c1.8 0 2.9-1.6 3.9-3.6M13.2 9.8c.9-1.9 2-3.4 3.8-3.4h3M17.4 3.6l2.8 2.8-2.8 2.8\"/>", "download": "<path d=\"M12 4v10.6M7.6 10.4L12 14.8l4.4-4.4M5 16.4v3.4h14v-3.4\"/>", "cached": "<rect x=\"7\" y=\"3.6\" width=\"10\" height=\"16.8\" rx=\"2.2\"/><path d=\"M9.8 12.4l1.8 1.8 3-3.4\"/>", "like": "<path d=\"M12 20.2C7 16.8 4.2 13.9 4.2 10.4 4.2 8 6 6.2 8.3 6.2c1.5 0 2.9.8 3.7 2 .8-1.2 2.2-2 3.7-2 2.3 0 4.1 1.8 4.1 4.2 0 3.5-2.8 6.4-7.8 9.8z\"/>", "comment": "<path d=\"M5 5.2h14a1.6 1.6 0 0 1 1.6 1.6v7.4a1.6 1.6 0 0 1-1.6 1.6h-8.2L6.4 19.6v-3.8H5a1.6 1.6 0 0 1-1.6-1.6V6.8A1.6 1.6 0 0 1 5 5.2z\"/><path d=\"M7.4 9.4h9.2M7.4 12.6h5.8\"/>", "repost": "<circle cx=\"6\" cy=\"12\" r=\"2.6\"/><circle cx=\"17.4\" cy=\"5.8\" r=\"2.6\"/><circle cx=\"17.4\" cy=\"18.2\" r=\"2.6\"/><path d=\"M8.3 10.7l6.8-3.7M8.3 13.3l6.8 3.7\"/>", "publish": "<rect x=\"4.8\" y=\"4.8\" width=\"14.4\" height=\"14.4\" rx=\"3.4\"/><path d=\"M12 8.8v6.4M8.8 12h6.4\"/>", "trash": "<path d=\"M4.6 7h14.8M9.4 7V5a1.6 1.6 0 0 1 1.6-1.6h2A1.6 1.6 0 0 1 14.6 5v2M6.8 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.4h5.4a1.6 1.6 0 0 0 1.6-1.4L17.2 7M10 11v5.4M14 11v5.4\"/>", "edit": "<path d=\"M5 19.2l1-4.1L16.4 4.7a2.1 2.1 0 0 1 3 3L9.1 18.2z\"/><path d=\"M14.6 6.5l3 3\"/>", "add": "<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M12 8.6v6.8M8.6 12h6.8\"/>", "save": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"16\" rx=\"2.2\"/><path d=\"M8.4 4v5h7.2V4M8.4 20v-6.4h7.2V20\"/>", "backup": "<path d=\"M7 19.6h9.4a4.2 4.2 0 0 0 .6-8.35A5.8 5.8 0 0 0 6.1 12.8 3.6 3.6 0 0 0 7 19.6z\"/><path d=\"M12 16.4V11M9.6 13.2L12 10.8l2.4 2.4\"/>", "restore": "<path d=\"M4.6 9.4A8.4 8.4 0 1 1 3.8 14\"/><path d=\"M3.8 4.8v4.8h4.8M12 8.2V12l2.8 1.8\"/>", "merge": "<circle cx=\"6.4\" cy=\"5\" r=\"2.2\"/><circle cx=\"17.6\" cy=\"5\" r=\"2.2\"/><path d=\"M6.4 7.2v3.4c0 3.4 5.6 3.6 5.6 7v1.6M17.6 7.2v3.4c0 3.4-5.6 3.6-5.6 7\"/><path d=\"M9.2 16.6L12 19.4l2.8-2.8\"/>", "eraser": "<path d=\"M6.2 15.8l7.6-9.4a1.9 1.9 0 0 1 2.8-.2l2.6 2.6a1.9 1.9 0 0 1 .1 2.7l-4.9 5.3H8.6z\"/><path d=\"M4 20.2h16.4\"/>", "lock": "<rect x=\"5.8\" y=\"10.8\" width=\"12.4\" height=\"9.2\" rx=\"2.2\"/><path d=\"M8.8 10.8V8a3.2 3.2 0 0 1 6.4 0v2.8\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.15\"/><path d=\"M12 15.7v1.6\"/>", "toggle": "<rect x=\"3.4\" y=\"8\" width=\"17.2\" height=\"8\" rx=\"4\"/><circle cx=\"16.2\" cy=\"12\" r=\"2.6\"/>", "importIcon": "<path d=\"M12 3.8v9M8.6 9.6L12 13l3.4-3.4\"/><path d=\"M4.6 14.6v4.2a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-4.2\"/>", "exportIcon": "<path d=\"M12 12.8v-9M8.6 7L12 3.6 15.4 7\"/><path d=\"M4.6 14.6v4.2a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-4.2\"/>", "folder": "<path d=\"M3.8 7.4a1.8 1.8 0 0 1 1.8-1.8h4l2.2 2.6h6.6a1.8 1.8 0 0 1 1.8 1.8v7.6a1.8 1.8 0 0 1-1.8 1.8H5.6a1.8 1.8 0 0 1-1.8-1.8z\"/><path d=\"M12 11.4v4M10 13.4h4\"/>", "settings": "<polygon points=\"21.20,12.00 21.16,12.90 21.02,13.79 18.70,14.03 18.47,14.68 18.17,15.30 17.82,15.89 17.41,16.44 18.51,18.51 17.84,19.11 17.11,19.65 15.30,18.17 14.68,18.47 14.03,18.70 13.37,18.87 12.69,18.97 12.00,21.20 11.10,21.16 10.21,21.02 9.97,18.70 9.32,18.47 8.70,18.17 8.11,17.82 7.56,17.41 5.49,18.51 4.89,17.84 4.35,17.11 5.83,15.30 5.53,14.68 5.30,14.03 5.13,13.37 5.03,12.69 2.80,12.00 2.84,11.10 2.98,10.21 5.30,9.97 5.53,9.32 5.83,8.70 6.18,8.11 6.59,7.56 5.49,5.49 6.16,4.89 6.89,4.35 8.70,5.83 9.32,5.53 9.97,5.30 10.63,5.13 11.31,5.03 12.00,2.80 12.90,2.84 13.79,2.98 14.03,5.30 14.68,5.53 15.30,5.83 15.89,6.18 16.44,6.59 18.51,5.49 19.11,6.16 19.65,6.89 18.17,8.70 18.47,9.32 18.70,9.97 18.87,10.63 18.97,11.31\"/><circle cx=\"12\" cy=\"12\" r=\"3.1\"/>"};
 Object.assign(INS_P,{
 kinCard:'<rect x="3" y="6" width="18" height="13" rx="2.6"/><path d="M3 10h18"/><path d="M16.8 16.6c-1.3-.9-2-1.6-2-2.5 0-.7.5-1.2 1.2-1.2.4 0 .7.2.8.5.2-.3.5-.5.8-.5.7 0 1.2.5 1.2 1.2 0 .9-.7 1.6-2 2.5z"/><path d="M6 15.8h4.4"/>',
 wallet:'<path d="M4 7.4A2.4 2.4 0 0 1 6.4 5h11.2a2 2 0 0 1 2 2v1.6"/><rect x="3.6" y="8.6" width="16.8" height="10" rx="2.4"/><path d="M16.4 13.6h.01" stroke-width="2.6"/>',
@@ -12325,7 +12498,7 @@ crown:'<path d="M4.4 17.6L3.6 8l5 3.6L12 5.4l3.4 6.2 5-3.6-.8 9.6z"/><path d="M5
 doc:'<path d="M7 3.6h6.4L18 8.2v12.2H7z"/><path d="M13.2 3.6v4.8H18M9.8 12.4h4.8M9.8 15.8h4.8"/>',
 qq:'<path d="M12 3.8c3 0 5.2 2.6 5.2 6.2 0 2 .8 3.4 1.6 4.6.6.9.4 2-.6 2.4-1.2.5-2.6.2-3.6-.4a7.6 7.6 0 0 1-5.2 0c-1 .6-2.4.9-3.6.4-1-.4-1.2-1.5-.6-2.4.8-1.2 1.6-2.6 1.6-4.6 0-3.6 2.2-6.2 5.2-6.2z"/><circle cx="9.6" cy="9.8" r=".95" fill="currentColor" stroke="none"/><circle cx="14.4" cy="9.8" r=".95" fill="currentColor" stroke="none"/><path d="M10.2 13.2c.6.5 3 .5 3.6 0M8.6 20.4c1-.7 2.2-1 3.4-1s2.4.3 3.4 1"/>'
 });
-var APP_ICON={"wechat": "wechat", "imessage": "imessage", "moru": "moru", "chuanxun": "chuanxun", "threads": "threads", "instagram": "instagram", "weibo": "weibo", "music": "neteaseMusic", "call": "call", "pet": "companion", "settings": "settings", "letter": "letter", "survey": "questionnaire", "icity": "icity", "phone": "hisPhone", "cinema": "together", "notes": "memo", "tarot": "tarot", "period": "moonCal", "tongpin": "sync", "sparkspace": "coupleFlame", "huohua": "coupleFlame", "naemo": "coupleFlame", "naloc": "icity", "nawx": "icity", "naalbum": "album", "nacheck": "checkSquare", "nadouyin": "douyin", "naxhs": "xhs", "nacook": "cook", "namix": "mix", "nafood": "food", "zhenyu": "zhenyu"};
+var APP_ICON={"wechat": "wechat", "imessage": "imessage", "moru": "moru", "chuanxun": "chuanxun", "threads": "threads", "instagram": "instagram", "weibo": "weibo", "music": "neteaseMusic", "call": "call", "pet": "companion", "settings": "settings", "letter": "letter", "survey": "questionnaire", "icity": "icity", "phone": "hisPhone", "cinema": "together", "notes": "memo", "tarot": "tarot", "period": "moonCal", "tongpin": "sync", "sparkspace": "coupleFlame", "huohua": "coupleFlame", "naemo": "coupleFlame", "naloc": "icity", "nawx": "icity", "naalbum": "album", "nacheck": "checkSquare", "nadouyin": "douyin", "naxhs": "xhs", "nacook": "cook", "namix": "mix", "nafood": "food", "zhenyu": "zhenyu", "yugui": "guzi"};
 function insIcon(k){return '<svg class="ins-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(INS_P[k]||INS_P.sticker)+'</svg>'}
 var INS_EMOJI={"📷": "camera", "🖼": "album", "🧧": "redPacket", "💸": "transfer", "📋": "questionnaire", "😊": "sticker", "🎙": "voice", "📍": "location", "🔍": "search", "⚙": "settings", "🎥": "video", "🛒": "cart", "🛍": "cart", "🧾": "order", "📦": "shipWait", "📥": "receiveWait", "🚚": "truck", "⭐": "favorite", "☆": "favorite", "🔖": "favorite", "▶": "play", "⏸": "pause", "⏮": "prev", "⏭": "next", "🔁": "loop", "🔀": "shuffle", "⬇": "download", "❤": "like", "♥": "like", "💬": "comment", "🗑": "trash", "✎": "edit", "💾": "save", "📁": "folder", "🔒": "lock", "🔐": "lockPwd", "🔔": "bell", "🎀": "iconChange", "🧩": "widgets", "👤": "avatar", "👥": "contacts", "🧭": "discover", "💭": "bubbleChange", "🌄": "chatBg", "🏷": "nameTag", "🎲": "probability", "🚫": "ban", "🗂": "cardLib", "📲": "addDesktop", "📜": "announce", "♫": "neteaseMusic", "📱": "hisPhone", "🫧": "moru", "📝": "memo", "✉": "letter", "☎": "call", "✆": "call", "📞": "call", "🎁": "redPacket", "📌": "favorite", "🏪": "cart", "💌": "letter", "🔊": "speaker", "🎵": "neteaseMusic", "🎶": "neteaseMusic", "☁": "neteaseCloud", "📅": "moonCal", "🌙": "moonCal", "☾": "tarot", "☽": "moonCal", "∞": "sync", "◎": "instagram", "◉": "weibo", "✦": "icity", "☰": "questionnaire", "♡": "like"};
 
@@ -13213,9 +13386,9 @@ naxhs:{n:'仿小红书',g:'红',open:'xhScreen277'},
 nacook:{n:'一起下厨',g:'厨',open:'ck301Screen'},
 namix:{n:'一起调色',g:'色',open:'mx310Screen'},
 nafood:{n:'外卖',g:'卖',open:'fd311Screen'},
-zhenyu:{n:'枕语',g:'☾',open:'zyScreen263'}
+zhenyu:{n:'枕语',g:'☾',open:'zyScreen263'}, yugui:{n:'屿柜',g:'柜',open:'gz318Screen'}
 };
-window.__s=339;const DEF_LAYOUT=[['wechat','imessage','music','pet','moru','instagram','weibo','call'],['letter','survey','icity','settings','phone','notes','cinema','tarot'],['threads','chuanxun','period','tongpin','sparkspace','naemo','naloc','nawx','naalbum','nacheck','nadouyin','naxhs','nacook','namix','nafood','zhenyu']];
+window.__s=339;const DEF_LAYOUT=[['wechat','imessage','music','pet','moru','instagram','weibo','call'],['letter','survey','icity','settings','phone','notes','cinema','tarot'],['threads','chuanxun','period','tongpin','sparkspace','naemo','naloc','nawx','naalbum','nacheck','nadouyin','naxhs','nacook','namix','nafood','zhenyu','yugui']];
 function loadLayout(){
 const saved=J('l_layout',null);
 const pages=[[],[],[]];
@@ -16849,6 +17022,7 @@ return [
  av259Row('调色','头像',id,base,nm),
  av259Row('外卖','头像',id,base,nm),
  av259Row('枕语','头像',id,base,nm),
+  av259Row('屿柜','头像',id,base,nm),
  av259Row('通话','来电 / 通话头像',id,()=>cCallImg(charById(id)),()=>pcGetOwn('l_call_name',id)||nm)
 ];
 }
@@ -35710,7 +35884,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-317*/
+/*SY_MAIN_END_20261230-318*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -35786,7 +35960,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-317',SY_SW_VER=476;
+var SY_VERSION='20261226-318',SY_SW_VER=477;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -52699,6 +52873,288 @@ window.__naVoicePlay315=function(btn,src){
  a.onpause=off;a.onended=off;a.onerror=off;
  a.play().catch(off);
 };
+</script>
+
+<script>/*318/285 屿柜上架(私屿+自用):预览原样立体柜,按梦角分开,无价钱无状态;AppStore仍隐藏*/
+var GZ318_CATS=['全部','徽章','立牌','色纸','挂件','其他'];
+var gz318Data={},gz318Del={},gz318Cid=null,gz318Cat='全部',gz318Query='',
+ gz318EditId=null,gz318DetailId=null,gz318DelArm=false,gz318FormCat='徽章',gz318FormImg='';
+function gz318Esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){
+ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function gz318LsGet(k){try{var v=(window.LSX&&LSX.getItem(k));if(v!=null)return v}catch(e){}
+ try{return localStorage.getItem(k)}catch(e){return null}}
+function gz318LsSet(k,v){try{if(window.LSX)LSX.setItem(k,v)}catch(e){}
+ try{localStorage.setItem(k,v)}catch(e){}}
+function gz318Chars(){try{
+  if(typeof loadCharacters==='function'){var a=loadCharacters()||[];
+   a=a.filter(function(c){return c&&c.id&&c.name});
+   if(a.length)return a.map(function(c){return{id:c.id,name:c.name,
+    avatar:(typeof cAvatar==='function'?cAvatar(c):(c.avatar||''))}})}}
+ catch(e){}
+ return[{id:'pet',name:(typeof hisName==='function'?hisName():'他'),
+  avatar:(typeof petAv==='function'?petAv():'')}]}
+function gz318Char(){var list=gz318Chars();
+ var f=list.filter(function(c){return c.id===gz318Cid})[0];
+ return f||list[0]}
+function gz318Name(c){try{return nick259Get('屿柜',c.id,c.name)||c.name}catch(e){return c.name}}
+function gz318Av(c){try{return av259Get('屿柜',c.id,c.avatar||'')}catch(e){return c.avatar||''}}
+function gz318AllState(){try{var v=gz318LsGet('l_newapps_v1');var o=v?JSON.parse(v):null;
+ if(!o||typeof o!=='object')o={};if(!o.chars||typeof o.chars!=='object')o.chars={};return o}
+ catch(e){return{chars:{}}}}
+function gz318Union(a,b,del){var seen={},out=[];
+ (a||[]).concat(b||[]).forEach(function(it){
+  if(!it||typeof it!=='object'||!it.id||seen[it.id]||(del&&del[it.id]))return;
+  seen[it.id]=1;out.push({id:String(it.id),name:it.name||'',cat:it.cat||'其他',
+   note:it.note||'',img:it.img||''})});
+ return out}
+function gz318Load(){var st=gz318AllState();gz318Data={};gz318Del={};
+ gz318Chars().forEach(function(c){
+  var mine=((st.chars[c.id]||{}).gz318)||{};
+  var del={};(Array.isArray(mine.del)?mine.del:[]).forEach(function(id){del[id]=1});
+  gz318Del[c.id]=del;
+  gz318Data[c.id]=gz318Union(Array.isArray(mine.items)?mine.items:[],[],del)});
+ if(!gz318Cid||!gz318Data[gz318Cid])gz318Cid=gz318Char().id}
+function gz318SaveNow(){var st=gz318AllState();
+ gz318Chars().forEach(function(c){
+  if(!st.chars[c.id])st.chars[c.id]={};
+  var mine=st.chars[c.id].gz318||{};
+  var del={};(Array.isArray(mine.del)?mine.del:[]).forEach(function(id){del[id]=1});
+  Object.keys(gz318Del[c.id]||{}).forEach(function(id){del[id]=1});
+  gz318Del[c.id]=del;
+  var items=gz318Union(gz318Data[c.id]||[],
+   Array.isArray(mine.items)?mine.items:[],del);
+  gz318Data[c.id]=items;
+  st.chars[c.id].gz318={items:items,del:Object.keys(del)}});
+ try{gz318LsSet('l_newapps_v1',JSON.stringify(st))}catch(e){}
+ if(window.__syMarkDirty)try{__syMarkDirty()}catch(e){}}
+function gz318List(){return gz318Data[gz318Cid]||[]}
+function gz318Find(id){var L=gz318List();
+ for(var i=0;i<L.length;i++)if(String(L[i].id)===String(id))return L[i];return null}
+function gz318PhArt(cat){
+ var P={
+ '徽章':'<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="8.5"/><circle cx="24" cy="24" r="1.6" fill="currentColor" stroke="none"/>',
+ '立牌':'<rect x="13" y="7" width="22" height="28" rx="3"/><circle cx="24" cy="18" r="4.5"/><path d="M17 29q7-5 14 0M10 41h28M24 35v6"/>',
+ '色纸':'<rect x="11" y="8" width="26" height="32" rx="2.5"/><rect x="15.5" y="12.5" width="17" height="23" rx="1.5"/>',
+ '挂件':'<circle cx="24" cy="10" r="4"/><path d="M24 14v4"/><path d="M24 36c-6.5-4.6-9.5-7.6-9.5-11a5.2 5.2 0 0 1 9.5-2.9A5.2 5.2 0 0 1 33.5 25c0 3.4-3 6.4-9.5 11z"/>',
+ '其他':'<path d="M24 8l3.4 9.6L37 21l-9.6 3.4L24 34l-3.4-9.6L11 21l9.6-3.4z"/><circle cx="37" cy="35" r="2.4"/>'};
+ return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[cat]||P['其他'])+'</svg>'}
+function gz318PhotoHtml(it,i){
+ return '<span class="gz318-photo'+(i%4?' v'+(i%4):'')+'">'
+  +(it.img?'<img src="'+gz318Esc(it.img)+'" alt="'+gz318Esc(it.name||'谷子照片')+'">'
+         :'<span class="ph">'+gz318PhArt(it.cat)+'</span>')
+  +'</span>'}
+function gz318Filtered(){
+ return gz318List().filter(function(it){
+  if(gz318Cat!=='全部'&&it.cat!==gz318Cat)return false;
+  if(gz318Query&&(it.name||'').toLowerCase().indexOf(gz318Query)<0)return false;
+  return true})}
+function gz318Render(){
+ var L=gz318List(),cur=gz318Char();
+ document.getElementById('gz318Count').textContent=L.length;
+ document.getElementById('gz318Stats').innerHTML=L.length
+  ?'共 <b>'+L.length+'</b> 件'
+  :'柜子还空着，把第一件放进来吧';
+ document.getElementById('gz318Chars').innerHTML=gz318Chars().map(function(c){
+  var nm=gz318Name(c),src=gz318Av(c);
+  var av=(src&&typeof DEF_AV!=='undefined'&&src!==DEF_AV)
+   ?'<span class="gz318-cav"><img src="'+gz318Esc(src)+'" alt=""></span>'
+   :'<span class="gz318-cav">'+gz318Esc((nm||'他').slice(0,1))+'</span>';
+  return '<button class="'+(c.id===cur.id?'on':'')+'" onclick="gz318SwitchChar(\''
+   +gz318Esc(c.id)+'\')">'+av+gz318Esc(nm)
+   +'<small>'+((gz318Data[c.id]||[]).length)+' 件</small></button>'}).join('');
+ document.getElementById('gz318Chips').innerHTML=GZ318_CATS.map(function(c){
+  return '<button class="'+(c===gz318Cat?'on':'')+'" onclick="gz318SetCat(\''+c+'\')">'+c+'</button>'}).join('');
+ var items=gz318Filtered(),host=document.getElementById('gz318Shelves');
+ if(!items.length){
+  host.innerHTML='<div class="gz318-empty"><div class="t">'
+   +(L.length?'没有找到':'还没有谷子')+'</div><p>'
+   +(L.length?'换个名称或分类试试':'点右下角的 +，<br>把和他有关的谷子拍照放进来')+'</p></div>'
+   +'<div class="gz318-shelf"><div class="gz318-board"></div></div>';
+  return}
+ var html='';
+ for(var r=0;r<items.length;r+=3){
+  var row=items.slice(r,r+3);
+  html+='<div class="gz318-shelf"><div class="gz318-row">'
+   +row.map(function(it,j){
+     return '<button class="gz318-item" onclick="gz318OpenDetail(\''+gz318Esc(it.id)+'\')" aria-label="'+gz318Esc(it.name||'谷子')+'">'
+      +gz318PhotoHtml(it,r+j)+'<span class="gz318-shadow"></span></button>'}).join('')
+   +'</div><div class="gz318-board"></div><div class="gz318-labels">'
+   +row.map(function(it){
+     return '<span class="'+(it.name?'':'ph')+'">'+gz318Esc(it.name||'未命名')+'</span>'}).join('')
+   +'</div></div>'}
+ host.innerHTML=html}
+function gz318SwitchChar(cid){
+ if(cid===gz318Cid)return;gz318SaveNow();gz318Cid=cid;gz318Load();
+ gz318Cat='全部';gz318Query='';
+ var inp=document.getElementById('gz318Search');inp.value='';
+ document.getElementById('gz318SearchBox').classList.remove('has');
+ gz318CloseDetail();gz318Render()}
+function gz318SetCat(c){gz318Cat=c;gz318Render()}
+function gz318SearchInput(el){
+ gz318Query=el.value.trim().toLowerCase();
+ document.getElementById('gz318SearchBox').classList.toggle('has',!!el.value);
+ gz318Render()}
+function gz318ClearSearch(){
+ var inp=document.getElementById('gz318Search');inp.value='';gz318Query='';
+ document.getElementById('gz318SearchBox').classList.remove('has');gz318Render();inp.focus()}
+function gz318ToastMsg(t){
+ var el=document.getElementById('gz318Toast');el.textContent=t;el.classList.add('on');
+ clearTimeout(gz318ToastMsg._t);gz318ToastMsg._t=setTimeout(function(){el.classList.remove('on')},1800)}
+function gz318OpenDetail(id){
+ var it=gz318Find(id);if(!it)return;gz318DetailId=it.id;gz318DelArm=false;
+ var d=document.getElementById('gz318Detail');
+ d.innerHTML='<div class="gz318-dscroll"><div class="gz318-dtop">'
+  +'<button class="bk" onclick="gz318CloseDetail()" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>'
+  +'<span class="gz318-tag">COLLECTION</span></div>'
+  +'<div class="gz318-dstage">'+gz318PhotoHtml(it,0)+'<span class="gz318-shadow"></span><div class="gz318-board"></div></div>'
+  +'<h3 class="gz318-dname'+(it.name?'':' ph')+'">'+gz318Esc(it.name||'未命名')+'</h3>'
+  +'<div class="gz318-drows">'
+  +'<div class="gz318-drow"><span class="k">分类</span><span class="v">'+gz318Esc(it.cat)+'</span></div>'
+  +'<div class="gz318-drow"><span class="k">所属</span><span class="v">'+gz318Esc(gz318Name(gz318Char()))+'</span></div>'
+  +'<div class="gz318-drow"><span class="k">备注</span><span class="v">'+gz318Esc(it.note||'—')+'</span></div>'
+  +'</div><div class="gz318-dbtns">'
+  +'<button class="edit" onclick="gz318OpenEdit(\''+gz318Esc(it.id)+'\')">编辑</button>'
+  +'<button class="del" id="gz318DelBtn" onclick="gz318Delete()">删除</button>'
+  +'</div></div>';
+ d.classList.add('on')}
+function gz318CloseDetail(){
+ var d=document.getElementById('gz318Detail');if(d)d.classList.remove('on');gz318DetailId=null}
+function gz318Delete(){
+ var btn=document.getElementById('gz318DelBtn');
+ if(!gz318DelArm){gz318DelArm=true;btn.textContent='确认删除？';btn.classList.add('arm');return}
+ if(!gz318Del[gz318Cid])gz318Del[gz318Cid]={};
+ gz318Del[gz318Cid][gz318DetailId]=1;
+ gz318Data[gz318Cid]=gz318List().filter(function(x){return String(x.id)!==String(gz318DetailId)});
+ gz318SaveNow();gz318CloseDetail();gz318Render();gz318ToastMsg('已从柜子里拿走')}
+function gz318RenderFormSegs(){
+ document.getElementById('gz318FormCats').innerHTML=GZ318_CATS.slice(1).map(function(c){
+  return '<button class="'+(c===gz318FormCat?'on':'')+'" onclick="gz318FormCat=\''+c+'\';gz318RenderFormSegs()">'+c+'</button>'}).join('')}
+function gz318RenderPick(){
+ var p=document.getElementById('gz318Pick');
+ p.innerHTML=gz318FormImg
+  ?'<img src="'+gz318Esc(gz318FormImg)+'" alt="谷子照片"><span class="chg">换一张</span>'
+  :'<span class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>上传照片<br><small>拍下谷子，放上层板</small></span>';
+ document.getElementById('gz318RmWrap').innerHTML=gz318FormImg
+  ?'<button class="gz318-rmphoto" onclick="gz318FormImg=\'\';gz318RenderPick()">移除照片</button>':''}
+function gz318OpenForm(title){
+ document.getElementById('gz318FormTitle').textContent=title;
+ document.getElementById('gz318FormSub').textContent='放进'+gz318Name(gz318Char())+'的柜子';
+ gz318RenderFormSegs();gz318RenderPick();
+ document.getElementById('gz318Mask').classList.add('on')}
+function gz318OpenAdd(){
+ gz318EditId=null;gz318FormCat=gz318Cat==='全部'?'徽章':gz318Cat;gz318FormImg='';
+ document.getElementById('gz318Name').value='';document.getElementById('gz318Note').value='';
+ gz318OpenForm('添加谷子')}
+function gz318OpenEdit(id){
+ var it=gz318Find(id);if(!it)return;gz318EditId=it.id;
+ gz318FormCat=it.cat;gz318FormImg=it.img||'';
+ document.getElementById('gz318Name').value=it.name||'';
+ document.getElementById('gz318Note').value=it.note||'';
+ gz318OpenForm('编辑谷子')}
+function gz318CloseForm(){document.getElementById('gz318Mask').classList.remove('on')}
+function gz318FilePick(inp){
+ var f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+ var rd=new FileReader();
+ rd.onload=function(){var src=String(rd.result||'');
+  var im=new Image();
+  im.onload=function(){try{
+    var mx=900,sc=Math.min(1,mx/Math.max(im.width,im.height));
+    if(sc>=1){gz318FormImg=src;gz318RenderPick();return}
+    var cv=document.createElement('canvas');
+    cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);
+    cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+    gz318FormImg=cv.toDataURL('image/jpeg',.85)}catch(e){gz318FormImg=src}
+   gz318RenderPick()};
+  im.onerror=function(){gz318FormImg=src;gz318RenderPick()};
+  im.src=src};
+ rd.readAsDataURL(f)}
+function gz318Save(){
+ var name=document.getElementById('gz318Name').value.trim();
+ var note=document.getElementById('gz318Note').value.trim();
+ if(gz318EditId!=null){
+  var it=gz318Find(gz318EditId);
+  if(it){it.name=name;it.cat=gz318FormCat;it.note=note;it.img=gz318FormImg}
+  gz318SaveNow();gz318CloseForm();gz318Render();
+  if(gz318DetailId!=null)gz318OpenDetail(gz318DetailId);
+  gz318ToastMsg('已保存');
+ }else{
+  if(!gz318Data[gz318Cid])gz318Data[gz318Cid]=[];
+  gz318Data[gz318Cid].unshift({id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+   name:name,cat:gz318FormCat,note:note,img:gz318FormImg});
+  gz318SaveNow();
+  gz318Cat='全部';gz318Query='';
+  var inp=document.getElementById('gz318Search');inp.value='';
+  document.getElementById('gz318SearchBox').classList.remove('has');
+  gz318CloseForm();gz318Render();gz318ToastMsg('放进柜子了');
+  var sc=document.querySelector('#gz318Screen .gz318-scroll');if(sc)sc.scrollTop=0}}
+function gz318BindTilt(){
+ var cab=document.getElementById('gz318Cabinet'),stage=document.getElementById('gz318Stage');
+ if(!cab||cab._gz318Bound)return;cab._gz318Bound=true;
+ var dragging=false,startX=0,moved=0,tilt=0;
+ function apply(t){
+  tilt=Math.max(-1,Math.min(1,t));
+  cab.style.setProperty('--gz318T',tilt.toFixed(3));
+  stage.style.transform='rotateY('+(tilt*5).toFixed(2)+'deg) rotateX(1.2deg)'}
+ function settle(){stage.classList.add('settle');apply(0);
+  setTimeout(function(){stage.classList.remove('settle')},580)}
+ cab.addEventListener('pointerdown',function(e){
+  dragging=true;moved=0;startX=e.clientX;stage.classList.remove('settle')});
+ cab.addEventListener('pointermove',function(e){
+  if(dragging){
+   var dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));
+   if(Math.abs(dx)>6)apply(dx/110);
+  }else if(e.pointerType==='mouse'){
+   var r=cab.getBoundingClientRect();
+   apply(((e.clientX-r.left)/r.width-.5)*.7)}});
+ function end(){if(dragging){dragging=false;settle()}}
+ cab.addEventListener('pointerup',end);
+ cab.addEventListener('pointercancel',end);
+ cab.addEventListener('pointerleave',function(){if(!dragging)settle()});
+ cab.addEventListener('click',function(e){
+  if(moved>12){e.preventDefault();e.stopPropagation();moved=0}},true);
+ document.getElementById('gz318Mask').addEventListener('click',function(e){
+  if(e.target===this)gz318CloseForm()})}
+function gz318Open(){gz318Load();gz318Render();gz318BindTilt()}
+window.gz318Open=gz318Open;
+(function(){/*318 图标确保:屿柜缺席/半截就放可见空位,别人原地不重排*/
+ var done=false;
+ function spot(fl,key){var rows=7;try{rows=deskRows()}catch(e){}
+  var maxY=Math.max(0,rows-2);
+  for(var pg=1;pg<fl.pages.length;pg++)for(var y=0;y<=maxY;y++)for(var x=0;x<4;x++){
+   var c={k:key,x:x,y:y,w:1,h:1};
+   if(!fl.pages[pg].some(function(o){return o.k!==key&&freeOverlap(c,o)}))return{pg:pg,x:x,y:y}}
+  return null}
+ function ensureOne(fl,id){var key='app:'+id,found=null;
+  fl.pages.forEach(function(pg,i){pg.forEach(function(it){if(it.k===key)found={pg:i,it:it}})});
+  var rows=7;try{rows=deskRows()}catch(e){}
+  var dom=document.querySelector('[data-app="'+id+'"]');
+  var bad=!found||found.it.y>rows-2||!dom||dom.classList.contains('clip232');
+  if(!bad)return false;
+  var s=spot(fl,key);
+  if(found)fl.pages[found.pg]=fl.pages[found.pg].filter(function(it){return it.k!==key});
+  if(!s){fl.pages.push([]);s={pg:fl.pages.length-1,x:0,y:0}}
+  fl.pages[s.pg].push({k:key,x:s.x,y:s.y,w:1,h:1});
+  return true}
+ function ensure(){try{
+  if(done||!window.__appReady||typeof freeLoad!=='function')return;
+  var fl=freeLoad(),changed=false;
+  if(ensureOne(fl,'yugui'))changed=true;
+  if(changed){try{freePersist()}catch(e){}try{renderPager()}catch(e){}}
+  done=!!document.querySelector('[data-app="yugui"]:not(.clip232)');
+ }catch(e){}}
+ window.__gzEnsure318Run=ensure;
+ var iv=setInterval(function(){ensure();if(done)clearInterval(iv)},800);
+ setTimeout(ensure,1200);
+})();
+(function(){var last='';
+ function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';
+  if(id==='gz318Screen'&&last!=='gz318Screen')gz318Open();last=id}
+ try{new MutationObserver(chk).observe(document.documentElement,
+  {attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}
+ document.addEventListener('click',function(e){
+  var ic=e.target.closest&&e.target.closest('[data-app="yugui"]');
+  if(ic)setTimeout(chk,60)},true);
+})();
 </script>
 </body>
 </html>
