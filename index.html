@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-306">
+<meta name="sy-version" content="20261226-307">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -16404,10 +16404,10 @@ if(iv&&iv!==DEFAULT_API&&FALLBACK_APIS.indexOf(iv)<0)return iv;
 return FALLBACK_APIS[apiIdx]||DEFAULT_API;
 }
 function apiHost(u){try{return new URL(u).host}catch(e){return u}}
-async function apiOnce(base,path,auth){
+async function apiOnce(base,path,auth,outerSignal){
 let url=base+path;
 if(auth&&LSX.getItem('l_netease_cookie'))url+=(url.includes('?')?'&':'?')+'cookie='+encodeURIComponent(LSX.getItem('l_netease_cookie'));
-const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),12000);
+const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),8000);if(outerSignal){if(outerSignal.aborted)ac.abort();else outerSignal.addEventListener('abort',()=>ac.abort(),{once:true})}
 try{
 const r=await fetch(url,{cache:'no-store',credentials:'omit',mode:'cors',signal:ac.signal});
 clearTimeout(tm);
@@ -16418,19 +16418,29 @@ return await r.json();
 async function api(path,auth=false){
 const first=apiBase();
 const order=[...new Set([first,apiCustom()].filter(Boolean).concat(FALLBACK_APIS))];
-const errs=[];
-for(const base of order){
-try{const d=await apiOnce(base,path,auth);
-lsSet('l_netease_api_good',base);
-if(FALLBACK_APIS.indexOf(base)>=0){apiIdx=FALLBACK_APIS.indexOf(base);lsSet('l_netease_api_idx2',String(apiIdx))}
-if(base!==first){try{toast('原接口不可用，已自动切换备用接口：'+apiHost(base))}catch(e){}}
-try{window.__mhApiOk&&window.__mhApiOk(base)}catch(e){}
-return d}
-catch(e){errs.push(apiHost(base)+'：'+(e&&e.message||e))}
-}
-const msg='接口请求失败（'+errs.join('；')+'）';
-try{window.__mhApiFail&&window.__mhApiFail(msg)}catch(e){}
-throw Error(msg);
+/*307 竞速:首选先发,1.2秒没回就并行发下一条,谁先成功用谁,不再逐条等满超时;失败不删上次能用的接口*/
+return await new Promise((resolve,reject)=>{
+const errs=[];let done=false,launched=0,settled=0;const ctrls=[];
+const launch=idx=>{
+ if(done||idx>=order.length)return;launched++;
+ const base=order[idx],ac=new AbortController();ctrls.push(ac);
+ apiOnce(base,path,auth,ac.signal).then(d=>{
+  if(done)return;done=true;ctrls.forEach(c=>{try{c.abort()}catch(e){}});
+  lsSet('l_netease_api_good',base);
+  if(FALLBACK_APIS.indexOf(base)>=0){apiIdx=FALLBACK_APIS.indexOf(base);lsSet('l_netease_api_idx2',String(apiIdx))}
+  if(base!==first){try{toast('原接口不可用，已自动切换备用接口：'+apiHost(base))}catch(e){}}
+  try{window.__mhApiOk&&window.__mhApiOk(base)}catch(e){}
+  resolve(d);
+ }).catch(e=>{
+  settled++;errs.push(apiHost(base)+'：'+(e&&e.message||e));
+  if(done)return;
+  if(launched<order.length)launch(launched);
+  else if(settled>=order.length){const msg='接口请求失败（'+errs.join('；')+'）';try{window.__mhApiFail&&window.__mhApiFail(msg)}catch(_e){}reject(Error(msg))}
+ });
+ if(idx+1<order.length)setTimeout(()=>{if(!done&&launched===idx+1)launch(idx+1)},1200);
+};
+launch(0);
+});
 }
 function musicNoUrlMsg(s,it){
 if(s&&s.fee===1&&!hasCookie())return 'VIP歌曲，登录后可听';
@@ -16623,7 +16633,7 @@ audio.src=u;
 audio.load();
 const p=audio.play();
 if(p&&p.catch)p.catch(()=>{});
-const to=new Promise((_,rej)=>setTimeout(()=>rej(Error('加载超时')),14000));
+const to=new Promise((_,rej)=>setTimeout(()=>rej(Error('加载超时')),8000));
 try{await Promise.race([p,to])}catch(e){
 if(req!==playReq)return 'stale';
 if(e&&e.name==='NotAllowedError')return 'blocked';
@@ -16698,6 +16708,41 @@ try{$('mcClearBtn').onclick=async()=>{
 try{macBtn();
 }catch(__e){__rep(__e,2310)}try{macInfo();
 }catch(__e){__rep(__e,2310)}
+
+/*307 切歌加速:下一首/上一首播放地址预取(10分钟缓存,失败不删旧的)*/
+window.__ne307=window.__ne307||{map:new Map(),preAudio:null};
+function ne307Fetch(song){
+ const id=String(song.id),lv=($('qualitySel')||{}).value||'standard',auth=!!LSX.getItem('l_netease_cookie');
+ const go=async()=>{
+  try{const d=await api('/song/url/v1?id='+id+'&level='+(auth?lv:'standard')+'&realIP=116.25.146.177&timestamp='+Date.now(),auth);
+   const it=d.data&&d.data[0];if(it&&it.url)return{u:httpsUrl(it.url),trial:!!it.freeTrialInfo,pre:1};throw Error('no url');
+  }catch(e){const d2=await api('/song/url?id='+id+'&br='+(auth?320000:128000)+'&realIP=116.25.146.177&timestamp='+Date.now(),auth);
+   const it2=d2.data&&d2.data[0];if(!it2||!it2.url)throw e;return{u:httpsUrl(it2.url),trial:!!it2.freeTrialInfo,pre:1}}
+ };
+ return go();
+}
+function ne307Prefetch(){
+ try{
+  const n=musicTracks.length;if(!n||trackIndex<0||navigator.onLine===false)return;
+  [(trackIndex+1)%n,(trackIndex-1+n)%n].forEach((j,k)=>{
+   const song=musicTracks[j];if(!song)return;const id=String(song.id);
+   const old=window.__ne307.map.get(id);
+   if(old&&Date.now()-old.ts<10*60*1000)return;
+   const p=ne307Fetch(song);p.catch(()=>{});
+   window.__ne307.map.set(id,{p:p,ts:Date.now()});
+   if(k===0)p.then(it=>{setTimeout(()=>{try{
+     if(window.__ne307.preAudio){window.__ne307.preAudio.removeAttribute('src')}
+     const a=new Audio();a.preload='metadata';a.src=it.u;window.__ne307.preAudio=a;
+   }catch(e){}},3000)}).catch(()=>{});
+  });
+  if(window.__ne307.map.size>24){const first=window.__ne307.map.keys().next().value;window.__ne307.map.delete(first)}
+ }catch(e){}
+}
+function ne307Get(id){
+ const e=window.__ne307.map.get(String(id));
+ if(e&&Date.now()-e.ts<10*60*1000)return e.p;
+ return null;
+}
 async function playTrack(i,auto){
 trackIndex=i;
 const s=musicTracks[i];
@@ -16729,6 +16774,7 @@ if(!it2||!it2.url)throw e1;
 return{u:httpsUrl(it2.url),trial:!!it2.freeTrialInfo};
 }
 };
+const apiP=fromApi(lv);apiP.catch(()=>{});
 const cached=await macGet(String(s.id));
 if(req!==playReq)return;
 if(!cached&&navigator.onLine===false){
@@ -16739,7 +16785,8 @@ $('musicStatus').textContent='当前离线：这首歌还没有缓存，无法�
 }
 const sources=[];
 if(cached)sources.push(async()=>{macTouch(String(s.id));macUrl=URL.createObjectURL(cached.blob);return{u:macUrl,cache:1}});
-sources.push(()=>fromApi(lv));
+const pf307=ne307Get(s.id);if(pf307)sources.push(()=>pf307);
+sources.push(()=>apiP);
 if(lv!=='standard')sources.push(()=>fromApi('standard'));
 sources.push(async()=>({u:'https://music.163.com/song/media/outer/url?id='+s.id+'.mp3',weak:true}));
 if(cached&&navigator.onLine===false)macCoverOffline(String(s.id));
@@ -16758,7 +16805,8 @@ return;
 }
 $('musicStatus').textContent=it.cache?'正在播放（离线缓存）':it.trial?'仅能试听片段：账号不是 VIP，或登录已失效':'正在播放';
 if(it.trial)toast('这首只能试听片段');
-if(!it.cache&&!it.trial)macSave(s,it.u,lv,!!it.weak);
+ne307Prefetch();
+if(!it.cache&&!it.trial)setTimeout(()=>{if(req===playReq)macSave(s,it.u,lv,!!it.weak)},25000);
 return;
 }catch(e){
 if(req!==playReq)return;
@@ -34915,7 +34963,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-306*/
+/*SY_MAIN_END_20261230-307*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -34991,7 +35039,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-306',SY_SW_VER=465;
+var SY_VERSION='20261226-307',SY_SW_VER=466;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -36017,7 +36065,7 @@ musicAutoNext=function(){
 const nextBtn=document.getElementById('nextSong');
 if(nextBtn)nextBtn.onclick=async()=>{
   const n=musicTracks.length;if(!n)return;
-  if((modeLabel==='心动'||modeLabel==='漫游')&&trackIndex>=n-2)await refillQueue();
+  if((modeLabel==='心动'||modeLabel==='漫游')&&trackIndex>=n-2){const rp=refillQueue();rp.catch(()=>{});if(trackIndex>=n-1)await rp;}
   playTrack(getMode()==='shuffle'?randOther():(trackIndex+1)%musicTracks.length,true);
 };
 
