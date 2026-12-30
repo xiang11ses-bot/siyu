@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-282">
+<meta name="sy-version" content="20261226-283">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5127,6 +5127,16 @@ setInterval(sweep,1500);
 .call-ic{width:28px;height:28px;display:block;flex:0 0 auto;pointer-events:none}
 #ibDecline .call-ic,#ibAccept .call-ic,#vcHang .call-ic{width:22px;height:22px}
 </style>
+
+<style id="flush283Css">
+/*283 输入栏贴底:聊天屏不再叠 .screen 的 safe-area 底距(输入栏自己已有),
+  输入栏 margin-top:auto 兜底贴齐底端,键盘开/收都一样*/
+#chatScreen,#imsgScreen,#moruChatScreen,#chuanxunChatScreen,#threadsScreen,#zyScreen263,#groupChatScreen{padding-bottom:0!important}
+.chat-compose,.im-compose,.moru-compose,.dm-bar,.igc-bottom,.sp-bar,.sp-cbar,.grp-compose,.th-compose{flex:none;margin-top:auto}
+#chatScreen .chat-body,#imsgScreen .im-body{flex:1;min-height:0}
+/*283 顶部毛玻璃去掉:所有聊天顶栏无模糊(moru气泡玻璃保留)*/
+.appbar,.im-head,.moru-head,.moru-c-head,.moru-appbar,.cx-head,.ig-head,.th-head,.wb-head,.wx-top,.grp-head,.zy-head,.dy-msg-head,.xhs-msg-head,.na-dm-head,.pl-head,.kl-top,.mom-cp-head{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
 <style id="callTop251Css">
 /*251 來電全屏置頂:原 .full-call z30 且困在 .phone isolation 層內,
   被公告/鎖屏/更新條等外層高 z 蓋住,APP 內只剩通知欄。*/
@@ -9100,7 +9110,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 
 <!-- 微信：聊天室 -->
 <section class="screen app-screen" id="chatScreen">
-<header class="appbar"><button id="wxBackList">‹ WeChat</button><strong class="spk-titlewrap"><span id="chatTitle">梦角</span><span id="wxSparkHead"></span></strong><span class="wx-head-actions"><button id="chatSettingsOpen" title="聊天设置" aria-label="聊天设置">···</button></span></header> <div class="wx-chat-menu hidden" id="wxChatMenu"><button id="wxMenuPoke" type="button">让他主动说话</button><button id="wxMenuSettings" type="button">聊天设置</button></div>
+<header class="appbar"><button id="wxBackList" title="返回" aria-label="返回">‹</button><strong class="spk-titlewrap"><span id="chatTitle">梦角</span><span id="wxSparkHead"></span></strong><span class="wx-head-actions"><button id="chatSettingsOpen" title="聊天设置" aria-label="聊天设置">···</button></span></header> <div class="wx-chat-menu hidden" id="wxChatMenu"><button id="wxMenuPoke" type="button">让他主动说话</button><button id="wxMenuSettings" type="button">聊天设置</button></div>
 <div class="app-body chat-body" id="chatBody"><div class="chat-date" id="chatDate"></div><div id="messages"></div></div>
 <div class="quote-bar hidden" id="quoteBar"><span id="quoteText"></span><button id="quoteCancel">✕</button></div>
 <div class="chat-compose" id="wxCompose"><button type="button" class="wx-voice-btn" id="wxVoiceBtn" title="发语音消息" aria-label="发语音消息"><svg viewBox="0 0 24 24"><circle class="f" cx="7" cy="12" r="1.6"/><path d="M11 8.5a5 5 0 0 1 0 7M14.5 6a8.5 8.5 0 0 1 0 12"/></svg></button><textarea rows="1" class="chat-enter-input" id="messageInput" placeholder="发送消息..."></textarea><button class="wx-hold-btn hidden" id="wxHoldBtn" type="button">按住 说话</button><button class="emo" id="emojiBtn" title="表情包"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M7.5 13.2c.8 2.6 2.4 3.9 4.5 3.9s3.7-1.3 4.5-3.9z"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg></button><button class="plus" id="plusBtn" aria-label="更多功能"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg></button><button id="messageSend" class="hidden">发送</button></div>
@@ -33673,7 +33683,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-282*/
+/*SY_MAIN_END_20261230-283*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33749,7 +33759,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-282',SY_SW_VER=441;
+var SY_VERSION='20261226-283',SY_SW_VER=442;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -39537,13 +39547,13 @@ function measure(){
  var vvb=vv?Math.round((vv.offsetTop||0)+vv.height):0;
  var cand=Math.max(ih,ch,vvb);
  /* 鍵盤疑似開著時不學矮值:有聚焦且 vv 明顯比候選全高矮 */
- var kbGuess=!!(ed&&vv&&cand&&(cand-vv.height)>80);
+ var kbGuess=!!(ed&&vv&&cand&&(cand-vv.height)>Math.max(140,cand*0.18)); /*283 工具栏≠键盘*/
  /* 236 Honor導覽列遮輸入框:100dvh探針/記住的最大全高會把系統導覽列
     那一截算進去,.phone 比可視底邊高一截,所有聊天輸入欄沉到導覽列下
     按不動。可視上限=vv底邊+safe-area底(輸入欄本身有 safe padding,
     多出的那截正好被 padding 吃掉);探針超出上限的部分不信,記住的
     矮/高值越過上限就作廢重學(手勢↔三鍵導覽切換也跟得上)。 */
- var cap=vvb?vvb+insetB():0;
+ var cap=(vvb&&/Android/i.test(navigator.userAgent||''))?vvb+insetB():0; /*283 cap仅安卓*/
  if(!kbGuess){
   cand=Math.max(cand,probeH());
   if(cap&&cand>cap)cand=cap;
@@ -39552,7 +39562,7 @@ function measure(){
  }
  var full=Math.max(cand,maxFull);
  if(!kbGuess&&cap&&full>cap)full=cap;
- var kb=!!(ed&&vv&&full&&(full-vv.height)>80); /*259 offsetTop不當鍵盤*/
+ var kb=!!(ed&&vv&&full&&(full-vv.height)>Math.max(140,full*0.18)); /*283*/ /*259 offsetTop不當鍵盤*/
  var target;
  if(kb&&overlayCtx(ed))target=full;
  else if(kb)target=vvb||full;
@@ -39621,6 +39631,7 @@ if(window.visualViewport){
  });
 }
 document.addEventListener('focusin',function(){setTimeout(enforce,40);setTimeout(enforce,300)});
+document.addEventListener('click',function(){setTimeout(enforce,60);setTimeout(enforce,380)},true); /*283 切屏后校高*/
 document.addEventListener('focusout',function(){setTimeout(enforce,40);setTimeout(enforce,300);setTimeout(enforce,700)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(enforce,60)});
 window.__na155={enforce:enforce,measure:measure,target:function(){return lastH}};
