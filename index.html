@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-296">
+<meta name="sy-version" content="20261226-297">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5193,13 +5193,19 @@ window.win252=function(arr,key,container,rerender){var n=window[key]||50;var st=
   /* ---------- 小工具 ---------- */
   function parse(v) { try { return JSON.parse(v); } catch (e) { return undefined; } }
   function isEmptyVal(v) {
+    /*297 結構空值遞迴判定:{"chars":{}}是空、{"cards":[],"del":[...]}不是空
+      (墓碑是數據)、{"chars":{},"prof":{...}}不是空、0/false是設定值不是空*/
     if (v == null || v === '' || v === 'null' || v === 'undefined') return true;
     var p = parse(v);
-    if (Array.isArray(p)) return p.length === 0;
-    if (p && typeof p === 'object') { var ks=Object.keys(p); if (!ks.length) return true;
-      if (p.chars && typeof p.chars==='object' && !Object.keys(p.chars).length && ks.every(function(k){return k==='chars'||k==='prof'||k==='selWall'})) return true;
-      if (Array.isArray(p.cards) && !p.cards.length && ks.length<=2) return true; return false; }
-    return false;
+    if (p === undefined) return false;
+    function e(x) {
+      if (x == null || x === '') return true;
+      if (Array.isArray(x)) return x.every(e);
+      if (x && typeof x === 'object')
+        return Object.keys(x).every(function (k) { return e(x[k]); });
+      return false;
+    }
+    return e(p);
   }
   function fnv(str) { // 校驗用輕量雜湊（非加密）
     var h = 0x811c9dc5;
@@ -5228,12 +5234,13 @@ window.win252=function(arr,key,container,rerender){var n=window[key]||50;var st=
       /*275 字卡分組聯集:空/未分組永不蓋有分組的;cats 並集+由卡片 c 還原組名*/
       var ca = parse(primary), cb = parse(incoming);
       var delSet278 = {}; [ca, cb].forEach(function (src) { Object.keys(src || {}).forEach(function (kk) { var pp = src[kk];  if (pp && Array.isArray(pp.del)) pp.del.forEach(function (d) { if (d && d.k) delSet278[d.k] = d; });  if (kk === 'del' && Array.isArray(pp)) pp.forEach(function (d) { if (d && d.k) delSet278[d.k] = d; }); }); });
-      var unionCards275 = function (x, y) {
+      var unionCards275 = function (x, y, delSet) {
+        delSet = delSet || delSet278;
         var by = {}, out = [];
         (Array.isArray(x) ? x : []).concat(Array.isArray(y) ? y : []).forEach(function (c) {
           if (!c || typeof c !== 'object') return;
           var id = c.id || ('t:' + (c.t || ''));
-          if (delSet278[c.id ? ('i:' + c.id) : ('t:' + (c.t || ''))]) return;
+          if (delSet[c.id ? ('i:' + c.id) : ('t:' + (c.t || ''))]) return;
           if (!by[id]) { var cp = Object.assign({}, c); by[id] = cp; out.push(cp); }
           else if (!by[id].c && c.c) by[id].c = c.c;
         });
@@ -5247,8 +5254,10 @@ window.win252=function(arr,key,container,rerender){var n=window[key]||50;var st=
             Object.keys(src).forEach(function (cid) {
               var sp = src[cid] || {};
               if (!cout[cid]) cout[cid] = Object.assign({}, sp, { cards: [] });
-              cout[cid].cards = unionCards275(cout[cid].cards, sp.cards);
+              /*297 墓碑按夢角分開:先併本夢角墓碑再聯集,不串到其他夢角*/
               if (Array.isArray(sp.del)) { cout[cid].del = cout[cid].del || []; sp.del.forEach(function (d) { if (d && d.k && !cout[cid].del.some(function (x) { return x.k === d.k; })) cout[cid].del.push(d); }); }
+              var ownDel297 = {}; (cout[cid].del || []).forEach(function (d) { if (d && d.k) ownDel297[d.k] = d; });
+              cout[cid].cards = unionCards275(cout[cid].cards, sp.cards, ownDel297);
             });
           });
         } else {
@@ -5310,12 +5319,35 @@ window.win252=function(arr,key,container,rerender){var n=window[key]||50;var st=
       return JSON.stringify(out);
     }
     if (a && b && typeof a === 'object' && typeof b === 'object') {
+      /*297 深合併:巢狀物件逐欄補缺(另一夢角的 chars 不再整包被蓋掉),
+        純量衝突仍保留 primary;msgs/cards/cats/del 陣列聯集,其餘陣列不動*/
       var merged = JSON.parse(JSON.stringify(a)), changed = false;
-      Object.keys(b).forEach(function (f) {
-        if (!(f in merged)) { merged[f] = b[f]; changed = true; }
-        else if (JSON.stringify(merged[f]) !== JSON.stringify(b[f]) && report)
-          report.conflicts.push({ key: key, field: f, kept: 'primary' });
-      });
+      var deep297 = function (m, bv, path) {
+        Object.keys(bv).forEach(function (f) {
+          if (!(f in m) || (isEmptyVal(JSON.stringify(m[f])) && !isEmptyVal(JSON.stringify(bv[f])))) {
+            m[f] = bv[f]; changed = true;
+          } else if (m[f] && bv[f] && typeof m[f] === 'object' && typeof bv[f] === 'object'
+                     && !Array.isArray(m[f]) && !Array.isArray(bv[f])) {
+            deep297(m[f], bv[f], path + '.' + f);
+          } else if (Array.isArray(m[f]) && Array.isArray(bv[f])
+                     && /^(msgs|cards|cats|del|items)$/.test(f)) {
+            var seen = {};
+            m[f].forEach(function (x) { seen[(x && x.k) || (x && x.id) || JSON.stringify(x)] = 1; });
+            bv[f].forEach(function (x) {
+              var id = (x && x.k) || (x && x.id) || JSON.stringify(x);
+              if (!seen[id]) { m[f].push(x); seen[id] = 1; changed = true; }
+            });
+            if (f === 'del') { /* 墓碑濾掉同層已刪卡/消息 */
+              var dead = {}; m[f].forEach(function (d) { if (d && d.k) dead[d.k] = 1; });
+              if (Array.isArray(m.cards)) m.cards = m.cards.filter(function (c) {
+                return c && !dead[c.id ? ('i:' + c.id) : ('t:' + (c.t || ''))]; });
+            }
+          } else if (JSON.stringify(m[f]) !== JSON.stringify(bv[f]) && report) {
+            report.conflicts.push({ key: key, field: path + '.' + f, kept: 'primary' });
+          }
+        });
+      };
+      deep297(merged, b, '');
       return changed ? JSON.stringify(merged) : primary;
     }
     if (report) report.conflicts.push({ key: key, kept: 'primary' });
@@ -33672,7 +33704,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-296*/
+/*SY_MAIN_END_20261230-297*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33748,7 +33780,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-296',SY_SW_VER=455;
+var SY_VERSION='20261226-297',SY_SW_VER=456;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -38104,7 +38136,38 @@ function syMergeMsgs(a,b){
  out.sort(function(x,y){return (x.ts||0)-(y.ts||0)});
  return out;
 }
-function syEmptyVal(v){if(v===undefined||v===null||v==='')return true;var t=String(v).trim();return t===''||t==='[]'||t==='{}'||t==='null'}
+function syEmptyVal(v){/*297 結構空值遞迴:{"chars":{}}是空,墓碑/分組/0/false不是空*/
+ if(v===undefined||v===null||v==='')return true;var t=String(v).trim();
+ if(t===''||t==='null')return true;var p;try{p=JSON.parse(t)}catch(e){return false}
+ function e(x){if(x===null||x===undefined||x==='')return true;
+  if(Array.isArray(x))return x.every(e);
+  if(x&&typeof x==='object')return Object.keys(x).every(function(k){return e(x[k])});
+  return false}
+ return e(p)}
+function syDelUnion297(a,b){/*297 l_del278 兩邊墓碑聯集,不再雲端整包贏*/
+ var out={pub:[],chars:{},pet:[]};
+ function u(dst,src){var seen={};dst.forEach(function(d){if(d&&d.k)seen[d.k]=d});
+  (Array.isArray(src)?src:[]).forEach(function(d){if(d&&d.k&&(!seen[d.k]||(d.ts||0)>(seen[d.k].ts||0)))seen[d.k]=d});
+  return Object.keys(seen).map(function(k){return seen[k]})}
+ [a,b].forEach(function(v){var o=null;try{o=JSON.parse(v||'null')}catch(e){}
+  if(!o||typeof o!=='object')return;
+  out.pub=u(out.pub,o.pub);out.pet=u(out.pet,o.pet);
+  Object.keys(o.chars||{}).forEach(function(cid){out.chars[cid]=u(out.chars[cid]||[],o.chars[cid])})});
+ return out}
+function syDeepFill297(cloud,local){/*297 雲端純量贏,本機獨有巢狀數據補回,不整包蓋*/
+ Object.keys(local).forEach(function(f){
+  if(!(f in cloud)||(syEmptyVal(JSON.stringify(cloud[f]))&&!syEmptyVal(JSON.stringify(local[f]))))cloud[f]=local[f];
+  else if(cloud[f]&&local[f]&&typeof cloud[f]==='object'&&typeof local[f]==='object'
+          &&!Array.isArray(cloud[f])&&!Array.isArray(local[f]))syDeepFill297(cloud[f],local[f]);
+  else if(Array.isArray(cloud[f])&&Array.isArray(local[f])&&/^(msgs|cards|cats|del|items)$/.test(f)){
+   var seen={};cloud[f].forEach(function(x){seen[(x&&x.k)||(x&&x.id)||JSON.stringify(x)]=1});
+   local[f].forEach(function(x){var id=(x&&x.k)||(x&&x.id)||JSON.stringify(x);
+    if(!seen[id]){cloud[f].push(x);seen[id]=1}});
+   if(f==='del'){var dead={};cloud[f].forEach(function(d){if(d&&d.k)dead[d.k]=1});
+    if(Array.isArray(cloud.cards))cloud.cards=cloud.cards.filter(function(c){
+     return c&&!dead[c.id?('i:'+c.id):('t:'+(c.t||''))]})}}
+ });
+ return cloud}
 function syMergeChatStorage(oldSt,newSt){
  var out={};for(var k in newSt)out[k]=newSt[k];
  /* 20261226-75 菟姒子布局/壁纸/字卡/聊天不见：远端空值（新设备/清过数据上传的空壳）
@@ -38114,32 +38177,51 @@ function syMergeChatStorage(oldSt,newSt){
   else if(!(k in out))out[k]=oldSt[k];
   else if(/layout|wall|dock|widget|standee|avatar|bubble|theme|font/i.test(k)
     &&String(oldSt[k]).length>Math.max(200,String(out[k]).length*2))out[k]=oldSt[k]; /*235 佈局美化取較完整一份*/
+  else if(k==='l_del278')out[k]=JSON.stringify(syDelUnion297(oldSt[k],out[k])); /*297 墓碑聯集*/
+  else{try{var _po=JSON.parse(oldSt[k]||'null'),_pn=JSON.parse(out[k]||'null');
+   if(_po&&_pn&&typeof _po==='object'&&typeof _pn==='object'&&!Array.isArray(_po)&&!Array.isArray(_pn))
+    out[k]=JSON.stringify(syDeepFill297(_pn,_po))}catch(e){}} /*297 本機獨有巢狀補回*/
  });
+ var delAll297=syDelUnion297(oldSt['l_del278'],newSt['l_del278']);
+ if(oldSt['l_del278']||newSt['l_del278'])out['l_del278']=JSON.stringify(delAll297);
  /* 字卡库并集：两边都有就合并去重，不互相覆盖 */
- ['l_reply_cards','l_cardlib'].forEach(function(k){
+ ['l_reply_cards','l_cardlib','l_cardlib_pet'].forEach(function(k){ /*297 寵物池也合併*/
   try{var a=JSON.parse(oldSt[k]||'null'),b=JSON.parse(out[k]||'null');
    var arrA=Array.isArray(a)?a:(a&&Array.isArray(a.cards)?a.cards:null);
    var arrB=Array.isArray(b)?b:(b&&Array.isArray(b.cards)?b.cards:null);
-   if(arrA&&arrA.length&&arrB){
-    /*275 有分組的贏未分組;cats 並集並由卡片 c 還原組名,不再整包取雲端那份*/
+   if(arrA||arrB){
+    /*275 有分組的贏未分組;cats 並集並由卡片 c 還原組名,不再整包取雲端那份
+      297 本機池刪空也照合併+l_del278墓碑一併認,刪掉的不復活*/
+    arrA=arrA||[];arrB=arrB||[];
     var seen={},merged=[];
-    var del278={};[a,b].forEach(function(src){if(src&&Array.isArray(src.del))src.del.forEach(function(d){if(d&&d.k)del278[d.k]=d})});arrB.concat(arrA).forEach(function(c){if(c&&del278[c.id?('i:'+c.id):('t:'+(c.t||''))])return;var id=(c&&(c.id||c.t||c.text))||JSON.stringify(c);
+    var del278={};[a,b].forEach(function(src){if(src&&Array.isArray(src.del))src.del.forEach(function(d){if(d&&d.k)del278[d.k]=d})});
+    (k==='l_cardlib_pet'?delAll297.pet:delAll297.pub).forEach(function(d){if(d&&d.k)del278[d.k]=d});arrB.concat(arrA).forEach(function(c){if(c&&del278[c.id?('i:'+c.id):('t:'+(c.t||''))])return;var id=(c&&(c.id||c.t||c.text))||JSON.stringify(c);
      if(seen[id]){if(!seen[id].c&&c&&c.c)seen[id].c=c.c;return}
      var cp=(c&&typeof c==='object')?Object.assign({},c):c;seen[id]=cp;merged.push(cp)});
-    if(Array.isArray(b))out[k]=JSON.stringify(merged);
-    else{var cats275=[];[].concat((a&&a.cats)||[],b.cats||[],merged.map(function(c){return c&&c.c}))
+    var shape297=Array.isArray(b)?b:(Array.isArray(a)?a:(b||a));
+    if(Array.isArray(shape297))out[k]=JSON.stringify(merged);
+    else{var cats275=[];[].concat((a&&a.cats)||[],(b&&b.cats)||[],merged.map(function(c){return c&&c.c}))
       .forEach(function(n){n=String(n||'').trim();if(n&&cats275.indexOf(n)<0)cats275.push(n)});
-     b.cats=cats275;b.cards=merged;b.del=Object.keys(del278).map(function(kk){return del278[kk]});out[k]=JSON.stringify(b)}
+     shape297.cats=cats275;shape297.cards=merged;shape297.del=Object.keys(del278).map(function(kk){return del278[kk]});out[k]=JSON.stringify(shape297)}
    }}catch(e){}
  });
  /*275 專屬池雲端聯集:按夢角分開,空池/未分組不蓋本機分組*/
  try{var _ca=JSON.parse(oldSt['l_cardlib_chars_v1']||'null'),_cb=JSON.parse(out['l_cardlib_chars_v1']||'null');
+  if(_cb&&typeof _cb==='object')Object.keys(delAll297.chars||{}).forEach(function(cid){
+   var mp0=_cb[cid];if(!mp0||typeof mp0!=='object')return;
+   var dd={};(Array.isArray(mp0.del)?mp0.del:[]).concat(delAll297.chars[cid]||[])
+    .forEach(function(d){if(d&&d.k)dd[d.k]=d});
+   mp0.del=Object.keys(dd).map(function(kk){return dd[kk]});
+   if(Array.isArray(mp0.cards))mp0.cards=mp0.cards.filter(function(c){
+    return c&&!dd[c.id?('i:'+c.id):('t:'+(c.t||''))]});
+   out['l_cardlib_chars_v1']=JSON.stringify(_cb)});
   if(_ca&&typeof _ca==='object'){
    if(!_cb||typeof _cb!=='object')out['l_cardlib_chars_v1']=oldSt['l_cardlib_chars_v1'];
    else{Object.keys(_ca).forEach(function(cid){
      var sp=_ca[cid]||{};if(!_cb[cid]){_cb[cid]=sp;return}
      var mp=_cb[cid];if(!Array.isArray(mp.cards))mp.cards=[];
-     var del278c={};[sp,mp].forEach(function(src){if(src&&Array.isArray(src.del))src.del.forEach(function(d){if(d&&d.k)del278c[d.k]=d})});mp.del=Object.keys(del278c).map(function(kk){return del278c[kk]});mp.cards=mp.cards.filter(function(c){return c&&!del278c[c.id?('i:'+c.id):('t:'+(c.t||''))]});var by={};mp.cards.forEach(function(c){if(c)by[c.id||('t:'+c.t)]=c});
+     var del278c={};[sp,mp].forEach(function(src){if(src&&Array.isArray(src.del))src.del.forEach(function(d){if(d&&d.k)del278c[d.k]=d})});
+     ((delAll297.chars||{})[cid]||[]).forEach(function(d){if(d&&d.k)del278c[d.k]=d}); /*297 l_del278分夢角墓碑*/mp.del=Object.keys(del278c).map(function(kk){return del278c[kk]});mp.cards=mp.cards.filter(function(c){return c&&!del278c[c.id?('i:'+c.id):('t:'+(c.t||''))]});var by={};mp.cards.forEach(function(c){if(c)by[c.id||('t:'+c.t)]=c});
      (Array.isArray(sp.cards)?sp.cards:[]).forEach(function(c){if(!c)return;if(del278c[c.id?('i:'+c.id):('t:'+(c.t||''))])return;
       var m=by[c.id||('t:'+c.t)];
       if(m){if(!m.c&&c.c)m.c=c.c}else{mp.cards.push(c);by[c.id||('t:'+c.t)]=c}});
@@ -38250,6 +38332,7 @@ async function applyAll(payload){
  for(var k2 in merged){if(!secret(k2))LSX.setItem(k2,merged[k2])}
  if(LSX.flush)await LSX.flush();
  for(var i=0;i<DBS.length;i++){if(payload.idb&&payload.idb[DBS[i].name])await replaceDB(DBS[i],payload.idb[DBS[i].name])}
+ return merged; /*297 讓下載端知道合併後是否多了本機獨有數據*/
 }
 /* 覆盖前备份：存一份本机快照，设置里可一键恢复 */
 async function savePreBackup(){
@@ -38331,7 +38414,7 @@ async function fetchRemoteMeta(uid){
  if(r.status!==200)throw new Error('读取云端失败（HTTP '+r.status+'）');
  return Array.isArray(r.json)&&r.json.length?r.json[0]:null;
 }
-async function download(uid,remote,force){
+async function download(uid,remote,force,noReload297){
  /* 20261226-53 刷新循环根治：同一份云端数据下载过就不再重复下载+重载。
     旧版梦角名单为空时 upload 转 download、download 后重载、名单还是空、
     又 upload 转 download……页面就 splash→桌面→splash 无限循环。 */
@@ -38349,9 +38432,12 @@ async function download(uid,remote,force){
  var str=await gunzipB64(remote.enc,parts.join(''));
  var payload=JSON.parse(str);
  await savePreBackup();
- await applyAll(payload);
+ var merged297=await applyAll(payload);
  var m=meta();m.user_id=uid;m.lastSyncedAt=Date.parse(remote.updated_at)||Date.now();
- m.lastHash=remote.hash;m.dirtyAt=0;m.lastRich=syRich235().score;try{m.lastSig=await signature()}catch(e){}setMeta(m);
+ /*297 合併保住的本機獨有數據要再上傳,不清dirty假裝已同步*/
+ var differs297=merged297&&Object.keys(merged297).some(function(k){return merged297[k]!==payload.storage[k]});
+ m.lastHash=remote.hash;m.dirtyAt=differs297?Date.now():0;m.lastRich=syRich235().score;try{m.lastSig=await signature()}catch(e){}setMeta(m);
+ if(noReload297)return differs297;
  say('已同步云端数据，页面即将重新载入…');
  try{sessionStorage.setItem('sy_resume_until',String(Date.now()+5*60*1000));sessionStorage.setItem('sy_unlocked_at',String(Date.now()))}catch(e){}
  setTimeout(function(){location.reload()},800);
@@ -38394,7 +38480,7 @@ async function upload(uid,manual){
 /* 轻量变化签名：storage 内容哈希 + 各库记录数 */
 async function signature(){
  var st=collectStorage(),keys=Object.keys(st).sort(),acc='';
- for(var i=0;i<keys.length;i++){var v=String(st[keys[i]]);acc+=keys[i]+'='+v.length+':'+fnv(v.slice(0,512)+v.slice(-512))+';'}
+ for(var i=0;i<keys.length;i++){var v=String(st[keys[i]]);acc+=keys[i]+'='+v.length+':'+fnv(v)+';' /*297 全文哈希,中段改動不再漏檢*/}
  for(var d=0;d<DBS.length;d++){
   try{var db=await openDB(DBS[d].name,DBS[d].stores);
    for(var si=0;si<DBS[d].stores.length;si++){var sn=DBS[d].stores[si].n;
@@ -38434,10 +38520,15 @@ async function syncNow(manual){
   var sig=await signature();
   var localChanged=dirty||(m.lastHash&&sig!==lastSig&&lastSig!=='')||(m.lastSig&&sig!==m.lastSig)||!!m.dirtyAt;
   if(!localHasData()){await download(s.user_id,remote,true);return} /*235 本機空了先恢復,不看哈希*/
-  if(m.lastHash&&remote.hash===m.lastHash&&remoteAt<=(m.lastSyncedAt||0)+1000){say('已同步 · '+fmtTime(m.lastSyncedAt||remoteAt));return}
-  if(remoteAt>(m.lastSyncedAt||0)+1000){
-   var localAt=m.dirtyAt||0;
-   if(localChanged&&localAt>remoteAt){await upload(s.user_id,manual);return}
+  if(m.lastHash&&remote.hash===m.lastHash&&remoteAt<=(m.lastSyncedAt||0)+1000&&!localChanged){say('已同步 · '+fmtTime(m.lastSyncedAt||remoteAt));return}
+  var remoteChanged297=remoteAt>(m.lastSyncedAt||0)+1000||!!(m.lastHash&&remote.hash!==m.lastHash);
+  if(remoteChanged297&&localChanged){
+   /*297 兩邊都改過:先下載合併再上傳合併版,不再整包以時間贏家覆寫另一邊*/
+   if(!manual&&firstSyncDone&&localHasData()){say('云端有新数据，下次打开网站时自动同步（不会打断当前聊天）');return}
+   await download(s.user_id,remote,false,true);
+   await upload(s.user_id,manual);return;
+  }
+  if(remoteChanged297){
    if(!manual&&firstSyncDone&&localHasData()){say('云端有新数据，下次打开网站时自动同步（不会打断当前聊天）');return}
    await download(s.user_id,remote);return;
   }
@@ -38454,7 +38545,7 @@ async function syncNow(manual){
 }
 var debounceTimer=null;
 function markDirty(){
- dirty=true;var m=meta();if(!m.dirtyAt){m.dirtyAt=Date.now();setMeta(m)}
+ dirty=true;var m=meta();m.dirtyAt=Date.now();setMeta(m); /*297 最後修改時間跟著每次改動走*/
  clearTimeout(debounceTimer);
  debounceTimer=setTimeout(function(){syncNow(false)},DEBOUNCE);
 }
@@ -46710,10 +46801,19 @@ function delFilter(obj){try{if(!obj||!Array.isArray(obj.cards)||!Array.isArray(o
  return obj.cards.length!==b}catch(e){return false}}
 /* 墓碑另存獨立鍵:字卡池存檔/聯集覆寫時墓碑不跟著丟,重開仍認 */
 function delStoreSave278(){try{var out={pub:[],chars:{},pet:[]};
- if(typeof CL!=='undefined'&&CL&&Array.isArray(CL.del))out.pub=CL.del;
- if(typeof PCL!=='undefined'&&PCL&&Array.isArray(PCL.del))out.pet=PCL.del;
+ /*297 先讀回已存墓碑再聯集:沒載入的池(其他夢角/寵物)墓碑不被整包覆寫掉*/
+ try{var _raw=null;try{_raw=localStorage.getItem('l_del278')}catch(e){}
+  if(!_raw&&window.LSX)try{_raw=LSX.getItem('l_del278')}catch(e){}
+  var _old=_raw?JSON.parse(_raw):null;
+  if(_old&&typeof _old==='object'){if(Array.isArray(_old.pub))out.pub=_old.pub;
+   if(Array.isArray(_old.pet))out.pet=_old.pet;
+   if(_old.chars&&typeof _old.chars==='object')out.chars=_old.chars}}catch(e){}
+ function _u297(dst,src){var seen={};dst.forEach(function(d){if(d&&d.k)seen[d.k]=1});
+  (src||[]).forEach(function(d){if(d&&d.k&&!seen[d.k]){dst.push(d);seen[d.k]=1}});return dst}
+ if(typeof CL!=='undefined'&&CL&&Array.isArray(CL.del))out.pub=_u297(out.pub,CL.del);
+ if(typeof PCL!=='undefined'&&PCL&&Array.isArray(PCL.del))out.pet=_u297(out.pet,PCL.del);
  if(typeof CHAR_LIBS!=='undefined'&&CHAR_LIBS)Object.keys(CHAR_LIBS).forEach(function(cid){
-  if(CHAR_LIBS[cid]&&Array.isArray(CHAR_LIBS[cid].del))out.chars[cid]=CHAR_LIBS[cid].del});
+  if(CHAR_LIBS[cid]&&Array.isArray(CHAR_LIBS[cid].del))out.chars[cid]=_u297(Array.isArray(out.chars[cid])?out.chars[cid]:[],CHAR_LIBS[cid].del)});
  var str=JSON.stringify(out);
  try{localStorage.setItem('l_del278',str)}catch(e){}
  try{if(window.LSX)LSX.setItem('l_del278',str)}catch(e){}}catch(e){}}
