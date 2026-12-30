@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-320">
+<meta name="sy-version" content="20261226-321">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -102,7 +102,7 @@ function uiVisible(){var g=el('syGate');if(vis(g)&&!g.classList.contains('sy-gat
 function showCover(){try{if(window.__syHideT){clearTimeout(window.__syHideT);window.__syHideT=0}document.documentElement.classList.remove('sy-ready');var sp=el('sySplash');if(sp){sp.style.display='';sp.classList.remove('sy-fade');sp.style.pointerEvents='';window.__xzSplashPending=true}}catch(_){}}
 window.__syShowCover=showCover;
 function mainComplete317(){if(window.__syMainComplete317)return true;try{var m=el('mainApp');if(m){var t=m.textContent||'';if(t.indexOf('SY_MAIN_END')>=0&&t.indexOf('window.__appReady=1')>=0){window.__syMainComplete317=1;return true}}}catch(e){}return false}
-function showRescue(){if(document.readyState==='loading')return;if(mainComplete317())return;/*317 主程式完整只是資料載入慢:不整檔重拉不重載,避免iOS反覆崩潰循環*//*270 解析中不救援重載*/ /* 20261226-63：无救援卡；界面没真出来就恢复封面并自动直拉完整版，绝不裸白。 */
+function showRescue(){if(document.readyState==='loading')return;if(mainComplete317()){if(!window.__syBooted&&!uiVisible())showCover();return}/*317 主程式完整只是資料載入慢:不整檔重拉不重載,避免iOS反覆崩潰循環*//*270 解析中不救援重載*/ /* 20261226-63：无救援卡；界面没真出来就恢复封面并自动直拉完整版，绝不裸白。 */
  if(window.__syBooted||uiVisible()||window.__syAutoRecovering)return;
  showCover();
  var stage=0;try{stage=+sessionStorage.getItem('sy_auto_recover')||0}catch(_){}
@@ -9921,7 +9921,7 @@ html body .grp-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!
 #mx310Screen .mix-recipe em svg{width:13px;height:13px}
 #mx310Screen{position:absolute;inset:0;background:#fbfbfa;color:#222;font-family:"Noto Sans TC","Noto Sans SC",sans-serif;overflow:hidden}
 #mx310Screen .na_view-home{display:none!important}
-#mx310Screen .na_view>.scroll{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}#mx310Screen .pad{padding:14px 18px 96px}#mx310Screen h2.title{font-size:23px;margin:2px 0 2px}#mx310Screen .cook-seg{margin:10px 0 2px}#mx310Screen .cook-seg button{padding:8px}#mx310Screen .mix-target{padding:10px 12px;margin-top:9px;border-radius:20px}#mx310Screen .mix-swatch{width:112px;height:68px;border-radius:14px}#mx310Screen .mix-say{margin-top:8px;min-height:38px}#mx310Screen .mix-canvas-card{padding:8px;margin-top:8px;border-radius:22px}#mx310Screen #mixCanvas{height:clamp(168px,29dvh,262px)}#mx310Screen .mix-palette{margin-top:8px;row-gap:4px}#mx310Screen .mix-paint{padding:7px 0 0}#mx310Screen .mix-paint .blob{width:48px;height:40px}#mx310Screen .mix-amount{margin-top:8px}#mx310Screen .mix-actions{margin-top:10px}#mx310Screen .mix-actions button{padding:11px 6px}#mx310Screen .scroll.pad{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:14px}#mx310Screen .kicker{font-size:10px}#mx310Screen .title{font-size:24px;margin:2px 0 0;line-height:1.15}#mx310Screen .cook-seg{margin:8px 0 0;padding:3px}#mx310Screen .cook-seg button{padding:7px;font-size:13.5px}#mx310Screen .mix-topbtns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}#mx310Screen .mix-topbtns::-webkit-scrollbar{display:none}#mx310Screen .mix-topbtns .pill{padding:6px 10px;font-size:12px;white-space:nowrap;flex:0 0 auto}#mx310Screen .mix-target{padding:8px 12px;margin-top:7px;border-radius:18px;gap:11px}#mx310Screen .mix-swatch{width:96px;height:56px;border-radius:13px}#mx310Screen .mix-target h3{font-size:18px;margin:1px 0 3px}#mx310Screen .mix-say{margin-top:7px;min-height:34px;align-items:center}#mx310Screen .mix-say .bub2{padding:6px 11px;font-size:12.5px;line-height:1.45}#mx310Screen .mix-canvas-card{padding:7px;margin-top:7px;border-radius:20px}#mx310Screen #mixCanvas{height:clamp(132px,21dvh,210px)}#mx310Screen .mix-stirbar{margin-top:6px}#mx310Screen .mix-amount{margin-top:7px}#mx310Screen .mix-amount button{padding:7px 0}#mx310Screen .mix-palette{margin-top:5px;row-gap:2px}#mx310Screen .mix-paint{padding:5px 0 0;gap:3px;font-size:10.5px}#mx310Screen .mix-paint .blob{width:42px;height:34px}#mx310Screen .mix-actions{margin-top:8px}#mx310Screen .mix-actions button{padding:10px 6px}#mx310Screen .scroll.pad{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 118px)}#mx310Screen .mix-knife{left:82%;top:20%;width:28px;height:92px}#mx310Screen .mix-knife .blade{width:22px;height:54px}#mx310Screen .mix-knife .paint{top:13px;width:16px;height:35px}#mx310Screen .mix-knife .neck{top:50px;height:10px}#mx310Screen .mix-knife .grip{top:59px;width:11px;height:33px}#mx310Screen .mix-knife .grip:after{box-shadow:0 20px 0 #e8d9b8}#mx310Screen .mix-actions .undo{flex:0 0 44px}#mx310Screen .mix-actions .clear{flex:1.15;font-size:13px}#mx310Screen .mix-actions .half{flex:1}#mx310Screen .mix-actions .done{flex:1.25}</style>
+#mx310Screen .na_view>.scroll{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}#mx310Screen .pad{padding:14px 18px 96px}#mx310Screen h2.title{font-size:23px;margin:2px 0 2px}#mx310Screen .cook-seg{margin:10px 0 2px}#mx310Screen .cook-seg button{padding:8px}#mx310Screen .mix-target{padding:10px 12px;margin-top:9px;border-radius:20px}#mx310Screen .mix-swatch{width:112px;height:68px;border-radius:14px}#mx310Screen .mix-say{margin-top:8px;min-height:38px}#mx310Screen .mix-canvas-card{padding:8px;margin-top:8px;border-radius:22px}#mx310Screen #mixCanvas{height:clamp(168px,29dvh,262px)}#mx310Screen .mix-palette{margin-top:8px;row-gap:4px}#mx310Screen .mix-paint{padding:7px 0 0}#mx310Screen .mix-paint .blob{width:48px;height:40px}#mx310Screen .mix-amount{margin-top:8px}#mx310Screen .mix-actions{margin-top:10px}#mx310Screen .mix-actions button{padding:11px 6px}#mx310Screen .scroll.pad{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:14px}#mx310Screen .kicker{font-size:10px}#mx310Screen .title{font-size:24px;margin:2px 0 0;line-height:1.15}#mx310Screen .cook-seg{margin:8px 0 0;padding:3px}#mx310Screen .cook-seg button{padding:7px;font-size:13.5px}#mx310Screen .mix-topbtns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}#mx310Screen .mix-topbtns::-webkit-scrollbar{display:none}#mx310Screen .mix-topbtns .pill{padding:6px 10px;font-size:12px;white-space:nowrap;flex:0 0 auto}#mx310Screen .mix-target{padding:8px 12px;margin-top:7px;border-radius:18px;gap:11px}#mx310Screen .mix-swatch{width:96px;height:56px;border-radius:13px}#mx310Screen .mix-target h3{font-size:18px;margin:1px 0 3px}#mx310Screen .mix-say{margin-top:7px;min-height:34px;align-items:center}#mx310Screen .mix-say .bub2{padding:6px 11px;font-size:12.5px;line-height:1.45}#mx310Screen .mix-canvas-card{padding:7px;margin-top:7px;border-radius:20px}#mx310Screen #mixCanvas{height:clamp(132px,21dvh,210px)}#mx310Screen .mix-stirbar{margin-top:6px}#mx310Screen .mix-amount{margin-top:7px}#mx310Screen .mix-amount button{padding:7px 0}#mx310Screen .mix-palette{margin-top:5px;row-gap:2px}#mx310Screen .mix-paint{padding:5px 0 0;gap:3px;font-size:10.5px}#mx310Screen .mix-paint .blob{width:42px;height:34px}#mx310Screen .mix-actions{margin-top:8px}#mx310Screen .mix-actions button{padding:10px 6px}#mx310Screen .scroll.pad{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 118px)}#mx310Screen .mix-knife{left:82%;top:20%;width:28px;height:92px}#mx310Screen .mix-knife .blade{width:22px;height:54px}#mx310Screen .mix-knife .paint{top:13px;width:16px;height:35px}#mx310Screen .mix-knife .neck{top:50px;height:10px}#mx310Screen .mix-knife .grip{top:59px;width:11px;height:33px}#mx310Screen .mix-knife .grip:after{box-shadow:0 20px 0 #e8d9b8}#mx310Screen .mix-actions .undo{flex:0 0 44px}#mx310Screen .mix-actions .clear{flex:1.15;font-size:13px}#mx310Screen .mix-actions .half{flex:1}#mx310Screen .mix-actions .done{flex:1.25}#mx310Screen .mix-pk{padding:7px 14px;margin-top:7px;border-radius:18px}#mx310Screen .mix-pk .side{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0}#mx310Screen .mix-pk .side .avatar{width:30px;height:30px;font-size:12px;margin:0;flex:none}#mx310Screen .mix-pk .side small{display:inline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mx310Screen .mix-pk .side b{font-size:17px}#mx310Screen .mix-pk .vs{font-size:13px;line-height:1.25}#mx310Screen.mix-pk-on .mix-target{padding:7px 12px;margin-top:6px}#mx310Screen.mix-pk-on .mix-say{margin-top:6px;min-height:32px}#mx310Screen.mix-pk-on #mixCanvas{height:clamp(108px,16.5dvh,168px)}#mx310Screen.mix-pk-on .mix-canvas-card{margin-top:6px}#mx310Screen.mix-pk-on .mix-amount{margin-top:6px;padding:0 52px}#mx310Screen.mix-pk-on .mix-palette{margin-top:4px}#mx310Screen.mix-pk-on .mix-actions{margin-top:7px}</style>
 <style id="fd311Css">
 #fd311Screen{--line:#f0f0ee;--sub:#999;background:#fbfbfa;color:#222;overflow:hidden;display:none;flex-direction:column}
 #fd311Screen.active{display:flex}
@@ -12323,19 +12323,19 @@ window.__pageT0=Date.now();var l=document.getElementById('lockScreen');
 /*278 鎖屏時間單一權威:首幀腳本+tickClock 同格式,boot 不再寫另一種格式*/
 function fail(){window.__showFail=fail;if(window.__appReady)return;var now=Date.now(),t0=window.__pageT0||now,st=window.__lsxStartTime||0;if(!window.__bootErr){var waitMore=!st?(now-t0<90000):(now-st<30000);if(waitMore){var sh0=document.querySelector('.lock-swipe-hint');if(sh0)sh0.textContent='正在载入，请稍候…';setTimeout(fail,8000);return;}}if(l){l.classList.remove('booting');l.dataset.failed='1'}var sh=document.querySelector('.lock-swipe-hint');if(sh)sh.textContent='加载失败，请重新打开页面'+(window.__bootErr?'：'+String(window.__bootErr).slice(0,60):'')}
 window.__showFail=fail;window.__showWarn=function(){};setTimeout(fail,30000);
-var lockTapPending=false;if(l){l.addEventListener('click',function(e){if(l.dataset.failed==='1'&&!window.__bootErr){window.__lockReloadRequested=true;location.reload();return;}if(window.__appReady)return;if(l.classList.contains('hidden'))return;if(e.target&&e.target.closest&&e.target.closest('#pinEntry,.lock-round'))return;lockTapPending=true;var sh=document.querySelector('.lock-swipe-hint');if(sh)sh.textContent='正在载入，请稍候…';},true);}var iv=setInterval(function(){if(window.__appReady){clearInterval(iv);if(l){l.classList.remove('booting');delete l.dataset.failed}if(lockTapPending){lockTapPending=false;var sh2=document.querySelector('.lock-swipe-hint');if(sh2)sh2.textContent='点击进入';try{l.click()}catch(_){}}}},250);
+var lockTapPending=false;if(l){l.addEventListener('click',function(e){if(l.dataset.failed==='1'){window.__lockReloadRequested=true;try{sessionStorage.removeItem('sy_boot_retry')}catch(_){}location.reload();return;}if(window.__appReady)return;if(l.classList.contains('hidden'))return;if(e.target&&e.target.closest&&e.target.closest('#pinEntry,.lock-round'))return;lockTapPending=true;var sh=document.querySelector('.lock-swipe-hint');if(sh)sh.textContent='正在载入，请稍候…';},true);}var iv=setInterval(function(){if(window.__appReady){clearInterval(iv);if(l){l.classList.remove('booting');delete l.dataset.failed}if(lockTapPending){lockTapPending=false;var sh2=document.querySelector('.lock-swipe-hint');if(sh2)sh2.textContent='点击进入';try{l.click()}catch(_){}}}},250);
 })();
 function initIDB(){
 return new Promise(function(resolve,reject){
 if(!window.indexedDB)return reject(new Error('no idb'));
-var _openTo317=setTimeout(function(){reject(new Error('idb open stall'))},20000); /*317 open無回調不永遠單飛卡死*/
+var _openDead321=false,_loaded321=false;var _openTo317=setTimeout(function(){_openDead321=true;reject(new Error('idb open stall'))},20000); /*317 open無回調不永遠單飛卡死*/
 var r=indexedDB.open('lpc_kv',1);
 r.onupgradeneeded=function(){r.result.createObjectStore('kv')};
 r.onerror=function(){clearTimeout(_openTo317);reject(r.error)};
 r.onblocked=function(){clearTimeout(_openTo317);reject(new Error('blocked'))};
-r.onsuccess=function(){clearTimeout(_openTo317);
+r.onsuccess=function(){clearTimeout(_openTo317);if(_openDead321){try{r.result.close()}catch(e){}return}
 var db=r.result,map=new Map();
-try{db.onversionchange=function(){try{db.close()}catch(e){}}}catch(e){} /*313 舊連接讓路,不擋新頁open(向日葵卡住降級根源之一)*/
+try{db.onversionchange=function(){try{db.close()}catch(e){}if(!_loaded321&&!_dead317){_dead317=true;if(_stall317)clearTimeout(_stall317);reject(new Error('idb connection closing'))}};db.onclose=function(){if(!_loaded321&&!_dead317){_dead317=true;if(_stall317)clearTimeout(_stall317);reject(new Error('idb connection closed'))}}}catch(e){} /*313 舊連接讓路,不擋新頁open(向日葵卡住降級根源之一)*/
 /*317 照自用已驗證的分批讀:先getAllKeys,再每批10鍵新交易get,批間讓出;
   整庫getAll一次克隆大貼圖/語音是iOS開機崩潰尖峰。全部載完才done,出錯整體reject重試,絕不半套*/
 var _keys317=null,_ki317=0,_stall317=null,_dead317=false;
@@ -12355,7 +12355,7 @@ function _batch317(){
  }catch(e){_dead317=true;if(_stall317)clearTimeout(_stall317);reject(e)}
 }
 _arm317();
-var _kq317=db.transaction('kv','readonly').objectStore('kv').getAllKeys();
+var _kq317;try{_kq317=db.transaction('kv','readonly').objectStore('kv').getAllKeys()}catch(e){_dead317=true;if(_stall317)clearTimeout(_stall317);reject(e);return}
 _kq317.onsuccess=function(){_arm317();_keys317=_kq317.result||[];_batch317()};
 _kq317.onerror=function(){_dead317=true;if(_stall317)clearTimeout(_stall317);reject(_kq317.error)};
 var pending=Promise.resolve();
@@ -12368,7 +12368,7 @@ pending=Promise.all([pending,p]).then(function(){})}
 var q=[],qs=false;
 function enq(o){q.push(o);if(!qs){qs=true;Promise.resolve().then(drain)}}
 function drain(){qs=false;if(!q.length)return;var ops=q;q=[];run(function(st){for(var i=0;i<ops.length;i++){var o=ops[i];if(o.t===0)st.put(o.v,o.k);else if(o.t===1)st.delete(o.k);else st.clear()}})}
-function done(){
+function done(){_loaded321=true;
 if(!map.size&&real&&real.length){
 for(var i=0;i<real.length;i++){var k=real.key(i);if(k&&k.indexOf('sy_store_mirror:')!==0)map.set(k,real.getItem(k))}
 run(function(st){map.forEach(function(v,k){st.put(v,k)})});
@@ -35884,7 +35884,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-320*/
+/*SY_MAIN_END_20261230-321*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -35960,7 +35960,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-320',SY_SW_VER=479;
+var SY_VERSION='20261226-321',SY_SW_VER=480;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -51371,6 +51371,7 @@ function mx310_mixSyncUi(){
  else turn.style.display='none'}
 function mx310_mixRenderPk(){
  var bar=document.getElementById('mixPkBar');
+ try{document.getElementById('mx310Screen').classList.toggle('mix-pk-on',mx310_mixMode==='pk')}catch(e){}
  if(mx310_mixMode!=='pk'){bar.innerHTML='';return}
  function side(na_cls,txt,who,score,win){
   return '<div class="side'+(win?' win':'')+'">'+mx310_av(na_cls,txt,38)+'<small>'+who+'</small><b>'
