@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-308">
+<meta name="sy-version" content="20261226-309">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -34983,7 +34983,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-308*/
+/*SY_MAIN_END_20261230-309*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -35059,7 +35059,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-308',SY_SW_VER=467;
+var SY_VERSION='20261226-309',SY_SW_VER=468;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -49892,10 +49892,42 @@ function chars(){
  /* 自用单人:只认他一个人,pc_characters_v1 是同步/残留数据,绝不读 */
  return[{id:'pet',name:get('l_name_pet')||'L',avatar:get('l_chat_pet')||get('l_custom_avatar_pet')||'',self:true}];
 }
+/*309 APP预设/系统提示不算进年度结算:不进总数、不进最常说、不进时段。
+  带 go 跳转的都是APP提示卡(微博/订单/信件/问卷/收藏…);
+  logi物流卡/mu一起听卡/cn一起看邀请/tg一起听结算/sv问卷通知是系统卡;
+  下面是写死在APP里的预设句(微博提示/商城代付/快递回复/天气包默认句),
+  天气包改过的句子不在表里,照常算他说的话。*/
+var PRESET309={'我刚发了条微博，去看看吧。':1,'付好啦，已经下单了。':1,
+ '这次先不代付啦，你自己挑挑看？':1,'快递收到啦，谢谢你～':1,
+ '包裹到了，我好喜欢！':1,'收到了收到了，太开心了。':1,
+ '收到物流信息啦，谢谢你～':1,'哇，是给我的礼物吗，好期待！':1,
+ '谢谢，我会留意快递的。':1,'这次先不送啦，下次吧。':1,'嗯……这个我再想想。':1,
+ '下雨了，伞带了吗。别淋雨，我会心疼。':1,'雨很大，慢慢走。到了跟我说一声。':1,
+ '降温了，穿厚一点。手冷就揣兜里，想我也行。':1,'今天冷，围巾围好。别只要好看不要命。':1,
+ '太热了，多喝水。冰可可给你留着，回来喝。':1,'太阳大，别晒太久。我看着你呢。':1,
+ '今天天气好。出去走走，拍给我看。':1,'晴天。心情也要跟着好一点，知道吗。':1,
+ '消息已发出，但被对方拒收了':1};
+var PRESET_RE309=[/^给你买了「.+」，记得去订单里看看。$/,
+ /^给你买了「.+」，物流信息发给你啦。$/,
+ /^帮我付一下这单好不好：「.+」$/,
+ /^我想要这个「.+」，送给我好不好？$/,
+ /^🧧 小惊喜红包 ¥[\d.]+，陪伴是最长情的告白$/,
+ /^\[(网易云|一起看|一起听结算|物流|位置)\]/];
+function isPreset309(m){
+ var kind=m.k||m.kind||'';
+ if(kind==='sys'||kind==='logi'||kind==='mu'||kind==='cn'||kind==='tg'||kind==='sv')return true;
+ if(m.go)return true;
+ var tx=m.t!=null?m.t:(m.text!=null?m.text:(m.content!=null?m.content:''));
+ tx=String(tx||'').trim();if(!tx)return false;
+ if(PRESET309[tx])return true;
+ for(var i=0;i<PRESET_RE309.length;i++)if(PRESET_RE309[i].test(tx))return true;
+ return false;
+}
 function mineOf(m,cid){
  if(!m||typeof m!=='object')return null;
  var kind=m.k||m.kind||'';
  if(kind==='sys'||m.from==='sys'||m.who==='sys'||m.w==='sys')return null;
+ if(isPreset309(m))return null;
  if(m.del===1||m.deleted===1)return null;
  if(m.m===1||m.m===true||m.me===1||m.me===true||m.from==='me'||m.w==='me'||m.who==='me')return true;
  if(m.m===0||m.m===false||m.me===0||m.me===false||m.from==='pet'||m.w==='pet'||m.who==='pet'||m.from==='him'||m.who==='him'||m.from===cid||m.w===cid||m.who===cid||m.from==='c:'+cid||m.w==='c:'+cid||m.who==='c:'+cid)return false;
