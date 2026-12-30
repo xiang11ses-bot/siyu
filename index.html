@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-286">
+<meta name="sy-version" content="20261226-287">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -3105,7 +3105,7 @@ body{background:#eceef2}
 #chatScreen #messages{display:flex!important;flex-direction:column!important;width:100%!important;box-sizing:border-box!important}
 #chatScreen .chat-message{display:flex!important;flex-direction:row!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;justify-content:flex-start!important;margin-left:0!important;margin-right:0!important;flex:none!important}
 #chatScreen .chat-message.mine{flex-direction:row-reverse!important;justify-content:flex-start!important}
-#chatScreen .chat-message>.av{flex:none!important;width:38px!important;height:38px!important}
+#chatScreen .chat-message>.av{flex:none!important;width:38px!important;height:38px!important;aspect-ratio:1!important;object-fit:cover!important}
 #chatScreen .chat-message.mine>.av{margin-top:0!important;margin-left:0!important;margin-right:0!important}
 #chatScreen .chat-message:not(.mine)>.av{margin-top:17px!important;margin-left:0!important;margin-right:0!important}
 #chatScreen .chat-col{display:flex!important;flex-direction:column!important;width:fit-content!important;min-width:0!important;max-width:min(74vw,340px)!important;flex:0 1 auto!important;margin-left:0!important;margin-right:0!important}
@@ -30330,7 +30330,7 @@ function gRowFor(app,g){
   main.append(top,mel('div','wb-conv-sub',sub));
   row.append(gAvs(g,'round'),main,mel('span','wx-find-arr','›'));
  }
- row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.grp='1';if(g.unread>0)row.append(mel('span','wx-unread-badge',g.unread>99?'99+':String(g.unread)));row.dataset.tapKey='grp:'+app+':'+g.id;
+ row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.grp='1';row.dataset.grpId=g.id;if(g.unread>0)row.append(mel('span','wx-unread-badge',g.unread>99?'99+':String(g.unread)));row.dataset.tapKey='grp:'+app+':'+g.id;
  row.onclick=()=>openGroup(g.id);
  return row;
 }
@@ -30351,13 +30351,17 @@ function gInjectMixed(app,box){
  if(app==='moru'){const q=(($('moruSearch')||{}).value||'').trim().toLowerCase();if(q)groups=groups.filter(g=>g.name.toLowerCase().includes(q))}
  if(app==='cx'){const q=(($('cxSearch')||{}).value||'').trim();if(q)groups=groups.filter(g=>g.name.includes(q))}
  groups.sort((a,b)=>((b.msgs.length?b.msgs[b.msgs.length-1].ts:0)-(a.msgs.length?a.msgs[a.msgs.length-1].ts:0)));
- container.querySelectorAll(':scope > [data-grp]').forEach(function(r){r.remove()});
+ /*287 冪等注入:已正確就不碰 DOM,否則枕語列表 MutationObserver 自觸發無限循環凍結主線程*/
+ const grpIds=new Set(groups.map(g=>String(g.id)));
+ const oldGrp=[...container.querySelectorAll(':scope > [data-grp]')];
+ oldGrp.forEach(function(r){if(!grpIds.has(String(r.dataset.grpId||'')))r.remove()});
+ const haveGrp=new Set([...container.querySelectorAll(':scope > [data-grp]')].map(r=>String(r.dataset.grpId||'')));
+ groups.forEach(g=>{if(!haveGrp.has(String(g.id)))container.append(gRowFor(app,g))});
  const emptyTip=container.querySelector('.empty-tip');
- groups.forEach(g=>{container.append(gRowFor(app,g))});
- const allRows=[...container.querySelectorAll(':scope > '+rowSel)].map((r,i)=>({r,i}));
+ const allRows=[...container.querySelectorAll(':scope > '+rowSel+',:scope > [data-grp]')].map((r,i)=>({r,i}));
  if(emptyTip&&allRows.length)emptyTip.remove();
- allRows.sort((a,b)=>((b.r.dataset.pin?1:0)-(a.r.dataset.pin?1:0))||((+b.r.dataset.ts||0)-(+a.r.dataset.ts||0))||((+a.r.dataset.ord||0)-(+b.r.dataset.ord||0))||(a.i-b.i));
- allRows.forEach(x=>container.append(x.r));
+ const sorted=allRows.slice().sort((a,b)=>((b.r.dataset.pin?1:0)-(a.r.dataset.pin?1:0))||((+b.r.dataset.ts||0)-(+a.r.dataset.ts||0))||((+a.r.dataset.ord||0)-(+b.r.dataset.ord||0))||(a.i-b.i));
+ if(sorted.some((x,i)=>x.r!==allRows[i].r))sorted.forEach(x=>container.append(x.r));
 }
 function gPlusBtn(app){
  const b=btn('＋',()=>{
@@ -33621,7 +33625,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-286*/
+/*SY_MAIN_END_20261230-287*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33697,7 +33701,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-286',SY_SW_VER=445;
+var SY_VERSION='20261226-287',SY_SW_VER=446;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -40359,7 +40363,7 @@ window.emo258Bump=function(cid,idx,delta,logTx){
 })();
 </script>
 
-<script>/*258 情緒條開啟渲染*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='emoScreen258'&&last!=='emoScreen258'&&window.emo258Open)window.emo258Open();last=id}try{new MutationObserver(function(){var h=document.getElementById('homeScreen');if(!h||!h.classList.contains('active'))return;if(window.__chk278t)return;window.__chk278t=setTimeout(function(){window.__chk278t=0;chk()},300)}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="naemo"]');if(ic)setTimeout(chk,60)},true);})();</script>
+<script>/*258 情緒條開啟渲染*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='emoScreen258'&&last!=='emoScreen258'&&window.emo258Open)window.emo258Open();last=id}try{new MutationObserver(function(){if(window.__chk278t)return;window.__chk278t=setTimeout(function(){window.__chk278t=0;chk()},300)}) /*287 進枕語要重繪選角,刪 home-active 守衛*/.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="naemo"]');if(ic)setTimeout(chk,60)},true);})();</script>
 
 <script id="kb259Js">/*259 iOS鍵盤:已聚焦無鍵盤再點先blur,原生點按重新聚焦升鍵盤*/
 (function(){try{
@@ -40696,7 +40700,7 @@ function na_useGPS(){if(!navigator.geolocation)return;navigator.geolocation.getC
 
 <link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
 <script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>/*260 地点開啟渲染*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='locScreen260'&&last!=='locScreen260'&&window.loc260Open)window.loc260Open();last=id}try{new MutationObserver(function(){var h=document.getElementById('homeScreen');if(!h||!h.classList.contains('active'))return;if(window.__chk278t)return;window.__chk278t=setTimeout(function(){window.__chk278t=0;chk()},300)}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="naloc"]');if(ic)setTimeout(chk,60)},true);})();</script>
+<script>/*260 地点開啟渲染*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='locScreen260'&&last!=='locScreen260'&&window.loc260Open)window.loc260Open();last=id}try{new MutationObserver(function(){if(window.__chk278t)return;window.__chk278t=setTimeout(function(){window.__chk278t=0;chk()},300)}) /*287 進頁要重繪,刪 home-active 守衛*/.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="naloc"]');if(ic)setTimeout(chk,60)},true);})();</script>
 
 <style id="pg263Css">
 /* -263 桌面一頁一頁吸附:頁寬=容器寬,不重疊不停半頁 */
@@ -40921,7 +40925,7 @@ function wx262Open(cid){
 window.wx262Open=wx262Open;
 </script>
 
-<script>/*262 天气開啟渲染+預設包落盤*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='wxScreen262'&&last!=='wxScreen262'&&window.wx262Open)window.wx262Open();last=id}try{new MutationObserver(function(){var h=document.getElementById('homeScreen');if(!h||!h.classList.contains('active'))return;if(window.__chk278t)return;window.__chk278t=setTimeout(function(){window.__chk278t=0;chk()},300)}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="nawx"]');if(ic)setTimeout(chk,60)},true);
+<script>/*262 天气開啟渲染+預設包落盤*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='wxScreen262'&&last!=='wxScreen262'&&window.wx262Open)window.wx262Open();last=id}try{new MutationObserver(function(){if(window.__chk278t)return;window.__chk278t=setTimeout(function(){window.__chk278t=0;chk()},300)}) /*287 進頁要重繪,刪 home-active 守衛*/.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="nawx"]');if(ic)setTimeout(chk,60)},true);
 var _r=na_renderWxPack;na_renderWxPack=function(){_r();wx262SavePack()};})();</script>
 <script>
 /*263 枕语:选角页(冷灰白白卡)->按梦角独立聊天;回复只抽用户自己的字卡池,空池不发,无预设句。
@@ -41682,7 +41686,7 @@ function zyBind(){
   if(id!=='zyScreen263'&&last==='zyScreen263'){zyClosePanel();zyHideMenu()}
   last=id;
  }
- try{new MutationObserver(function(){var h=document.getElementById('homeScreen');if(!h||!h.classList.contains('active'))return;if(window.__chk278t)return;window.__chk278t=setTimeout(function(){window.__chk278t=0;chk()},300)}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}
+ try{new MutationObserver(function(){if(window.__chk278t)return;window.__chk278t=setTimeout(function(){window.__chk278t=0;chk()},300)}) /*287 進頁要重繪,刪 home-active 守衛*/.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}
  document.addEventListener('click',function(e){
   var ic=e.target.closest&&e.target.closest('[data-app="zhenyu"]');
   if(ic)setTimeout(chk,60);
