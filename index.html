@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-290">
+<meta name="sy-version" content="20261226-291">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -3004,7 +3004,7 @@ body{background:#eceef2}
 </style>
 
 <style id="wx-chat-beauty">
-/*290 全站頭像正方形單一規則:不被flex壓扁/拉寬,圖裁切填滿*/img.av,img[class*="-av"],img[class*="avatar"],.avatar>img,.avs>img,.duo-avatars img,.contact img,.char-row img,.home-char-row img{aspect-ratio:1/1!important;flex-shrink:0!important;object-fit:cover!important}.wx-contact-row img.av{width:52px!important;height:52px!important;flex:0 0 52px!important;border-radius:8px!important}
+/*291 全站頭像內圖填滿:容器正方形但內圖窄條,內圖100%x100%裁切填滿不留灰邊*/img.av,img[class*="-av"],img[class*="avatar"],.duo-avatars img,.contact img,.char-row img,.home-char-row img{aspect-ratio:1/1!important;flex-shrink:0!important;object-fit:cover!important;object-position:center!important;padding:0!important}.avatar>img,.avatar img,.grp-avs>img,.grp-avs img,.ig-ring>img,.wx-me-av-btn>img,.avs>img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-width:0!important;padding:0!important;object-fit:cover!important;object-position:center!important;display:block!important}.avatar,.grp-avs{overflow:hidden!important}.wx-contact-row img.av{width:52px!important;height:52px!important;min-width:52px!important;max-width:52px!important;flex:0 0 52px!important;border-radius:8px!important;padding:0!important;object-fit:cover!important;object-position:center!important}
 
 /* 微信聊天室美化：浅色 / 深色（自定义气泡 CSS 与聊天背景仍优先） */
 #chatScreen{--wxb-bg:#ededed;--wxb-bar:#f7f7f7;--wxb-line:#e3e3e3;--wxb-ink:#111;--wxb-sub:#8a8a8a;--wxb-me:#95ec69;--wxb-him:#fff;--wxb-input:#fff;--wxb-pill:rgba(255,255,255,.55);--wxb-pill-ink:#6a7268;--wxb-pill-me-ink:#49603f;--wxb-sys:rgba(255,255,255,.72);--wxb-sys-line:rgba(0,0,0,.08);--wxb-trans:#3a3a3a;color:var(--wxb-ink)}
@@ -33624,7 +33624,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-290*/
+/*SY_MAIN_END_20261230-291*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33700,7 +33700,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-290',SY_SW_VER=449;
+var SY_VERSION='20261226-291',SY_SW_VER=450;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
