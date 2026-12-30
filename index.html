@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-297">
+<meta name="sy-version" content="20261226-298">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -14913,7 +14913,9 @@ if(who==='me'){
   av259Row('iCity','头像','me',()=>icMyAv(),()=>IC_PROF.nick||me),
   av259Row('网易云','一起听头像','me',()=>youMusicAv(),()=>{try{return duoMeName()}catch(e){return me}}),
   av259Row('一起看','头像','me',()=>youMusicAv(),me),
-  av259Row('枕语','头像','me',()=>meAv(),me)
+  av259Row('枕语','头像','me',()=>meAv(),me),
+  av259Row('抖音','主页头像','me',()=>(typeof dy276Prof!=='undefined'&&dy276Prof.dy&&dy276Prof.dy.avatar)||DEF_AV,()=>(typeof dy276Prof!=='undefined'&&dy276Prof.dy&&dy276Prof.dy.na_name)||me),
+  av259Row('小红书','主页头像','me',()=>(typeof xh277Prof!=='undefined'&&xh277Prof.xh277_xhs&&xh277Prof.xh277_xhs.avatar)||DEF_AV,()=>(typeof xh277Prof!=='undefined'&&xh277Prof.xh277_xhs&&xh277Prof.xh277_xhs.na_name)||me)
  ];}
 const ch=charObj(who)||firstChar();
 if(!ch)return [];
@@ -14932,7 +14934,6 @@ return [
  av259Row('一起看','头像',id,base,nm),
  av259Row('情绪条','头像',id,base,nm),
  av259Row('地点','头像',id,base,nm),
- av259Row('天气','头像',id,base,nm),
  av259Row('相簿','头像',id,base,nm),
  av259Row('双向查岗','头像',id,base,nm),
  av259Row('抖音','头像',id,base,nm),
@@ -33704,7 +33705,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-297*/
+/*SY_MAIN_END_20261230-298*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33780,7 +33781,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-297',SY_SW_VER=456;
+var SY_VERSION='20261226-298',SY_SW_VER=457;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -42912,19 +42913,22 @@ function dy276ProfTx(app){return app==='dy'
  ?{edit:'编辑主页',settings:'设置',menuSec:'我的',splashRow:'开屏图设置',splash:'开屏图',splashSub:'打开仿抖音时先看到的那张',preset:'预设',na_custom:'自定义',upload:'上传更换',reset:'恢复预设',preview:'预览开屏',splashNote:'换好立刻预览给你看。换好会存进设置。',save:'保存',saved:'保存好了，主页更新了',na_name:'名字',idLab:'抖音号',bio:'简介',city:'城市',tag:'标签',bgChange:'更换背景图',avaChange:'点头像更换',avaRemove:'移除头像',bgRemove:'恢复默认背景',namePh:'你的名字',idPh:'字母、数字、下划线',bioPh:'介绍一下自己',cityPh:'你所在的城市',tagPh:'例如：只陪一个人',note:'保存后立刻显示在你的主页上。保存后存进你的账号。',nameEmpty:'名字不能为空',idBad:'抖音号只能用字母、数字、下划线和点'}
  :{edit:'编辑主页',settings:'设置',menuSec:'我的',splashRow:'开屏图设置',splash:'开屏图',splashSub:'打开仿小红书时先看到的那张',preset:'预设',na_custom:'自定义',upload:'上传更换',reset:'恢复预设',preview:'预览开屏',splashNote:'换好立刻预览给你看。换好会存进设置。',save:'保存',saved:'保存好了，主页更新了',na_name:'名字',idLab:'小红书号',bio:'简介',city:'城市',tag:'标签',bgChange:'更换背景图',avaChange:'点头像更换',avaRemove:'移除头像',bgRemove:'恢复预设背景',namePh:'你的名字',idPh:'字母、数字、下划线',bioPh:'介绍一下自己',cityPh:'你所在的城市',tagPh:'例如：只陪一个人',note:'保存后立刻显示在你的主页上。保存后存进你的账号。',nameEmpty:'名字不能为空',idBad:'小红书号只能用字母、数字、下划线和点'}}
 function dy276ProfAvaHtml(app,size){var p=dy276Prof[app];
+ var _src='';try{_src=av259Get('抖音','me',p.avatar||'')}catch(e){_src=p.avatar||''}
+ if(_src===DEF_AV&&!p.avatar)_src='';
+ var _nm=p.na_name;try{_nm=nick259Get('抖音','me',p.na_name)||p.na_name}catch(e){}
  return '<span class="avatar a-me" style="width:'+size+'px;height:'+size+'px">'
- +(p.avatar?'<img src="'+p.avatar+'" alt="">':dy276_esc((p.na_name||'我').charAt(0)||'我'))+'</span>'}
+ +(_src?'<img src="'+_src+'" alt="">':dy276_esc((_nm||'我').charAt(0)||'我'))+'</span>'}
 function dy276_applyProf(app){var p=dy276Prof[app],el;
  function set(id,fn){el=document.getElementById(id);if(el)fn(el)}
  if(app==='dy'){
-  set('dyOwnName',function(e){e.textContent=p.na_name});
+  set('dyOwnName',function(e){try{e.textContent=nick259Get('抖音','me',p.na_name)||p.na_name}catch(_){e.textContent=p.na_name}});
   set('dyOwnId',function(e){e.textContent='抖音号：'+p.id});
   set('dyOwnBio',function(e){e.textContent=p.bio});
   set('dyOwnTags',function(e){e.innerHTML=[p.city,p.tag].filter(function(x){return x}).map(function(x){return '<span>'+dy276_esc(x)+'</span>'}).join('')});
   set('dyOwnAvaWrap',function(e){e.innerHTML='<span class="ring">'+dy276ProfAvaHtml('dy',92)+'</span><span class="gplus">'+dy276_ico('plus')+'</span>'});
   set('dyOwnBg',function(e){e.innerHTML=p.na_bg?'<img src="'+p.na_bg+'" alt="">':dy276_illu('cocoa')});
  }else{
-  set('xhsOwnName',function(e){e.textContent=p.na_name});
+  set('xhsOwnName',function(e){try{e.textContent=nick259Get('小红书','me',p.na_name)||p.na_name}catch(_){e.textContent=p.na_name}});
   set('xhsOwnId',function(e){e.innerHTML='小红书号：'+dy276_esc(p.id)+'<br>IP：'+dy276_esc(p.city)});
   set('xhsOwnBio',function(e){e.textContent=p.bio});
   set('xhsOwnTags',function(e){e.innerHTML=p.tag?'<span>'+dy276_esc(p.tag)+'</span>':''});
@@ -46016,19 +46020,22 @@ function xh277ProfTx(app){return app==='dy'
  ?{edit:'编辑主页',settings:'设置',menuSec:'我的',splashRow:'开屏图设置',splash:'开屏图',splashSub:'打开仿抖音时先看到的那张',preset:'预设',na_custom:'自定义',upload:'上传更换',reset:'恢复预设',preview:'预览开屏',splashNote:'换好立刻预览给你看。换好会存进设置。',save:'保存',saved:'保存好了，主页更新了',na_name:'名字',idLab:'抖音号',bio:'简介',city:'城市',tag:'标签',bgChange:'更换背景图',avaChange:'点头像更换',avaRemove:'移除头像',bgRemove:'恢复默认背景',namePh:'你的名字',idPh:'字母、数字、下划线',bioPh:'介绍一下自己',cityPh:'你所在的城市',tagPh:'例如：只陪一个人',note:'保存后立刻显示在你的主页上。保存后存进你的账号。',nameEmpty:'名字不能为空',idBad:'抖音号只能用字母、数字、下划线和点'}
  :{edit:'编辑主页',settings:'设置',menuSec:'我的',splashRow:'开屏图设置',splash:'开屏图',splashSub:'打开仿小红书时先看到的那张',preset:'预设',na_custom:'自定义',upload:'上传更换',reset:'恢复预设',preview:'预览开屏',splashNote:'换好立刻预览给你看。换好会存进设置。',save:'保存',saved:'保存好了，主页更新了',na_name:'名字',idLab:'小红书号',bio:'简介',city:'城市',tag:'标签',bgChange:'更换背景图',avaChange:'点头像更换',avaRemove:'移除头像',bgRemove:'恢复预设背景',namePh:'你的名字',idPh:'字母、数字、下划线',bioPh:'介绍一下自己',cityPh:'你所在的城市',tagPh:'例如：只陪一个人',note:'保存后立刻显示在你的主页上。保存后存进你的账号。',nameEmpty:'名字不能为空',idBad:'小红书号只能用字母、数字、下划线和点'}}
 function xh277ProfAvaHtml(app,size){var p=xh277Prof[app];
+ var _src='';try{_src=av259Get('小红书','me',p.avatar||'')}catch(e){_src=p.avatar||''}
+ if(_src===DEF_AV&&!p.avatar)_src='';
+ var _nm=p.na_name;try{_nm=nick259Get('小红书','me',p.na_name)||p.na_name}catch(e){}
  return '<span class="avatar a-me" style="width:'+size+'px;height:'+size+'px">'
- +(p.avatar?'<img src="'+p.avatar+'" alt="">':xh277_esc((p.na_name||'我').charAt(0)||'我'))+'</span>'}
+ +(_src?'<img src="'+_src+'" alt="">':xh277_esc((_nm||'我').charAt(0)||'我'))+'</span>'}
 function xh277_applyProf(app){var p=xh277Prof[app],el;
  function set(id,fn){el=document.getElementById(id);if(el)fn(el)}
  if(app==='dy'){
-  set('dyOwnName',function(e){e.textContent=p.na_name});
+  set('dyOwnName',function(e){try{e.textContent=nick259Get('抖音','me',p.na_name)||p.na_name}catch(_){e.textContent=p.na_name}});
   set('dyOwnId',function(e){e.textContent='抖音号：'+p.id});
   set('dyOwnBio',function(e){e.textContent=p.bio});
   set('dyOwnTags',function(e){e.innerHTML=[p.city,p.tag].filter(function(x){return x}).map(function(x){return '<span>'+xh277_esc(x)+'</span>'}).join('')});
   set('dyOwnAvaWrap',function(e){e.innerHTML='<span class="ring">'+xh277ProfAvaHtml('dy',92)+'</span><span class="gplus">'+xh277_ico('plus')+'</span>'});
   set('dyOwnBg',function(e){e.innerHTML=p.na_bg?'<img src="'+p.na_bg+'" alt="">':xh277_illu('cocoa')});
  }else{
-  set('xhsOwnName',function(e){e.textContent=p.na_name});
+  set('xhsOwnName',function(e){try{e.textContent=nick259Get('小红书','me',p.na_name)||p.na_name}catch(_){e.textContent=p.na_name}});
   set('xhsOwnId',function(e){e.innerHTML='小红书号：'+xh277_esc(p.id)+'<br>IP：'+xh277_esc(p.city)});
   set('xhsOwnBio',function(e){e.textContent=p.bio});
   set('xhsOwnTags',function(e){e.innerHTML=p.tag?'<span>'+xh277_esc(p.tag)+'</span>':''});
