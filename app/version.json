@@ -1,14 +1,14 @@
 {
- "versionCode": 418,
- "versionName": "20261226-312",
+ "versionCode": 419,
+ "versionName": "20261226-313",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了桌面小组件被裁边、内容挤压的问题：胶囊卡和情侣音乐卡的头像、文字和播放器都完整显示，不再被裁掉。修复了底部 dock 里出现奇怪小白点的问题。数据和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-312。",
- "webVersion": "20261226-312",
- "swVer": 471,
- "size": 2966729,
- "sha256": "ad8ec4d455a2d42682b0567dc70a24cdfaf2f9f9d8143cb44afe32076f559ca6"
+ "notes": "修复了存储空间不足、聊天记录退出再进来消失的问题：聊天只存大容量主库，不再降级挤小存储；镜像限额瘦身，落盘分片、聊天优先，之前降级期间的新聊天开机会自动联集找回。数据和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-313。",
+ "webVersion": "20261226-313",
+ "swVer": 472,
+ "size": 2970825,
+ "sha256": "30d389514c40af45abe439bce62e190a61ad18fd1c287acb6618a2aba00a8d92"
 }
