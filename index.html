@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-321">
+<meta name="sy-version" content="20261226-322">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -69,7 +69,8 @@ try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message
 /* SW 注册在页尾（20261225-28 恢复版：head 早期注册在 APP WebView/慢设备上会干扰启动，已撤） */
 /* 修复载入：注销 SW+只清程序外壳缓存后直拉新版。梦角/聊天在
    localStorage/IndexedDB，不受影响；绝不清网站数据。 */
-window.__syRepairLoad=function(){/* 20261225-44：只用 fetch 拉新版写进当前页，绝不导航主框架
+window.__syAutoReload322=function(manual){try{var _at=+localStorage.getItem('sy_auto_reload322_at')||0;if(!manual&&Date.now()-_at<600000)return false;localStorage.setItem('sy_auto_reload322_at',String(Date.now()));return true}catch(e){return !!manual}};
+window.__syRepairLoad=function(manual322){/* 20261225-44：只用 fetch 拉新版写进当前页，绝不导航主框架
    （导航到连不上的原站会落到原生「没能载入」页）。停滞超时：还在下就不掐。 */
 if(window.__syRepairing)return;window.__syRepairing=1;var tries=0;
 function done(){window.__syRepairing=0}
@@ -93,13 +94,13 @@ return step()}
 return r.text().then(function(t){scan317(t||'');return meta317})}).then(function(m317){if(stall)clearTimeout(stall);
 if(!m317||m317.len<500000||!m317.main||!m317.end||!/<\/html>\s*$/.test(m317.tail))throw 0;
 var _rv=m317.ver;try{if(_rv&&sessionStorage.getItem('sy_repair_ver')===_rv&&window.__appReady!==1&&document.getElementById('mainApp')){done();hint('载入还没成功，点封面重新载入');if(window.__syShowCover)window.__syShowCover();return}if(_rv)sessionStorage.setItem('sy_repair_ver',_rv)}catch(_){}
-done();location.replace(location.pathname+'?syboot='+Date.now())}).catch(function(){if(stall)clearTimeout(stall);setTimeout(attempt,800)})}
+if(!window.__syAutoReload322(manual322)){done();hint('载入还没成功，点封面重新载入');if(window.__syShowCover)window.__syShowCover();try{var _sp322=document.getElementById('sySplash');if(_sp322)_sp322.onclick=function(){window.__syRepairLoad(1)}}catch(_){}return}done();location.replace(location.pathname+'?syboot='+Date.now())}).catch(function(){if(stall)clearTimeout(stall);setTimeout(attempt,800)})}
 attempt()};
 function uiVisible(){var g=el('syGate');if(vis(g)&&!g.classList.contains('sy-gate-hide'))return true;var l=el('lockScreen');if(vis(l)&&!l.classList.contains('hidden')&&!l.classList.contains('booting'))return true;if(window.__appReady){/* 使用中绝不误报（20261225-35）：进任何 APP 后桌面会隐藏，
    只认 homeScreen 会把正常使用误判成没载入。任一 *Screen 可见都算界面已出来。 */
   try{var ss=document.querySelectorAll('[id$="Screen"]');for(var i=0;i<ss.length;i++){if(ss[i].id!=='lockScreen'&&vis(ss[i]))return true}}catch(_){}}
  return false}
-function showCover(){try{if(window.__syHideT){clearTimeout(window.__syHideT);window.__syHideT=0}document.documentElement.classList.remove('sy-ready');var sp=el('sySplash');if(sp){sp.style.display='';sp.classList.remove('sy-fade');sp.style.pointerEvents='';window.__xzSplashPending=true}}catch(_){}}
+function showCover(){try{var _sp0=el('sySplash');if(_sp0&&_sp0.style.display!=='none'&&!_sp0.classList.contains('sy-fade'))return;if(window.__syHideT){clearTimeout(window.__syHideT);window.__syHideT=0}document.documentElement.classList.remove('sy-ready');var sp=el('sySplash');if(sp){sp.style.display='';sp.classList.remove('sy-fade');sp.style.pointerEvents='';window.__xzSplashPending=true}}catch(_){}}
 window.__syShowCover=showCover;
 function mainComplete317(){if(window.__syMainComplete317)return true;try{var m=el('mainApp');if(m){var t=m.textContent||'';if(t.indexOf('SY_MAIN_END')>=0&&t.indexOf('window.__appReady=1')>=0){window.__syMainComplete317=1;return true}}}catch(e){}return false}
 function showRescue(){if(document.readyState==='loading')return;if(mainComplete317()){if(!window.__syBooted&&!uiVisible())showCover();return}/*317 主程式完整只是資料載入慢:不整檔重拉不重載,避免iOS反覆崩潰循環*//*270 解析中不救援重載*/ /* 20261226-63：无救援卡；界面没真出来就恢复封面并自动直拉完整版，绝不裸白。 */
@@ -118,7 +119,7 @@ function hideSplash(){/* 20261225-44：主程序没就绪、登录门也没出�
    （关了只剩白屏，就是卡封面和白屏来回）。先记下想进入，就绪后自动进。 */
  var g=el('syGate');var gateVisible=vis(g)&&!g.classList.contains('sy-gate-hide');
  if(!window.__appReady&&!gateVisible){window.__syEnterPending=1;window.__syHintLock=1;var lh=el('syLoadHint');if(lh)lh.textContent='正在载入私屿，请稍候…';return}
- var x=el('sySplash');if(x){x.classList.add('sy-fade');x.style.pointerEvents='none';if(window.__syHideT)clearTimeout(window.__syHideT);window.__syHideT=setTimeout(function(){window.__syHideT=0;x.style.display='none';window.__xzSplashPending=false},520)}}
+ var x=el('sySplash');if(x&&x.style.display!=='none'&&!x.classList.contains('sy-fade')){x.classList.add('sy-fade');x.style.pointerEvents='none';if(window.__syHideT)clearTimeout(window.__syHideT);window.__syHideT=setTimeout(function(){window.__syHideT=0;x.style.display='none';window.__xzSplashPending=false},520)}}
 window.__syHideSplash=hideSplash;
 /* 进入按钮 head 早期委托绑定：开屏脚本/主程序还没下载到、华为 WebView click 不灵时，touchend/pointerup 也能无条件关开屏 */
 ['click','touchend','pointerup'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;while(t&&t!==document){if(t.id==='syEnterBtn'||t.id==='syEnterBtn2'||t.id==='syBootEnter'){hideSplash();return}t=t.parentNode}},true)});
@@ -12473,7 +12474,7 @@ if(started&&window.__lsxDegraded&&shim){ /*253 IDB晚到:把降級期間寫進lo
   var p=shim.flush?shim.flush():Promise.resolve();
   Promise.resolve(p).then(function(){location.reload()});return;
  }}catch(e){}}
-start(shim);try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}).catch(function(){_inFlight317=false;if(started)return;try{syHint('资料都在，正在自动重试，不要清除网站数据')}catch(e){}setTimeout(attempt,Math.min(4000,800*n))}); /*313 不降級,退避重試到IDB回來*/
+start(shim);try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}).catch(function(){_inFlight317=false;if(started)return;try{syHint('资料都在，正在自动重试，不要清除网站数据')}catch(e){}setTimeout(attempt,Math.min(15000,800*n))}); /*313 不降級,退避重試到IDB回來*/
 }
 attempt();
 /* 退到后台 / 关闭页面前，立刻把待写入的数据落盘 */
@@ -35884,7 +35885,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-321*/
+/*SY_MAIN_END_20261230-322*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -35960,7 +35961,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-321',SY_SW_VER=480;
+var SY_VERSION='20261226-322',SY_SW_VER=481;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -35986,7 +35987,7 @@ function editableBusy(){
 try{
  if(localStorage.getItem('sy_seen_version')!==SY_VERSION){
   localStorage.setItem('sy_seen_version',SY_VERSION);
-  localStorage.removeItem('sy_upd_guard');
+  if(Date.now()-(+localStorage.getItem('sy_auto_reload322_at')||0)>600000)localStorage.removeItem('sy_upd_guard'); /*322 版本翻來翻去不清防循環*/
  }
 }catch(e){}
 function guard(){
@@ -36002,7 +36003,7 @@ function guardBump(){
 }
 function doReload(v,manual){
  if(reloading)return;reloading=true;
- guardBump();
+ guardBump();try{localStorage.setItem('sy_auto_reload322_at',String(Date.now()))}catch(e){}
  try{
   sessionStorage.setItem('sy_resume_until',String(Date.now()+5*60*1000));
   var cur=document.querySelector('.screen.active');
@@ -36058,6 +36059,7 @@ function maybeReload(v,opts){
  /* 使用中：小药丸提示+闲置20秒后自动更新，不打断打字/聊天/设置 */
  if(!canApply(manual)){if(!manual){showUpdPill();clearTimeout(updTimer);updTimer=setTimeout(function(){if(pendingVer&&!reloading)maybeReload(pendingVer,{manual:false})},21000)}return}
  if(!manual&&guard().n>=2)return; /* 30分钟内已自动刷2次还没升上去：停手，不循环 */
+ try{if(!manual&&Date.now()-(+localStorage.getItem('sy_auto_reload322_at')||0)<600000)return}catch(e){} /*322 與進站修復共用自動重載預算*/
  try{
   var lastAuto=Number(localStorage.getItem('sy_last_auto_reload')||0);
   if(!manual&&!inBoot()&&lastAuto&&Date.now()-lastAuto<10*60*1000)return;

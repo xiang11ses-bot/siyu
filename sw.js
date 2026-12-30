@@ -2,7 +2,7 @@
  * 原則:有快取殼立刻進站(絕不等網路),新版背景下好下次換;
  * 殼完整性驗證後才寫快取,截斷殼永不餵頁面;資產快取優先,
  * assets/(塔羅拆檔)進 runtime 快取跨版保留,離線照用。 */
-const VERSION='v480';
+const VERSION='v481';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -24,7 +24,7 @@ const OFFLINE_HTML='<!doctype html><meta charset="utf-8">'
   +'<body style="font-family:-apple-system,sans-serif;text-align:center;padding:30vh 24px 0;'
   +'color:#4a4066;background:#f6f7f9">正在载入私屿…<br>'
   +'<span style="font-size:13px;color:#8a81a3">资料不会丢，不要清除网站数据。</span>'
-  +'<script>setTimeout(function(){location.replace(location.pathname+"?syboot="+Date.now())},4000)<\/script></body>';
+  +'<br><br><button onclick="location.replace(location.pathname+\'?syboot=\'+Date.now())" style="padding:12px 28px;border:0;border-radius:999px;background:#222;color:#fff;font-size:15px">重新载入</button></body>';
 const offlineRes=()=>new Response(OFFLINE_HTML,
   {status:200,headers:{'Content-Type':'text/html;charset=utf-8'}});
 
