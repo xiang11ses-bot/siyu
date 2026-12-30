@@ -2,7 +2,7 @@
  * 原則:有快取殼立刻進站(絕不等網路),新版背景下好下次換;
  * 殼完整性驗證後才寫快取,截斷殼永不餵頁面;資產快取優先,
  * assets/(塔羅拆檔)進 runtime 快取跨版保留,離線照用。 */
-const VERSION='v448';
+const VERSION='v449';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -191,8 +191,11 @@ async function handleNavigate(event){
     /*288 凍結壞殼(-285/-286)絕不再餵:等久一點查版,查不到也直接拉比它新的殼,
       拉不到(離線)才退回快取;正常殼維持快進站*/
     const bad=cached.ver===20261226285||cached.ver===20261226286;
-    const latest=await race(latestVer(bad?9000:1500),bad?9500:1800,0);
-    if(cached.ver&&((latest&&latest>cached.ver)||bad)){
+    /*290 正常殼立刻進站絕不等網路查版,新版背景下好提示/下次換;
+      只有凍結壞殼才前景查版拉新殼,離線退回快取(288語意保留)*/
+    if(!bad){event.waitUntil(updateShell(cached.ver));return cached.res}
+    const latest=await race(latestVer(9000),9500,0);
+    if(cached.ver&&bad){
       const got=await fetchShell(latest>cached.ver?latest:cached.ver+1);
       if(got&&got.ver>cached.ver){
         event.waitUntil(cacheShell(got));
