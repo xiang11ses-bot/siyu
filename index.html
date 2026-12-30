@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-281">
+<meta name="sy-version" content="20261226-282">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -3035,6 +3035,165 @@ body{background:#eceef2}
 @keyframes klFly{0%{transform:translateY(40px) scale(.8);opacity:0}25%{opacity:1;transform:translateY(0) scale(1)}100%{transform:translate(90px,-240px) scale(.45) rotate(18deg);opacity:0}}
 </style>
 
+<style id="wx-chat-beauty">
+/* 微信聊天室美化：浅色 / 深色（自定义气泡 CSS 与聊天背景仍优先） */
+#chatScreen{--wxb-bg:#ededed;--wxb-bar:#f7f7f7;--wxb-line:#e3e3e3;--wxb-ink:#111;--wxb-sub:#8a8a8a;--wxb-me:#95ec69;--wxb-him:#fff;--wxb-input:#fff;--wxb-pill:rgba(255,255,255,.55);--wxb-pill-ink:#6a7268;--wxb-pill-me-ink:#49603f;--wxb-sys:rgba(255,255,255,.72);--wxb-sys-line:rgba(0,0,0,.08);--wxb-trans:#3a3a3a;color:var(--wxb-ink)}
+#chatScreen.wx-dark{--wxb-bg:#111;--wxb-bar:#191919;--wxb-line:#262626;--wxb-ink:#ededed;--wxb-sub:#8f8f8f;--wxb-me:#07c160;--wxb-him:#2c2c2c;--wxb-input:#2c2c2c;--wxb-pill:rgba(255,255,255,.14);--wxb-pill-ink:#c9c9c9;--wxb-pill-me-ink:#d7efce;--wxb-sys:rgba(44,44,44,.82);--wxb-sys-line:rgba(255,255,255,.1);--wxb-trans:#3a3a3a}
+#chatScreen .appbar{position:relative;display:grid;grid-template-columns:56px 1fr 56px;align-items:center;height:52px;padding:0;background:var(--wxb-bar);border-bottom:1px solid var(--wxb-line);color:var(--wxb-ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+#chatScreen .appbar button{color:var(--wxb-ink);background:transparent;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wxBackList{position:static;transform:none;justify-self:start;margin-left:8px;z-index:1;width:40px;height:40px;padding:0;font-size:30px;line-height:1;text-align:left}
+#chatTitle{position:static;transform:none;justify-self:center;max-width:100%;min-width:0;text-align:center;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.wx-head-actions{position:static;transform:none;justify-self:end;margin-right:8px;z-index:1;display:flex;align-items:center;justify-content:flex-end}
+.wx-head-actions button{width:38px;height:40px;padding:0;font-size:20px;line-height:1}
+#chatSettingsOpen{font-size:21px;letter-spacing:-2.5px;text-indent:-2.5px}
+#chatScreen{overflow:hidden!important;background-color:var(--wxb-bg);background-image:var(--chatwall,none);background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+#chatScreen .chat-body{background-color:transparent!important;background-image:none!important;background-repeat:no-repeat!important;gap:8px;padding:12px 12px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#chatScreen .chat-date{color:var(--wxb-sub);font-size:12px;margin:8px 0 14px}
+#chatScreen #messages{gap:14px;flex:none}
+#chatScreen .chat-message>img.av,#chatScreen .chat-message>.av-fallback{width:38px;height:38px;border-radius:6px;flex:none;object-fit:cover;background:#e8e8e8}
+#chatScreen .chat-message>.av-fallback{display:grid;place-items:center;color:#8a8f98;font-size:15px;font-weight:600}
+#chatScreen .chat-message.mine>img.av,#chatScreen .chat-message.mine>.av-fallback{margin-top:0}
+#chatScreen .chat-message:not(.mine):has(>div>.chat-name)>img.av,#chatScreen .chat-message:not(.mine):has(>div>.chat-name)>.av-fallback{margin-top:17px}#chatScreen .chat-message:not(:has(>div>.chat-name))>img.av,#chatScreen .chat-message:not(:has(>div>.chat-name))>.av-fallback{margin-top:0!important;align-self:flex-start!important}
+#chatScreen .chat-bubble:before{top:14px;left:-4px;border-width:4px}
+#chatScreen .chat-message.mine .chat-bubble:before{right:-4px;border-width:4px}
+#chatScreen .chat-msg-time,#chatScreen .rd-tag{display:none!important}
+#chatScreen .chat-message .rd-tag.wx-rd-hide{display:none}
+#chatScreen .chat-message{display:flex;flex-direction:row;width:100%;max-width:100%;box-sizing:border-box;gap:8px;flex:none;align-self:stretch;justify-content:flex-start;margin-left:0;margin-right:0}
+/* mine 是 row-reverse：主軸起點在右，justify 必須 flex-start 才靠右（flex-end 會整組跑左） */
+#chatScreen .chat-message.mine{flex-direction:row-reverse;justify-content:flex-start}
+#chatScreen .chat-message>img.av{width:38px;height:38px;border-radius:6px;margin-top:18px;background:#ddd}
+#chatScreen .chat-col{display:flex;flex-direction:column;align-items:flex-start;flex:0 1 auto;width:fit-content;min-width:0;max-width:min(74vw,340px)}
+#chatScreen .chat-message.mine .chat-col{align-items:flex-end}
+#chatScreen .chat-col>.chat-name,#chatScreen .chat-col>.chat-quote,#chatScreen .chat-col>.chat-translation,#chatScreen .chat-col>.rd-tag,#chatScreen .chat-col>.chat-msg-time,#chatScreen .chat-col>.chat-petcard-tag{display:block;width:fit-content;max-width:min(72vw,330px);box-sizing:border-box}
+#chatScreen .chat-message.mine .chat-col>.chat-name,#chatScreen .chat-message.mine .chat-col>.chat-quote,#chatScreen .chat-message.mine .chat-col>.chat-translation,#chatScreen .chat-message.mine .chat-col>.rd-tag,#chatScreen .chat-message.mine .chat-col>.chat-msg-time,#chatScreen .chat-message.mine .chat-col>.chat-petcard-tag{margin-left:auto}
+#chatScreen .chat-col{text-align:left}
+#chatScreen .chat-message.mine .chat-col{text-align:right}
+#chatScreen .chat-col>.chat-bubble{display:block;width:fit-content;min-width:0;max-width:min(74vw,340px);align-self:flex-start;flex:none;text-align:left;box-sizing:border-box}
+#chatScreen .chat-message.mine .chat-col>.chat-bubble{align-self:flex-end}
+#chatScreen .chat-col>.chat-quote,#chatScreen .chat-col>.chat-translation,#chatScreen .chat-col>.chat-name{align-self:flex-start;flex:none}
+#chatScreen .chat-message.mine .chat-col>.chat-quote,#chatScreen .chat-message.mine .chat-col>.chat-translation,#chatScreen .chat-message.mine .chat-col>.chat-name{align-self:flex-end}
+#chatScreen .chat-col>.chat-money,#chatScreen .chat-col>.chat-cg,#chatScreen .chat-col>.tg-card,#chatScreen .chat-col>.mu-card,#chatScreen .chat-col>.o6-lc{max-width:100%}
+#chatScreen .chat-col>.chat-img,#chatScreen .chat-col>.chat-sticker{width:fit-content;max-width:100%}
+#chatScreen .chat-message.mine .chat-col>.chat-money,#chatScreen .chat-message.mine .chat-col>.chat-cg,#chatScreen .chat-message.mine .chat-col>.tg-card,#chatScreen .chat-message.mine .chat-col>.mu-card,#chatScreen .chat-message.mine .chat-col>.o6-lc,#chatScreen .chat-message.mine .chat-col>.chat-img,#chatScreen .chat-message.mine .chat-col>.chat-sticker{margin-left:auto}
+#chatScreen .chat-name{align-self:flex-start;max-width:100%;margin:0 2px 3px;color:var(--wxb-sub);font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chatScreen .chat-message.mine .chat-name{align-self:flex-end;text-align:right}
+#chatScreen .chat-bubble{border-radius:6px;padding:9px 12px;background:var(--wxb-him);color:var(--wxb-ink);box-shadow:none;line-height:1.45;width:fit-content;min-width:0;max-width:min(74vw,340px);box-sizing:border-box;overflow-wrap:anywhere}
+#chatScreen .chat-col>.chat-bubble.voice-b{display:flex;align-items:center;gap:8px;width:fit-content;min-width:0;max-width:min(62vw,260px);flex-wrap:wrap;text-align:left}
+#chatScreen .chat-bubble.voice-b .v-play,#chatScreen .chat-bubble.voice-b .v-dur{flex:none;white-space:nowrap}
+#chatScreen .chat-col>.chat-quote,#chatScreen .chat-col>.chat-translation{width:fit-content!important;min-width:0;max-width:min(72vw,330px);box-sizing:border-box}
+#chatScreen .chat-bubble:before{top:12px;left:-5px;border-width:5px;border-right-color:var(--wxb-him)}
+#chatScreen .chat-message.mine .chat-bubble{background:var(--wxb-me);color:#111}
+#chatScreen.wx-dark .chat-message.mine .chat-bubble{color:#fff}
+#chatScreen .chat-message.mine .chat-bubble:before{left:auto;right:-5px;border-width:5px;border-left-color:var(--wxb-me)}
+#chatScreen .chat-quote{max-width:min(72vw,330px);margin-top:5px;padding:4px 10px;border-radius:999px;background:var(--wxb-pill);color:var(--wxb-pill-ink);font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(6px) saturate(1.2);-webkit-backdrop-filter:blur(6px) saturate(1.2)}
+/* 引用胶囊：气泡下方独立浅灰胶囊 Reply @名字，不跟随气泡色（不要绿色），深色用灰白半透明 */
+#chatScreen .chat-message:not(.mine) .chat-quote{background:rgba(233,233,233,.88);color:#767676}
+#chatScreen .chat-message.mine .chat-quote{background:rgba(233,233,233,.88);color:#767676}
+#chatScreen.wx-dark .chat-message:not(.mine) .chat-quote{background:rgba(255,255,255,.16);color:#c9c9c9}
+#chatScreen.wx-dark .chat-message.mine .chat-quote{background:rgba(255,255,255,.16);color:#c9c9c9}
+.bub-prev .chat-quote{margin-top:5px;padding:4px 10px;border-radius:999px;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(233,233,233,.88);color:#767676}
+.bub-prev .chat-message.mine .chat-quote{background:rgba(233,233,233,.88);color:#767676}
+#chatScreen .chat-translation{max-width:min(72vw,330px);margin-top:5px;padding:4px 9px;border-radius:5px;background:var(--wxb-trans);color:#fff;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#chatScreen .chat-sys{flex:none;margin:0 auto;padding:5px 13px;border:1px solid var(--wxb-sys-line);border-radius:999px;background:var(--wxb-sys);color:var(--wxb-sub);font-size:12px;line-height:1.4}
+#chatScreen #chatBody.wall-dark .chat-date,#chatScreen #chatBody.wall-dark .chat-name,#chatScreen #chatBody.wall-dark .chat-msg-time,#chatScreen #chatBody.wall-dark .rd-tag{color:rgba(255,255,255,.9);text-shadow:0 1px 4px rgba(0,0,0,.75)}
+#chatScreen .chat-msg-time,#chatScreen .rd-tag{color:var(--wxb-sub)}
+#chatScreen .chat-img img,#chatScreen .chat-sticker img{border-radius:6px}
+#chatScreen.wx-dark .chat-sticker.gone{color:#aaa}
+#chatScreen.wx-dark .chat-money.back{--mc:#555;--mc2:#4a4a4a}
+#chatScreen.wx-dark .chat-money.tfx.back{background:#3a3a3a;color:#ddd}
+#chatScreen.wx-dark .chat-cg,#chatScreen.wx-dark .tg-card,#chatScreen.wx-dark .mu-card{background:#242424;border-color:#333;color:#e8e8e8;box-shadow:none}
+#chatScreen .quote-bar{background:var(--wxb-bar);border-top:1px solid var(--wxb-line);color:var(--wxb-sub)}
+#chatScreen .quote-bar button{color:var(--wxb-sub)}
+#chatScreen .chat-compose{gap:7px;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:var(--wxb-bar);border-top:1px solid var(--wxb-line);color:var(--wxb-ink)}
+#chatScreen .chat-compose button{flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#chatScreen .wx-voice-btn{flex:none;flex-shrink:0;width:34px;height:34px;min-width:34px;min-height:34px;aspect-ratio:1/1;padding:0;box-sizing:border-box;border:1.5px solid var(--wxb-ink);border-radius:50%;background:transparent;color:var(--wxb-ink);display:grid;place-items:center}
+#chatScreen .wx-voice-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+#chatScreen .chat-compose input{flex:1 1 auto;min-width:0;height:40px;box-sizing:border-box;border:0;border-radius:6px;padding:9px 11px;background:var(--wxb-input);color:var(--wxb-ink);font-size:16px;outline:none}
+#chatScreen .chat-compose input::placeholder{color:#9a9a9a}
+#chatScreen .chat-compose button.wx-hold-btn{flex:1 1 auto;width:auto;min-width:0;white-space:nowrap;height:40px;border:0;border-radius:6px;background:var(--wxb-input);color:var(--wxb-ink);font-size:15px;font-weight:600;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
+#chatScreen .chat-compose.recording .wx-hold-btn{background:#d9d9d9;color:#111}
+#chatScreen.wx-dark .chat-compose.recording .wx-hold-btn{background:#3a3a3a;color:#fff}
+#chatScreen .chat-compose button.emo{width:34px;height:34px;padding:0;border:0;background:transparent;color:var(--wxb-ink)}
+#chatScreen .chat-compose button.emo svg{width:29px;height:29px}
+#chatScreen .chat-compose button.plus{width:31px;height:31px;border:1.6px solid var(--wxb-ink);border-radius:50%;background:transparent;color:var(--wxb-ink);font-size:23px;font-weight:300}
+#chatScreen .chat-compose #messageSend{height:36px;padding:0 14px;border:0;border-radius:6px;background:#07c160;color:#fff;font-size:15px}
+#chatScreen .plus-menu{background:var(--wxb-bar);border-top:1px solid var(--wxb-line)}
+#chatScreen .plus-menu button{color:var(--wxb-sub)}
+#chatScreen .plus-menu .pi{background:var(--wxb-input);color:var(--wxb-ink);box-shadow:none;border:1px solid var(--wxb-line)}
+#chatScreen .sticker-panel{background:var(--wxb-bar);border-top:1px solid var(--wxb-line);color:var(--wxb-ink)}
+#chatScreen .sticker-head{color:var(--wxb-sub)}
+#chatScreen .sticker-head button{background:var(--wxb-pill);color:var(--wxb-pill-ink)}
+#chatScreen .wx-chat-menu{position:absolute;top:56px;right:10px;z-index:20;display:flex;flex-direction:column;min-width:168px;padding:6px;border-radius:12px;background:var(--wxb-bar);border:1px solid var(--wxb-line);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+#chatScreen .wx-chat-menu button{border:0;background:transparent;text-align:left;padding:11px 12px;font-size:15px;color:var(--wxb-ink);border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#chatScreen .wx-chat-menu button:active{background:var(--wxb-pill)}
+.wx-theme-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.wx-theme-pills button{border:1px solid #e4e4e4;background:#f7f7f7;color:#333;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+.wx-theme-pills button.on{background:#07c160;border-color:#07c160;color:#fff;font-weight:600}
+/* ===== 微信訊息幾何硬化：方向/寬度/對齊不被自訂氣泡 CSS 拉跑（外觀仍可自訂） ===== */
+#chatScreen #messages{display:flex!important;flex-direction:column!important;width:100%!important;box-sizing:border-box!important}
+#chatScreen .chat-message{display:flex!important;flex-direction:row!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;justify-content:flex-start!important;margin-left:0!important;margin-right:0!important;flex:none!important}
+#chatScreen .chat-message.mine{flex-direction:row-reverse!important;justify-content:flex-start!important}
+#chatScreen .chat-message>.av{flex:none!important;width:38px!important;height:38px!important}
+#chatScreen .chat-message.mine>.av{margin-top:0!important;margin-left:0!important;margin-right:0!important}
+#chatScreen .chat-message:not(.mine)>.av{margin-top:17px!important;margin-left:0!important;margin-right:0!important}
+#chatScreen .chat-col{display:flex!important;flex-direction:column!important;width:fit-content!important;min-width:0!important;max-width:min(74vw,340px)!important;flex:0 1 auto!important;margin-left:0!important;margin-right:0!important}
+#chatScreen .chat-message:not(.mine) .chat-col{align-items:flex-start!important}
+#chatScreen .chat-message.mine .chat-col{align-items:flex-end!important}
+#chatScreen .chat-col>.chat-bubble{width:fit-content!important;min-width:0!important;max-width:min(74vw,340px)!important;flex:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#chatScreen .chat-col>.chat-bubble:not(.voice-b){display:block!important}
+#chatScreen .chat-col>.chat-bubble.voice-b{display:flex!important;min-width:0!important;max-width:min(62vw,260px)!important}
+#chatScreen .chat-message:not(.mine) .chat-col>.chat-bubble{align-self:flex-start!important}
+#chatScreen .chat-message.mine .chat-col>.chat-bubble{align-self:flex-end!important}
+#chatScreen .chat-col>.chat-quote,#chatScreen .chat-col>.chat-translation,#chatScreen .chat-col>.chat-name,#chatScreen .chat-col>.chat-petcard-tag{width:fit-content!important;min-width:0!important;max-width:min(72vw,330px)!important;flex:none!important;box-sizing:border-box!important}
+#chatScreen .chat-message:not(.mine) .chat-col>.chat-quote,#chatScreen .chat-message:not(.mine) .chat-col>.chat-translation,#chatScreen .chat-message:not(.mine) .chat-col>.chat-name{margin-left:0!important;margin-right:auto!important;align-self:flex-start!important}
+#chatScreen .chat-message.mine .chat-col>.chat-quote,#chatScreen .chat-message.mine .chat-col>.chat-translation,#chatScreen .chat-message.mine .chat-col>.chat-name{margin-left:auto!important;margin-right:0!important;align-self:flex-end!important}
+#chatScreen .chat-col>.chat-money,#chatScreen .chat-col>.chat-cg,#chatScreen .chat-col>.tg-card,#chatScreen .chat-col>.mu-card,#chatScreen .chat-col>.o6-lc,#chatScreen .chat-col>.chat-img,#chatScreen .chat-col>.chat-sticker{flex:none!important;max-width:100%!important;box-sizing:border-box!important}
+#chatScreen .chat-message:not(.mine) .chat-col>.chat-money,#chatScreen .chat-message:not(.mine) .chat-col>.chat-cg,#chatScreen .chat-message:not(.mine) .chat-col>.tg-card,#chatScreen .chat-message:not(.mine) .chat-col>.mu-card,#chatScreen .chat-message:not(.mine) .chat-col>.o6-lc,#chatScreen .chat-message:not(.mine) .chat-col>.chat-img,#chatScreen .chat-message:not(.mine) .chat-col>.chat-sticker{margin-left:0!important;margin-right:auto!important;align-self:flex-start!important}
+#chatScreen .chat-message.mine .chat-col>.chat-money,#chatScreen .chat-message.mine .chat-col>.chat-cg,#chatScreen .chat-message.mine .chat-col>.tg-card,#chatScreen .chat-message.mine .chat-col>.mu-card,#chatScreen .chat-message.mine .chat-col>.o6-lc,#chatScreen .chat-message.mine .chat-col>.chat-img,#chatScreen .chat-message.mine .chat-col>.chat-sticker{margin-left:auto!important;margin-right:0!important;align-self:flex-end!important}
+/* ===== 微信深色全頁（列表/通訊錄/發現/我/設定/聊天/輸入欄）＋細輸入欄尺寸 ===== */
+.wx-suite.wx-dark{background:#111;color:#ededed}
+.wx-suite.wx-dark .wx-top{background:#1a1a1a;color:#ededed;border-color:#262626}
+.wx-suite.wx-dark .wx-top-btn,.wx-suite.wx-dark .wx-top-title{color:#ededed}
+.wx-suite.wx-dark .wx-scroll{background:#111}
+.wx-suite.wx-dark .wx-search-box{background:#111}
+.wx-suite.wx-dark .wx-search-input{background:#2c2c2c;color:#ededed}
+.wx-suite.wx-dark .wx-search-input::placeholder{color:#8f8f8f}
+.wx-suite.wx-dark .wx-list-card,.wx-suite.wx-dark .wx-contact-row,.wx-suite.wx-dark .wx-find-row,.wx-suite.wx-dark .wx-me-head,.wx-suite.wx-dark .wx-me-row,.wx-suite.wx-dark .wx-set-group,.wx-suite.wx-dark .wx-set-row{background:#1a1a1a;color:#ededed;border-color:#262626}
+.wx-suite.wx-dark .wx-contact-name,.wx-suite.wx-dark .wx-me-name,.wx-suite.wx-dark .wx-set-row-title{color:#ededed}
+.wx-suite.wx-dark .wx-contact-time,.wx-suite.wx-dark .wx-contact-sub,.wx-suite.wx-dark .wx-me-id,.wx-suite.wx-dark .wx-set-row-sub,.wx-suite.wx-dark .wx-set-sec,.wx-suite.wx-dark .wx-count-foot,.wx-suite.wx-dark .wx-find-arr{color:#8f8f8f}
+.wx-suite.wx-dark .wx-sub-sec{background:#1f1f1f;color:#8f8f8f}
+.wx-suite.wx-dark .wx-find-gap{background:#111}
+.wx-suite.wx-dark .wx-pill-btn{background:#2c2c2c;color:#ededed}
+.wx-suite.wx-dark .wx-pill-btn.on{background:#07c160;color:#fff}
+.wx-suite.wx-dark .wx-set-preview{background:#1a1a1a;border-color:#262626}
+.wx-suite.wx-dark .wx-set-preview b{color:#ededed}
+.wx-suite.wx-dark .wx-set-preview small,.wx-suite.wx-dark .wx-set-note{color:#8f8f8f}
+.wx-suite.wx-dark .wx-font-bar{background:#1a1a1a;color:#ededed}
+.wx-suite.wx-dark .wx-pinbar{background:#1a1a1a;color:#ededed;box-shadow:0 0 0 1px #262626}
+.wx-suite.wx-dark .wx-pin-edit{background:#111}
+.wx-suite.wx-dark .wx-bottom-nav{background:#1a1a1a;border-color:#262626}
+.wx-suite.wx-dark .wx-bottom-nav button{color:#8f8f8f}
+.wx-suite.wx-dark .wx-bottom-nav button.on{color:#07c160}
+/* 細輸入欄尺寸優先於聊天美化（淺/深都一樣） */
+#chatScreen .chat-compose{gap:8px;padding:5px 9px calc(5px + env(safe-area-inset-bottom))}
+#chatScreen .wx-voice-btn{width:27px;height:27px;min-width:27px;min-height:27px;border-width:1.6px}
+#chatScreen .wx-voice-btn svg{width:17px;height:17px;stroke-width:1.9}
+#chatScreen .chat-compose input{height:36px;border-radius:8px;padding:0 10px;font-size:15px;text-align:left;font-weight:400}
+#chatScreen .chat-compose input::placeholder{text-align:left;font-weight:400}
+#chatScreen .chat-compose button.emo{width:27px;height:27px}
+#chatScreen .chat-compose button.emo svg{width:25px;height:25px;stroke-width:1.6}
+#chatScreen .chat-compose button.plus{width:27px;height:27px;border:0;background:transparent;padding:0;display:grid;place-items:center}
+#chatScreen .chat-compose button.plus svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;display:block}
+#chatScreen .chat-compose button.wx-hold-btn{height:36px;border-radius:8px}
+#chatScreen .chat-compose #messageSend{height:32px;border-radius:7px;font-size:14px;padding:0 12px}
+#chatScreen.wx-dark .chat-compose{background:#1a1a1a;border-color:#262626;color:#ededed}
+#chatScreen.wx-dark .chat-compose input{background:#2c2c2c;color:#ededed}
+#chatScreen.wx-dark .chat-compose input::placeholder{color:#8f8f8f}
+#chatScreen.wx-dark .wx-voice-btn{border-color:#ededed;color:#ededed}
+#chatScreen.wx-dark .chat-compose button.emo,#chatScreen.wx-dark .chat-compose button.plus{color:#ededed}
+#chatScreen.wx-dark .plus-menu,#chatScreen.wx-dark .sticker-panel{background:#1a1a1a;border-color:#262626}
+#chatScreen.wx-dark .plus-menu .pi{background:#2c2c2c;color:#ededed;border-color:#333}
+</style>
 <style id="charMgrCss">
 .home-top{display:flex;align-items:center;gap:8px}
 .home-char-btn{flex:none;border:0;border-radius:999px;padding:4px 8px 4px 4px;background:#ffffffcc;color:#3a3d46;font-size:12px;box-shadow:0 2px 10px #0002;display:flex;align-items:center;cursor:pointer}
@@ -4937,6 +5096,37 @@ setInterval(sweep,1500);
 })();
 </script>
 
+
+<style id="grpWx282Css">
+/*282 群聊微信照单聊/自用:方圆角气泡+小尾巴+名字头像+时间条+引用*/
+#groupChatScreen.grp-app-wechat .grp-msg .av{border-radius:var(--grp-av-radius)!important}
+#groupChatScreen.grp-app-wechat .grp-who{font-size:12px;color:#8a8a8a;margin:0 2px 3px}
+#groupChatScreen.grp-app-wechat .grp-bub{position:relative;overflow:visible;border-radius:6px;padding:9px 12px;box-shadow:none;line-height:1.45;font-size:var(--wx-font,15px)}
+#groupChatScreen.grp-app-wechat .grp-msg:not(.mine) .grp-bub::before{content:"";position:absolute;top:12px;left:-7px;width:0;height:0;border:7px solid transparent;border-left:0;border-right-color:#fff}
+#groupChatScreen.grp-app-wechat .grp-msg.mine .grp-bub::before{content:"";position:absolute;top:12px;right:-7px;width:0;height:0;border:7px solid transparent;border-right:0;border-left-color:#95ec69}
+#groupChatScreen.grp-app-wechat.wx-dark .grp-msg:not(.mine) .grp-bub{background:#2c2c2c;color:#ededed}
+#groupChatScreen.grp-app-wechat.wx-dark .grp-msg:not(.mine) .grp-bub::before{border-right-color:#2c2c2c}
+#groupChatScreen.grp-app-wechat.wx-dark .grp-msg.mine .grp-bub{background:#3eb575;color:#0d2417}
+#groupChatScreen.grp-app-wechat.wx-dark .grp-msg.mine .grp-bub::before{border-left-color:#3eb575}
+#groupChatScreen .grp-quote{width:fit-content;max-width:min(72vw,330px);background:rgba(0,0,0,.06);color:#666;border-radius:6px;padding:5px 9px;font-size:12.5px;line-height:1.4;margin:0 0 4px;overflow-wrap:anywhere}
+#groupChatScreen .grp-msg.mine .grp-quote{margin-left:auto}
+#groupChatScreen.wx-dark .grp-quote{background:rgba(255,255,255,.12);color:#bbb}
+#groupChatScreen .wx-time269{align-self:center;margin:2px auto 14px;padding:3px 10px;border-radius:6px;background:rgba(110,110,110,.28);color:#4d4d4d;font-size:12px;line-height:1.5;text-align:center;width:fit-content}
+#grpQuoteBar{display:none;align-items:center;gap:8px;padding:6px 12px;background:rgba(0,0,0,.05);font-size:12.5px;color:#666}
+#grpQuoteBar.show{display:flex}
+#grpQuoteBar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grpQuoteBar button{border:0;background:none;font-size:16px;color:#999;cursor:pointer}
+#groupChatScreen.grp-app-zy{--grp-bg:#f7f7f5;--grp-head:#f7f8fa;--grp-mine:#f7eed9;--grp-mine-text:#23252b;--grp-other:#e9eaee;--grp-other-text:#23252b;--grp-send:#23252b;--grp-radius:3px;--grp-av-radius:50%}
+#groupChatScreen.grp-app-dy{--grp-bg:#161823;--grp-head:#161823;--grp-mine:#2b5cff;--grp-mine-text:#fff;--grp-other:#2a2c3a;--grp-other-text:#fff;--grp-send:#fe2c55;--grp-radius:12px;--grp-av-radius:50%}
+#groupChatScreen.grp-app-dy .grp-head .bk,#groupChatScreen.grp-app-dy .grp-head .tt b,#groupChatScreen.grp-app-dy .grp-head .more{color:#fff}
+#groupChatScreen.grp-app-xh{--grp-bg:#fff;--grp-head:#fff;--grp-mine:#3b7bff;--grp-mine-text:#fff;--grp-other:#f0f0f0;--grp-other-text:#222;--grp-send:#ff2442;--grp-radius:14px;--grp-av-radius:50%}
+</style>
+<style>
+/*282 來電圖標照自用:接聽話筒朝上,拒絕/掛斷朝下橫置;綠左紅右*/
+#declineCall,#acceptCall,#hangupCall,#ibDecline,#ibAccept,#vcHang{display:inline-flex!important;align-items:center;justify-content:center}
+.call-ic{width:28px;height:28px;display:block;flex:0 0 auto;pointer-events:none}
+#ibDecline .call-ic,#ibAccept .call-ic,#vcHang .call-ic{width:22px;height:22px}
+</style>
 <style id="callTop251Css">
 /*251 來電全屏置頂:原 .full-call z30 且困在 .phone isolation 層內,
   被公告/鎖屏/更新條等外層高 z 蓋住,APP 內只剩通知欄。*/
@@ -9979,12 +10169,12 @@ __dt.textContent=__lun?__full+' · '+__lun:__full}}catch(e){}</script>
 </section>
 
 <!-- 来电中 -->
-<div class="inc-banner hidden" id="incBanner"><div class="ib-main" id="ibTap"><img id="ibAv" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23e9ebf0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%2244%22%20fill%3D%22%23b9bec9%22%2F%3E%3Cpath%20d%3D%22M40%20240c0-52%2036-84%2080-84s80%2032%2080%2084z%22%20fill%3D%22%23b9bec9%22%2F%3E%3C%2Fsvg%3E" alt=""><div class="ib-t"><b id="ibName">梦角</b><small id="ibKind">语音通话</small></div></div><button class="red" id="ibDecline">✆</button><button class="green" id="ibAccept">✆</button></div>
+<div class="inc-banner hidden" id="incBanner"><div class="ib-main" id="ibTap"><img id="ibAv" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23e9ebf0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%2244%22%20fill%3D%22%23b9bec9%22%2F%3E%3Cpath%20d%3D%22M40%20240c0-52%2036-84%2080-84s80%2032%2080%2084z%22%20fill%3D%22%23b9bec9%22%2F%3E%3C%2Fsvg%3E" alt=""><div class="ib-t"><b id="ibName">梦角</b><small id="ibKind">语音通话</small></div></div><button class="green" id="ibAccept"><svg class="call-ic call-ic-up" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button><button class="red" id="ibDecline"><svg class="call-ic call-ic-down" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(135 12 12)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button></div>
 <div class="full-call ios-call ringing hidden" id="incomingCall">
 <div class="ic-bg"></div>
 <div class="ic-top"><div class="ic-status" id="incKind"></div><div class="ic-name" id="incName">梦角</div><div class="ic-status" id="incStatus" style="font-size:12px;opacity:.7">来电中…</div></div>
 <img class="ic-av" id="incAvatar" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23e9ebf0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%2244%22%20fill%3D%22%23b9bec9%22%2F%3E%3Cpath%20d%3D%22M40%20240c0-52%2036-84%2080-84s80%2032%2080%2084z%22%20fill%3D%22%23b9bec9%22%2F%3E%3C%2Fsvg%3E" alt="">
-<div class="ic-2"><div class="ic-b"><button class="red" id="declineCall">✆</button><span>拒绝</span></div><div class="ic-b"><button class="green" id="acceptCall">✆</button><span>接听</span></div></div>
+<div class="ic-2"><div class="ic-b"><button class="green" id="acceptCall"><svg class="call-ic call-ic-up" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button><span>接听</span></div><div class="ic-b"><button class="red" id="declineCall"><svg class="call-ic call-ic-down" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(135 12 12)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button><span>拒绝</span></div></div>
 </div>
 
 <!-- 拨出 / 语音通话中 -->
@@ -9998,7 +10188,7 @@ __dt.textContent=__lun?__full+' · '+__lun:__full}}catch(e){}</script>
 <div class="ic-b"><button id="switchVideoCall" aria-label="切换视讯">🎥</button><span>切视频</span></div>
 <div class="ic-b"><button data-t="1" class="mic-btn" aria-label="静音" aria-pressed="false"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/><path class="mic-slash" d="M4.5 4.5l15 15"/></svg></button><span>静音</span></div>
 <div class="ic-b"><button>⋯</button><span>更多</span></div>
-<div class="ic-b"><button class="red" id="hangupCall">✆</button><span id="hangText">结束</span></div>
+<div class="ic-b"><button class="red" id="hangupCall"><svg class="call-ic call-ic-down" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(135 12 12)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button><span id="hangText">结束</span></div>
 <div class="ic-b"><button>⌗</button><span>数字键盘</span></div>
 </div>
 </div>
@@ -10014,7 +10204,7 @@ __dt.textContent=__lun?__full+' · '+__lun:__full}}catch(e){}</script>
 <div class="vc-stage"><img id="vcPortrait" src="" alt="立绘"></div><div class="vc-self hidden" id="vcSelf"><video id="vcSelfVideo" autoplay playsinline muted></video><div class="vc-self-off hidden" id="vcSelfOff">镜头已关</div></div><div class="vc-cam-btns hidden" id="vcCamBtns"><button id="vcCamToggle">关镜头</button><button id="vcCamFlip">翻转</button></div>
 <div class="vc-box" id="vcPet"><span class="vc-tag cname">梦角</span><div class="vc-msgs" id="vcPetMsgs"></div></div>
 <div class="vc-box me" id="vcMe"><span class="vc-tag">你</span><div class="vc-msgs" id="vcMeMsgs"></div></div>
-<div class="vc-input"><textarea rows="1" class="chat-enter-input" id="vcInput" placeholder="说点什么…" maxlength="200" disabled></textarea><button id="vcSend" disabled>↑</button><button class="red" id="vcHang">✆</button></div>
+<div class="vc-input"><textarea rows="1" class="chat-enter-input" id="vcInput" placeholder="说点什么…" maxlength="200" disabled></textarea><button id="vcSend" disabled>↑</button><button class="red" id="vcHang"><svg class="call-ic call-ic-down" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(135 12 12)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button></div>
 </div>
 
 <div class="modal hidden" id="modal"><div class="modal-card" id="modalCard"></div></div>
@@ -10889,7 +11079,7 @@ let callFrom='homeScreen';
 var __scrMem={};
 function __scrSig(el){return el.tagName+'#'+(el.id||'')+'.'+String(el.className||'').replace(/\s+/g,'.')}
 function __scrSkip(el){return /^(chatBody|imBody|moruBody|cxBody|igCBody|thBody|naDMBody|dyFeed|pager)$/.test(el.id||'')||/(^|\s)(zy-body|wb-dm-thread|dy276-dm-body|xh277-dm-body)(\s|$)/.test(String(el.className||''))}
-function __scrSaveEl(root,key){if(!root)return;var m={};try{if(root.scrollTop>0)m.__self=root.scrollTop;root.querySelectorAll('*').forEach(function(el){if(el.scrollTop>0&&el.scrollHeight>el.clientHeight+4&&!__scrSkip(el))m[__scrSig(el)]=el.scrollTop})}catch(e){}__scrMem[key]=m}
+function __scrSaveEl(root,key){if(!root)return;var m={};try{if(root.scrollTop>0)m.__self=root.scrollTop;if(root.querySelectorAll('*').length>500)return;root.querySelectorAll('*').forEach(function(el){if(el.scrollTop>0&&el.scrollHeight>el.clientHeight+4&&!__scrSkip(el))m[__scrSig(el)]=el.scrollTop})}catch(e){}__scrMem[key]=m}
 function __scrRestoreEl(root,key){var m=__scrMem[key];if(!root||!m)return;var apply=function(){try{if(m.__self&&root.scrollTop===0)root.scrollTop=m.__self;root.querySelectorAll('*').forEach(function(el){var v=m[__scrSig(el)];if(v&&el.scrollTop===0&&!__scrSkip(el))el.scrollTop=v})}catch(e){}};apply();requestAnimationFrame(apply);setTimeout(apply,80)}
 function __scrSaveScreen(id){if(id&&id!=='homeScreen'&&id!=='lockScreen'&&id!=='settingsScreen')__scrSaveEl(document.getElementById(id),'scr:'+id)}
 function __scrRestoreScreen(id){if(id&&id!=='homeScreen'&&id!=='lockScreen'&&id!=='settingsScreen')__scrRestoreEl(document.getElementById(id),'scr:'+id)}
@@ -29232,14 +29422,14 @@ try{document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,text
 (function(){
 try{
 const GKEY='l_groups_v1';
-const GAPPS={wechat:'微信',imsg:'iMessage',ig:'Instagram',moru:'moru',threads:'Threads',cx:'传讯',wb:'微博私信'};
+const GAPPS={wechat:'微信',imsg:'iMessage',ig:'Instagram',moru:'moru',threads:'Threads',cx:'传讯',wb:'微博私信',zy:'枕语',dy:'抖音',xh:'小红书'};
 let curGroupId=null,curGroupApp='wechat';
 let gSetMuteBy=null,gSetAdd=false,gSetKickMode=false;
 const gProb=(k,who,def)=>{try{const v=(who&&who!=='me'&&typeof cfg==='function')?cfg(k,who):def;return typeof v==='number'?v:def}catch(e){return def}};
 const gChance=(k,who,def)=>Math.random()*100<gProb(k,who,def);
-function gApplyTheme(el,g){if(!el||!g)return;el.classList.remove('grp-app-wechat','grp-app-imsg','grp-app-ig','grp-app-moru','grp-app-threads','grp-app-cx','grp-app-wb');el.classList.add('grp-app-'+(g.app||'wechat'))}
-const gLoad=()=>{const a=J(GKEY,[]);if(Array.isArray(a))a.forEach(g=>{if(g&&Array.isArray(g.msgs))g.msgs=g.msgs.filter(x=>!syIsEmptyMsg(x))});return Array.isArray(a)?a:[]};
-const gSave=a=>S(GKEY,a);
+function gApplyTheme(el,g){if(!el||!g)return;el.classList.remove('grp-app-wechat','grp-app-imsg','grp-app-ig','grp-app-moru','grp-app-threads','grp-app-cx','grp-app-wb','grp-app-zy','grp-app-dy','grp-app-xh');el.classList.add('grp-app-'+(g.app||'wechat'))}
+let __gCache=null;const gLoad=()=>{if(__gCache)return __gCache;const a=J(GKEY,[]);if(Array.isArray(a))a.forEach(g=>{if(g&&Array.isArray(g.msgs))g.msgs=g.msgs.filter(x=>!syIsEmptyMsg(x))});__gCache=Array.isArray(a)?a:[];return __gCache};
+const gSave=a=>{__gCache=a;S(GKEY,a)};
 const gById=id=>gLoad().find(g=>g.id===id)||null;
 const gNameOf=who=>who==='me'?userName():(charById(who)?charById(who).name:'梦角');
 const gAvOf=who=>who==='me'?meAv():cAvatar(who);
@@ -29560,6 +29750,36 @@ function gMentionBarUpdate(){
  });
  bar.classList.add('show');
 }
+
+let grpQuote=null;
+function gRowEl(g,m,prevTs){
+ const body=$('grpBody');
+ if(m.k==='sys')return mel('div','grp-sys',m.t);
+ const mine=m.from==='me';
+ const row=mel('div','grp-msg'+(mine?' mine':''));
+ const av=mel('img','av');av.loading='lazy';setImg(av,gAvOf(m.from));av.alt=gNameOf(m.from);
+ const col=mel('div','grp-col');
+ const who=mel('div','grp-who',gNameOf(m.from));
+ const role=gRole(g,m.from);
+ if(role)who.append(mel('span','grp-role'+(role==='管理员'?' adm':''),role));
+ col.append(who);
+ if(m.q&&m.q.t)col.append(mel('div','grp-quote',gNameOf(m.q.who)+'：'+m.q.t));
+ if(m.k==='grp_rp'){
+  const claimed=m.claims&&m.claims.me!=null;const done=m.left<=0;
+  const card=mel('button','grp-rp'+(done?' done':''));
+  card.append(mel('div','rp-t','🧧 红包'),mel('div','rp-n',m.note||'恭喜发财，大吉大利'),mel('div','rp-s',done?'已被抢完':claimed?'你已领取 ¥'+(m.claims.me/100).toFixed(2):'拼手气红包 · 还剩 '+m.left+' 个，点击领取'));
+  card.onclick=()=>gRpTap(g.id,m.id);col.append(card);
+ }else if(m.k==='v'){col.append(voiceBubble(m,'grp-bub'))}else{
+  const bub=gRichBubble(g,m.t||'');
+  bub.addEventListener('contextmenu',e=>{e.preventDefault();showModal(c=>{c.append(mel('h3','','消息'));const add=(t,f)=>{const b=btn(t,()=>{closeModal();f()});b.style.cssText='display:block;width:100%;margin:6px 0';c.append(b)};add('引用',()=>{grpQuote={who:m.from,t:String(m.t||'').slice(0,80)};gQuoteBarSync();const inp=$('groupInput');if(inp)inp.focus()});add('复制',()=>{try{navigator.clipboard.writeText(m.t||'')}catch(e){}toast('已复制')});const r=mel('div','row');r.append(btn('取消',closeModal));c.append(r)})});
+  col.append(bub);
+ }
+ row.append(av,col);
+ if(g.app==='wechat'&&typeof wxStripLabel269==='function'&&m.ts){const lab=wxStripLabel269(prevTs||0,m.ts);if(lab){const frag=document.createDocumentFragment();frag.append(mel('div','wx-time269',lab),row);return frag}}
+ return row;
+}
+function gQuoteBarSync(){let bar=$('grpQuoteBar');const comp=$('grpCompose');if(!comp)return;if(!bar){bar=mel('div','');bar.id='grpQuoteBar';comp.before(bar)}bar.replaceChildren();if(!grpQuote){bar.classList.remove('show');return}bar.classList.add('show');bar.append(mel('span','','引用 '+gNameOf(grpQuote.who)+'：'+grpQuote.t),btn('✕',()=>{grpQuote=null;gQuoteBarSync()}))}
+function gAppendRow(g,m){try{const body=$('grpBody');if(!body||!g)return false;const prev=g.msgs.length>1?g.msgs[g.msgs.length-2].ts:0;body.append(gRowEl(g,m,prev));scrollElToBottom(body);return true}catch(e){return false}}
 function renderGroup(){
  ensureGroupScreen();
  const g=gById(curGroupId),body=$('grpBody');if(!body)return;
@@ -29571,27 +29791,7 @@ function renderGroup(){
  const muted=gMutedInfo(g,'me');
  $('grpSub').textContent=(GAPPS[g.app]||'')+'群聊 · 群主 '+gNameOf(g.owner);
  if(g.notice)body.append(mel('div','grp-notice','📢 群公告：'+g.notice));
- g.msgs.forEach(m=>{
-  if(m.k==='sys'){body.append(mel('div','grp-sys',m.t));return}
-  const mine=m.from==='me';
-  const row=mel('div','grp-msg'+(mine?' mine':''));
-  const av=mel('img','av');setImg(av,gAvOf(m.from));av.alt=gNameOf(m.from);
-  const col=mel('div','grp-col');
-  const who=mel('div','grp-who',gNameOf(m.from));
-  const role=gRole(g,m.from);
-  if(role)who.append(mel('span','grp-role'+(role==='管理员'?' adm':''),role));
-  col.append(who);
-  if(m.k==='grp_rp'){
-   const claimed=m.claims&&m.claims.me!=null;
-   const done=m.left<=0;
-   const card=mel('button','grp-rp'+(done?' done':''));
-   card.append(mel('div','rp-t','🧧 红包'),mel('div','rp-n',m.note||'恭喜发财，大吉大利'),
-    mel('div','rp-s',done?'已被抢完':claimed?'你已领取 ¥'+(m.claims.me/100).toFixed(2):'拼手气红包 · 还剩 '+m.left+' 个，点击领取'));
-   card.onclick=()=>gRpTap(g.id,m.id);
-   col.append(card);
-  }else if(m.k==='v'){col.append(voiceBubble(m,'grp-bub'))}else col.append(gRichBubble(g,m.t||''));
-  row.append(av,col);body.append(row);
- });
+ let __prevTs=0;g.msgs.forEach(m=>{body.append(gRowEl(g,m,__prevTs));if(m.ts)__prevTs=m.ts});
  const inp=$('groupInput'),send=$('grpSendBtn');
  if(muted){
   const mins=Math.max(1,Math.ceil((muted.until-Date.now())/60000));
@@ -29600,14 +29800,14 @@ function renderGroup(){
  }else{inp.disabled=false;send.disabled=false;
   const comp=$('grpCompose');
   if(g.app==='wechat'){if(!(comp&&comp.classList.contains('voice-mode')))inp.placeholder='发送消息...';gSyncWxCompose()}
-  else inp.placeholder={imsg:'iMessage信息',ig:'发消息...',moru:'message...',threads:'发消息...',cx:'发消息...',wb:'发私信...'}[g.app]||'发消息…'}
+  else inp.placeholder={imsg:'iMessage信息',ig:'发消息...',moru:'message...',threads:'发消息...',cx:'发消息...',wb:'发私信...',zy:'记录一下此时的奇思妙想',dy:'发消息...',xh:'发消息...'}[g.app]||'发消息…'}
  scrollElToBottom(body);
 }
 try{RENDER.groupChatScreen=renderGroup}catch(e){}
 
 function gPushMsg(gid,m){
  const g=gUpdate(gid,gg=>{gg.msgs.push(m)});
- if(activeScreen==='groupChatScreen'&&curGroupId===gid)renderGroup();
+ if(activeScreen==='groupChatScreen'&&curGroupId===gid){if(!gAppendRow(g,m))renderGroup()}
  else if(g&&m&&m.from&&m.from!=='me'&&m.k!=='sys'){
   try{sySysNotify('grp',gid,(GAPPS[g.app]||'')+'群聊 · '+(g.name||''),gPreview(m))}catch(e){}
  }
@@ -29654,7 +29854,7 @@ function gSend(){
  if(gIsMuted(g,'me')){toast('你已被禁言，暂时不能发言');return}
  inp.value='';const mb=$('grpMentionBar');if(mb)mb.classList.remove('show');gSyncWxCompose();
  const mentions=gParseMentions(g,t);
- gSpeak(curGroupId,'me',t);
+ const __gq=grpQuote;grpQuote=null;gQuoteBarSync();gPushMsg(curGroupId,{id:uid(),from:'me',t,ts:Date.now(),q:__gq||null});
  gMembersReply(curGroupId,false,mentions);
  setTimeout(()=>gAutoManage(curGroupId),randInt(3800,6500));
 }
@@ -29926,7 +30126,7 @@ function gCreate(app){
   const boxes={};
   chars.forEach(ch=>{
    const row=mel('label','grp-check');
-   const im=mel('img');setImg(im,cAvatar(ch));
+   const im=mel('img');im.loading='lazy';im.decoding='async';setImg(im,cAvatar(ch));
    const cb=mel('input');cb.type='checkbox';cb.checked=true;boxes[ch.id]=cb;
    row.append(im,mel('span','nm',ch.name),cb);c.append(row);
   });
@@ -30197,6 +30397,8 @@ function gInjectMixed(app,box){
  else if(app==='threads'){container=box;rowSel='.th-contact-row'}
  else if(app==='cx'){container=box;rowSel='.cx-room'}
  else if(app==='wb'){container=box.querySelector('.list-wrap')||box;rowSel='.wb-conv-item'}
+ else if(app==='zy'){container=box;rowSel='.wb-conv-item'}
+ else if(app==='dy'||app==='xh'){container=box;rowSel='.wb-conv-item'}
  if(!container)return;
  let groups=gLoad().filter(g=>g.app===app);
  if(app==='wechat'&&typeof wxSearchQ!=='undefined'&&wxSearchQ){const q=wxSearchQ.toLowerCase();groups=groups.filter(g=>g.name.toLowerCase().includes(q)||gPreview(g.msgs[g.msgs.length-1]).toLowerCase().includes(q))}
@@ -30216,6 +30418,7 @@ function gPlusBtn(app){
    c.append(mel('h3','',''));
    const add=(t,f)=>{const x=btn(t,()=>{closeModal();f()});x.style.cssText='display:block;width:100%;margin:6px 0';c.append(x)};
    add('👥 发起群聊',()=>gCreate(app));
+   gLoad().filter(g=>g.app===app).forEach(g=>add('💬 '+g.name+'（'+(g.members.length+1)+'）',()=>openGroup(g.id)));
    const r=mel('div','row');r.append(btn('取消',closeModal));c.append(r);
   });
  });
@@ -30261,6 +30464,9 @@ gWrap('renderWbDmConvList','wb',box=>{
  bar.append(gPlusBtn('wb'));box.prepend(bar);return box;
 });
 gInjectPlus();
+try{const zh=document.querySelector('#zySelView .zy-head');if(zh&&!zh.querySelector('.grp-plus-btn'))zh.append(gPlusBtn('zy'));
+const zl=$('zySelList');if(zl&&!zl.dataset.grpWrapped){zl.dataset.grpWrapped=1;const mo=new MutationObserver(()=>{try{gInjectMixed('zy',zl)}catch(e){}});mo.observe(zl,{childList:true})}
+[['dyScreen276','dy'],['xhScreen277','xh']].forEach(([sid,app])=>{const scr=$(sid);if(scr&&!scr.querySelector('.grp-plus-btn')){const b=gPlusBtn(app);b.style.cssText+=';position:absolute;right:10px;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:90;background:rgba(255,255,255,.85);border-radius:999px;width:34px;height:34px';scr.append(b)}});}catch(e){}
 window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gSettings,kick:gKick,dissolve:gDissolve,autoManage:gAutoManage,parseMentions:gParseMentions};
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
@@ -33467,7 +33673,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-281*/
+/*SY_MAIN_END_20261230-282*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33543,7 +33749,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-281',SY_SW_VER=440;
+var SY_VERSION='20261226-282',SY_SW_VER=441;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
