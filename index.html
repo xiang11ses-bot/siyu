@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-313">
+<meta name="sy-version" content="20261226-315">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -35660,7 +35660,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-313*/
+/*SY_MAIN_END_20261230-315*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -35736,7 +35736,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-313',SY_SW_VER=472;
+var SY_VERSION='20261226-315',SY_SW_VER=474;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -43041,6 +43041,7 @@ var ZY_PRESETS=[
 ];
 var zyCid=null,zyQuote=null,zyTab='sticker',zyCat='',zyTimers={},zyMenuMsg=null;
 var zyRec=null,zyRecChunks=[],zyRecStart=0,zyRecTranscript='',zyRecog=null,zyAudio=null;
+var zyHoldDown=false,zyHoldAt=0,zyHoldSy=0,zyHoldCancel=false,zyRecDiscard=false,zyRecPending=false,zyRecLatched=false,zyRecTimer=null;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function isMulti(){try{return typeof loadCharacters==='function'}catch(e){return false}}
@@ -43484,7 +43485,7 @@ function zyRenderPanel(){
   grid.append(b);
  });
 }
-/* ---- 语音:点麦克风开始/停止录音;有语音识别时同步转写 ---- */
+/* ---- 语音314:按住麦克风录音,松开发送,上滑取消;点一下不发;有语音识别时同步转写 ---- */
 function zyPlayVoice(m){
  if(!m.src)return;
  try{
@@ -43506,8 +43507,11 @@ function zyMicToggle(){
   zyRec.onstop=function(){
    if(typeof syReleaseMic==='function')syReleaseMic(stream);else stream.getTracks().forEach(function(t){t.stop()});
    if(btn)btn.classList.remove('rec');
+   if(zyRecTimer){clearTimeout(zyRecTimer);zyRecTimer=null}
    if(zyRecog){try{zyRecog.stop()}catch(e){}zyRecog=null}
-   var dur=Math.max(1,Math.round((Date.now()-zyRecStart)/1000));
+   var rawDur=(Date.now()-zyRecStart)/1000;
+   if(zyRecDiscard||rawDur<0.6){zyRecDiscard=false;zyRec=null;try{toast(zyHoldCancel?'已取消发送':'说话时间太短，按住说话，松开发送')}catch(e){}return}
+   var dur=Math.max(1,Math.round(rawDur));
    var blob=new Blob(zyRecChunks,{type:zyRec.mimeType||'audio/webm'});
    var rd=new FileReader();
    rd.onload=function(){
@@ -43522,8 +43526,11 @@ function zyMicToggle(){
    zyRec=null;
   };
   zyRec.start();
+  zyRecPending=false;
   if(btn)btn.classList.add('rec');
-  try{toast('正在录音，再点一次麦克风发送')}catch(e){}
+  if(zyRecDiscard){try{zyRec.stop()}catch(e){}return}
+  if(zyRecLatched){try{toast('正在录音，点一下麦克风发送，上滑取消')}catch(e){}}
+  else{try{toast('正在录音，松开发送，上滑取消')}catch(e){}}
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(SR&&!/iPhone|iPad|iPod/i.test(navigator.userAgent||'')){ /*284 iOS識別start另外彈麥克風允許,跳過(語音照常錄/發)*/
    try{
@@ -43537,10 +43544,45 @@ function zyMicToggle(){
     zyRecog.start();
    }catch(e){zyRecog=null}
   }
-  setTimeout(function(){if(zyRec&&zyRec.state==='recording')zyRec.stop()},60000);
+  zyRecTimer=setTimeout(function(){if(zyRec&&zyRec.state==='recording')zyRec.stop()},60000);
  }).catch(function(){
+  zyRecPending=false;zyHoldDown=false;zyRecLatched=false;zyRecDiscard=false;
+  if(btn)btn.classList.remove('rec');
   try{toast('没有拿到麦克风权限，录不了语音')}catch(e){}
  });
+}
+
+function zyMicHold314(){
+ var btn=$('zyMicBtn');if(!btn||btn.dataset.zyHold314)return;btn.dataset.zyHold314='1';
+ btn.setAttribute('aria-label','按住发语音');
+ try{btn.style.touchAction='none';btn.style.webkitTouchCallout='none';btn.style.webkitUserSelect='none';btn.style.userSelect='none';btn.style.webkitTapHighlightColor='transparent'}catch(e){}
+ btn.addEventListener('pointerdown',function(e){
+  e.preventDefault();
+  if(zyRecLatched&&zyRec&&zyRec.state==='recording'){zyRecLatched=false;zyHoldDown=false;zyRec.stop();return}
+  if(zyHoldDown||zyRecPending||(zyRec&&zyRec.state==='recording'))return;
+  zyHoldDown=true;zyHoldAt=Date.now();zyHoldSy=e.clientY||0;zyHoldCancel=false;zyRecDiscard=false;zyRecLatched=false;zyRecPending=true;
+  try{if(e.pointerId!==undefined&&btn.setPointerCapture)btn.setPointerCapture(e.pointerId)}catch(err){}
+  zyMicToggle();
+ });
+ btn.addEventListener('pointermove',function(e){
+  if(!zyHoldDown)return;
+  var c=((e.clientY||0)-zyHoldSy)<=-60;
+  if(c!==zyHoldCancel){zyHoldCancel=c;try{toast(c?'松开取消':'松开发送')}catch(err){}}
+ });
+ function up(){
+  if(zyRecLatched)return;
+  if(!zyHoldDown)return;
+  zyHoldDown=false;
+  var held=Date.now()-zyHoldAt;
+  if(zyHoldCancel||held<600)zyRecDiscard=true;
+  if(zyRec&&zyRec.state==='recording'){zyRec.stop();return}
+  if(zyRecPending&&!zyRecDiscard)zyRecLatched=true;
+ }
+ btn.addEventListener('pointerup',up);
+ btn.addEventListener('pointercancel',function(){zyHoldCancel=true;zyRecDiscard=true;up()});
+ ['touchstart','touchmove','touchend'].forEach(function(ev){btn.addEventListener(ev,function(e){e.preventDefault()},{passive:false})});
+ btn.addEventListener('contextmenu',function(e){e.preventDefault()});
+ btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation()});
 }
 /* ---- 壁纸:选角页一份,每位梦角聊天各一份 ---- */
 var zyWallTarget='sel';
@@ -43764,7 +43806,7 @@ function zyBind(){
  document.querySelectorAll('#zyPanel [data-zy-tab]').forEach(function(b){
   b.onclick=function(){zyTab=b.getAttribute('data-zy-tab');zyCat='';zyRenderPanel()};
  });
- $('zyMicBtn').onclick=zyMicToggle;
+ zyMicHold314();
  document.addEventListener('click',function(e){
   var mn=$('zyMenu263');
   if(mn&&mn.classList.contains('on')&&!mn.contains(e.target))zyHideMenu();
@@ -45399,7 +45441,7 @@ function dy276DmRowHtml(m,i){
   quote='<div class="dy276-quote">'+dy276_esc(qn+'：'+m.quote)+'</div>'}
  var badge=m.react?'<span class="dy276-badge">'+dy276_esc(m.react)+'</span>':'';
  var bub='<div class="dy276-bub" data-i="'+i+'" style="background:'+(me?'#2f6bff':'#f2f2f2')
-  +';color:'+(me?'#fff':'#222')+'">'+dy276_esc(m.t||m.text||'')+badge+'</div>';
+  +';color:'+(me?'#fff':'#222')+'">'+(m.audio?window.__naVoiceHtml315(m.dur,i):dy276_esc(m.t||m.text||''))+badge+'</div>';
  var av=me?dy276_av('a-me','我',36):dy276_av('a-him',dy276_ini(),36);
  return '<div class="dy276-row '+(me?'dy276-me':'dy276-him')+'" data-i="'+i+'" '
   +'style="display:flex;gap:8px;align-items:flex-end;align-self:'+(me?'flex-end':'flex-start')+';max-width:100%">'
@@ -45433,6 +45475,9 @@ function dy276OpenDM(app,cid){
  body.scrollTop=body.scrollHeight}
 function dy276DmBindRow(row){
  var bub=row.querySelector('.dy276-bub');if(!bub)return;
+ var va=row.querySelector('.na-dm-audio');
+ if(va)va.addEventListener('click',function(e){e.stopPropagation();
+  var m=dy276DmList()[+row.dataset.i];if(m&&m.audio)window.__naVoicePlay315(va,m.audio)});
  var timer=0,sx=0,sy=0;
  bub.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;
   timer=setTimeout(function(){dy276DmMenu(+row.dataset.i,bub)},450)},{passive:true});
@@ -48618,7 +48663,7 @@ function xh277DmRowHtml(m,i){
  if(m.quote){var qn=me?xh277_hn():(xh277LsGet('l_name_user')||'我');
   quote='<div class="xh277-quote">'+xh277_esc(qn+'：'+m.quote)+'</div>'}
  var bub='<div class="xh277-bub" data-i="'+i+'" style="background:'+(me?'#ff2442':'#f2f2f2')
-  +';color:'+(me?'#fff':'#222')+'">'+xh277_esc(m.t||m.text||'')+'</div>';
+  +';color:'+(me?'#fff':'#222')+'">'+(m.audio?window.__naVoiceHtml315(m.dur,i):xh277_esc(m.t||m.text||''))+'</div>';
  var av=me?xh277_av('a-me','我',36):xh277_av('a-him',xh277_ini(),36);
  return '<div class="xh277-row '+(me?'xh277-me':'xh277-him')+'" data-i="'+i+'" '
   +'style="display:flex;gap:8px;align-items:flex-end;align-self:'+(me?'flex-end':'flex-start')+';max-width:100%">'
@@ -48652,6 +48697,9 @@ function xh277OpenDM(cid){
  body.scrollTop=body.scrollHeight}
 function xh277DmBindRow(row){
  var bub=row.querySelector('.xh277-bub');if(!bub)return;
+ var va=row.querySelector('.na-dm-audio');
+ if(va)va.addEventListener('click',function(e){e.stopPropagation();
+  var m=xh277DmList()[+row.dataset.i];if(m&&m.audio)window.__naVoicePlay315(va,m.audio)});
  var timer=0,sx=0,sy=0;
  bub.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;
   timer=setTimeout(function(){xh277DmMenu(+row.dataset.i,bub)},450)},{passive:true});
@@ -52565,6 +52613,38 @@ document.addEventListener('click',function(e){
   var ic=e.target.closest&&e.target.closest('[data-app="nafood"]');
   if(ic)setTimeout(chk,60)},true);
 })();
+</script>
+<style id="naVoice315Css">
+.na-dm-audio{display:flex;align-items:center;gap:7px;background:none;border:0;padding:1px 0;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left}
+.na-v315-play{flex:none;width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;opacity:.95}
+.na-v315-play.on{width:9px;height:11px;border:0;border-left:3.5px solid currentColor;border-right:3.5px solid currentColor;box-sizing:border-box}
+.na-v315-bars{flex:1;display:flex;align-items:center;gap:2.5px;min-width:0;height:20px;overflow:hidden}
+.na-v315-bars i{flex:none;width:2.5px;border-radius:2px;background:currentColor;opacity:.85;display:block}
+.na-v315-dur{flex:none;font-size:13px;font-variant-numeric:tabular-nums;opacity:.95}
+</style>
+<script>
+window.__naVoiceHtml315=function(dur,i){
+ var d=Math.max(1,Math.round(dur||1));
+ var w=Math.round(104+86*Math.min(1,Math.sqrt(d)/Math.sqrt(60)));
+ var hs=[7,11,15,9,17,12,19,10,14,18,8,13,16,11,19,9,15,12,17,10,14,8,16,12,18,11,9,15,13,17,10,14];
+ var n=Math.max(9,Math.min(30,Math.round(w/6)));
+ var bars='';for(var k=0;k<n;k++)bars+='<i style="height:'+hs[k%hs.length]+'px"></i>';
+ return '<button class="na-dm-audio" data-i="'+i+'" aria-label="播放语音" style="width:'+w+'px;max-width:62vw">'
+  +'<span class="na-v315-play"></span><span class="na-v315-bars">'+bars+'</span>'
+  +'<span class="na-v315-dur">'+d+'\u2033</span></button>';
+};
+window.__naVoicePlay315=function(btn,src){
+ if(!src)return;
+ var cur=window.__naVoiceAu315;
+ if(cur&&cur._btn===btn&&!cur.paused){cur.pause();return}
+ if(cur&&!cur.paused)cur.pause();
+ var a=new Audio(src);a._btn=btn;window.__naVoiceAu315=a;
+ var p=btn.querySelector('.na-v315-play');
+ var off=function(){if(p)p.classList.remove('on')};
+ a.onplay=function(){if(p)p.classList.add('on')};
+ a.onpause=off;a.onended=off;a.onerror=off;
+ a.play().catch(off);
+};
 </script>
 </body>
 </html>
