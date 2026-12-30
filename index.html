@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-285">
+<meta name="sy-version" content="20261226-286">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -190,13 +190,11 @@ tick();})();
 :root{--sy-app-height:100dvh}
 html.sy-android,html.sy-android body{height:100%;overflow:hidden;overscroll-behavior:none}
 html.sy-android body{position:fixed;inset:0;width:100%}
-html.sy-android .phone{height:var(--sy-app-height);min-height:0}
 html.sy-android.sy-kb-open .screen{padding-bottom:0}
 html.sy-android.sy-kb-open .chat-compose,html.sy-android.sy-kb-open .im-compose,html.sy-android.sy-kb-open .dm-bar,html.sy-android.sy-kb-open .igc-bottom,html.sy-android.sy-kb-open .sp-bar,html.sy-android.sy-kb-open .sp-cbar,html.sy-android.sy-kb-open .moru-compose,html.sy-android.sy-kb-open .th-compose,html.sy-android.sy-kb-open .cnm-compose{padding-bottom:10px!important}
 </style>
 <style id="sy-deskfit-css">
 /* 华为长屏 WebView：桌面整页 fit 一屏，dock 不掉出屏幕 */
-html.sy-android .phone{height:min(var(--sy-app-height),100dvh);max-height:100dvh}
 #homeScreen{overflow:hidden}
 #homeScreen .pet-stage{min-height:0!important;flex:0 1 auto}
 #homeScreen .pager{flex:1 1 auto!important;min-height:0!important;height:auto}
@@ -13500,7 +13498,7 @@ css+='\n'+sel+'{font-family:'+fam+'!important}\n'+selPh+'{font-family:'+fam+'!im
 const __fs=fontScale()/100;
 /* 头像固定 px：body zoom 缩放全站字号时，头像反向 zoom 抵消，尺寸不随全局字体大小变；100% 时 zoom:1 原样恢复 */
 css+='\n.home-char-btn img,.home-char-row img,.home-char-row .hc-add,.pet-char-grid img,.char-row img,.avh-row img,.av-role img,.av-role .pk-ic,.sy-lock-av,.wg-xiangload .xlavs img,.wg-couple .avs img,.wg-couple .mini img,.wg-datewg .av,.wg-quote .bavs img,.wg-quote .bchibi,.wg-gentle .gav,.wg-heartavs .haav,.wg-profile .pfav,.wg-belong .blav,.wg-belong .blsmall,img.av,.grp-avs,.grp-msg .av,.grp-mem img,.grp-check img,.grp-mention-chip img,.moru-gav,.moru-capsule img,.moru-story .ring,.cx-av,.th-av,.th-contact-av,.ig-row .ig-cav,.ign-av,.igc-pillav img,#igcMeAv,#moruAvatar,#imAvatar,#imInfoAvatar,.im-center-profile img,.im-info-hero img,.dm-row img:not(.im-sticker),.wx-me-av-btn img,.mm-av,.mm-cover-switch,.o6-wxn-av,.ig-ring,.ig-ph img,.ig-shead img,.ig-cmid img,.ig-float img,.ig-crow>img,.ig-ci>img,.ig-nav,.igc-pill img,.wb-top img,.wb-hero-av,.wb2-pav,.wb2-sh-av,.wb-conv-item img,.wb-dm-head-user img,.wbp-av,.wbpe-hero img,.wbc-av,.wbn-row>img,.sm-av,.st-av,.icity-quick-write img,.icity-feed-user img,.ic-me-av,.ic-av,.gside img,.duo-avatars img,.tg-avs img,.m-avs img,.mh-av,.mh-match .avs img,.mh-match .avs i,.mh-invcard img,.pp-owner-av,.pp-sw img,.m-pk img,.contact img,.call-avatar,.mini-top img,.cg-av,.hb-av,.pl-av,.pm-av,.kq-av,.kin-hd img,.kin-mtop img,.wl-pk img,.cb-head .cb-av,.cb-mehead img,.cnm-av,.tp-ava{zoom:'+(1/__fs)+'!important}';
-if(__fs!==1)css+='\nhtml{font-size:'+(16*__fs)+'px}body{zoom:'+__fs+'}.phone{height:calc(100dvh/'+__fs+')!important;min-height:calc(min(620px,100dvh)/'+__fs+')!important}html.sy-android .phone{height:min(calc(var(--sy-app-height)/'+__fs+'),calc(100dvh/'+__fs+'))!important;max-height:calc(100dvh/'+__fs+')!important}';
+if(__fs!==1)css+='\nhtml{font-size:'+(16*__fs)+'px}body{zoom:'+__fs+'}'; /*286 高度只歸 naFix155(zoomOf 已除 zoom),刪字體 CSS 第二寫入者*/
 else css+='\nhtml{font-size:16px}body{zoom:1}';
 let st=document.getElementById('syFontCss');
 if(!st){st=document.createElement('style');st.id='syFontCss'}
@@ -33623,7 +33621,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-285*/
+/*SY_MAIN_END_20261230-286*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33699,7 +33697,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-285',SY_SW_VER=444;
+var SY_VERSION='20261226-286',SY_SW_VER=445;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -39250,7 +39248,6 @@ html body .quote-bar,html body .im-quote-bar,html body .moru-quote-bar{padding-t
 #chatScreen>* ,#imsgScreen>* ,#moruChatScreen>* ,#igChatScreen>* ,#threadsScreen>* ,#chuanxunChatScreen>* ,#groupChatScreen>*{flex:none}
 #chatScreen .app-body,#imsgScreen .app-body,#moruChatScreen .app-body,#igChatScreen .app-body,#threadsScreen .app-body,#chuanxunChatScreen .app-body,#groupChatScreen .app-body,#chatBody,#imBody,#moruBody,#igCBody,#thBody,#cxBody,.grp-body{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
 .chat-compose,.im-compose,.moru-compose,.cx-inputbar,.th-compose,.dm-bar,.grp-compose{flex:none!important;position:relative!important;z-index:5!important}
-.phone{height:var(--sy-app-height,100dvh)!important;max-height:100dvh!important;min-height:0!important}
 </style>
 
 <style id="syBubbleGuardV73">
