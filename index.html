@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-288">
+<meta name="sy-version" content="20261226-289">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -3011,10 +3011,10 @@ body{background:#eceef2}
 /* 微信聊天室美化：浅色 / 深色（自定义气泡 CSS 与聊天背景仍优先） */
 #chatScreen{--wxb-bg:#ededed;--wxb-bar:#f7f7f7;--wxb-line:#e3e3e3;--wxb-ink:#111;--wxb-sub:#8a8a8a;--wxb-me:#95ec69;--wxb-him:#fff;--wxb-input:#fff;--wxb-pill:rgba(255,255,255,.55);--wxb-pill-ink:#6a7268;--wxb-pill-me-ink:#49603f;--wxb-sys:rgba(255,255,255,.72);--wxb-sys-line:rgba(0,0,0,.08);--wxb-trans:#3a3a3a;color:var(--wxb-ink)}
 #chatScreen.wx-dark{--wxb-bg:#111;--wxb-bar:#191919;--wxb-line:#262626;--wxb-ink:#ededed;--wxb-sub:#8f8f8f;--wxb-me:#07c160;--wxb-him:#2c2c2c;--wxb-input:#2c2c2c;--wxb-pill:rgba(255,255,255,.14);--wxb-pill-ink:#c9c9c9;--wxb-pill-me-ink:#d7efce;--wxb-sys:rgba(44,44,44,.82);--wxb-sys-line:rgba(255,255,255,.1);--wxb-trans:#3a3a3a}
-#chatScreen .appbar{position:relative;display:grid;grid-template-columns:56px 1fr 56px;align-items:center;height:52px;padding:0;background:var(--wxb-bar);border-bottom:1px solid var(--wxb-line);color:var(--wxb-ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+#chatScreen .appbar{position:relative;z-index:5;flex:none;display:grid;grid-template-columns:56px 1fr 56px;align-items:center;height:52px;min-height:52px;padding:0;background:var(--wxb-bar);border-bottom:1px solid var(--wxb-line);color:var(--wxb-ink);opacity:1;visibility:visible;backdrop-filter:none;-webkit-backdrop-filter:none}
 #chatScreen .appbar button{color:var(--wxb-ink);background:transparent;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #wxBackList{position:static;transform:none;justify-self:start;margin-left:8px;z-index:1;width:40px;height:40px;padding:0;font-size:30px;line-height:1;text-align:left}
-#chatTitle{position:static;transform:none;justify-self:center;max-width:100%;min-width:0;text-align:center;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#chatTitle{position:static;transform:none;justify-self:center;max-width:100%;min-width:0;text-align:center;font-size:17px;font-weight:600;color:var(--wxb-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .wx-head-actions{position:static;transform:none;justify-self:end;margin-right:8px;z-index:1;display:flex;align-items:center;justify-content:flex-end}
 .wx-head-actions button{width:38px;height:40px;padding:0;font-size:20px;line-height:1}
 #chatSettingsOpen{font-size:21px;letter-spacing:-2.5px;text-indent:-2.5px}
@@ -3105,7 +3105,7 @@ body{background:#eceef2}
 #chatScreen #messages{display:flex!important;flex-direction:column!important;width:100%!important;box-sizing:border-box!important}
 #chatScreen .chat-message{display:flex!important;flex-direction:row!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;justify-content:flex-start!important;margin-left:0!important;margin-right:0!important;flex:none!important}
 #chatScreen .chat-message.mine{flex-direction:row-reverse!important;justify-content:flex-start!important}
-#chatScreen .chat-message>.av{flex:none!important;width:38px!important;height:38px!important;aspect-ratio:1!important;object-fit:cover!important}
+#chatScreen .chat-message>.av{flex:0 0 38px!important;flex-shrink:0!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;aspect-ratio:1/1!important;object-fit:cover!important}
 #chatScreen .chat-message.mine>.av{margin-top:0!important;margin-left:0!important;margin-right:0!important}
 #chatScreen .chat-message:not(.mine)>.av{margin-top:17px!important;margin-left:0!important;margin-right:0!important}
 #chatScreen .chat-col{display:flex!important;flex-direction:column!important;width:fit-content!important;min-width:0!important;max-width:min(74vw,340px)!important;flex:0 1 auto!important;margin-left:0!important;margin-right:0!important}
@@ -33625,7 +33625,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-288*/
+/*SY_MAIN_END_20261230-289*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33701,7 +33701,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-288',SY_SW_VER=447;
+var SY_VERSION='20261226-289',SY_SW_VER=448;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
