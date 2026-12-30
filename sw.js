@@ -2,7 +2,7 @@
  * 原則:有快取殼立刻進站(絕不等網路),新版背景下好下次換;
  * 殼完整性驗證後才寫快取,截斷殼永不餵頁面;資產快取優先,
  * assets/(塔羅拆檔)進 runtime 快取跨版保留,離線照用。 */
-const VERSION='v446';
+const VERSION='v447';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -172,10 +172,10 @@ async function updateShell(cachedVer){
   }catch(_){}
 }
 
-async function latestVer(){
+async function latestVer(waitMs){
   try{
     const ctl=(()=>{try{return new AbortController()}catch(_){return null}})();
-    const to=ctl?setTimeout(()=>{try{ctl.abort()}catch(_){}},1500):null;
+    const to=ctl?setTimeout(()=>{try{ctl.abort()}catch(_){}},waitMs||1500):null;
     const r=await fetch('./app/version.json?t='+Date.now(),
       {cache:'no-store',signal:ctl?ctl.signal:undefined});
     if(to)clearTimeout(to);
@@ -188,9 +188,12 @@ async function handleNavigate(event){
   if(cached){
     /*245 快取殼已過期就當次換新殼,不再「下次打開才生效」
       (ning更新-243仍看到App Store=舊殼被餵);查不到/拉不到照舊殼進站*/
-    const latest=await race(latestVer(),1800,0);
-    if(latest&&cached.ver&&latest>cached.ver){
-      const got=await fetchShell(latest);
+    /*288 凍結壞殼(-285/-286)絕不再餵:等久一點查版,查不到也直接拉比它新的殼,
+      拉不到(離線)才退回快取;正常殼維持快進站*/
+    const bad=cached.ver===20261226285||cached.ver===20261226286;
+    const latest=await race(latestVer(bad?9000:1500),bad?9500:1800,0);
+    if(cached.ver&&((latest&&latest>cached.ver)||bad)){
+      const got=await fetchShell(latest>cached.ver?latest:cached.ver+1);
       if(got&&got.ver>cached.ver){
         event.waitUntil(cacheShell(got));
         return got.res;

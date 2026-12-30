@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-287">
+<meta name="sy-version" content="20261226-288">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -30310,7 +30310,7 @@ function gRowFor(app,g){
   main.append(nm,mel('div','wx-contact-sub',sub));
   const right=mel('div','moru-c-right');right.append(mel('div','wx-contact-time',time));
   row.append(gAvs(g,'moru-avs'),main,right);
-  card.append(row);card.dataset.ts=last&&last.ts?last.ts:0;card.dataset.grp='1';card.dataset.tapKey='grp:'+app+':'+g.id;row.dataset.tapKey='grp:'+app+':'+g.id;
+  card.append(row);card.dataset.ts=last&&last.ts?last.ts:0;card.dataset.grp='1';card.dataset.grpId=g.id;card.dataset.tapKey='grp:'+app+':'+g.id;row.dataset.tapKey='grp:'+app+':'+g.id;
   row.onclick=()=>openGroup(g.id);
   return card;
  }else if(app==='threads'){
@@ -33625,7 +33625,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-287*/
+/*SY_MAIN_END_20261230-288*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33701,7 +33701,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-287',SY_SW_VER=446;
+var SY_VERSION='20261226-288',SY_SW_VER=447;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -40363,7 +40363,7 @@ window.emo258Bump=function(cid,idx,delta,logTx){
 })();
 </script>
 
-<script>/*258 情緒條開啟渲染*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='emoScreen258'&&last!=='emoScreen258'&&window.emo258Open)window.emo258Open();last=id}try{new MutationObserver(function(){if(window.__chk278t)return;window.__chk278t=setTimeout(function(){window.__chk278t=0;chk()},300)}) /*287 進枕語要重繪選角,刪 home-active 守衛*/.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="naemo"]');if(ic)setTimeout(chk,60)},true);})();</script>
+<script>/*258 情緒條開啟渲染*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='emoScreen258'&&last!=='emoScreen258'&&window.emo258Open)window.emo258Open();last=id}try{new MutationObserver(function(){if(window.__chk288_emo_t)return;window.__chk288_emo_t=setTimeout(function(){window.__chk288_emo_t=0;chk()},300)}) /*287 進枕語要重繪選角,刪 home-active 守衛*/.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="naemo"]');if(ic)setTimeout(chk,60)},true);})();</script>
 
 <script id="kb259Js">/*259 iOS鍵盤:已聚焦無鍵盤再點先blur,原生點按重新聚焦升鍵盤*/
 (function(){try{
@@ -40700,7 +40700,7 @@ function na_useGPS(){if(!navigator.geolocation)return;navigator.geolocation.getC
 
 <link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
 <script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>/*260 地点開啟渲染*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='locScreen260'&&last!=='locScreen260'&&window.loc260Open)window.loc260Open();last=id}try{new MutationObserver(function(){if(window.__chk278t)return;window.__chk278t=setTimeout(function(){window.__chk278t=0;chk()},300)}) /*287 進頁要重繪,刪 home-active 守衛*/.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="naloc"]');if(ic)setTimeout(chk,60)},true);})();</script>
+<script>/*260 地点開啟渲染*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='locScreen260'&&last!=='locScreen260'&&window.loc260Open)window.loc260Open();last=id}try{new MutationObserver(function(){if(window.__chk288_loc_t)return;window.__chk288_loc_t=setTimeout(function(){window.__chk288_loc_t=0;chk()},300)}) /*287 進頁要重繪,刪 home-active 守衛*/.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="naloc"]');if(ic)setTimeout(chk,60)},true);})();</script>
 
 <style id="pg263Css">
 /* -263 桌面一頁一頁吸附:頁寬=容器寬,不重疊不停半頁 */
@@ -40925,7 +40925,7 @@ function wx262Open(cid){
 window.wx262Open=wx262Open;
 </script>
 
-<script>/*262 天气開啟渲染+預設包落盤*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='wxScreen262'&&last!=='wxScreen262'&&window.wx262Open)window.wx262Open();last=id}try{new MutationObserver(function(){if(window.__chk278t)return;window.__chk278t=setTimeout(function(){window.__chk278t=0;chk()},300)}) /*287 進頁要重繪,刪 home-active 守衛*/.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="nawx"]');if(ic)setTimeout(chk,60)},true);
+<script>/*262 天气開啟渲染+預設包落盤*/(function(){var last='';function chk(){var a=document.querySelector('.screen.active');var id=a?a.id:'';if(id==='wxScreen262'&&last!=='wxScreen262'&&window.wx262Open)window.wx262Open();last=id}try{new MutationObserver(function(){if(window.__chk288_wx_t)return;window.__chk288_wx_t=setTimeout(function(){window.__chk288_wx_t=0;chk()},300)}) /*287 進頁要重繪,刪 home-active 守衛*/.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}document.addEventListener('click',function(e){var ic=e.target.closest&&e.target.closest('[data-app="nawx"]');if(ic)setTimeout(chk,60)},true);
 var _r=na_renderWxPack;na_renderWxPack=function(){_r();wx262SavePack()};})();</script>
 <script>
 /*263 枕语:选角页(冷灰白白卡)->按梦角独立聊天;回复只抽用户自己的字卡池,空池不发,无预设句。
@@ -41686,7 +41686,7 @@ function zyBind(){
   if(id!=='zyScreen263'&&last==='zyScreen263'){zyClosePanel();zyHideMenu()}
   last=id;
  }
- try{new MutationObserver(function(){if(window.__chk278t)return;window.__chk278t=setTimeout(function(){window.__chk278t=0;chk()},300)}) /*287 進頁要重繪,刪 home-active 守衛*/.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}
+ try{new MutationObserver(function(){if(window.__chk288_zy_t)return;window.__chk288_zy_t=setTimeout(function(){window.__chk288_zy_t=0;chk()},300)}) /*287 進頁要重繪,刪 home-active 守衛*/.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}
  document.addEventListener('click',function(e){
   var ic=e.target.closest&&e.target.closest('[data-app="zhenyu"]');
   if(ic)setTimeout(chk,60);
