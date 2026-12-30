@@ -1,14 +1,14 @@
 {
- "versionCode": 426,
- "versionName": "20261226-320",
+ "versionCode": 427,
+ "versionName": "20261226-321",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了一起调色加了颜料还显示画布空着、进度和按钮不更新的问题；调色刀完整显示，底部说明删掉，底栏按钮不再被返回和换梦角盖住，新增清空重来一键清掉颜料。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-320。",
- "webVersion": "20261226-320",
- "swVer": 479,
- "size": 2979017,
- "sha256": "f255b1d27f62e43626661fa85830bf018783c93f3d9d158933d33e75614952a3"
+ "notes": "修复了更新后卡在锁屏进不去、外面白屏的问题：开机读资料时连接被占用会自己换新连接重试，不再卡死，锁屏点按也能重新载入。修复了一起调色轮流 PK 颜料盘被挤到屏幕下面的问题，PK 对战卡改成一排，颜料和按钮一屏放得下。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-321。",
+ "webVersion": "20261226-321",
+ "swVer": 480,
+ "size": 2983113,
+ "sha256": "45a91dcf3301bbff44e9bca99c98827b94a8f876e2623935770512317acb5aa7"
 }
