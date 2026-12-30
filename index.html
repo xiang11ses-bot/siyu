@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-302">
+<meta name="sy-version" content="20261226-303">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -34164,7 +34164,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-302*/
+/*SY_MAIN_END_20261230-303*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -34240,7 +34240,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-302',SY_SW_VER=461;
+var SY_VERSION='20261226-303',SY_SW_VER=462;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -48987,5 +48987,290 @@ window.ck301Open=ck301Open;
   if(ic)setTimeout(chk,60)},true);
 })();
 </script>
+<!--303 年度结算:只12.30-12.31,按梦角,真实记录,不编数字-->
+<style id="ys303Css">
+#ys303Entry{position:fixed;top:calc(env(safe-area-inset-top,0px) + 54px);right:16px;z-index:2147482000;border:1px solid #d9dade;background:rgba(246,246,247,.92);color:#1a1b1f;border-radius:999px;padding:8px 14px;font-size:11px;letter-spacing:.18em;box-shadow:0 6px 20px rgba(26,27,31,.08);display:none}
+#ys303Wrap{position:fixed;inset:0;z-index:2147483000;background:#e9eaed;overflow:auto;display:none;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;color:#1a1b1f}
+#ys303Wrap.on{display:block}
+.ys303-phone{width:min(430px,100vw);min-height:100dvh;margin:0 auto;background:#f6f6f7;padding:26px 24px 40px;box-sizing:border-box}
+.ys303-phone *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.ys303-num{font-variant-numeric:tabular-nums}
+.ys303-mast{display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.24em;color:#a2a5ad;text-transform:uppercase}
+.ys303-rule{height:1px;background:#d9dade;margin:14px 0 0}
+.ys303-hero{margin-top:30px}.ys303-hero .en{font-family:Georgia,serif;font-style:italic;font-size:13px;color:#9a9da6}
+.ys303-hero h1{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:8px 0 0;line-height:1.15}
+.ys303-hero p{font-size:12px;color:#8a8d95;line-height:1.8;margin:10px 0 0}
+.ys303-pair{margin-top:26px;padding:16px 0;border-top:1px solid #e2e3e6;border-bottom:1px solid #e2e3e6;display:flex;align-items:center;gap:12px}
+.ys303-avs{display:flex}.ys303-av{width:36px;height:36px;border-radius:50%;background:#e7e8eb;border:2px solid #f6f6f7;display:grid;place-items:center;font-size:11px;font-weight:600;color:#6d7078;overflow:hidden;flex:none}
+.ys303-av img{width:100%;height:100%;object-fit:cover;display:block}
+.ys303-av.me{background:#1a1b1f;color:#fff;margin-left:-9px}
+.ys303-pair b{font-size:13px;display:block}.ys303-pair span{font-size:11px;color:#9a9da6;display:block;margin-top:2px}
+.ys303-pair .no{margin-left:auto;font-size:9.5px;letter-spacing:.2em;color:#b0b3ba;text-align:right;line-height:1.9}
+.ys303-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.ys303-chip{border:1px solid #d9dade;background:transparent;color:#44464d;border-radius:999px;padding:7px 13px;font-size:11.5px}
+.ys303-chip.on{background:#1a1b1f;color:#fff;border-color:#1a1b1f}
+.ys303-sec{margin-top:34px}.ys303-sec-h{display:flex;align-items:baseline;gap:10px}
+.ys303-sec-h .no{font-family:Georgia,serif;font-style:italic;font-size:12px;color:#b0b3ba}
+.ys303-sec-h h2{font-size:11px;font-weight:600;letter-spacing:.22em;margin:0;color:#44464d}
+.ys303-sec-h span{margin-left:auto;font-size:9.5px;letter-spacing:.2em;color:#b0b3ba}
+.ys303-sec .ys303-rule{margin:12px 0 20px;background:#e2e3e6}
+.ys303-big{display:flex;align-items:baseline;gap:12px}.ys303-big .n{font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:1}
+.ys303-big .l{font-size:11.5px;color:#8a8d95;line-height:1.65}
+.ys303-bar{display:flex;height:3px;background:#e6e7ea;margin:20px 0 16px}.ys303-bar i{background:#1a1b1f}.ys303-bar i.him{background:#c9ccd2}
+.ys303-split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ys303-cell .n{font-size:19px;font-weight:700;letter-spacing:-.02em}.ys303-cell .l{font-size:9.5px;letter-spacing:.2em;color:#9a9da6;margin-top:6px}.ys303-cell .pct{font-size:11px;color:#b0b3ba;margin-top:2px}
+.ys303-quote{padding:4px 0 18px;border-bottom:1px solid #e8e9ec;margin-bottom:18px}.ys303-quote:last-child{border:0;margin:0;padding-bottom:0}
+.ys303-quote .who{display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.2em;color:#a2a5ad}
+.ys303-quote .txt{font-family:Georgia,"Songti SC",serif;font-size:21px;font-weight:600;letter-spacing:.01em;margin:12px 0 8px;word-break:break-word}
+.ys303-quote .cnt{font-size:11.5px;color:#9a9da6}.ys303-quote .cnt b{color:#1a1b1f}
+.ys303-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #e8e9ec}.ys303-row:last-child{border:0}
+.ys303-row .l{font-size:13px;font-weight:550}.ys303-row .l small{display:block;font-size:8.5px;letter-spacing:.22em;color:#b0b3ba;margin-top:4px;font-weight:400}
+.ys303-row .n{font-size:19px;font-weight:700;letter-spacing:-.02em;text-align:right}.ys303-row .n small{font-size:10px;color:#9a9da6;font-weight:400;margin-left:5px;letter-spacing:.06em}
+.ys303-foot{margin-top:34px;padding-top:18px;border-top:1px solid #d9dade;font-size:11.5px;color:#9a9da6;line-height:1.85}.ys303-foot b{color:#44464d}
+.ys303-save{width:100%;margin-top:20px;padding:13px;border:0;background:#1a1b1f;color:#fff;font-size:12.5px;letter-spacing:.16em;border-radius:999px;cursor:pointer}
+.ys303-close{width:100%;margin-top:10px;padding:12px;border:1px solid #d9dade;background:transparent;color:#44464d;font-size:12px;letter-spacing:.16em;border-radius:999px;cursor:pointer}
+.ys303-time-big{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}.ys303-time-big .t{font-family:Georgia,"Songti SC",serif;font-size:28px;font-weight:600}.ys303-time-big .l{font-size:11.5px;color:#8a8d95;line-height:1.65}
+.ys303-trow{display:grid;grid-template-columns:44px 1fr 52px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #e8e9ec;font-size:12px}.ys303-trow:last-child{border:0}
+.ys303-trow .lab{font-weight:550}.ys303-trow .lab small{display:block;font-size:8.5px;letter-spacing:.18em;color:#b0b3ba;margin-top:3px;font-weight:400}
+.ys303-tbar{height:3px;background:#e6e7ea}.ys303-tbar i{display:block;height:100%;background:#c9ccd2}.ys303-trow.peak .ys303-tbar i{background:#1a1b1f}
+.ys303-trow .pct{text-align:right;font-size:12px;color:#8a8d95}.ys303-trow.peak .pct{color:#1a1b1f;font-weight:700}
+</style>
+<button id="ys303Entry" type="button">年度结算</button>
+<div id="ys303Wrap" role="dialog" aria-label="年度结算"></div>
+<script>
+(function(){
+'use strict';
+function isOpen(d){d=d||new Date();return d.getMonth()===11&&(d.getDate()===30||d.getDate()===31)}
+function get(k){try{if(window.LSX&&LSX.getItem){var v=LSX.getItem(k);if(v!=null)return v}}catch(e){}try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{if(window.LSX&&LSX.setItem){LSX.setItem(k,v);return}}catch(e){}try{localStorage.setItem(k,v)}catch(e){}}
+function J(k,fb){try{var v=get(k);if(v==null)return fb;var o=JSON.parse(v);return o==null?fb:o}catch(e){return fb}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(n){return String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function chars(){
+ var a=J('pc_characters_v1',[]);
+ if(Array.isArray(a)&&a.length)return a.filter(function(c){return c&&c.id}).map(function(c){return{id:String(c.id),name:c.name||'梦角',avatar:c.avatar||'',self:false}});
+ return[{id:'pet',name:get('l_name_pet')||'L',avatar:get('l_chat_pet')||'',self:true}];
+}
+function mineOf(m,cid){
+ if(!m||typeof m!=='object')return null;
+ if(m.k==='sys'||m.from==='sys')return null;
+ if(m.m===1||m.m===true||m.me===1||m.me===true||m.from==='me'||m.w==='me')return true;
+ if(m.m===0||m.m===false||m.me===0||m.me===false||m.from==='pet'||m.w==='pet'||m.from===cid||m.w===cid||m.from==='c:'+cid||m.w==='c:'+cid)return false;
+ return null;
+}
+function collect(cid,self){
+ var out=[],seen={};
+ function addArr(arr){
+  if(!Array.isArray(arr))return;
+  arr.forEach(function(m){
+   var mine=mineOf(m,cid);if(mine===null)return;
+   var key=(m.id||'')+'|'+(m.ts||'')+'|'+mine+'|'+(m.t||m.text||m.k||'');
+   if(m.id&&seen[key])return;seen[key]=1;
+   out.push({mine:mine,t:String(m.t||m.text||''),k:m.k||'t',ts:Number(m.ts||m.time||0)||0});
+  });
+ }
+ if(self){
+  ['l_chat_log','l_imsg_log','l_moru','l_cx','l_threads_posts'].forEach(function(k){addArr(J(k,[]))});
+ }else{
+  ['l_chat_log_','l_imsg_log_','l_moru_','l_cx_','l_threads_posts_'].forEach(function(p){addArr(J(p+cid,[]))});
+ }
+ var zy=J('l_zhenyu_v1',null);
+ if(zy&&zy.chars){
+  if(self)Object.keys(zy.chars).forEach(function(k){addArr((zy.chars[k]||{}).msgs)});
+  else if(zy.chars[cid])addArr(zy.chars[cid].msgs);
+ }
+ var dm=J('l_na_dm_v1',null);
+ if(dm&&typeof dm==='object'){
+  var entries=self?Object.keys(dm).map(function(k){return dm[k]}):[dm[cid]];
+  entries.forEach(function(e){if(e){addArr(e.dy);addArr(e.xhs)}});
+ }
+ var ig=J('l_ig',null);
+ if(ig&&typeof ig==='object'){
+  if(self){addArr(ig.chat);if(ig.chats){addArr(ig.chats.pet);addArr(ig.chats['c:pet'])}}
+  else if(ig.chats){addArr(ig.chats['c:'+cid]);addArr(ig.chats[cid])}
+ }
+ var wb=J('l_wb_dms',null);
+ if(wb&&typeof wb==='object'){
+  if(self){addArr(wb.pet);addArr(wb['c:pet'])}
+  else{addArr(wb['c:'+cid]);addArr(wb[cid])}
+ }
+ return out;
+}
+function most(msgs){
+ var c={},best=null;
+ msgs.forEach(function(m){
+  if(m.k&&m.k!=='t')return;
+  var t=m.t.trim();if(!t||t.length>120)return;
+  c[t]=(c[t]||0)+1;
+  if(!best||c[t]>best.n)best={t:t,n:c[t]};
+ });
+ return best;
+}
+function stats(cid,self){
+ var msgs=collect(cid,self);
+ var mine=msgs.filter(function(m){return m.mine}),his=msgs.filter(function(m){return!m.mine});
+ var periods=[0,0,0,0],timed=0;
+ msgs.forEach(function(m){
+  if(!m.ts)return;var h=new Date(m.ts).getHours();timed++;
+  periods[h>=6&&h<12?0:h>=12&&h<18?1:h>=18?2:3]++;
+ });
+ var peak=0;periods.forEach(function(v,i){if(v>periods[peak])peak=i});
+ var tg=J('l_tg_records',[]),listenSec=0;
+ if(Array.isArray(tg))tg.forEach(function(r){if(r&&(!r.cid||r.cid===cid||self))listenSec+=Number(r.sec||0)||0});
+ if(!listenSec)listenSec=Number(get('l_together_seconds')||0)||0;
+ var calls=J('l_call_log',[]),callSec=0;
+ if(Array.isArray(calls))calls.forEach(function(r){
+  if(!r||!(Number(r.dur)>0))return;
+  if(r.type&&r.type!=='out'&&r.type!=='in')return;
+  if(r.cid&&!self&&String(r.cid)!==cid)return;
+  callSec+=Number(r.dur)||0;
+ });
+ var watch=J('l_annual303_watch',{}),watchSec=Number((watch&&(watch[cid]||(self?watch.pet:0)))||0)||0;
+ return{total:msgs.length,mine:mine.length,his:his.length,
+  mostMine:most(mine),mostHis:most(his),periods:periods,timed:timed,peak:peak,
+  listenMin:Math.floor(listenSec/60),callMin:Math.floor(callSec/60),watchMin:Math.floor(watchSec/60)};
+}
+var PERIODS=[['早上','06–12'],['中午','12–18'],['晚上','18–24'],['凌晨','00–06']];
+var curId=null;
+function pct(n,d){return d?Math.round(n*100/d):0}
+function quoteHtml(label,best,who){
+ if(!best)return '<div class="ys303-quote"><div class="who"><span>'+label+'</span></div><div class="txt">还没有记录</div><div class="cnt">有文字消息后会结在这里。</div></div>';
+ return '<div class="ys303-quote"><div class="who"><span>'+label+'</span><span class="ys303-num">'+fmt(best.n)+' 次</span></div>'
+  +'<div class="txt">「'+esc(best.t)+'」</div><div class="cnt">这一句，'+who+'说了 <b class="ys303-num">'+fmt(best.n)+'</b> 次。</div></div>';
+}
+function render(){
+ var wrap=document.getElementById('ys303Wrap');if(!wrap)return;
+ var list=chars();
+ if(!curId||!list.some(function(c){return c.id===curId}))curId=list[0].id;
+ var c=list.filter(function(x){return x.id===curId})[0];
+ var st=stats(c.id,c.self),year=new Date().getFullYear();
+ var meName=get('l_name_user')||'你',meAv=get('l_chat_me')||'';
+ var chips=list.length>1?'<div class="ys303-chips">'+list.map(function(x){
+   return '<button type="button" class="ys303-chip'+(x.id===curId?' on':'')+'" data-ys303-cid="'+esc(x.id)+'">'+esc(x.name)+'</button>'}).join('')+'</div>':'';
+ var trows=PERIODS.map(function(p,i){
+   var pc=pct(st.periods[i],st.timed);
+   return '<div class="ys303-trow'+(i===st.peak&&st.timed?' peak':'')+'"><div class="lab">'+p[0]+'<small>'+p[1]+'</small></div>'
+    +'<div class="ys303-tbar"><i style="width:'+pc+'%"></i></div><div class="pct ys303-num">'+pc+'%</div></div>'}).join('');
+ wrap.innerHTML='<div class="ys303-phone">'
+ +'<div class="ys303-mast"><span>'+year+' · Year in Review</span><span>12.30 — 12.31</span></div><div class="ys303-rule"></div>'
+ +'<div class="ys303-hero"><div class="en">our year, counted quietly.</div><h1>年度结算</h1><p>这一年你们说过的话、一起听过的歌、<br>打过的电话，都收在这一页。</p></div>'
+ +'<div class="ys303-pair"><div class="ys303-avs"><div class="ys303-av">'+(c.avatar?'<img src="'+esc(c.avatar)+'" alt="">':esc(c.name.slice(0,1)))+'</div>'
+ +'<div class="ys303-av me">'+(meAv?'<img src="'+esc(meAv)+'" alt="">':'我')+'</div></div>'
+ +'<div><b>'+esc(c.name)+' × '+esc(meName)+'</b><span>只属于你们两个人的结算</span></div><div class="no">NO. 01<br>'+year+'</div></div>'
+ +chips
+ +'<div class="ys303-sec"><div class="ys303-sec-h"><span class="no">01</span><h2>说过的话</h2><span>MESSAGES</span></div><div class="ys303-rule"></div>'
+ +'<div class="ys303-big"><div class="n ys303-num">'+fmt(st.total)+'</div><div class="l">条消息<br>总共说了这么多</div></div>'
+ +'<div class="ys303-bar"><i style="width:'+pct(st.mine,st.total)+'%"></i><i class="him" style="width:'+pct(st.his,st.total)+'%"></i></div>'
+ +'<div class="ys303-split"><div class="ys303-cell"><div class="n ys303-num">'+fmt(st.mine)+'</div><div class="l">YOU · 你发的</div><div class="pct ys303-num">'+pct(st.mine,st.total)+'%</div></div>'
+ +'<div class="ys303-cell"><div class="n ys303-num">'+fmt(st.his)+'</div><div class="l">HIM · 他发的</div><div class="pct ys303-num">'+pct(st.his,st.total)+'%</div></div></div></div>'
+ +'<div class="ys303-sec"><div class="ys303-sec-h"><span class="no">02</span><h2>最常说的话</h2><span>MOST SAID</span></div><div class="ys303-rule"></div>'
+ +quoteHtml('YOU · 你最常发',st.mostMine,'你')+quoteHtml('HIM · 他最常发',st.mostHis,'他')+'</div>'
+ +'<div class="ys303-sec"><div class="ys303-sec-h"><span class="no">03</span><h2>最常互动的时间</h2><span>WHEN</span></div><div class="ys303-rule"></div>'
+ +(st.timed?'<div class="ys303-time-big"><div class="t">'+PERIODS[st.peak][0]+'</div><div class="l">你们最常在'+PERIODS[st.peak][0]+'说话<br>占全部消息的 <span class="ys303-num">'+pct(st.periods[st.peak],st.timed)+'%</span></div></div>'
+   :'<div class="ys303-time-big"><div class="t">还没有记录</div><div class="l">有带时间的消息后会结在这里</div></div>')
+ +trows+'</div>'
+ +'<div class="ys303-sec"><div class="ys303-sec-h"><span class="no">04</span><h2>一起的时间</h2><span>TOGETHER</span></div><div class="ys303-rule"></div>'
+ +'<div class="ys303-row"><div class="l">一起听歌<small>LISTEN TOGETHER</small></div><div class="n ys303-num">'+fmt(st.listenMin)+'<small>分钟</small></div></div>'
+ +'<div class="ys303-row"><div class="l">一起打电话<small>CALLS</small></div><div class="n ys303-num">'+fmt(st.callMin)+'<small>分钟</small></div></div>'
+ +'<div class="ys303-row"><div class="l">一起看<small>WATCH TOGETHER</small></div><div class="n ys303-num">'+fmt(st.watchMin)+'<small>分钟</small></div></div></div>'
+ +'<div class="ys303-foot"><b>只在 12 月 30 日和 31 日开放。</b><br>数字按你们真实的聊天和陪伴记录结算，没有记录的，不会编。</div>'
+ +'<button type="button" class="ys303-save" id="ys303Save">保存到相册</button>'
+ +'<button type="button" class="ys303-close" id="ys303Close">关闭</button></div>';
+ wrap.querySelectorAll('[data-ys303-cid]').forEach(function(b){b.onclick=function(){curId=b.getAttribute('data-ys303-cid');render()}});
+ document.getElementById('ys303Close').onclick=close;
+ document.getElementById('ys303Save').onclick=function(){savePng(this)};
+}
+function open(){if(!isOpen())return;render();var w=document.getElementById('ys303Wrap');w.classList.add('on');w.scrollTop=0}
+function close(){document.getElementById('ys303Wrap').classList.remove('on')}
+async function savePng(btn){
+ var old=btn.textContent;btn.disabled=true;btn.textContent='保存中…';
+ try{
+  var phone=document.querySelector('.ys303-phone'),foot=phone.querySelector('.ys303-foot');
+  var pr=phone.getBoundingClientRect(),W=phone.offsetWidth;
+  var H=Math.ceil(foot.getBoundingClientRect().bottom-pr.top)+40,S=3;
+  var cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;
+  var ctx=cv.getContext('2d');ctx.scale(S,S);
+  ctx.fillStyle=getComputedStyle(phone).backgroundColor;ctx.fillRect(0,0,W,H);
+  function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+  phone.querySelectorAll('*').forEach(function(el){
+   if(el.tagName==='BUTTON'||el.classList.contains('ys303-chips'))return;
+   var r=el.getBoundingClientRect(),x=r.left-pr.left,y=r.top-pr.top;
+   if(y>H||!r.width||!r.height)return;
+   var cs=getComputedStyle(el);
+   if(cs.backgroundColor&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent'){
+    ctx.fillStyle=cs.backgroundColor;rr(x,y,r.width,r.height,parseFloat(cs.borderTopLeftRadius)||0);ctx.fill();
+   }
+   [['Top',x,y,r.width,1],['Bottom',x,y+r.height-1,r.width,1],['Left',x,y,1,r.height],['Right',x+r.width-1,y,1,r.height]].forEach(function(b){
+    var w=parseFloat(cs['border'+b[0]+'Width'])||0;
+    if(w>0){ctx.fillStyle=cs['border'+b[0]+'Color'];ctx.fillRect(b[1],b[2],b[3],b[4])}
+   });
+   if(el.tagName==='IMG'&&el.complete&&el.naturalWidth){
+    ctx.save();rr(x,y,r.width,r.height,r.width/2);ctx.clip();
+    try{ctx.drawImage(el,x,y,r.width,r.height)}catch(e){}
+    ctx.restore();
+   }
+  });
+  var walker=document.createTreeWalker(phone,NodeFilter.SHOW_TEXT),node;
+  while(node=walker.nextNode()){
+   var t=node.textContent;if(!t.trim())continue;
+   var parent=node.parentElement;
+   if(!parent||parent.tagName==='BUTTON'||parent.closest('.ys303-chips'))continue;
+   var range=document.createRange();range.selectNodeContents(node);
+   var rects=range.getClientRects();if(!rects.length)continue;
+   var cs=getComputedStyle(parent);
+   ctx.fillStyle=cs.color;ctx.font=cs.font;ctx.textBaseline='alphabetic';
+   try{ctx.letterSpacing=cs.letterSpacing==='normal'?'0px':cs.letterSpacing}catch(e){}
+   var fs=parseFloat(cs.fontSize)||12,r0=rects[0];
+   ctx.fillText(t,r0.left-pr.left,(r0.top-pr.top)+fs*0.92);
+  }
+  var blob=await new Promise(function(res){cv.toBlob(res,'image/png')});
+  if(!blob)throw new Error('png');
+  var file=new File([blob],'年度结算.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],title:'年度结算'});btn.textContent='已保存';
+  }else{
+   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='年度结算.png';
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);btn.textContent='已下载';
+  }
+ }catch(e){btn.textContent=(e&&e.name==='AbortError')?old:'保存失败，再点一次'}
+ btn.disabled=false;
+ setTimeout(function(){if(btn.textContent!=='保存中…')btn.textContent=old},2600);
+}
+/* 一起看时长:影厅里视频播放时按当前梦角累计(过去没有记录的不编,从现在记) */
+setInterval(function(){
+ try{
+  if(document.hidden)return;
+  var vids=document.querySelectorAll('video'),playing=false;
+  vids.forEach(function(v){if(!v.paused&&!v.ended&&v.offsetParent!==null)playing=true});
+  if(!playing)return;
+  var scr=document.getElementById('cinemaScreen');
+  if(scr&&scr.offsetParent===null&&!scr.classList.contains('active'))return;
+  var cid=get('l_cinema_cid')||curId||chars()[0].id;
+  var w=J('l_annual303_watch',{});if(!w||typeof w!=='object')w={};
+  w[cid]=(Number(w[cid])||0)+5;set('l_annual303_watch',JSON.stringify(w));
+ }catch(e){}
+},5000);
+function tickEntry(){
+ var openNow=isOpen(),entry=document.getElementById('ys303Entry');
+ var home=document.getElementById('homeScreen');
+ var homeOn=home&&(home.classList.contains('active')||home.offsetParent!==null);
+ if(entry)entry.style.display=(openNow&&homeOn)?'block':'none';
+ if(!openNow){var w=document.getElementById('ys303Wrap');if(w)w.classList.remove('on')}
+ var menu=document.getElementById('setMenu');
+ if(menu&&openNow&&!document.getElementById('ys303SetRow')){
+  var b=document.createElement('button');b.type='button';b.id='ys303SetRow';b.className='nb-set-row';
+  b.innerHTML='<span>年度结算</span><span style="margin-left:auto;color:#b0b3ba;font-size:11px;letter-spacing:.14em">12.30 — 12.31</span>';
+  b.onclick=open;menu.insertBefore(b,menu.firstChild);
+ }
+ var row=document.getElementById('ys303SetRow');
+ if(row)row.style.display=openNow?'':'none';
+}
+var entry=document.getElementById('ys303Entry');if(entry)entry.onclick=open;
+setInterval(tickEntry,1000);tickEntry();
+window.__annual303={isOpen:isOpen,stats:stats,collect:collect,open:open,chars:chars};
+})();
+</script>
+
 </body>
 </html>
