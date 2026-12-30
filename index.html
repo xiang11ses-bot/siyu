@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-301">
+<meta name="sy-version" content="20261226-302">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -32235,7 +32235,7 @@ function shotDom273(cid,app204){
     var cls=(o.className&&o.className.baseVal!==undefined)?o.className.baseVal:String(o.className||'');
     if(/(^|[-_ ])(panel|menu|rec-bar|quote-bar|sticker-panel)([-_ ]|$)/.test(cls)){
      try{var pos=getComputedStyle(o).position;
-      if((pos==='absolute'||pos==='fixed')&&!o.querySelector('input,textarea')
+      if((pos==='absolute'||pos==='fixed')&&!o.querySelector('input,textarea,header')&&!/(appbar|compose)/.test(cls)
        &&cls.indexOf('flame')<0)removeIdx[i]=1}catch(e){}
     }
     try{
@@ -32293,7 +32293,10 @@ function shotDom273(cid,app204){
       node.nodeValue=node.nodeValue.replace(his,remark);break}
     }
    }
-   /* 他視角鏡像 + 保留捲動位置(克隆不帶 scrollTop,行上移補回) */
+   /*302 他視角:整頁鏡像一次,氣泡/小尾巴/壁紙/左右全照實際頁面換邊,不打碼任何東西。
+     舊版逐行 scaleX 把背景層拉成大片灰形、頂欄輸入欄不見;改整頁鏡像後,
+     頂欄/輸入欄整條反鏡像回原樣(返回在左、標題居中、輸入欄照常),
+     頭像/圖片/圖標/文字逐個反鏡像,臉和字都正著。 */
    var srcBody=src.querySelector('#chatBody,#imBody,#moruBody,#cxBody,#igCBody,#thBody,#naDMBody,.wb-dm-thread,.zy-body');
    var body=null,scrollTop=0;
    if(srcBody){
@@ -32306,19 +32309,37 @@ function shotDom273(cid,app204){
    }
    if(body){
     body.style.overflow='hidden';
-    Array.prototype.slice.call(body.children).forEach(function(row){
-     if(!row.children||!row.children.length)return;
-     var t=(row.textContent||'').trim();
-     if(!t&&!row.querySelector('img,svg'))return;
-     row.style.transform='translateY('+(-scrollTop)+'px) scaleX(-1)';
-     Array.prototype.slice.call(row.children).forEach(function(ch){
-      ch.style.transform='scaleX(-1)';
-     });
+    if(scrollTop)Array.prototype.slice.call(body.children).forEach(function(row){
+     row.style.transform='translateY('+(-scrollTop)+'px)';
     });
    }
+   clone.style.transform='scaleX(-1)';clone.style.transformOrigin='center center';
+   function unflip302(el){if(!el||!el.style)return;el.__unflip302=1;
+    var t=el.style.transform||'';
+    el.style.transform=(t&&t!=='none'?t+' ':'')+'scaleX(-1)';
+    el.style.transformOrigin='center center';
+    el.style.opacity='1';el.style.visibility='visible'}
+   function inUnflip302(el){var p=el.parentNode;
+    while(p&&p!==clone){if(p.__unflip302)return true;p=p.parentNode}return false}
+   Array.prototype.slice.call(clone.children).forEach(function(ch){
+    var c2=String(ch.className||''),id2=ch.id||'';
+    if(ch.tagName==='HEADER'||ch.tagName==='FOOTER'
+     ||/(appbar|topbar|compose|input-bar|chat-input|footer)/.test(c2+' '+id2))unflip302(ch);
+   });
+   Array.prototype.slice.call(clone.querySelectorAll('img,svg')).forEach(function(el){
+    if(!inUnflip302(el))unflip302(el);
+   });
+   var walker2=document.createTreeWalker(clone,NodeFilter.SHOW_TEXT),tnodes=[],tn;
+   while((tn=walker2.nextNode())){if(tn.nodeValue&&tn.nodeValue.trim())tnodes.push(tn)}
+   tnodes.forEach(function(n){
+    if(!n.parentNode||inUnflip302(n))return;
+    var sp=document.createElement('span');
+    sp.style.cssText='display:inline-block;max-width:100%;transform:scaleX(-1);transform-origin:center center';
+    n.parentNode.insertBefore(sp,n);sp.appendChild(n);
+   });
    clone.style.width=W+'px';clone.style.height=H+'px';
    clone.style.margin='0';clone.style.position='relative';
-   clone.style.overflow='hidden';clone.style.transform='none';
+   clone.style.overflow='hidden';
    clone.style.left='0';clone.style.top='0';clone.style.opacity='1';
    clone.style.visibility='visible';clone.style.zIndex='auto';
    var xhtml=new XMLSerializer().serializeToString(clone);
@@ -34143,7 +34164,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-301*/
+/*SY_MAIN_END_20261230-302*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -34219,7 +34240,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-301',SY_SW_VER=460;
+var SY_VERSION='20261226-302',SY_SW_VER=461;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
