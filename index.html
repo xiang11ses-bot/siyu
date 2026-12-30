@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-295">
+<meta name="sy-version" content="20261226-296">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -359,9 +359,9 @@ button{cursor:pointer}
 #musicScreen .appbar{display:flex!important}
 /* 自己发语音 */
 #chatScreen .wx-voice-btn{width:34px;height:34px;padding:0;border:1.5px solid #333;border-radius:50%;background:transparent;color:#333;display:grid;place-items:center;flex:none}
-#chatScreen .wx-voice-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+
 #chatScreen .chat-compose button.wx-hold-btn{flex:1 1 auto;width:auto;min-width:0;white-space:nowrap;height:40px;border:0;border-radius:6px;background:#fff;color:#111;font-size:15px;font-weight:600;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
-#chatScreen .chat-compose.recording .wx-hold-btn{background:#d9d9d9}
+
 #igChatScreen .ig-rec-bar{display:none;flex:1;min-width:0;align-items:center;gap:8px;padding:0 4px;font-size:14px;color:#111}
 #igChatScreen .chat-compose.recording .ig-rec-bar{display:flex}
 #igChatScreen .chat-compose.recording #igInput,#igChatScreen .chat-compose.recording .ig-icbtn:not(.ig-mic),#igChatScreen .chat-compose.recording .ig-cam{display:none}
@@ -2720,10 +2720,10 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 .wgdetail-remove{background:#f0f0f3;color:#c4373f}
 .wg-empty{grid-column:1/-1;text-align:center;color:#fff;background:#ffffff25;border:1px dashed #ffffff80;border-radius:22px;padding:28px 16px;font-size:13px;line-height:1.8;white-space:pre-line;cursor:pointer}
 /* ===== 微信输入栏：表情包 / 加号在右侧，有字变发送 ===== */
-#chatScreen .chat-compose input{border-radius:8px}
+
 #chatScreen .chat-compose button.emo{background:none;border:0;color:#333;width:38px;height:38px}
 #chatScreen .chat-compose button.emo svg,.plus-menu .pi svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
-#chatScreen .chat-compose button.emo svg{width:30px;height:30px}
+
 #chatScreen .chat-compose svg .f{fill:currentColor;stroke:none}
 .plus-menu .pi svg .f{fill:currentColor;stroke:none}
 #chatScreen .chat-compose button.plus{width:34px;height:34px;border-color:#333;color:#333}
@@ -2731,16 +2731,16 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 /* 微信输入栏仿微信 */
 #chatScreen .chat-compose{background:#f6f6f6;border-top:1px solid #e5e5e5;gap:8px;padding:5px 9px calc(5px + env(safe-area-inset-bottom))}
 #chatScreen .wx-voice-btn{width:27px;height:27px;border:1.6px solid #111;color:#111;background:transparent;box-sizing:border-box;padding:0}
-#chatScreen .wx-voice-btn svg{width:17px;height:17px;stroke-width:1.9}
+
 #chatScreen .chat-compose input{height:36px;border-radius:8px;background:#fff;padding:0 10px;font-size:15px;color:#111;box-sizing:border-box;text-align:left;font-weight:400}
-#chatScreen .chat-compose input::placeholder{color:#a8a8a8;font-weight:400;text-align:left}
+
 #chatScreen .chat-compose button.emo{width:27px;height:27px;color:#111}
-#chatScreen .chat-compose button.emo svg{width:25px;height:25px;stroke-width:1.6}
+
 #chatScreen .chat-compose button.plus{width:27px;height:27px;border:0;color:#111;background:transparent;padding:0;display:grid;place-items:center}
-#chatScreen .chat-compose button.plus svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;display:block}
+
 #chatScreen .chat-compose button.wx-hold-btn{height:36px;border-radius:8px;background:#fff;color:#a8a8a8;font-size:15px;font-weight:600;text-align:center}
-#chatScreen .chat-compose.recording .wx-hold-btn{background:#e8e8e8;color:#555}
-#chatScreen .chat-compose #messageSend{height:32px;border-radius:7px;font-size:14px;padding:0 12px}
+
+
 #chatScreen .chat-compose.voice-mode input{text-align:center;font-weight:600}
 #chatScreen .chat-compose.voice-mode input::placeholder{color:#a8a8a8;font-weight:600}
 #chatScreen .plus-menu{position:static;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 0;background:#f7f7f7;border-radius:0;box-shadow:none;border-top:1px solid #e3e3e3;min-width:0;overflow:visible;padding:20px 10px calc(16px + env(safe-area-inset-bottom));flex:none}
@@ -3024,8 +3024,8 @@ body{background:#eceef2}
 #chatScreen .chat-message>.av-fallback{display:grid;place-items:center;color:#8a8f98;font-size:15px;font-weight:600}
 #chatScreen .chat-message.mine>img.av,#chatScreen .chat-message.mine>.av-fallback{margin-top:0}
 #chatScreen .chat-message:not(.mine):has(>div>.chat-name)>img.av,#chatScreen .chat-message:not(.mine):has(>div>.chat-name)>.av-fallback{margin-top:17px}#chatScreen .chat-message:not(:has(>div>.chat-name))>img.av,#chatScreen .chat-message:not(:has(>div>.chat-name))>.av-fallback{margin-top:0!important;align-self:flex-start!important}
-#chatScreen .chat-bubble:before{top:14px;left:-4px;border-width:4px}
-#chatScreen .chat-message.mine .chat-bubble:before{right:-4px;border-width:4px}
+
+
 #chatScreen .chat-msg-time,#chatScreen .rd-tag{display:none!important}
 #chatScreen .chat-message .rd-tag.wx-rd-hide{display:none}
 #chatScreen .chat-message{display:flex;flex-direction:row;width:100%;max-width:100%;box-sizing:border-box;gap:8px;flex:none;align-self:stretch;justify-content:flex-start;margin-left:0;margin-right:0}
@@ -3084,7 +3084,7 @@ body{background:#eceef2}
 #chatScreen .chat-compose.recording .wx-hold-btn{background:#d9d9d9;color:#111}
 #chatScreen.wx-dark .chat-compose.recording .wx-hold-btn{background:#3a3a3a;color:#fff}
 #chatScreen .chat-compose button.emo{width:34px;height:34px;padding:0;border:0;background:transparent;color:var(--wxb-ink)}
-#chatScreen .chat-compose button.emo svg{width:29px;height:29px}
+
 #chatScreen .chat-compose button.plus{width:31px;height:31px;border:1.6px solid var(--wxb-ink);border-radius:50%;background:transparent;color:var(--wxb-ink);font-size:23px;font-weight:300}
 #chatScreen .chat-compose #messageSend{height:36px;padding:0 14px;border:0;border-radius:6px;background:#07c160;color:#fff;font-size:15px}
 #chatScreen .plus-menu{background:var(--wxb-bar);border-top:1px solid var(--wxb-line)}
@@ -3157,10 +3157,10 @@ body{background:#eceef2}
 #chatScreen .chat-compose button.wx-hold-btn{height:36px;border-radius:8px}
 #chatScreen .chat-compose #messageSend{height:32px;border-radius:7px;font-size:14px;padding:0 12px}
 #chatScreen.wx-dark .chat-compose{background:#1a1a1a;border-color:#262626;color:#ededed}
-#chatScreen.wx-dark .chat-compose input{background:#2c2c2c;color:#ededed}
-#chatScreen.wx-dark .chat-compose input::placeholder{color:#8f8f8f}
-#chatScreen.wx-dark .wx-voice-btn{border-color:#ededed;color:#ededed}
-#chatScreen.wx-dark .chat-compose button.emo,#chatScreen.wx-dark .chat-compose button.plus{color:#ededed}
+
+
+
+
 #chatScreen.wx-dark .plus-menu,#chatScreen.wx-dark .sticker-panel{background:#1a1a1a;border-color:#262626}
 #chatScreen.wx-dark .plus-menu .pi{background:#2c2c2c;color:#ededed;border-color:#333}
 </style>
@@ -6024,8 +6024,8 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #zyScreen263 .zy-row.mine .zy-bline{flex-direction:row-reverse}
 #zyScreen263 .zy-time{flex:none;font-size:10.5px;color:#a9adb6;padding-bottom:2px}
 #zyScreen263 .zy-b{box-sizing:border-box;padding:7px 11px;border-radius:5px;font-size:14.5px;line-height:1.45;word-break:break-word;white-space:pre-wrap;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#zyScreen263 .zy-row.mine .zy-b{background:#f6ead2;color:#4a3f2a}
-#zyScreen263 .zy-row:not(.mine) .zy-b{background:#e9eaed;color:#2c2e34}
+
+
 #zyChatView[data-zy-preset="coldgrey"] .zy-row.mine .zy-b{background:#e3e6ec;color:#333842}
 #zyChatView[data-zy-preset="coldgrey"] .zy-row:not(.mine) .zy-b{background:#f4f5f7;color:#2c2e34;border:1px solid #e4e6ea}
 #zyChatView[data-zy-preset="mistblue"] .zy-row.mine .zy-b{background:#e2edf8;color:#1d1d1f}
@@ -6055,17 +6055,17 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #zyScreen263 .zy-quotechip span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #zyScreen263 .zy-quotechip button{flex:none;border:0;background:none;color:#9aa0ab;font-size:15px;cursor:pointer;padding:0 2px}
 #zyScreen263 .zy-inputbar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(247,248,250,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(35,37,43,.06)}
-#zyScreen263 .zy-plus{flex:none;width:34px;height:34px;border:0;background:none;color:#555a64;cursor:pointer;display:grid;place-items:center;padding:0}
-#zyScreen263 .zy-plus svg{width:25px;height:25px}
+
+
 #zyScreen263 .zy-pill{flex:1;min-width:0;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid rgba(35,37,43,.08);border-radius:999px;padding:4px 6px 4px 16px;box-shadow:0 4px 16px rgba(35,37,43,.05)}
-#zyScreen263 .zy-pill input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:14.5px;color:#23252b;font-family:inherit;padding:6px 0}
-#zyScreen263 .zy-pill input::placeholder{color:#b3b7bf}
+
+
 #zyScreen263 .zy-mic,#zyScreen263 .zy-send{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:none;color:#555a64;cursor:pointer;display:grid;place-items:center;padding:0}
-#zyScreen263 .zy-mic svg{width:20px;height:20px}
+
 #zyScreen263 .zy-mic.rec{color:#d84a4a;animation:zyPulse 1s ease-in-out infinite}
 @keyframes zyPulse{0%,100%{opacity:1}50%{opacity:.45}}
-#zyScreen263 .zy-send{background:#23252b;color:#fff}
-#zyScreen263 .zy-send svg{width:17px;height:17px;margin-left:-2px}
+
+
 #zyScreen263 .zy-panel{flex:none;display:none;background:rgba(250,250,251,.97);border-top:1px solid rgba(35,37,43,.06);padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
 #zyScreen263 .zy-panel.on{display:block}
 #zyScreen263 .zy-tabs{display:flex;gap:8px;margin-bottom:10px}
@@ -6137,15 +6137,15 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #zyScreen263 .zy-time{font-size:11px;color:#9b9b9e}
 #zyScreen263 .zy-quote{background:#f2f2f4;border:1px solid rgba(17,17,20,.035);border-radius:15px;padding:6px 11px;font-size:12px;color:#8e8e94}
 #zyScreen263 .zy-inputbar{gap:4px;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 16px);background:none;backdrop-filter:none;border:0}
-#zyScreen263 .zy-plus{width:40px;height:44px;color:#a9a9ad;background:rgba(255,255,255,.94);border-radius:28px 0 0 28px;box-shadow:0 8px 26px rgba(80,70,60,.13)}
-#zyScreen263 .zy-plus svg{width:26px;height:26px}
-#zyScreen263 .zy-pill{background:rgba(255,255,255,.94);border:0;border-radius:0;padding:5px 5px 5px 2px;box-shadow:0 8px 26px rgba(80,70,60,.13)}
-#zyScreen263 .zy-pill input{font-size:15px;padding:11px 2px;color:#222}
-#zyScreen263 .zy-pill input::placeholder{color:#b5b5b9}
-#zyScreen263 .zy-mic{width:40px;height:44px;color:#a9a9ad}
-#zyScreen263 .zy-send{width:52px;height:44px;border-radius:0 28px 28px 0;background:#eceef2;color:#a9adb6;box-shadow:0 8px 26px rgba(80,70,60,.13)}
-#zyScreen263 .zy-send.ready{background:#f3e7cf;color:#8a6d3b}
-#zyScreen263 .zy-send svg{width:23px;height:23px}
+
+
+
+
+
+
+
+
+
 #zyScreen263 .zy-panel{margin:0 12px 8px;background:rgba(255,255,255,.97);border:1px solid #ece5da;border-radius:22px;padding:12px 14px 14px;box-shadow:0 12px 32px rgba(60,50,40,.12)}
 #zyScreen263 .zy-tabs{background:#f5efe6;border-radius:999px;padding:3px;gap:0}
 #zyScreen263 .zy-tabs button{flex:1;border:0;background:none;border-radius:999px;padding:8px 4px;font-size:13.5px;color:#9a8a76}
@@ -33672,7 +33672,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-295*/
+/*SY_MAIN_END_20261230-296*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33748,7 +33748,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-295',SY_SW_VER=454;
+var SY_VERSION='20261226-296',SY_SW_VER=455;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -39980,7 +39980,7 @@ html body #moruChatScreen .moru-b{background:linear-gradient(118deg,rgba(255,255
 html body #moruChatScreen .moru-row.mine .moru-b{background:linear-gradient(118deg,rgba(255,255,255,.68),rgba(255,255,255,.44) 55%,rgba(255,255,255,.28))}
 html body #moruChatScreen .moru-compose{position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:8!important;display:flex!important;align-items:center!important;gap:8px!important;padding:6px 12px 10px!important;padding:6px 12px calc(10px + env(safe-area-inset-bottom))!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}
 html body #moruChatScreen .moru-compose>*{pointer-events:auto}
-html body #moruChatScreen .moru-compose .moru-round-btn{flex:0 0 38px!important}
+
 html body #moruChatScreen .moru-input-pill{flex:1 1 auto!important;min-width:0!important;min-height:48px!important;display:flex!important;align-items:center!important;gap:4px!important;border-radius:999px!important;padding:4px 8px 4px 18px!important;box-sizing:border-box!important}
 html body #moruChatScreen #moruInput{flex:1 1 auto!important;min-width:0!important;border:0!important;outline:0!important;background:transparent!important;font-size:16px!important;color:#161616!important;padding:0!important;max-height:96px!important}
 html body #moruChatScreen #moruInput::placeholder{color:rgba(22,22,22,.45)!important}
