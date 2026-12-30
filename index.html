@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-283">
+<meta name="sy-version" content="20261226-284">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -28372,12 +28372,15 @@ function syStopMicStream(st){const t=st||__syMicStream;if(t){try{t.getTracks().f
    会话内保留同一条 stream、轨道先 disable(不收音),10 分钟没再录才真停;切后台/关页立刻停。 */
 /*273 錄完不停軌道也不disable:iOS停掉/停用後下次getUserMedia就再彈麥克風權限。
    同一次開啟共用同一條stream,10分鐘沒再錄才真停;切后台/關頁照舊立刻停。*/
-function syReleaseMic(st){const t=st||__syMicStream;if(!t)return;clearTimeout(__syMicIdle);__syMicIdle=setTimeout(()=>syStopMicStream(t),600000)}
-try{document.addEventListener('visibilitychange',()=>{if(document.hidden)syStopMicStream()});window.addEventListener('pagehide',()=>syStopMicStream())}catch(e){}
+function syReleaseMic(st){const t=st||__syMicStream;if(!t)return;clearTimeout(__syMicIdle);syKeepAlive(t)} /*284 整次開啟共用:錄完不停軌/不disable/無閒置停*/
+/*284 切後台/隱藏不停軌(停了回來 iOS 必再彈允許);完全關閉頁面系統自然結束*/
+
+/*284 保活:靜音 sink 掛住 stream,iOS 播放語音/閒置時不結束軌道;引用不放防 GC*/
+function syKeepAlive(st){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!window.__micKeepCtx)window.__micKeepCtx=new AC();var ctx=window.__micKeepCtx;if(ctx.state==='suspended')ctx.resume();if(window.__micKeepStream!==st){try{if(window.__micKeepSrc)window.__micKeepSrc.disconnect()}catch(e){}var src=ctx.createMediaStreamSource(st);var g=ctx.createGain();g.gain.value=0;src.connect(g);g.connect(ctx.destination);window.__micKeepSrc=src;window.__micKeepStream=st}}catch(e){}}
 async function syGetMic(){
 /* 上一条录音的轨道没释放干净、或语音正在播放占着音频通道时,安卓会误报 NotReadable(被占用)。
    先停旧轨道+暂停播放,再带重试打开;权限被拒不重试,直接报权限。 */
-if(__syMicStream&&__syMicStream.getAudioTracks&&__syMicStream.getAudioTracks().some(t=>t.readyState==='live')){clearTimeout(__syMicIdle);return __syMicStream}
+if(__syMicStream&&__syMicStream.getAudioTracks&&__syMicStream.getAudioTracks().some(t=>t.readyState==='live')){clearTimeout(__syMicIdle);__syMicStream.getAudioTracks().forEach(t=>{try{t.enabled=true}catch(e){}});syKeepAlive(__syMicStream);return __syMicStream} /*284 muted-but-live 也复用,不新開 getUserMedia*/
 if(__syMicPending)return __syMicPending;
 __syMicStream=null;
 __syMicPending=(async()=>{try{return await syOpenMic273()}finally{__syMicPending=null}})();
@@ -28389,7 +28392,7 @@ const tries=[{audio:{echoCancellation:true,noiseSuppression:true}},{audio:true},
 let lastErr=null;
 for(let i=0;i<tries.length;i++){
 if(i)await new Promise(r=>setTimeout(r,i===1?350:800));
-try{const st=await navigator.mediaDevices.getUserMedia(tries[i]);__syMicStream=st;__syMicGranted=true;try{localStorage.setItem('sy_mic_granted','1')}catch(e){}return st}catch(err){
+try{const st=await navigator.mediaDevices.getUserMedia(tries[i]);__syMicStream=st;__syMicGranted=true;syKeepAlive(st);st.getAudioTracks().forEach(t=>{try{t.addEventListener('ended',()=>{if(__syMicStream===st)__syMicStream=null})}catch(e){}});try{localStorage.setItem('sy_mic_granted','1')}catch(e){}return st}catch(err){
 lastErr=err;const n=err&&err.name?err.name:'';
 if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='NotFoundError'||n==='DevicesNotFoundError'||n==='SecurityError')throw err;
 }
@@ -33683,7 +33686,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-283*/
+/*SY_MAIN_END_20261230-284*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33759,7 +33762,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-283',SY_SW_VER=442;
+var SY_VERSION='20261226-284',SY_SW_VER=443;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -41481,7 +41484,7 @@ function zyMicToggle(){
   if(btn)btn.classList.add('rec');
   try{toast('正在录音，再点一次麦克风发送')}catch(e){}
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(SR){
+  if(SR&&!/iPhone|iPad|iPod/i.test(navigator.userAgent||'')){ /*284 iOS識別start另外彈麥克風允許,跳過(語音照常錄/發)*/
    try{
     zyRecog=window.__zyRecog273||(window.__zyRecog273=new SR());zyRecog.lang='zh-CN';zyRecog.interimResults=false;zyRecog.continuous=true;
     zyRecog.onresult=function(e){
