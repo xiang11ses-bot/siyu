@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-293">
+<meta name="sy-version" content="20261226-294">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4405,7 +4405,7 @@ padding:17px 0;font-size:16px;font-weight:600;letter-spacing:.14em;text-indent:.
 
 <style id="spark-css">
 /* ===== 续火花 ===== */
-.spark-head{display:inline-flex;align-items:center;gap:2px;margin-left:5px;vertical-align:-2px;font-weight:700}
+.spark-head{display:inline-flex;align-items:center;gap:2px;margin-left:5px;vertical-align:-2px;font-weight:700;background:transparent!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .spark-head svg{width:15px;height:15px;flex:none;filter:drop-shadow(0 1px 2px rgba(255,110,40,.35))}
 .spark-head .sp-days{font-size:13px;color:#ff7a1a;line-height:1}
 .spark-head.couple .sp-days{color:#ff6f9f}
@@ -12797,7 +12797,7 @@ window.__s=850;const PROB_UI=[
 {t:'prob',k:'proactive',l:'梦角主动发消息概率（离开满下面分钟数后触发）'},
 {t:'num',k:'proactiveMin',l:'离线满多少分钟才可能触发',min:0,max:10080},
 {t:'proactiveApps',l:'梦角主动发消息的软件（只在勾选的软件里主动发，其他软件不发；全不勾＝不主动发）'},
-{t:'range',k:['msgMin','msgMax'],l:'可连续发送消息数量（最小～最大，微信 / iMessage / 微博私信 / Instagram 私信通用）',min:1,max:30},
+{t:'range',k:['msgMin','msgMax'],l:'可连续发送消息数量（最小～最大，微信 / iMessage / 微博私信 / Instagram 私信 / moru / Threads / 传讯 / 抖音 / 小红书私信通用，离线补发也按这个上限）',min:1,max:30},
 {t:'range',k:['gapMin','gapMax'],l:'连续发送时每条消息之间的随机等待（秒，四个私信通用）',min:0,max:60},
 {t:'range',k:['rdMin','rdMax'],l:'对方看到消息并变成「已读」前的随机等待（秒，四个私信通用，期间显示「未读」）',min:0,max:600},
 {t:'prob',k:'cardMix',l:'字卡拼接概率'},
@@ -13068,7 +13068,7 @@ if(d.optMax&&b.value===''){a.value=x;setCfg(d.k[0],x,curProbChar);cfgDel(d.k[1],
 if(x>y)[x,y]=[y,x];
 a.value=x;b.value=y;setCfg(d.k[0],x,curProbChar);setCfg(d.k[1],y,curProbChar);
 };
-a.onchange=commit;b.onchange=commit;
+a.onchange=commit;b.onchange=commit;a.oninput=commit;b.oninput=commit;
 r.append(a,sep,b);w.append(r);
 }
 box.append(w);
@@ -32614,6 +32614,8 @@ function process(now,final){
   var awayStart=ST.awayStart;
   targets().forEach(function(cid){
    var due=dueCount(cid,now),already=+ST.sent[cid]||0,n=due-already;
+   var cap298=3;try{cap298=Math.max(1,Math.round(+cfg('msgMax',cid))||3)}catch(e){try{cap298=Math.max(1,Math.round(+cfg('msgMax'))||3)}catch(e2){}}
+   if(n>cap298)n=cap298; /*298 一次最多回 msgMax 條,總設定說了算,超出不排隊*/
    if(n<=0)return;
    var app=pickApp(cid);if(!app)return;
    var texts=[];for(var ti=0;ti<n;ti++)texts.push((window.__sched278Text?window.__sched278Text(cid,already+ti+1):'')||cardText(cid));
@@ -33670,7 +33672,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-293*/
+/*SY_MAIN_END_20261230-294*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33746,7 +33748,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-293',SY_SW_VER=452;
+var SY_VERSION='20261226-294',SY_SW_VER=453;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
