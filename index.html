@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-284">
+<meta name="sy-version" content="20261226-285">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -297,33 +297,7 @@ var iv=setInterval(function(){
 try{document.addEventListener('DOMContentLoaded',function(){setTimeout(force,6000)})}catch(e){}
 }catch(e){}})();
 </script>
-<script id="sy-android-viewport-js">
-/* 安卓键盘适配：只在 Android 上把应用高度锁到 visualViewport，避免输入框下方留一大块空白。 */
-(function(){try{
-var root=document.documentElement,base=0,lastH=0,lastKb=null;
-if(/Android/i.test(navigator.userAgent||''))root.classList.add('sy-android');
-function sync(){
-  var vv=window.visualViewport;
-  var hs=[vv&&vv.height,window.innerHeight,document.documentElement.clientHeight].filter(function(x){return x>0});
-  var h=Math.round(Math.min.apply(null,hs));
-  if(!h)return;
-  if(!base||h>base)base=h;
-  var kb=base-h>120;
-  var __hw=/HUAWEI|HONOR|HarmonyOS/i.test(navigator.userAgent||'');if(lastH&&Math.abs(h-lastH)<(__hw?56:24)&&kb===lastKb)return;
-  lastH=h;lastKb=kb;
-  root.style.setProperty('--sy-app-height',h+'px');
-  root.classList.toggle('sy-kb-open',kb);
-  if(kb&&window.scrollY>2)window.scrollTo(0,0);
-}
-sync();setTimeout(sync,300);setTimeout(sync,1000);setTimeout(sync,2500);
-if(window.visualViewport){
-  window.visualViewport.addEventListener('resize',sync);
-}
-window.addEventListener('resize',sync);
-window.addEventListener('orientationchange',function(){base=0;setTimeout(sync,250);setTimeout(sync,600)});
-document.addEventListener('focusin',function(){setTimeout(sync,50);setTimeout(sync,300)});
-document.addEventListener('focusout',function(){setTimeout(sync,50);setTimeout(sync,300)});
-}catch(e){}})();
+<script id="sy-android-viewport-js">/*285 高度只歸 naFix155:刪早期 sync 第二寫入者,只留 android class*/(function(){try{if(/Android/i.test(navigator.userAgent||''))document.documentElement.classList.add('sy-android')}catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet"></noscript>
 <title>Pocket Companion · 梦角陪伴</title>
@@ -5208,10 +5182,10 @@ window.win252=function(arr,key,container,rerender){var n=window[key]||50;var st=
   var FLUSH_DELAY = 150;        // 寫入合併窗口 ms
 
   /* ---------- key 分類 ---------- */
-  var SECRET_RE = /cookie|token|secret|api[_-]?key|passw|auth_session/i;
+  var SECRET_RE = /cookie|token|secret|api[_-]?key|passw|auth_session|pin_hash|pin_len|netease_api/i;
   var CACHE_RE = /^(sy_tail\d*:|l_cinema_cache$|l_free_layout_bak_v1$|l_music_cache|.*_cache$)/;
-  var PROTECTED_RE = /^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads_|l_wb_dms|l_groups|l_cardlib|l_stickers|l_free_layout|l_wgt|pc_characters|l_ig$|l_zhenyu_v1$)/;
-  var CHAT_RE = /^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads_posts|l_wb_dms|l_groups_v1|l_ig$|l_zhenyu_v1$)/;
+  var PROTECTED_RE = /^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads_|l_wb_dms|l_groups|l_cardlib|l_stickers|l_free_layout|l_wgt|pc_characters|l_ig$|l_zhenyu_v1$|l_newapps_v1$|l_na_dm_v1$|l_album_shots_v1$|l_av259_|l_nick259_|l_cfg_|l_del278)/;
+  var CHAT_RE = /^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads_posts|l_wb_dms|l_groups_v1|l_ig$|l_zhenyu_v1$|l_newapps_v1$|l_na_dm_v1$|l_album_shots_v1$)/;
   var MEDIA_DBS = ['lpc_ig_gallery', 'l_vid', 'sy_voicelib', 'l_voicelib',
     'sy_fonts', 'l_fonts', 'l_music_audio', 'l_mc', 'lpc', 'sy_works',
     'sy_stickers'];
@@ -5226,7 +5200,9 @@ window.win252=function(arr,key,container,rerender){var n=window[key]||50;var st=
     if (v == null || v === '' || v === 'null' || v === 'undefined') return true;
     var p = parse(v);
     if (Array.isArray(p)) return p.length === 0;
-    if (p && typeof p === 'object') return Object.keys(p).length === 0;
+    if (p && typeof p === 'object') { var ks=Object.keys(p); if (!ks.length) return true;
+      if (p.chars && typeof p.chars==='object' && !Object.keys(p.chars).length && ks.every(function(k){return k==='chars'||k==='prof'||k==='selWall'})) return true;
+      if (Array.isArray(p.cards) && !p.cards.length && ks.length<=2) return true; return false; }
     return false;
   }
   function fnv(str) { // 校驗用輕量雜湊（非加密）
@@ -6475,9 +6451,7 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .dy276-char .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 #dyScreen276 .dy276-back{position:absolute;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);z-index:85;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.85);border:0;display:grid;place-items:center;color:#333;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:20px}
 #dyScreen276 /* -154 自動更新開關可見可點：原 .switch 樣式只在 #periodScreen 內，設定頁開關沒尺寸沒圓鈕看不見 */
-#autoUpdRow153{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg,#f6f7f9);border-radius:16px;padding:10px 10px 10px 16px;margin:10px 0}
 #dyScreen276 /* 顶部空白条：无假时间/Wi-Fi，只刷各APP自身底色到真实状态栏下；桌面透明露全屏壁纸 */
-.statusbar{display:block;height:env(safe-area-inset-top);flex:none;background:transparent;color:transparent;text-shadow:none;position:relative;z-index:1}
 #dyScreen276 body.wx-active .statusbar{background:#ededed;color:#111;text-shadow:none}
 #dyScreen276 body.wx-active.wx-dark-active .statusbar{background:#1a1a1a;color:#ededed;text-shadow:none}
 #dyScreen276 body.app-active .statusbar{background:#fafafa;color:#222;text-shadow:none}
@@ -6528,7 +6502,6 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .moru-story.plain .ring{background:rgb(255 255 255/.35);border:1px dashed var(--mink3)}
 #dyScreen276 .moru-story .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.9);display:block;background:#ddd}
 #dyScreen276 /* 超话样式 */
-.sh-card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid #eceef3}
 #dyScreen276 .sh-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #dyScreen276 .sh-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #dyScreen276 .sh-lv-badge{background:linear-gradient(135deg,#ff7a45,#e6432a);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px}
@@ -6586,14 +6559,12 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .dock .bdg.dot{top:4px;right:4px}
 #dyScreen276 .dock .bdg, #dyScreen276 .phone-nav .bdg{top:0;right:2px}
 #dyScreen276 /* ===== v2 additions ===== */
-.set-right{display:flex;gap:5px}
 #dyScreen276 .set-right .set-tab{border:0;background:#eff1f6;border-radius:12px;padding:5px 10px;font-size:12px;color:#5f6987;white-space:nowrap}
 #dyScreen276 .set-right .set-tab.on{background:#7b86a3;color:#fff;font-weight:600}
 #dyScreen276 .igc-pill .st{width:32px;height:32px;border-radius:50%;background:#2fc24f;display:grid;place-items:center}
 #dyScreen276 .ign-av.two img{width:34px;height:34px}
 #dyScreen276 .ign-av.two img:nth-of-type(2){left:auto;top:auto;right:2px;bottom:2px}
 #dyScreen276 /* ===== 超话页 ===== */
-.st-hero{border-radius:20px;overflow:hidden;color:#fff;background:linear-gradient(180deg,#616266,#363637);position:relative;padding:12px 12px 14px}
 #dyScreen276 .st-hero .bgimg{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(26px) brightness(.5);z-index:0}
 #dyScreen276 .st-hero>*:not(.bgimg){position:relative;z-index:1}
 #dyScreen276 .st-top{display:flex;justify-content:space-between;align-items:center}
@@ -6673,7 +6644,6 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .home-screen.p2 .pager, #dyScreen276 .home-screen.p3 .pager, #dyScreen276 .home-screen.standee-off .pager{flex:1;height:auto;min-height:0}
 #dyScreen276 .home-screen.standee-off .home-widgets, #dyScreen276 .home-screen.standee-off .pet-stage{display:none}
 #dyScreen276 /* 第一页立绘开且放了小组件：pager 向下长高（立绘区自动缩），小组件排在图标下面真渲染，不再被吞掉；太多时在 pager 内纵向滑 */
-.home-screen.p1-wg:not(.p2):not(.p3):not(.standee-off):not(.paging-full) .pager{height:min(calc(196px + var(--p1wg-extra,0px)),62dvh)}
 #dyScreen276 .standee-switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border:1.5px solid #d9dce6;border-radius:16px;background:linear-gradient(135deg,#fff,#f4f5fa);cursor:pointer;margin:6px 0 12px}
 #dyScreen276 .standee-switch strong{display:block;font-size:16px;color:#2c2e38}
 #dyScreen276 .standee-switch small{display:block;margin-top:4px;font-size:12px;line-height:1.5;color:#777b8a}
@@ -6729,7 +6699,7 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .mh-song .stag{color:#e60026;background:#fff1f0;border-radius:4px;font-size:10.5px;padding:1px 5px;margin-right:6px}
 #dyScreen276 #chatScreen .plus-menu, #dyScreen276 #chatScreen .sticker-panel, #dyScreen276 .cx-plus-panel{background:rgba(250,250,250,.72);backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7)}
 #dyScreen276 /* 顶部不要毛玻璃：所有顶栏/桌面顶部实底、无 backdrop blur、无白雾、无文字阴影 */
-.appbar, #dyScreen276 .im-head, #dyScreen276 .moru-appbar, #dyScreen276 .moru-head, #dyScreen276 .moru-c-head, #dyScreen276 .moru-capsule, #dyScreen276 .moru-round-btn, #dyScreen276 .cx-head, #dyScreen276 .cx-nav-imessage, #dyScreen276 .cx-nav-moru .cx-back, #dyScreen276 .cx-nav-moru .cx-dots, #dyScreen276 .cx-nav-moru .cx-poke, #dyScreen276 .cx-nav-moru .cx-head-center, #dyScreen276 .kl-top, #dyScreen276 .ig-head, #dyScreen276 .ig-chead, #dyScreen276 .th-head, #dyScreen276 .wb-head, #dyScreen276 .wb-dm-head, #dyScreen276 .cb-head, #dyScreen276 .home-top, #dyScreen276 .home-duo, #dyScreen276 .edit-bar, #dyScreen276 .edit-bar button, #dyScreen276 .home-widgets .widget, #dyScreen276 .statusbar, #dyScreen276 .mini-call{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ #dyScreen276 .im-head, #dyScreen276 .moru-appbar, #dyScreen276 .moru-head, #dyScreen276 .moru-c-head, #dyScreen276 .moru-capsule, #dyScreen276 .moru-round-btn, #dyScreen276 .cx-head, #dyScreen276 .cx-nav-imessage, #dyScreen276 .cx-nav-moru .cx-back, #dyScreen276 .cx-nav-moru .cx-dots, #dyScreen276 .cx-nav-moru .cx-poke, #dyScreen276 .cx-nav-moru .cx-head-center, #dyScreen276 .kl-top, #dyScreen276 .ig-head, #dyScreen276 .ig-chead, #dyScreen276 .th-head, #dyScreen276 .wb-head, #dyScreen276 .wb-dm-head, #dyScreen276 .cb-head, #dyScreen276 .home-top, #dyScreen276 .home-duo, #dyScreen276 .edit-bar, #dyScreen276 .edit-bar button, #dyScreen276 .home-widgets .widget, #dyScreen276 .statusbar, #dyScreen276 .mini-call{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #dyScreen276 .home-title, #dyScreen276 .appbar, #dyScreen276 .appbar *, #dyScreen276 #chatTitle, #dyScreen276 #chatTitle *, #dyScreen276 #cxName, #dyScreen276 .home-widgets .widget, #dyScreen276 .home-widgets .widget *, #dyScreen276 .statusbar{text-shadow:none!important;filter:none!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 #dyScreen276 .scroll{overflow-y:auto;flex:1;scrollbar-width:none;overscroll-behavior:contain}
 #dyScreen276 .scroll::-webkit-scrollbar{display:none}
@@ -6911,7 +6881,6 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .xhs-dream-btns .fol.done{background:rgba(255,255,255,.3);color:#fff}
 #dyScreen276 .xhs-dream-btns .pm{background:rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(4px)}
 #dyScreen276 /* check */
-.switch{width:50px;height:30px;border-radius:999px;background:#ddd;position:relative;flex:0 0 auto;min-height:30px}
 #dyScreen276 .switch:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 5px rgba(0,0,0,.2)}
 #dyScreen276 .switch.on{background:#222}
 #dyScreen276 .switch.on:after{left:23px}
@@ -6921,7 +6890,6 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .note-line{font-size:11px;color:var(--sub);line-height:1.7}
 #dyScreen276 .na_intro .kicker,#dyScreen276 .na_intro h1,#dyScreen276 .na_intro p{display:none}
 #dyScreen276 /* 抖音：照真手机比例收小，右侧竖排在页签下方 */
-.dy-top{padding:16px 12px 8px;gap:8px}
 #dyScreen276 .dy-chat .prev,#dyScreen276 .xhs-chat .prev{max-width:212px}
 #dyScreen276 .loc-fallback .avatar{position:absolute;transform:translate(-50%,-50%);z-index:2}
 #dyScreen276 .loc-top .pill{flex:0 0 auto;white-space:nowrap}
@@ -6936,7 +6904,6 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .na_toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);background:rgba(30,30,34,.92);color:#fff;border-radius:999px;padding:11px 19px;font-size:13.5px;z-index:60;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
 #dyScreen276 .na_toast.on{opacity:1;transform:translateX(-50%)}
 #dyScreen276 /* ===== 站内商城（仿 App Store，韩系白底细线） ===== */
-.store{background:#fff}
 #dyScreen276 .store-head{display:flex;align-items:flex-end;gap:12px}
 #dyScreen276 .store-head .avatar{width:40px;height:40px;font-size:15px;margin-left:auto}
 #dyScreen276 .store-hero{position:relative;border-radius:26px;overflow:hidden;margin-top:16px;color:#3a3230;text-align:left;width:100%;padding:0;display:block;height:300px;
@@ -7036,7 +7003,6 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .avatar>img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 #dyScreen276 .xhs-tags:empty,#dyScreen276 .dy-tags:empty{display:none}
 #dyScreen276 /* 汉堡选单抽屉 */
-.prof-menu{position:absolute;inset:0;z-index:26;visibility:hidden;pointer-events:none;transition:visibility 0s .32s}
 #dyScreen276 .prof-menu.on{visibility:visible;pointer-events:auto;transition:none}
 #dyScreen276 .prof-menu .pm-back{position:absolute;inset:0;background:rgba(20,20,24,.45);opacity:0;transition:opacity .28s}
 #dyScreen276 .prof-menu.on .pm-back{opacity:1}
@@ -7057,7 +7023,6 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .pm-row .chev{color:#c4c5cb;font-size:18px;margin-left:auto}
 #dyScreen276 .pm-row .val+.chev{margin-left:4px}
 #dyScreen276 /* 编辑主页／设置 全屏页 */
-.prof-page{position:absolute;inset:0;z-index:27;background:#f7f7f8;color:#161823;display:none;flex-direction:column}
 #dyScreen276 .prof-page.on{display:flex}
 #dyScreen276 .pp-head{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 #dyScreen276 .pp-head .back{font-size:28px;line-height:1;width:40px;height:40px;display:grid;place-items:center;color:#161823;padding:0;min-height:0;position:relative;z-index:1}
@@ -7152,7 +7117,6 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 /* 主頁統計：數字上、標籤下，不重疊（主站 .st b 的 absolute 紅圓定位要清掉） */
 #dyScreen276 .dy-stats{display:flex!important;align-items:flex-start!important}
 #dyScreen276 /* 他抖音主頁統計列（inline 排版）也改數字上標籤下 */
-#dyDreamPanel .dy-sheet>div:first-child{align-items:flex-start!important}
 #dyScreen276 #dyDreamPanel .dy-sheet>div:first-child>span{display:flex!important;flex-direction:column!important;align-items:flex-start!important;white-space:nowrap}
 #dyScreen276 #dyDreamPanel .dy-sheet>div:first-child>span b{position:static!important;display:block!important;margin-right:0!important;line-height:1.25!important}
 #dyScreen276 #naDM[data-app="dy"] #naDMBody .avatar{width:36px!important;height:36px!important}
@@ -7171,7 +7135,7 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .prof-page{z-index:45!important}
 #dyScreen276 .fd-map>.streets,#dyScreen276 .fd-map>svg.route{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
 #dyScreen276 /* NA130: every app top bar solid, #dyScreen276 no frosted glass / scroll-edge blur */
-.alb-head, #dyScreen276 .arc-head, #dyScreen276 .cal-head, #dyScreen276 .cb-head, #dyScreen276 .cx-head, #dyScreen276 .dt-head, #dyScreen276 .dy-msg-head, #dyScreen276 .dy-prof-head, #dyScreen276 .emo-head, #dyScreen276 .fd-head, #dyScreen276 .game-head, #dyScreen276 .grp-head, #dyScreen276 .ig-head, #dyScreen276 .im-head, #dyScreen276 .m-head, #dyScreen276 .mkt-head, #dyScreen276 .moru-c-head, #dyScreen276 .moru-head, #dyScreen276 .n-head, #dyScreen276 .na103-head, #dyScreen276 .na108-head, #dyScreen276 .nb-head, #dyScreen276 .pack-head, #dyScreen276 .pl-head, #dyScreen276 .pm-head, #dyScreen276 .pp-head, #dyScreen276 .q-head, #dyScreen276 .qsv-head, #dyScreen276 .rec-head, #dyScreen276 .sd-head, #dyScreen276 .sh-head, #dyScreen276 .solo-head, #dyScreen276 .spark-head, #dyScreen276 .spk-head, #dyScreen276 .store-head, #dyScreen276 .th-head, #dyScreen276 .tp-noise-head, #dyScreen276 .wb-dm-head, #dyScreen276 .wb-head, #dyScreen276 .wb2-sh-head, #dyScreen276 .xhs-msg-head, #dyScreen276 .xhs-prof-head, #dyScreen276 .appbar, #dyScreen276 .kl-top, #dyScreen276 .moru-appbar, #dyScreen276 .cx-nav-imessage, #dyScreen276 .cx-nav-moru, #dyScreen276 .grp-head{background:#f7f7f7!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;opacity:1!important}
+ #dyScreen276 .arc-head, #dyScreen276 .cal-head, #dyScreen276 .cb-head, #dyScreen276 .cx-head, #dyScreen276 .dt-head, #dyScreen276 .dy-msg-head, #dyScreen276 .dy-prof-head, #dyScreen276 .emo-head, #dyScreen276 .fd-head, #dyScreen276 .game-head, #dyScreen276 .grp-head, #dyScreen276 .ig-head, #dyScreen276 .im-head, #dyScreen276 .m-head, #dyScreen276 .mkt-head, #dyScreen276 .moru-c-head, #dyScreen276 .moru-head, #dyScreen276 .n-head, #dyScreen276 .na103-head, #dyScreen276 .na108-head, #dyScreen276 .nb-head, #dyScreen276 .pack-head, #dyScreen276 .pl-head, #dyScreen276 .pm-head, #dyScreen276 .pp-head, #dyScreen276 .q-head, #dyScreen276 .qsv-head, #dyScreen276 .rec-head, #dyScreen276 .sd-head, #dyScreen276 .sh-head, #dyScreen276 .solo-head, #dyScreen276 .spark-head, #dyScreen276 .spk-head, #dyScreen276 .store-head, #dyScreen276 .th-head, #dyScreen276 .tp-noise-head, #dyScreen276 .wb-dm-head, #dyScreen276 .wb-head, #dyScreen276 .wb2-sh-head, #dyScreen276 .xhs-msg-head, #dyScreen276 .xhs-prof-head, #dyScreen276 .appbar, #dyScreen276 .kl-top, #dyScreen276 .moru-appbar, #dyScreen276 .cx-nav-imessage, #dyScreen276 .cx-nav-moru, #dyScreen276 .grp-head{background:#f7f7f7!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;opacity:1!important}
 #dyScreen276 .alb-head *, #dyScreen276 .arc-head *, #dyScreen276 .cal-head *, #dyScreen276 .cb-head *, #dyScreen276 .cx-head *, #dyScreen276 .dt-head *, #dyScreen276 .dy-msg-head *, #dyScreen276 .dy-prof-head *, #dyScreen276 .emo-head *, #dyScreen276 .fd-head *, #dyScreen276 .game-head *, #dyScreen276 .grp-head *, #dyScreen276 .ig-head *, #dyScreen276 .im-head *, #dyScreen276 .m-head *, #dyScreen276 .mkt-head *, #dyScreen276 .moru-c-head *, #dyScreen276 .moru-head *, #dyScreen276 .n-head *, #dyScreen276 .na103-head *, #dyScreen276 .na108-head *, #dyScreen276 .nb-head *, #dyScreen276 .pack-head *, #dyScreen276 .pl-head *, #dyScreen276 .pm-head *, #dyScreen276 .pp-head *, #dyScreen276 .q-head *, #dyScreen276 .qsv-head *, #dyScreen276 .rec-head *, #dyScreen276 .sd-head *, #dyScreen276 .sh-head *, #dyScreen276 .solo-head *, #dyScreen276 .spark-head *, #dyScreen276 .spk-head *, #dyScreen276 .store-head *, #dyScreen276 .th-head *, #dyScreen276 .tp-noise-head *, #dyScreen276 .wb-dm-head *, #dyScreen276 .wb-head *, #dyScreen276 .wb2-sh-head *, #dyScreen276 .xhs-msg-head *, #dyScreen276 .xhs-prof-head *, #dyScreen276 .appbar *, #dyScreen276 .kl-top *, #dyScreen276 .moru-appbar *, #dyScreen276 .cx-nav-imessage *, #dyScreen276 .cx-nav-moru *, #dyScreen276 .grp-head *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important}
 #dyScreen276 .dy-msg-head, #dyScreen276 .xhs-msg-head{background:#ffffff!important}
 #dyScreen276 .na133-note-modal .row{display:flex;gap:10px;margin-top:14px}
@@ -7182,10 +7146,10 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .na133-note-modal.na137-dark .row .pri{background:#58c15e!important;color:#fff!important}
 #dyScreen276 #modal.na137-dark .modal-card .subnote{color:#9a9a9a!important}
 #dyScreen276 /* na145 抖音/小红书顺畅:只做合成/解码层优化, #dyScreen276 不降美化(玻璃/阴影/动画全保留) */
-#v-douyin .dy-feed, #dyScreen276 #v-xhs .xhs-feed{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ #dyScreen276 #v-xhs .xhs-feed{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #dyScreen276 #v-douyin .dy-vid{contain:layout paint}
 #dyScreen276 /* 抖音/小红书编辑主页缩小:封面/头像/行距/字号整体收一号, #dyScreen276 输入框保持16px不触发iOS放大 */
-#dyEditPage .pp-head, #dyScreen276 #xhsEditPage .pp-head{padding:8px 12px;min-height:50px}
+ #dyScreen276 #xhsEditPage .pp-head{padding:8px 12px;min-height:50px}
 #dyScreen276 #dyEditPage .pp-head b, #dyScreen276 #xhsEditPage .pp-head b{font-size:16px}
 #dyScreen276 #dyEditPage .pp-head .back, #dyScreen276 #xhsEditPage .pp-head .back{font-size:24px;width:34px;height:34px}
 #dyScreen276 #dyEditPage.na108-edit .pp-body, #dyScreen276 #xhsEditPage.na108-xedit .pp-body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
@@ -7200,13 +7164,10 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 .spk-who img,.mh-match .avs img,.mh-match .avs i,.hh-space-avatars .hh-ava,
 #dyScreen276 .avatar,#dyScreen276 .ring .avatar,#dyScreen276 .dual-capsule .avatar,
 #dyScreen276 .k-hand-target .ava,#dyScreen276 .k-mouth-target .ava,#dyScreen276 .pe-ava .avatar,
-#dyEditPage .e-ava,#xhsEditPage .x-pv-ava{
- border:0!important;outline:0!important;box-shadow:none!important}
 #dyScreen276 #dyFeed .dy-vid{height:100%!important;min-height:100%}
 #dyScreen276 #dyFeed .dy-vid img.dy-img, #dyScreen276 #dyFeed .dy-vid video.dy-img{object-fit:contain!important;object-position:center!important;background:#000}
 #dyScreen276 #dyFeed img[src="__white__"], #dyScreen276 #dyFeed img[src="__video__"]{display:none!important}
 #dyScreen276 /* 抖音评论抽屉 */
-#dySheet.na149-dy-cmt{height:68%;max-height:94%;border-radius:18px 18px 0 0;overflow:hidden}
 #dyScreen276 #dySheet.na149-dy-cmt.expanded{height:94%}
 #dyScreen276 #dySheet.na149-dy-cmt .sh-body{flex:1;overflow-y:auto;padding:2px 16px 12px;scrollbar-width:none}
 #dyScreen276 #dySheet.na149-dy-cmt .sh-body::-webkit-scrollbar{display:none}
@@ -7214,7 +7175,6 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyScreen276 .na149-x-act.liked svg path, #dyScreen276 .na149-x-act.starred svg path{fill:currentColor}
 #dyScreen276 .na149-row .sub{display:block;color:#8a8b93;font-size:12.5px;margin-top:3px}
 #dyScreen276 /* 作品下方黑字可見:白底/文字作品的名字、文案、音乐、右侧按钮全黑字 */
-#dyFeed .dy-vid.na149-white-work{background:#fff!important}
 #dyScreen276 #dyFeed .dy-vid.na149-white-work .dy-meta, #dyScreen276 #dyFeed .dy-vid.na149-white-work .dy-meta p, #dyScreen276 #dyFeed .dy-vid.na149-white-work .dy-meta .caprow, #dyScreen276 #dyFeed .dy-vid.na149-white-work .dy-meta .na_name button, #dyScreen276 #dyFeed .dy-vid.na149-white-work .dy-meta .tw, #dyScreen276 #dyFeed .dy-vid.na149-white-work .dy-meta .more{color:#161823!important;text-shadow:none!important}
 #dyScreen276 #dyFeed .dy-vid.na149-white-work .dy-side button, #dyScreen276 #dyFeed .dy-vid.na149-white-work .dy-act{color:#161823!important;text-shadow:none!important}
 #dyScreen276 #dyFeed .dy-vid:not(.na149-white-work) .dy-meta, #dyScreen276 #dyFeed .dy-vid:not(.na149-white-work) .dy-meta p, #dyScreen276 #dyFeed .dy-vid:not(.na149-white-work) .dy-meta .na_name button{color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.55)!important}
@@ -7236,7 +7196,6 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #naDM[data-app="dy"] .dy276-quote{width:fit-content;max-width:min(70vw,440px);background:#e9e9ec;color:#7d7e85;border-radius:10px;padding:7px 12px;font-size:13.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
 #naDM[data-app="dy"] .dy276-bub{position:relative;max-width:100%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.55;word-break:break-word;-webkit-touch-callout:none;user-select:none}
 #naDM[data-app="dy"] .dy276-badge{position:absolute;bottom:-11px;right:2px;background:#fff;border-radius:999px;font-size:14px;line-height:1;padding:2px 5px;box-shadow:0 1px 5px rgba(0,0,0,.16);z-index:2}
-#dyMenu276{position:fixed;z-index:2147483600;background:#4b4b4d;border-radius:18px;color:#fff;width:min(94vw,560px);padding:16px 10px 12px;box-shadow:0 14px 40px rgba(0,0,0,.28);box-sizing:border-box;user-select:none;-webkit-touch-callout:none}
 #dyMenu276 .dy276-row{display:grid;grid-template-columns:repeat(7,1fr)}
 #dyMenu276 .dy276-act{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px 0 4px;font-size:13px;cursor:pointer;font-family:inherit}
 #dyMenu276 .dy276-act svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -7248,9 +7207,6 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #dyMenu276.open .dy276-extra{display:grid}
 #dyMenu276 .dy276-arrow{position:absolute;bottom:-7px;width:16px;height:16px;background:#4b4b4d;transform:translateX(-50%) rotate(45deg);border-radius:3px}
 #dyMenu276.below .dy276-arrow{bottom:auto;top:-7px}
-#dyMulti276{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483601;background:#161823;color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:14px}
-#dyMulti276 b{flex:1}#dyMulti276 button{border:0;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit}
-#dyReport276{position:fixed;inset:0;z-index:2147483602;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
 #dyReport276 .dy276-sheet{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
 #dyReport276 .dy276-reason{display:block;width:100%;text-align:left;background:#f5f5f5;border:0;border-radius:12px;padding:13px 14px;margin-top:8px;font-size:14.5px;color:#161823;cursor:pointer;font-family:inherit}
 </style>
@@ -7268,12 +7224,9 @@ html.kb259-ios textarea,html.kb259-ios input[type=text],html.kb259-ios input:not
 #xhScreen277 .xh277-char .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 #xhScreen277 .xh277-back{position:absolute;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);z-index:85;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);border:0;display:grid;place-items:center;color:#333;box-shadow:0 2px 10px rgba(0,0,0,.18);font-size:20px}
 #xhScreen277 /* -154 自動更新開關可見可點：原 .switch 樣式只在 #periodScreen 內，設定頁開關沒尺寸沒圓鈕看不見 */
-#autoUpdRow153{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg,#f6f7f9);border-radius:16px;padding:10px 10px 10px 16px;margin:10px 0}
 #xhScreen277 .wx-bottom-nav .wico .ins-ic{width:23px;height:23px;vertical-align:0}
 #xhScreen277 /* 顶部空白条：无假时间/Wi-Fi，只刷各APP自身底色到真实状态栏下；桌面透明露全屏壁纸 */
-.statusbar{display:block;height:env(safe-area-inset-top);flex:none;background:transparent;color:transparent;text-shadow:none;position:relative;z-index:1}
 #xhScreen277 /* 微信頁：狀態欄上微信底色，桌面壁紙不漏進頂部 */
-body.wx-active .phone{background:#ededed}
 #xhScreen277 body.wx-active .statusbar{background:#ededed;color:#111;text-shadow:none}
 #xhScreen277 body.wx-active.wx-dark-active .phone{background:#1a1a1a}
 #xhScreen277 body.wx-active.wx-dark-active .statusbar{background:#1a1a1a;color:#ededed;text-shadow:none}
@@ -7288,7 +7241,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .bdg{position:absolute;top:-2px;right:6px;min-width:18px;height:18px;border-radius:9px;background:#ff3b30;color:#fff;font-size:11px;font-style:normal;display:grid;place-items:center;padding:0 5px;pointer-events:none}
 #xhScreen277 .bdg.dot{min-width:10px;width:10px;height:10px;padding:0;top:1px;right:12px;border-radius:50%}
 #xhScreen277 /* ===== 微信套件样式 ===== */
-.wx-suite{background:#f2f2f2;color:#111;padding-bottom:0}
 #xhScreen277 .wx-suite.wx-dark{background:#121212;color:#efefef}
 #xhScreen277 .wx-suite.wx-dark .wx-top, #xhScreen277 .wx-suite.wx-dark .wx-bottom-nav, #xhScreen277 .wx-suite.wx-dark .wx-list-card, #xhScreen277 .wx-suite.wx-dark .wx-contact-row, #xhScreen277 .wx-suite.wx-dark .wx-find-row, #xhScreen277 .wx-suite.wx-dark .wx-me-head, #xhScreen277 .wx-suite.wx-dark .wx-set-group, #xhScreen277 .wx-suite.wx-dark .wx-set-row, #xhScreen277 .wx-suite.wx-dark .wx-set-preview{background:#1c1c1e;color:#f2f2f7;border-color:#2c2c2e}
 #xhScreen277 .wx-suite.wx-dark .wx-search-input{background:#2c2c2c;color:#ededed}
@@ -7401,7 +7353,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 #cardBatchBar .row{flex-wrap:wrap}
 #xhScreen277 .modal-card .row{margin-top:10px}
 #xhScreen277 /* 已退还 / 已过期 / 已拒收：实色灰 */
-.chat-money.back{--mc:#b7b7b9;--mc2:#aaaaac}
 #xhScreen277 .chat-money.tfx.back{background:#e6e6e7}
 #xhScreen277 .chat-money.done .ms, #xhScreen277 .chat-money.back .ms{font-weight:600;letter-spacing:.02em}
 #xhScreen277 .chat-money.done .mn, #xhScreen277 .chat-money.done .ma, #xhScreen277 .chat-money.done .ms, #xhScreen277 .chat-money.back .mn, #xhScreen277 .chat-money.back .ma, #xhScreen277 .chat-money.back .ms{text-shadow:0 1px 1px #0000001f}
@@ -7421,7 +7372,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .moru-screen .wx-contact-time{font-size:9.5px;color:var(--mink2)}
 #xhScreen277 .moru-screen .wx-unread-badge{min-width:15px;height:15px;line-height:15px;border-radius:50%;background:#ff4d6d;font-size:9.5px;font-weight:700;padding:0 4px;margin:4px 0 0 auto;display:block;width:fit-content;box-shadow:0 3px 8px rgba(255,77,109,.45)}
 #xhScreen277 /* 超话样式 */
-.sh-card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid #eceef3}
 #xhScreen277 .sh-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #xhScreen277 .sh-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #xhScreen277 .sh-lv-badge{background:linear-gradient(135deg,#ff7a45,#e6432a);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px}
@@ -7482,7 +7432,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .dock .bdg.dot{top:4px;right:4px}
 #xhScreen277 .dock .bdg, #xhScreen277 .phone-nav .bdg{top:0;right:2px}
 #xhScreen277 /* ===== v2 additions ===== */
-.set-right{display:flex;gap:5px}
 #xhScreen277 .set-right .set-tab{border:0;background:#eff1f6;border-radius:12px;padding:5px 10px;font-size:12px;color:#5f6987;white-space:nowrap}
 #xhScreen277 .set-right .set-tab.on{background:#7b86a3;color:#fff;font-weight:600}
 #xhScreen277 .ig-pinbar .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -7493,7 +7442,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .ign-av.two img:nth-of-type(2){left:auto;top:auto;right:2px;bottom:2px}
 #xhScreen277 .ign-row.unread .ign-bg{border-color:#e8f4ff}
 #xhScreen277 /* ===== 超话页 ===== */
-.st-hero{border-radius:20px;overflow:hidden;color:#fff;background:linear-gradient(180deg,#616266,#363637);position:relative;padding:12px 12px 14px}
 #xhScreen277 .st-hero .bgimg{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(26px) brightness(.5);z-index:0}
 #xhScreen277 .st-hero>*:not(.bgimg){position:relative;z-index:1}
 #xhScreen277 .st-top{display:flex;justify-content:space-between;align-items:center}
@@ -7552,7 +7500,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .igpo2 .row2 input{flex:1;border:0;outline:0;font-size:16px;background:transparent;color:inherit}
 #xhScreen277 .ringing .ic-av{animation:pulse 1.4s ease-in-out infinite}
 #xhScreen277 /* ===== 红包 / 转账 领取页（跟随系统深浅色） ===== */
-.txp{--bg:#fff;--fg:#111;--sub:#888;--line:#ececec;--ic:#4baef2;--amt:#111;--link:#576b95;--go:#57c361;--dlg:#fff;--mask:#0006;--dlgline:#e5e5e5;position:absolute;inset:0;z-index:5;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;align-items:center;padding:0 22px calc(22px + env(safe-area-inset-bottom));overflow:auto}
 #xhScreen277 .txp{--bg:#191919;--fg:#e6e6e6;--sub:#8b8b8b;--line:#2c2c2c;--ic:#4a9ee0;--amt:#dcdcdc;--link:#7d90a9;--go:#2f7a49;--dlg:#2c2c2c;--mask:#0009;--dlgline:#3d3d3d}
 #xhScreen277 .txp-back{align-self:flex-start;border:0;background:none;font-size:22px;line-height:1;padding:4px 8px 4px 0;margin:2px 0 0 -8px;color:var(--fg);flex:none}
 #xhScreen277 .txp-ic{width:46px;height:46px;margin-top:clamp(22px,6vh,46px);color:var(--ic);flex:none}
@@ -7631,7 +7578,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .wx-theme-pills button{border:1px solid #e4e4e4;background:#f7f7f7;color:#333;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
 #xhScreen277 .wx-theme-pills button.on{background:#07c160;border-color:#07c160;color:#fff;font-weight:600}
 #xhScreen277 /* ===== 微信深色全頁（列表/通訊錄/發現/我/設定/聊天/輸入欄）＋細輸入欄尺寸 ===== */
-.wx-suite.wx-dark{background:#111;color:#ededed}
 #xhScreen277 .wx-suite.wx-dark .wx-top{background:#1a1a1a;color:#ededed;border-color:#262626}
 #xhScreen277 .wx-suite.wx-dark .wx-top-btn, #xhScreen277 .wx-suite.wx-dark .wx-top-title{color:#ededed}
 #xhScreen277 .wx-suite.wx-dark .wx-scroll{background:#111}
@@ -7662,7 +7608,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .home-screen.p2 .pager, #xhScreen277 .home-screen.p3 .pager, #xhScreen277 .home-screen.standee-off .pager{flex:1;height:auto;min-height:0}
 #xhScreen277 .home-screen.standee-off .home-widgets, #xhScreen277 .home-screen.standee-off .pet-stage{display:none}
 #xhScreen277 /* 第一页立绘开且放了小组件：pager 向下长高（立绘区自动缩），小组件排在图标下面真渲染，不再被吞掉；太多时在 pager 内纵向滑 */
-.home-screen.p1-wg:not(.p2):not(.p3):not(.standee-off):not(.paging-full) .pager{height:min(calc(196px + var(--p1wg-extra,0px)),62dvh)}
 #xhScreen277 .standee-switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border:1.5px solid #d9dce6;border-radius:16px;background:linear-gradient(135deg,#fff,#f4f5fa);cursor:pointer;margin:6px 0 12px}
 #xhScreen277 .standee-switch strong{display:block;font-size:16px;color:#2c2e38}
 #xhScreen277 .standee-switch small{display:block;margin-top:4px;font-size:12px;line-height:1.5;color:#777b8a}
@@ -7715,7 +7660,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .sticker-grid>.st img{max-width:90%;max-height:90%}
 #xhScreen277 .sticker-grid>.empty-tip{grid-column:1/-1}
 #xhScreen277 /*274 時間條淺灰:照真微信淺灰小條, #xhScreen277 不再深灰白字*/
-#messages .wx-time269{align-self:center;flex:none;margin:2px auto;padding:3px 10px;border-radius:6px;background:rgba(0,0,0,.05);color:#9a9a9a;font-size:12px;line-height:1.5;text-align:center}
 #xhScreen277 #chatBody.wall-dark #messages .wx-time269{background:rgba(255,255,255,.14);color:#e8e8e8}
 #xhScreen277 body.app-active[data-screen="huohuaScreen"] .phone, #xhScreen277 body.app-active[data-screen="huohuaScreen"] .statusbar{background:#fdf6f3;color:#5d343c;text-shadow:none}
 #xhScreen277 body.app-active[data-screen="tongpinScreen"] .phone, #xhScreen277 body.app-active[data-screen="tongpinScreen"] .statusbar{background:#f7f7f7;color:#111;text-shadow:none}
@@ -7741,11 +7685,11 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 #chatScreen.wx-dark .wx-chat-menu{background:linear-gradient(118deg,rgba(52,52,52,.82),rgba(40,40,40,.68) 55%,rgba(52,52,52,.78));border-color:rgba(255,255,255,.22)}
 #xhScreen277 #chatScreen .plus-menu, #xhScreen277 #chatScreen .sticker-panel, #xhScreen277 .cx-plus-panel{background:rgba(250,250,250,.72);backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7)}
 #xhScreen277 /* 顶部不要毛玻璃：所有顶栏/桌面顶部实底、无 backdrop blur、无白雾、无文字阴影 */
-.appbar, #xhScreen277 .im-head, #xhScreen277 .moru-appbar, #xhScreen277 .moru-head, #xhScreen277 .moru-c-head, #xhScreen277 .moru-capsule, #xhScreen277 .moru-round-btn, #xhScreen277 .cx-head, #xhScreen277 .cx-nav-imessage, #xhScreen277 .cx-nav-moru .cx-back, #xhScreen277 .cx-nav-moru .cx-dots, #xhScreen277 .cx-nav-moru .cx-poke, #xhScreen277 .cx-nav-moru .cx-head-center, #xhScreen277 .kl-top, #xhScreen277 .ig-head, #xhScreen277 .ig-chead, #xhScreen277 .th-head, #xhScreen277 .wb-head, #xhScreen277 .wb-dm-head, #xhScreen277 .cb-head, #xhScreen277 .home-top, #xhScreen277 .home-duo, #xhScreen277 .edit-bar, #xhScreen277 .edit-bar button, #xhScreen277 .home-widgets .widget, #xhScreen277 .statusbar, #xhScreen277 .mini-call{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ #xhScreen277 .im-head, #xhScreen277 .moru-appbar, #xhScreen277 .moru-head, #xhScreen277 .moru-c-head, #xhScreen277 .moru-capsule, #xhScreen277 .moru-round-btn, #xhScreen277 .cx-head, #xhScreen277 .cx-nav-imessage, #xhScreen277 .cx-nav-moru .cx-back, #xhScreen277 .cx-nav-moru .cx-dots, #xhScreen277 .cx-nav-moru .cx-poke, #xhScreen277 .cx-nav-moru .cx-head-center, #xhScreen277 .kl-top, #xhScreen277 .ig-head, #xhScreen277 .ig-chead, #xhScreen277 .th-head, #xhScreen277 .wb-head, #xhScreen277 .wb-dm-head, #xhScreen277 .cb-head, #xhScreen277 .home-top, #xhScreen277 .home-duo, #xhScreen277 .edit-bar, #xhScreen277 .edit-bar button, #xhScreen277 .home-widgets .widget, #xhScreen277 .statusbar, #xhScreen277 .mini-call{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #xhScreen277 .home-title, #xhScreen277 .appbar, #xhScreen277 .appbar *, #xhScreen277 #chatTitle, #xhScreen277 #chatTitle *, #xhScreen277 #cxName, #xhScreen277 .home-widgets .widget, #xhScreen277 .home-widgets .widget *, #xhScreen277 .statusbar{text-shadow:none!important;filter:none!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 #xhScreen277 /*215(=siyu237) 各聊天APP輸入欄恢復各自樣式:刪V71統一灰底+placeholder改寫;
   微信灰底方框/iMessage膠囊/moru玻璃膠囊/傳訊自選/IG/Threads/微博各歸各, #xhScreen277 只留微信/傳訊深色邊框(白線修復)。*/
-#chatScreen.wx-dark .chat-compose, #xhScreen277 #groupChatScreen.wx-dark .chat-compose{background:#1a1a1a!important;border-top-color:#262626!important}
+ #xhScreen277 #groupChatScreen.wx-dark .chat-compose{background:#1a1a1a!important;border-top-color:#262626!important}
 #xhScreen277 #chatScreen.wx-dark .chat-compose textarea, #xhScreen277 #groupChatScreen.wx-dark .chat-compose textarea{background:#2a2a2a!important;color:#eee!important}
 #xhScreen277 #chatScreen .app-body, #xhScreen277 #imsgScreen .app-body, #xhScreen277 #moruChatScreen .app-body, #xhScreen277 #igChatScreen .app-body, #xhScreen277 #threadsScreen .app-body, #xhScreen277 #chuanxunChatScreen .app-body, #xhScreen277 #groupChatScreen .app-body, #xhScreen277 #chatBody, #xhScreen277 #imBody, #xhScreen277 #moruBody, #xhScreen277 #igCBody, #xhScreen277 #thBody, #xhScreen277 #cxBody, #xhScreen277 .grp-body{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
 #xhScreen277 .chat-compose, #xhScreen277 .im-compose, #xhScreen277 .moru-compose, #xhScreen277 .cx-inputbar, #xhScreen277 .th-compose, #xhScreen277 .dm-bar, #xhScreen277 .grp-compose{flex:none!important;position:relative!important;z-index:5!important}
@@ -7760,7 +7704,7 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 /* 20261226 断尾短气泡一字一行竖排：自定义 CSS 的 width/min-width/writing-mode/word-break
    把短气泡压成一字宽。守卫只管排版方向与宽度，颜色/圆角/字体仍跟自定义 CSS；
    语音条(.voice-b)宽度按时长，不动。 */
-.bubble:not(.voice-b), #xhScreen277 .chat-bubble:not(.voice-b), #xhScreen277 .cx-bubble:not(.voice-b), #xhScreen277 .ig-b:not(.voice-b), #xhScreen277 .im-b:not(.voice-b), #xhScreen277 .moru-b:not(.voice-b), #xhScreen277 .msg-bubble, #xhScreen277 .cnm-bubble, #xhScreen277 .dm-bub:not(.voice-b), #xhScreen277 .grp-bub:not(.voice-b), #xhScreen277 .dm-row .t, #xhScreen277 .wb-dm-thread .t{
+ #xhScreen277 .chat-bubble:not(.voice-b), #xhScreen277 .cx-bubble:not(.voice-b), #xhScreen277 .ig-b:not(.voice-b), #xhScreen277 .im-b:not(.voice-b), #xhScreen277 .moru-b:not(.voice-b), #xhScreen277 .msg-bubble, #xhScreen277 .cnm-bubble, #xhScreen277 .dm-bub:not(.voice-b), #xhScreen277 .grp-bub:not(.voice-b), #xhScreen277 .dm-row .t, #xhScreen277 .wb-dm-thread .t{
  width:max-content!important;min-width:2.8em!important;max-width:min(76vw,calc(100vw - 96px))!important;
  writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important;text-orientation:mixed!important;
  word-break:normal!important;overflow-wrap:anywhere!important;line-break:auto!important;white-space:pre-wrap!important;
@@ -7963,11 +7907,9 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .mkt-price{color:#ff2442;font-weight:700;font-size:16px}
 #xhScreen277 .mkt-price small{font-size:11px;font-weight:600}
 #xhScreen277 /* weather */
-.wx-card{border-radius:28px;padding:22px;color:#2b3540;margin-bottom:14px;border:1px solid var(--line)}
 #xhScreen277 .wx-me{background:linear-gradient(160deg,#fdfbf7,#eef3f7)}
 #xhScreen277 .wx-him{background:linear-gradient(160deg,#fbf7fa,#eceff4)}
 #xhScreen277 /* check */
-.switch{width:50px;height:30px;border-radius:999px;background:#ddd;position:relative;flex:0 0 auto;min-height:30px}
 #xhScreen277 .switch:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 5px rgba(0,0,0,.2)}
 #xhScreen277 .switch.on{background:#222}
 #xhScreen277 .switch.on:after{left:23px}
@@ -7985,7 +7927,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .loc-view.sheet-on .loc-capsule{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(14px)}
 #xhScreen277 .loc-view.sheet-on .loc-sheet2{transform:none}
 #xhScreen277 /* ===== 天气：分开城市＋预设字卡包 ===== */
-.wx-ctrl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:15px 16px;margin-bottom:14px}
 #xhScreen277 .wx-ctrl .crow{display:flex;align-items:center;gap:10px;padding:7px 0}
 #xhScreen277 .wx-ctrl .crow+.crow{border-top:1px solid #f0f0ee}
 #xhScreen277 .wx-ctrl b{font-size:13.5px;white-space:nowrap}
@@ -8000,7 +7941,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .wx-bubble .avatar{width:36px;height:36px;font-size:14px}
 #xhScreen277 .wx-bubble .bub2{background:#f3f3f1;border-radius:5px 18px 18px 18px;padding:11px 14px;font-size:13.5px;line-height:1.65}
 #xhScreen277 /* ===== 小红书市集 ===== */
-.mkt-head{padding:14px 14px 8px;background:#fff}
 #xhScreen277 .mkt-searchrow{display:flex;align-items:center;gap:10px}
 #xhScreen277 .mkt-search{flex:1;background:#f5f5f5;border-radius:999px;padding:11px 16px;color:#aaa;font-size:14px;display:flex;gap:7px;align-items:center;text-align:left;min-height:42px}
 #xhScreen277 .mkt-search svg{width:17px;height:17px;flex:0 0 auto}
@@ -8047,7 +7987,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .na_toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);background:rgba(30,30,34,.92);color:#fff;border-radius:999px;padding:11px 19px;font-size:13.5px;z-index:60;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
 #xhScreen277 .na_toast.on{opacity:1;transform:translateX(-50%)}
 #xhScreen277 /* ===== 站内商城（仿 App Store，韩系白底细线） ===== */
-.store{background:#fff}
 #xhScreen277 .store-head{display:flex;align-items:flex-end;gap:12px}
 #xhScreen277 .store-head .avatar{width:40px;height:40px;font-size:15px;margin-left:auto}
 #xhScreen277 .store-hero{position:relative;border-radius:26px;overflow:hidden;margin-top:16px;color:#3a3230;text-align:left;width:100%;padding:0;display:block;height:300px;
@@ -8168,7 +8107,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .xhs-tags span{background:rgba(255,255,255,.24);backdrop-filter:blur(4px);color:#fff;border-radius:6px;padding:4px 10px;font-size:13px}
 #xhScreen277 .xhs-tags:empty,#xhScreen277 .dy-tags:empty{display:none}
 #xhScreen277 /* 汉堡选单抽屉 */
-.prof-menu{position:absolute;inset:0;z-index:26;visibility:hidden;pointer-events:none;transition:visibility 0s .32s}
 #xhScreen277 .prof-menu.on{visibility:visible;pointer-events:auto;transition:none}
 #xhScreen277 .prof-menu .pm-back{position:absolute;inset:0;background:rgba(20,20,24,.45);opacity:0;transition:opacity .28s}
 #xhScreen277 .prof-menu.on .pm-back{opacity:1}
@@ -8189,7 +8127,6 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .pm-row .chev{color:#c4c5cb;font-size:18px;margin-left:auto}
 #xhScreen277 .pm-row .val+.chev{margin-left:4px}
 #xhScreen277 /* 编辑主页／设置 全屏页 */
-.prof-page{position:absolute;inset:0;z-index:27;background:#f7f7f8;color:#161823;display:none;flex-direction:column}
 #xhScreen277 .prof-page.on{display:flex}
 #xhScreen277 .pp-head{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 #xhScreen277 .pp-head .back{font-size:28px;line-height:1;width:40px;height:40px;display:grid;place-items:center;color:#161823;padding:0;min-height:0;position:relative;z-index:1}
@@ -8290,7 +8227,7 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 #xhScreen277 .xhs-prof-head .inner{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 #xhScreen277 #xhScreen277 .mkt-head{padding-top:56px;padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 #xhScreen277 /* -80 長句氣泡字號統一換行不溢出；加號一律右邊；iMessage三個點改加號同款 */
-.bubble, #xhScreen277 .chat-bubble, #xhScreen277 .wx-bubble, #xhScreen277 .cx-bubble, #xhScreen277 .ig-b, #xhScreen277 .msg-bubble, #xhScreen277 .cnm-bubble, #xhScreen277 .dm-row .t, #xhScreen277 .wb-dm-thread .t, #xhScreen277 .grp-msg .bubble, #xhScreen277 .th-post .t{
+ #xhScreen277 .chat-bubble, #xhScreen277 .wx-bubble, #xhScreen277 .cx-bubble, #xhScreen277 .ig-b, #xhScreen277 .msg-bubble, #xhScreen277 .cnm-bubble, #xhScreen277 .dm-row .t, #xhScreen277 .wb-dm-thread .t, #xhScreen277 .grp-msg .bubble, #xhScreen277 .th-post .t{
  font-size:15px!important;line-height:1.45!important;letter-spacing:normal!important;text-indent:0!important;
  max-width:min(76%,calc(100vw - 96px))!important;width:fit-content!important;min-width:0!important;
  white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important;
@@ -8305,7 +8242,7 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 .xhs-stats{display:flex!important;gap:18px!important;align-items:flex-start!important}
 #xhScreen277 .xhs-stats>span b{position:static!important;display:block!important;margin-right:0!important;line-height:1.25!important;background:none!important;width:auto!important;height:auto!important}
 #xhScreen277 /* 输入框多出来的白线：输入栏上方的分隔线全部删掉 */
-.chat-compose, #xhScreen277 .im-compose, #xhScreen277 .moru-compose, #xhScreen277 .cx-inputbar, #xhScreen277 .th-compose, #xhScreen277 .dm-bar, #xhScreen277 .grp-compose, #xhScreen277 .cnm-compose, #xhScreen277 .igc-bottom{
+ #xhScreen277 .im-compose, #xhScreen277 .moru-compose, #xhScreen277 .cx-inputbar, #xhScreen277 .th-compose, #xhScreen277 .dm-bar, #xhScreen277 .grp-compose, #xhScreen277 .cnm-compose, #xhScreen277 .igc-bottom{
  border-top:0!important;box-shadow:none!important}
 #xhScreen277 #naDM[data-app="dy"] #naDMBody .avatar{width:36px!important;height:36px!important}
 #xhScreen277 #naDM[data-app="xhs"] .na-dm-ava .avatar{width:40px!important;height:40px!important}
@@ -8348,12 +8285,11 @@ body.wx-active .phone{background:#ededed}
 #xhScreen277 #dyEditPage, #xhScreen277 #dySettingsPage, #xhScreen277 #xhsEditPage, #xhScreen277 #xhsSettingsPage{z-index:45!important}
 #xhScreen277 html body #chatScreen .chat-compose button.wx-hold-btn{height:34px!important}
 #xhScreen277 /* 群聊 */
-html body .grp-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;gap:6px!important}
 #xhScreen277 html body .grp-compose textarea{min-height:34px!important;padding:7px 13px!important;line-height:20px!important;box-sizing:border-box!important}
 #xhScreen277 .fd-map>.streets,#xhScreen277 .fd-map>svg.route{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
 #xhScreen277 #chatScreen .bubble, #xhScreen277 #chatScreen .chat-bubble, #xhScreen277 .wx-bubble{font-size:var(--wx-font,14px)!important}
 #xhScreen277 /* NA130: every app top bar solid, #xhScreen277 no frosted glass / scroll-edge blur */
-.alb-head, #xhScreen277 .arc-head, #xhScreen277 .cal-head, #xhScreen277 .cb-head, #xhScreen277 .cx-head, #xhScreen277 .dt-head, #xhScreen277 .dy-msg-head, #xhScreen277 .dy-prof-head, #xhScreen277 .emo-head, #xhScreen277 .fd-head, #xhScreen277 .game-head, #xhScreen277 .grp-head, #xhScreen277 .ig-head, #xhScreen277 .im-head, #xhScreen277 .m-head, #xhScreen277 .mkt-head, #xhScreen277 .moru-c-head, #xhScreen277 .moru-head, #xhScreen277 .n-head, #xhScreen277 .na103-head, #xhScreen277 .na108-head, #xhScreen277 .nb-head, #xhScreen277 .pack-head, #xhScreen277 .pl-head, #xhScreen277 .pm-head, #xhScreen277 .pp-head, #xhScreen277 .q-head, #xhScreen277 .qsv-head, #xhScreen277 .rec-head, #xhScreen277 .sd-head, #xhScreen277 .sh-head, #xhScreen277 .solo-head, #xhScreen277 .spark-head, #xhScreen277 .spk-head, #xhScreen277 .store-head, #xhScreen277 .th-head, #xhScreen277 .tp-noise-head, #xhScreen277 .wb-dm-head, #xhScreen277 .wb-head, #xhScreen277 .wb2-sh-head, #xhScreen277 .xhs-msg-head, #xhScreen277 .xhs-prof-head, #xhScreen277 .appbar, #xhScreen277 .kl-top, #xhScreen277 .moru-appbar, #xhScreen277 .cx-nav-imessage, #xhScreen277 .cx-nav-moru, #xhScreen277 .grp-head{background:#f7f7f7!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;opacity:1!important}
+ #xhScreen277 .arc-head, #xhScreen277 .cal-head, #xhScreen277 .cb-head, #xhScreen277 .cx-head, #xhScreen277 .dt-head, #xhScreen277 .dy-msg-head, #xhScreen277 .dy-prof-head, #xhScreen277 .emo-head, #xhScreen277 .fd-head, #xhScreen277 .game-head, #xhScreen277 .grp-head, #xhScreen277 .ig-head, #xhScreen277 .im-head, #xhScreen277 .m-head, #xhScreen277 .mkt-head, #xhScreen277 .moru-c-head, #xhScreen277 .moru-head, #xhScreen277 .n-head, #xhScreen277 .na103-head, #xhScreen277 .na108-head, #xhScreen277 .nb-head, #xhScreen277 .pack-head, #xhScreen277 .pl-head, #xhScreen277 .pm-head, #xhScreen277 .pp-head, #xhScreen277 .q-head, #xhScreen277 .qsv-head, #xhScreen277 .rec-head, #xhScreen277 .sd-head, #xhScreen277 .sh-head, #xhScreen277 .solo-head, #xhScreen277 .spark-head, #xhScreen277 .spk-head, #xhScreen277 .store-head, #xhScreen277 .th-head, #xhScreen277 .tp-noise-head, #xhScreen277 .wb-dm-head, #xhScreen277 .wb-head, #xhScreen277 .wb2-sh-head, #xhScreen277 .xhs-msg-head, #xhScreen277 .xhs-prof-head, #xhScreen277 .appbar, #xhScreen277 .kl-top, #xhScreen277 .moru-appbar, #xhScreen277 .cx-nav-imessage, #xhScreen277 .cx-nav-moru, #xhScreen277 .grp-head{background:#f7f7f7!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;opacity:1!important}
 #xhScreen277 .alb-head *, #xhScreen277 .arc-head *, #xhScreen277 .cal-head *, #xhScreen277 .cb-head *, #xhScreen277 .cx-head *, #xhScreen277 .dt-head *, #xhScreen277 .dy-msg-head *, #xhScreen277 .dy-prof-head *, #xhScreen277 .emo-head *, #xhScreen277 .fd-head *, #xhScreen277 .game-head *, #xhScreen277 .grp-head *, #xhScreen277 .ig-head *, #xhScreen277 .im-head *, #xhScreen277 .m-head *, #xhScreen277 .mkt-head *, #xhScreen277 .moru-c-head *, #xhScreen277 .moru-head *, #xhScreen277 .n-head *, #xhScreen277 .na103-head *, #xhScreen277 .na108-head *, #xhScreen277 .nb-head *, #xhScreen277 .pack-head *, #xhScreen277 .pl-head *, #xhScreen277 .pm-head *, #xhScreen277 .pp-head *, #xhScreen277 .q-head *, #xhScreen277 .qsv-head *, #xhScreen277 .rec-head *, #xhScreen277 .sd-head *, #xhScreen277 .sh-head *, #xhScreen277 .solo-head *, #xhScreen277 .spark-head *, #xhScreen277 .spk-head *, #xhScreen277 .store-head *, #xhScreen277 .th-head *, #xhScreen277 .tp-noise-head *, #xhScreen277 .wb-dm-head *, #xhScreen277 .wb-head *, #xhScreen277 .wb2-sh-head *, #xhScreen277 .xhs-msg-head *, #xhScreen277 .xhs-prof-head *, #xhScreen277 .appbar *, #xhScreen277 .kl-top *, #xhScreen277 .moru-appbar *, #xhScreen277 .cx-nav-imessage *, #xhScreen277 .cx-nav-moru *, #xhScreen277 .grp-head *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important}
 #xhScreen277 #chatScreen.wx-dark .appbar{background:#1c1c1e!important}
 #xhScreen277 .dy-msg-head, #xhScreen277 .xhs-msg-head{background:#ffffff!important}
@@ -8367,9 +8303,9 @@ html body .grp-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!
 #xhScreen277 .na133-note-modal.na137-dark .row .pri{background:#58c15e!important;color:#fff!important}
 #xhScreen277 #modal.na137-dark .modal-card .subnote{color:#9a9a9a!important}
 /* na145 抖音/小红书顺畅:只做合成/解码层优化,不降美化(玻璃/阴影/动画全保留) */
-#v-douyin .dy-feed,#xhScreen277 .xhs-feed{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#xhScreen277 .xhs-feed{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #xhScreen277 /* 抖音/小红书编辑主页缩小:封面/头像/行距/字号整体收一号, #xhScreen277 输入框保持16px不触发iOS放大 */
-#dyEditPage .pp-head, #xhScreen277 #xhsEditPage .pp-head{padding:8px 12px;min-height:50px}
+ #xhScreen277 #xhsEditPage .pp-head{padding:8px 12px;min-height:50px}
 #xhScreen277 #dyEditPage .pp-head b, #xhScreen277 #xhsEditPage .pp-head b{font-size:16px}
 #xhScreen277 #dyEditPage .pp-head .back, #xhScreen277 #xhsEditPage .pp-head .back{font-size:24px;width:34px;height:34px}
 #xhScreen277 #dyEditPage.na108-edit .pp-body, #xhScreen277 #xhsEditPage.na108-xedit .pp-body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
@@ -8390,12 +8326,9 @@ html body .grp-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!
 .spk-who img,.mh-match .avs img,.mh-match .avs i,.hh-space-avatars .hh-ava,
 #xhScreen277 .avatar,#xhScreen277 .ring .avatar,#xhScreen277 .dual-capsule .avatar,
 #xhScreen277 .k-hand-target .ava,#xhScreen277 .k-mouth-target .ava,#xhScreen277 .pe-ava .avatar,
-#dyEditPage .e-ava,#xhsEditPage .x-pv-ava{
- border:0!important;outline:0!important;box-shadow:none!important}
 #xhScreen277 #dySheet.na149-dy-cmt .sh-body{flex:1;overflow-y:auto;padding:2px 16px 12px;scrollbar-width:none}
 #xhScreen277 #dySheet.na149-dy-cmt .sh-body::-webkit-scrollbar{display:none}
 #xhScreen277 /* 小红书详情/评论 */
-#xhsDetail.na149-detail{background:#fff;color:#161823;display:none;flex-direction:column}
 #xhScreen277 #xhsDetail.na149-detail.on{display:flex}
 #xhScreen277 .na149-x-head .back{font-size:28px;line-height:1;padding:2px 4px;min-height:0;color:#161823}
 #xhScreen277 .na149-x-act.starred{color:#ffb02e}
@@ -8420,9 +8353,6 @@ html body .grp-compose{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!
 #naDM[data-app="xhs"] .xh277-him .xh277-col{align-items:flex-start}
 #naDM[data-app="xhs"] .xh277-quote{width:fit-content;max-width:min(70vw,440px);background:#f0f0f0;color:#8a8a8a;border-radius:10px;padding:7px 12px;font-size:13.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
 #naDM[data-app="xhs"] .xh277-bub{position:relative;max-width:100%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.55;word-break:break-word;-webkit-touch-callout:none;user-select:none}
-#xhMenu277{position:fixed;z-index:2147483600;background:#fff;border-radius:16px;color:#222;width:min(92vw,420px);padding:8px;box-shadow:0 14px 40px rgba(0,0,0,.22);box-sizing:border-box;user-select:none;-webkit-touch-callout:none}
-#xhMenu277 button{display:block;width:100%;text-align:left;background:none;border:0;padding:13px 14px;font-size:15px;border-radius:10px;cursor:pointer;font-family:inherit;color:#222}
-#xhMenu277 button:active{background:#f5f5f5}
 </style>
 </head>
 <body>
@@ -8600,7 +8530,7 @@ function showForm(mode,msg,msgOk){
   document.getElementById('syGateTabReg').onclick=function(){showForm('register')};
   document.getElementById('syGateSubmit').onclick=function(){submit(mode)};
   var pass=document.getElementById('syGatePass');
-  pass.addEventListener('keydown',function(e){if(e.key==='Enter')submit(mode)});
+  pass.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)submit(mode)});
 }
 function setMsg(t,ok){var m=document.getElementById('syGateMsg');if(m){m.textContent=t||'';m.className='sy-gate-msg'+(ok?' ok':'')}}
 function setBusy(b,label){var btn=document.getElementById('syGateSubmit');if(btn){btn.disabled=b;if(label)btn.textContent=label}}
@@ -10490,7 +10420,7 @@ let __charRaw=null,__charCache=[];function loadCharacters(){try{const raw=ls(CHA
  try{const mir=JSON.parse(localStorage.getItem('sy_chars_mirror_v1')||'[]');if(Array.isArray(mir)&&mir.length){if(!a.length){a=mir.filter(c=>c&&c.id&&c.name);if(a.length)lsSet(CHAR_KEY,JSON.stringify(a))}else{let _chg=false;a.forEach(c=>{const m=mir.find(x=>x&&x.id===c.id);if(m){['name','avatar','standing','callImg','wxName','imName','imRemark','imNick'].forEach(k=>{if((!c[k]||c[k]==='梦角')&&m[k]&&m[k]!=='梦角'){c[k]=m[k];_chg=true}});if(c.recovered&&c.avatar&&c.name&&c.name!=='梦角'){delete c.recovered;_chg=true}}});if(_chg)lsSet(CHAR_KEY,JSON.stringify(a))}}}catch(_){}
  if(!a.length){try{const rec=syRecoverCharsFromOrphans();if(rec.length){a=rec;lsSet(CHAR_KEY,JSON.stringify(a));try{localStorage.setItem('sy_chars_mirror_v1',JSON.stringify(a))}catch(_){}}}catch(_){}}
  __charRaw=ls(CHAR_KEY)||raw;__charCache=a;return __charCache}catch{return[]}}
-function saveCharacters(list){const v=JSON.stringify(list||[]);lsSet(CHAR_KEY,v);try{if(list&&list.length)localStorage.setItem('sy_chars_mirror_v1',v)}catch(_){}}
+function saveCharacters(list){const v=JSON.stringify(list||[]);lsSet(CHAR_KEY,v);try{localStorage.setItem('sy_chars_mirror_v1',v)}catch(_){}}
 /* 梦角名单丢失恢复：聊天/设置等 l_ 数据还在时，按孤儿键里的梦角 id 重建名单，
    名字优先取一起听/通话等已存名字，取不到先用「梦角」占位，用户可在梦角管理改名。
    只在名单为空时跑，绝不覆盖已有名单。 */
@@ -13658,7 +13588,7 @@ const av=document.createElement('img');
 av.className='av';av.dataset.side=x.m?'me':'pet';av.alt=x.m?'我':'梦角';
 setImg(av,x.m?meAv():petAv(wxChar()));
 
-const colWrap=document.createElement('div');
+const colWrap=document.createElement('div');colWrap.className='chat-col';
 let body;
 if(x.k==='sv'){body=qsvCardEl(x)}else if(x.k==='rp'||x.k==='tf'||x.k==='tfr'){try{body=moneyCard(x)}catch(err){body=document.createElement('div');body.className='chat-bubble';body.textContent='[转账/红包显示异常]'}}else if(x.k==='logi'){body=logiCard(x)}else if(x.k==='tg'){body=tgCard(x)}else if(x.k==='mu'){body=muCard(x)}else if(x.k==='cn'){body=cnInviteCard(x)}else if(x.k==='cg'){
 body=document.createElement('div');body.className='chat-cg';
@@ -13689,7 +13619,6 @@ const t=document.createElement('div');t.textContent=x.t;body.append(t);
 if(!x.m&&p.showName!==false)colWrap.append(mel('div','chat-name',wechatName()));
 colWrap.append(body);
 if(x.q){
-colWrap.style.cssText='display:flex;flex-direction:column;align-items:'+(x.m?'flex-end':'flex-start')+';min-width:0;max-width:100%';
 const sq=document.createElement('div');sq.className='chat-quote';
 sq.textContent='Reply @'+(x.q.w==='me'?userName():(charById(x.q.w)?cName(x.q.w):cName(wxChar())))+': '+x.q.t;colWrap.append(sq);
 qBind(sq,x.q,LOG,v=>v.m,preview,id=>document.querySelector('#messages .chat-message[data-id="'+id+'"]'));
@@ -13929,7 +13858,7 @@ const submitPat=()=>{
 const custom=inp.value.trim();
 sendPat(custom||patUserDefault());
 };
-inp.addEventListener('keydown',e=>{if(e.key==='Enter')submitPat()});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)submitPat()});
 const row=mel('div','row');
 row.append(btn('取消',closeModal),btn('发送',submitPat,'pri'));
 c.append(row);
@@ -14067,7 +13996,7 @@ function chatImgView(src){if(Date.now()-menuOpenAt<700)return;const v=document.c
 function syncCompose(){const has=!!$('messageInput').value.trim();$('plusBtn').classList.toggle('hidden',has);$('messageSend').classList.toggle('hidden',!has)}
 try{$('messageSend').onclick=()=>{sendMessage();syncCompose()};
 }catch(__e){__rep(__e,1414)}
-try{$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'){sendMessage();syncCompose()}});
+try{$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){sendMessage();syncCompose()}});
 }catch(__e){__rep(__e,1415)}
 try{$('messageInput').addEventListener('input',syncCompose);
 }catch(__e){__rep(__e,1416)}
@@ -14491,7 +14420,7 @@ if(callState==='active'&&callKind==='video')addVc('pet',makeCardText(callChar())
 }
 try{$('vcSend').onclick=vcSend;
 }catch(__e){__rep(__e,1670)}
-try{$('vcInput').addEventListener('keydown',e=>{if(e.key==='Enter')vcSend()});
+try{$('vcInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)vcSend()});
 }catch(__e){__rep(__e,1671)}
 
 
@@ -15762,7 +15691,7 @@ async function idbReplaceAll(items){
 }
 /* ================= 完整备份 v2（含相册、视频；排除登录凭证；导入全程可回滚） ================= */
 window.__s=2477;const BK_FORMAT='Pocket-Companion-Full-Backup',BK_VER=2;
-window.__s=2478;const bkSecret=k=>/cookie|token|secret|api[_-]?key|passw/i.test(k);
+window.__s=2478;const bkSecret=k=>/cookie|token|secret|api[_-]?key|passw|pin_hash|pin_len|netease_api/i.test(k);
 function bkFnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
 function collectLocalData(withSecrets){
  const out={};
@@ -21501,7 +21430,7 @@ saveWbDms();renderWeibo();
 scrollElToBottom(document.querySelector('.wb-dm-thread'));
 wbDmReply(thread,contactId);
 },'pri');
-inp.addEventListener('keydown',e=>{if(e.key==='Enter')sendB.click()});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)sendB.click()});
 const wbMic=mel('button','wb-mic-btn');wbMic.type='button';wbMic.title='按住发语音';wbMic.setAttribute('aria-label','按住发语音');wbMic.innerHTML=syMicSvg();wbMic.style.cssText='flex:none;width:36px;height:36px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0';
 try{ownVoiceHold(wbMic,()=>{const q=wbDmQuote;return (u,d)=>{thread.push({id:uid(),from:'me',k:'v',u,dur:d,t:'',q,rd:0,ts:Date.now()});wbDmQuote=null;saveWbDms();renderWeibo();scrollElToBottom(document.querySelector('.wb-dm-thread'));wbDmReply(thread,contactId)}})}catch(e){}
 bar.append(pb,inp,wbMic,sendB);
@@ -22464,7 +22393,7 @@ saveWb();renderWeibo();
 if(post.w==='pet'||(typeof post.w==='string'&&post.w.indexOf('c:')===0))lReactWb(post);
 wbReactMine(post,c,null);
 };
-inp.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)send()});
 const fx=btn('✨',()=>wbCmSettings(wbPend,true,false,()=>{fx.classList.toggle('on',!!(wbPend.deco||wbPend.hot));toast('已设置，下一条留言生效')}),'fx');fx.classList.toggle('on',!!(wbPend.deco||wbPend.hot));
 bar.append(fx,inp,btn('发表',send));
 wbDock(bar);
@@ -23427,7 +23356,7 @@ imScheduleReply();
 try{$('imSend').onclick=sendIm;
 }catch(__e){__rep(__e,8876)}
 try{$('imPokeBtn').onclick=()=>imScheduleReply()}catch(__e){__rep(__e,8843)}
-try{$('imInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendIm()});
+try{$('imInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)sendIm()});
 }catch(__e){__rep(__e,8877)}
 try{$('imEmojiBtn').onclick=()=>{
 imStManage=false;
@@ -23527,7 +23456,7 @@ let ig=unreadN('l_ig_unread');try{ig+=igNotifUnread()}catch(e){}
 const letterUnread=Array.isArray(LET)?LET.filter(x=>x.from==='pet'&&!x.read).length:0;
 const mk=(n,dot)=>{const b=document.createElement('i');b.className='bdg'+(dot?' dot':'');if(!dot)b.textContent=bdgTxt(n);return b};
 let moruU=0,thU=0,cxU=0,cinemaInv=false;try{moruU=moruUnreadTotal()}catch(e){}try{thU=thUnreadTotal()}catch(e){}try{cxU=cxUnreadTotal()}catch(e){}try{const _ci=JSON.parse(ls('l_cinema_his_invite')||'null');cinemaInv=!!(_ci&&_ci.item&&_ci.charId&&charById(_ci.charId))}catch(e){}
-const __dmDy278=(window.__dm278?__dm278.total('dy'):0),__dmXh278=(window.__dm278?__dm278.total('xhs'):0);try{window.__dm278&&__dm278.paint()}catch(e){}const cnt={dy:__dmDy278,nadouyin:__dmDy278,douyin:__dmDy278,xhs:__dmXh278,naxhs:__dmXh278,xiaohongshu:__dmXh278,wechat:wx,imessage:im,letter:letterUnread,instagram:ig,weibo:wb,moru:moruU,threads:thU,chuanxun:cxU};
+const __dmDy278=(window.__dm278?__dm278.total('dy'):0),__dmXh278=(window.__dm278?__dm278.total('xhs'):0);try{window.__dm278&&__dm278.paint()}catch(e){}const __grpU=(window.grpUnreadByApp?grpUnreadByApp():{});const cnt={dy:__dmDy278+(__grpU.dy||0),nadouyin:__dmDy278+(__grpU.dy||0),douyin:__dmDy278+(__grpU.dy||0),xhs:__dmXh278+(__grpU.xh||0),naxhs:__dmXh278+(__grpU.xh||0),xiaohongshu:__dmXh278+(__grpU.xh||0),wechat:wx+(__grpU.wechat||0),imessage:im+(__grpU.imsg||0),letter:letterUnread,instagram:ig+(__grpU.ig||0),weibo:wb+(__grpU.wb||0),moru:moruU+(__grpU.moru||0),threads:thU+(__grpU.threads||0),chuanxun:cxU+(__grpU.cx||0),zhenyu:(window.zyUnreadTotal?zyUnreadTotal():0)+(__grpU.zy||0)};
 document.querySelectorAll('.app-icon').forEach(ic=>{
 ic.querySelectorAll('.bdg').forEach(b=>b.remove());
 const a=ic.dataset.app;
@@ -24262,7 +24191,7 @@ if(musicTracks.length){curListName='搜索结果';openQueue('tracks')}
 else toast($('musicStatus').textContent||'没有找到歌曲');
 };
 }catch(__e){__rep(__e,9380)}
-try{$('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchButton').click()});
+try{$('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('searchButton').click()});
 }catch(__e){__rep(__e,9385)}
 try{$('myPlaylists').onclick=()=>{
 setScreen('musicScreen');openQueue('lists');
@@ -24683,7 +24612,7 @@ const t=inp.value.trim();if(!t)return;
 igAfterMine({id:uid(),m:1,k:'t',t,q:{w,t:String(n.text).slice(0,40)},nr:1,ts:Date.now()},w);
 closeNoteSheet();toast('已回复，内容已发送到聊天框');
 };
-inp.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)send()});
 r.append(inp,btn('↑',send));sh.append(r);
 }else{
 sh.append(btn('删除这条便利贴',()=>{if(!confirm('确定删除这条便利贴？'))return;IG.notes=IG.notes.filter(x=>x.id!==n.id);saveIg();closeNoteSheet();renderIg()},'lnk'));
@@ -25309,7 +25238,7 @@ const hadTarget=!!target;
 reset();draw();if(!hadTarget)list.scrollTop=list.scrollHeight;
 };
 inp.addEventListener('input',sync);
-inp.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)send()});
 sendB.onclick=send;
 ['❤️','🙌','🔥','👏','😢','😍','😮','😂'].forEach(e=>{const b=mel('button','',e);b.onclick=()=>{inp.value+=e;sync();inp.focus()};emo.append(b)});
 wrap.append(inp,gif,sendB);
@@ -25564,7 +25493,7 @@ const cam=mel('button','ig-cam');cam.innerHTML=IG_ICONS.cam;cam.title='拍照';
 cam.onclick=()=>igSendImg();
 const bar=mel('div','ig-bar');
 const inp=mel('textarea','chat-enter-input');inp.rows=1;inp.id='igInput';inp.placeholder='发送讯息......';
-inp.addEventListener('keydown',e=>{if(e.key==='Enter')igSend()});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)igSend()});
 inp.addEventListener('input',()=>{const has=!!inp.value.trim();cp.classList.toggle('has-text',has);cp.classList.toggle('no-text',!has)});
 const mic=mel('button','ig-icbtn ig-mic');mic.innerHTML=IG_ICONS.mic;mic.title='语音讯息';
 const rec=mel('div','ig-rec-bar');rec.append(mel('span','ig-rec-dot'),mel('span','ig-rec-hint','松开发送 · ↑ 上滑取消'));
@@ -25616,7 +25545,7 @@ IG_RX_DEF.forEach(e=>{const b=mel('button',(x.rx&&x.rx.me===e)?'on':'',e);b.oncl
 const p=mel('button','','＋');p.style.cssText+=';font-size:22px;color:#666';
 p.onclick=ev=>{ev.stopPropagation();bar.replaceChildren();const i=mel('input');i.placeholder='输入 emoji';
 const ok=()=>{const v=i.value.trim();if(!v)return;const g=(window.Intl&&Intl.Segmenter)?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(v)].map(z=>z.segment):Array.from(v);setRx(g[0])};
-i.addEventListener('keydown',e=>{if(e.key==='Enter')ok()});
+i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)ok()});
 bar.append(i,btn('✓',ok));i.focus()};
 bar.append(p);
 };
@@ -27185,7 +27114,7 @@ c.append(box);
 }
 setTimeout(()=>inp.focus(),40);
 const submitPat=()=>{sendPat(inp.value.trim()||moruPatDefault(cid))};
-inp.addEventListener('keydown',e=>{if(e.key==='Enter')submitPat()});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)submitPat()});
 const row=mel('div','row');
 row.append(btn('取消',closeModal),btn('发送',submitPat,'pri'));
 c.append(row);
@@ -27279,7 +27208,7 @@ const b=$('moruStManage');if(b)b.textContent=moruStManage?'完成':'管理';
 try{$('moruEmojiBtn').onclick=()=>{renderMoruStickers();$('moruPlus').classList.add('hidden');$('moruStickerPanel').classList.toggle('hidden')}}catch(__e){__rep(__e,12111)}
 try{$('moruStClose').onclick=()=>$('moruStickerPanel').classList.add('hidden')}catch(__e){__rep(__e,12112)}
 try{$('moruInput').addEventListener('input',moruSyncSendBtn);
-$('moruInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMoru()});
+$('moruInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)sendMoru()});
 $('moruSendBtn').onclick=sendMoru;
 }catch(__e){__rep(__e,12113)}
 
@@ -27474,7 +27403,7 @@ poke.onclick=()=>thScheduleReply(TH_CHAR);
 const stk=mel('button','th-stk-btn');stk.title='表情包';stk.setAttribute('aria-label','表情包');stk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.2 14.2c1 1.5 2.3 2.2 3.8 2.2s2.8-.7 3.8-2.2"></path><path d="M9 9.6h.01M15 9.6h.01"></path></svg>';
 stk.onclick=()=>{renderThStk();sp.classList.toggle('hidden')};
 const inp=mel('textarea','th-input chat-enter-input');inp.rows=1;inp.id='thInput';inp.placeholder='发一条串文…';
-inp.addEventListener('keydown',e=>{if(e.key==='Enter')thSend()});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)thSend()});
 const send=mel('button','th-send','发布');send.onclick=()=>thSend();
 const thMic=mel('button','th-mic-btn');thMic.type='button';thMic.title='按住发语音';thMic.setAttribute('aria-label','按住发语音');thMic.innerHTML=syMicSvg();thMic.style.cssText='flex:none;width:36px;height:36px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0';
 try{ownVoiceHold(thMic,()=>{const cid=TH_CHAR;const q=thQuote;return (u,d)=>{if(!cid)return;thQuote=null;const qb=$('thQb');if(qb)qb.classList.add('hidden');TH.push({id:uid(),m:1,k:'v',u,dur:d,t:'',q,ts:Date.now(),lk:{}});saveTh();renderThreads();thScheduleReply(cid)}})}catch(e){}
@@ -28954,7 +28883,7 @@ $('cxDots').onclick=cxOpenSheet;
 $('cxPoke').onclick=()=>{if(CX_CHAR)cxScheduleReply(CX_CHAR)};
 $('cxSheetMask').onclick=e=>{if(e.target.id==='cxSheetMask')$('cxSheetMask').classList.remove('show')};
 $('cxSendBtn').onclick=()=>sendCx();
-$('cxInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendCx()});
+$('cxInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)sendCx()});
 $('cxPlusBtn').onclick=()=>$('cxPlusPanel').classList.toggle('show');
 try{$('cxEmojiBtn').onclick=()=>{renderCxStickers();$('cxPlusPanel').classList.remove('show');$('cxStickerPanel').classList.toggle('hidden')}}catch(e){}
 try{const __cxSyncSend=()=>{const has=!!$('cxInput').value.trim();$('cxSendBtn').classList.toggle('hidden',!has);$('cxPlusBtn').classList.toggle('hidden',has)};$('cxInput').addEventListener('input',__cxSyncSend);__cxSyncSend()}catch(e){}
@@ -29713,10 +29642,14 @@ function gBack(){
  else if(app==='threads')setScreen('threadsContactsScreen');
  else if(app==='cx')setScreen('chuanxunContactsScreen');
  else if(app==='wb'){try{wbTab='dm';wbDmContact=null}catch(e){}setScreen('weiboScreen');try{renderWeibo()}catch(e){}}
+ else if(app==='zy')setScreen('zyScreen263');
+ else if(app==='dy')setScreen('dyScreen276');
+ else if(app==='xh')setScreen('xhScreen277');
  else setScreen('homeScreen');
 }
 function openGroup(id){
  const g=gById(id);if(!g)return;
+ if(g.unread){gUpdate(id,function(gg){gg.unread=0});try{if(typeof badges==='function')badges()}catch(e){}}
  curGroupId=id;curGroupApp=g.app;ensureGroupScreen();gExpireCheck();
  setScreen('groupChatScreen');renderGroup();
 }
@@ -29822,6 +29755,8 @@ function gPushMsg(gid,m){
  const g=gUpdate(gid,gg=>{gg.msgs.push(m)});
  if(activeScreen==='groupChatScreen'&&curGroupId===gid){if(!gAppendRow(g,m))renderGroup()}
  else if(g&&m&&m.from&&m.from!=='me'&&m.k!=='sys'){
+  try{gUpdate(gid,function(gg){gg.unread=(gg.unread|0)+1})}catch(e){}
+  try{if(typeof badges==='function')badges()}catch(e){}
   try{sySysNotify('grp',gid,(GAPPS[g.app]||'')+'群聊 · '+(g.name||''),gPreview(m))}catch(e){}
  }
  return g;
@@ -30397,7 +30332,7 @@ function gRowFor(app,g){
   main.append(top,mel('div','wb-conv-sub',sub));
   row.append(gAvs(g,'round'),main,mel('span','wx-find-arr','›'));
  }
- row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.grp='1';row.dataset.tapKey='grp:'+app+':'+g.id;
+ row.dataset.ts=last&&last.ts?last.ts:0;row.dataset.grp='1';if(g.unread>0)row.append(mel('span','wx-unread-badge',g.unread>99?'99+':String(g.unread)));row.dataset.tapKey='grp:'+app+':'+g.id;
  row.onclick=()=>openGroup(g.id);
  return row;
 }
@@ -30410,7 +30345,7 @@ function gInjectMixed(app,box){
  else if(app==='threads'){container=box;rowSel='.th-contact-row'}
  else if(app==='cx'){container=box;rowSel='.cx-room'}
  else if(app==='wb'){container=box.querySelector('.list-wrap')||box;rowSel='.wb-conv-item'}
- else if(app==='zy'){container=box;rowSel='.wb-conv-item'}
+ else if(app==='zy'){container=box;rowSel='.zy-card'}
  else if(app==='dy'||app==='xh'){container=box;rowSel='.wb-conv-item'}
  if(!container)return;
  let groups=gLoad().filter(g=>g.app===app);
@@ -30418,6 +30353,7 @@ function gInjectMixed(app,box){
  if(app==='moru'){const q=(($('moruSearch')||{}).value||'').trim().toLowerCase();if(q)groups=groups.filter(g=>g.name.toLowerCase().includes(q))}
  if(app==='cx'){const q=(($('cxSearch')||{}).value||'').trim();if(q)groups=groups.filter(g=>g.name.includes(q))}
  groups.sort((a,b)=>((b.msgs.length?b.msgs[b.msgs.length-1].ts:0)-(a.msgs.length?a.msgs[a.msgs.length-1].ts:0)));
+ container.querySelectorAll(':scope > [data-grp]').forEach(function(r){r.remove()});
  const emptyTip=container.querySelector('.empty-tip');
  groups.forEach(g=>{container.append(gRowFor(app,g))});
  const allRows=[...container.querySelectorAll(':scope > '+rowSel)].map((r,i)=>({r,i}));
@@ -30481,6 +30417,7 @@ try{const zh=document.querySelector('#zySelView .zy-head');if(zh&&!zh.querySelec
 const zl=$('zySelList');if(zl&&!zl.dataset.grpWrapped){zl.dataset.grpWrapped=1;const mo=new MutationObserver(()=>{try{gInjectMixed('zy',zl)}catch(e){}});mo.observe(zl,{childList:true})}
 [['dyScreen276','dy'],['xhScreen277','xh']].forEach(([sid,app])=>{const scr=$(sid);if(scr&&!scr.querySelector('.grp-plus-btn')){const b=gPlusBtn(app);b.style.cssText+=';position:absolute;right:10px;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:90;background:rgba(255,255,255,.85);border-radius:999px;width:34px;height:34px';scr.append(b)}});}catch(e){}
 window.__groups={load:gLoad,open:openGroup,create:gCreate,back:gBack,settings:gSettings,kick:gKick,dissolve:gDissolve,autoManage:gAutoManage,parseMentions:gParseMentions};
+window.grpUnreadByApp=function(){var o={};try{gLoad().forEach(function(g){if(g.unread)o[g.app]=(o[g.app]||0)+g.unread})}catch(e){}return o};
 }catch(__e){try{__rep(__e,12130)}catch(_){}}
 })();
 
@@ -30742,7 +30679,7 @@ function tpConfirmCustom(){
  $('tpCustomRow').classList.remove('open');tpPersist(id);tpRenderAll();
 }
 $('tpCustomOk').onclick=tpConfirmCustom;
-$('tpCustomInput').addEventListener('keydown',e=>{if(e.key==='Enter')tpConfirmCustom()});
+$('tpCustomInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)tpConfirmCustom()});
 /* ---------- 白噪音（真实自然录音，按需加载，不预缓存） ---------- */
 let AC=null,master=null,unlockEl=null,playingFor=null;
 const bufCache={};let curSrc=null,curGain=null,noiseToken=0;
@@ -33048,7 +32985,7 @@ function openDetail(p,focusCmt){
  el.querySelector('[data-act="more"]').onclick=function(){openMore(p)};
  el.querySelector('[data-act="send"]').onclick=function(){sendCmt(p)};
  var inp=document.getElementById('na133CmtInp');
- inp.addEventListener('keydown',function(e){if(e.key==='Enter')sendCmt(p)});
+ inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)sendCmt(p)});
  el.querySelectorAll('[data-delcmt]').forEach(function(b){
   b.onclick=function(){p.cmt.splice(+b.dataset.delcmt,1);p.cm=p.cmt.length;savePosts();openDetail(p)};
  });
@@ -33686,7 +33623,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-284*/
+/*SY_MAIN_END_20261230-285*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33762,7 +33699,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-284',SY_SW_VER=443;
+var SY_VERSION='20261226-285',SY_SW_VER=444;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -35288,7 +35225,7 @@ function renderSearch(){
       const i2=document.getElementById('mhSearchInput');if(i2)i2.value=q;
     }catch(e){toast('搜索失败：'+e.message)}
   };
-  go.onclick=doSearch;inp.addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+  go.onclick=doSearch;inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)doSearch()});
   row.append(inp,go);scroll.append(row);
   if(searchRes.length){
     searchRes.forEach((s,i)=>scroll.append(songRow(s,()=>{
@@ -37054,7 +36991,7 @@ if(r.err){showErr(r.err);return false}
 linkIn.value='';openVideo(r);return true;
 }
 playBtn.onclick=playFromInput;
-linkIn.addEventListener('keydown',e=>{if(e.key==='Enter')playFromInput()});
+linkIn.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)playFromInput()});
 function sendText(text){
 const t=String(text==null?chatIn.value:text).trim();
 if(!t)return false;
@@ -37076,7 +37013,7 @@ const rt=cnCard(cid);pushMsg(false,rt,cid);spawnDanmaku(rt,cid);
 return true;
 }
 sendBtn.onclick=()=>sendText();
-chatIn.addEventListener('keydown',e=>{if(e.key==='Enter')sendText()});
+chatIn.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)sendText()});
 chatIn.addEventListener('focus',()=>setTimeout(()=>{chatEl.scrollTop=chatEl.scrollHeight},300));
 function ambientDelay(cid){
 let a=Number(cfg('cinemaGapMin',cid)),b=Number(cfg('cinemaGapMax',cid));
@@ -37301,7 +37238,7 @@ if(!r.err){searchIn.value='';openVideo(r);return}
 loadFeed('search',t);
 }
 searchBtn.onclick=doSearch;
-searchIn.addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+searchIn.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)doSearch()});
 /* ===== 邀请一起看：没邀请＝自己看（无弹幕/不陪聊）；邀请他按 cinemaAccept 接受；
 他按 cinemaInvite/cinemaInviteTick 概率主动邀请（站内活跃时），仿网易云一起听 ===== */
 function syncTogetherUI(){
@@ -38035,7 +37972,7 @@ function sess(){try{return JSON.parse(localStorage.getItem(AUTH_KEY)||'null')}ca
 function meta(){try{return JSON.parse(localStorage.getItem(META_KEY)||'{}')}catch(e){return{}}}
 function setMeta(m){try{localStorage.setItem(META_KEY,JSON.stringify(m))}catch(e){}}
 function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
-function secret(k){return /cookie|token|secret|api[_-]?key|passw/i.test(k)}
+function secret(k){return /cookie|token|secret|api[_-]?key|passw|pin_hash|pin_len|netease_api/i.test(k)}
 function say(t){statusTxt=t;var el=$('sySyncStatus');if(el)el.textContent=t}
 function fmtTime(ts){if(!ts)return'从未';var d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 /* ---------- 本机数据打包/还原 ---------- */
@@ -40824,10 +40761,7 @@ function snapHome(){
   var hs=document.getElementById('homeScreen');
   if(!hs||!hs.classList.contains('active'))return;
   var w=pg.clientWidth,target=Math.round(pg.scrollLeft/w)*w;
-  if(Math.abs(pg.scrollLeft-target)>2){
-    try{pg.scrollTo({left:target,behavior:'smooth'})}catch(e){pg.scrollLeft=target}
-    setTimeout(function(){if(!touching&&Math.abs(pg.scrollLeft-target)>2)pg.scrollLeft=target},420);
-  }
+  /*285 吸附只歸原生 scroll-snap,刪 pg263 scrollTo/硬寫第二權威*/
 }
 function unstick(){
   if(touching>0)return;
@@ -40921,6 +40855,7 @@ var na_WX_CARDS={
  na_cold:{label:'降温',na_cards:['降温了，穿厚一点。手冷就揣兜里，想我也行。','今天冷，围巾围好。别只要好看不要命。']},
  na_hot:{label:'太热',na_cards:['太热了，多喝水。冰可可给你留着，回来喝。','太阳大，别晒太久。我看着你呢。']},
  na_sunny:{label:'晴天',na_cards:['今天天气好。出去走走，拍给我看。','晴天。心情也要跟着好一点，知道吗。']}};
+var WX262_DEF_CARDS=JSON.parse(JSON.stringify(na_WX_CARDS));
 function na_renderWxPack(){var el=document.getElementById('wxPack');if(!el)return;
  var cats=Object.keys(na_WX_CARDS).map(function(k){
   return '<button class="'+(k===na_WX_PACK_CAT?'on':'')+'" onclick="na_WX_PACK_CAT=\''+k+'\';na_WX_EDIT=-1;na_renderWxPack()">'+na_WX_CARDS[k].label+'</button>'}).join('');
@@ -40968,7 +40903,8 @@ Object.assign(LOC260_ICO,{
  fog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10h16M6 14h12M4 18h16"/></svg>'});
 function wx262LoadPack(){var c=loc260Char();if(!c)return;var st=loc260State();
  var p=st.chars[c.id]&&st.chars[c.id].wxPack;
- if(p&&p.cards){na_WX_CARDS=p.cards;na_WX_PACK_ON=p.on!==false}}
+ if(p&&p.cards){na_WX_CARDS=p.cards;na_WX_PACK_ON=p.on!==false}
+ else{na_WX_CARDS=JSON.parse(JSON.stringify(WX262_DEF_CARDS));na_WX_PACK_ON=true}}
 function wx262SavePack(){var c=loc260Char();if(!c)return;var st=loc260State();
  if(!st.chars[c.id])st.chars[c.id]={};
  st.chars[c.id].wxPack={on:na_WX_PACK_ON,cards:na_WX_CARDS};
@@ -41026,8 +40962,9 @@ function zyMerge269(a,b){
   Object.keys(src.chars||{}).forEach(function(cid){
    var s=src.chars[cid]||{},c=out.chars[cid];
    if(!c)c=out.chars[cid]={msgs:[],wall:'',preset:'cream',del:[]};
-   ['preset','timeOn','typingOn','proactiveOn','wallIdx','css'].forEach(function(f){
+   ['preset','timeOn','typingOn','proactiveOn','wallIdx','css','proJudgedFor','proSince'].forEach(function(f){
     if(s[f]!==undefined)c[f]=s[f]});
+   if(src===b&&s.unread!==undefined)c.unread=s.unread|0;else if(s.unread)c.unread=Math.max(c.unread||0,s.unread|0);
    if(s.wall)c.wall=s.wall;
    (Array.isArray(s.del)?s.del:[]).forEach(function(id){
     if(c.del.indexOf(id)<0)c.del.push(id)});
@@ -41055,7 +40992,7 @@ function zyState(){
  var merged=null;
  try{merged=zyMerge269(merged,zyParse269(ls(ZY_KEY)))}catch(e){}
  try{merged=zyMerge269(merged,zyParse269(localStorage.getItem(ZY_KEY)))}catch(e){}
- try{merged=zyMerge269(merged,zyParse269(localStorage.getItem('sy_store_mirror:'+ZY_KEY)))}catch(e){}
+ try{if(!merged||!Object.keys(merged.chars||{}).length)merged=zyMerge269(merged,zyParse269(localStorage.getItem('sy_store_mirror:'+ZY_KEY)))}catch(e){}
  return merged||{selWall:'',chars:{}};
 }
  function zyShrink275(st){
@@ -41176,7 +41113,9 @@ function zyRenderSel(){
   var im=document.createElement('img');im.alt='';im.src=c.avatar||'';
   var nm=document.createElement('span');nm.className='zy-cname';nm.textContent=c.name;
   var ch=document.createElement('span');ch.className='zy-chev';ch.textContent='›';
-  b.append(im,nm,ch);
+  var _un=(st.chars[c.id]&&st.chars[c.id].unread)|0;
+  if(_un>0){var bd=document.createElement('span');bd.className='wx-unread-badge';bd.textContent=_un>99?'99+':String(_un);b.append(im,nm,bd,ch)}
+  else b.append(im,nm,ch);
   b.onclick=function(){zyOpenChat(c.id)};
   list.append(b);
  });
@@ -41188,12 +41127,14 @@ function zyOpenChat(cid){
  $('zySelView').classList.add('hidden');
  $('zyChatView').classList.remove('hidden');
  var st=zyState(),cs=zyCharState(st,c.id);
+ if(cs.unread){cs.unread=0;zySave(st);try{if(typeof badges==='function')badges()}catch(e){}}
  zyApplyWall265();
  var dm=$('zyDotsMenu265');if(dm)dm.classList.remove('on');
  zyApplyPreset();
  zyRenderMsgs(true);
 }
 window.zy263OpenChat=zyOpenChat;
+window.zyUnreadTotal=function(){try{var st=zyState();return Object.keys(st.chars||{}).reduce(function(n,k){return n+((st.chars[k].unread)|0)},0)}catch(e){return 0}};
 function zyBackSel(){
  zyCid=null;window.__zyCid=null;zyQuote=null;zyQuoteChip();zyClosePanel();zyHideMenu();var dm2=$('zyDotsMenu265');if(dm2)dm2.classList.remove('on');var cm=$('zyCssMask265');if(cm)cm.classList.remove('on');
  $('zyChatView').classList.add('hidden');
@@ -41267,10 +41208,13 @@ function zyRenderMsgs(scroll){
 }
 function zyPush(cid,msg){
  var st=zyState(),cs=zyCharState(st,cid);
+ if(msg&&msg.who==='him'&&!(cid===zyCid&&!document.hidden&&document.querySelector('#zyScreen263.active')&&!$('zyChatView').classList.contains('hidden')))cs.unread=(cs.unread|0)+1;
  msg.id=msg.id||('zy'+Date.now().toString(36)+Math.random().toString(36).slice(2,7));
  msg.ts=msg.ts||Date.now();
  cs.msgs.push(msg);zySave(st);
  if(cid===zyCid)zyRenderMsgs(true);
+ try{if(typeof badges==='function')badges()}catch(e){}
+ try{if(!$('zySelView').classList.contains('hidden'))zyRenderSel()}catch(e){}
  return msg;
 }
 function zyPoolReply(cid){
@@ -41711,7 +41655,7 @@ function zyBind(){
   if(zySendText(inp.value))inp.value='';
  };
  $('zyInput').addEventListener('keydown',function(e){
-  if(e.key==='Enter'){e.preventDefault();$('zySendBtn').click()}
+  if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$('zySendBtn').click()}
  });
  $('zyInput').addEventListener('focus',zyClosePanel);
  $('zyPlusBtn').onclick=function(){
@@ -46934,17 +46878,17 @@ function sync278(){
   var entries=buildEntries278(prev);
   var next={entries:entries,rolls:prev.rolls};
   schedSave(next);
-  /* 交給原生鬧鐘:到點+20秒寬限(頁面活著先發並取消,死了原生在後台彈) */
+  /* 交給原生鬧鐘:到點立刻彈,不等回站里 */
   try{if(window.SiyuNative&&SiyuNative.syncProactive278){
    var payload=entries.filter(function(e){return !e.notified}).map(function(e){
-    return{id:e.id,dueAt:e.dueAt+20000,title:e.title,body:e.body,app:e.app,key:String(e.key)}});
+    return{id:e.id,dueAt:e.dueAt,title:e.title,body:e.body,app:e.app,key:String(e.key)}});
    SiyuNative.syncProactive278(JSON.stringify(payload))}}catch(e){}
   /* 網頁定時器(頁面活著時到點彈) */
   Object.keys(timers278).forEach(function(id){
    if(!entries.some(function(e){return e.id===id})){clearTimeout(timers278[id]);delete timers278[id]}});
   entries.forEach(function(e){
    if(e.notified||timers278[e.id])return;
-   var wait=e.dueAt+20000-Date.now();
+   var wait=e.dueAt-Date.now();
    if(wait>2147483000)return;
    timers278[e.id]=setTimeout(function(){
     delete timers278[e.id];
