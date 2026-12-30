@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-303">
+<meta name="sy-version" content="20261226-304">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -34164,7 +34164,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-303*/
+/*SY_MAIN_END_20261230-304*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -34240,7 +34240,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-303',SY_SW_VER=462;
+var SY_VERSION='20261226-304',SY_SW_VER=463;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -48989,7 +48989,13 @@ window.ck301Open=ck301Open;
 </script>
 <!--303 年度结算:只12.30-12.31,按梦角,真实记录,不编数字-->
 <style id="ys303Css">
-#ys303Entry{position:fixed;top:calc(env(safe-area-inset-top,0px) + 54px);right:16px;z-index:2147482000;border:1px solid #d9dade;background:rgba(246,246,247,.92);color:#1a1b1f;border-radius:999px;padding:8px 14px;font-size:11px;letter-spacing:.18em;box-shadow:0 6px 20px rgba(26,27,31,.08);display:none}
+/*304 年度结算胶囊:桌面顶栏流式排版,标题与双头像之间,不固定定位、不盖头像/小组件*/
+#homeScreen .home-top{gap:8px}
+#homeScreen .home-title{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ys303Entry{position:static;flex:none;margin-left:auto;display:none;align-items:center;gap:6px;height:28px;padding:0 11px;border:1px solid rgba(255,255,255,.78);background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(236,237,240,.74));color:#34363d;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.14em;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px rgba(35,37,45,.08),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(14px) saturate(1.12);-webkit-backdrop-filter:blur(14px) saturate(1.12);-webkit-tap-highlight-color:transparent}
+#ys303Entry::before{content:'';width:5px;height:5px;border-radius:50%;background:#1a1b1f;box-shadow:0 0 0 3px rgba(26,27,31,.07);flex:none}
+#ys303Entry small{font-size:8px;font-weight:500;letter-spacing:.16em;color:#9a9da6}
+#ys303Entry:active{transform:scale(.97)}
 #ys303Wrap{position:fixed;inset:0;z-index:2147483000;background:#e9eaed;overflow:auto;display:none;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;color:#1a1b1f}
 #ys303Wrap.on{display:block}
 .ys303-phone{width:min(430px,100vw);min-height:100dvh;margin:0 auto;background:#f6f6f7;padding:26px 24px 40px;box-sizing:border-box}
@@ -49035,7 +49041,7 @@ window.ck301Open=ck301Open;
 .ys303-tbar{height:3px;background:#e6e7ea}.ys303-tbar i{display:block;height:100%;background:#c9ccd2}.ys303-trow.peak .ys303-tbar i{background:#1a1b1f}
 .ys303-trow .pct{text-align:right;font-size:12px;color:#8a8d95}.ys303-trow.peak .pct{color:#1a1b1f;font-weight:700}
 </style>
-<button id="ys303Entry" type="button">年度结算</button>
+<button id="ys303Entry" type="button" aria-label="年度结算">年度结算<small>2026</small></button>
 <div id="ys303Wrap" role="dialog" aria-label="年度结算"></div>
 <script>
 (function(){
@@ -49255,7 +49261,13 @@ function tickEntry(){
  var openNow=isOpen(),entry=document.getElementById('ys303Entry');
  var home=document.getElementById('homeScreen');
  var homeOn=home&&(home.classList.contains('active')||home.offsetParent!==null);
- if(entry)entry.style.display=(openNow&&homeOn)?'block':'none';
+ var top=home&&home.querySelector('.home-top');
+ if(entry&&top&&entry.parentNode!==top){
+  var av=top.querySelector('#homeCharBtn,#homeDuo,.home-char-btn,.home-duo');
+  top.insertBefore(entry,av||null);
+ }
+ var editing=top&&(top.classList.contains('editing')||(top.querySelector('.edit-bar')&&!top.querySelector('.edit-bar').classList.contains('hidden')));
+ if(entry)entry.style.display=(openNow&&homeOn&&top&&entry.parentNode===top&&!editing)?'flex':'none';
  if(!openNow){var w=document.getElementById('ys303Wrap');if(w)w.classList.remove('on')}
  var menu=document.getElementById('setMenu');
  if(menu&&openNow&&!document.getElementById('ys303SetRow')){
