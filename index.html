@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-279">
+<meta name="sy-version" content="20261226-280">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -33447,7 +33447,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-279*/
+/*SY_MAIN_END_20261230-280*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -33523,7 +33523,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-279',SY_SW_VER=438;
+var SY_VERSION='20261226-280',SY_SW_VER=439;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -40528,6 +40528,48 @@ function na_useGPS(){if(!navigator.geolocation)return;navigator.geolocation.getC
 #pager{scroll-snap-type:x mandatory!important;overflow-x:auto!important;overflow-y:hidden!important}
 #pager>.page{flex:0 0 100%!important;width:100%!important;min-width:100%!important;max-width:100%!important;box-sizing:border-box!important;scroll-snap-align:start!important;scroll-snap-stop:always!important}
 #pager.dragging{scroll-snap-type:none!important}
+
+/*280 引用贴合内容:引用条与被引用消息的主气泡只占内容宽,长文本在上限内换行,不拉满整行*/
+html body .chat-quote.chat-quote,html body .im-quote.im-quote,html body .cx-quote.cx-quote,
+html body .moru-quote-b.moru-quote-b,html body .ig-qb.ig-qb,html body .th-quote.th-quote,
+html body .quote-block.quote-block,html body .zy-quote.zy-quote,html body .zy-quote-wrap.zy-quote-wrap,
+html body .na-dm-quote.na-dm-quote,html body .na103-quote.na103-quote,html body .na108-quote.na108-quote,
+html body .dy276-quote.dy276-quote,html body .xh277-quote.xh277-quote{
+width:fit-content!important;max-width:min(72vw,330px)!important;min-width:0!important;
+white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;
+overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;
+line-clamp:unset!important;box-sizing:border-box!important;flex:0 1 auto!important}
+html body .moru-quote.moru-quote{width:fit-content!important;max-width:100%!important;min-width:0!important;
+white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;
+overflow:visible!important;text-overflow:clip!important;box-sizing:border-box!important}
+html body .chat-quote>*,html body .im-quote>*,html body .cx-quote>*,html body .moru-quote>*,
+html body .moru-quote-b>*,html body .ig-qb>*,html body .th-quote>*,html body .quote-block>*,
+html body .zy-quote>*,html body .na-dm-quote>*,html body .na103-quote>*,html body .na108-quote>*,
+html body .dy276-quote>*,html body .xh277-quote>*{
+white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+overflow-wrap:anywhere!important;word-break:break-word!important;max-width:100%!important}
+html body .chat-message:has(.chat-quote) .chat-bubble,
+html body .im-row:has(.im-quote) .bubble,
+html body .cx-row:has(.cx-quote) .cx-bubble,
+html body .ig-row:has(.ig-qb) .ig-b,html body .ig-row:has(.im-quote) .ig-b,
+html body .moru-row:has(.moru-quote-b) .moru-b,html body .moru-row:has(.moru-quote) .moru-b,
+html body .moru-row:has(.moru-quote-b) .bubble,html body .moru-row:has(.moru-quote) .bubble,
+html body .dm-row:has(.im-quote) .t,html body .dm-row:has(.quote-block) .t,
+html body .grp-msg:has(.chat-quote) .bubble,html body .grp-msg:has(.quote-block) .bubble,
+html body .zy-row:has(.zy-quote) .zy-b,
+html body #naDM .na-dm-col:has(.na-dm-quote) .na-dm-bub,
+html body #naDM .na-dm-col:has(.na103-quote) .na-dm-bub,
+html body #naDM .na-dm-col:has(.na108-quote) .na-dm-bub,
+html body .dy276-row:has(.dy276-quote) .dy276-bub,
+html body .xh277-row:has(.xh277-quote) .xh277-bub{
+width:fit-content!important;max-width:min(74vw,340px)!important;min-width:0!important;
+flex:0 1 auto!important;box-sizing:border-box!important;overflow-wrap:anywhere!important;
+word-break:break-word!important}
+html body .chat-message:has(.chat-quote)>div,html body .zy-row:has(.zy-quote) .zy-col,
+html body .dy276-row:has(.dy276-quote) .dy276-col,html body .xh277-row:has(.xh277-quote) .xh277-col,
+html body #naDM .na-dm-col:has(.na-dm-quote),html body #naDM .na-dm-col:has(.na103-quote),
+html body #naDM .na-dm-col:has(.na108-quote){
+max-width:min(76vw,350px)!important;min-width:0!important;flex:0 1 auto!important;box-sizing:border-box!important}
 </style>
 <script id="pg263">
 (function(){try{
