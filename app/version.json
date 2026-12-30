@@ -1,14 +1,14 @@
 {
- "versionCode": 422,
- "versionName": "20261226-316",
+ "versionCode": 423,
+ "versionName": "20261226-317",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "网易云的聊天邀请卡和结算卡可以自己选择要不要打开了：在网易云设置里，聊天邀请卡、聊天结算卡各一个开关，默认开；关掉后聊天里不再发新的卡，一起听和一起听记录照常，已经发出的卡不删。修复了桌面胶囊小组件小头像被第二行文字挤出去看不见的问题，小头像完整显示，大小不变。数据和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-316。",
- "webVersion": "20261226-316",
- "swVer": 475,
- "size": 2970825,
- "sha256": "c09e1c627daadf8337bf844cc58b9fc489b2af01c2c859f303fb94f36ba45b7a"
+ "notes": "修复了iOS打开反复崩溃、进不去的问题：开机读资料改成分批载入，不再整库一次读进内存；资料载入慢时不再反复整档重拉重载；开机校验和云端自动同步不再把全部数据拼成一大包处理。数据和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-317。",
+ "webVersion": "20261226-317",
+ "swVer": 476,
+ "size": 2974921,
+ "sha256": "69da405d3a6ebe45833bace832b0c4e01f7cb1158e624b12257e871bdfda740c"
 }
