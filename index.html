@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-315">
+<meta name="sy-version" content="20261226-316">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -3888,7 +3888,8 @@ html,body,.phone,.phone *{-webkit-user-select:none!important;user-select:none!im
 .wg-belong .blav{flex:none;width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 5px 16px rgba(58,63,84,.22);background:#e8e9ee}
 .wg-belong .blpill{flex:none;width:100%;text-align:center;background:rgba(255,255,255,.5);border-radius:999px;padding:5px 10px;font-size:14px;line-height:1.3;color:#8a8d96;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wg-belong .blpill.sub{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 5px 3px 12px;font-size:12.5px;line-height:1.25;white-space:nowrap}
-.wg-belong .blsmall{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#e8e9ee}
+.wg-belong .blpill.sub>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.wg-belong .blsmall{flex:none;position:relative;z-index:1;width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#e8e9ee}
 .wg-vinyl{align-items:center;justify-content:center;overflow:hidden}
 .wg-couple .pl .wg-plbtn{padding:2px 9px 2px 0}
 .wg-vinyl .disc{width:78%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#f4f4f6 0 2px,#d9dade 3px 4px);box-shadow:0 10px 26px rgba(58,63,84,.28),inset 0 0 0 2px rgba(255,255,255,.9);display:grid;place-items:center;animation:vinylspin 9s linear infinite}
@@ -10994,6 +10995,8 @@ if(enterBtn2)enterBtn2.addEventListener('click',enterIsland);
 <div id="mcInfo" class="subnote"></div>
 <div class="row" style="margin-top:7px"><button id="qrLogin">扫码登录</button><button id="checkAccount">检查账号</button><button id="logoutBtn">退出登录</button></div>
 <div id="accountInfo" class="subnote">未登录</div>
+<div class="row" style="margin-top:7px"><button id="musicInviteCardBtn">聊天邀请卡：开</button><button id="musicSettleCardBtn">聊天结算卡：开</button></div>
+<div class="subnote">关掉后聊天里不再发新的邀请卡／结算卡，一起听和一起听记录照常；已经发出的卡不删。</div>
 <div class="row" style="margin-top:7px"><button id="musicMore">更多设置</button></div>
 <div id="musicStatus" class="subnote">未登录也能搜索和听非 VIP 歌曲；VIP 歌曲请扫码登录</div><div class="subnote mh-api-now">当前接口：默认接口</div><div class="row" style="margin-top:7px"><button type="button" class="mh-api-switch">切换备用接口</button></div>
 <div id="qrArea" class="qr-box hidden"><img id="qrImage" alt="登录二维码"><span id="qrMessage">等待扫码</span></div>
@@ -17385,6 +17388,9 @@ try{$('mcClearBtn').onclick=async()=>{
 try{macBtn();
 }catch(__e){__rep(__e,2310)}try{macInfo();
 }catch(__e){__rep(__e,2310)}
+/*316 聊天邀请卡/结算卡开关(网易云设置,默认开)*/
+const muCardBtn316=()=>{const a=$('musicInviteCardBtn'),b=$('musicSettleCardBtn');if(a)a.textContent='聊天邀请卡：'+(ls('l_music_invite_card_off')==='1'?'关':'开');if(b)b.textContent='聊天结算卡：'+(ls('l_music_settle_card_off')==='1'?'关':'开')};
+try{$('musicInviteCardBtn').onclick=()=>{ls('l_music_invite_card_off')==='1'?LSX.removeItem('l_music_invite_card_off'):lsSet('l_music_invite_card_off','1');muCardBtn316()};$('musicSettleCardBtn').onclick=()=>{ls('l_music_settle_card_off')==='1'?LSX.removeItem('l_music_settle_card_off'):lsSet('l_music_settle_card_off','1');muCardBtn316()};muCardBtn316()}catch(__e){__rep(__e,2311)}
 
 /*307 切歌加速:下一首/上一首播放地址预取(10分钟缓存,失败不删旧的)*/
 window.__ne307=window.__ne307||{map:new Map(),preAudio:null};
@@ -25520,6 +25526,7 @@ return{id:s.id,n:s.name,a:(s.ar||s.artists||[]).map(a=>a.name).join(' / '),cv:(s
 }
 function muSend(o,charId){
 try{
+if((o.ev==='invite'||o.ev==='accept'||o.ev==='decline')&&ls('l_music_invite_card_off')==='1')return;/*316 邀请卡关:不发聊天卡,邀请本身照常*/
 const txt=window.muEvText(o.ev,!!o.m);
 const nm=o.song&&o.song.n?'《'+o.song.n+'》':'';
 if(o.ev==='invite'||o.ev==='accept'||o.ev==='decline'){
@@ -25669,6 +25676,7 @@ function commit(sObj,abn){
 }
 /* 结算消息：发送到微信聊天室（韩系情侣卡片气泡） */
 function sendSettle(rec){
+  if(ls('l_music_settle_card_off')==='1')return;/*316 结算卡关:不发聊天卡,一起听记录照存*/
   try{
     addMsg({k:'tg',m:1,ts:rec.end,sec:rec.sec,songs:rec.songs,abn:rec.abn,t:'[一起听结算] 本次一起听了 '+fmtDur(rec.sec)+'，共 '+rec.songs+' 首歌'});
   }catch(e){}
@@ -35660,7 +35668,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-315*/
+/*SY_MAIN_END_20261230-316*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -35736,7 +35744,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-315',SY_SW_VER=474;
+var SY_VERSION='20261226-316',SY_SW_VER=475;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}

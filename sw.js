@@ -2,7 +2,7 @@
  * 原則:有快取殼立刻進站(絕不等網路),新版背景下好下次換;
  * 殼完整性驗證後才寫快取,截斷殼永不餵頁面;資產快取優先,
  * assets/(塔羅拆檔)進 runtime 快取跨版保留,離線照用。 */
-const VERSION='v474';
+const VERSION='v475';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
