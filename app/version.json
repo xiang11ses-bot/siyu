@@ -1,14 +1,14 @@
 {
- "versionCode": 427,
- "versionName": "20261226-321",
+ "versionCode": 428,
+ "versionName": "20261226-322",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了更新后卡在锁屏进不去、外面白屏的问题：开机读资料时连接被占用会自己换新连接重试，不再卡死，锁屏点按也能重新载入。修复了一起调色轮流 PK 颜料盘被挤到屏幕下面的问题，PK 对战卡改成一排，颜料和按钮一屏放得下。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-321。",
- "webVersion": "20261226-321",
- "swVer": 480,
+ "notes": "修复了一直闪、进不去的问题：开机自动重新载入改成十分钟内最多一次，不再几个机制轮流刷新闪屏；封面显示不再来回跳。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-322。",
+ "webVersion": "20261226-322",
+ "swVer": 481,
  "size": 2983113,
- "sha256": "45a91dcf3301bbff44e9bca99c98827b94a8f876e2623935770512317acb5aa7"
+ "sha256": "7187a7eb983e0647964f52639562e29af9ed77cd2cc15daf015fb00690aa6a79"
 }
