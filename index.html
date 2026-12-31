@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-340">
+<meta name="sy-version" content="20261226-341">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -37016,7 +37016,7 @@ else boot341();
 setTimeout(boot341,800);setTimeout(boot341,2500);
 })();
 
-/*SY_MAIN_END_20261231-340*/
+/*SY_MAIN_END_20261231-341*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37092,7 +37092,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-340',SY_SW_VER=499;
+var SY_VERSION='20261226-341',SY_SW_VER=500;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -42955,7 +42955,9 @@ function measure(){
     按不動。可視上限=vv底邊+safe-area底(輸入欄本身有 safe padding,
     多出的那截正好被 padding 吃掉);探針超出上限的部分不信,記住的
     矮/高值越過上限就作廢重學(手勢↔三鍵導覽切換也跟得上)。 */
- var cap=(vvb&&!(vv&&vv.scale>1.05))?vvb+insetB():0; /*335 全機型可視底邊上限:記住的工具欄收起/大窗口高值不許比可視底邊高,否則整頁可滾拖走頂欄底欄,或底欄被切掉夠不著;捏合放大時不套*/
+ var capRaw=(vvb&&!(vv&&vv.scale>1.05))?vvb+insetB():0; /*335 全機型可視底邊上限:記住的工具欄收起/大窗口高值不許比可視底邊高,否則整頁可滾拖走頂欄底欄,或底欄被切掉夠不著;捏合放大時不套*/
+ /*346 cap 只修工具欄/導覽欄一小截:落差鍵盤級=鍵盤收起後 vv 殘留矮值(或焦點已離開),不可信,作廢不壓高不清記憶,否則整頁半屏空白(iMessage 輸入欄停半屏)。真鍵盤走 kb 路徑 target=vv底邊,不受影響*/
+ var cap=(capRaw&&(cand-capRaw)<=Math.max(180,cand*0.22))?capRaw:0;
  if(!kbGuess){
   cand=Math.max(cand,probeH());
   if(cap&&cand>cap)cand=cap;
