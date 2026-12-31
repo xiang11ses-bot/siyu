@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-334">
+<meta name="sy-version" content="20261226-335">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -34391,18 +34391,44 @@ function shotDom273(cid,app204){
    /* 頂欄換他挑的備註 */
    var remark=shotUserName(cid),his=charName(cid);
    if(remark&&his&&remark!==his){
-    /*333 頂欄先換:小紅書/抖音克隆文本節點多,舊版只掃前600個且要完全相等,
-      頂欄名字帶火花/正在輸入就換不到。先找頂欄元素子串替換,再全頁兜底。*/
-    var done333=false;
-    var heads=clone.querySelectorAll('header,[class*="appbar"],[class*="topbar"],[class*="head"],[id*="Head"],[id*="head"]');
-    for(var hi=0;hi<heads.length&&!done333;hi++){
-     var hw=document.createTreeWalker(heads[hi],NodeFilter.SHOW_TEXT),hn;
+    /*335 備註與頭像成對換:333 只換名字,頂欄還留他的頭像,名字是她的、
+      頭像是他的,反了;且抖音/小紅書頂欄是無類名 div、標題可能是她給他
+      設的 APP 暱稱(不等於夢角名),寬匹配 [class*=head] 還可能先命中
+      別處。精確找頂欄:已知頂欄類,或克隆第一個非 style 子元素。*/
+    var head335=clone.querySelector('header,.appbar,.im-head,.moru-head,.moru-c-head,.cx-head,.ig-head,.th-head,.wb-head,.zy-head,.na-dm-head');
+    if(!head335){for(var ci=0;ci<clone.children.length;ci++){
+     if(clone.children[ci].tagName!=='STYLE'){head335=clone.children[ci];break}}}
+    var done335=false;
+    if(head335){
+     var hw=document.createTreeWalker(head335,NodeFilter.SHOW_TEXT),hn;
      while((hn=hw.nextNode())){
       if(hn.nodeValue&&hn.nodeValue.indexOf(his)>=0){
-       hn.nodeValue=hn.nodeValue.split(his).join(remark);done333=true}
+       hn.nodeValue=hn.nodeValue.split(his).join(remark);done335=true}
+     }
+     if(!done335){
+      /*標題是 APP 暱稱:只換標題元素本身,不碰火花/正在輸入/在線*/
+      var ttl=head335.querySelector('#chatTitle,.cx-head-name,b,strong,[class*="title"]');
+      if(ttl&&ttl.textContent&&ttl.textContent.trim()
+         &&!/正在输入|正在輸入|火花|在线|在線/.test(ttl.textContent)){
+       ttl.textContent=remark;done335=true}
+     }
+     /*頂欄頭像換她的:優先克隆裡她自己消息的頭像(同 APP 那張),
+       沒有就用她的聊天頭像,再沒有用備註首字*/
+     var herAv335='';
+     try{var meImg=clone.querySelector('.a-me img');if(meImg)herAv335=meImg.getAttribute('src')||''}catch(e){}
+     if(!herAv335)herAv335=shotUserAv();
+     var headAv=head335.querySelector('.a-him,.avatar,img');
+     if(headAv){
+      var headImg=headAv.tagName==='IMG'?headAv:headAv.querySelector('img');
+      if(headImg&&herAv335)headImg.setAttribute('src',herAv335);
+      else if(headImg){headImg.remove();headAv.textContent=remark.charAt(0)}
+      else if(herAv335)headAv.innerHTML='<img src="'+herAv335.replace(/"/g,'&quot;')
+        +'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+      else headAv.textContent=remark.charAt(0);
+      if(headAv.classList){headAv.classList.remove('a-him');headAv.classList.add('a-me')}
      }
     }
-    if(!done333){
+    if(!done335){
      var walker=document.createTreeWalker(clone,NodeFilter.SHOW_TEXT);
      var node,guard=0;
      while((node=walker.nextNode())&&guard++<4000){
@@ -36680,7 +36706,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261231-334*/
+/*SY_MAIN_END_20261231-335*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -36756,7 +36782,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-334',SY_SW_VER=493;
+var SY_VERSION='20261226-335',SY_SW_VER=494;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -42545,12 +42571,15 @@ window.__sy238={sync:all};
 /* na155 底部空白根除+全屏適配全機型:
    dock 永遠貼底(margin-top:auto 蓋掉 deskfit 的 margin-top:0),
    .phone 頂邊歸零不被 margin 頂下去,高度變化不走 transition 不閃 */
-html,body{height:100%;margin:0;padding:0;overscroll-behavior:none}
+/*335 整頁鎖死(原只有安卓鎖,iOS 整頁可被上下滑拖走,微信頂欄底欄一起消失):
+   文檔永遠不滾,只滾各 APP 內部列表;screen 滾動不鏈到文檔*/
+html,body{height:100%;margin:0;padding:0;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%}
 .phone{margin-top:0!important;margin-bottom:0!important;max-height:none!important;min-height:0!important;transition:none!important}
 #homeScreen .dock{margin-top:auto!important}
 #homeScreen .dots{margin-top:auto}
 #homeScreen .dots+.dock{margin-top:6px!important}
-.screen{transition:none!important}
+.screen{transition:none!important;overscroll-behavior:contain}
 </style>
 <script id="naFix155">
 /* naFix155 底部空白根除 + 全屏適配全機型(最終高度權威,接管 123/149/151/152)。
@@ -42616,7 +42645,7 @@ function measure(){
     按不動。可視上限=vv底邊+safe-area底(輸入欄本身有 safe padding,
     多出的那截正好被 padding 吃掉);探針超出上限的部分不信,記住的
     矮/高值越過上限就作廢重學(手勢↔三鍵導覽切換也跟得上)。 */
- var cap=(vvb&&/Android/i.test(navigator.userAgent||''))?vvb+insetB():0; /*283 cap仅安卓*/
+ var cap=(vvb&&!(vv&&vv.scale>1.05))?vvb+insetB():0; /*335 全機型可視底邊上限:記住的工具欄收起/大窗口高值不許比可視底邊高,否則整頁可滾拖走頂欄底欄,或底欄被切掉夠不著;捏合放大時不套*/
  if(!kbGuess){
   cand=Math.max(cand,probeH());
   if(cap&&cand>cap)cand=cap;
