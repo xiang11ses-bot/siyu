@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-324">
+<meta name="sy-version" content="20261226-325">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -17265,34 +17265,48 @@ try{$('saveAll').onclick=saveAll;
 /* ================= 音乐 ================= */
 let listenSeconds;try{listenSeconds=Number(ls('l_together_seconds')||0)
 }catch(__e){__rep(__e,2012)}
-window.__s=2013;let listenTimer=null;
+window.__s=2013;let listenTimer=null,listenSince325=null,listenTick325=0;
+/*325 牆鐘計時:後台/鎖屏 JS 定時器會被系統暫停,逐秒++會整夜只記幾分鐘;
+  改記開始播放的時間戳,回來按真實經過時間算。*/
+function listenTotal325(){return listenSeconds+(listenSince325?Math.max(0,(Date.now()-listenSince325)/1000):0)}
+function listenCheckpoint325(){if(listenSince325){listenSeconds=listenTotal325();listenSince325=Date.now()}lsSet('l_together_seconds',Math.round(listenSeconds))}
 function renderListen(){
-const h=Math.floor(listenSeconds/3600);
-const m=Math.floor(listenSeconds%3600/60);
+const tot=listenTotal325(),h=Math.floor(tot/3600);
+const m=Math.floor(tot%3600/60);
 $('listenTime').textContent=`˙.˖ ꒰ა 一起听了 ${h} 个小时 ${m} 分 ໒꒱ ˖.˙`;
 }
 try{renderListen();
 }catch(__e){__rep(__e,2019)}
-try{audio.addEventListener('play',()=>{
+function startListen325(){
+if(!listenSince325)listenSince325=Date.now();
 if(!listenTimer){
 listenTimer=setInterval(()=>{
-listenSeconds++;
-if(listenSeconds%10===0)lsSet('l_together_seconds',listenSeconds);
+if(++listenTick325%10===0)listenCheckpoint325();
 renderListen();
 },1000);
 }
-});
+renderListen();
+}
+try{audio.addEventListener('play',startListen325);
+}catch(__e){__rep(__e,2020)}
+try{audio.addEventListener('playing',startListen325);
 }catch(__e){__rep(__e,2020)}
 function stopListen(){
+if(listenSince325){listenSeconds=listenTotal325();listenSince325=null}
 clearInterval(listenTimer);
 listenTimer=null;
-lsSet('l_together_seconds',listenSeconds);
+lsSet('l_together_seconds',Math.round(listenSeconds));
+renderListen();
 }
 try{audio.addEventListener('pause',stopListen);
 }catch(__e){__rep(__e,2034)}
 try{audio.addEventListener('ended',stopListen);
 }catch(__e){__rep(__e,2035)}
-try{window.addEventListener('pagehide',stopListen);
+try{audio.addEventListener('waiting',stopListen);
+}catch(__e){__rep(__e,2035)}
+try{window.addEventListener('pagehide',()=>{try{listenCheckpoint325()}catch(e){}});
+}catch(__e){__rep(__e,2036)}
+try{document.addEventListener('visibilitychange',()=>{try{if(document.hidden)listenCheckpoint325();else renderListen()}catch(e){}});
 }catch(__e){__rep(__e,2036)}
 try{$('distanceRandom').onclick=()=>{$('distanceValue').textContent=(0.5+Math.random()*9.4).toFixed(1)};
 }catch(__e){__rep(__e,2037)}
@@ -25881,7 +25895,12 @@ const readRecs=()=>{try{const a=JSON.parse(ls(TG_REC)||'[]');return Array.isArra
 const writeRecs=a=>lsSet(TG_REC,JSON.stringify(a.slice(0,300)));
 const fmtDur=sec=>{sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return h?h+' 小时 '+m+' 分':(m?m+' 分 '+x+' 秒':x+' 秒')};
 const fmtTime=ts=>{const d=new Date(ts);return d.getFullYear()+'.'+p2(d.getMonth()+1)+'.'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
-let sess=null,lastTick=0,lastSave=0;
+let sess=null,lastSave=0;
+/*325 一起聽牆鐘計時:sec=已結算的播放秒數,playingSince=正在播放的起始時間戳。
+  鎖屏/後台定時器被暫停也不丟:回來按時間戳算真實時長,跨午夜照算,無180秒上限。*/
+const sessSec325=(o,at)=>{if(!o)return 0;let sec=Number(o.sec)||0;
+  if(o.playingSince)sec+=Math.max(0,((at||Date.now())-Number(o.playingSince))/1000);return sec};
+const tgCid325=()=>(typeof musicTogetherChar!=='undefined'&&musicTogetherChar)||'pet';
 function saveActive(force){
   if(!sess)return;
   const now=Date.now();
@@ -25889,11 +25908,23 @@ function saveActive(force){
   lastSave=now;sess.upd=now;
   lsSet(TG_ACT,JSON.stringify(sess));
 }
+function syncPlay325(){
+  if(!sess)return;
+  const playing=!!musicTogether&&!audio.paused&&!audio.ended;
+  if(playing&&!sess.playingSince)sess.playingSince=Date.now();
+  if(!playing&&sess.playingSince){sess.sec=sessSec325(sess);sess.playingSince=null}
+  if(playing){const id=curSongId();if(id&&id!==sess.lastId){sess.lastId=id;sess.songs++}}
+}
 function commit(sObj,abn){
-  if(!sObj||(sObj.sec<1&&sObj.songs<1))return;
+  if(!sObj)return;
+  const end=abn?(sObj.upd||Date.now()):Date.now();
+  const sec=sessSec325(sObj,end);
+  if(sec<1&&!(sObj.songs>=1))return;
   const a=readRecs();
   if(a.some(r=>r.id===sObj.id))return;
-  const rec={id:sObj.id,start:sObj.start,end:abn?(sObj.upd||Date.now()):Date.now(),sec:Math.round(sObj.sec),songs:sObj.songs,abn:!!abn};
+  const rec={id:sObj.id,start:sObj.start,end:end,sec:Math.round(sec),songs:sObj.songs,abn:!!abn,
+    cid:sObj.cid||tgCid325()};
+  if(sObj.v325)rec.v325=1;
   a.unshift(rec);
   writeRecs(a);
   sendSettle(rec);
@@ -25906,17 +25937,20 @@ function sendSettle(rec){
   }catch(e){}
 }
 function recoverActive(){
-  /* 启动时：上次若没有正常结束（后台被关 / 崩溃 / 断电），补记一条“异常中断” */
+  /* 启动时：上次若没有正常结束（后台被关 / 崩溃 / 断电），补记一条“异常中断”。
+     playingSince 只算到最後心跳 upd,不把關掉之後的時間編進去。 */
   let o=null;try{o=JSON.parse(ls(TG_ACT)||'null')}catch{}
   if(o&&o.id){commit(o,true)}
   try{LSX.removeItem(TG_ACT)}catch{}
 }
 function startSess(){
-  sess={id:uid(),start:Date.now(),upd:Date.now(),sec:0,songs:0,lastId:null};
-  lastTick=Date.now();saveActive(true);
+  sess={id:uid(),start:Date.now(),upd:Date.now(),sec:0,songs:0,lastId:null,
+    playingSince:null,cid:tgCid325(),v325:1};
+  syncPlay325();saveActive(true);
 }
 function endSess(abn){
   if(!sess)return;
+  if(sess.playingSince){sess.sec=sessSec325(sess);sess.playingSince=null}
   sess.upd=Date.now();
   commit(sess,abn);
   sess=null;
@@ -25924,25 +25958,21 @@ function endSess(abn){
   tgRefreshIfOpen();
 }
 function tick(){
-  const now=Date.now();
   if(musicTogether&&!sess)startSess();
   if(!musicTogether&&sess){endSess(false);return}
-  if(!sess){lastTick=now;return}
-  const dt=Math.min(Math.max((now-lastTick)/1000,0),180);
-  lastTick=now;
-  if(!audio.paused&&!audio.ended){
-    sess.sec+=dt;
-    const id=curSongId();
-    if(id&&id!==sess.lastId){sess.lastId=id;sess.songs++}
-  }
+  if(!sess)return;
+  if(!sess.cid)sess.cid=tgCid325();
+  syncPlay325();
   saveActive(false);
   tgRefreshIfOpen();
 }
-audio.addEventListener('ended',()=>{if(sess)sess.lastId=null;saveActive(true)});
-audio.addEventListener('pause',()=>{tick();saveActive(true)});
-audio.addEventListener('play',()=>{lastTick=Date.now()});
-['pagehide','freeze'].forEach(ev=>window.addEventListener(ev,()=>{try{tick();saveActive(true)}catch(e){}}));
-document.addEventListener('visibilitychange',()=>{try{if(document.hidden){tick();saveActive(true)}else{lastTick=Date.now()}}catch(e){}});
+audio.addEventListener('ended',()=>{if(sess){syncPlay325();sess.lastId=null;saveActive(true)}});
+audio.addEventListener('pause',()=>{if(sess){syncPlay325();saveActive(true)}});
+audio.addEventListener('waiting',()=>{if(sess){syncPlay325();saveActive(true)}});
+audio.addEventListener('play',()=>{try{tick()}catch(e){}});
+audio.addEventListener('playing',()=>{try{tick()}catch(e){}});
+['pagehide','freeze'].forEach(ev=>window.addEventListener(ev,()=>{try{saveActive(true)}catch(e){}}));
+document.addEventListener('visibilitychange',()=>{try{if(document.hidden)saveActive(true);else tick()}catch(e){}});
 recoverActive();
 setInterval(tick,1000);
 
@@ -25973,7 +26003,7 @@ function renderTg(){
   body.replaceChildren();
   const recs=readRecs();
   if(sess){
-    body.append(card('本次（正在进行 · '+fmtTime(sess.start)+' 开始）',sess.sec,sess.songs,'● 进行中',true));
+    body.append(card('本次（正在进行 · '+fmtTime(sess.start)+' 开始）',Math.round(sessSec325(sess)),sess.songs,'● 进行中',true));
   }else if(!recs.length){
     const e=mel('div','subnote','还没有一起听的记录。和 '+petName()+' 一起听歌后，每一次的时长和歌曲数都会记录在这里。');e.style.textAlign='center';e.style.marginTop='30px';body.append(e);
   }
@@ -36054,7 +36084,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261230-324*/
+/*SY_MAIN_END_20261231-325*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -36130,7 +36160,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-324',SY_SW_VER=483;
+var SY_VERSION='20261226-325',SY_SW_VER=484;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -50949,7 +50979,10 @@ window.ck301Open=ck301Open;
 #ys303Entry::before{content:'';width:5px;height:5px;border-radius:50%;background:#1a1b1f;box-shadow:0 0 0 3px rgba(26,27,31,.07);flex:none}
 #ys303Entry small{font-size:8px;font-weight:500;letter-spacing:.16em;color:#9a9da6}
 #ys303Entry:active{transform:scale(.97)}
-#ys303SetRow:after{margin-left:8px}
+#ys303SetRow{display:flex;align-items:center;width:100%;background:#fff;border:0;border-bottom:1px solid #f1f3f7;padding:15px 14px;font-size:15px;text-align:left;gap:13px;cursor:pointer;color:inherit;font-family:inherit}
+#ys303SetRow .i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f4f4f6;color:#55565c;flex:none}
+#ys303SetRow .i .ins-ic{width:19px;height:19px;vertical-align:0}
+#ys303SetRow:after{content:"›";margin-left:8px;color:#bbb;font-size:20px}
 #ys303Wrap{position:fixed;inset:0;z-index:2147483000;background:#e9eaed;overflow:auto;display:none;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;color:#1a1b1f}
 #ys303Wrap.on{display:block}
 .ys303-phone{width:min(430px,100vw);min-height:100dvh;margin:0 auto;background:#f6f6f7;padding:26px 24px 40px;box-sizing:border-box}
@@ -51135,8 +51168,24 @@ function stats(cid,self){
   periods[h>=6&&h<12?0:h>=12&&h<18?1:h>=18?2:3]++;
  });
  var peak=0;periods.forEach(function(v,i){if(v>periods[peak])peak=i});
- var tg=J('l_tg_records',[]),listenSec=0;
- if(Array.isArray(tg))tg.forEach(function(r){if(r&&(!r.cid||r.cid===cid||self))listenSec+=Number(r.sec||0)||0});
+ var tg=J('l_tg_records',[]),listenSec=0,seenTg={};
+ function effSec325(r,endTs){
+  var sec=Number(r.sec)||0;
+  if(r.playingSince)sec+=Math.max(0,((endTs||Date.now())-Number(r.playingSince))/1000);
+  var span=(r.start&&(r.end||endTs))?(((r.end||endTs)-r.start)/1000):0;
+  /*325 舊格式記錄:後台計時被節流+180秒上限,整夜只記幾分鐘。
+    sec 明顯小於起止跨度且歌數不少時,按記錄的起止時間算;新格式(v325)牆鐘計時,不套。*/
+  if(!r.v325&&span>1800&&sec<span*0.5&&(Number(r.songs)||0)>=5)return span;
+  return sec;
+ }
+ if(Array.isArray(tg))tg.forEach(function(r){
+  if(!r||(r.cid&&!self&&String(r.cid)!==cid))return;
+  if(r.id){if(seenTg[r.id])return;seenTg[r.id]=1}
+  listenSec+=effSec325(r,r.end);
+ });
+ var act325=J('l_tg_active',null);
+ if(act325&&act325.id&&!seenTg[act325.id]&&(!act325.cid||self||String(act325.cid)===cid))
+  listenSec+=effSec325(act325,Date.now());
  if(!listenSec)listenSec=Number(get('l_together_seconds')||0)||0;
  var calls=J('l_call_log',[]),callSec=0;
  if(Array.isArray(calls))calls.forEach(function(r){
@@ -51285,12 +51334,13 @@ function tickEntry(){
  if(!openNow){var w=document.getElementById('ys303Wrap');if(w)w.classList.remove('on')}
  var menu=document.getElementById('setMenu');
  if(menu&&openNow&&!document.getElementById('ys303SetRow')){
-  var b=document.createElement('button');b.type='button';b.id='ys303SetRow';b.className='nav-row';
+  var b=document.createElement('button');b.type='button';b.id='ys303SetRow';b.className='ys303-set-row';
   b.innerHTML='<span class="i"><svg class="ins-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>年度结算<span style="margin-left:auto;color:#b0b3ba;font-size:11px;letter-spacing:.14em">12.30 — 12.31</span>';
   b.onclick=open;menu.insertBefore(b,menu.firstChild);
  }
  var row=document.getElementById('ys303SetRow');
- if(row)row.style.display=openNow?'':'none';
+ if(row){row.style.display=openNow?'':'none';row.onclick=open}
+ var ent=document.getElementById('ys303Entry');if(ent)ent.onclick=open;
 }
 var entry=document.getElementById('ys303Entry');if(entry)entry.onclick=open;
 setInterval(tickEntry,1000);tickEntry();
