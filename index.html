@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-326">
+<meta name="sy-version" content="20261226-327">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -4728,6 +4728,23 @@ padding:17px 0;font-size:16px;font-weight:600;letter-spacing:.14em;text-indent:.
 .na326-colors{display:flex;gap:10px;flex-wrap:wrap;padding:6px 2px}
 .na326-color{width:44px;height:44px;border-radius:50%;border:2px solid #eee;padding:0}
 .na326-color.on{border-color:#ff2442}
+
+/*327 小红书主页/发现:双列明确排版(不用多列平衡)/统计拉开/主页顶部不留空行*/
+#xhScreen277 .xhs-feed .water,#xhScreen277 .xhs-sheet .water,#xhScreen277 #mktGrid.water,
+#v-xhs .xhs-feed .water,#v-xhs .xhs-sheet .water,#v-xhs #mktGrid.water{
+ display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;
+ columns:auto!important;column-count:auto!important;gap:5px!important;padding:5px!important}
+#xhScreen277 .xhs-feed .water .note,#xhScreen277 .xhs-sheet .water .note,#xhScreen277 #mktGrid.water .note,
+#v-xhs .xhs-feed .water .note,#v-xhs .xhs-sheet .water .note,#v-xhs #mktGrid.water .note{
+ flex:0 0 calc(50% - 2.5px)!important;width:calc(50% - 2.5px)!important;max-width:calc(50% - 2.5px)!important;
+ display:block!important;margin:0!important;break-inside:auto!important;contain:none!important}
+#xhScreen277 .water>div,#v-xhs .water>div{flex:0 0 100%!important;width:100%!important}
+#xhScreen277 .xhs-stats,#v-xhs .xhs-stats{gap:30px!important;position:relative;z-index:2}
+#xhScreen277 .xhs-stats>span,#v-xhs .xhs-stats>span{min-width:52px;text-shadow:0 1px 5px rgba(0,0,0,.45)}
+#xhScreen277 .xhs-stats>span b,#v-xhs .xhs-stats>span b{text-shadow:0 1px 5px rgba(0,0,0,.45)}
+#xhsDreamPanel .xhs-prof-head .inner,#dyDreamPanel .dy-prof-head .inner{
+ padding-top:calc(env(safe-area-inset-top,0px) + 15px)!important}
+.na-prof-back{display:none!important}
 </style>
 <style id="na226ProbCss232">#na204Card .na226-prob-row{display:flex;align-items:center;gap:10px;padding:13px 2px;margin-top:10px;border-top:1px solid #f2f2f5}#na204Card .na226-prob-row>span:first-child{flex:1 1 auto;min-width:0;font-size:14px;line-height:1.45}#na204Card .na226-prob-row input[type=number]{flex:0 0 84px;width:84px;max-width:84px;margin:0;padding:9px 8px;text-align:center}#na204Card .na226-prob-row small{flex:0 0 28px;width:28px;color:#9a9aa0}</style>
 <style id="naFix128Css232">
@@ -36367,7 +36384,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261231-326*/
+/*SY_MAIN_END_20261231-327*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -36443,7 +36460,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-326',SY_SW_VER=485;
+var SY_VERSION='20261226-327',SY_SW_VER=486;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -48788,8 +48805,8 @@ function xh277_xhsNav(tab){
  ['market','msg','me'].forEach(function(t){document.getElementById('xhsPanel-'+t).classList.toggle('on',t===tab)});
  document.getElementById('xh277_xhsNav').querySelectorAll('button[data-xhs]').forEach(function(b){b.classList.toggle('on',b.dataset.xh277_xhs===tab)});
 }
-function xh277_xhsDream(){document.getElementById('xhsDreamPanel').classList.add('on');xh277PaintHisId()}
-function xh277_closeXhsDream(){document.getElementById('xhsDreamPanel').classList.remove('on')}
+function xh277_xhsDream(){document.getElementById('xhsDreamPanel').classList.add('on');var bk=document.querySelector('#xhScreen277 .xh277-back');if(bk)bk.style.display='none';xh277PaintHisId()}
+function xh277_closeXhsDream(){document.getElementById('xhsDreamPanel').classList.remove('on');var bk=document.querySelector('#xhScreen277 .xh277-back');if(bk)bk.style.display=''}
 function xh277_xhsUpload(){xh277_pickImg(function(src){xh277Notes.unshift({img:src,h:220,video:0,title:'',body:'',na_tags:'',likes:'0',collects:'0',cmts:'0',mine:1});xh277_renderXhsFeed();xh277_save()})}
 function xh277_xhsHisPost(){var c=xh277_char(),img=c.standing||c.avatar;if(!img){na_toast('xhsToast','先给他设头像或立绘，他才有图可发');return}
  var cap=xh277_card();xh277Notes.unshift({img:img,h:230,video:0,title:cap,body:cap,na_tags:'',likes:'0',collects:'0',cmts:'0'});xh277_renderXhsFeed();xh277_save()}
