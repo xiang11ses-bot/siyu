@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-337">
+<meta name="sy-version" content="20261226-338">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -10847,22 +10847,7 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 #videoCall[data-callapp="zhenyu"] .call341-bar button{border-radius:20px}
 #videoCall[data-callapp="zhenyu"] .call341-bar button.red{background:#26262a;color:#f3e9d2}
 #videoCall[data-callapp]:not([data-callapp="original"]) #vcHang{display:none!important}
-/*浮窗各APP*/
-#miniCall[data-callapp]{border-radius:18px;background:rgba(28,28,32,.92);color:#fff;border:1px solid rgba(255,255,255,.16)}
-#miniCall[data-callapp="wechat"]{background:#fff;color:#07c160;width:84px!important;height:84px;aspect-ratio:1/1;border-radius:18px;border-color:rgba(0,0,0,.05);box-shadow:0 10px 30px rgba(0,0,0,.18)}
-#miniCall[data-callapp="wechat"] .mini-top{flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%}
-#miniCall[data-callapp="wechat"] #miniAvatar,#miniCall[data-callapp="wechat"] #miniLabel,#miniCall[data-callapp="wechat"] .mini-actions,#miniCall[data-callapp="wechat"] #expandCall{display:none!important}
-#miniCall[data-callapp="wechat"] .mini-ph{color:#07c160}
-#miniCall[data-callapp="wechat"] .mini-ph svg{width:30px;height:30px;fill:currentColor}
-#miniCall[data-callapp="wechat"] .mini-time{color:#07c160;font-size:14px;font-weight:500}
-#miniCall[data-callapp="instagram"]{background:#000}
-#miniCall[data-callapp="douyin"]{background:#000;box-shadow:-2px 0 0 rgba(37,244,238,.6),2px 0 0 rgba(254,44,85,.6),0 14px 34px rgba(0,0,0,.4)}
-#miniCall[data-callapp="xiaohongshu"]{background:#fff;color:#1c1c1e;border-color:#ffd9df}
-#miniCall[data-callapp="threads"]{background:#fff;color:#000;border:1.5px solid #000;border-radius:999px}
-#miniCall[data-callapp="weibo"]{background:#fff;color:#1c1c1e;border-color:#ffe1bd}
-#miniCall[data-callapp="moru"]{background:rgba(255,255,255,.55);color:#2c2c34;border-color:rgba(255,255,255,.85);backdrop-filter:blur(16px);border-radius:24px}
-#miniCall[data-callapp="chuanxun"]{background:#fff;color:#17202a;border-color:#dbe6ee}
-#miniCall[data-callapp="zhenyu"]{background:#fff;color:#26262a;border-color:#e6dbc2;border-radius:14px}
+/*343 语音浮窗恢复原本白色胶囊,不再深色*/
 .call341-btn{background:none;border:0;color:inherit;cursor:pointer;padding:6px;display:inline-flex;align-items:center;justify-content:center}
 .call341-btn svg{width:21px;height:21px;fill:currentColor}
 </style></head>
@@ -16972,7 +16957,7 @@ renderRecents();
 
 function currentCallClockText(){
 if(callState==='active'&&callStarted){
-return fmtSec(Math.floor((Date.now()-callStarted)/1000));
+var _cs=Math.max(0,Math.floor((Date.now()-callStarted)/1000));return _cs>=3600?Math.floor(_cs/3600)+':'+String(Math.floor(_cs%3600/60)).padStart(2,'0')+':'+String(_cs%60).padStart(2,'0'):fmtSec(_cs);
 }
 return callState==='dialing'?'正在呼叫…':'通话中';
 }
@@ -16981,7 +16966,7 @@ return callState==='dialing'?'正在呼叫…':'通话中';
 /* 本脚本块里用的落盘小工具（原 fl 在另一个脚本块里，这里读不到） */
 function lsFlush(){try{if(window.LSX&&LSX.flush)LSX.flush()}catch(e){}}
 function saveActiveCall(){try{if(callState!=='active'||!callStarted)return;lsSet('l_call_active',JSON.stringify({kind:callKind,dir:callDir,started:callStarted,cid:(typeof CALL_CHAR!=='undefined'?CALL_CHAR:null),updatedAt:Date.now()}));try{localStorage.setItem('l_call_active',ls('l_call_active'))}catch(e){}lsFlush()}catch(e){}}
-function persistedActiveCall(){try{let d=null;try{d=JSON.parse(localStorage.getItem('l_call_active')||'null')}catch(e){}if(!d)d=J('l_call_active',null);if(!d||!d.started)return null;return d}catch(e){return null}}
+function persistedActiveCall(){try{let d=null;try{d=JSON.parse(localStorage.getItem('l_call_active')||'null')}catch(e){}if(!d)d=J('l_call_active',null);if(!d||!d.started)return null;var _now=Date.now();if(_now-Number(d.started)>43200000||_now-Number(d.updatedAt||d.started)>1800000){try{clearActiveCall()}catch(e){}return null}return d}catch(e){return null}}
 function callBusy(){return !!callState||!!persistedActiveCall()}
 function clearActiveCall(){try{LSX.removeItem('l_call_active');try{localStorage.removeItem('l_call_active')}catch(e){}lsFlush()}catch(e){}}
 function startTimer(resume){
@@ -37056,7 +37041,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-337',SY_SW_VER=495;
+var SY_VERSION='20261226-338',SY_SW_VER=497;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -55281,65 +55266,453 @@ window.st328Open=st328Open;
 })();
 </script>
 
-<!--342 跨年倒数(12.31,年度结算左侧)+元旦开屏(仅2027-01-01,无跳过,取代原开屏);日常互动开屏1/2后另上,此处不含-->
-<style id="ny342Css">
-#ny342Entry{position:static;flex:none;margin-left:auto;display:none;align-items:center;gap:6px;height:28px;padding:0 11px;border:1px solid rgba(255,255,255,.78);background:linear-gradient(135deg,#2b2f55,#4a3f6e);color:#f3e5c3;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.14em;line-height:1;white-space:nowrap;cursor:pointer}
-#ny342Entry+ #ys303Entry{margin-left:0}
-.ny342{position:fixed;inset:0;z-index:99990;background:linear-gradient(180deg,#141735,#2c2a55 55%,#57406e);color:#fff;text-align:center;font-family:Georgia,'Songti SC',serif;overflow:hidden}
-.ny342 canvas{position:absolute;inset:0;width:100%;height:100%}
-.ny342 .in{position:relative;z-index:2;padding-top:16vh}
-.ny342 .brand{font-size:22px;letter-spacing:.6em;text-indent:.6em;text-align:center}
-.ny342 .sub{font-size:11px;letter-spacing:.5em;text-indent:.5em;opacity:.75;margin-top:8px;text-align:center}
-.ny342 .gold{color:#e8c987}
-.ny342 .time{font-size:56px;font-weight:300;letter-spacing:.06em;margin-top:34px}
-.ny342 .date{opacity:.8;letter-spacing:.3em;text-indent:.3em;font-size:12px;margin-top:18px}
-.ny342 .hint{position:absolute;bottom:7vh;left:0;right:0;opacity:.75;letter-spacing:.25em;font-size:12px;z-index:2}
-.ny342 .moon{position:absolute;top:11vh;right:12vw;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff8e1,#f0d9a0);box-shadow:0 0 60px 18px rgba(240,217,160,.35)}
-.ny342 .isle{position:absolute;bottom:0;left:0;right:0;height:16vh;background:radial-gradient(ellipse 90% 100% at 50% 115%,#10122b 60%,transparent 61%)}
-.ny342 .big{font-size:120px;margin-top:8vh}
-.ny342 .yr{font-size:76px;color:#e8c987;letter-spacing:.12em;text-indent:.12em}
-.ny342 .greet{font-size:30px;letter-spacing:.5em;text-indent:.5em;margin-top:14px}
-.ny342 .close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:3;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;width:34px;height:34px;font-size:16px}
-.ny342.fade{transition:opacity .6s;opacity:0;pointer-events:none}
+
+<style id="call343Css">
+/*343 原本通话恢复iOS原样(.ios-call原始数值),341通用规则不再改原本*/
+#incomingCall[data-callapp="original"],#fullCall[data-callapp="original"]{background:linear-gradient(#6f6370,#25212b);padding:calc(env(safe-area-inset-top) + 56px) 0 calc(env(safe-area-inset-bottom) + 28px);justify-content:flex-start}
+#incomingCall[data-callapp="original"] .ic-top,#fullCall[data-callapp="original"] .ic-top{margin-top:0;text-align:center}
+#incomingCall[data-callapp="original"] .ic-name,#fullCall[data-callapp="original"] .ic-name{font-size:20px;font-weight:500;margin-top:4px}
+#incomingCall[data-callapp="original"] .ic-status,#fullCall[data-callapp="original"] .ic-status{font-size:12px;opacity:.92;margin-top:0}
+#fullCall[data-callapp="original"] #callStatus{font-size:18px}
+#incomingCall[data-callapp="original"] .ic-av,#fullCall[data-callapp="original"] .ic-av{width:84px;height:84px;border-radius:50%;margin:18px auto 0;order:0;box-shadow:0 8px 30px #0006}
+#incomingCall[data-callapp="original"] .ic-2{margin-top:auto;padding:0;display:flex;justify-content:space-around;gap:0;width:min(100%,300px)}
+#fullCall[data-callapp="original"] .ic-grid{margin-top:auto;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 0;width:min(100%,300px);justify-items:center}
+#incomingCall[data-callapp="original"] .ic-b,#fullCall[data-callapp="original"] .ic-b{gap:7px;font-size:12.5px}
+#incomingCall[data-callapp="original"] .ic-b button,#fullCall[data-callapp="original"] .ic-b button{width:60px;height:60px;background:#ffffff2e;backdrop-filter:blur(14px);color:#fff}
+#incomingCall[data-callapp="original"] .ic-b button.green,#fullCall[data-callapp="original"] .ic-b button.green{background:#34c759}
+#incomingCall[data-callapp="original"] .ic-b button.red,#fullCall[data-callapp="original"] .ic-b button.red{background:#ff3b30}
+#fullCall[data-callapp="original"] .ic-b button.on{background:#fff;color:#5a5a5e}
+</style>
+<!--343 跨年倒数+元旦开屏:浅色精致版,照预览空间kua-nian-liang-xi-yu-lan原样(珍珠白晨光海面/细金框/岛屿倒影/金粉烟花);倒数仅12.31年度结算左侧,元旦开屏仅2027-01-01无跳过取代原开屏;日常互动开屏1/2后另上,此处不含-->
+<style id="ny343Css">
+#ny343Entry{position:static;flex:none;margin-left:auto;display:none;align-items:center;gap:6px;height:28px;padding:0 11px;border:1px solid rgba(185,144,78,.55);background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(246,232,208,.9));color:#8a6d34;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.14em;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 3px 12px rgba(201,164,92,.22)}
+#ny343Entry+ #ys303Entry{margin-left:0}
+.ny343{position:fixed;inset:0;z-index:99990;overflow:hidden;background:#fdfcfe;color:#454052;font-family:"Noto Serif SC","Songti SC",serif;container-type:inline-size}
+.ny343 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.ny343 .ny-sky{position:absolute;inset:0;background:radial-gradient(120% 52% at 50% 106%,rgba(252,214,196,.85) 0%,rgba(252,214,196,0) 55%),radial-gradient(85% 42% at 80% 6%,rgba(255,240,205,.9) 0%,rgba(255,240,205,0) 58%),radial-gradient(70% 38% at 12% 20%,rgba(205,220,250,.65) 0%,rgba(205,220,250,0) 60%),linear-gradient(180deg,#eef3fd 0%,#f4f1fb 32%,#f9eef4 58%,#fdeee7 82%,#fff3e4 100%)}
+.ny343 canvas.ny-fx{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+.ny343 .ny-sun{position:absolute;top:6.4%;right:8%;width:44px;height:44px;border-radius:50%;z-index:2;background:radial-gradient(circle at 40% 38%,#fffef8,#fdf0cd 58%,#f3ddab);border:1px solid rgba(222,192,130,.55);box-shadow:0 0 30px 10px rgba(250,228,175,.75),0 0 80px 34px rgba(250,228,175,.35)}
+.ny343 .ny-sea{position:absolute;left:0;right:0;bottom:0;height:21%;z-index:4;background:linear-gradient(180deg,rgba(240,222,232,.75),#dfe7f8 34%,#cfdcf4 72%,#c3d2ef);overflow:hidden}
+.ny343 .ny-sea::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(255,255,255,.55) 9px 10px,transparent 10px 19px);animation:nyShimmer 5s linear infinite}
+.ny343 .ny-sea::after{content:"";position:absolute;top:0;bottom:0;right:9.5%;width:58px;background:linear-gradient(180deg,rgba(250,226,170,.85),rgba(250,226,170,0) 85%);filter:blur(9px);animation:nySunpath 3.6s ease-in-out infinite alternate}
+@keyframes nyShimmer{from{transform:translateY(0)}to{transform:translateY(19px)}}
+@keyframes nySunpath{from{opacity:.55;transform:translateX(-3px)}to{opacity:.95;transform:translateX(3px)}}
+.ny343 .ny-island{position:absolute;left:0;right:0;bottom:15.5%;z-index:5;width:100%;display:block;-webkit-box-reflect:below -4px linear-gradient(rgba(255,255,255,.34),transparent 74%)}
+.ny343 .ny-vignette{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(118% 92% at 50% 42%,transparent 62%,rgba(190,175,220,.16))}
+.ny343 .ny-frame{position:absolute;inset:13px;z-index:7;pointer-events:none;border:1px solid rgba(185,144,78,.30);border-radius:36px}
+.ny343 .ny-frame::before,.ny343 .ny-frame::after{content:"";position:absolute;left:50%;width:5px;height:5px;transform:translate(-50%,-50%) rotate(45deg);background:#c9a45c;box-shadow:0 0 7px rgba(201,164,92,.75)}
+.ny343 .ny-frame::before{top:0}.ny343 .ny-frame::after{top:100%}
+.ny343 .ny-glints{position:absolute;inset:0;opacity:.7;background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.9px),radial-gradient(circle,rgba(233,210,154,.95) 0 1px,transparent 1.9px),radial-gradient(circle,rgba(255,255,255,.75) 0 .8px,transparent 1.6px);background-size:54px 30px,83px 41px,37px 23px;background-position:0 0,22px 12px,9px 17px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 26%,#000 78%,transparent);animation:nyGlints 4.6s ease-in-out infinite alternate}
+@keyframes nyGlints{from{opacity:.42;background-position:0 0,22px 12px,9px 17px}to{opacity:.92;background-position:16px 3px,6px 18px,24px 11px}}
+.ny343 .ny-sealight{position:absolute;left:50%;bottom:18.4%;z-index:7;pointer-events:none;width:10px;height:10px;margin-left:-5px;border-radius:50%;opacity:0;background:radial-gradient(circle,#fff8e1 0%,#e9d29a 52%,rgba(233,210,154,0) 74%);box-shadow:0 0 26px 11px rgba(233,210,154,.55),0 0 70px 30px rgba(233,210,154,.25)}
+.ny343 .ny-sealight i{position:absolute;left:50%;top:50%;width:26px;height:8px;border:1px solid rgba(201,164,92,.7);border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.35)}
+.ny343.play .ny-sealight{animation:nySeaLight 3.4s .15s cubic-bezier(.16,1,.3,1) both}
+.ny343.play .ny-sealight i{animation:nySeaRipple 2.6s .3s cubic-bezier(.16,1,.3,1) both}
+.ny343.play .ny-sealight i:nth-child(2){animation-delay:.85s}
+.ny343.play .ny-sealight i:nth-child(3){animation-delay:1.4s}
+@keyframes nySeaLight{0%{opacity:0;transform:scale(.3)}16%{opacity:1;transform:scale(1.3)}42%{opacity:.95;transform:scale(1)}100%{opacity:.72;transform:scale(1.06)}}
+@keyframes nySeaRipple{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}22%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(7.4,4.4)}}
+.ny343 .ny-gold{background:linear-gradient(100deg,#9a7434 0%,#c9a45c 26%,#f4e3b2 50%,#b9904e 74%,#9a7434 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.ny343 .ny-hairline{height:1px;position:relative;background:linear-gradient(90deg,transparent,rgba(185,144,78,.85),transparent)}
+.ny343 .ny-hairline::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%) rotate(45deg);background:#c9a45c;box-shadow:0 0 7px rgba(201,164,92,.8)}
+.ny343 .ny-cdwrap{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;padding-top:17%;pointer-events:none}
+.ny343 .ny-cdbrand{font-size:13px;letter-spacing:.8em;text-indent:.8em;color:#554e6a;text-align:center}
+.ny343 .ny-cdbrand small{display:block;margin-top:7px;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:11px;letter-spacing:.62em;text-indent:.62em;color:#a98548}
+.ny343 .ny-cdline{width:118px;margin:20px 0 18px}
+.ny343 .ny-cdlabel{font-size:3.9cqw;white-space:nowrap;letter-spacing:.42em;text-indent:.42em;color:#6d6484}
+.ny343 .ny-cdnums{display:flex;align-items:flex-start;margin-top:12px}
+.ny343 .ny-cdunit{text-align:center;width:20.5cqw}
+.ny343 .ny-cdunit b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:16.5cqw;line-height:1;color:#3f3a4d;font-variant-numeric:tabular-nums;text-shadow:0 2px 22px rgba(255,255,255,.9),0 0 26px rgba(233,210,154,.55)}
+.ny343 .ny-cdunit span{display:block;margin-top:8px;font-size:11px;letter-spacing:.5em;text-indent:.5em;color:#8b849e;text-align:center}
+.ny343 .ny-colon{font-family:"Cormorant Garamond",Georgia,serif;font-size:14cqw;line-height:1.15;color:#b9904e;animation:nyBlink 1s steps(1) infinite}
+@keyframes nyBlink{50%{opacity:.25}}
+.ny343 .ny-cddate{margin-top:22px;font-size:3.5cqw;letter-spacing:.3em;text-indent:.3em;white-space:nowrap;color:#7d7592}
+.ny343 .ny-hint{position:absolute;bottom:6.5%;left:0;right:0;text-align:center;z-index:10;font-size:12px;letter-spacing:.3em;text-indent:.3em;color:rgba(85,78,106,.72);pointer-events:none}
+.ny343 .ny-big{position:absolute;inset:0;z-index:14;display:none;align-items:center;justify-content:center;pointer-events:none}
+.ny343 .ny-big.show{display:flex}
+.ny343 .ny-big b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:52cqw;line-height:1;text-shadow:0 4px 34px rgba(255,255,255,.85)}
+.ny343 .ny-big b.pop{animation:nyPop .92s cubic-bezier(.16,1,.3,1) both}
+.ny343 .ny-big::before{content:"";position:absolute;inset:0;margin:auto;width:80cqw;height:80cqw;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(233,210,154,.52),rgba(233,210,154,.16) 46%,transparent 68%)}
+.ny343 .ny-big.show::before{animation:nyBreathe 2s ease-in-out infinite}
+@keyframes nyBreathe{0%,100%{transform:scale(.92);opacity:.5}50%{transform:scale(1.07);opacity:1}}
+.ny343 .ny-ring{position:absolute;inset:0;margin:auto;width:46cqw;height:46cqw;border-radius:50%;border:1px solid rgba(201,164,92,.75);pointer-events:none;box-shadow:inset 0 0 20px rgba(201,164,92,.30),0 0 16px rgba(201,164,92,.22);animation:nyRing 1.7s cubic-bezier(.16,1,.3,1) both}
+@keyframes nyRing{from{transform:scale(.55);opacity:.9}to{transform:scale(1.95);opacity:0}}
+@keyframes nyPop{0%{transform:scale(1.5);opacity:0;filter:blur(6px)}22%{opacity:1;filter:blur(0)}100%{transform:scale(1);opacity:.97}}
+.ny343 .ny-finale{position:absolute;inset:0;z-index:15;display:none;flex-direction:column;align-items:center;padding-top:24%;pointer-events:none;text-align:center}
+.ny343 .ny-finale.show{display:flex}
+.ny343 .ny-finale .yr{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:27cqw;line-height:1;letter-spacing:.06em;text-indent:.06em;animation:nyRise 1.4s cubic-bezier(.16,1,.3,1) both,nyShine 3.2s linear 1.2s infinite}
+.ny343 .ny-finale .ny{margin-top:16px;font-size:9.4cqw;white-space:nowrap;font-weight:900;letter-spacing:.5em;text-indent:.5em;color:#3f3a4d;text-shadow:0 2px 24px rgba(255,255,255,.9),0 0 28px rgba(233,210,154,.6);animation:nyRise 1.4s .35s cubic-bezier(.16,1,.3,1) both}
+.ny343 .ny-finale .sub{margin-top:18px;font-size:13.5px;letter-spacing:.32em;text-indent:.32em;color:#6d6484;animation:nyRise 1.4s .7s cubic-bezier(.16,1,.3,1) both}
+.ny343 .ny-finale .fline{width:0;margin:28px 0 18px;animation:nyLine 1.2s 1.2s cubic-bezier(.16,1,.3,1) both}
+.ny343 .ny-finale .slogan{font-size:15px;letter-spacing:.36em;text-indent:.36em;color:#8a6d34;animation:nyRise 1.7s 1.55s cubic-bezier(.16,1,.3,1) both}
+@keyframes nyRise{from{opacity:0;transform:translateY(26px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes nyShine{from{background-position:130% 0}to{background-position:-90% 0}}
+.ny343 .ny-spcenter{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;padding-top:26%;pointer-events:none;text-align:center}
+.ny343 .ny-eyebrow{font-family:"Cormorant Garamond",Georgia,serif;font-size:3.6cqw;letter-spacing:.42em;text-indent:.42em;white-space:nowrap;color:#8b7a52;opacity:0}
+.ny343 .ny-spyear{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:31cqw;line-height:1.04;letter-spacing:.04em;text-indent:.04em;opacity:0}
+.ny343 .ny-spny{display:flex;gap:.34em;margin-top:8px;font-size:11cqw;font-weight:900;color:#3f3a4d;text-shadow:0 2px 26px rgba(255,255,255,.92),0 0 30px rgba(233,210,154,.55)}
+.ny343 .ny-spny i{font-style:normal;opacity:0;display:inline-block}
+.ny343 .ny-spline{width:0;margin:24px 0 18px}
+.ny343 .ny-spslogan{font-size:4cqw;letter-spacing:.34em;text-indent:.34em;white-space:nowrap;color:#554e6a;opacity:0}
+.ny343 .ny-spbrand{position:absolute;bottom:8.5%;left:0;right:0;z-index:10;text-align:center;pointer-events:none;opacity:0}
+.ny343 .ny-spbrand .n{font-size:17px;letter-spacing:.85em;text-indent:.85em;color:#454052}
+.ny343 .ny-spbrand .e{margin-top:6px;font-family:"Cormorant Garamond",Georgia,serif;font-size:10.5px;letter-spacing:.6em;text-indent:.6em;color:#a98548}
+.ny343 .ny-progress{position:absolute;left:0;bottom:0;height:2px;width:0;z-index:21;background:linear-gradient(90deg,#c9a45c,#e9d29a,#d9a7b8);box-shadow:0 0 8px rgba(201,164,92,.55)}
+.ny343.play .ny-eyebrow{animation:nyFadeUp 1s .45s both}
+.ny343.play .ny-spyear{animation:nyYearIn 1.7s .7s cubic-bezier(.16,1,.3,1) both,nyShine 3.4s linear 2.6s infinite}
+.ny343.play .ny-spny i{animation:nyCharIn .95s cubic-bezier(.16,1,.3,1) both}
+.ny343.play .ny-spny i:nth-child(1){animation-delay:1.8s}
+.ny343.play .ny-spny i:nth-child(2){animation-delay:1.97s}
+.ny343.play .ny-spny i:nth-child(3){animation-delay:2.14s}
+.ny343.play .ny-spny i:nth-child(4){animation-delay:2.31s}
+.ny343.play .ny-spline{animation:nyLine 1.1s 2.65s cubic-bezier(.16,1,.3,1) both}
+.ny343.play .ny-spslogan{animation:nyFadeUp 1.1s 3s both}
+.ny343.play .ny-spbrand{animation:nyFadeUp 1.1s 3.4s both}
+.ny343.play .ny-progress{animation:nyProg 5.6s linear both}
+@keyframes nyFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes nyYearIn{from{opacity:0;transform:scale(1.2);filter:blur(10px);letter-spacing:.22em}to{opacity:1;transform:scale(1);filter:blur(0);letter-spacing:.04em}}
+@keyframes nyCharIn{from{opacity:0;transform:translateY(-34px) scale(.82);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes nyLine{from{width:0;opacity:0}to{width:168px;opacity:1}}
+@keyframes nyProg{from{width:0}to{width:100%}}
+.ny343 .ny-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:30;background:rgba(255,255,255,.72);border:1px solid rgba(185,165,205,.5);color:#554e6a;border-radius:999px;width:34px;height:34px;font-size:15px;backdrop-filter:blur(6px)}
+.ny343.fade{transition:opacity .6s;opacity:0;pointer-events:none}
 </style>
 <script>
-(function(){'use strict';if(window.__ny342)return;window.__ny342=1;
-var BRAND='私屿';
+(function(){'use strict';if(window.__ny343)return;window.__ny343=1;
+var PALETTES = [
+    ["#b9904e", "#d9b978", "#a67c3d"],           // champagne gold
+    ["#d97b9c", "#e8a3bc", "#c95f87"],           // rose
+    ["#8f7cc9", "#b3a2dd", "#7a66b8"],           // lavender
+    ["#6b9fd4", "#97bfe6", "#5789c2"],           // pale blue
+    ["#dd9a6b", "#eebd97", "#cf8552"]            // peach
+  ];
+  var SPARKLE = ["#c9a45c", "#b3a2dd", "#e8a3bc", "#97bfe6"];
+
+  function Fireworks(canvas) {
+    this.cv = canvas;
+    this.ctx = canvas.getContext("2d");
+    this.rockets = [];
+    this.sparks = [];
+    this.flashes = [];
+    this.trail = [];
+    this.dust = [];
+    this.stars = [];
+    this.running = false;
+    this.auto = 0;
+    this.autoGap = [1600, 3200];
+    this.resize();
+    var self = this;
+    window.addEventListener("resize", function () { self.resize(); });
+  }
+  Fireworks.prototype.resize = function () {
+    var r = this.cv.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.w = Math.max(r.width, 10); this.h = Math.max(r.height, 10);
+    this.cv.width = this.w * dpr; this.cv.height = this.h * dpr;
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.stars = [];
+    var starN = this.everyday ? 20 : 64;
+    var starCols = this.everyday ? ["#c9c2d8", "#d8cfe0"] : SPARKLE;
+    for (var i = 0; i < starN; i++) {
+      this.stars.push({ x: Math.random() * this.w, y: Math.random() * this.h * 0.7,
+        r: Math.random() * 1.15 + 0.35, p: Math.random() * Math.PI * 2,
+        s: 0.35 + Math.random() * 1.0,
+        c: starCols[(Math.random() * starCols.length) | 0] });
+    }
+  };
+  /* scale layers the sky: far shells are small, high and pale;
+     near shells are large and saturated */
+  Fireworks.prototype.launch = function (tx, ty, scale) {
+    var far = scale == null && Math.random() < 0.35;
+    if (scale == null) scale = far ? 0.5 + Math.random() * 0.18 : 1 + Math.random() * 0.32;
+    var x = tx != null ? tx : this.w * (0.14 + Math.random() * 0.72);
+    var y = ty != null ? ty : this.h * (far ? 0.1 + Math.random() * 0.14 : 0.16 + Math.random() * 0.26);
+    this.rockets.push({
+      x: x + (Math.random() * 30 - 15), y: this.h * 0.86, tx: x, ty: y,
+      vy: -(this.h * 0.011 + Math.random() * 2),
+      pal: PALETTES[(Math.random() * PALETTES.length) | 0],
+      scale: scale, alpha: scale < 0.75 ? 0.55 : 0.95
+    });
+    this.start();
+  };
+  Fireworks.prototype.burst = function (x, y, pal, big, scale, alpha) {
+    var sc = scale || 1, al = alpha == null ? 0.95 : alpha;
+    var n = Math.round((big ? 140 : 80) * Math.min(sc, 1.3));
+    for (var i = 0; i < n; i++) {
+      var a = (i / n) * Math.PI * 2 + Math.random() * 0.08;
+      var sp = (big ? 3.3 : 2.45) * (0.35 + Math.random() * 0.85) * (this.w / 380) * sc;
+      this.sparks.push({
+        x: x, y: y, px: x, py: y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 1, decay: 0.008 + Math.random() * 0.009,
+        color: pal[(Math.random() * pal.length) | 0],
+        tw: Math.random() * Math.PI * 2, a: al, w: 1.7 * sc
+      });
+    }
+    var m = Math.round(30 * Math.min(sc, 1.3));
+    for (var j = 0; j < m; j++) {
+      var a2 = (j / m) * Math.PI * 2;
+      var sp2 = 1.1 * (this.w / 380) * sc;
+      this.sparks.push({
+        x: x, y: y, px: x, py: y,
+        vx: Math.cos(a2) * sp2, vy: Math.sin(a2) * sp2,
+        life: 1, decay: 0.011 + Math.random() * 0.006,
+        color: "#c9a45c", tw: Math.random() * Math.PI * 2, a: al, w: 1.7 * sc
+      });
+    }
+    this.flashes.push({ x: x, y: y, r: 6 * sc, life: 1, color: pal[1], a: al });
+    /* every shell leaves fine gold dust drifting down */
+    this.dustAt(x, y, big ? 26 : 14, sc);
+  };
+  /* fine gold dust: falls slowly, sways, twinkles */
+  Fireworks.prototype.dustAt = function (x, y, n, sc) {
+    sc = sc || 1;
+    var golds = this.dustColors || ["#c9a45c", "#d9b978", "#e9d29a", "#b9904e"];
+    for (var i = 0; i < n; i++) {
+      this.dust.push({
+        x: x + (Math.random() - 0.5) * 76 * sc,
+        y: y + (Math.random() - 0.5) * 38 * sc,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: 0.22 + Math.random() * 0.5,
+        life: 1, decay: 0.004 + Math.random() * 0.005,
+        r: 0.7 + Math.random() * 1.3,
+        color: golds[(Math.random() * golds.length) | 0],
+        tw: Math.random() * Math.PI * 2
+      });
+    }
+    if (this.dust.length > 280) this.dust.splice(0, this.dust.length - 280);
+    this.start();
+  };
+  /* starlight that follows the finger */
+  Fireworks.prototype.sparkleAt = function (x, y) {
+    for (var i = 0; i < 2; i++) {
+      this.trail.push({
+        x: x + (Math.random() * 16 - 8), y: y + (Math.random() * 16 - 8),
+        vx: Math.random() * 0.5 - 0.25, vy: -0.25 - Math.random() * 0.45,
+        life: 1, decay: 0.03 + Math.random() * 0.03,
+        r: 0.8 + Math.random() * 1.5,
+        color: (this.trailColors || SPARKLE)[(Math.random() * (this.trailColors || SPARKLE).length) | 0],
+        tw: Math.random() * Math.PI * 2
+      });
+    }
+    if (this.trail.length > 140) this.trail.splice(0, this.trail.length - 140);
+    this.start();
+  };
+  Fireworks.prototype.start = function () {
+    if (this.running) return;
+    this.running = true;
+    var self = this, last = performance.now();
+    function frame(now) {
+      if (!self.running) return;
+      var dt = Math.min((now - last) / 16.7, 3); last = now;
+      self.step(now, dt);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  };
+  Fireworks.prototype.stop = function () {
+    this.running = false; this.auto = 0;
+    this.rockets = []; this.sparks = []; this.flashes = []; this.trail = []; this.dust = [];
+    this.ctx.clearRect(0, 0, this.w, this.h);
+  };
+  Fireworks.prototype.step = function (now, dt) {
+    var ctx = this.ctx;
+    ctx.clearRect(0, 0, this.w, this.h);
+
+    /* fine, restrained starlight */
+    for (var i = 0; i < this.stars.length; i++) {
+      var st = this.stars[i];
+      ctx.globalAlpha = 0.18 + 0.5 * (0.5 + 0.5 * Math.sin(now * 0.001 * st.s + st.p));
+      ctx.fillStyle = st.c;
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    if (this.auto && now >= this.auto) {
+      if (!this.noShells) this.launch();
+      this.auto = now + this.autoGap[0] + Math.random() * (this.autoGap[1] - this.autoGap[0]);
+    }
+    /* a slow rain of gold dust while the scene is alive */
+    if (this.auto && !this.everyday && Math.random() < 0.3) {
+      this.dustAt(Math.random() * this.w, -6, 1, 0.4);
+    }
+
+    /* burst halos */
+    for (var f = this.flashes.length - 1; f >= 0; f--) {
+      var fl = this.flashes[f];
+      fl.r += 2.6 * dt; fl.life -= 0.045 * dt;
+      if (fl.life <= 0) { this.flashes.splice(f, 1); continue; }
+      var g = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, fl.r);
+      g.addColorStop(0, fl.color);
+      g.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.globalAlpha = 0.22 * fl.life * (fl.a == null ? 1 : fl.a);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(fl.x, fl.y, fl.r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    /* rockets: a fine gold thread rising */
+    for (var r = this.rockets.length - 1; r >= 0; r--) {
+      var rk = this.rockets[r];
+      rk.x += (rk.tx - rk.x) * 0.045 * dt;
+      rk.y += rk.vy * dt;
+      rk.vy += 0.055 * dt;
+      ctx.globalAlpha = rk.alpha == null ? 1 : rk.alpha;
+      ctx.strokeStyle = "rgba(185,144,78,.85)";
+      ctx.lineWidth = 1.6 * (rk.scale || 1); ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(rk.x, rk.y + 14 * (rk.scale || 1)); ctx.lineTo(rk.x, rk.y); ctx.stroke();
+      ctx.fillStyle = "#a67c3d";
+      ctx.beginPath(); ctx.arc(rk.x, rk.y, 2 * (rk.scale || 1), 0, 6.283); ctx.fill();
+      ctx.globalAlpha = 1;
+      if (rk.y <= rk.ty || rk.vy >= -0.6) {
+        this.burst(rk.tx, rk.y, rk.pal, (rk.scale || 1) > 1.18, rk.scale, rk.alpha);
+        this.rockets.splice(r, 1);
+      }
+    }
+
+    /* sparks with fine trails */
+    ctx.lineCap = "round";
+    for (var s = this.sparks.length - 1; s >= 0; s--) {
+      var p = this.sparks[s];
+      p.px = p.x; p.py = p.y;
+      p.vx *= Math.pow(0.985, dt);
+      p.vy = p.vy * Math.pow(0.985, dt) + 0.028 * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.life -= p.decay * dt;
+      if (p.life <= 0) { this.sparks.splice(s, 1); continue; }
+      var tw = p.life < 0.45 ? (0.4 + 0.6 * Math.abs(Math.sin(now * 0.02 + p.tw))) : 1;
+      ctx.globalAlpha = Math.min(Math.max(p.life, 0) * tw * 1.15, 0.95) * (p.a == null ? 1 : p.a);
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = p.w || 1.7;
+      ctx.beginPath();
+      ctx.moveTo(p.x - p.vx * 2.6, p.y - p.vy * 2.6);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    /* finger starlight */
+    for (var t = this.trail.length - 1; t >= 0; t--) {
+      var q = this.trail[t];
+      q.x += q.vx * dt; q.y += q.vy * dt;
+      q.life -= q.decay * dt;
+      if (q.life <= 0) { this.trail.splice(t, 1); continue; }
+      var a3 = q.life * (0.45 + 0.55 * Math.abs(Math.sin(now * 0.012 + q.tw)));
+      ctx.globalAlpha = a3;
+      ctx.fillStyle = q.color;
+      ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.283); ctx.fill();
+      if (q.r > 1.7) { /* tiny four-point glint */
+        ctx.strokeStyle = q.color; ctx.lineWidth = 0.8;
+        var L = q.r * 3.2;
+        ctx.beginPath();
+        ctx.moveTo(q.x - L, q.y); ctx.lineTo(q.x + L, q.y);
+        ctx.moveTo(q.x, q.y - L); ctx.lineTo(q.x, q.y + L);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    /* falling gold dust */
+    for (var d = this.dust.length - 1; d >= 0; d--) {
+      var q2 = this.dust[d];
+      q2.x += (q2.vx + Math.sin(now * 0.0011 + q2.tw) * 0.18) * dt;
+      q2.y += q2.vy * dt;
+      q2.life -= q2.decay * dt;
+      if (q2.life <= 0 || q2.y > this.h * 0.92) { this.dust.splice(d, 1); continue; }
+      ctx.globalAlpha = Math.min(q2.life, 1) * (0.35 + 0.65 * Math.abs(Math.sin(now * 0.004 + q2.tw)));
+      ctx.fillStyle = q2.color;
+      ctx.beginPath(); ctx.arc(q2.x, q2.y, q2.r, 0, 6.283); ctx.fill();
+      if (q2.r > 1.65) {
+        ctx.strokeStyle = q2.color; ctx.lineWidth = 0.7;
+        var L2 = q2.r * 3;
+        ctx.beginPath();
+        ctx.moveTo(q2.x - L2, q2.y); ctx.lineTo(q2.x + L2, q2.y);
+        ctx.moveTo(q2.x, q2.y - L2); ctx.lineTo(q2.x, q2.y + L2);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    if (!this.auto && !this.rockets.length && !this.sparks.length && !this.trail.length && !this.flashes.length && !this.dust.length) {
+      this.running = false;
+      this.ctx.clearRect(0, 0, this.w, this.h);
+    }
+  };
+  Fireworks.prototype.setAuto = function (on, gap) {
+    if (gap) this.autoGap = gap;
+    this.auto = on ? performance.now() + 350 : 0;
+    if (on) this.start();
+  };
+
+  
+var CFG={"brand": "私屿", "sub": "SIISLAND", "subEn": "SIISLAND", "slogan": "一座只属于你的岛屿。", "finale": "一座只属于你的岛屿。"};
 function isJan1(){var d=new Date();return d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()===1}
 function isDec31(){var d=new Date();return d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===31}
-function fw(cv){var x=cv.getContext&&cv.getContext('2d'),ps=[];if(!x)return function(){};function size(){cv.width=innerWidth;cv.height=innerHeight}size();
- function boom(px,py){var cols=['#f6d48a','#f4a9c0','#a9c6f4','#fff3d6','#c9b8f0'];for(var i=0;i<70;i++){var a=Math.random()*6.283,v=1+Math.random()*3.4;ps.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:60+Math.random()*40,c:cols[i%5]})}}
- (function loop(){x.clearRect(0,0,cv.width,cv.height);ps=ps.filter(function(p){return p.l>0});
-  ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.l--;x.globalAlpha=Math.min(1,p.l/40);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2,0,6.283);x.fill()});
-  x.globalAlpha=1;if(cv.isConnected)requestAnimationFrame(loop)})();
- return boom}
-function overlay(html){var d=document.createElement('div');d.className='ny342';d.innerHTML='<canvas></canvas><div class="moon"></div><div class="isle"></div>'+html;document.body.appendChild(d);return d}
-function countdown(){if(document.getElementById('ny342Page'))return;
- var d=overlay('<button class="close" aria-label="关闭">✕</button><div class="in">'+(BRAND?'<div class="brand">'+BRAND+'</div>'+(BRAND==='私屿'?'<div class="sub">SI ISLAND</div>':''):'')+'<div class="date">距离 2027 还有</div><div class="time" id="ny342T">--:--:--</div><div class="date">2026 年 12 月 31 日 · 跨年夜</div></div><div class="hint">点一点夜空，放一朵烟花</div>');
- d.id='ny342Page';var boom=fw(d.querySelector('canvas'));
- d.addEventListener('pointerdown',function(e){if(e.target.closest('.close'))return;boom(e.clientX,e.clientY)});
- d.querySelector('.close').onclick=function(){d.remove()};
- var end=new Date(2027,0,1,0,0,0).getTime();
- (function tick(){if(!d.isConnected)return;var ms=end-Date.now(),t=d.querySelector('#ny342T');if(!t)return;
-  if(ms<=0){t.innerHTML='<span class="yr">2027</span><div class="greet">新年快乐</div>';for(var i=0;i<6;i++)(function(i){setTimeout(function(){boom(innerWidth*(.15+.14*i),innerHeight*.35)},i*350)})(i);return}
+function scene(extra){var d=document.createElement('div');d.className='ny343';
+ d.innerHTML='<div class="ny-sky"></div><div class="ny-sun"></div><canvas class="ny-fx"></canvas>'
+ +'<svg class="ny-island" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="nyGlass343" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6ecfa" stop-opacity=".92"/><stop offset="1" stop-color="#c9d4f0" stop-opacity=".88"/></linearGradient></defs>'
+ +'<path d="M0,90 L0,74 Q60,58 118,66 Q160,50 205,58 Q232,38 258,52 Q320,60 400,70 L400,90 Z" fill="url(#nyGlass343)" stroke="rgba(255,255,255,.9)" stroke-width="1.2"/>'
+ +'<path d="M238,52 l4,-26 l4,26 Z" fill="#d5def4" stroke="rgba(255,255,255,.9)" stroke-width="1"/>'
+ +'<circle cx="242" cy="22" r="3.2" fill="#c9a45c"/><circle cx="242" cy="22" r="9" fill="rgba(233,210,154,.4)"/></svg>'
+ +'<div class="ny-sea"><div class="ny-glints"></div></div><div class="ny-vignette"></div><div class="ny-frame"></div>'+extra;
+ document.body.appendChild(d);return d}
+function makeFx(d){try{return makeFx(d)}catch(e){
+ return{launch:function(){},sparkleAt:function(){},dustAt:function(){},setAuto:function(){},stop:function(){}}}}
+function bindSky(d,fx){d.addEventListener('pointerdown',function(e){if(e.target.closest('.ny-close'))return;
+  var r=d.getBoundingClientRect();fx.launch(e.clientX-r.left,Math.max(e.clientY-r.top,40));fx.sparkleAt(e.clientX-r.left,e.clientY-r.top)});
+ d.addEventListener('pointermove',function(e){if(e.buttons){var r=d.getBoundingClientRect();fx.sparkleAt(e.clientX-r.left,e.clientY-r.top)}})}
+function countdown(){if(document.getElementById('ny343Page'))return;
+ var d=scene('<button class="ny-close" aria-label="关闭">✕</button>'
+ +'<div class="ny-cdwrap"><div class="ny-cdbrand">'+CFG.brand+'<small>'+CFG.sub+'</small></div><div class="ny-cdline ny-hairline"></div>'
+ +'<div class="ny-cdlabel">距离 2027 还有</div><div class="ny-cdnums">'
+ +'<div class="ny-cdunit"><b id="ny343H">00</b><span>小时</span></div><div class="ny-colon">:</div>'
+ +'<div class="ny-cdunit"><b id="ny343M">00</b><span>分钟</span></div><div class="ny-colon">:</div>'
+ +'<div class="ny-cdunit"><b id="ny343S">00</b><span>秒</span></div></div>'
+ +'<div class="ny-cddate">2026 年 12 月 31 日 · 跨年夜</div></div>'
+ +'<div class="ny-big" id="ny343Big"><b id="ny343BigNum" class="ny-gold">10</b></div>'
+ +'<div class="ny-finale" id="ny343Finale"><div class="yr ny-gold">2027</div><div class="ny">新年快乐</div><div class="sub">新的一年，也请多多指教</div><div class="fline ny-hairline"></div><div class="slogan">'+CFG.finale+'</div></div>'
+ +'<div class="ny-hint">点一点天空，放一朵烟花</div>');
+ d.id='ny343Page';var fx=makeFx(d);fx.setAuto(true,[2600,5200]);bindSky(d,fx);
+ d.querySelector('.ny-close').onclick=function(){fx.stop();d.remove()};
+ var end=new Date(2027,0,1,0,0,0).getTime(),lastSec=-1,done=false;
+ (function tick(){if(!d.isConnected||done)return;var ms=end-Date.now();
+  if(ms<=0){done=true;d.querySelector('.ny-cdwrap').style.display='none';d.querySelector('#ny343Big').classList.remove('show');
+   d.querySelector('#ny343Finale').classList.add('show');fx.setAuto(true,[500,1100]);
+   for(var i=0;i<6;i++)(function(i){setTimeout(function(){fx.launch(innerWidth*(.15+.14*i),innerHeight*.3,1.25)},i*350)})(i);return}
   var s=Math.ceil(ms/1000);
-  if(s<=10){t.innerHTML='<div class="big gold">'+s+'</div>';if(s===10||s===5)boom(innerWidth/2,innerHeight*.3)}
-  else{var h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;t.textContent=[h,m,ss].map(function(n){return String(n).padStart(2,'0')}).join(' : ')}
-  setTimeout(tick,250)})()}
-function ensureEntry(){if(!isDec31())return;var ys=document.getElementById('ys303Entry');if(!ys||document.getElementById('ny342Entry'))return;
- var b=document.createElement('button');b.id='ny342Entry';b.type='button';b.textContent='跨年倒数';b.onclick=countdown;
+  if(s<=10){var big=d.querySelector('#ny343Big'),num=d.querySelector('#ny343BigNum');
+   d.querySelector('.ny-cdwrap').style.opacity='0';big.classList.add('show');
+   if(s!==lastSec){lastSec=s;num.textContent=s;num.classList.remove('pop');void num.offsetWidth;num.classList.add('pop');
+    var ring=document.createElement('div');ring.className='ny-ring';big.appendChild(ring);
+    setTimeout(function(){ring.remove()},1800);fx.dustAt(innerWidth/2,innerHeight*.42,10,1)}}
+  else{var h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
+   d.querySelector('#ny343H').textContent=String(h).padStart(2,'0');
+   d.querySelector('#ny343M').textContent=String(m).padStart(2,'0');
+   d.querySelector('#ny343S').textContent=String(ss).padStart(2,'0')}
+  setTimeout(tick,200)})()}
+function ensureEntry(){if(!isDec31())return;var ys=document.getElementById('ys303Entry');
+ if(!ys||document.getElementById('ny343Entry'))return;
+ var b=document.createElement('button');b.id='ny343Entry';b.type='button';b.textContent='跨年倒数';b.onclick=countdown;
  ys.parentNode.insertBefore(b,ys);b.style.display='inline-flex'}
 setInterval(ensureEntry,1500);ensureEntry();
-function jan1Splash(){if(!isJan1()||document.getElementById('ny342Splash'))return;
+function jan1Splash(){if(!isJan1()||document.getElementById('ny343Splash'))return;
  var sp=document.getElementById('sySplash');if(sp)sp.style.display='none';
- var d=overlay('<div class="in">'+(BRAND?'<div class="brand">'+BRAND+'</div>':'')+'<div class="yr" style="margin-top:9vh">2027</div><div class="greet">新年快乐</div>'+(BRAND?(BRAND==='私屿'?'<div class="date">一座只属于你的岛屿。</div>':''):'')+'</div>');
- d.id='ny342Splash';var boom=fw(d.querySelector('canvas'));
- [300,900,1500,2200].forEach(function(t,i){setTimeout(function(){boom(innerWidth*(.25+.18*i),innerHeight*.32)},t)});
- setTimeout(function(){d.classList.add('fade');
+ var d=scene('<div class="ny-sealight"><i></i><i></i><i></i></div>'
+ +'<div class="ny-spcenter"><div class="ny-eyebrow">HAPPY NEW YEAR</div><div class="ny-spyear ny-gold">2027</div>'
+ +'<div class="ny-spny"><i>新</i><i>年</i><i>快</i><i>乐</i></div><div class="ny-spline ny-hairline"></div>'
+ +'<div class="ny-spslogan">'+CFG.slogan+'</div></div>'
+ +'<div class="ny-spbrand"><div class="n">'+CFG.brand+'</div><div class="e">'+CFG.subEn+'</div></div>'
+ +'<div class="ny-progress"></div>');
+ d.id='ny343Splash';var fx=makeFx(d);bindSky(d,fx);
+ setTimeout(function(){d.classList.add('play')},30);
+ [[500,.55],[1200,.7],[1900,.9],[2600,1.1],[3400,1.25],[4300,1.1]].forEach(function(p,i){
+  setTimeout(function(){fx.launch(innerWidth*(.22+.13*i),innerHeight*(.2+.04*(i%3)),p[1])},p[0])});
+ fx.setAuto(true,[1500,2800]);
+ setTimeout(function(){d.classList.add('fade');fx.stop();
   var btn=document.getElementById('syEnterBtn');if(btn)btn.click();
-  setTimeout(function(){d.remove()},700)},5200)}
+  setTimeout(function(){d.remove()},700)},5600)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',jan1Splash);else jan1Splash();
-window.__ny342api={countdown:countdown,isJan1:isJan1,isDec31:isDec31};
+window.__ny343api={countdown:countdown,isJan1:isJan1,isDec31:isDec31};
 })();
 </script>
 </body>
