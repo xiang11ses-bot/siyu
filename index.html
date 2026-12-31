@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-350">
+<meta name="sy-version" content="20261226-351">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -10847,6 +10847,13 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 /*343 语音浮窗恢复原本白色胶囊,不再深色*/
 .call341-btn{background:none;border:0;color:inherit;cursor:pointer;padding:6px;display:inline-flex;align-items:center;justify-content:center}
 .call341-btn svg{width:21px;height:21px;fill:currentColor}
+/*356 Threads顶栏:电话和⋯在右上角同一行,不再掉第二行压头像名字*/
+#threadsScreen .th-head{grid-template-columns:44px 1fr auto auto 44px;position:relative}
+#threadsScreen .th-head .th-back{grid-column:1;grid-row:1}
+#threadsScreen .th-head .th-logo{position:absolute;left:50%;transform:translateX(-50%)}
+#threadsScreen .th-head .call341-btn{grid-column:3;grid-row:1;width:36px;height:36px;padding:0}
+#threadsScreen .th-head #thPokeBtn{grid-column:4;grid-row:1}
+#threadsScreen .th-head .th-search{grid-column:5;grid-row:1}
 /*345 通话照预览原数值(原本除外)*/
 #incomingCall[data-callapp]:not([data-callapp="original"]) .ic-top,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-top{display:flex;flex-direction:column;align-items:center;margin-top:0}
 #incomingCall[data-callapp]:not([data-callapp="original"]) .ic-name,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-name{order:1}
@@ -37540,7 +37547,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-350*/
+/*SY_MAIN_END_20270101-351*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37616,7 +37623,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-350',SY_SW_VER=509;
+var SY_VERSION='20261226-351',SY_SW_VER=510;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -51076,7 +51083,14 @@ function dmStore278(){
  dmCache278={t:Date.now(),data:out};return out}
 function dmReadLoad278(){
  if(dmRead278)return dmRead278;
- try{dmRead278=JSON.parse(localStorage.getItem('l_dm_read278')||'null')}catch(e){}
+ /*356 已读两处合并取大:只读 local 时旧副本会让已读倒退、红点回来*/
+ var __a=null,__b=null;
+ try{__a=JSON.parse((typeof ls==='function'?ls('l_dm_read278'):null)||'null')}catch(e){}
+ try{__b=JSON.parse(localStorage.getItem('l_dm_read278')||'null')}catch(e){}
+ if(__a||__b){dmRead278={dy:{},xhs:{}};
+  [__a,__b].forEach(function(o){if(!o)return;['dy','xhs'].forEach(function(app){
+   if(o[app])Object.keys(o[app]).forEach(function(cid){
+    dmRead278[app][cid]=Math.max(dmRead278[app][cid]||0,+o[app][cid]||0)})})})}
  if(!dmRead278||typeof dmRead278!=='object'){
   dmRead278={dy:{},xhs:{}};var st=dmStore278();
   ['dy','xhs'].forEach(function(app){Object.keys(st[app]).forEach(function(cid){
@@ -51092,9 +51106,22 @@ function dmCount278(app,cid){
  var since=(rd[app]&&rd[app][cid])||0,n=0;
  list.forEach(function(m){if(!m.me&&(+m.ts||0)>since)n++});
  return n}
+function dmKnown278(){
+ try{
+  var list=null;
+  if(typeof loadCharacters==='function')list=loadCharacters();
+  if((!list||!list.length)&&window.NA_HOST&&NA_HOST.chars)list=NA_HOST.chars();
+  if((!list||!list.length)&&typeof pcChars==='function')list=pcChars();
+  if(list&&list.length){var set={};list.forEach(function(c){if(c&&c.id)set[String(c.id)]=1});
+   if(Object.keys(set).length)return set}
+ }catch(e){}
+ return null}
 function dmTotal278(app){
- var st=dmStore278(),n=0;
- Object.keys(st[app]||{}).forEach(function(cid){n+=dmCount278(app,cid)});
+ var st=dmStore278(),n=0,known=dmKnown278();
+ Object.keys(st[app]||{}).forEach(function(cid){
+  /*356 旧别名桶 pet/load/self/default/true 不计入总数:打开真梦角私信清不掉它,红点常亮*/
+  if(known&&!known[String(cid)])return;
+  n+=dmCount278(app,cid)});
  return n}
 function dmMarkRead278(app,cid){
  if(!app||!cid)return;
@@ -51112,7 +51139,8 @@ function dmPaint278(){
  try{
   /* 私信正開著:新到的直接算已讀 */
   var dmEl=document.getElementById('naDM');
-  if(dmEl&&dmOpen278){
+  if(!dmEl)dmOpen278=null;/*356 私信已关:不再把新到的自动算已读*/
+  if(dmEl&&dmOpen278&&typeof dmOpen278.cid==='string'&&!dmEl.classList.contains('hidden')&&dmEl.style.display!=='none'){
    var st0=dmStore278(),list0=(st0[dmOpen278.app]||{})[dmOpen278.cid]||[],mx0=0;
    list0.forEach(function(m){if(+m.ts>mx0)mx0=+m.ts});
    var rd0=dmReadLoad278();
@@ -51163,8 +51191,9 @@ function dmOpenWrap278(app){
  return function(orig,self,args){
   var cid=args[1]||args[0];
   if(cid==='dy'||cid==='xhs')cid=args[1];
+  if(typeof cid!=='string')cid=null;/*356 na_openDM(app,true) 的 true 不是梦角id*/
   var r=orig.apply(self,args);
-  try{if(!cid){
+  try{if(typeof cid!=='string'||!cid){cid=null;
    if(app==='dy'&&typeof dy276Char==='function')cid=dy276Char().id;
    else if(app==='xhs'&&typeof xh277Char==='function')cid=xh277Char().id;
    else if(typeof na_char==='function')cid=na_char().id}}catch(e){}
@@ -51176,9 +51205,24 @@ dmWrap278('dy276_openDM',dmOpenWrap278('dy'));
 dmWrap278('xh277_openDM',dmOpenWrap278('xhs'));
 dmWrap278('dy276OpenDM',dmOpenWrap278('dy'));
 dmWrap278('xh277OpenDM',dmOpenWrap278('xhs'));
-dmWrap278('na_openDM',function(orig,self,args){
- var app=args[0]==='xhs'?'xhs':'dy';
- return dmOpenWrap278(app)(orig,self,args)});
+function dmInstall278(){
+ ['dy276_renderDyLists','dy276_renderXhsLists','xh277_renderDyLists','xh277_renderXhsLists',
+  'na_renderDyLists','na_renderXhsLists'].forEach(function(n){
+  dmWrap278(n,function(orig,self,args){var r=orig.apply(self,args);dmPaint278();return r})});
+ ['dy276_dyNav','xh277_xhsNav','na_dyNav','na_xhsNav'].forEach(function(n){
+  dmWrap278(n,function(orig,self,args){var r=orig.apply(self,args);dmPaint278();return r})});
+ dmWrap278('dy276_openDM',dmOpenWrap278('dy'));
+ dmWrap278('xh277_openDM',dmOpenWrap278('xhs'));
+ dmWrap278('dy276OpenDM',dmOpenWrap278('dy'));
+ dmWrap278('xh277OpenDM',dmOpenWrap278('xhs'));
+ dmWrap278('na_openDM',function(orig,self,args){
+  var app=args[0]==='xhs'?'xhs':'dy';
+  return dmOpenWrap278(app)(orig,self,args)})}
+dmInstall278();
+/*356 na 模块后加载会换掉 na_openDM,重试安装直到包住最终版*/
+var dmTries278=0,dmIv278=setInterval(function(){
+ dmInstall278();dmTries278++;
+ if(dmTries278>60)clearInterval(dmIv278)},700);
 document.addEventListener('visibilitychange',function(){
  if(!document.hidden){dmCache278.t=0;dmPaint278();
   try{if(typeof badges==='function')badges()}catch(e){}}});
