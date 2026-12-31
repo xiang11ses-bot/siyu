@@ -1,14 +1,14 @@
 {
- "versionCode": 440,
- "versionName": "20261226-334",
+ "versionCode": 441,
+ "versionName": "20261226-335",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了资料读取慢先进入时刚聊的聊天记录又丢失的问题：新消息和完整资料原子合并保存，不再被旧快照覆盖。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-334。",
- "webVersion": "20261226-334",
- "swVer": 493,
+ "notes": "修复了微信列表和聊天界面上下滑时顶栏和底部栏会被拖走看不见的问题：页面整体固定，只滚动列表和消息，顶栏底栏一直都在。修复了他视角截图顶栏备注和头像对不上的问题：顶栏是他给你的备注，配你的头像。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-335。",
+ "webVersion": "20261226-335",
+ "swVer": 494,
  "size": 3028169,
- "sha256": "e87826836794055169c38edfd4559785a24d4e6db212d2af5a9ae8e83950c87a"
+ "sha256": "ee878679ead8c8a0a8cca3442b60841229a8d71ef470313c74f841fabb81cd3c"
 }
