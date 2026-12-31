@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-349">
+<meta name="sy-version" content="20261226-350">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -19126,7 +19126,8 @@ let W;try{W=loadWallet()
 }catch(__e){__rep(__e,2771)}
 window.__s=2772;try{let _kc=0;(W.kin||[]).forEach(c=>{if((c.giver||'pet')==='pet'&&!/1126$/.test(String(c.no||''))){const p=String(c.no||'').replace(/\D/g,'');c.no='8868 '+(p.slice(4,8)||'0000')+' 1126';_kc++}});if(_kc){lsSet('l_wallet',JSON.stringify(W))}}catch(e){}
 window.__s=2773;if(!Array.isArray(W.kin))W.kin=[];
-window.__s=2774;const saveWallet=()=>{if(!lsSet('l_wallet',JSON.stringify(W)))toast('存储空间不足，钱包未能保存')};
+window.__s=2774;const saveWallet=()=>{const __ok=lsSet('l_wallet',JSON.stringify(W));if(!__ok)toast('存储空间不足，钱包未能保存');try{if(window.__naWalletChanged)window.__naWalletChanged()}catch(e){}return __ok};
+window.__wl350={balMe:()=>Number(W.bal&&W.bal.me)||0,addMe:d=>{if(!W.bal)W.bal={me:100000,pet:100000};W.bal.me=(Number(W.bal.me)||0)+d;saveWallet();return W.bal.me},syncFromStore:()=>{try{const w=loadWallet();if(w&&w.bal){W.bal=w.bal;if(Array.isArray(w.tx))W.tx=w.tx;if(Array.isArray(w.kin))W.kin=w.kin}}catch(e){}return Number(W.bal&&W.bal.me)||0}};
 /* ---- v4：钱包按梦角分帐户 ----
  * 旧版只有 'me' / 'pet' 两个槽位（'pet' = 单人版唯一梦角）。migrateWalletV4() 在第一次打开 v4 时，
  * 把旧 'pet' 槽位整批归到 pc_characters_v1 的第一位梦角（余额、亲属卡 giver/holder、交易 from/to），
@@ -37539,7 +37540,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-349*/
+/*SY_MAIN_END_20270101-350*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37615,7 +37616,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-349',SY_SW_VER=508;
+var SY_VERSION='20261226-350',SY_SW_VER=509;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -47677,7 +47678,7 @@ function xh277Load(){var c=xh277Char();xh277Cid=c.id;
  if(!xh277Prof.xh277_xhs.na_name||xh277Prof.xh277_xhs.na_name==='我'){
   try{var un=xh277LsGet('l_name_user');if(un)xh277Prof.xh277_xhs.na_name=un}catch(e){}}
  if(st.splash&&typeof st.splash==='object')xh277SplashCustom=st.splash;
- if(st.coins!=null)xh277Coins=st.coins}
+ if(st.coins!=null){xh277Coins=st.coins;window.__xh277CoinsBase=st.coins}}
 var xh277SaveT=0;
 function xh277_save(){clearTimeout(xh277SaveT);xh277SaveT=setTimeout(xh277SaveNow,250)}
 function xh277SaveNow(){var c=xh277Char(),st=xh277AllState();
@@ -47691,7 +47692,7 @@ function xh277SaveNow(){var c=xh277Char(),st=xh277AllState();
   cur.soc.xhsDM=s.soc.xhsDM;
   if(cur.soc.xhsFol!=null)s.soc.xhsFol=cur.soc.xhsFol}
  st.prof=Object.assign({},st.prof||{},{na_xhs:xh277Prof.xh277_xhs});
- st.splash=xh277SplashCustom;st.coins=xh277Coins;
+ st.splash=xh277SplashCustom;st.coins=(typeof st.coins==='number'?st.coins:xh277Coins)+(window.__xh277CoinsBase==null?0:(xh277Coins-window.__xh277CoinsBase));xh277Coins=st.coins;window.__xh277CoinsBase=st.coins;
  try{xh277_lsSet('l_newapps_v1',JSON.stringify(st))}catch(e){}
  try{var dm=xh277DmStore();
   if(!dm[c.id])dm[c.id]={};
@@ -53909,7 +53910,7 @@ function fd311Load(){var c=fd311Char();fd311Cid=c.id;
    Array.isArray(st.fdCoupons)?st.fdCoupons:[]);
  if(cp.length)fd311_fdCoupons=cp;
  fd311_fdOrderNo=fd311_fdOrders.reduce(function(m,o){return Math.max(m,o.no||0)},0);
- if(st.coins!=null)fd311Coins=st.coins}
+ if(st.coins!=null){fd311Coins=st.coins;window.__fd311CoinsBase=st.coins}}
 var fd311SaveT=0;
 function fd311_save(){clearTimeout(fd311SaveT);fd311SaveT=setTimeout(fd311SaveNow,250)}
 function fd311SaveNow(){var c=fd311Char(),st=fd311AllState();
@@ -53927,7 +53928,7 @@ function fd311SaveNow(){var c=fd311Char(),st=fd311AllState();
  st.fdOrders=fd311UnionOrders(s.fd311.fdOrders,Array.isArray(st.fdOrders)?st.fdOrders:[]);
  st.fdFavs=Object.assign({},st.fdFavs||{},s.fd311.fdFavs);
  st.fdCoupons=fd311UnionCoupons(s.fd311.fdCoupons,Array.isArray(st.fdCoupons)?st.fdCoupons:[]);
- st.coins=fd311Coins;
+ st.coins=(typeof st.coins==='number'?st.coins:fd311Coins)+(window.__fd311CoinsBase==null?0:(fd311Coins-window.__fd311CoinsBase));fd311Coins=st.coins;window.__fd311CoinsBase=st.coins;
  try{fd311LsSet('l_newapps_v1',JSON.stringify(st))}catch(e){}
  if(window.__syMarkDirty)try{__syMarkDirty()}catch(e){}}
 var fd311Icons={
@@ -54949,7 +54950,7 @@ function st328Char(){try{var list=loadCharacters()||[];
 function st328_hn(){var c=st328Char();
  try{return nick259Get('App Store',c.id,c.name||'他')||c.name||'他'}catch(e){return c.name||'他'}}
 function st328SaveCoins(){try{var v=st328LsGet('l_newapps_v1');var o=v?JSON.parse(v):null;
- if(!o||typeof o!=='object')o={};o.coins=st328Coins;st328LsSet('l_newapps_v1',JSON.stringify(o))}catch(e){}}
+ if(!o||typeof o!=='object')o={};o.coins=(typeof o.coins==='number'?o.coins:st328Coins)+(window.__st328CoinsBase==null?0:(st328Coins-window.__st328CoinsBase));st328Coins=o.coins;window.__st328CoinsBase=o.coins;st328LsSet('l_newapps_v1',JSON.stringify(o))}catch(e){}}
 function st328Load(){var c=st328Char();st328Cid=c.id;
  var o=st328State();
  st328Apps.forEach(function(a){var h=st328Host[a.id];
@@ -54958,7 +54959,7 @@ function st328Load(){var c=st328Char();st328Cid=c.id;
   a.restored=o.was.indexOf(a.id)>=0&&a.na_installed;
   a.paid=true;a.na_data='记录、设置、进度都会保留'});
  try{var v=st328LsGet('l_newapps_v1');var all=v?JSON.parse(v):null;
-  if(all&&all.coins!=null)st328Coins=all.coins}catch(e){}}
+  if(all&&all.coins!=null){st328Coins=all.coins;window.__st328CoinsBase=all.coins}}catch(e){}}
 function st328ApplyDesktop(){try{
  if(typeof freeLoad!=='function')return;
  var o=st328State(),fl=freeLoad(),changed=false;
