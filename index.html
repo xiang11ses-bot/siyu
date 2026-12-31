@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-338">
+<meta name="sy-version" content="20261226-339">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -16647,8 +16647,8 @@ return;
 try{const src=await readImage(f,720);addMsg({m:1,k:'img',src,q:qr});if(qr&&quoteRef===qr)clearQuote();try{window.petMaybeFav&&window.petMaybeFav({k:'img',src})}catch(e){}scheduleReply()}catch{toast('图片读取失败')}};
 i.click();
 }
-else if(a==='voice')startOutgoing('voice');
-else if(a==='video')startOutgoing('video');
+else if(a==='voice')startOutgoing('voice',null,'wechat');
+else if(a==='video')startOutgoing('video',null,'wechat');
 else if(a==='survey')setScreen('surveyScreen');
 else if(a==='sticker'){stManage=false;renderStickers();$('stickerPanel').classList.remove('hidden')}
 else openSendMoney(a==='redpacket'?'rp':'tf');
@@ -16938,7 +16938,7 @@ const sm=document.createElement('small');sm.textContent=label;
 dv.append(nm,sm);
 const sp=document.createElement('span');sp.className='callbtn';sp.style.background=bg;sp.textContent=ic;
 b.append(im,dv,sp);
-b.onclick=()=>startOutgoing(kind,ch.id);
+b.onclick=()=>startOutgoing(kind,ch.id,'original');
 box.append(b);
 });
 });
@@ -17094,7 +17094,7 @@ callKind=kind;saveActiveCall();
 if(kind==='video'){showOverlay('fullCall',false);openVideo(false);setVcInput(true);if(!$('miniCall').classList.contains('hidden')){showOverlay('videoCall',false);syncMiniMeta()}}
 else{hideCam();showOverlay('videoCall',false);applyCallSkin();$('callStatus').textContent=currentCallClockText();$('minWrap').classList.remove('hidden');if($('miniCall').classList.contains('hidden'))showOverlay('fullCall',true);else syncMiniMeta()}
 }
-function startOutgoing(kind='voice',charId){
+function startOutgoing(kind='voice',charId,app){try{if(window.__call341)__call341.apply(app||__call341.detect())}catch(e){}/*344*/
 if(callState)return toast('正在通话中');
 const ch=charById(charId);
 if(!ch){pickChar('打给哪位梦角？',c=>startOutgoing(kind,c.id));return}
@@ -17143,7 +17143,7 @@ function callForceOn(){try{return ls('l_call_force')!=='0'}catch(e){return true}
 function callRingSec(){const v=Number(ls('l_call_ring_sec'));return ls('l_call_ring_sec')===null||isNaN(v)||v<0?0:v}
 function stopRingFx(){clearInterval(ringVibrateTimer);ringVibrateTimer=null;clearTimeout(ringFallbackTimer);ringFallbackTimer=null;ringNative=false;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}try{window.SiyuNative&&SiyuNative.stopIncomingCall&&SiyuNative.stopIncomingCall(ringCallId)}catch(e){}try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.getNotifications&&r.getNotifications({tag:'sy-incoming-call'})).then(ns=>ns&&ns.forEach(n=>n.close())).catch(()=>{})}catch(e){}}
 window.__syCallAction=function(act,id){if(id&&ringCallId&&id!==ringCallId)return;if(callState!=='ringing')return;hideInc();if(act==='accept')$('acceptCall').onclick();else if(act==='decline')$('declineCall').onclick();else if(act==='missed'){clearTimeout(ringTimeout);stopRingFx();hideInc();callState=null;logCall('missed',0);toast(cName(callChar())+' 的未接来电');if(activeScreen==='callScreen')renderRecents()}};
-function showIncoming(kind='voice',charId){
+function showIncoming(kind='voice',charId,app){try{if(window.__call341)__call341.apply(app||__call341.detect())}catch(e){}/*344*/
 if(callState)return false;
 if(persistedActiveCall()){restoreActiveCall();return false}
 const _ic=charId?charById(charId):randomChar();if(!_ic)return;
@@ -17393,13 +17393,13 @@ try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message
 try{$('testCall').onclick=()=>{
 if(callState)return toast('正在通话中');
 setScreen('homeScreen');
-setTimeout(()=>showIncoming('voice'),600);
+setTimeout(()=>showIncoming('voice',null,'original'),600);
 };
 }catch(__e){__rep(__e,1897)}
 try{$('testVideo').onclick=()=>{
 if(callState)return toast('正在通话中');
 setScreen('homeScreen');
-setTimeout(()=>showIncoming('video'),600);
+setTimeout(()=>showIncoming('video',null,'original'),600);
 };
 }catch(__e){__rep(__e,1902)}
 
@@ -25834,7 +25834,7 @@ try{RENDER.imsgContactsScreen=renderImContacts;
 
 try{$('imBackContacts').onclick=()=>setScreen('imsgContactsScreen');
 }catch(__e){__rep(__e,8718)}
-try{$('imQuickVideo').onclick=()=>startOutgoing('video',IM_CHAR);
+try{$('imQuickVideo').onclick=()=>startOutgoing('video',IM_CHAR,'facetime');
 }catch(__e){__rep(__e,8719)}
 try{$('imOpenInfo').onclick=()=>setScreen('imsgInfoScreen');
 }catch(__e){__rep(__e,8720)}
@@ -35542,8 +35542,8 @@ function clear326(cfg,page){
  d.querySelector('#na326No').onclick=closeSheet;
 }
 function group326(app){try{if(window.__groups&&__groups.create){__groups.create(app);return}}catch(e){}toast150('群聊入口在消息页右上角')}
-function call326(cfg){try{if(typeof startOutgoing==='function'){startOutgoing('voice',cfg.cid);return}}catch(e){}
- try{if(window.startOutgoing){window.startOutgoing('voice',cfg.cid);return}}catch(e){}toast150('语音通话去微信里打')}
+function call326(cfg){var _a=cfg.app326==='xhs'?'xiaohongshu':'douyin';try{if(window.__call341)__call341.apply(_a)}catch(e){}try{if(typeof startOutgoing==='function'){startOutgoing('voice',cfg.cid,_a);return}}catch(e){}
+ try{if(window.startOutgoing){window.startOutgoing('voice',cfg.cid,_a);return}}catch(e){}toast150('通话没打出去，再点一次')}/*344*/
 function xhsInfo326(cfg){
  cfg.app326='xhs';cfg.reopen326=function(){xhsInfo326(cfg)};
  var page=page326(cfg,'',null);if(!page)return;
@@ -36965,7 +36965,7 @@ else boot341();
 setTimeout(boot341,800);setTimeout(boot341,2500);
 })();
 
-/*SY_MAIN_END_20261231-336*/
+/*SY_MAIN_END_20261231-339*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37041,7 +37041,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-338',SY_SW_VER=497;
+var SY_VERSION='20261226-339',SY_SW_VER=498;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -55656,8 +55656,8 @@ function scene(extra){var d=document.createElement('div');d.className='ny343';
  +'<circle cx="242" cy="22" r="3.2" fill="#c9a45c"/><circle cx="242" cy="22" r="9" fill="rgba(233,210,154,.4)"/></svg>'
  +'<div class="ny-sea"><div class="ny-glints"></div></div><div class="ny-vignette"></div><div class="ny-frame"></div>'+extra;
  document.body.appendChild(d);return d}
-function makeFx(d){try{return makeFx(d)}catch(e){
- return{launch:function(){},sparkleAt:function(){},dustAt:function(){},setAuto:function(){},stop:function(){}}}}
+function makeFx(d){try{var cv=d.querySelector('canvas.ny-fx');var fx=new Fireworks(cv);fx.resize();fx.start();return fx}catch(e){
+ return{launch:function(){},sparkleAt:function(){},dustAt:function(){},setAuto:function(){},stop:function(){}}}}/*344*/
 function bindSky(d,fx){d.addEventListener('pointerdown',function(e){if(e.target.closest('.ny-close'))return;
   var r=d.getBoundingClientRect();fx.launch(e.clientX-r.left,Math.max(e.clientY-r.top,40));fx.sparkleAt(e.clientX-r.left,e.clientY-r.top)});
  d.addEventListener('pointermove',function(e){if(e.buttons){var r=d.getBoundingClientRect();fx.sparkleAt(e.clientX-r.left,e.clientY-r.top)}})}
