@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-347">
+<meta name="sy-version" content="20261226-348">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -15991,12 +15991,12 @@ function kaoHeader(gridEl,rerender){
  return true;
 }
 /* 字卡管理：颜文字大组（情绪小类，空组自己填字卡，不预置回复句） */
-function kaoSeedCats(){try{if(localStorage.getItem('l_kao_cats_v1'))return;let ch=false;KAO_CATS.forEach(([n])=>{const c='颜文字·'+n;if(!CL.cats.includes(c)){CL.cats.push(c);ch=true}});if(ch)saveLib();lsSet('l_kao_cats_v1','1')}catch(e){}}
+function kaoSeedCats(){try{if((typeof ls==='function'&&ls('l_kao_cats_v1'))||localStorage.getItem('l_kao_cats_v1'))return;let ch=false;KAO_CATS.forEach(([n])=>{const c='颜文字·'+n;if(!CL.cats.includes(c)){CL.cats.push(c);ch=true}});if(ch)saveLib();lsSet('l_kao_cats_v1','1');try{localStorage.setItem('l_kao_cats_v1','1')}catch(_){}}catch(e){}}
 
 
 /* ===== 字卡管理顶部标签页：字卡 / 标点符号 / 颜文字 / emoji ===== */
 let cardTopTab='cards',kaoCardCat='开心',emoCardCat='开心';
-function kaoSeedEmoCats(){try{if(localStorage.getItem('l_emo_cats_v1'))return;let ch=false;EMO_CATS.forEach(([n])=>{const c='Emoji·'+n;if(!CL.cats.includes(c)){CL.cats.push(c);ch=true}});if(ch)saveLib();lsSet('l_emo_cats_v1','1')}catch(e){}}
+function kaoSeedEmoCats(){try{if((typeof ls==='function'&&ls('l_emo_cats_v1'))||localStorage.getItem('l_emo_cats_v1'))return;let ch=false;EMO_CATS.forEach(([n])=>{const c='Emoji·'+n;if(!CL.cats.includes(c)){CL.cats.push(c);ch=true}});if(ch)saveLib();lsSet('l_emo_cats_v1','1');try{localStorage.setItem('l_emo_cats_v1','1')}catch(_){}}catch(e){}}
 function cardTopRender(){
  const bar=$('cardTopTabs');if(!bar)return;bar.replaceChildren();
  bar.style.cssText='display:flex;gap:8px;padding:2px 2px 12px;position:sticky;top:0;z-index:5;overflow-x:auto;scrollbar-width:none';
@@ -37541,7 +37541,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20261231-347*/
+/*SY_MAIN_END_20270101-348*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37617,7 +37617,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-347',SY_SW_VER=506;
+var SY_VERSION='20261226-348',SY_SW_VER=507;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
