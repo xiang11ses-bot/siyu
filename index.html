@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-345">
+<meta name="sy-version" content="20261226-346">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -10934,9 +10934,10 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 [data-callapp="wechat"] .ic-av{width:76px!important;height:76px!important;border-radius:10px!important;margin-top:calc(env(safe-area-inset-top,0px) + 76px)!important}
 [data-callapp="wechat"] .ic-name{font-size:21px!important;font-weight:600!important;margin-top:18px!important}
 [data-callapp="wechat"] .ic-status{font-size:15px!important;color:rgba(255,255,255,.62)!important;margin-top:8px!important;opacity:1!important}
-.c347-switchpill{order:4;align-self:center;margin-top:auto;margin-bottom:30px;border:0;cursor:pointer;font:inherit;font-size:14px;background:rgba(255,255,255,.16);color:#fff;padding:10px 20px;min-height:40px;border-radius:999px;display:inline-flex;gap:8px;align-items:center;position:relative;z-index:2}
-.c347-switchpill svg{width:18px;height:18px;fill:currentColor}
-#fullCall[data-callapp="wechat"] .ic-grid{margin-top:0!important}
+/*346 微信通话右上角视频图标:无胶囊无文字,与左上缩小钮对称*/
+.c347-switchpill{position:absolute;top:calc(env(safe-area-inset-top,0px) + 56px);right:22px;z-index:3;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.c347-switchpill svg{width:27px;height:27px;fill:currentColor}
+#fullCall[data-callapp="wechat"] .ic-grid{margin-top:auto!important}
 #incomingCall[data-callapp="facetime"],#fullCall[data-callapp="facetime"]{background:linear-gradient(170deg,#3d4149 0%,#191b1f 70%)!important}
 [data-callapp="facetime"] .ic-av{width:96px!important;height:96px!important;border-radius:50%!important;margin-top:calc(env(safe-area-inset-top,0px) + 64px)!important}
 [data-callapp="facetime"] .ic-name{font-size:34px!important;font-weight:700!important;margin-top:22px!important;letter-spacing:.2px}
@@ -11028,7 +11029,7 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 /*浅/深色(预览)*/
 #incomingCall[data-calltheme="light"][data-callapp="wechat"],#fullCall[data-calltheme="light"][data-callapp="wechat"]{background:radial-gradient(120% 70% at 50% 18%,#fff 0%,#f4f4f6 58%,#ececee 100%)!important;color:#1c1c1e!important}
 [data-calltheme="light"][data-callapp="wechat"] .ic-status{color:#8a8a92!important}
-[data-calltheme="light"] .c347-switchpill{background:#fff;color:#1c1c1e;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+[data-calltheme="light"] .c347-switchpill{background:transparent;color:inherit;box-shadow:none}
 #incomingCall[data-calltheme="light"][data-callapp="facetime"],#fullCall[data-calltheme="light"][data-callapp="facetime"]{background:linear-gradient(170deg,#fff 0%,#ececf0 72%)!important;color:#1c1c1e!important}
 [data-calltheme="light"][data-callapp="facetime"] .ic-status{color:#8a8a92!important}
 #fullCall[data-calltheme="light"][data-callapp="facetime"] .ic-b.c347-util button{background:rgba(0,0,0,.07)!important;color:#1c1c1e!important}
@@ -11137,6 +11138,28 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 #videoCall[data-calltheme="dark"][data-callapp="threads"]:not([data-callapp="original"]) .c347-vb.c347-end button{background:#fff!important;color:#000!important}
 #videoCall[data-calltheme="dark"][data-callapp="zhenyu"]:not([data-callapp="original"]) .c347-vb.c347-end button{background:#f3e9d2!important;color:#26262a!important}
 
+</style><style id="stk346Css">/*346 表情包不被气泡包裹:全APP表情裸图,文字气泡不动*/
+html body #naDM .na-dm-bub.stk346,html body #naDM .dy276-bub.stk346,html body #naDM .xh277-bub.stk346,
+html body .chat-sticker:not(.gone),html body .zy-b.zy-sticker{
+ background:transparent!important;background-image:none!important;padding:0!important;
+ border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .chat-sticker:not(.gone) img,html body img.im-sticker,html body img.moru-sticker,
+html body img.cx-sticker,html body img.th-sticker,html body .zy-b.zy-sticker img,
+html body #naDM .stk346>img{
+ background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important}
+html body #naDM .na-dm-bub.stk346::before,html body #naDM .dy276-bub.stk346::before,
+html body #naDM .xh277-bub.stk346::before{content:none!important;display:none!important}
+</style><style id="wx346Css">/*346 微信通话小窗:白色正方形+绿色话筒+绿色时间,仿微信;其他APP小窗不动*/
+.mini-call[data-callapp="wechat"]{width:84px;height:84px;max-width:84px;border-radius:14px;
+ padding:8px;background:#fff;color:#07c160;box-sizing:border-box;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.mini-call[data-callapp="wechat"] .mini-top{flex-direction:column;align-items:center;justify-content:center;gap:5px;height:100%}
+.mini-call[data-callapp="wechat"] .mini-top img{display:none}
+.mini-call[data-callapp="wechat"] .mini-info{order:2;flex:none;display:block;text-align:center}
+.mini-call[data-callapp="wechat"] #miniLabel{display:none}
+.mini-call[data-callapp="wechat"] #miniDuration{display:block;color:#07c160;font-size:13px;line-height:1.2;margin:0;font-variant-numeric:tabular-nums}
+.mini-call[data-callapp="wechat"] .mini-ph{order:1;color:#07c160;line-height:0;margin:0}
+.mini-call[data-callapp="wechat"] .mini-ph svg{width:30px;height:30px;fill:#07c160}
+.mini-call[data-callapp="wechat"] #expandCall,.mini-call[data-callapp="wechat"] .mini-actions{display:none}
 </style></head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -37380,7 +37403,7 @@ function full347(app){
    pill.onclick=function(){var b=$('switchVideoCall');if(b)b.click()};
    root.insertBefore(pill,grid)}
   pill.classList.remove('c347-hide');
-  pill.innerHTML=ICON347.video+(video?'切换到语音通话':'切换到视频通话');
+  pill.innerHTML=video?ICON347.phone:ICON347.video;pill.setAttribute('aria-label',video?'切换到语音通话':'切换到视频通话');pill.title=video?'切换到语音通话':'切换到视频通话';
   setBtn347(speaker,'speaker','免提',1,true,true);
   setBtn347(hang,'phone','挂断',2,false,false);
   setBtn347(mic,'mic','静音',3,true,true);
@@ -37518,7 +37541,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20261231-345*/
+/*SY_MAIN_END_20261231-346*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37594,7 +37617,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-345',SY_SW_VER=504;
+var SY_VERSION='20261226-346',SY_SW_VER=505;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -44347,12 +44370,12 @@ function na_ico(n){return LOC260_ICO[n]||''}
 function loc260State(){try{var v=ls('l_newapps_v1');var o=v?JSON.parse(v):null;if(!o||typeof o!=='object')o={};if(!o.chars||typeof o.chars!=='object')o.chars={};return o}catch(e){return{chars:{}}}}
 function loc260Save(){var now=Date.now();if(now-loc260SaveT<800)return;loc260SaveT=now;
  var c=loc260Char();if(!c)return;var st=loc260State();if(!st.chars[c.id])st.chars[c.id]={};
- st.chars[c.id].loc={myCity:na_myCity,hisCity:na_hisCity,himCur:na_himCur,himPlace:na_himPlace,mePos:na_mePos};
+ st.chars[c.id].loc={myCity:na_myCity,hisCity:na_hisCity,himCur:na_himCur,himPlace:na_himPlace,mePos:na_mePos,himStay:na_himStay260};
  try{lsSet('l_newapps_v1',JSON.stringify(st))}catch(e){}}
 function na_setMyCityObj(c){na_myCity=c;na_mePos=[c.lat,c.lon];
  if(na_mePin){na_mePin.setLatLng(na_mePos);if(na_map&&!na_followHim)na_map.fitBounds([na_mePos,na_himCur],{padding:[70,70]})}
  na_updDist();loc260Save()}
-function na_setHisCityObj(c){na_hisCity=c;na_renderAnchors();
+function na_setHisCityObj(c){na_hisCity=c;na_himStay260=false;na_renderAnchors();
  if(c){var target=na_randomNear([c.lat,c.lon],3);
   na_travelTo(target,c.na_name+' · '+na_ROAM_SPOTS[Math.floor(Math.random()*na_ROAM_SPOTS.length)],false)}
  loc260Save()}
@@ -44363,10 +44386,16 @@ function loc260Open(cid){
  var st=loc260State(),saved=(c&&st.chars[c.id]&&st.chars[c.id].loc)||null;
  na_myCity=(saved&&saved.myCity)||st.myCity||{na_name:'上海',lat:31.230,lon:121.474};
  na_hisCity=(saved&&saved.hisCity)||null;
- na_mePos=(saved&&saved.mePos)||[na_myCity.lat,na_myCity.lon];
- if(saved&&saved.himCur){na_himCur=saved.himCur;na_himPlace=saved.himPlace||na_himPlace}
- else if(na_hisCity){na_himCur=[na_hisCity.lat,na_hisCity.lon];na_himPlace=na_hisCity.na_name+' · 家附近'}
- else{na_himCur=[na_mePos[0]+0.01,na_mePos[1]+0.016];na_himPlace='还没设置他的城市'}
+ /*346 途中重开不重置他位置(旧存档会把他拉回去);换梦角才取消旧行程*/
+ if(na_himJourney&&loc260JourneyCid&&c&&loc260JourneyCid!==c.id){
+  clearInterval(na_himJourney);na_himJourney=null;na_himComing=false;na_himStay260=false}
+ if(!na_himJourney){
+  na_mePos=(saved&&saved.mePos)||[na_myCity.lat,na_myCity.lon];
+  if(saved&&saved.himCur){na_himCur=saved.himCur;na_himPlace=saved.himPlace||na_himPlace;
+   na_himStay260=!!saved.himStay&&na_distKm(na_mePos,na_himCur)<1.2}
+  else if(na_hisCity){na_himCur=[na_hisCity.lat,na_hisCity.lon];na_himPlace=na_hisCity.na_name+' · 家附近';na_himStay260=false}
+  else{na_himCur=[na_mePos[0]+0.01,na_mePos[1]+0.016];na_himPlace='还没设置他的城市';na_himStay260=false}
+ }
  document.querySelectorAll('#locScreen260 [data-locico]').forEach(function(el){el.innerHTML=na_ico(el.getAttribute('data-locico'))});
  var t=document.getElementById('locTitle260');if(t)t.textContent='地点 · 你和 '+na_hn();
  var cn=document.getElementById('locCapName260');if(cn)cn.textContent=na_hn();
@@ -44469,7 +44498,7 @@ document.addEventListener('click',function(e){
 /* location：随机漫游，锚点不是牢笼，偶尔来到你身边 */
 var na_map,na_mePin,na_himPin,na_locLine,na_followHim=false,na_fbZoom=1,na_mapFailed=false,
  na_mePos=[31.230,121.474],na_himCur=[31.240,121.490],na_himPlace='还没设置他的城市',
- na_himState='停留中',na_himJourney=null,na_himRoamT=null,na_himNearMe=false,na_himComing=false;
+ na_himState='停留中',na_himJourney=null,na_himRoamT=null,na_himNearMe=false,na_himComing=false,na_himStay260=false,loc260JourneyCid=null;
 var na_ROAM_SPOTS=['江边步道','地铁站附近','便利店门口','公园长椅','咖啡店','老街口','书店','河边','夜市附近','桥边','梧桐树下','小区门口','商场门口','湖边','车站附近','巷子口'];
 function na_pinIcon(na_cls,txt){return L.divIcon({className:'',html:'<div class="pin"><div style="background:'+na_cls+'">'+txt+'</div></div>',iconSize:[44,44],iconAnchor:[22,22]})}
 function na_himPos(){return na_himCur}
@@ -44552,7 +44581,9 @@ function na_locCheckHim(){var t=document.getElementById('locCheckTx');t.classLis
  t.innerHTML='<b>'+na_esc(na_hn())+' 交了位置卡</b><br>他在'+na_esc(na_himPlace)+' · 离你 '+na_fmtDist(na_distKm(na_mePos,na_himCur))+' · '+na_himState+'<br><span style="color:#999">“……给你看。只给你。”</span>'}
 function na_travelTo(target,place,coming){
  if(na_himJourney)clearInterval(na_himJourney);
- if(na_himRoamT)clearTimeout(na_himRoamT);
+ if(na_himRoamT){clearTimeout(na_himRoamT);na_himRoamT=null}
+ try{var _jc=loc260Char();loc260JourneyCid=_jc?_jc.id:null}catch(e){}
+ if(coming)na_himStay260=true;
  var from=[na_himCur[0],na_himCur[1]],d=na_distKm(from,target);
  var dur=Math.max(3500,Math.min(16000,d*16)),t0=Date.now();
  na_himComing=!!coming;
@@ -44569,15 +44600,17 @@ function na_travelTo(target,place,coming){
    clearInterval(na_himJourney);na_himJourney=null;
    na_himCur=target;na_himPlace=place;na_himComing=false;
    na_himNearMe=na_distKm(na_mePos,na_himCur)<1.2;
-   na_himState=na_himNearMe?'就在你附近停留':'停留中';
+   if(coming&&na_himNearMe)na_himStay260=true;
+   na_himState=na_himStay260?'就在你身边':(na_himNearMe?'就在你附近停留':'停留中');
    if(na_himPin)na_himPin.setLatLng(na_himCur);
-   na_updDist();
-   /*198 到達不改縮放*/
-   na_scheduleRoam();
+   na_updDist();loc260Save();
+   /*346 来到身边就留着,不再9-18秒随机走开;只有点随机走走才离开*/
+   if(!na_himStay260)na_scheduleRoam();
   }
  },110);
 }
 function na_scheduleRoam(){
+ if(na_himStay260||na_himComing)return;
  if(na_himRoamT)clearTimeout(na_himRoamT);
  na_himRoamT=setTimeout(function(){na_pickRoam(false)},9000+Math.random()*9000);
 }
@@ -44587,10 +44620,11 @@ function na_startRoam(){
 }
 function na_pickRoam(forceNear){
  var city=(typeof na_hisCity!=='undefined'&&na_hisCity)?na_hisCity:{na_name:'他那边',lat:na_himCur[0],lon:na_himCur[1]};
- if(forceNear||(!na_himNearMe&&Math.random()<0.24)){
-  na_travelTo(na_randomNear(na_mePos,0.45),'你身边 · 楼下附近',true);
+ if(forceNear||(!na_himStay260&&!na_himNearMe&&Math.random()<0.24)){
+  na_travelTo(na_randomNear(na_mePos,0.08),'你身边 · 楼下附近',true);
   return;
  }
+ if(na_himStay260)return; /*346 在身边不被随机带走*/
  var r=Math.random(),target,place;
  if(r<0.2){target=na_randomNear([city.lat,city.lon],1.6);place=city.na_name+' · 家附近';}
  else if(r<0.36){target=na_randomNear([city.lat,city.lon],4);place=city.na_name+' · 学校／公司附近';}
@@ -44600,7 +44634,7 @@ function na_pickRoam(forceNear){
  }
  na_travelTo(target,place,false);
 }
-function na_moveHim(){na_pickRoam(false)}
+function na_moveHim(){na_himStay260=false;na_pickRoam(false)}
 function na_comeToMe(){na_pickRoam(true)}
 function na_useGPS(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(pos){
  na_mePos=[pos.coords.latitude,pos.coords.longitude];
@@ -47341,10 +47375,10 @@ function dy276DmRowHtml(m,i){
  var badge=m.react?'<span class="dy276-badge">'+dy276_esc(m.react)+'</span>':'';
  var bub;
  if(m.kind==='flame324'&&window.__flameCard324){
-  bub='<div class="dy276-bub" data-i="'+i+'" style="background:transparent;padding:0;box-shadow:none">'
+  bub='<div class="dy276-bub stk346" data-i="'+i+'" style="background:transparent;padding:0;box-shadow:none">'
    +window.__flameCard324(m,dy276_av('a-me','我',64),dy276_av('a-him',dy276_ini(),64))+badge+'</div>';
  }else{
-  bub='<div class="dy276-bub" data-i="'+i+'" style="background:'+(me?'#2f6bff':'#f2f2f2')
+  bub='<div class="dy276-bub'+(m.img?' stk346':'')+'" data-i="'+i+'" style="background:'+(me?'#2f6bff':'#f2f2f2')
    +';color:'+(me?'#fff':'#222')+(m.img?';background:transparent;padding:0':'')+'">'+(m.img?'<img src="'+m.img+'" style="width:min(112px,34vw);height:min(112px,34vw);object-fit:contain;border-radius:12px;display:block">':m.audio?window.__naVoiceHtml315(m.dur,i):dy276_esc(m.t||m.text||''))+badge+'</div>';
  }
  var av=me?dy276_av('a-me','我',36):dy276_av('a-him',dy276_ini(),36);
@@ -50606,7 +50640,7 @@ function xh277DmRowHtml(m,i){
  var me=!!m.me,quote='';
  if(m.quote){var qn=me?xh277_hn():(xh277LsGet('l_name_user')||'我');
   quote='<div class="xh277-quote">'+xh277_esc(qn+'：'+m.quote)+'</div>'}
- var bub='<div class="xh277-bub" data-i="'+i+'" style="background:'+(me?'#ff2442':'#f2f2f2')
+ var bub='<div class="xh277-bub'+(m.img?' stk346':'')+'" data-i="'+i+'" style="background:'+(me?'#ff2442':'#f2f2f2')
   +';color:'+(me?'#fff':'#222')+(m.img?';background:transparent;padding:0':'')+'">'+(m.img?'<img src="'+m.img+'" style="width:min(112px,34vw);height:min(112px,34vw);object-fit:contain;border-radius:12px;display:block">':m.audio?window.__naVoiceHtml315(m.dur,i):xh277_esc(m.t||m.text||''))+'</div>';
  var av=me?xh277_av('a-me','我',36):xh277_av('a-him',xh277_ini(),36);
  return '<div class="xh277-row '+(me?'xh277-me':'xh277-him')+'" data-i="'+i+'" '
