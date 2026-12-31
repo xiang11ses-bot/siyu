@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-336">
+<meta name="sy-version" content="20261226-337">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -37056,7 +37056,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-336',SY_SW_VER=495;
+var SY_VERSION='20261226-337',SY_SW_VER=495;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -46029,7 +46029,7 @@ function ck268PhotoDel(i){ck268State().photoPool.splice(i,1);ck268RenderPhotoPoo
   if(ic)setTimeout(chk,60)},true);
 })();
 </script>
-<!--SY_MAIN_END_20261229-->
+<!--SY_MAIN_END_20261231-->
 
 <script>/*276 仿抖音重上:archive 美化原樣,按夢角隔離,舊 dyWorks/soc/prof/splash + l_na_dm_v1 接上;無假作品/評論/數字*/
 var dy276Cid=null,dy276Vids=[],dy276GridCells='',dy276IlluN=0,dy276HimPlace='';
@@ -55278,6 +55278,68 @@ window.st328Open=st328Open;
  document.addEventListener('click',function(e){
   var ic=e.target.closest&&e.target.closest('[data-app="nastore"]');
   if(ic)setTimeout(chk,60)},true);
+})();
+</script>
+
+<!--342 跨年倒数(12.31,年度结算左侧)+元旦开屏(仅2027-01-01,无跳过,取代原开屏);日常互动开屏1/2后另上,此处不含-->
+<style id="ny342Css">
+#ny342Entry{position:static;flex:none;margin-left:auto;display:none;align-items:center;gap:6px;height:28px;padding:0 11px;border:1px solid rgba(255,255,255,.78);background:linear-gradient(135deg,#2b2f55,#4a3f6e);color:#f3e5c3;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.14em;line-height:1;white-space:nowrap;cursor:pointer}
+#ny342Entry+ #ys303Entry{margin-left:0}
+.ny342{position:fixed;inset:0;z-index:99990;background:linear-gradient(180deg,#141735,#2c2a55 55%,#57406e);color:#fff;text-align:center;font-family:Georgia,'Songti SC',serif;overflow:hidden}
+.ny342 canvas{position:absolute;inset:0;width:100%;height:100%}
+.ny342 .in{position:relative;z-index:2;padding-top:16vh}
+.ny342 .brand{font-size:22px;letter-spacing:.6em;text-indent:.6em;text-align:center}
+.ny342 .sub{font-size:11px;letter-spacing:.5em;text-indent:.5em;opacity:.75;margin-top:8px;text-align:center}
+.ny342 .gold{color:#e8c987}
+.ny342 .time{font-size:56px;font-weight:300;letter-spacing:.06em;margin-top:34px}
+.ny342 .date{opacity:.8;letter-spacing:.3em;text-indent:.3em;font-size:12px;margin-top:18px}
+.ny342 .hint{position:absolute;bottom:7vh;left:0;right:0;opacity:.75;letter-spacing:.25em;font-size:12px;z-index:2}
+.ny342 .moon{position:absolute;top:11vh;right:12vw;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff8e1,#f0d9a0);box-shadow:0 0 60px 18px rgba(240,217,160,.35)}
+.ny342 .isle{position:absolute;bottom:0;left:0;right:0;height:16vh;background:radial-gradient(ellipse 90% 100% at 50% 115%,#10122b 60%,transparent 61%)}
+.ny342 .big{font-size:120px;margin-top:8vh}
+.ny342 .yr{font-size:76px;color:#e8c987;letter-spacing:.12em;text-indent:.12em}
+.ny342 .greet{font-size:30px;letter-spacing:.5em;text-indent:.5em;margin-top:14px}
+.ny342 .close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:3;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;width:34px;height:34px;font-size:16px}
+.ny342.fade{transition:opacity .6s;opacity:0;pointer-events:none}
+</style>
+<script>
+(function(){'use strict';if(window.__ny342)return;window.__ny342=1;
+var BRAND='私屿';
+function isJan1(){var d=new Date();return d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()===1}
+function isDec31(){var d=new Date();return d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===31}
+function fw(cv){var x=cv.getContext&&cv.getContext('2d'),ps=[];if(!x)return function(){};function size(){cv.width=innerWidth;cv.height=innerHeight}size();
+ function boom(px,py){var cols=['#f6d48a','#f4a9c0','#a9c6f4','#fff3d6','#c9b8f0'];for(var i=0;i<70;i++){var a=Math.random()*6.283,v=1+Math.random()*3.4;ps.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:60+Math.random()*40,c:cols[i%5]})}}
+ (function loop(){x.clearRect(0,0,cv.width,cv.height);ps=ps.filter(function(p){return p.l>0});
+  ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.l--;x.globalAlpha=Math.min(1,p.l/40);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2,0,6.283);x.fill()});
+  x.globalAlpha=1;if(cv.isConnected)requestAnimationFrame(loop)})();
+ return boom}
+function overlay(html){var d=document.createElement('div');d.className='ny342';d.innerHTML='<canvas></canvas><div class="moon"></div><div class="isle"></div>'+html;document.body.appendChild(d);return d}
+function countdown(){if(document.getElementById('ny342Page'))return;
+ var d=overlay('<button class="close" aria-label="关闭">✕</button><div class="in">'+(BRAND?'<div class="brand">'+BRAND+'</div>'+(BRAND==='私屿'?'<div class="sub">SI ISLAND</div>':''):'')+'<div class="date">距离 2027 还有</div><div class="time" id="ny342T">--:--:--</div><div class="date">2026 年 12 月 31 日 · 跨年夜</div></div><div class="hint">点一点夜空，放一朵烟花</div>');
+ d.id='ny342Page';var boom=fw(d.querySelector('canvas'));
+ d.addEventListener('pointerdown',function(e){if(e.target.closest('.close'))return;boom(e.clientX,e.clientY)});
+ d.querySelector('.close').onclick=function(){d.remove()};
+ var end=new Date(2027,0,1,0,0,0).getTime();
+ (function tick(){if(!d.isConnected)return;var ms=end-Date.now(),t=d.querySelector('#ny342T');if(!t)return;
+  if(ms<=0){t.innerHTML='<span class="yr">2027</span><div class="greet">新年快乐</div>';for(var i=0;i<6;i++)(function(i){setTimeout(function(){boom(innerWidth*(.15+.14*i),innerHeight*.35)},i*350)})(i);return}
+  var s=Math.ceil(ms/1000);
+  if(s<=10){t.innerHTML='<div class="big gold">'+s+'</div>';if(s===10||s===5)boom(innerWidth/2,innerHeight*.3)}
+  else{var h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;t.textContent=[h,m,ss].map(function(n){return String(n).padStart(2,'0')}).join(' : ')}
+  setTimeout(tick,250)})()}
+function ensureEntry(){if(!isDec31())return;var ys=document.getElementById('ys303Entry');if(!ys||document.getElementById('ny342Entry'))return;
+ var b=document.createElement('button');b.id='ny342Entry';b.type='button';b.textContent='跨年倒数';b.onclick=countdown;
+ ys.parentNode.insertBefore(b,ys);b.style.display='inline-flex'}
+setInterval(ensureEntry,1500);ensureEntry();
+function jan1Splash(){if(!isJan1()||document.getElementById('ny342Splash'))return;
+ var sp=document.getElementById('sySplash');if(sp)sp.style.display='none';
+ var d=overlay('<div class="in">'+(BRAND?'<div class="brand">'+BRAND+'</div>':'')+'<div class="yr" style="margin-top:9vh">2027</div><div class="greet">新年快乐</div>'+(BRAND?(BRAND==='私屿'?'<div class="date">一座只属于你的岛屿。</div>':''):'')+'</div>');
+ d.id='ny342Splash';var boom=fw(d.querySelector('canvas'));
+ [300,900,1500,2200].forEach(function(t,i){setTimeout(function(){boom(innerWidth*(.25+.18*i),innerHeight*.32)},t)});
+ setTimeout(function(){d.classList.add('fade');
+  var btn=document.getElementById('syEnterBtn');if(btn)btn.click();
+  setTimeout(function(){d.remove()},700)},5200)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',jan1Splash);else jan1Splash();
+window.__ny342api={countdown:countdown,isJan1:isJan1,isDec31:isDec31};
 })();
 </script>
 </body>
