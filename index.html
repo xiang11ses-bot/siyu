@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-341">
+<meta name="sy-version" content="20261226-342">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -10901,6 +10901,184 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 #fullCall[data-callapp="chuanxun"] .ic-min button{background:#edf2f6}
 #fullCall[data-callapp="zhenyu"] .ic-min button{background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.06);border-radius:12px}
 
+</style>
+<style id="call347Css">
+/*347 通话照 call-preview 原样:非原本APP来电/拨出/通话中结构与数值;原本iOS不动,浮窗白胶囊不动*/
+#incomingCall[data-callapp]:not([data-callapp="original"]),#fullCall[data-callapp]:not([data-callapp="original"]){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;padding:0!important;overflow:hidden!important;color:#fff}
+#incomingCall[data-callapp]:not([data-callapp="original"]).hidden,#fullCall[data-callapp]:not([data-callapp="original"]).hidden{display:none!important}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-bg,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-bg{display:none!important}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-top,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-top{display:contents!important}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-av,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-av{order:1;position:relative;z-index:2;object-fit:cover;flex:none;border:0!important;box-shadow:none}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-name,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-name{order:2;position:relative;z-index:2;text-align:center;word-break:break-word;text-shadow:none!important;padding:0 28px}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-status,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-status{order:3;position:relative;z-index:2;text-align:center;text-shadow:none!important;font-variant-numeric:tabular-nums;padding:0 28px}
+#incKind{display:none!important}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-2,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-grid{order:5;position:relative;z-index:2;margin-top:auto!important;width:100%;max-width:460px;padding:0 28px calc(40px + env(safe-area-inset-bottom,0px))!important;display:flex;justify-content:space-evenly;align-items:flex-start;gap:18px;flex-wrap:nowrap}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:58px;font-size:13px;color:inherit!important;font-weight:400}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b button,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b button{width:62px;height:62px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .12s ease,background .15s ease,color .15s ease;backdrop-filter:none;box-shadow:none}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b button:active,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b button:active{transform:scale(.93)}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small button,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small button{width:52px;height:52px}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small{font-size:12px}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b svg,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b svg{width:30px;height:30px;fill:currentColor;stroke:none}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small svg,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small svg{width:24px;height:24px}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b button.green{background:#2fbf4f!important;color:#fff!important}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b button.red,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b button.red{background:#f03a37!important;color:#fff!important}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b button.red svg,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b button.red svg{transform:rotate(135deg)}
+#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-util button,#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-util button{background:rgba(255,255,255,.18)!important;color:#fff!important;backdrop-filter:blur(8px)}
+#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-util button.on,#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-util button.on{background:#fff!important;color:#111!important}
+.c347-hide{display:none!important}
+/*缩小:预览左上38圆钮*/
+#fullCall[data-callapp]:not([data-callapp="original"]) #minWrap{position:absolute;top:calc(env(safe-area-inset-top,0px) + 9px);left:22px;right:auto;z-index:3;margin:0}
+#fullCall[data-callapp]:not([data-callapp="original"]) #minimizeCall{width:38px;height:38px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(255,255,255,.16)!important;color:inherit!important;backdrop-filter:blur(8px);padding:0;box-shadow:none}
+#fullCall[data-callapp]:not([data-callapp="original"]) #minimizeCall svg{width:20px;height:20px;fill:currentColor}
+/*各APP底色/头像/名字/副文(预览数值,顶部含状态栏折算)*/
+#incomingCall[data-callapp="wechat"],#fullCall[data-callapp="wechat"]{background:radial-gradient(120% 70% at 50% 18%,#4c4c50 0%,#2e2e32 55%,#232327 100%)!important}
+[data-callapp="wechat"] .ic-av{width:76px!important;height:76px!important;border-radius:10px!important;margin-top:calc(env(safe-area-inset-top,0px) + 76px)!important}
+[data-callapp="wechat"] .ic-name{font-size:21px!important;font-weight:600!important;margin-top:18px!important}
+[data-callapp="wechat"] .ic-status{font-size:15px!important;color:rgba(255,255,255,.62)!important;margin-top:8px!important;opacity:1!important}
+.c347-switchpill{order:4;align-self:center;margin-top:auto;margin-bottom:30px;border:0;cursor:pointer;font:inherit;font-size:14px;background:rgba(255,255,255,.16);color:#fff;padding:10px 20px;min-height:40px;border-radius:999px;display:inline-flex;gap:8px;align-items:center;position:relative;z-index:2}
+.c347-switchpill svg{width:18px;height:18px;fill:currentColor}
+#fullCall[data-callapp="wechat"] .ic-grid{margin-top:0!important}
+#incomingCall[data-callapp="facetime"],#fullCall[data-callapp="facetime"]{background:linear-gradient(170deg,#3d4149 0%,#191b1f 70%)!important}
+[data-callapp="facetime"] .ic-av{width:96px!important;height:96px!important;border-radius:50%!important;margin-top:calc(env(safe-area-inset-top,0px) + 64px)!important}
+[data-callapp="facetime"] .ic-name{font-size:34px!important;font-weight:700!important;margin-top:22px!important;letter-spacing:.2px}
+[data-callapp="facetime"] .ic-status{font-size:17px!important;color:rgba(255,255,255,.72)!important;margin-top:6px!important;opacity:1!important}
+#fullCall[data-callapp="facetime"] .ic-grid{display:grid!important;grid-template-columns:repeat(3,1fr);gap:30px 20px;align-items:start}
+#fullCall[data-callapp="facetime"] .ic-b{min-width:0}
+#fullCall[data-callapp="facetime"] .ic-b.c347-util button{width:62px;height:62px;background:rgba(255,255,255,.2)!important}
+#fullCall[data-callapp="facetime"] .ic-b.c347-hangup{grid-column:1/-1;justify-self:center;margin-top:6px}
+#incomingCall[data-callapp="instagram"],#fullCall[data-callapp="instagram"]{background:radial-gradient(110% 60% at 50% 0%,#2c2c30 0%,#000 65%)!important}
+.c347-avatarwrap{order:1;border-radius:50%;padding:3.5px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);margin-top:calc(env(safe-area-inset-top,0px) + 82px);position:relative;z-index:2;flex:none}
+.c347-avatarwrap .ic-av{margin-top:0!important}
+[data-callapp="instagram"] .ic-av{width:104px!important;height:104px!important;border-radius:50%!important}
+[data-callapp="instagram"] .ic-name{font-size:24px!important;font-weight:700!important;margin-top:20px!important}
+[data-callapp="instagram"] .ic-status{font-size:15px!important;color:rgba(255,255,255,.66)!important;margin-top:7px!important;opacity:1!important}
+#fullCall[data-callapp="instagram"] .ic-grid{background:rgba(38,38,42,.88);border-radius:999px;padding:12px 18px!important;margin:0 22px calc(40px + env(safe-area-inset-bottom,0px));width:calc(100% - 44px);backdrop-filter:blur(14px);justify-content:center;gap:12px;align-items:center}
+#fullCall[data-callapp="instagram"] .ic-b{min-width:0}
+#fullCall[data-callapp="instagram"] .ic-b span{display:none}
+#fullCall[data-callapp="instagram"] .ic-b button{width:46px!important;height:46px!important}
+#fullCall[data-callapp="instagram"] .ic-b svg{width:23px;height:23px}
+#fullCall[data-callapp="instagram"] .ic-b.c347-util button{background:rgba(255,255,255,.14)!important}
+#incomingCall[data-callapp="douyin"],#fullCall[data-callapp="douyin"]{background:#000!important}
+[data-callapp="douyin"] .ic-av{width:100px!important;height:100px!important;border-radius:50%!important;margin-top:calc(env(safe-area-inset-top,0px) + 86px)!important;box-shadow:-3px 0 0 rgba(37,244,238,.55),3px 0 0 rgba(254,44,85,.55)!important}
+[data-callapp="douyin"] .ic-name{font-size:23px!important;font-weight:700!important;margin-top:22px!important}
+[data-callapp="douyin"] .ic-status{font-size:15px!important;color:rgba(255,255,255,.6)!important;margin-top:8px!important;opacity:1!important}
+#incomingCall[data-callapp="douyin"] .ic-b button.green{background:#25c05e!important}
+#incomingCall[data-callapp="xiaohongshu"],#fullCall[data-callapp="xiaohongshu"]{background:linear-gradient(180deg,#fff5f5 0%,#fff 55%)!important;color:#1c1c1e!important}
+[data-callapp="xiaohongshu"] .ic-av{width:100px!important;height:100px!important;border-radius:50%!important;margin-top:calc(env(safe-area-inset-top,0px) + 82px)!important;box-shadow:0 0 0 3px #fff,0 0 0 5px #ffb9c6!important}
+[data-callapp="xiaohongshu"] .ic-name{font-size:23px!important;font-weight:700!important;margin-top:22px!important}
+[data-callapp="xiaohongshu"] .ic-status{font-size:15px!important;color:#9a9aa2!important;margin-top:8px!important;opacity:1!important}
+#incomingCall[data-callapp="xiaohongshu"] .ic-b button.green{background:#ff2442!important}
+#incomingCall[data-callapp="xiaohongshu"] .ic-b button.red{background:#f1f1f4!important;color:#f03a37!important}
+#fullCall[data-callapp="xiaohongshu"] .ic-b.c347-util button{background:#f1f1f4!important;color:#33343a!important;backdrop-filter:none}
+#fullCall[data-callapp="xiaohongshu"] .ic-b button.red{background:#ff2442!important}
+#fullCall[data-callapp="xiaohongshu"] .ic-b.c347-util button.on{background:#1c1c1e!important;color:#fff!important}
+#fullCall[data-callapp="xiaohongshu"] #minimizeCall{background:#f1f1f4!important}
+#incomingCall[data-callapp="threads"],#fullCall[data-callapp="threads"]{background:#fff!important;color:#000!important}
+[data-callapp="threads"] .ic-av{width:92px!important;height:92px!important;border-radius:50%!important;margin-top:calc(env(safe-area-inset-top,0px) + 86px)!important}
+[data-callapp="threads"] .ic-name{font-size:24px!important;font-weight:700!important;margin-top:20px!important}
+[data-callapp="threads"] .ic-status{font-size:15px!important;color:#8a8a8e!important;margin-top:7px!important;opacity:1!important}
+#incomingCall[data-callapp="threads"] .ic-b button.green{background:#000!important}
+#incomingCall[data-callapp="threads"] .ic-b button.red{background:#fff!important;color:#000!important;border:1.5px solid #d9d9de!important}
+#fullCall[data-callapp="threads"] .ic-b.c347-util button{background:#f4f4f6!important;color:#000!important;backdrop-filter:none}
+#fullCall[data-callapp="threads"] .ic-b button.red{background:#000!important}
+#fullCall[data-callapp="threads"] .ic-b.c347-util button.on{background:#000!important;color:#fff!important}
+#fullCall[data-callapp="threads"] #minimizeCall{background:#f4f4f6!important}
+#incomingCall[data-callapp="weibo"],#fullCall[data-callapp="weibo"]{background:linear-gradient(180deg,#fdf3e7 0%,#f7f7f8 60%)!important;color:#1c1c1e!important}
+[data-callapp="weibo"] .ic-av{width:100px!important;height:100px!important;border-radius:50%!important;margin-top:calc(env(safe-area-inset-top,0px) + 82px)!important;box-shadow:0 0 0 3px #fff,0 0 0 5px #ffc98a!important}
+[data-callapp="weibo"] .ic-name{font-size:23px!important;font-weight:700!important;margin-top:22px!important}
+[data-callapp="weibo"] .ic-status{font-size:15px!important;color:#9a9aa2!important;margin-top:8px!important;opacity:1!important}
+#incomingCall[data-callapp="weibo"] .ic-b button.green{background:#ff8200!important}
+#fullCall[data-callapp="weibo"] .ic-b.c347-util button{background:#fff!important;color:#33343a!important;box-shadow:0 4px 14px rgba(0,0,0,.08);backdrop-filter:none}
+#fullCall[data-callapp="weibo"] .ic-b button.red{background:#ff8200!important}
+#fullCall[data-callapp="weibo"] .ic-b.c347-util button.on{background:#ff8200!important;color:#fff!important}
+#fullCall[data-callapp="weibo"] #minimizeCall{background:#fff!important;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+#incomingCall[data-callapp="moru"],#fullCall[data-callapp="moru"]{color:#2c2c34!important;background:radial-gradient(90% 55% at 15% 8%,rgba(255,214,224,.95) 0%,rgba(255,214,224,0) 60%),radial-gradient(90% 60% at 88% 30%,rgba(196,216,255,.95) 0%,rgba(196,216,255,0) 62%),linear-gradient(165deg,#e9e4f6 0%,#dfe9f7 55%,#f3e6ee 100%)!important}
+.c347-glasscard{order:1;display:flex;flex-direction:column;align-items:center;width:calc(100% - 56px);max-width:420px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.75);border-radius:32px;padding:34px 20px 30px;backdrop-filter:blur(18px);box-shadow:0 18px 44px rgba(90,90,140,.16);margin-top:calc(env(safe-area-inset-top,0px) + 74px);position:relative;z-index:2}
+.c347-glasscard .ic-av{margin-top:0!important}
+[data-callapp="moru"] .ic-av{width:92px!important;height:92px!important;border-radius:50%!important;box-shadow:0 0 0 3px rgba(255,255,255,.8)!important}
+[data-callapp="moru"] .ic-name{font-size:23px!important;font-weight:700!important;margin-top:18px!important}
+[data-callapp="moru"] .ic-status{font-size:14.5px!important;color:#6d6d7c!important;margin-top:7px!important;opacity:1!important}
+#incomingCall[data-callapp="moru"] .ic-b button.green{background:rgba(47,191,79,.88)!important;backdrop-filter:blur(10px)}
+#incomingCall[data-callapp="moru"] .ic-b button.red,#fullCall[data-callapp="moru"] .ic-b button.red{background:rgba(240,58,55,.88)!important;backdrop-filter:blur(10px)}
+#fullCall[data-callapp="moru"] .ic-b.c347-util button{background:rgba(255,255,255,.5)!important;color:#2c2c34!important;border:1px solid rgba(255,255,255,.8)!important}
+#fullCall[data-callapp="moru"] .ic-b.c347-util button.on{background:#2c2c34!important;color:#fff!important}
+#fullCall[data-callapp="moru"] #minimizeCall{background:rgba(255,255,255,.5)!important;border:1px solid rgba(255,255,255,.8)!important}
+#incomingCall[data-callapp="chuanxun"],#fullCall[data-callapp="chuanxun"]{background:#fbfcfd!important;color:#17202a!important}
+.c347-topbar{order:0;width:100%;display:flex;justify-content:space-between;align-items:center;z-index:3;position:relative;padding:calc(env(safe-area-inset-top,0px) + 10px) 24px 12px;font-size:15px;font-weight:600;border-bottom:1px solid #e8edf1}
+.c347-topbar span:last-child{color:#7c8a97;font-weight:400;font-size:13.5px}
+[data-callapp="chuanxun"] .ic-av{width:96px!important;height:96px!important;border-radius:50%!important;margin-top:76px!important}
+[data-callapp="chuanxun"] .ic-name{font-size:23px!important;font-weight:700!important;margin-top:20px!important}
+[data-callapp="chuanxun"] .ic-status{font-size:15px!important;color:#7c8a97!important;margin-top:8px!important;opacity:1!important}
+#incomingCall[data-callapp="chuanxun"] .ic-b button.green{background:#2f7fc4!important}
+#fullCall[data-callapp="chuanxun"] .ic-b.c347-util button{background:#edf2f6!important;color:#33424f!important;backdrop-filter:none}
+#fullCall[data-callapp="chuanxun"] .ic-b button.red{background:#2f7fc4!important}
+#fullCall[data-callapp="chuanxun"] .ic-b.c347-util button.on{background:#2f7fc4!important;color:#fff!important}
+#fullCall[data-callapp="chuanxun"] #minWrap{top:calc(env(safe-area-inset-top,0px) + 57px)}
+#fullCall[data-callapp="chuanxun"] #minimizeCall{background:#edf2f6!important}
+#incomingCall[data-callapp="zhenyu"],#fullCall[data-callapp="zhenyu"]{background:#f4f4f1!important;color:#26262a!important}
+[data-callapp="zhenyu"] .ic-av{width:92px!important;height:92px!important;border-radius:14px!important;margin-top:calc(env(safe-area-inset-top,0px) + 82px)!important;box-shadow:inset 0 0 0 1px #e6dbc2!important}
+[data-callapp="zhenyu"] .ic-name{font-size:22px!important;font-weight:700!important;margin-top:20px!important}
+[data-callapp="zhenyu"] .ic-status{font-size:14.5px!important;color:#9a9a94!important;margin-top:8px!important;opacity:1!important}
+#incomingCall[data-callapp="zhenyu"] .ic-b button,#fullCall[data-callapp="zhenyu"] .ic-b button{border-radius:20px!important}
+#incomingCall[data-callapp="zhenyu"] .ic-b button.green{background:#26262a!important;color:#f3e9d2!important}
+#incomingCall[data-callapp="zhenyu"] .ic-b button.red{background:#e9e9e4!important;color:#c93a36!important}
+#fullCall[data-callapp="zhenyu"] .ic-b.c347-util button{background:#fff!important;color:#4a4a4e!important;box-shadow:0 3px 12px rgba(0,0,0,.06);backdrop-filter:none}
+#fullCall[data-callapp="zhenyu"] .ic-b button.red{background:#26262a!important;color:#f3e9d2!important}
+#fullCall[data-callapp="zhenyu"] .ic-b.c347-util button.on{background:#f3e9d2!important;color:#26262a!important}
+#fullCall[data-callapp="zhenyu"] #minimizeCall{background:#fff!important;box-shadow:0 3px 12px rgba(0,0,0,.06);border-radius:12px}
+/*浅/深色(预览)*/
+#incomingCall[data-calltheme="light"][data-callapp="wechat"],#fullCall[data-calltheme="light"][data-callapp="wechat"]{background:radial-gradient(120% 70% at 50% 18%,#fff 0%,#f4f4f6 58%,#ececee 100%)!important;color:#1c1c1e!important}
+[data-calltheme="light"][data-callapp="wechat"] .ic-status{color:#8a8a92!important}
+[data-calltheme="light"] .c347-switchpill{background:#fff;color:#1c1c1e;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+#incomingCall[data-calltheme="light"][data-callapp="facetime"],#fullCall[data-calltheme="light"][data-callapp="facetime"]{background:linear-gradient(170deg,#fff 0%,#ececf0 72%)!important;color:#1c1c1e!important}
+[data-calltheme="light"][data-callapp="facetime"] .ic-status{color:#8a8a92!important}
+#fullCall[data-calltheme="light"][data-callapp="facetime"] .ic-b.c347-util button{background:rgba(0,0,0,.07)!important;color:#1c1c1e!important}
+#incomingCall[data-calltheme="light"][data-callapp="instagram"],#fullCall[data-calltheme="light"][data-callapp="instagram"],#incomingCall[data-calltheme="light"][data-callapp="douyin"],#fullCall[data-calltheme="light"][data-callapp="douyin"]{background:#fff!important;color:#1c1c1e!important}
+[data-calltheme="light"][data-callapp="instagram"] .ic-status,[data-calltheme="light"][data-callapp="douyin"] .ic-status{color:#8a8a92!important}
+#fullCall[data-calltheme="light"][data-callapp="instagram"] .ic-grid{background:rgba(244,244,246,.94);box-shadow:0 8px 28px rgba(0,0,0,.10)}
+#fullCall[data-calltheme="light"][data-callapp="instagram"] .ic-b.c347-util button{background:#e9e9ee!important;color:#1c1c1e!important}
+#fullCall[data-calltheme="light"]:not([data-callapp="original"]) .ic-b.c347-util button.on{background:#1c1c1e!important;color:#fff!important}
+#fullCall[data-calltheme="light"]:not([data-callapp="original"]) #minimizeCall{background:#f0f0f3!important;color:#33343a!important;backdrop-filter:none;box-shadow:none;border:0}
+#incomingCall[data-calltheme="dark"][data-callapp="xiaohongshu"],#fullCall[data-calltheme="dark"][data-callapp="xiaohongshu"]{background:linear-gradient(180deg,#2a1418 0%,#171114 58%)!important;color:#fff!important}
+[data-calltheme="dark"][data-callapp="xiaohongshu"] .ic-status{color:rgba(255,255,255,.6)!important}
+#fullCall[data-calltheme="dark"][data-callapp="xiaohongshu"] .ic-b.c347-util button,#incomingCall[data-calltheme="dark"][data-callapp="xiaohongshu"] .ic-b button.red{background:rgba(255,255,255,.14)!important;color:#fff!important}
+#incomingCall[data-calltheme="dark"][data-callapp="xiaohongshu"] .ic-b button.red{color:#ff6b81!important}
+#incomingCall[data-calltheme="dark"][data-callapp="threads"],#fullCall[data-calltheme="dark"][data-callapp="threads"]{background:#000!important;color:#fff!important}
+[data-calltheme="dark"][data-callapp="threads"] .ic-status{color:rgba(255,255,255,.6)!important}
+#incomingCall[data-calltheme="dark"][data-callapp="threads"] .ic-b button.green,#fullCall[data-calltheme="dark"][data-callapp="threads"] .ic-b button.red{background:#fff!important;color:#000!important}
+#incomingCall[data-calltheme="dark"][data-callapp="threads"] .ic-b button.red{background:#000!important;color:#fff!important;border-color:#3a3a3e!important}
+#fullCall[data-calltheme="dark"][data-callapp="threads"] .ic-b.c347-util button{background:#26262a!important;color:#fff!important}
+#incomingCall[data-calltheme="dark"][data-callapp="weibo"],#fullCall[data-calltheme="dark"][data-callapp="weibo"]{background:linear-gradient(180deg,#2a1d10 0%,#1a1a1c 60%)!important;color:#fff!important}
+[data-calltheme="dark"][data-callapp="weibo"] .ic-status{color:rgba(255,255,255,.6)!important}
+#fullCall[data-calltheme="dark"][data-callapp="weibo"] .ic-b.c347-util button{background:rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none}
+#incomingCall[data-calltheme="dark"][data-callapp="moru"],#fullCall[data-calltheme="dark"][data-callapp="moru"]{color:#f2f2f6!important;background:radial-gradient(90% 55% at 15% 8%,rgba(120,80,110,.9) 0%,rgba(120,80,110,0) 60%),radial-gradient(90% 60% at 88% 30%,rgba(70,90,140,.9) 0%,rgba(70,90,140,0) 62%),linear-gradient(165deg,#2c2a3c 0%,#232a3a 55%,#332733 100%)!important}
+[data-calltheme="dark"][data-callapp="moru"] .c347-glasscard{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+[data-calltheme="dark"][data-callapp="moru"] .ic-status{color:rgba(255,255,255,.68)!important}
+#fullCall[data-calltheme="dark"][data-callapp="moru"] .ic-b.c347-util button{background:rgba(255,255,255,.18)!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important}
+#incomingCall[data-calltheme="dark"][data-callapp="chuanxun"],#fullCall[data-calltheme="dark"][data-callapp="chuanxun"]{background:#141a20!important;color:#eef3f7!important}
+[data-calltheme="dark"][data-callapp="chuanxun"] .c347-topbar{border-bottom-color:#26313c}
+[data-calltheme="dark"][data-callapp="chuanxun"] .ic-status{color:rgba(255,255,255,.6)!important}
+#fullCall[data-calltheme="dark"][data-callapp="chuanxun"] .ic-b.c347-util button{background:#24313d!important;color:#eef3f7!important}
+#incomingCall[data-calltheme="dark"][data-callapp="zhenyu"],#fullCall[data-calltheme="dark"][data-callapp="zhenyu"]{background:#232326!important;color:#f3e9d2!important}
+[data-calltheme="dark"][data-callapp="zhenyu"] .ic-status{color:rgba(255,255,255,.58)!important}
+#incomingCall[data-calltheme="dark"][data-callapp="zhenyu"] .ic-b button.red{background:#343438!important;color:#ff8a84!important}
+#incomingCall[data-calltheme="dark"][data-callapp="zhenyu"] .ic-b button.green,#fullCall[data-calltheme="dark"][data-callapp="zhenyu"] .ic-b button.red{background:#f3e9d2!important;color:#26262a!important}
+#fullCall[data-calltheme="dark"][data-callapp="zhenyu"] .ic-b.c347-util button{background:#343438!important;color:#f3e9d2!important;box-shadow:none}
+#fullCall[data-calltheme="dark"]:not([data-callapp="original"]) #minimizeCall{background:rgba(255,255,255,.14)!important}
+/*视频控制条照预览控件*/
+#videoCall[data-callapp]:not([data-callapp="original"]) .call341-bar{align-items:flex-start!important;padding:0 28px!important}
+.c347-vb{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:#fff;min-width:58px}
+.c347-vb button{width:52px!important;height:52px!important}
+.c347-vb button svg{width:24px;height:24px;fill:currentColor}
+.c347-vb.c347-end button{width:62px!important;height:62px!important}
+.c347-vb.c347-end button svg{width:30px;height:30px;transform:rotate(135deg)}
+#videoCall[data-callapp="instagram"] .call341-bar{background:rgba(38,38,42,.88);border-radius:999px;left:22px!important;right:22px!important;padding:12px 18px!important;justify-content:center!important;gap:12px;backdrop-filter:blur(14px)}
+#videoCall[data-callapp="instagram"] .c347-vb{min-width:0}
+#videoCall[data-callapp="instagram"] .c347-vb span{display:none}
+#videoCall[data-callapp="instagram"] .c347-vb button{width:46px!important;height:46px!important}
+#videoCall[data-callapp="zhenyu"] .c347-vb button{border-radius:20px!important}
+.c347-probnum{width:64px;padding:6px;border-radius:8px;border:1px solid #ddd;text-align:center}
+
 </style></head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -17145,8 +17323,7 @@ callKind=kind;saveActiveCall();
 if(kind==='video'){showOverlay('fullCall',false);openVideo(false);setVcInput(true);if(!$('miniCall').classList.contains('hidden')){showOverlay('videoCall',false);syncMiniMeta()}}
 else{hideCam();showOverlay('videoCall',false);applyCallSkin();$('callStatus').textContent=currentCallClockText();$('minWrap').classList.remove('hidden');if($('miniCall').classList.contains('hidden'))showOverlay('fullCall',true);else syncMiniMeta()}
 }
-function startOutgoing(kind='voice',charId,app){try{if(window.__call341)__call341.apply(app||__call341.detect())}catch(e){}/*344*/
-if(callState)return toast('正在通话中');
+function startOutgoing(kind='voice',charId,app){if(callState)return toast('正在通话中');/*347一通电话*/try{if(window.__call341)__call341.apply(app||__call341.detect())}catch(e){}/*344*/
 const ch=charById(charId);
 if(!ch){pickChar('打给哪位梦角？',c=>startOutgoing(kind,c.id));return}
 CALL_CHAR=ch.id;
@@ -17194,8 +17371,7 @@ function callForceOn(){try{return ls('l_call_force')!=='0'}catch(e){return true}
 function callRingSec(){const v=Number(ls('l_call_ring_sec'));return ls('l_call_ring_sec')===null||isNaN(v)||v<0?0:v}
 function stopRingFx(){clearInterval(ringVibrateTimer);ringVibrateTimer=null;clearTimeout(ringFallbackTimer);ringFallbackTimer=null;ringNative=false;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}try{window.SiyuNative&&SiyuNative.stopIncomingCall&&SiyuNative.stopIncomingCall(ringCallId)}catch(e){}try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.getNotifications&&r.getNotifications({tag:'sy-incoming-call'})).then(ns=>ns&&ns.forEach(n=>n.close())).catch(()=>{})}catch(e){}}
 window.__syCallAction=function(act,id){if(id&&ringCallId&&id!==ringCallId)return;if(callState!=='ringing')return;hideInc();if(act==='accept')$('acceptCall').onclick();else if(act==='decline')$('declineCall').onclick();else if(act==='missed'){clearTimeout(ringTimeout);stopRingFx();hideInc();callState=null;logCall('missed',0);toast(cName(callChar())+' 的未接来电');if(activeScreen==='callScreen')renderRecents()}};
-function showIncoming(kind='voice',charId,app){try{if(window.__call341)__call341.apply(app||__call341.detect())}catch(e){}/*344*/
-if(callState)return false;
+function showIncoming(kind='voice',charId,app){if(callState)return false;/*347一通电话*/try{if(window.__call341)__call341.apply(app||__call341.detect())}catch(e){}/*344*/
 if(persistedActiveCall()){restoreActiveCall();return false}
 const _ic=charId?charById(charId):randomChar();if(!_ic)return;
 CALL_CHAR=_ic.id;
@@ -17432,9 +17608,9 @@ if(!last){pcSet('l_call_last',ch.id,String(Date.now()));continue}
 if(Date.now()-last<callInterval(ch.id)*1000)continue;
 pcSet('l_call_last',ch.id,String(Date.now()));
 const v=chance(callProb(ch.id)),d=chance(cfg('vid',ch.id));
-if(v&&d)showIncoming(Math.random()<.5?'voice':'video',ch.id);
-else if(v)showIncoming('voice',ch.id);
-else if(d)showIncoming('video',ch.id);
+if(v&&d)showIncoming(Math.random()<.5?'voice':'video',ch.id,pickCallApp347(ch.id));
+else if(v)showIncoming('voice',ch.id,pickCallApp347(ch.id));
+else if(d)showIncoming('video',ch.id,pickCallApp347(ch.id));
 if(callState)return;
 }
 },5000);
@@ -36953,9 +37129,11 @@ function wrap341(){
  var so=(typeof startOutgoing==='function')?startOutgoing:window.startOutgoing;
  var si=(typeof showIncoming==='function')?showIncoming:window.showIncoming;
  if(typeof so==='function'){var wso=function(kind,charId,app){
+   if(typeof callState!=='undefined'&&callState)return (typeof toast==='function')?toast('正在通话中'):undefined;/*347*/
    apply341(app||detect341());var r=so(kind,charId);apply341(cur341);return r};
   window.startOutgoing=wso;try{startOutgoing=wso}catch(e){}}
  if(typeof si==='function'){var wsi=function(kind,charId,app){
+   if(typeof callState!=='undefined'&&callState)return false;/*347*/
    apply341(app||detect341());var r=si(kind,charId);apply341(cur341);return r};
   window.showIncoming=wsi;try{showIncoming=wsi}catch(e){}}
 }
@@ -36972,7 +37150,7 @@ function cid341(app){
 }
 function choose341(app){
  var cid=cid341(app);
- function go(kind){apply341(app);
+ function go(kind){if(typeof callState!=='undefined'&&callState){if(typeof toast==='function')toast('正在通话中');return}/*347*/apply341(app);
   if(typeof startOutgoing==='function')startOutgoing(kind,cid,app)}
  if(typeof showModal==='function'&&typeof mel==='function'&&typeof btn==='function'){
   showModal(function(c){c.append(mel('h3','','打电话'));
@@ -37016,7 +37194,245 @@ else boot341();
 setTimeout(boot341,800);setTimeout(boot341,2500);
 })();
 
-/*SY_MAIN_END_20261231-341*/
+/*347 通话照预览原样 + 各APP来电概率 + 一通电话守卫*/
+(function(){
+var ICON347={
+phone:'<svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>',
+mic:'<svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15C7.1 11.36 6.68 11 6.19 11H6c-.55 0-1 .45-1 1 0 3.31 2.69 6.1 6 6.72V21c0 .55.45 1 1 1s1-.45 1-1v-2.28c3.31-.62 6-3.41 6-6.72 0-.55-.45-1-1-1h-.09z"/></svg>',
+speaker:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>',
+video:'<svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>',
+clock:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg>',
+msg:'<svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>',
+keypad:'<svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>',
+add:'<svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>',
+person:'<svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg>',
+sparkle:'<svg viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zm7 11l.9 3.1L23 17l-3.1.9L19 21l-.9-3.1L15 17l3.1-.9L19 13zM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15z"/></svg>',
+chev:'<svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>'};
+var APPS347=[['original','原本'],['wechat','微信'],['facetime','iMessage'],['instagram','Instagram'],['douyin','抖音'],['xiaohongshu','小红书'],['threads','Threads'],['weibo','微博'],['moru','moru'],['chuanxun','传讯'],['zhenyu','枕语']];
+var INC347={original:'邀请你语音通话',wechat:'邀请你语音通话',facetime:'FaceTime 音频…',instagram:'Instagram 音频通话',douyin:'邀请你进行语音通话',xiaohongshu:'邀请你语音通话',threads:'Threads 语音通话',weibo:'微博私信语音通话',moru:'moru 语音通话',chuanxun:'传讯语音通话',zhenyu:'枕语 · 语音通话'};
+function $(id){return document.getElementById(id)}
+function kind347(){try{return typeof callKind!=='undefined'?callKind:'voice'}catch(e){return 'voice'}}
+function saveOrig(el){if(el&&el.dataset.c347orig===undefined)el.dataset.c347orig=el.innerHTML}
+function restoreOrig(el){if(el&&el.dataset.c347orig!==undefined)el.innerHTML=el.dataset.c347orig}
+function wrap347(root,cls){
+ var av=root.querySelector('.ic-av');if(!av)return null;
+ var w=root.querySelector('.'+cls);
+ if(!w){w=document.createElement('div');w.className=cls;av.parentNode.insertBefore(w,av);w.appendChild(av)}
+ return w;
+}
+function unwrap347(root,cls){
+ var w=root.querySelector('.'+cls);if(!w)return;
+ while(w.firstChild)w.parentNode.insertBefore(w.firstChild,w);
+ w.remove();
+}
+function head347(root,app){
+ unwrap347(root,'c347-avatarwrap');unwrap347(root,'c347-glasscard');
+ var top=root.querySelector('.c347-topbar');if(top)top.remove();
+ if(app==='original')return;
+ if(app==='instagram')wrap347(root,'c347-avatarwrap');
+ if(app==='moru'){
+  var card=wrap347(root,'c347-glasscard');
+  var name=root.querySelector('.ic-name'),st=root.querySelector('.ic-status');
+  if(card&&name)card.appendChild(name);if(card&&st)card.appendChild(st);
+ }
+ if(app==='chuanxun'){
+  var bar=document.createElement('div');bar.className='c347-topbar';
+  bar.innerHTML='<span>传讯</span><span>'+(kind347()==='video'?'视频通话':'语音通话')+'</span>';
+  root.insertBefore(bar,root.firstChild);
+ }
+}
+function btnWrap347(root,sel){var b=root.querySelector(sel);return b?b.closest('.ic-b'):null}
+function setBtn347(wrap,icon,label,order,small,util){
+ if(!wrap)return;wrap.classList.remove('c347-hide');
+ wrap.classList.toggle('c347-small',!!small);wrap.classList.toggle('c347-util',!!util);
+ wrap.style.order=order;
+ var b=wrap.querySelector('button');saveOrig(b);b.innerHTML=ICON347[icon];
+ var s=wrap.querySelector('span');if(s){saveOrig(s);s.textContent=label}
+}
+function hide347(wrap){if(wrap){wrap.classList.add('c347-hide');wrap.style.order=''}}
+function injectBtn347(grid,id,icon,label,order){
+ var w=grid.querySelector('[data-c347inj="'+id+'"]');
+ if(!w){w=document.createElement('div');w.className='ic-b';w.setAttribute('data-c347inj',id);
+  w.innerHTML='<button type="button"></button><span></span>';grid.appendChild(w);
+  w.querySelector('button').onclick=function(){try{if(typeof toast==='function')toast('这个钮先不做事')}catch(e){}}}
+ setBtn347(w,icon,label,order,true,true);return w;
+}
+function incoming347(app){
+ var root=$('incomingCall');if(!root)return;head347(root,app);
+ var grid=root.querySelector('.ic-2');if(!grid)return;
+ var acc=btnWrap347(root,'#acceptCall'),dec=btnWrap347(root,'#declineCall');
+ grid.querySelectorAll('[data-c347inj]').forEach(hide347);
+ if(app==='original'){[acc,dec].forEach(function(w){if(w){w.classList.remove('c347-hide','c347-small','c347-util');w.style.order='';restoreOrig(w.querySelector('button'));restoreOrig(w.querySelector('span'))}});return}
+ var st=$('incStatus');if(st){var t=INC347[app]||INC347.original;if(kind347()==='video')t=t.replace('语音','视频').replace('音频','视频');st.textContent=t;st.style.fontSize='';st.style.opacity=''}
+ var decLabel=(app==='wechat'||app==='moru'||app==='zhenyu')?'挂断':'拒绝';
+ if(app==='facetime'){
+  injectBtn347(grid,'remind','clock','提醒我',1);
+  setBtn347(dec,'phone',decLabel,2,false,false);
+  setBtn347(acc,'phone','接听',3,false,false);
+  injectBtn347(grid,'msg','msg','信息',4);
+ }else if(app==='wechat'){
+  setBtn347(acc,'phone','接听',1,false,false);setBtn347(dec,'phone',decLabel,2,false,false);
+ }else{
+  setBtn347(dec,'phone',decLabel,1,false,false);setBtn347(acc,'phone','接听',2,false,false);
+ }
+}
+function full347(app){
+ var root=$('fullCall');if(!root)return;head347(root,app);
+ var grid=root.querySelector('.ic-grid');if(!grid)return;
+ var wraps=[].slice.call(grid.querySelectorAll(':scope > .ic-b'));
+ var speaker=wraps[0],sw=wraps[1],mic=wraps[2],more=wraps[3],hang=wraps[4],key=wraps[5];
+ if(hang)hang.classList.add('c347-hangup');
+ var pill=root.querySelector('.c347-switchpill');
+ var min=$('minimizeCall');
+ if(app==='original'){
+  wraps.forEach(function(w){w.classList.remove('c347-hide','c347-small','c347-util');w.style.order='';restoreOrig(w.querySelector('button'));restoreOrig(w.querySelector('span'))});
+  grid.querySelectorAll('[data-c347inj]').forEach(hide347);
+  if(pill)pill.classList.add('c347-hide');
+  if(min){restoreOrig(min);min.removeAttribute('aria-label')}
+  return;
+ }
+ if(min){saveOrig(min);min.innerHTML=ICON347.chev;min.setAttribute('aria-label','缩小')}
+ grid.querySelectorAll('[data-c347inj]').forEach(hide347);
+ if(pill)pill.classList.add('c347-hide');
+ var video=kind347()==='video';
+ if(app==='wechat'){
+  if(!pill){pill=document.createElement('button');pill.type='button';pill.className='c347-switchpill';
+   pill.onclick=function(){var b=$('switchVideoCall');if(b)b.click()};
+   root.insertBefore(pill,grid)}
+  pill.classList.remove('c347-hide');
+  pill.innerHTML=ICON347.video+(video?'切换到语音通话':'切换到视频通话');
+  setBtn347(speaker,'speaker','免提',1,true,true);
+  setBtn347(hang,'phone','挂断',2,false,false);
+  setBtn347(mic,'mic','静音',3,true,true);
+  hide347(sw);hide347(more);hide347(key);
+ }else if(app==='facetime'){
+  setBtn347(mic,'mic','静音',1,false,true);
+  setBtn347(key,'keypad','键盘',2,false,true);
+  setBtn347(speaker,'speaker','扬声器',3,false,true);
+  setBtn347(more,'add','添加',4,false,true);
+  setBtn347(sw,'video','FaceTime',5,false,true);
+  injectBtn347(grid,'contacts','person','通讯录',6).classList.remove('c347-small');
+  setBtn347(hang,'phone','结束',7,false,false);
+ }else if(app==='instagram'){
+  setBtn347(mic,'mic','静音',1,true,true);
+  if(video)setBtn347(sw,'video','摄像头',2,true,true);else hide347(sw);
+  setBtn347(speaker,'speaker','扬声器',3,true,true);
+  injectBtn347(grid,'sparkle','sparkle','特效',4);
+  setBtn347(hang,'phone','挂断',5,true,false);
+  hide347(more);hide347(key);
+ }else{
+  setBtn347(mic,'mic','静音',1,true,true);
+  if(video)setBtn347(sw,'video','摄像头',2,true,true);else hide347(sw);
+  setBtn347(hang,'phone','挂断',3,false,false);
+  setBtn347(speaker,'speaker','扬声器',4,true,true);
+  hide347(more);hide347(key);
+ }
+}
+function videoBar347(app){
+ var vc=$('videoCall');if(!vc)return;
+ var bar=vc.querySelector('.call341-bar');if(!bar||app==='original')return;
+ var sig=app+'|'+kind347();
+ if(bar.dataset.c347sig===sig)return;bar.dataset.c347sig=sig;
+ function vb(act,icon,label,end){
+  return '<div class="c347-vb'+(end?' c347-end':'')+'"><button data-c341="'+act+'" aria-label="'+label+'"'+(end?' class="red"':'')+'>'+ICON347[icon]+'</button><span>'+label+'</span></div>';
+ }
+ if(app==='wechat')bar.innerHTML=vb('speaker','speaker','免提')+vb('end','phone','挂断',1)+vb('mute','mic','静音');
+ else if(app==='instagram')bar.innerHTML=vb('mute','mic','静音')+vb('voice','video','摄像头')+vb('speaker','speaker','扬声器')+vb('sparkle','sparkle','特效')+vb('end','phone','挂断',1);
+ else bar.innerHTML=vb('mute','mic','静音')+vb('voice','video','摄像头')+vb('end','phone','挂断',1)+vb('speaker','speaker','扬声器');
+}
+function apply347(app){
+ try{
+  if(!app&&window.__call341)app=__call341.get();
+  if(!INC347[app])app='original';
+  incoming347(app);full347(app);videoBar347(app);
+ }catch(e){}
+ return app;
+}
+/*各APP来电概率:相对权重,按梦角存;0=不从这个APP来电*/
+function probCid347(){var s=$('callCharSel');return s?s.value:null}
+function probRead347(cid){
+ var raw=null;
+ try{raw=(typeof pcGetOwn==='function'&&cid)?pcGetOwn('l_call_app_prob347',cid):ls('l_call_app_prob347')}catch(e){}
+ try{var o=JSON.parse(raw||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}
+}
+function probWrite347(cid,obj){
+ try{if(typeof pcSet==='function'&&cid)pcSet('l_call_app_prob347',cid,JSON.stringify(obj));
+ else if(typeof lsSet==='function')lsSet('l_call_app_prob347',JSON.stringify(obj))}catch(e){}
+}
+function pick347(cid){
+ var o=probRead347(cid),total=0,items=[];
+ APPS347.forEach(function(a){var v=o[a[0]]===undefined?10:Math.max(0,Math.min(100,Number(o[a[0]])||0));items.push([a[0],v]);total+=v});
+ if(!total)return 'original';
+ var r=Math.random()*total;
+ for(var i=0;i<items.length;i++){r-=items[i][1];if(r<0)return items[i][0]}
+ return 'original';
+}
+window.pickCallApp347=pick347;
+function settings347(){
+ var cp=$('callProb'),vp=$('vidProb');if(!cp||!vp||$('callAppProb347'))return;
+ [['callProb','callProbVal','callProbNum347'],['vidProb','vidProbVal','vidProbNum347']].forEach(function(cfg){
+  var slider=$(cfg[0]);if(!slider||$(cfg[2]))return;
+  var num=document.createElement('input');num.id=cfg[2];num.type='number';num.min='0';num.max='100';num.step='1';num.inputMode='numeric';num.className='c347-probnum';num.value=slider.value;
+  slider.parentNode.appendChild(num);
+  num.addEventListener('input',function(){if(num.value==='')return;var v=Math.max(0,Math.min(100,Number(num.value)||0));slider.value=v;slider.dispatchEvent(new Event('input',{bubbles:true}))});
+  num.addEventListener('change',function(){var v=Math.max(0,Math.min(100,Number(num.value)||0));num.value=v;slider.value=v;slider.dispatchEvent(new Event('input',{bubbles:true}))});
+ });
+ var box=document.createElement('div');box.id='callAppProb347';
+ box.style.cssText='margin-top:14px;border-top:1px solid #eee;padding-top:12px';
+ box.innerHTML='<div style="font-size:13px;font-weight:600">各 APP 来电概率</div>'+
+  '<div style="font-size:12px;color:#999;line-height:1.7;margin-top:4px">他主动来电时从哪个 APP 打，按这里的相对权重抽；0 = 不从这个 APP 来电。改完自动保存。</div>';
+ APPS347.forEach(function(a){
+  var row=document.createElement('div');row.className='range-line';
+  row.innerHTML='<span style="font-size:13px">'+a[1]+'</span>';
+  var slider=document.createElement('input');slider.type='range';slider.min='0';slider.max='100';slider.step='1';slider.value='10';
+  slider.setAttribute('data-c347app',a[0]);
+  var val=document.createElement('b');val.textContent='10%';
+  var num=document.createElement('input');num.type='number';num.min='0';num.max='100';num.step='1';num.inputMode='numeric';num.className='c347-probnum';num.value='10';
+  num.setAttribute('data-c347appnum',a[0]);
+  function save(v){v=Math.max(0,Math.min(100,Number(v)||0));slider.value=v;num.value=v;val.textContent=v+'%';
+   var cid=probCid347(),o=probRead347(cid);o[a[0]]=v;probWrite347(cid,o)}
+  slider.addEventListener('input',function(){save(slider.value)});
+  num.addEventListener('input',function(){if(num.value!=='')save(num.value)});
+  num.addEventListener('change',function(){save(num.value)});
+  row.appendChild(slider);row.appendChild(val);row.appendChild(num);box.appendChild(row);
+ });
+ var anchor=vp.closest('.range-line')||vp.parentNode;
+ anchor.parentNode.insertBefore(box,anchor.nextSibling);
+ syncSettings347();
+}
+function syncSettings347(){
+ try{
+  [['callProb','callProbNum347'],['vidProb','vidProbNum347']].forEach(function(cfg){
+   var s=$(cfg[0]),n=$(cfg[1]);if(s&&n&&document.activeElement!==n)n.value=s.value});
+  var box=$('callAppProb347');if(!box)return;
+  var o=probRead347(probCid347());
+  box.querySelectorAll('[data-c347app]').forEach(function(slider){
+   var app=slider.getAttribute('data-c347app');
+   var v=o[app]===undefined?10:Math.max(0,Math.min(100,Number(o[app])||0));
+   if(document.activeElement!==slider)slider.value=v;
+   var row=slider.parentNode,val=row.querySelector('b'),num=row.querySelector('[data-c347appnum]');
+   if(val)val.textContent=v+'%';if(num&&document.activeElement!==num)num.value=v;
+  });
+ }catch(e){}
+}
+function boot347(){
+ settings347();apply347();
+ if(window.__call341&&!window.__call341.__c347){
+  var origApply=window.__call341.apply;
+  window.__call341.apply=function(app){var r=origApply(app);apply347(r);return r};
+  window.__call341.__c347=1;
+ }
+}
+window.__call347={apply:apply347,pick:pick347,settings:settings347};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot347);else boot347();
+setTimeout(boot347,900);setTimeout(boot347,2600);
+setInterval(function(){settings347();syncSettings347();
+ var inc=$('incomingCall'),full=$('fullCall'),vc=$('videoCall');
+ if((inc&&!inc.classList.contains('hidden'))||(full&&!full.classList.contains('hidden'))||(vc&&!vc.classList.contains('hidden')))apply347();
+},1200);
+})();
+
+/*SY_MAIN_END_20261231-342*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37092,7 +37508,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-341',SY_SW_VER=500;
+var SY_VERSION='20261226-342',SY_SW_VER=501;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
