@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-342">
+<meta name="sy-version" content="20261226-343">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -269,7 +269,7 @@ button{cursor:pointer}
 .sy-ref-badge{flex:none;align-self:flex-start;margin-top:11px;width:18px;height:18px;border-radius:50%;background:#fa5151;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;line-height:1}
 .chat-message.mine:has(>.sy-ref-badge)>.av{order:1}.chat-message.mine:has(>.sy-ref-badge)>*:nth-child(3){order:2}.chat-message.mine>.sy-ref-badge{order:3}
 .dm-row.me>.sy-ref-badge{order:3}.dm-row.me>*:nth-child(2){order:1}.dm-row.me>*:nth-child(3){order:2}
-.im-row.mine:has(>.sy-ref-badge),.ig-row.mine:has(>.sy-ref-badge){flex-direction:row;align-items:flex-start;justify-content:flex-end;gap:6px}
+.im-row.mine:has(>.sy-ref-badge),.ig-row.mine:has(>.sy-ref-badge){flex-direction:row!important;align-items:flex-start!important;justify-content:flex-end!important;gap:6px}/*348 拒收红点仍在气泡旁*/
 .moru-row.mine>.sy-ref-badge{margin-right:6px;margin-top:10px}
 .th-post>.th-rail{order:1}.th-post>.sy-ref-badge{order:2!important;margin-top:14px}.th-post>.th-main{order:3}
 #thBody .chat-sys{margin:0;padding:10px 14px;line-height:1.5;border-bottom:1px solid #ededed;background:#fff}
@@ -680,8 +680,8 @@ button{cursor:pointer}
 .im-typing-sub{font-size:10px;color:#8e8e93;min-height:12px}
 .im-body{flex:1;min-height:0;overflow:auto;padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px}
 .im-row{display:flex}.im-row.mine{justify-content:flex-end}
-.im-b{max-width:76%;padding:8px 13px;border-radius:18px;font-size:15px;line-height:1.4;overflow-wrap:anywhere;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:background .15s,color .15s}
-.im-quote{margin-top:5px;padding:4px 8px;border-radius:10px;font-size:12px;line-height:1.35;background:#00000012}
+.im-b{max-width:76%;padding:7px 12px;border-radius:18px;font-size:13.5px;line-height:1.4;/*348c iMessage字号调小,微信不动*/overflow-wrap:anywhere;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:background .15s,color .15s}
+.im-quote{margin-top:5px;padding:4px 8px;border-radius:10px;font-size:11.5px;line-height:1.35;background:#00000012}
 .im-row.mine .im-quote{background:#ffffff2e}
 .im-stkcol{display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:76%;min-width:0}
 .im-stkcol.mine{align-items:flex-end}
@@ -11079,6 +11079,65 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 #videoCall[data-callapp="zhenyu"] .c347-vb button{border-radius:20px!important}
 .c347-probnum{width:64px;padding:6px;border-radius:8px;border:1px solid #ddd;text-align:center}
 
+/*348 视频关摄像头头像:非原本APP不全屏立绘,头像居中如关镜头;无对话框/输入框;按钮同大小*/
+#videoCall[data-callapp]:not([data-callapp="original"]){color:#fff!important}
+#videoCall[data-callapp="wechat"]:not([data-callapp="original"]){background:radial-gradient(120% 70% at 50% 18%,#4c4c50 0%,#2e2e32 55%,#232327 100%)!important}
+#videoCall[data-callapp="facetime"]:not([data-callapp="original"]){background:linear-gradient(170deg,#3d4149 0%,#191b1f 70%)!important}
+#videoCall[data-callapp="instagram"]:not([data-callapp="original"]){background:radial-gradient(110% 60% at 50% 0%,#2c2c30 0%,#000 65%)!important}
+#videoCall[data-callapp="douyin"]:not([data-callapp="original"]){background:#000!important}
+#videoCall[data-callapp="xiaohongshu"]:not([data-callapp="original"]){background:linear-gradient(180deg,#fff5f5 0%,#fff 55%)!important;color:#1c1c1e!important}
+#videoCall[data-callapp="threads"]:not([data-callapp="original"]){background:#fff!important;color:#000!important}
+#videoCall[data-callapp="weibo"]:not([data-callapp="original"]){background:linear-gradient(180deg,#fdf3e7 0%,#f7f7f8 60%)!important;color:#1c1c1e!important}
+#videoCall[data-callapp="moru"]:not([data-callapp="original"]){color:#2c2c34!important;background:radial-gradient(90% 55% at 15% 8%,rgba(255,214,224,.95) 0%,rgba(255,214,224,0) 60%),radial-gradient(90% 60% at 88% 30%,rgba(196,216,255,.95) 0%,rgba(196,216,255,0) 62%),linear-gradient(165deg,#e9e4f6 0%,#dfe9f7 55%,#f3e6ee 100%)!important}
+#videoCall[data-callapp="chuanxun"]:not([data-callapp="original"]){background:#fbfcfd!important;color:#17202a!important}
+#videoCall[data-callapp="zhenyu"]:not([data-callapp="original"]){background:#f4f4f1!important;color:#26262a!important}
+#videoCall[data-calltheme="light"][data-callapp="wechat"]:not([data-callapp="original"]){background:radial-gradient(120% 70% at 50% 18%,#fff 0%,#f4f4f6 58%,#ececee 100%)!important;color:#1c1c1e!important}
+#videoCall[data-calltheme="light"][data-callapp="facetime"]:not([data-callapp="original"]){background:linear-gradient(170deg,#fff 0%,#ececf0 72%)!important;color:#1c1c1e!important}
+#videoCall[data-calltheme="light"][data-callapp="instagram"]:not([data-callapp="original"]),#videoCall[data-calltheme="light"][data-callapp="douyin"]:not([data-callapp="original"]){background:#fff!important;color:#1c1c1e!important}
+#videoCall[data-calltheme="dark"][data-callapp="xiaohongshu"]:not([data-callapp="original"]){background:linear-gradient(180deg,#2a1418 0%,#171114 58%)!important;color:#fff!important}
+#videoCall[data-calltheme="dark"][data-callapp="threads"]:not([data-callapp="original"]){background:#000!important;color:#fff!important}
+#videoCall[data-calltheme="dark"][data-callapp="weibo"]:not([data-callapp="original"]){background:linear-gradient(180deg,#2a1d10 0%,#1a1a1c 60%)!important;color:#fff!important}
+#videoCall[data-calltheme="dark"][data-callapp="moru"]:not([data-callapp="original"]){color:#f2f2f6!important;background:radial-gradient(90% 55% at 15% 8%,rgba(120,80,110,.9) 0%,rgba(120,80,110,0) 60%),radial-gradient(90% 60% at 88% 30%,rgba(70,90,140,.9) 0%,rgba(70,90,140,0) 62%),linear-gradient(165deg,#2c2a3c 0%,#232a3a 55%,#332733 100%)!important}
+#videoCall[data-calltheme="dark"][data-callapp="chuanxun"]:not([data-callapp="original"]){background:#141a20!important;color:#eef3f7!important}
+#videoCall[data-calltheme="dark"][data-callapp="zhenyu"]:not([data-callapp="original"]){background:#232326!important;color:#f3e9d2!important}
+#videoCall[data-callapp]:not([data-callapp="original"]) .vc-stage{position:absolute!important;inset:0!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;padding-top:calc(env(safe-area-inset-top,0px) + 92px)!important}
+#videoCall[data-callapp]:not([data-callapp="original"]) #vcPortrait{object-fit:cover!important;flex:none!important;position:relative;z-index:2}
+#videoCall[data-callapp="wechat"]:not([data-callapp="original"]) #vcPortrait{width:76px!important;height:76px!important;border-radius:10px!important}
+#videoCall[data-callapp="facetime"]:not([data-callapp="original"]) #vcPortrait{width:96px!important;height:96px!important;border-radius:50%!important}
+#videoCall[data-callapp="instagram"]:not([data-callapp="original"]) #vcPortrait{width:104px!important;height:104px!important;border-radius:50%!important;box-shadow:0 0 0 3px #000,0 0 0 6px #d62976!important}
+#videoCall[data-callapp="douyin"]:not([data-callapp="original"]) #vcPortrait{width:100px!important;height:100px!important;border-radius:50%!important;box-shadow:-3px 0 0 rgba(37,244,238,.55),3px 0 0 rgba(254,44,85,.55)!important}
+#videoCall[data-callapp="xiaohongshu"]:not([data-callapp="original"]) #vcPortrait{width:100px!important;height:100px!important;border-radius:50%!important;box-shadow:0 0 0 3px #fff,0 0 0 5px #ffb9c6!important}
+#videoCall[data-callapp="threads"]:not([data-callapp="original"]) #vcPortrait{width:92px!important;height:92px!important;border-radius:50%!important}
+#videoCall[data-callapp="weibo"]:not([data-callapp="original"]) #vcPortrait{width:100px!important;height:100px!important;border-radius:50%!important;box-shadow:0 0 0 3px #fff,0 0 0 5px #ffc98a!important}
+#videoCall[data-callapp="moru"]:not([data-callapp="original"]) #vcPortrait{width:92px!important;height:92px!important;border-radius:50%!important;box-shadow:0 0 0 3px rgba(255,255,255,.8)!important}
+#videoCall[data-callapp="chuanxun"]:not([data-callapp="original"]) #vcPortrait{width:96px!important;height:96px!important;border-radius:50%!important}
+#videoCall[data-callapp="zhenyu"]:not([data-callapp="original"]) #vcPortrait{width:92px!important;height:92px!important;border-radius:14px!important;box-shadow:inset 0 0 0 1px #e6dbc2!important}
+#videoCall[data-callapp]:not([data-callapp="original"]) .vc-top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:16px;right:16px;z-index:6;padding:0!important;background:none!important;color:inherit!important;display:flex;justify-content:space-between;align-items:center}
+#videoCall[data-callapp]:not([data-callapp="original"]) .vc-min-btn{background:rgba(127,127,140,.18)!important;color:inherit!important;border:0;border-radius:999px;padding:8px 14px;font-size:13px;backdrop-filter:blur(8px)}
+.c347-vcmeta{position:relative;z-index:2;text-align:center;margin-top:20px;color:inherit}
+.c347-vcmeta .cname{display:block;font-size:20px;font-weight:700;word-break:break-word}
+#videoCall[data-callapp="facetime"]:not([data-callapp="original"]) .c347-vcmeta .cname{font-size:24px}
+#videoCall[data-callapp="wechat"]:not([data-callapp="original"]) .c347-vcmeta .cname{font-size:21px;font-weight:600}
+.c347-vcmeta .vc-clock{font-size:13px;opacity:.65;margin-top:6px;font-variant-numeric:tabular-nums}
+#videoCall[data-callapp]:not([data-callapp="original"]) .vc-box,#videoCall[data-callapp]:not([data-callapp="original"]) .vc-input{display:none!important}
+#videoCall[data-callapp]:not([data-callapp="original"]) .vc-self{top:calc(env(safe-area-inset-top,0px) + 56px)!important}
+#videoCall[data-callapp]:not([data-callapp="original"]) .call341-bar{bottom:calc(36px + env(safe-area-inset-bottom,0px))!important;align-items:flex-start!important}
+#videoCall[data-callapp]:not([data-callapp="original"]) .c347-vb{color:inherit!important}
+#videoCall[data-callapp]:not([data-callapp="original"]) .c347-vb button{width:62px!important;height:62px!important;background:rgba(255,255,255,.18)!important;color:#fff!important}
+#videoCall[data-callapp]:not([data-callapp="original"]) .c347-vb.c347-end button{width:62px!important;height:62px!important;background:#f03a37!important;color:#fff!important}
+#videoCall[data-callapp]:not([data-callapp="original"]) .c347-vb button svg{width:28px;height:28px}
+#videoCall[data-callapp="xiaohongshu"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-callapp="threads"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-callapp="weibo"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-callapp="moru"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-callapp="chuanxun"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-callapp="zhenyu"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-calltheme="light"]:not([data-callapp="original"]) .c347-vb button{background:#f1f1f4!important;color:#33343a!important}
+#videoCall[data-callapp="xiaohongshu"]:not([data-callapp="original"]) .c347-vb.c347-end button{background:#ff2442!important;color:#fff!important}
+#videoCall[data-callapp="threads"]:not([data-callapp="original"]) .c347-vb.c347-end button{background:#000!important;color:#fff!important}
+#videoCall[data-callapp="weibo"]:not([data-callapp="original"]) .c347-vb.c347-end button{background:#ff8200!important;color:#fff!important}
+#videoCall[data-callapp="chuanxun"]:not([data-callapp="original"]) .c347-vb.c347-end button{background:#2f7fc4!important;color:#fff!important}
+#videoCall[data-callapp="zhenyu"]:not([data-callapp="original"]) .c347-vb.c347-end button{background:#26262a!important;color:#f3e9d2!important}
+#videoCall[data-callapp="instagram"]:not([data-callapp="original"]) .c347-vb button{width:46px!important;height:46px!important;background:rgba(255,255,255,.14)!important;color:#fff!important}
+#videoCall[data-callapp="instagram"]:not([data-callapp="original"]) .c347-vb.c347-end button{width:46px!important;height:46px!important;background:#f03a37!important;color:#fff!important}
+#videoCall[data-calltheme="dark"][data-callapp="xiaohongshu"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-calltheme="dark"][data-callapp="threads"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-calltheme="dark"][data-callapp="weibo"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-calltheme="dark"][data-callapp="moru"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-calltheme="dark"][data-callapp="chuanxun"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-calltheme="dark"][data-callapp="zhenyu"]:not([data-callapp="original"]) .c347-vb button{background:rgba(255,255,255,.16)!important;color:#fff!important}
+#videoCall[data-calltheme="dark"][data-callapp="threads"]:not([data-callapp="original"]) .c347-vb.c347-end button{background:#fff!important;color:#000!important}
+#videoCall[data-calltheme="dark"][data-callapp="zhenyu"]:not([data-callapp="original"]) .c347-vb.c347-end button{background:#f3e9d2!important;color:#26262a!important}
+
 </style></head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -14824,9 +14883,17 @@ im.src=r.result;
 r.readAsDataURL(file);
 });
 }
-function pickImg(max,cb){
+function pickImg(max,cb){/*348 选图框入DOM:iOS里没入DOM的file input点不开/不回呼,APP内换背景失败*/
 const i=document.createElement('input');i.type='file';i.accept='image/*';
-i.onchange=async()=>{const f=i.files[0];if(!f)return;try{cb(await readImage(f,max))}catch{toast('图片读取失败')}};
+i.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+document.body.appendChild(i);
+const done=()=>setTimeout(()=>{try{i.remove()}catch(e){}},300);
+i.onchange=async()=>{const f=i.files&&i.files[0];if(!f){done();return}
+ try{cb(await readImage(f,max))}
+ catch(e1){try{const r=new FileReader();r.onload=()=>cb(r.result);r.onerror=()=>toast('图片读取失败');r.readAsDataURL(f)}
+  catch(e2){toast('图片读取失败')}}
+ done();i.value=''};
+i.oncancel=done;setTimeout(done,120000);
 i.click();
 }
 
@@ -14913,8 +14980,8 @@ const pv=mel('div','pv');const cur=pcGet('l_chat_wall',chatWallCharId);
 if(cur)pv.style.backgroundImage='url("'+cur+'")';else pv.textContent='预设背景';
 const nm=mel('div','name');nm.textContent='微信聊天背景';
 const btns=mel('div','btns');
-const pick=mel('button','','选择');pick.onclick=()=>pickImg(1200,v=>{pcSet('l_chat_wall',chatWallCharId,v);applyWalls();renderChatWallRow();toast('微信聊天背景已更新')});
-const clr=mel('button','','预设');clr.onclick=()=>{pcSet('l_chat_wall',chatWallCharId,'');applyWalls();renderChatWallRow();toast('已恢复预设聊天背景')};
+const pick=mel('button','','选择');pick.onclick=()=>pickImg(1200,v=>{pcSet('l_chat_wall',chatWallCharId,v);lsSet('l_cbg_wx_'+chatWallCharId,v);applyWalls();renderChatWallRow();toast('微信聊天背景已更新')});/*348 同步*/
+const clr=mel('button','','预设');clr.onclick=()=>{pcSet('l_chat_wall',chatWallCharId,'');lsSet('l_cbg_wx_'+chatWallCharId,'');applyWalls();renderChatWallRow();toast('已恢复预设聊天背景')};/*348 同步*/
 btns.append(pick,clr);wrap.append(pv,nm,btns);box.append(wrap);
 const moruWrap=mel('div','pickrow');
 const moruWallVal=pcGetOwn('l_moru_wall',chatWallCharId);
@@ -25075,14 +25142,18 @@ saveWb();if(activeScreen==='weiboScreen')renderWeibo();
 
 /* ================= 通用：多图 / 灯箱 / 轮播 ================= */
 function postImgs(p){return Array.isArray(p.imgs)&&p.imgs.length?p.imgs:(p.img?[p.img]:[])}
-function pickImgs(max,limit,cb){
+function pickImgs(max,limit,cb){/*348 同pickImg:入DOM*/
 const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;
+i.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+document.body.appendChild(i);
+const done=()=>setTimeout(()=>{try{i.remove()}catch(e){}},300);
 i.onchange=async()=>{
-const fs=Array.from(i.files||[]).slice(0,limit);if(!fs.length)return;
+const fs=Array.from(i.files||[]).slice(0,limit);done();if(!fs.length)return;
 const out=[];
-for(const f of fs){try{out.push(await readImage(f,max))}catch(e){}}
+for(const f of fs){try{out.push(await readImage(f,max))}catch(e){try{if(f.size<=3*1024*1024)out.push(await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)}))}catch(e2){}}}
 if(out.length)cb(out);else toast('图片读取失败');
 };
+i.oncancel=done;setTimeout(done,180000);
 i.click();
 }
 function multiImgPicker(limit,max){
@@ -26347,7 +26418,7 @@ c.append(r);
 
 try{$('imPickWall').onclick=()=>{
 pickImg(1200,v=>{
-pcSet('l_im_wall',(imChar()||{}).id,v);
+pcSet('l_im_wall',(imChar()||{}).id,v);lsSet('l_cbg_im_'+((imChar()||{}).id||''),v);/*348 同步*/
 applyWalls();
 renderImInfoPage();
 toast('iMessage 聊天背景已更新');
@@ -26356,7 +26427,7 @@ toast('iMessage 聊天背景已更新');
 }catch(__e){__rep(__e,8945)}
 
 try{$('imClearWall').onclick=()=>{
-pcSet('l_im_wall',(imChar()||{}).id,'');
+pcSet('l_im_wall',(imChar()||{}).id,'');lsSet('l_cbg_im_'+((imChar()||{}).id||''),'');/*348 同步*/
 applyWalls();
 renderImInfoPage();
 toast('已恢复默认聊天背景');
@@ -28696,8 +28767,8 @@ bd.append(row);
 const g=mel('div','im-cell-group');g.style.marginTop='12px';
 const cell=(t,f,cls)=>{const b=mel('button','im-cell'+(cls?' '+cls:''));b.append(mel('span','',t),mel('span','','›'));b.onclick=f;g.append(b)};
 {const pr=mel('div','im-cell pin-cell');const lb=mel('label','pin-sw');const ck=mel('input');ck.type='checkbox';ck.checked=pinGet('ig_'+_ck);ck.onchange=()=>{pinSet('ig_'+_ck,ck.checked);toast(ck.checked?'已置顶该聊天室':'已取消置顶')};lb.append(ck,mel('i'));pr.append(mel('span','','置顶聊天室'),lb);g.append(pr)}
-cell('更换聊天背景',()=>pickImg(1200,v=>{pcSet('l_ig_bg',(igChar()||{}).id,v);try{renderIgChat()}catch(e){}toast('聊天背景已更新')}));
-cell('恢复默认背景',()=>{pcSet('l_ig_bg',(igChar()||{}).id,'');try{renderIgChat()}catch(e){}toast('已恢复默认背景')});
+cell('更换聊天背景',()=>pickImg(1200,v=>{pcSet('l_ig_bg',(igChar()||{}).id,v);lsSet('l_cbg_ig_'+((igChar()||{}).id||''),v);try{renderIgChat()}catch(e){}try{if(window.__cbgApply)window.__cbgApply()}catch(e){}toast('聊天背景已更新')}));/*348 同步*/
+cell('恢复默认背景',()=>{pcSet('l_ig_bg',(igChar()||{}).id,'');lsSet('l_cbg_ig_'+((igChar()||{}).id||''),'');try{renderIgChat()}catch(e){}try{if(window.__cbgApply)window.__cbgApply()}catch(e){}toast('已恢复默认背景')});/*348 同步*/
 cell('清空聊天记录',()=>{if(confirm('确定清空 Instagram 聊天记录？')){IG.chats[_ck]=[];saveIg();toast('已清空')}},'danger');
 bd.append(g);
 const card=mel('div','settings-card');card.style.marginTop='12px';
@@ -35820,7 +35891,7 @@ function color326(cfg,title,key,colors){
   +'</div><button class="na150b-cancel" id="na326ColorOff">恢复默认</button></div>',
  function(body){
   body.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){
-   set[key]=b.dataset.c;saveSet326(cfg,set);dyStyle326(cfg.cid);toast150('已更换');color326(cfg,title,key,colors);};});
+   set[key]=b.dataset.c;saveSet326(cfg,set);if(key==='bg'){try{lsSet('l_cbg_'+cfg.app326+'_'+cfg.cid,'');if(window.__cbgApply)window.__cbgApply()}catch(e){}}dyStyle326(cfg.cid);/*348 颜色与图片互斥*/toast150('已更换');color326(cfg,title,key,colors);};});
   body.querySelector('#na326ColorOff').onclick=function(){delete set[key];saveSet326(cfg,set);dyStyle326(cfg.cid);toast150('已恢复默认');color326(cfg,title,key,colors);};
  });
 }
@@ -37330,6 +37401,12 @@ function full347(app){
 }
 function videoBar347(app){
  var vc=$('videoCall');if(!vc)return;
+ /*348 视频:名字/计时移到头像下方;原本移回顶栏*/
+ var mid=vc.querySelector('.vc-top-mid'),stage=vc.querySelector('.vc-stage'),top=vc.querySelector('.vc-top');
+ if(mid&&stage&&top){
+  if(app==='original'){mid.classList.remove('c347-vcmeta');if(mid.parentNode!==top)top.insertBefore(mid,$('minimizeVideoCall'))}
+  else{mid.classList.add('c347-vcmeta');if(mid.parentNode!==stage)stage.appendChild(mid)}
+ }
  var bar=vc.querySelector('.call341-bar');if(!bar||app==='original')return;
  var sig=app+'|'+kind347();
  if(bar.dataset.c347sig===sig)return;bar.dataset.c347sig=sig;
@@ -37432,7 +37509,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20261231-342*/
+/*SY_MAIN_END_20261231-343*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37508,7 +37585,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-342',SY_SW_VER=501;
+var SY_VERSION='20261226-343',SY_SW_VER=502;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -37846,24 +37923,37 @@ else window.addEventListener('load',function(){setTimeout(reg,1200)});
 </style>
 <script>
 (function(){
-const K=[['wx','微信','#chatBody'],['wb','微博','#weiboScreen .wb-dm-thread'],['im','iMessage','#imBody'],['ig','Instagram','#igCBody'],['moru','moru','#moruChatScreen']];
+const K=[['wx','微信','#chatBody'],['wb','微博','#weiboScreen .wb-dm-thread'],['im','iMessage','#imBody'],['ig','Instagram','#igCBody'],['moru','moru','#moruChatScreen'],['cx','传讯','#cxBody'],['th','Threads','#thBody'],['dy','抖音私信','#naDM[data-app="dy"] #naDMBody'],['xhs','小红书私信','#naDM[data-app="xhs"] #naDMBody']];/*348 全APP*/
+const LEG348={wx:'l_chat_wall',im:'l_im_wall',ig:'l_ig_bg',moru:'l_moru_wall'};
 const keyOf=(k,id)=>k==='moru'?'l_moru_wall_'+id:'l_cbg_'+k+'_'+id;
-const getV=(k,id)=>{const own=ls(keyOf(k,id));if(own!==null&&own!==undefined)return own;if(k!=='moru'&&id&&(firstChar()||{}).id===id)return ls('l_cbg_'+k);return null};
-const setV=(k,id,v)=>lsSet(keyOf(k,id),v||'');
+/*348 读:新键优先,旧键(各APP内换的)备援,旧数据不丢;写:两键同步,谁换都同一张*/
+const getV=(k,id)=>{if(!id)return null;const own=ls(keyOf(k,id));if(own)return own;if(LEG348[k]){const lg=ls(LEG348[k]+'_'+id);if(lg)return lg}if(k!=='moru'&&(firstChar()||{}).id===id)return ls('l_cbg_'+k)||(LEG348[k]?ls(LEG348[k]):null);return null};
+const setV=(k,id,v)=>{lsSet(keyOf(k,id),v||'');if(LEG348[k]&&k!=='moru')lsSet(LEG348[k]+'_'+id,v||'');
+ if((k==='dy'||k==='xhs')&&v){try{const o=JSON.parse(ls('l_dm_set326_'+k)||'{}')||{};if(o[id]&&o[id].bg){delete o[id].bg;lsSet('l_dm_set326_'+k,JSON.stringify(o));if(k==='dy'&&typeof dyStyle326==='function')dyStyle326(id)}}catch(e){}}};
+const charFor348=k=>{try{
+ if(k==='wx'&&typeof WX_CHAR!=='undefined'&&WX_CHAR)return WX_CHAR;
+ if(k==='im'&&typeof IM_CHAR!=='undefined'&&IM_CHAR)return IM_CHAR;
+ if(k==='ig'&&typeof IG_CHAR!=='undefined'&&IG_CHAR)return IG_CHAR;
+ if(k==='wb'&&typeof wbDmContact!=='undefined'&&wbDmContact)return wbDmContact;
+ if(k==='moru'&&typeof MORU_CHAR!=='undefined'&&MORU_CHAR)return MORU_CHAR;
+ if(k==='cx'&&typeof CX_CHAR!=='undefined'&&CX_CHAR)return CX_CHAR;
+ if(k==='th'&&typeof TH_CHAR!=='undefined'&&TH_CHAR)return TH_CHAR;
+ if((k==='dy'||k==='xhs')&&typeof na_char==='function'){const c=na_char();if(c&&c.id)return c.id}
+}catch(e){}return (ctxChar()||{}).id};
 function boot(){
 if(typeof lsSet!=='function'||typeof SEC_TITLES==='undefined'||!document.getElementById('cbgView'))return setTimeout(boot,300);
 SEC_TITLES.cbg='聊天背景图';
 const st=document.createElement('style'),f=document.createElement('input'),view=document.getElementById('cbgView');let cur=null,curChar=null;
-f.type='file';f.accept='image/*';document.head.append(st);
+f.type='file';f.accept='image/*';f.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';document.head.append(st);document.body.append(f);/*348 picker入DOM*/
 const mk=(c,x,fn)=>{const b=document.createElement('button');b.className=c;b.textContent=x;b.onclick=fn;return b};
-/* v11 P1：各 APP 的聊天背景图也按梦角分开（l_cbg_<app>_<charId>；先选梦角再选 APP；显示时用目前焦点梦角的图） */
-const apply=()=>{st.textContent=K.map(([k,,sel])=>{const id=k==='moru'?(typeof MORU_CHAR!=='undefined'&&MORU_CHAR?MORU_CHAR:(ctxChar()||{}).id):(ctxChar()||{}).id;const v=getV(k,id);if(k==='moru')return v?'#phone #moruChatScreen,#phone #moruContactsScreen{--moru-wall:url("'+v+'")!important}':'';return v?'#phone '+sel+'{background:url("'+v+'") center/cover no-repeat!important}':''}).join('');window.__cbgApply=apply};
+/*348 套用按各APP自己的当前梦角,不用焦点梦角(换了看不到/串台)*/
+const apply=()=>{st.textContent=K.map(([k,,sel])=>{const v=getV(k,charFor348(k));if(k==='moru')return v?'#phone #moruChatScreen,#phone #moruContactsScreen{--moru-wall:url("'+v+'")!important}':'';return v?'#phone '+sel+'{background:url("'+v+'") center/cover no-repeat!important}':''}).join('');window.__cbgApply=apply};
 function render(){view.replaceChildren();
-if(!curChar){const chars=loadCharacters();if(!chars.length){view.append(mel('div','subnote','还没有梦角：先去「梦角管理」新增一位。'));return}view.append(mel('p','av-tip','先选一位梦角，再换他各 APP 的聊天背景。'));chars.forEach(ch=>{view.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:ch.name+' 的聊天背景',sub:'微信 · 微博 · iMessage · Instagram · moru',fn:()=>{curChar=ch.id;cur=null;render()}}))});return}
-if(!cur){view.append(mk('','‹ 选择其他梦角',()=>{curChar=null;render()}));view.append(mel('p','av-tip','正在设置：'+cName(charById(curChar))+' 的聊天背景'));const GLYPH={wx:'微',wb:'博',im:'iM',ig:'IG',moru:'🫧'};K.forEach(a=>{view.append(pkCard({icon:GLYPH[a[0]]||a[1][0],title:a[1],sub:getV(a[0],curChar)?'已更换':'默认',fn:()=>{cur=a;render()}}))});return}
+if(!curChar){const chars=loadCharacters();if(!chars.length){view.append(mel('div','subnote','还没有梦角：先去「梦角管理」新增一位。'));return}view.append(mel('p','av-tip','先选一位梦角，再换他各 APP 的聊天背景。'));chars.forEach(ch=>{view.append(pkCard({av:ch.avatar||PLACEHOLDER_AV,title:ch.name+' 的聊天背景',sub:'微信 · 微博 · iMessage · Instagram · moru · 传讯 · Threads · 抖音 · 小红书',fn:()=>{curChar=ch.id;cur=null;render()}}))});return}
+if(!cur){view.append(mk('','‹ 选择其他梦角',()=>{curChar=null;render()}));view.append(mel('p','av-tip','正在设置：'+cName(charById(curChar))+' 的聊天背景'));const GLYPH={wx:'微',wb:'博',im:'iM',ig:'IG',moru:'🫧',cx:'传',th:'Th',dy:'抖',xhs:'红'};K.forEach(a=>{view.append(pkCard({icon:GLYPH[a[0]]||a[1][0],title:a[1],sub:getV(a[0],curChar)?'已更换':'默认',fn:()=>{cur=a;render()}}))});return}
 const v=getV(cur[0],curChar),pv=document.createElement('div');pv.className='pv';if(v)pv.style.backgroundImage='url("'+v+'")';else pv.textContent='默认背景';
 view.append(mk('','‹ 选择其他 APP',()=>{cur=null;render()}),Object.assign(document.createElement('h3'),{textContent:cName(charById(curChar))+' · '+cur[1]}),pv,mk('','更换背景图',()=>f.click()),mk('','恢复默认',()=>{setV(cur[0],curChar,'');apply();try{applyWalls()}catch(e){}render()}))}
-f.onchange=()=>{if(!f.files[0])return;const im=new Image(),u=URL.createObjectURL(f.files[0]);im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,1000/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);setV(cur[0],curChar,c.toDataURL('image/jpeg',.8));apply();try{applyWalls()}catch(e){}render();URL.revokeObjectURL(u);f.value=''};im.src=u};
+f.onchange=()=>{if(!f.files[0])return;const im=new Image(),u=URL.createObjectURL(f.files[0]);im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,1000/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);setV(cur[0],curChar,c.toDataURL('image/jpeg',.8));apply();try{applyWalls()}catch(e){}render();URL.revokeObjectURL(u);f.value=''};im.onerror=()=>{toast('图片读取失败');URL.revokeObjectURL(u);f.value=''};im.src=u};
 document.querySelector('[data-sec="cbg"]').addEventListener('click',()=>{cur=null;render()});
 apply()}
 boot()})();
@@ -43139,7 +43229,7 @@ html body .quote-bar,html body .im-quote-bar,html body .moru-quote-bar{padding-t
 
 <style id="syBubbleAdjV74">
 .chat-message,.im-row,.moru-row,.cx-row,.ig-row,.dm-row,.grp-msg{display:flex!important;gap:8px!important;align-items:flex-start!important;width:100%!important;max-width:100%!important}
-.chat-message.mine,.im-row.mine,.moru-row.mine,.ig-row.mine,.dm-row.mine{flex-direction:row-reverse!important;justify-content:flex-start!important;margin-left:0!important}
+.chat-message.mine,.moru-row.mine,.dm-row.mine{flex-direction:row-reverse!important;justify-content:flex-start!important;margin-left:0!important} .im-row.mine,.ig-row.mine{flex-direction:column!important;align-items:flex-end!important;justify-content:flex-start!important;margin-left:0!important}/*348 已读在消息下方*/
 .cx-row.mine{flex-direction:row-reverse!important}
 .chat-message>.av,.im-row>img,.moru-row>img,.cx-row>img,.ig-row>img,.grp-msg>img{flex:none!important;margin:0!important}
 .chat-message>*:not(.av),.im-row>*:not(img),.moru-row>*:not(img),.cx-row>*:not(img),.ig-row>*:not(img){min-width:0!important}
