@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-332">
+<meta name="sy-version" content="20261226-333">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5879,18 +5879,81 @@ window.__store253=(function(){
   }catch(e){res(false)}};
   r.onerror=function(){res(false)};r.onblocked=function(){setTimeout(function(){res(false)},8000)};
  }catch(e){res(false)}})}
+ function idbGet333(k){return new Promise(function(res){try{
+  var r=indexedDB.open('lpc_kv',1);
+  r.onupgradeneeded=function(){try{r.result.createObjectStore('kv')}catch(e){}};
+  r.onsuccess=function(){try{var q=r.result.transaction('kv','readonly').objectStore('kv').get(k);
+   q.onsuccess=function(){res(q.result==null?null:String(q.result))};
+   q.onerror=function(){res(null)}}catch(e){res(null)}};
+  r.onerror=function(){res(null)};r.onblocked=function(){setTimeout(function(){res(null)},8000)};
+ }catch(e){res(null)}})}
+ function unionArr333(a,b){
+  var seen={},out=[];
+  a.concat(b).forEach(function(m){
+   if(!m||typeof m!=='object'){out.push(m);return}
+   var id=m.id||((m.ts||0)+'|'+(m.t||m.text||m.src||'')+'|'+(m.m||m.from||m.who||''));
+   if(seen[id])return;seen[id]=1;out.push(m)});
+  out.sort(function(x,y){return ((x&&x.ts)||0)-((y&&y.ts)||0)});
+  return out;
+ }
+ function mergeVal333(cur,v){
+  /*333 降級/縮水寫入先與 IDB 全量聯集,殘缺永遠蓋不掉完整*/
+  if(cur==null||cur===v)return v;
+  try{
+   var a=JSON.parse(cur),b=JSON.parse(v);
+   if(Array.isArray(a)&&Array.isArray(b))return JSON.stringify(unionArr333(a,b));
+   if(a&&b&&typeof a==='object'&&typeof b==='object'){
+    if(Array.isArray(a.cards)&&Array.isArray(b.cards)){
+     var seen={},cards=[];
+     a.cards.concat(b.cards).forEach(function(c){
+      var id=c&&(c.id!=null?c.id:c.t);if(id!=null&&seen[id])return;if(id!=null)seen[id]=1;cards.push(c)});
+     var o1=Object.assign({},a,b);o1.cards=cards;
+     o1.cats=(a.cats&&a.cats.length?a.cats:b.cats)||[];
+     o1.del=(a.del||[]).concat(b.del||[]);return JSON.stringify(o1);
+    }
+    if(a.chars&&b.chars){
+     var o2=Object.assign({},a,b);o2.chars=Object.assign({},a.chars);
+     Object.keys(b.chars).forEach(function(cid){
+      var ac=a.chars[cid],bc=b.chars[cid]||{};
+      if(!ac){o2.chars[cid]=bc;return}
+      var mc=Object.assign({},ac,bc);
+      mc.msgs=unionArr333(ac.msgs||[],bc.msgs||[]);
+      mc.unread=Math.max(ac.unread|0,bc.unread|0);
+      o2.chars[cid]=mc});
+     return JSON.stringify(o2);
+    }
+    var o3=Object.assign({},a);
+    Object.keys(b).forEach(function(k){
+     var bv=b[k];
+     if(bv==null||bv===''||(Array.isArray(bv)&&!bv.length))return;
+     if(Array.isArray(o3[k])&&Array.isArray(bv)){o3[k]=unionArr333(o3[k],bv);return}
+     o3[k]=bv});
+    return JSON.stringify(o3);
+   }
+  }catch(e){}
+  return cur.length>v.length?cur:v;
+ }
  function idbPut(k,v){
-  return idbPutOnce275(k,v).then(function(ok){
-   if(ok)return true;
-   try{evict()}catch(e){}
-   return evictIdb275().then(function(){return idbPutOnce275(k,v)});
+  var needMerge=!!window.__lsxDegraded;
+  var prep=needMerge?idbGet333(k).then(function(cur){return mergeVal333(cur,v)}):Promise.resolve(v);
+  return prep.then(function(val){
+   return idbPutOnce275(k,val).then(function(ok){
+    if(ok)return true;
+    try{evict()}catch(e){}
+    return evictIdb275().then(function(){return idbPutOnce275(k,val)});
+   });
   });
  }
  function evict(){var n=0;try{var rm=[];
   for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k)continue;
-   if(/^sy_tail(165|208):/.test(k)||k==='l_cinema_cache'||k==='l_free_layout_bak_v1')rm.push(k)}
+   /*333 可再生全清:鏡像/緩存/tail/備份;聊天字卡貼圖夢角一律不碰*/
+   if(/^(sy_tail|sy_store_mirror:|sy_mirror)/.test(k)||/_cache$/.test(k)||
+      k==='l_cinema_cache'||k==='l_free_layout_bak_v1'||k==='l_music_cache'||
+      k==='sy_chars_mirror_v1')rm.push(k)}
   rm.forEach(function(k){try{localStorage.removeItem(k);n++}catch(e){}});
  }catch(e){}
+  try{if(window.caches&&caches.keys)caches.keys().then(function(ks){
+   ks.forEach(function(k){if(/tarot|font|music|cinema|img/i.test(k))caches.delete(k)})})}catch(e){}
   try{if(window.indexedDB)indexedDB.deleteDatabase('l_music_audio')}catch(e){}
   try{if(window.__syStore&&window.__syStore.evictCaches)n+=window.__syStore.evictCaches()}catch(e){}
   return n}
@@ -5908,11 +5971,23 @@ window.__store253=(function(){
   return p.then(function(v2){
    var val=v2||v;
    if(v2&&v2.length<v.length)window.__ls253[k]=v2;
+   /*333 降級 localStorage:不再先擠爆本機才直寫,受保護資料直接進 IDB;
+     flush 失敗也先清緩存+直寫重試,真的都失敗才提示儲存不足。*/
+   if(window.LSX===window.localStorage){
+    return idbPut(k,val).then(function(ok){
+     if(ok)return true;
+     try{evict();window.LSX.setItem(k,val);return true}catch(_){}
+     if(window.toast)try{toast('存储空间不足，未能保存')}catch(e){}
+     return false});
+   }
    try{window.LSX.setItem(k,val);
     var f=window.LSX.flush?window.LSX.flush():Promise.resolve(true);
     return Promise.resolve(f).then(function(ok){
-     if(ok===false&&window.toast)try{toast('存储空间不足，未能保存')}catch(e){}
-     return ok!==false});
+     if(ok!==false)return true;
+     try{evict()}catch(e){}
+     return idbPut(k,val).then(function(ok2){
+      if(!ok2&&window.toast)try{toast('存储空间不足，未能保存')}catch(e){}
+      return ok2})});
    }catch(e){
     /* 降級 localStorage 滿:清可再生緩存再試,還不行直寫 IndexedDB */
     try{evict();window.LSX.setItem(k,val);return true}catch(_){}
@@ -12676,19 +12751,19 @@ function attempt(){
  var settled=false;
  var deadline=setTimeout(function(){
   if(settled||started)return;
-  window.__lsxDegraded=1;_degradedAt332=Date.now();start(null);
+  window.__lsxDegraded=1;_degradedAt332=Date.now();start(null);try{var _dn333=setInterval(function(){if(window.toast){clearInterval(_dn333);toast('资料读取较慢，先用本机资料进入；聊天字卡美化都还在，不要清除网站数据，完整资料背景读完会自动恢复')}},800);setTimeout(function(){clearInterval(_dn333)},30000)}catch(e){}
  },10000);
  initIDB().then(function(shim){settled=true;clearTimeout(deadline);
   if(started&&window.__lsxDegraded&&shim){
    try{
-    for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||!/^l_/.test(k))continue;var v=localStorage.getItem(k);if(v==null)continue;
+    for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||!/^(l_|pc_|sy_)/.test(k)||/^(sy_tail|sy_store_mirror:|.*_cache$)/.test(k))continue;var v=localStorage.getItem(k);if(v==null)continue;
      var cur=shim.getItem(k);
      if(cur==null){shim.setItem(k,v);continue}
      try{var a=JSON.parse(cur),b=JSON.parse(v);
       if(Array.isArray(a)&&Array.isArray(b)){var seen={},out=[];
        a.concat(b).forEach(function(m){if(!m||typeof m!=='object')return;var id=m.id||((m.ts||0)+'|'+(m.t||'')+'|'+(m.m||m.from||''));if(seen[id])return;seen[id]=1;out.push(m)});
        out.sort(function(x,y){return (x.ts||0)-(y.ts||0)});shim.setItem(k,JSON.stringify(out))}
-      else if(v.length>cur.length)shim.setItem(k,v);
+      /*333 IDB 全量優先,降級殘缺物件不覆寫*/
      }catch(e){}}
     var p=shim.flush?shim.flush():Promise.resolve();
     Promise.resolve(p).then(function(){
@@ -13197,11 +13272,12 @@ else if(app==='cx')openCxThread(key);
 else if(app==='th')openThThread(key);
 else if(app==='ig'){IG_CHAR=key;setScreen('igChatScreen')}
 else if(app==='wb'){wbTab='dm';wbDmContact=key;wbDetailId=null;setScreen('weiboScreen');renderWeibo()}
-else if(app==='grp')openGroup(key)
+else if(app==='grp')openGroup(key);
+else if(app==='zhenyu'){setScreen('zyScreen263');if(window.zy263OpenChat)zy263OpenChat(key)}
 }catch(e){}
 }
 window.__syOpenNotice=syOpenNotice;
-const SY_APP_LABEL={wx:'微信',im:'iMessage',moru:'moru',cx:'传讯',th:'Threads',ig:'Instagram',wb:'微博私信',grp:'群聊'};
+const SY_APP_LABEL={wx:'微信',im:'iMessage',moru:'moru',cx:'传讯',th:'Threads',ig:'Instagram',wb:'微博私信',grp:'群聊',zhenyu:'枕语'};
 function sySysNotify(app,key,title,body){
 const _lb=SY_APP_LABEL[app];if(_lb&&String(title).indexOf('【'+_lb+'】')!==0)title='【'+_lb+'】'+title;
 const bg=document.hidden;
@@ -15639,7 +15715,7 @@ const fontById=id=>fontList().find(f=>f.id===id)||null;
 const fontFam=id=>'syfont-'+String(id).replace(/[^A-Za-z0-9_-]/g,'');
 function fontSave(list){S('l_fonts_v1',list);try{if(window.__syMarkDirty)window.__syMarkDirty()}catch(e){}}
 /* 本地导入字体文件存 IndexedDB（sy_fonts/f，键=字体id，值=Blob）；云同步 DBS 已含此库，文件跟着账号走 */
-function fontDB(){return new Promise((res,rej)=>{const r=indexedDB.open('sy_fonts',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('f'))r.result.createObjectStore('f')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('数据库被占用'))})}
+function fontDB(){return new Promise((res,rej)=>{const r=indexedDB.open('sy_fonts',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('f'))r.result.createObjectStore('f')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>{/*333 被占用先等释放,不立刻判失败*/setTimeout(()=>rej(new Error('数据库被占用')),8000)}})}
 async function fontBlobPut(id,blob){const d=await fontDB();return new Promise((res,rej)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(blob,id);t.oncomplete=()=>{d.close();res()};t.onerror=()=>{d.close();rej(t.error)}})}
 async function fontBlobGet(id){const d=await fontDB();return new Promise((res,rej)=>{const q=d.transaction('f').objectStore('f').get(id);q.onsuccess=()=>{d.close();res(q.result||null)};q.onerror=()=>{d.close();rej(q.error)}})}
 async function fontBlobDel(id){try{const d=await fontDB();await new Promise(res=>{const t=d.transaction('f','readwrite');t.objectStore('f').delete(id);t.oncomplete=()=>{d.close();res()};t.onerror=()=>{d.close();res()}})}catch(e){}}
@@ -15837,21 +15913,33 @@ try{$('fontFileBtn').onclick=()=>$('fontFileInput').click()}catch(e){}
 try{$('fontFileInput').onchange=async e=>{
 const file=e.target.files&&e.target.files[0];e.target.value='';
 if(!file)return;
-if(!/\.(ttf|otf|woff2?)$/i.test(file.name))return toast('请选择字体文件（TTF / OTF / WOFF / WOFF2）');
 if(file.size>30*1024*1024)return toast('这个字体文件太大了（超过 30MB），换一个小一点的');
 const btnEl=$('fontFileBtn');btnEl.disabled=true;btnEl.textContent='正在导入字体…';
 try{
 const buf=await file.arrayBuffer();
+/*333 按文件头识别字体:下载常丢扩展名;zip/图片等非字体明确提示*/
+const _mg=new Uint8Array(buf.slice(0,4));
+const _tag=String.fromCharCode(_mg[0],_mg[1],_mg[2],_mg[3]);
+const _isFont=(_mg[0]===0&&_mg[1]===1&&_mg[2]===0&&_mg[3]===0)||
+ ['OTTO','true','ttcf','wOFF','wOF2'].includes(_tag)||/\.(ttf|otf|woff2?|ttc)$/i.test(file.name);
+if(!_isFont){btnEl.disabled=false;btnEl.textContent='选择字体文件导入';
+ return toast('这个文件不是字体文件（要 TTF / OTF / WOFF / WOFF2），如果是压缩包先解压再导入')}
 const id=uid(),fam=fontFam(id);
-const ff=new FontFace(fam,buf);await ff.load();
-try{document.fonts.add(ff)}catch(_){}
-await fontBlobPut(id,new Blob([buf],{type:file.type||'application/octet-stream'}));
+/*333 先存文件再试加载:FontFace 校验失败不丢导入,之后打开还会再试*/
+try{await fontBlobPut(id,new Blob([buf],{type:file.type||'application/octet-stream'}))}
+catch(_e1){
+ try{if(window.__store253)__store253.evict()}catch(_){}
+ try{await fontBlobPut(id,new Blob([buf],{type:file.type||'application/octet-stream'}))}
+ catch(_e2){btnEl.disabled=false;btnEl.textContent='选择字体文件导入';
+  return toast('字体存不进去，可能是存储空间不足；不要清除网站数据，关掉重开再导入一次')}}
+try{const ff=new FontFace(fam,buf);await Promise.race([ff.load(),sleep(8000)]);
+ try{document.fonts.add(ff)}catch(_){}}catch(_){}
 const name=file.name.replace(/\.[^.]+$/,'')||'本地字体';
 const list=fontList();list.push({id,name,local:1,ext:(file.name.split('.').pop()||'').toLowerCase(),author:'',gid:''});fontSave(list);
 fontLoadTried[id]='ok';try{fontBlobUrls[id]=URL.createObjectURL(new Blob([buf]))}catch(_){}
 applyFonts(true);renderFontLib();
 toast('已导入「'+name+'」，在下面选全局或某个 APP 用它');
-}catch(err){toast('这个字体文件读不出来，换一个文件试试')}
+}catch(err){toast('这个字体文件读不出来，换一个文件试试（TTF / OTF / WOFF / WOFF2）')}
 btnEl.disabled=false;btnEl.textContent='选择字体文件导入';
 }}catch(e){}
 try{
@@ -34203,7 +34291,7 @@ function shotDom273(cid,app204){
     try{
      var cs=getComputedStyle(o),txt='';
      /* 只內聯影響版式/外觀的屬性:全量計算樣式會讓克隆圖膨脹到幾MB存不進相簿 */
-     var KEEP=/^(display|position|top|left|right|bottom|width|height|min-width|min-height|max-width|max-height|margin|padding|box-sizing|flex|grid(?![a-z-])|grid-template|grid-auto|grid-column|grid-row|grid-area|place-items|place-content|place-self|align-|justify-|gap|row-gap|column-gap|order|overflow|background-|color|font|line-height|letter-spacing|text-|white-space|word-|overflow-wrap|border|box-shadow|opacity|transform|visibility|z-index|object-fit|object-position|vertical-align|list-style|fill|stroke|float|clear|direction|unicode-bidi|writing-mode|aspect-ratio|inset|clip-path|filter|backdrop-filter|border-collapse|border-spacing)/;
+     var KEEP=/^(display|position|top|left|right|bottom|width|height|min-width|min-height|max-width|max-height|margin|padding|box-sizing|flex|grid(?![a-z-])|grid-template|grid-auto|grid-column|grid-row|grid-area|place-items|place-content|place-self|align-|justify-|gap|row-gap|column-gap|order|overflow|background-|color|font|line-height|text-|white-space|word-|overflow-wrap|border|box-shadow|opacity|transform|visibility|z-index|object-fit|object-position|vertical-align|list-style|fill|stroke|float|clear|direction|unicode-bidi|writing-mode|aspect-ratio|inset|clip-path|filter|backdrop-filter|border-collapse|border-spacing)/;
      for(var j=0;j<cs.length;j++){var pr=cs[j];
       if(!KEEP.test(pr))continue;
       var val=cs.getPropertyValue(pr);
@@ -34264,11 +34352,24 @@ function shotDom273(cid,app204){
    /* 頂欄換他挑的備註 */
    var remark=shotUserName(cid),his=charName(cid);
    if(remark&&his&&remark!==his){
-    var walker=document.createTreeWalker(clone,NodeFilter.SHOW_TEXT);
-    var node,guard=0;
-    while((node=walker.nextNode())&&guard++<600){
-     if(node.nodeValue&&node.nodeValue.trim()===his){
-      node.nodeValue=node.nodeValue.replace(his,remark);break}
+    /*333 頂欄先換:小紅書/抖音克隆文本節點多,舊版只掃前600個且要完全相等,
+      頂欄名字帶火花/正在輸入就換不到。先找頂欄元素子串替換,再全頁兜底。*/
+    var done333=false;
+    var heads=clone.querySelectorAll('header,[class*="appbar"],[class*="topbar"],[class*="head"],[id*="Head"],[id*="head"]');
+    for(var hi=0;hi<heads.length&&!done333;hi++){
+     var hw=document.createTreeWalker(heads[hi],NodeFilter.SHOW_TEXT),hn;
+     while((hn=hw.nextNode())){
+      if(hn.nodeValue&&hn.nodeValue.indexOf(his)>=0){
+       hn.nodeValue=hn.nodeValue.split(his).join(remark);done333=true}
+     }
+    }
+    if(!done333){
+     var walker=document.createTreeWalker(clone,NodeFilter.SHOW_TEXT);
+     var node,guard=0;
+     while((node=walker.nextNode())&&guard++<4000){
+      if(node.nodeValue&&node.nodeValue.trim()===his){
+       node.nodeValue=node.nodeValue.replace(his,remark);break}
+     }
     }
    }
    /*302 他視角:整頁鏡像一次,氣泡/小尾巴/壁紙/左右全照實際頁面換邊,不打碼任何東西。
@@ -34291,34 +34392,27 @@ function shotDom273(cid,app204){
      row.style.transform='translateY('+(-scrollTop)+'px)';
     });
    }
-   clone.style.transform='scaleX(-1)';clone.style.transformOrigin='center center';
+   /*333 他視角只翻消息行:整頁鏡像+逐字反翻把頂欄/音樂卡/字距全弄亂。
+     行 scaleX(-1) 換邊,行內直系子元素(頭像/氣泡)整塊反翻,內部排版原樣;
+     頂欄/輸入欄/時間條不動。*/
    function unflip302(el){if(!el||!el.style)return;el.__unflip302=1;
     var t=el.style.transform||'';
     el.style.transform=(t&&t!=='none'?t+' ':'')+'scaleX(-1)';
     el.style.transformOrigin='center center';
     el.style.opacity='1';el.style.visibility='visible'}
-   function inUnflip302(el){var p=el.parentNode;
-    while(p&&p!==clone){if(p.__unflip302)return true;p=p.parentNode}return false}
-   /*308 頂欄/輸入欄不一定是克隆直系子元素:全頁找最外層的反鏡像回原樣*/
-   Array.prototype.slice.call(clone.querySelectorAll('header,footer')).forEach(function(ch){
-    if(!inUnflip302(ch))unflip302(ch);
-   });
-   Array.prototype.slice.call(clone.querySelectorAll('*')).forEach(function(ch){
-    var c2=String(ch.className||''),id2=ch.id||'';
-    if(/(^|[-_ ])(appbar|topbar|compose|input-bar|chat-input)([-_ ]|$)/.test(c2+' '+id2)
-     &&!inUnflip302(ch))unflip302(ch);
-   });
-   Array.prototype.slice.call(clone.querySelectorAll('img,svg')).forEach(function(el){
-    if(!inUnflip302(el))unflip302(el);
-   });
-   var walker2=document.createTreeWalker(clone,NodeFilter.SHOW_TEXT),tnodes=[],tn;
-   while((tn=walker2.nextNode())){if(tn.nodeValue&&tn.nodeValue.trim())tnodes.push(tn)}
-   tnodes.forEach(function(n){
-    if(!n.parentNode||inUnflip302(n))return;
-    var sp=document.createElement('span');
-    sp.style.cssText='display:inline-block;max-width:100%;transform:scaleX(-1);transform-origin:center center';
-    n.parentNode.insertBefore(sp,n);sp.appendChild(n);
-   });
+   if(body){
+    Array.prototype.slice.call(body.children).forEach(function(row){
+     var rc=String(row.className||'');
+     var isMsg=/(^|[-_ ])(msg|row|item|bubble-row|chat-row)([-_ ]|$)/.test(rc)
+      ||row.querySelector('img,svg');
+     if(!isMsg)return;
+     if(/(time|date|sys|notice|more|load)/.test(rc)&&!row.querySelector('img'))return;
+     var t=row.style.transform||'';
+     row.style.transform=(t&&t!=='none'?t+' ':'')+'scaleX(-1)';
+     row.style.transformOrigin='center center';
+     Array.prototype.slice.call(row.children).forEach(function(ch){unflip302(ch)});
+    });
+   }
    clone.style.width=W+'px';clone.style.height=H+'px';
    clone.style.margin='0';clone.style.position='relative';
    clone.style.overflow='hidden';
@@ -36547,7 +36641,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261231-332*/
+/*SY_MAIN_END_20261231-333*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -36623,7 +36717,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-332',SY_SW_VER=491;
+var SY_VERSION='20261226-333',SY_SW_VER=492;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -43927,11 +44021,34 @@ function zyMerge269(a,b){
  return out;
 }
 function zyState(){
+ /*333 合并顺序:旧 localStorage 副本先、ls()(LSX/IDB 主副本)后。
+   zyMerge269 让后者 unread/字段胜出;旧顺序让陈旧副本把已清的未读
+   合并回来,红点已读不消失。消息仍两边联集,不丢。*/
  var merged=null;
- try{merged=zyMerge269(merged,zyParse269(ls(ZY_KEY)))}catch(e){}
  try{merged=zyMerge269(merged,zyParse269(localStorage.getItem(ZY_KEY)))}catch(e){}
+ try{merged=zyMerge269(merged,zyParse269(ls(ZY_KEY)))}catch(e){}
  try{if(!merged||!Object.keys(merged.chars||{}).length)merged=zyMerge269(merged,zyParse269(localStorage.getItem('sy_store_mirror:'+ZY_KEY)))}catch(e){}
  return merged||{selWall:'',chars:{}};
+}
+function zyViewing333(cid){
+ return cid===zyCid&&!document.hidden&&document.querySelector('#zyScreen263.active')&&!$('zyChatView').classList.contains('hidden');
+}
+function zyClearUnread333(cid){
+ try{
+  var st=zyState(),cs=zyCharState(st,cid);
+  if(cs.unread){cs.unread=0;zySave(st)}
+  try{if(typeof badges==='function')badges()}catch(e){}
+ }catch(e){}
+}
+try{document.addEventListener('visibilitychange',function(){
+ if(!document.hidden&&zyCid&&zyViewing333(zyCid))zyClearUnread333(zyCid);
+})}catch(e){}
+if(!window.__syOpenNotice){
+ window.__syOpenNotice=function(app,key){
+  if(app!=='zhenyu')return;
+  try{if(typeof setScreen==='function')setScreen('zyScreen263')}catch(e){}
+  try{zyOpenChat(key)}catch(e){}
+ };
 }
  function zyShrink275(st){
   /*275 枕語整包重寫:壁紙/貼圖原圖塞在包裡,大數據機每次發送都爆配額。
@@ -44077,7 +44194,7 @@ function zyBackSel(){
  zyCid=null;window.__zyCid=null;zyQuote=null;zyQuoteChip();zyClosePanel();zyHideMenu();var dm2=$('zyDotsMenu265');if(dm2)dm2.classList.remove('on');var cm=$('zyCssMask265');if(cm)cm.classList.remove('on');
  $('zyChatView').classList.add('hidden');
  $('zySelView').classList.remove('hidden');
- zyRenderSel();
+ zyRenderSel();try{if(typeof badges==='function')badges()}catch(e){}
 }
 function zyDayLabel(ts){
  var d=new Date(ts),now=new Date();
@@ -44146,13 +44263,23 @@ function zyRenderMsgs(scroll){
 }
 function zyPush(cid,msg){
  var st=zyState(),cs=zyCharState(st,cid);
- if(msg&&msg.who==='him'&&!(cid===zyCid&&!document.hidden&&document.querySelector('#zyScreen263.active')&&!$('zyChatView').classList.contains('hidden')))cs.unread=(cs.unread|0)+1;
+ var __viewing333=zyViewing333(cid);
+ if(msg&&msg.who==='him'&&!__viewing333)cs.unread=(cs.unread|0)+1;
  msg.id=msg.id||('zy'+Date.now().toString(36)+Math.random().toString(36).slice(2,7));
  msg.ts=msg.ts||Date.now();
  cs.msgs.push(msg);zySave(st);
  if(cid===zyCid)zyRenderMsgs(true);
  try{if(typeof badges==='function')badges()}catch(e){}
  try{if(!$('zySelView').classList.contains('hidden'))zyRenderSel()}catch(e){}
+ /*333 他的消息没在看就立刻通知:普通回复/主动消息同一条路,
+   以前只有主动消息 zyProFire 通知,离开聊天后回复到了一声不响。*/
+ if(msg&&msg.who==='him'&&!__viewing333&&window.__notify278){
+  try{
+   var __zn='他';try{var __zc=zyChar(cid);if(__zc)__zn=__zc.name||__zn}catch(e){}
+   var __zb=msg.kind==='voice'?'[语音]':msg.kind==='sticker'?'[表情包]':(msg.text||'');
+   __notify278('【枕语】'+__zn+' 发来一条消息',__zb,'zhenyu',cid);
+  }catch(e){}
+ }
  return msg;
 }
 function zyPoolReply(cid){
@@ -44581,7 +44708,7 @@ function zyProFire266(cid){
  var wait=1800+Math.random()*2600;
  setTimeout(function(){
   zySetTyping266(cid,false);
-  var __zm=zyReplyNow(cid);try{if(__zm&&window.__notify278){var __zn='他';try{var __zc=zyChar(cid);if(__zc)__zn=__zc.name||__zn}catch(e){}__notify278('【枕语】'+__zn+' 发来一条消息',__zm.text||'','zhenyu',cid)}}catch(e){}
+  zyReplyNow(cid);/*333 通知统一走 zyPush,不重复弹*/
  },wait);
  return true;
 }
@@ -46323,7 +46450,7 @@ function dy276DmRowHtml(m,i){
    +window.__flameCard324(m,dy276_av('a-me','我',64),dy276_av('a-him',dy276_ini(),64))+badge+'</div>';
  }else{
   bub='<div class="dy276-bub" data-i="'+i+'" style="background:'+(me?'#2f6bff':'#f2f2f2')
-   +';color:'+(me?'#fff':'#222')+'">'+(m.audio?window.__naVoiceHtml315(m.dur,i):dy276_esc(m.t||m.text||''))+badge+'</div>';
+   +';color:'+(me?'#fff':'#222')+(m.img?';background:transparent;padding:0':'')+'">'+(m.img?'<img src="'+m.img+'" style="width:min(112px,34vw);height:min(112px,34vw);object-fit:contain;border-radius:12px;display:block">':m.audio?window.__naVoiceHtml315(m.dur,i):dy276_esc(m.t||m.text||''))+badge+'</div>';
  }
  var av=me?dy276_av('a-me','我',36):dy276_av('a-him',dy276_ini(),36);
  return '<div class="dy276-row '+(me?'dy276-me':'dy276-him')+'" data-i="'+i+'" '
@@ -49585,7 +49712,7 @@ function xh277DmRowHtml(m,i){
  if(m.quote){var qn=me?xh277_hn():(xh277LsGet('l_name_user')||'我');
   quote='<div class="xh277-quote">'+xh277_esc(qn+'：'+m.quote)+'</div>'}
  var bub='<div class="xh277-bub" data-i="'+i+'" style="background:'+(me?'#ff2442':'#f2f2f2')
-  +';color:'+(me?'#fff':'#222')+'">'+(m.audio?window.__naVoiceHtml315(m.dur,i):xh277_esc(m.t||m.text||''))+'</div>';
+  +';color:'+(me?'#fff':'#222')+(m.img?';background:transparent;padding:0':'')+'">'+(m.img?'<img src="'+m.img+'" style="width:min(112px,34vw);height:min(112px,34vw);object-fit:contain;border-radius:12px;display:block">':m.audio?window.__naVoiceHtml315(m.dur,i):xh277_esc(m.t||m.text||''))+'</div>';
  var av=me?xh277_av('a-me','我',36):xh277_av('a-him',xh277_ini(),36);
  return '<div class="xh277-row '+(me?'xh277-me':'xh277-him')+'" data-i="'+i+'" '
   +'style="display:flex;gap:8px;align-items:flex-end;align-self:'+(me?'flex-end':'flex-start')+';max-width:100%">'
