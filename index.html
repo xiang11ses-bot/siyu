@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-339">
+<meta name="sy-version" content="20261226-340">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -2511,9 +2511,9 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 /* 桌面滑页性能 v2：滑页中暂停桌面全部动画、图标阴影降级，避免每帧重绘 */
 .pager{touch-action:pan-x}
 .home-screen.paging *{animation-play-state:paused!important}
-.home-screen.paging .app-icon{text-shadow:none}
-.home-screen.paging .app-icon .glyph{box-shadow:none}
-.home-screen.paging .wg,.home-screen.paging .widget,.home-screen.paging .dock{box-shadow:none!important}
+
+
+
 
 /* 网页版效能：去掉全屏 will-change、桌面页独立绘制、滑页时立绘去滤镜 */
 .screen{will-change:auto}
@@ -2522,7 +2522,7 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 .home-screen .pet-stage img{filter:drop-shadow(0 6px 12px rgba(0,0,0,.18))}
 #homeScreen .widget,#homeScreen .dock,#homeScreen .edit-bar button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .pager .app-icon .glyph{box-shadow:0 3px 8px rgba(49,50,53,.12)}
-.pager.dragging{scroll-snap-type:none}
+.pager.dragging{scroll-snap-type:none}/*345*/.home-screen.paging .pager{scroll-snap-type:none!important}
 .pager .app-icon:not(.dragging){opacity:1;visibility:visible}
 .widget-page::-webkit-scrollbar{display:none}
 .home-screen.p2 .home-widgets,.home-screen.p2 .pet-stage,.home-screen.p3 .home-widgets,.home-screen.p3 .pet-stage{display:none}
@@ -4075,8 +4075,8 @@ textarea.cx-input{height:auto;min-height:42px;padding-top:10px;padding-bottom:10
 /* 美化完整保留；仅滑页进行中临时暂停重绘开销，停稳立刻恢复 */
 #homeScreen .pager{transform:translateZ(0);will-change:scroll-position;scroll-behavior:auto!important}
 #homeScreen .pager .page{transform:translateZ(0);backface-visibility:hidden}
-html.sy-paging #homeScreen .pager *,html.sy-paging #homeScreen .pager *::before,html.sy-paging #homeScreen .pager *::after{animation-play-state:paused!important;transition:none!important}
-html.sy-paging .dock,html.sy-paging .dock *{animation-play-state:paused!important;transition:none!important}
+html.sy-paging #homeScreen .pager *,html.sy-paging #homeScreen .pager *::before,html.sy-paging #homeScreen .pager *::after{animation-play-state:paused!important}/*345*/
+html.sy-paging .dock,html.sy-paging .dock *{animation-play-state:paused!important}/*345*/
 </style>
 <script>/*sy-paging-pause v2*/(function(){var t,last=-9999;document.addEventListener('scroll',function(e){var el=e.target;if(el&&el.id==='pager'){var x=el.scrollLeft;if(Math.abs(x-last)<4&&!document.documentElement.classList.contains('sy-paging'))return;last=x;if(!document.documentElement.classList.contains('sy-paging'))document.documentElement.classList.add('sy-paging');clearTimeout(t);t=setTimeout(function(){document.documentElement.classList.remove('sy-paging');last=el.scrollLeft},180)}},true)})();</script>
 <style id="tongpin-css">
@@ -10850,6 +10850,57 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 /*343 语音浮窗恢复原本白色胶囊,不再深色*/
 .call341-btn{background:none;border:0;color:inherit;cursor:pointer;padding:6px;display:inline-flex;align-items:center;justify-content:center}
 .call341-btn svg{width:21px;height:21px;fill:currentColor}
+/*345 通话照预览原数值(原本除外)*/
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-top,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-top{display:flex;flex-direction:column;align-items:center;margin-top:0}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-name,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-name{order:1}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-status,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-status{order:2;opacity:1}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-2,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-grid{padding:0 28px calc(40px + env(safe-area-inset-bottom,0px));align-items:flex-start}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b{min-width:58px}
+#incomingCall[data-callapp="wechat"] .ic-av,#fullCall[data-callapp="wechat"] .ic-av{margin-top:calc(env(safe-area-inset-top,0px) + 86px)}
+#incomingCall[data-callapp="wechat"] .ic-name,#fullCall[data-callapp="wechat"] .ic-name{font-size:21px;font-weight:600;margin-top:18px}
+#incomingCall[data-callapp="wechat"] .ic-status,#fullCall[data-callapp="wechat"] .ic-status{font-size:15px;color:rgba(255,255,255,.62);margin-top:8px}
+#incomingCall[data-callapp="facetime"] .ic-av,#fullCall[data-callapp="facetime"] .ic-av{width:96px;height:96px;margin-top:calc(env(safe-area-inset-top,0px) + 74px)}
+#incomingCall[data-callapp="facetime"] .ic-name,#fullCall[data-callapp="facetime"] .ic-name{font-size:34px;font-weight:700;margin-top:22px;letter-spacing:.2px}
+#incomingCall[data-callapp="facetime"] .ic-status,#fullCall[data-callapp="facetime"] .ic-status{font-size:17px;color:rgba(255,255,255,.72);margin-top:6px}
+#fullCall[data-callapp="facetime"] .ic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 20px;max-width:460px}
+#fullCall[data-callapp="facetime"] .ic-b button{background:rgba(255,255,255,.2)}
+#incomingCall[data-callapp="instagram"] .ic-av,#fullCall[data-callapp="instagram"] .ic-av{margin-top:calc(env(safe-area-inset-top,0px) + 92px);box-shadow:0 0 0 3px #000,0 0 0 6.5px #d62976}
+#incomingCall[data-callapp="instagram"] .ic-name,#fullCall[data-callapp="instagram"] .ic-name{font-size:24px;font-weight:700;margin-top:20px}
+#incomingCall[data-callapp="instagram"] .ic-status,#fullCall[data-callapp="instagram"] .ic-status{font-size:15px;color:rgba(255,255,255,.66);margin-top:7px}
+#fullCall[data-callapp="instagram"] .ic-grid{background:rgba(38,38,42,.88);border-radius:999px;padding:12px 18px;margin:0 22px calc(40px + env(safe-area-inset-bottom,0px));width:auto;backdrop-filter:blur(14px)}
+#fullCall[data-callapp="instagram"] .ic-b button{width:46px;height:46px}
+#incomingCall[data-callapp="douyin"] .ic-av,#fullCall[data-callapp="douyin"] .ic-av{margin-top:calc(env(safe-area-inset-top,0px) + 96px)}
+#incomingCall[data-callapp="douyin"] .ic-name,#fullCall[data-callapp="douyin"] .ic-name{font-size:23px;font-weight:700;margin-top:22px}
+#incomingCall[data-callapp="douyin"] .ic-status,#fullCall[data-callapp="douyin"] .ic-status{font-size:15px;color:rgba(255,255,255,.6);margin-top:8px}
+#incomingCall[data-callapp="douyin"] .ic-b button.green{background:#25c05e}
+#incomingCall[data-callapp="xiaohongshu"] .ic-av,#fullCall[data-callapp="xiaohongshu"] .ic-av{margin-top:calc(env(safe-area-inset-top,0px) + 92px)}
+#incomingCall[data-callapp="xiaohongshu"] .ic-name,#fullCall[data-callapp="xiaohongshu"] .ic-name{font-size:23px;font-weight:700;margin-top:22px}
+#incomingCall[data-callapp="xiaohongshu"] .ic-status,#fullCall[data-callapp="xiaohongshu"] .ic-status{font-size:15px;color:#9a9aa2;margin-top:8px}
+#incomingCall[data-callapp="threads"] .ic-av,#fullCall[data-callapp="threads"] .ic-av{width:92px;height:92px;margin-top:calc(env(safe-area-inset-top,0px) + 96px)}
+#incomingCall[data-callapp="threads"] .ic-name,#fullCall[data-callapp="threads"] .ic-name{font-size:24px;font-weight:700;margin-top:20px}
+#incomingCall[data-callapp="threads"] .ic-status,#fullCall[data-callapp="threads"] .ic-status{font-size:15px;color:#8a8a8e;margin-top:7px}
+#incomingCall[data-callapp="weibo"] .ic-av,#fullCall[data-callapp="weibo"] .ic-av{margin-top:calc(env(safe-area-inset-top,0px) + 92px)}
+#incomingCall[data-callapp="weibo"] .ic-name,#fullCall[data-callapp="weibo"] .ic-name{font-size:23px;font-weight:700;margin-top:22px}
+#incomingCall[data-callapp="weibo"] .ic-status,#fullCall[data-callapp="weibo"] .ic-status{font-size:15px;color:#9a9aa2;margin-top:8px}
+#incomingCall[data-callapp="moru"] .ic-av,#fullCall[data-callapp="moru"] .ic-av{width:92px;height:92px;margin-top:calc(env(safe-area-inset-top,0px) + 118px);box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+#incomingCall[data-callapp="moru"] .ic-top,#fullCall[data-callapp="moru"] .ic-top{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.75);border-radius:32px;padding:0 20px 30px;backdrop-filter:blur(18px);box-shadow:0 18px 44px rgba(90,90,140,.16);width:calc(100% - 56px);max-width:404px;margin-top:-92px;padding-top:126px}
+#incomingCall[data-callapp="moru"] .ic-name,#fullCall[data-callapp="moru"] .ic-name{font-size:23px;font-weight:700;margin-top:18px}
+#incomingCall[data-callapp="moru"] .ic-status,#fullCall[data-callapp="moru"] .ic-status{font-size:14.5px;color:#6d6d7c;margin-top:7px}
+#incomingCall[data-callapp="chuanxun"] .ic-av,#fullCall[data-callapp="chuanxun"] .ic-av{width:96px;height:96px;margin-top:calc(env(safe-area-inset-top,0px) + 76px)}
+#incomingCall[data-callapp="chuanxun"] .ic-name,#fullCall[data-callapp="chuanxun"] .ic-name{font-size:23px;font-weight:700;margin-top:20px}
+#incomingCall[data-callapp="chuanxun"] .ic-status,#fullCall[data-callapp="chuanxun"] .ic-status{font-size:15px;color:#7c8a97;margin-top:8px}
+#incomingCall[data-callapp="zhenyu"] .ic-av,#fullCall[data-callapp="zhenyu"] .ic-av{margin-top:calc(env(safe-area-inset-top,0px) + 92px);box-shadow:inset 0 0 0 1px #e6dbc2}
+#incomingCall[data-callapp="zhenyu"] .ic-name,#fullCall[data-callapp="zhenyu"] .ic-name{font-size:22px;font-weight:700;margin-top:20px}
+#incomingCall[data-callapp="zhenyu"] .ic-status,#fullCall[data-callapp="zhenyu"] .ic-status{font-size:14.5px;color:#9a9a94;margin-top:8px}
+#fullCall[data-callapp]:not([data-callapp="original"]) .ic-min{position:absolute;top:calc(env(safe-area-inset-top,0px) + 56px);left:22px;z-index:3}
+#fullCall[data-callapp]:not([data-callapp="original"]) .ic-min button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:inherit;backdrop-filter:blur(8px);font-size:0}
+#fullCall[data-callapp="xiaohongshu"] .ic-min button{background:#f1f1f4}
+#fullCall[data-callapp="threads"] .ic-min button{background:#f4f4f6}
+#fullCall[data-callapp="weibo"] .ic-min button{background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+#fullCall[data-callapp="moru"] .ic-min button{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8)}
+#fullCall[data-callapp="chuanxun"] .ic-min button{background:#edf2f6}
+#fullCall[data-callapp="zhenyu"] .ic-min button{background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.06);border-radius:12px}
+
 </style></head>
 <body>
 <!-- ===== 私屿 · 账号登录门（Supabase，防二传；一人一邀请码，用过作废）===== -->
@@ -14246,7 +14297,7 @@ __dotsPage=-1;updateDots();
 }
 let __dotsPage=-1;function paintDots(p){if(p===__dotsPage)return;__dotsPage=p;[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===p))}
 let __deskClsPage=-1;
-let __syP1Last=-1;function __syP1Sync(){const hs=$('homeScreen');if(!hs)return;const w=Math.max(1,pager.clientWidth),x=Math.max(0,Math.min(w,pager.scrollLeft));if(Math.abs(x-__syP1Last)<0.5)return;__syP1Last=x;hs.style.setProperty('--sy-p1',String(1-x/w));hs.style.setProperty('--sy-p1x',(-x)+'px')}
+let __syP1Last=-1;function __syP1Sync(){const hs=$('homeScreen');if(!hs)return;const w=Math.max(1,pager.clientWidth),x=Math.max(0,Math.min(w,pager.scrollLeft));if(Math.abs(x-__syP1Last)<0.5)return;__syP1Last=x;var __o=String(Math.round((1-x/w)*100)/100),__t=Math.round(-x)+'px';hs.querySelectorAll('.pet-stage,.home-widgets').forEach(function(el){el.style.setProperty('--sy-p1',__o);el.style.setProperty('--sy-p1x',__t)})/*345*/}
 function __syCaptureStandee(){const hs=$('homeScreen');if(!hs||hs.classList.contains('paging-full'))return;const pet=hs.querySelector('.pet-stage'),hw=hs.querySelector('.home-widgets');if(pet&&pet.offsetHeight>0){hs.style.setProperty('--sy-pet-top',pet.offsetTop+'px');hs.style.setProperty('--sy-pet-h',pet.offsetHeight+'px')}if(hw&&hw.offsetHeight>0){hs.style.setProperty('--sy-hw-top',hw.offsetTop+'px');hs.style.setProperty('--sy-hw-h',hw.offsetHeight+'px')}}
 let __pgScrolling=false;
 function applyDeskPageClass(force){const p=curPage(),hs=$('homeScreen');paintDots(p);__syP1Sync();if(!hs)return;hs.dataset.page=p;const __db=$('delPageBtn');if(__db){__db.disabled=deskPageCount()<=3||p<=0;__db.style.display=p<=0?'none':''}if(__pgScrolling&&!force)return;__deskClsPage=p;__deskIntent=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());if(p>0)hs.classList.add('paging-full');else if(pager.scrollLeft<4){hs.classList.remove('paging-full');requestAnimationFrame(__syCaptureStandee)}}
@@ -36965,7 +37016,7 @@ else boot341();
 setTimeout(boot341,800);setTimeout(boot341,2500);
 })();
 
-/*SY_MAIN_END_20261231-339*/
+/*SY_MAIN_END_20261231-340*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37041,7 +37092,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-339',SY_SW_VER=498;
+var SY_VERSION='20261226-340',SY_SW_VER=499;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -55207,7 +55258,7 @@ function st328RenderChars(){var box=document.getElementById('st328Chars');if(!bo
   return '<button class="st328-char'+(c.id===cur.id?' on':'')+'" onclick="st328CharSet(\''+c.id+'\')">'
    +'<span class="avatar">'+inner+'</span>'+st328_esc(nm)+'</button>'}).join('')}
 function st328Build(){var root=document.getElementById('st328Root');if(!root)return;
- root.innerHTML='<section class="na_view store" id="v-st328"><div class="scroll pad" id="st328Scroll">'
+ root.innerHTML='<section class="na_view store on" id="v-st328"><div class="scroll pad" id="st328Scroll">'
  +'<div class="store-head"><div><div class="kicker">APP STORE</div><h2 class="title">App Store</h2>'
  +'<p class="sub">想要哪个 APP，自己获取装上桌面。设置、桌面、App Store 是核心，其他都能卸载，资料留着。</p></div>'
  +'<button class="dual-capsule" onclick="document.getElementById(\'st328CapsuleMenu\').classList.toggle(\'on\')">'+st328_av('a-me','我',32)+st328_av('a-him',st328_ini(),32)+'<span>我和 '+st328_esc(st328_hn())+'</span>'+st328_ico('chevD')+'</button></div>'
