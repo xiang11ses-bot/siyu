@@ -1,14 +1,14 @@
 {
- "versionCode": 436,
- "versionName": "20261226-330",
+ "versionCode": 437,
+ "versionName": "20261226-331",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了抖音、小红书私信右上角三个点还是旧画面的问题：点三个点直接打开聊天信息页，抖音是发起群聊、免打扰、置顶、火花、查找、聊天背景、聊天气泡、图片与视频、分享内容、清空、举报；小红书是大头像、发起群聊、语音通话、聊天记录、更多、分享笔记、聊天相册、打卡、便利贴。数据和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-330。",
- "webVersion": "20261226-330",
- "swVer": 489,
+ "notes": "修复了多人卡在锁屏、资料一直读取进不去的问题：读取改成单次连续读取，不再一笔一笔慢慢读；大的缓存资料延后到进站后背景读取，不挡进入；读取中途卡住会自动从已读到的地方接着读，不从头来。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-331。",
+ "webVersion": "20261226-331",
+ "swVer": 490,
  "size": 3028169,
- "sha256": "f5bdfa75731b43aacc7a0e6b687af49b74385d53ed47d2529ffdf8684af07823"
+ "sha256": "517069fc9ad9fc6db6b3f13a6af0a579b3fcddc4d2b18dd6f5ed4042e948495d"
 }
