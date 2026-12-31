@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-344">
+<meta name="sy-version" content="20261226-345">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -34732,7 +34732,7 @@ function shotDom273(cid,app204){
     try{
      var cs=getComputedStyle(o),txt='';
      /* 只內聯影響版式/外觀的屬性:全量計算樣式會讓克隆圖膨脹到幾MB存不進相簿 */
-     var KEEP=/^(display|position|top|left|right|bottom|width|height|min-width|min-height|max-width|max-height|margin|padding|box-sizing|flex|grid(?![a-z-])|grid-template|grid-auto|grid-column|grid-row|grid-area|place-items|place-content|place-self|align-|justify-|gap|row-gap|column-gap|order|overflow|background-|color|font|line-height|text-|white-space|word-|overflow-wrap|border|box-shadow|opacity|transform|visibility|z-index|object-fit|object-position|vertical-align|list-style|fill|stroke|float|clear|direction|unicode-bidi|writing-mode|aspect-ratio|inset|clip-path|filter|backdrop-filter|border-collapse|border-spacing)/;
+     var KEEP=/^(display|position|top|left|right|bottom|width|height|min-width|min-height|max-width|max-height|margin|padding|box-sizing|flex|grid(?![a-z-])|grid-template|grid-auto|grid-column|grid-row|grid-area|place-items|place-content|place-self|align-|justify-|gap|row-gap|column-gap|order|overflow|background-|color|font|line-height|text-|white-space|word-|overflow-wrap|border|box-shadow|opacity|transform|visibility|z-index|object-fit|object-position|vertical-align|list-style|fill|stroke|float|clear|direction|unicode-bidi|writing-mode|aspect-ratio|inset|clip-path|filter|border-collapse|border-spacing)/;
      for(var j=0;j<cs.length;j++){var pr=cs[j];
       if(!KEEP.test(pr))continue;
       var val=cs.getPropertyValue(pr);
@@ -34740,6 +34740,7 @@ function shotDom273(cid,app204){
       if(pr.indexOf('grid-template')===0&&val==='none')continue;
       /*308 背景圖去重:同一張壁紙/氣泡底圖只在克隆樣式表寫一次,
         不再每個元素內聯一份 data URL 把截圖撐爆到行行重疊*/
+      if(pr==='background-image'&&val&&val!=='none'&&val.indexOf('data:')<0&&/url\(/.test(val))continue;
       if(pr==='background-image'&&val&&val!=='none'&&val.indexOf('data:')>=0){
        var bgk=bgMap308[val];
        if(!bgk){bgk='shotbg308_'+(++bgN308);bgMap308[val]=bgk;
@@ -34758,7 +34759,7 @@ function shotDom273(cid,app204){
     /* id 保留:火花漸層 url(#id) 與偽元素 CSS 都靠它;克隆是獨立 SVG,不怕重複 */
     if(c.tagName==='IMG'){
      var s2=c.getAttribute('src')||'';
-     if(/^https?:/i.test(s2))c.removeAttribute('src');
+     if(/^(https?:|blob:)/i.test(s2))c.removeAttribute('src');
     }
    }
    /* 輸入欄:iOS foreignObject 裡 input 不渲染,換成同樣式的 div 顯示 placeholder/文字 */
@@ -34898,21 +34899,30 @@ function shotDom273(cid,app204){
    var fin=function(v,path){if(!done){done=true;
     window.__shot278Path=path;
     try{if(url)URL.revokeObjectURL(url)}catch(e){}resolve(v||'')}};
+   /*350 克隆图必须真画出来才发:加载失败/超时/canvas污染/整片空白
+     一律 resolve('') 走 canvas 兜底,绝不把坏 SVG 原样发进聊天
+     (那就是空白大矩形+点开黑屏)。*/
+   if(svg.length>4500000){cleanup();window.__shot278Path='fallback-huge';resolve('');return}
    im.onload=function(){
     try{
-     var scale=2,cv=document.createElement('canvas');
-     cv.width=W*scale;cv.height=H*scale;
+     var scale=Math.min(2,1600/Math.max(W,1));if(scale<1)scale=1;
+     var cv=document.createElement('canvas');
+     cv.width=Math.round(W*scale);cv.height=Math.round(H*scale);
      var g=cv.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,cv.width,cv.height);
      g.drawImage(im,0,0,cv.width,cv.height);
-     fin(cv.toDataURL('image/jpeg',0.9),'clone-canvas');
-    }catch(e){
-     /* Safari foreignObject 污染 canvas:直接用克隆 SVG 圖,不退回手繪 */
-     fin(svgUrl,'clone-svg');
-    }
+     /*抽样验非空白:安卓大图/foreignObject 解码失败会画成整片纯白*/
+     var px=g.getImageData(0,0,cv.width,cv.height).data,nonWhite=0,sampled=0;
+     for(var pi=0;pi<px.length;pi+=4*97){sampled++;
+      if(px[pi]<248||px[pi+1]<248||px[pi+2]<248)nonWhite++}
+     if(!sampled||nonWhite/sampled<0.002){fin('','clone-blank');return}
+     var out=cv.toDataURL('image/jpeg',0.88);
+     if(!out||out.indexOf('data:image/jpeg')!==0||out.length<8000){fin('','clone-tiny');return}
+     fin(out,'clone-canvas');
+    }catch(e){fin('','clone-tainted')}
    };
-   im.onerror=function(){fin(svgUrl,'clone-svg')};
+   im.onerror=function(){fin('','clone-error')};
    im.src=url||svgUrl;
-   setTimeout(function(){fin(svgUrl,'clone-svg-timeout')},6000);
+   setTimeout(function(){fin('','clone-timeout')},6000);
    }catch(e){cleanup();window.__shot278Path='fallback-error';resolve('')}
    })});
   }catch(e){cleanup();window.__shot278Path='fallback-error';resolve('')}
@@ -35170,7 +35180,7 @@ async function doShot(cid,force,app204){
   }
   var dest=c.dest;
   if(dest==='random')dest=Math.random()<0.5?'moments':'chat';
-  var img=await shotDom273(cid,app204);if(!img)img=await shotImage(cid,lines,app204);
+  var img=await shotDom273(cid,app204);if(img&&img.indexOf('data:image/svg')===0)img='';if(!img)img=await shotImage(cid,lines,app204);
   var it=saveAlbum(cid,lines,img,dest,app204);
   var caption=cardText(cid);
   var sent=false;
@@ -37508,7 +37518,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20261231-344*/
+/*SY_MAIN_END_20261231-345*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37584,7 +37594,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-344',SY_SW_VER=503;
+var SY_VERSION='20261226-345',SY_SW_VER=504;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
