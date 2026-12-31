@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-346">
+<meta name="sy-version" content="20261226-347">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -37541,7 +37541,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20261231-346*/
+/*SY_MAIN_END_20261231-347*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37617,7 +37617,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-346',SY_SW_VER=505;
+var SY_VERSION='20261226-347',SY_SW_VER=506;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -52828,7 +52828,9 @@ async function savePng(btn){
    var range=document.createRange();range.selectNodeContents(node);
    var rects=range.getClientRects();if(!rects.length)continue;
    var cs=getComputedStyle(parent);
-   ctx.fillStyle=cs.color;ctx.font=cs.font;ctx.textBaseline='alphabetic';
+   ctx.fillStyle=cs.color;ctx.textBaseline='alphabetic';
+   /*347 不用 cs.font 简写:带 tabular-nums 的数字在 Safari 简写为空,赋值被忽略会按小字画;逐项拼*/
+   ctx.font=(cs.fontStyle||'normal')+' '+(cs.fontWeight||'400')+' '+(cs.fontSize||'12px')+' '+(cs.fontFamily||'sans-serif');
    try{ctx.letterSpacing=cs.letterSpacing==='normal'?'0px':cs.letterSpacing}catch(e){}
    var fs=parseFloat(cs.fontSize)||12,r0=rects[0];
    ctx.fillText(t,r0.left-pr.left,(r0.top-pr.top)+fs*0.92);
