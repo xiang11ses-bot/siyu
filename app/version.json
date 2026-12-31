@@ -1,14 +1,14 @@
 {
- "versionCode": 437,
- "versionName": "20261226-331",
+ "versionCode": 438,
+ "versionName": "20261226-332",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了多人卡在锁屏、资料一直读取进不去的问题：读取改成单次连续读取，不再一笔一笔慢慢读；大的缓存资料延后到进站后背景读取，不挡进入；读取中途卡住会自动从已读到的地方接着读，不从头来。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-331。",
- "webVersion": "20261226-331",
- "swVer": 490,
- "size": 3028169,
- "sha256": "517069fc9ad9fc6db6b3f13a6af0a579b3fcddc4d2b18dd6f5ed4042e948495d"
+ "notes": "修复了卡在锁屏一直载入进不去的问题：把叠加的救援层全部清除，入口改回单一路径；资料读取超过10秒先用本机资料进站，完整资料背景读完自动合并，不再无限等待。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-332。",
+ "webVersion": "20261226-332",
+ "swVer": 491,
+ "size": 3024073,
+ "sha256": "16ba47c879785c62bb201c6294fb784f80d8036e21c6aa46f4678e5b1a8c6c30"
 }
