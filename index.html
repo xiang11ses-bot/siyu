@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-343">
+<meta name="sy-version" content="20261226-344">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -2510,15 +2510,15 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 
 /* 桌面滑页性能 v2：滑页中暂停桌面全部动画、图标阴影降级，避免每帧重绘 */
 .pager{touch-action:pan-x}
-.home-screen.paging *{animation-play-state:paused!important}
+/*349*/
 
 
 
 
 /* 网页版效能：去掉全屏 will-change、桌面页独立绘制、滑页时立绘去滤镜 */
 .screen{will-change:auto}
-.pager .page{contain:layout paint}
-.home-screen.paging .pet-stage img{filter:none!important}
+.pager .page{contain:layout}
+/*349*/
 .home-screen .pet-stage img{filter:drop-shadow(0 6px 12px rgba(0,0,0,.18))}
 #homeScreen .widget,#homeScreen .dock,#homeScreen .edit-bar button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .pager .app-icon .glyph{box-shadow:0 3px 8px rgba(49,50,53,.12)}
@@ -4064,7 +4064,7 @@ textarea.cx-input{height:auto;min-height:42px;padding-top:10px;padding-bottom:10
 .bubble,.chat-bubble,.cnm-bubble,.cx-bubble,.msg-bubble,.dm-row .t,.wb-dm-thread .t{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 <style id="sy-pager-fix-css">
-#homeScreen .pager{scroll-snap-type:x mandatory!important;overflow-x:auto!important}
+#homeScreen .pager{overflow-x:auto!important}/*349*/
 #homeScreen .pager .page{flex:0 0 100%!important;width:100%!important;max-width:100%!important;min-width:100%!important;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;contain:layout}
 .editing .pager{overflow-x:auto!important}
 .wg-del{display:none!important}
@@ -4073,12 +4073,11 @@ textarea.cx-input{height:auto;min-height:42px;padding-top:10px;padding-bottom:10
 </style>
 <style id="sy-smooth-css">
 /* 美化完整保留；仅滑页进行中临时暂停重绘开销，停稳立刻恢复 */
-#homeScreen .pager{transform:translateZ(0);will-change:scroll-position;scroll-behavior:auto!important}
+#homeScreen .pager{transform:translateZ(0);scroll-behavior:auto!important}
 #homeScreen .pager .page{transform:translateZ(0);backface-visibility:hidden}
-html.sy-paging #homeScreen .pager *,html.sy-paging #homeScreen .pager *::before,html.sy-paging #homeScreen .pager *::after{animation-play-state:paused!important}/*345*/
-html.sy-paging .dock,html.sy-paging .dock *{animation-play-state:paused!important}/*345*/
+/*349 第二套paging权威删除*/
 </style>
-<script>/*sy-paging-pause v2*/(function(){var t,last=-9999;document.addEventListener('scroll',function(e){var el=e.target;if(el&&el.id==='pager'){var x=el.scrollLeft;if(Math.abs(x-last)<4&&!document.documentElement.classList.contains('sy-paging'))return;last=x;if(!document.documentElement.classList.contains('sy-paging'))document.documentElement.classList.add('sy-paging');clearTimeout(t);t=setTimeout(function(){document.documentElement.classList.remove('sy-paging');last=el.scrollLeft},180)}},true)})();</script>
+<!--349 sy-paging-pause 删除-->
 <style id="tongpin-css">
 /* ===== 同频 · In Sync（Ins 灰白；一屏固定不滚动）===== */
 .app-icon[data-app=tongpin] .glyph:not(.custom){background:#2b2b2e;color:#fff;border:1px solid #2b2b2e}
@@ -14539,11 +14538,11 @@ function __syCaptureStandee(){const hs=$('homeScreen');if(!hs||hs.classList.cont
 let __pgScrolling=false;
 function applyDeskPageClass(force){const p=curPage(),hs=$('homeScreen');paintDots(p);__syP1Sync();if(!hs)return;hs.dataset.page=p;const __db=$('delPageBtn');if(__db){__db.disabled=deskPageCount()<=3||p<=0;__db.style.display=p<=0?'none':''}if(__pgScrolling&&!force)return;__deskClsPage=p;__deskIntent=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());if(p>0)hs.classList.add('paging-full');else if(pager.scrollLeft<4){hs.classList.remove('paging-full');requestAnimationFrame(__syCaptureStandee)}}
 function updateDots(){applyDeskPageClass(true)}
-try{let __pgRaf=0,__pgSettle=0,__pgAlignAt=0;
-const __pgDone=()=>{__pgScrolling=false;try{$('homeScreen').classList.remove('paging')}catch(_){}clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>8&&Date.now()-__pgAlignAt>600){__pgAlignAt=Date.now();pager.scrollLeft=target}applyDeskPageClass(true)};
-const __pgScroll=()=>{if(Date.now()-__pgAlignAt<120)return;__pgScrolling=true;if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;const hs=$('homeScreen');try{hs.classList.add('paging')}catch(_){}if(pager.scrollLeft>24&&!hs.classList.contains('paging-full')){__syCaptureStandee();hs.classList.add('paging-full')}__syP1Sync();paintDots(curPage())});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260)};
+try{let __pgRaf=0,__pgSettle=0,__pgAlignAt=0,__pgTouch=false;
+const __pgDone=()=>{if(__pgTouch){clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260);return}__pgScrolling=false;try{$('homeScreen').classList.remove('paging')}catch(_){}clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>8&&Date.now()-__pgAlignAt>600){__pgAlignAt=Date.now();pager.scrollLeft=target}applyDeskPageClass(true)};
+const __pgScroll=()=>{if(Date.now()-__pgAlignAt<120)return;__pgScrolling=true;if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;const hs=$('homeScreen');try{hs.classList.add('paging')}catch(_){}if(pager.scrollLeft>0&&!hs.classList.contains('paging-full')){__syCaptureStandee();hs.classList.add('paging-full')}__syP1Sync();paintDots(curPage())});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260)};
 pager.addEventListener('scroll',__pgScroll,{passive:true});
-pager.addEventListener('touchstart',()=>{clearTimeout(__pgSettle);__syCaptureStandee();__syP1Sync()},{passive:true});
+pager.addEventListener('touchstart',()=>{__pgTouch=true;clearTimeout(__pgSettle);__syCaptureStandee();__syP1Sync()},{passive:true});const __pgTouchEnd=()=>{__pgTouch=false;clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260)};pager.addEventListener('touchend',__pgTouchEnd,{passive:true});pager.addEventListener('touchcancel',__pgTouchEnd,{passive:true});
 requestAnimationFrame(__syCaptureStandee);
 pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,80)},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
@@ -37509,7 +37508,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20261231-343*/
+/*SY_MAIN_END_20261231-344*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37585,7 +37584,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-343',SY_SW_VER=502;
+var SY_VERSION='20261226-344',SY_SW_VER=503;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -42785,7 +42784,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 #homeScreen .app-icon{overflow:visible}
 #homeScreen .bdg{top:2px}
 #homeScreen .pager{touch-action:pan-x pan-y}
-#homeScreen .pager .page{scroll-snap-stop:always!important;contain:layout paint}
+#homeScreen .pager .page{scroll-snap-stop:always!important;contain:layout}
 #homeScreen:not(.editing) .pager .app-icon,#homeScreen:not(.editing) .pager .free-item{touch-action:pan-x pan-y}
 .cx-list-title{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .free-item>.wg{position:relative}
@@ -44622,7 +44621,7 @@ function na_useGPS(){if(!navigator.geolocation)return;navigator.geolocation.getC
 /* -263 桌面一頁一頁吸附:頁寬=容器寬,不重疊不停半頁 */
 #pager{scroll-snap-type:x mandatory!important;overflow-x:auto!important;overflow-y:hidden!important}
 #pager>.page{flex:0 0 100%!important;width:100%!important;min-width:100%!important;max-width:100%!important;box-sizing:border-box!important;scroll-snap-align:start!important;scroll-snap-stop:always!important}
-#pager.dragging{scroll-snap-type:none!important}
+#pager.dragging{scroll-snap-type:none!important} #homeScreen.paging #pager{scroll-snap-type:none!important}/*349*/
 
 /*280 引用贴合内容:引用条与被引用消息的主气泡只占内容宽,长文本在上限内换行,不拉满整行*/
 html body .chat-quote.chat-quote,html body .im-quote.im-quote,html body .cx-quote.cx-quote,
