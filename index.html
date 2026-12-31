@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-333">
+<meta name="sy-version" content="20261226-334">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色+载入字，
@@ -5879,44 +5879,44 @@ window.__store253=(function(){
   }catch(e){res(false)}};
   r.onerror=function(){res(false)};r.onblocked=function(){setTimeout(function(){res(false)},8000)};
  }catch(e){res(false)}})}
- function idbGet333(k){return new Promise(function(res){try{
-  var r=indexedDB.open('lpc_kv',1);
-  r.onupgradeneeded=function(){try{r.result.createObjectStore('kv')}catch(e){}};
-  r.onsuccess=function(){try{var q=r.result.transaction('kv','readonly').objectStore('kv').get(k);
-   q.onsuccess=function(){res(q.result==null?null:String(q.result))};
-   q.onerror=function(){res(null)}}catch(e){res(null)}};
-  r.onerror=function(){res(null)};r.onblocked=function(){setTimeout(function(){res(null)},8000)};
- }catch(e){res(null)}})}
  function unionArr333(a,b){
-  var seen={},out=[];
-  a.concat(b).forEach(function(m){
-   if(!m||typeof m!=='object'){out.push(m);return}
-   var id=m.id||((m.ts||0)+'|'+(m.t||m.text||m.src||'')+'|'+(m.m||m.from||m.who||''));
-   if(seen[id])return;seen[id]=1;out.push(m)});
+  /*334 聯集按份數去重:兩份都有的同一條只留一份,同一份裡合法重複的
+    同文消息(連發兩個「好」)不被吞*/
+  var cnt={},out=[];
+  function sig334(m){
+   if(!m||typeof m!=='object')return null;
+   return m.id!=null?'id:'+m.id:((m.ts||0)+'|'+(m.k||m.kind||'')+'|'+(m.t||m.text||m.src||'')+'|'+(m.m||m.from||m.who||''))}
+  a.forEach(function(m){var id=sig334(m);if(id!=null)cnt[id]=(cnt[id]||0)+1;out.push(m)});
+  b.forEach(function(m){var id=sig334(m);
+   if(id!=null&&cnt[id]>0){cnt[id]--;return}
+   out.push(m)});
   out.sort(function(x,y){return ((x&&x.ts)||0)-((y&&y.ts)||0)});
   return out;
  }
- function mergeVal333(cur,v){
-  /*333 降級/縮水寫入先與 IDB 全量聯集,殘缺永遠蓋不掉完整*/
+ function mergeVal334(cur,v,session){
+  /*334 降級寫入先與 IDB 全量聯集,殘缺永遠蓋不掉完整。
+    session=本次降級期間的新寫入,純量以新為準;非 session 是舊鏡像,
+    只聯集數組/補缺,純量以 IDB 全量為準,不讓舊美化蓋回來。*/
   if(cur==null||cur===v)return v;
   try{
    var a=JSON.parse(cur),b=JSON.parse(v);
    if(Array.isArray(a)&&Array.isArray(b))return JSON.stringify(unionArr333(a,b));
-   if(a&&b&&typeof a==='object'&&typeof b==='object'){
+   if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)){
     if(Array.isArray(a.cards)&&Array.isArray(b.cards)){
      var seen={},cards=[];
      a.cards.concat(b.cards).forEach(function(c){
       var id=c&&(c.id!=null?c.id:c.t);if(id!=null&&seen[id])return;if(id!=null)seen[id]=1;cards.push(c)});
-     var o1=Object.assign({},a,b);o1.cards=cards;
+     var o1=session?Object.assign({},a,b):Object.assign({},b,a);o1.cards=cards;
      o1.cats=(a.cats&&a.cats.length?a.cats:b.cats)||[];
      o1.del=(a.del||[]).concat(b.del||[]);return JSON.stringify(o1);
     }
     if(a.chars&&b.chars){
-     var o2=Object.assign({},a,b);o2.chars=Object.assign({},a.chars);
+     var o2=session?Object.assign({},a,b):Object.assign({},b,a);
+     o2.chars=Object.assign({},a.chars);
      Object.keys(b.chars).forEach(function(cid){
       var ac=a.chars[cid],bc=b.chars[cid]||{};
       if(!ac){o2.chars[cid]=bc;return}
-      var mc=Object.assign({},ac,bc);
+      var mc=session?Object.assign({},ac,bc):Object.assign({},bc,ac);
       mc.msgs=unionArr333(ac.msgs||[],bc.msgs||[]);
       mc.unread=Math.max(ac.unread|0,bc.unread|0);
       o2.chars[cid]=mc});
@@ -5927,21 +5927,59 @@ window.__store253=(function(){
      var bv=b[k];
      if(bv==null||bv===''||(Array.isArray(bv)&&!bv.length))return;
      if(Array.isArray(o3[k])&&Array.isArray(bv)){o3[k]=unionArr333(o3[k],bv);return}
-     o3[k]=bv});
+     if(o3[k]&&bv&&typeof o3[k]==='object'&&typeof bv==='object'){
+      try{o3[k]=JSON.parse(mergeVal334(JSON.stringify(o3[k]),JSON.stringify(bv),session));return}catch(e){}}
+     if(session||!(k in o3))o3[k]=bv});
     return JSON.stringify(o3);
    }
   }catch(e){}
-  return cur.length>v.length?cur:v;
+  return session?v:(cur.length>v.length?cur:v);
+ }
+ var _putQ334={};
+ function idbMergePut334(k,v,session){
+  /*334 單一 readwrite 交易內 get-合併-put,同鍵串行:並發保存不再
+    讀同一份舊值互相覆寫;blocked 只等不判空,讀不到就重試,
+    絕不拿殘缺值覆寫全量。*/
+  var prev=_putQ334[k]||Promise.resolve();
+  var job=prev.then(function(){return new Promise(function(res){
+   var tries=0;
+   (function go(){
+    try{
+     var r=indexedDB.open('lpc_kv',1),done=false;
+     var fin=function(ok){if(!done){done=true;res(ok)}};
+     var retry=function(){if(done)return;if(++tries<4)setTimeout(go,700*tries);else fin(false)};
+     r.onupgradeneeded=function(){try{r.result.createObjectStore('kv')}catch(e){}};
+     r.onsuccess=function(){try{
+      var tx=r.result.transaction('kv','readwrite'),st=tx.objectStore('kv'),q=st.get(k);
+      q.onsuccess=function(){try{
+       var cur=q.result==null?null:String(q.result);
+       st.put(mergeVal334(cur,v,!!session),k);
+      }catch(e){try{tx.abort()}catch(_){}}};
+      q.onerror=function(){try{tx.abort()}catch(_){}};
+      tx.oncomplete=function(){fin(true)};
+      tx.onabort=function(){retry()};
+      tx.onerror=function(){retry()};
+     }catch(e){retry()}};
+     r.onerror=function(){retry()};
+     r.onblocked=function(){/*334 等舊連接釋放,不把 blocked 當空庫*/};
+    }catch(e){res(false)}
+   })();
+  })});
+  _putQ334[k]=job.then(function(){},function(){});
+  return job;
  }
  function idbPut(k,v){
-  var needMerge=!!window.__lsxDegraded;
-  var prep=needMerge?idbGet333(k).then(function(cur){return mergeVal333(cur,v)}):Promise.resolve(v);
-  return prep.then(function(val){
-   return idbPutOnce275(k,val).then(function(ok){
+  if(window.__lsxDegraded){
+   return idbMergePut334(k,v,true).then(function(ok){
     if(ok)return true;
     try{evict()}catch(e){}
-    return evictIdb275().then(function(){return idbPutOnce275(k,val)});
+    return evictIdb275().then(function(){return idbMergePut334(k,v,true)});
    });
+  }
+  return idbPutOnce275(k,v).then(function(ok){
+   if(ok)return true;
+   try{evict()}catch(e){}
+   return evictIdb275().then(function(){return idbPutOnce275(k,v)});
   });
  }
  function evict(){var n=0;try{var rm=[];
@@ -6008,7 +6046,7 @@ window.__store253=(function(){
     try{window.LSX.setItem('sy253_shrunk','1')}catch(e){}});
   }catch(e){}
  },800);
- return{idbPut:idbPut,evict:evict,shrink:shrink,rescue:rescue};
+ return{idbPut:idbPut,idbMergePut334:idbMergePut334,mergeVal334:mergeVal334,evict:evict,shrink:shrink,rescue:rescue};
 })();
 window.shrink253=function(src){return window.__store253.shrink(src,240)};
 </script>
@@ -12683,7 +12721,7 @@ var q=[],qs=false;
 function enq(o){q.push(o);if(!qs){qs=true;Promise.resolve().then(drain)}}
 function drain(){qs=false;if(!q.length)return;var ops=q;q=[];run(function(st){for(var i=0;i<ops.length;i++){var o=ops[i];if(o.t===0)st.put(o.v,o.k);else if(o.t===1)st.delete(o.k);else st.clear()}})}
 function done(){_loaded321=true;
-if(!map.size&&real&&real.length){
+if(!map.size&&real&&real.length&&!window.__lsxDegraded){/*334 降級不拿快照覆寫*/
 for(var i=0;i<real.length;i++){var k=real.key(i);if(k&&k.indexOf('sy_store_mirror:')!==0)map.set(k,real.getItem(k))}
 run(function(st){map.forEach(function(v,k){st.put(v,k)})});
 }
@@ -12721,7 +12759,7 @@ try{if(real&&real.length){
    }
   }catch(e){}
  }
- if(_rec313.length)run(function(st){_rec313.forEach(function(k){st.put(map.get(k),k)})});
+ if(_rec313.length&&!window.__lsxDegraded)run(function(st){_rec313.forEach(function(k){st.put(map.get(k),k)})});/*334 降級恢復合併走晚到原子合併,不快照覆寫*/
 }}catch(e){}
 resolve({
 getItem:function(k){k=String(k);return map.has(k)?map.get(k):null},
@@ -12756,17 +12794,18 @@ function attempt(){
  initIDB().then(function(shim){settled=true;clearTimeout(deadline);
   if(started&&window.__lsxDegraded&&shim){
    try{
-    for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||!/^(l_|pc_|sy_)/.test(k)||/^(sy_tail|sy_store_mirror:|.*_cache$)/.test(k))continue;var v=localStorage.getItem(k);if(v==null)continue;
-     var cur=shim.getItem(k);
-     if(cur==null){shim.setItem(k,v);continue}
-     try{var a=JSON.parse(cur),b=JSON.parse(v);
-      if(Array.isArray(a)&&Array.isArray(b)){var seen={},out=[];
-       a.concat(b).forEach(function(m){if(!m||typeof m!=='object')return;var id=m.id||((m.ts||0)+'|'+(m.t||'')+'|'+(m.m||m.from||''));if(seen[id])return;seen[id]=1;out.push(m)});
-       out.sort(function(x,y){return (x.ts||0)-(y.ts||0)});shim.setItem(k,JSON.stringify(out))}
-      /*333 IDB 全量優先,降級殘缺物件不覆寫*/
-     }catch(e){}}
-    var p=shim.flush?shim.flush():Promise.resolve();
-    Promise.resolve(p).then(function(){
+    /*334 晚到合併走原子合併寫入,不再把開機快照 put 回 IDB 蓋掉
+      降級期間剛聊的新消息;本次新寫入在 __ls253(受保護保存不進
+      localStorage),先合它,再合 localStorage 舊鏡像只聯集補缺。*/
+    var _jobs334=[],_mp334=window.__store253&&window.__store253.idbMergePut334;
+    if(_mp334){
+     try{Object.keys(window.__ls253||{}).forEach(function(k){
+      if(!/^(l_|pc_|sy_)/.test(k)||/^(sy_tail|sy_store_mirror:|.*_cache$)/.test(k))return;
+      _jobs334.push(_mp334(k,String(window.__ls253[k]),true))})}catch(e){}
+     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||!/^(l_|pc_|sy_)/.test(k)||/^(sy_tail|sy_store_mirror:|.*_cache$)/.test(k))continue;var v=localStorage.getItem(k);if(v==null)continue;
+      _jobs334.push(_mp334(k,v,false))}
+    }
+    Promise.all(_jobs334).then(function(){
      if(!_interacted332&&Date.now()-_degradedAt332<90000)location.reload()});
     return;
    }catch(e){}}
@@ -36641,7 +36680,7 @@ setInterval(fixAll139,2500);
 window.__na139={fixAll:fixAll139};
 }catch(e){}})();
 
-/*SY_MAIN_END_20261231-333*/
+/*SY_MAIN_END_20261231-334*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -36717,7 +36756,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-333',SY_SW_VER=492;
+var SY_VERSION='20261226-334',SY_SW_VER=493;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
