@@ -1,14 +1,14 @@
 {
- "versionCode": 469,
- "versionName": "20261226-363",
+ "versionCode": 470,
+ "versionName": "20261226-364",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了存储空间不足又出现、退出后记录不见的问题：旧版本外壳缓存占满空间却清不掉，现在更新时自动清掉旧外壳，只留最新一份，保存失败会先腾出空间再重试。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-363。",
- "webVersion": "20261226-363",
- "swVer": 522,
+ "notes": "修复了一起下厨调火力那一步卡住、点不动也过不去的问题：火候停在绿色区稳住就会定火，自动进到下一步。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-364。",
+ "webVersion": "20261226-364",
+ "swVer": 523,
  "size": 3069129,
- "sha256": "d0e13b5562f07ea584480301f2357f1cdf597e18e3912e8eccc0f8620d641ba1"
+ "sha256": "7680a52d3a05454eff38be147c6c4b8160d3d0a98b5b0863aec85c19422d9791"
 }
