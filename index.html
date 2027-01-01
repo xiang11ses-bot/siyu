@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-355">
+<meta name="sy-version" content="20261226-356">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -37576,7 +37576,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-355*/
+/*SY_MAIN_END_20270101-356*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37652,7 +37652,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-355',SY_SW_VER=514;
+var SY_VERSION='20261226-356',SY_SW_VER=515;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -55179,7 +55179,13 @@ function st328LsGet(k){try{var v=(window.LSX&&LSX.getItem(k));if(v!=null)return 
 function st328LsSet(k,v){try{if(window.LSX)LSX.setItem(k,v)}catch(e){}
  try{localStorage.setItem(k,v)}catch(e){}}
 function st328State(){try{var o=JSON.parse(st328LsGet('l_store328_v1')||'null');
- if(!o||typeof o!=='object')o={};if(!Array.isArray(o.un))o.un=[];if(!Array.isArray(o.was))o.was=[];return o}catch(e){return{un:[],was:[]}}}
+ if(!o||typeof o!=='object')o={};if(!Array.isArray(o.un))o.un=[];if(!Array.isArray(o.was))o.was=[];
+ if(!o.userUn||typeof o.userUn!=='object')o.userUn={};
+ /*356 默认全部已安装,用户自己决定卸载:只有真卸载记名的才算卸载;
+   卸载名单大面积异常=旧状态截断/同步盖回,按默认已安装恢复,不全灭图标*/
+ if(o.un.length>10){o.un=o.un.filter(function(h){return o.userUn[h]});
+  try{st328LsSet('l_store328_v1',JSON.stringify(o))}catch(e){}} /*356 自愈写回,直读名单的渲染也不藏图标*/
+ return o}catch(e){return{un:[],was:[],userUn:{}}}}
 function st328SaveState(o){try{st328LsSet('l_store328_v1',JSON.stringify(o))}catch(e){}
  if(window.__syMarkDirty)try{__syMarkDirty()}catch(e){}}
 function st328Char(){try{var list=loadCharacters()||[];
@@ -56056,7 +56062,7 @@ var st328OrigGet=st328_getApp,st328OrigConfirmUn=st328_confirmUninstall;
 st328_getApp=function(i){var a=st328Apps[i];if(!a||a.na_installed)return;
  var iv=setInterval(function(){if(a.na_installed){clearInterval(iv);
   var o=st328State(),h=st328Host[a.id];
-  if(h)o.un=o.un.filter(function(x){return x!==h});
+  if(h){o.un=o.un.filter(function(x){return x!==h});if(o.userUn)delete o.userUn[h]}
   if(o.was.indexOf(a.id)<0)o.was.push(a.id);
   st328SaveState(o);st328ApplyDesktop()}},150);
  setTimeout(function(){clearInterval(iv)},20000);
@@ -56065,6 +56071,7 @@ st328_confirmUninstall=function(i){var a=st328Apps[i];if(!a||a.na_core)return;
  st328OrigConfirmUn(i);
  var o=st328State(),h=st328Host[a.id];
  if(h&&o.un.indexOf(h)<0)o.un.push(h);
+ if(h){o.userUn=o.userUn||{};o.userUn[h]=Date.now()} /*356 真卸载记名,自愈不误伤*/
  if(o.was.indexOf(a.id)<0)o.was.push(a.id);
  st328SaveState(o);st328ApplyDesktop()};
 function st328OpenApp(i){var a=st328Apps[i];if(!a)return;
@@ -56188,11 +56195,11 @@ window.st328Open=st328Open;
 .ny343 canvas.ny-fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;transform:translateZ(0)}
 .ny343 .ny-sun{position:absolute;top:6.4%;right:8%;width:44px;height:44px;border-radius:50%;z-index:2;background:radial-gradient(circle at 40% 38%,#fffef8,#fdf0cd 58%,#f3ddab);border:1px solid rgba(222,192,130,.55);box-shadow:0 0 30px 10px rgba(250,228,175,.75),0 0 80px 34px rgba(250,228,175,.35)}
 .ny343 .ny-sea{position:absolute;left:0;right:0;bottom:0;height:21%;z-index:4;background:linear-gradient(180deg,rgba(240,222,232,.75),#dfe7f8 34%,#cfdcf4 72%,#c3d2ef);overflow:hidden}
-.ny343 .ny-sea::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(255,255,255,.55) 9px 10px,transparent 10px 19px);animation:nyShimmer 5s linear infinite}
+.ny343 .ny-sea::before{content:"";will-change:transform;position:absolute;inset:-20px 0;background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(255,255,255,.55) 9px 10px,transparent 10px 19px);animation:nyShimmer 5s linear infinite}
 .ny343 .ny-sea::after{content:"";position:absolute;top:0;bottom:0;right:9.5%;width:58px;background:linear-gradient(180deg,rgba(250,226,170,.85),rgba(250,226,170,0) 85%);filter:blur(9px);will-change:transform,opacity;animation:nySunpath 3.6s ease-in-out infinite alternate}
 @keyframes nyShimmer{from{transform:translateY(0)}to{transform:translateY(19px)}}
 @keyframes nySunpath{from{opacity:.55;transform:translateX(-3px)}to{opacity:.95;transform:translateX(3px)}}
-.ny343 .ny-island{position:absolute;left:0;right:0;bottom:15.5%;z-index:5;width:100%;display:block;-webkit-box-reflect:below -4px linear-gradient(rgba(255,255,255,.34),transparent 74%)}
+.ny343 .ny-island{transform:translateZ(0);position:absolute;left:0;right:0;bottom:15.5%;z-index:5;width:100%;display:block;-webkit-box-reflect:below -4px linear-gradient(rgba(255,255,255,.34),transparent 74%)}
 .ny343 .ny-vignette{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(118% 92% at 50% 42%,transparent 62%,rgba(190,175,220,.16))}
 .ny343 .ny-frame{position:absolute;inset:13px;z-index:7;pointer-events:none;border:1px solid rgba(185,144,78,.30);border-radius:36px}
 .ny343 .ny-frame::before,.ny343 .ny-frame::after{content:"";position:absolute;left:50%;width:5px;height:5px;transform:translate(-50%,-50%) rotate(45deg);background:#c9a45c;box-shadow:0 0 7px rgba(201,164,92,.75)}
@@ -56232,29 +56239,29 @@ window.st328Open=st328Open;
 @keyframes nyBreathe{0%,100%{transform:scale(.92);opacity:.5}50%{transform:scale(1.07);opacity:1}}
 .ny343 .ny-ring{position:absolute;inset:0;margin:auto;width:46cqw;height:46cqw;border-radius:50%;border:1px solid rgba(201,164,92,.75);pointer-events:none;box-shadow:inset 0 0 20px rgba(201,164,92,.30),0 0 16px rgba(201,164,92,.22);animation:nyRing 1.7s cubic-bezier(.16,1,.3,1) both}
 @keyframes nyRing{from{transform:scale(.55);opacity:.9}to{transform:scale(1.95);opacity:0}}
-@keyframes nyPop{0%{transform:scale(1.5);opacity:0;filter:blur(6px)}22%{opacity:1;filter:blur(0)}100%{transform:scale(1);opacity:.97}}
+@keyframes nyPop{0%{transform:scale(1.5);opacity:0}22%{opacity:1}100%{transform:scale(1);opacity:.97}}
 .ny343 .ny-finale{position:absolute;inset:0;z-index:15;display:none;flex-direction:column;align-items:center;padding-top:24%;pointer-events:none;text-align:center}
 .ny343 .ny-finale.show{display:flex}
-.ny343 .ny-finale .yr{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:27cqw;line-height:1;letter-spacing:.06em;text-indent:.06em;animation:nyRise 1.4s cubic-bezier(.16,1,.3,1) both,nyShine 3.2s linear 1.2s infinite}
+.ny343 .ny-finale .yr{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:27cqw;line-height:1;letter-spacing:.06em;text-indent:.06em;animation:nyRise 1.4s cubic-bezier(.16,1,.3,1) both}
 .ny343 .ny-finale .ny{margin-top:16px;font-size:9.4cqw;white-space:nowrap;font-weight:900;letter-spacing:.5em;text-indent:.5em;color:#3f3a4d;text-shadow:0 2px 24px rgba(255,255,255,.9),0 0 28px rgba(233,210,154,.6);animation:nyRise 1.4s .35s cubic-bezier(.16,1,.3,1) both}
 .ny343 .ny-finale .sub{margin-top:18px;font-size:13.5px;letter-spacing:.32em;text-indent:.32em;color:#6d6484;animation:nyRise 1.4s .7s cubic-bezier(.16,1,.3,1) both}
-.ny343 .ny-finale .fline{width:0;margin:28px 0 18px;animation:nyLine 1.2s 1.2s cubic-bezier(.16,1,.3,1) both}
+.ny343 .ny-finale .fline{width:168px;transform:scaleX(0);margin:28px 0 18px;animation:nyLine 1.2s 1.2s cubic-bezier(.16,1,.3,1) both}
 .ny343 .ny-finale .slogan{font-size:15px;letter-spacing:.36em;text-indent:.36em;color:#8a6d34;animation:nyRise 1.7s 1.55s cubic-bezier(.16,1,.3,1) both}
-@keyframes nyRise{from{opacity:0;transform:translateY(26px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes nyRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes nyShine{from{background-position:130% 0}to{background-position:-90% 0}}
 .ny343 .ny-spcenter{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;padding-top:26%;pointer-events:none;text-align:center}
 .ny343 .ny-eyebrow{font-family:"Cormorant Garamond",Georgia,serif;font-size:3.6cqw;letter-spacing:.42em;text-indent:.42em;white-space:nowrap;color:#8b7a52;opacity:0}
 .ny343 .ny-spyear{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:31cqw;line-height:1.04;letter-spacing:.04em;text-indent:.04em;opacity:0}
 .ny343 .ny-spny{display:flex;gap:.34em;margin-top:8px;font-size:11cqw;font-weight:900;color:#3f3a4d;text-shadow:0 2px 26px rgba(255,255,255,.92),0 0 30px rgba(233,210,154,.55)}
 .ny343 .ny-spny i{font-style:normal;opacity:0;display:inline-block}
-.ny343 .ny-spline{width:0;margin:24px 0 18px}
+.ny343 .ny-spline{width:168px;transform:scaleX(0);margin:24px 0 18px}
 .ny343 .ny-spslogan{font-size:4cqw;letter-spacing:.34em;text-indent:.34em;white-space:nowrap;color:#554e6a;opacity:0}
 .ny343 .ny-spbrand{position:absolute;bottom:8.5%;left:0;right:0;z-index:10;text-align:center;pointer-events:none;opacity:0}
 .ny343 .ny-spbrand .n{font-size:17px;letter-spacing:.85em;text-indent:.85em;color:#454052}
 .ny343 .ny-spbrand .e{margin-top:6px;font-family:"Cormorant Garamond",Georgia,serif;font-size:10.5px;letter-spacing:.6em;text-indent:.6em;color:#a98548}
-.ny343 .ny-progress{position:absolute;left:0;bottom:0;height:2px;width:0;z-index:21;background:linear-gradient(90deg,#c9a45c,#e9d29a,#d9a7b8);box-shadow:0 0 8px rgba(201,164,92,.55)}
+.ny343 .ny-progress{position:absolute;left:0;bottom:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;z-index:21;background:linear-gradient(90deg,#c9a45c,#e9d29a,#d9a7b8);box-shadow:0 0 8px rgba(201,164,92,.55)}
 .ny343.play .ny-eyebrow{animation:nyFadeUp 1s .45s both}
-.ny343.play .ny-spyear{animation:nyYearIn 1.7s .7s cubic-bezier(.16,1,.3,1) both,nyShine 3.4s linear 2.6s infinite}
+.ny343.play .ny-spyear{animation:nyYearIn 1.7s .7s cubic-bezier(.16,1,.3,1) both}
 .ny343.play .ny-spny i{animation:nyCharIn .95s cubic-bezier(.16,1,.3,1) both}
 .ny343.play .ny-spny i:nth-child(1){animation-delay:1.8s}
 .ny343.play .ny-spny i:nth-child(2){animation-delay:1.97s}
@@ -56265,12 +56272,14 @@ window.st328Open=st328Open;
 .ny343.play .ny-spbrand{animation:nyFadeUp 1.1s 3.4s both}
 .ny343.play .ny-progress{animation:nyProg 5.6s linear both}
 @keyframes nyFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes nyYearIn{from{opacity:0;transform:scale(1.2);filter:blur(5px);letter-spacing:.22em}to{opacity:1;transform:scale(1);filter:blur(0);letter-spacing:.04em}}
-@keyframes nyCharIn{from{opacity:0;transform:translateY(-34px) scale(.82);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes nyLine{from{width:0;opacity:0}to{width:168px;opacity:1}}
-@keyframes nyProg{from{width:0}to{width:100%}}
+@keyframes nyYearIn{from{opacity:0;transform:scale(1.18)}to{opacity:1;transform:scale(1)}}
+@keyframes nyCharIn{from{opacity:0;transform:translateY(-34px) scale(.82)}to{opacity:1;transform:none}}
+@keyframes nyLine{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes nyProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .ny343 .ny-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:30;background:rgba(255,255,255,.72);border:1px solid rgba(185,165,205,.5);color:#554e6a;border-radius:999px;width:34px;height:34px;font-size:15px;backdrop-filter:blur(6px)}
 .ny343.fade{transition:opacity .6s;opacity:0;pointer-events:none}
+html.ny356-open body>*:not(.ny343){visibility:hidden!important}
+html.ny356-open body>*:not(.ny343) *{animation-play-state:paused!important}
 </style>
 <script>
 (function(){'use strict';if(window.__ny343)return;window.__ny343=1;
@@ -56285,7 +56294,7 @@ var PALETTES = [
 
   function Fireworks(canvas) {
     this.cv = canvas;
-    this.ctx = canvas.getContext("2d");
+    this.ctx = canvas.getContext("2d",{desynchronized:true});
     this.rockets = [];
     this.sparks = [];
     this.flashes = [];
@@ -56302,6 +56311,8 @@ var PALETTES = [
   Fireworks.prototype.resize = function () {
     var r = this.cv.getBoundingClientRect();
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (this._rw356 === Math.round(r.width) && this._rh356 === Math.round(r.height) && this._rd356 === dpr) return; /*356 同尺寸不重建画布(iOS 地址栏抖动不再全屏重绘)*/
+    this._rw356 = Math.round(r.width); this._rh356 = Math.round(r.height); this._rd356 = dpr;
     this.w = Math.max(r.width, 10); this.h = Math.max(r.height, 10);
     this.cv.width = this.w * dpr; this.cv.height = this.h * dpr;
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -56381,6 +56392,9 @@ var PALETTES = [
   };
   /* starlight that follows the finger */
   Fireworks.prototype.sparkleAt = function (x, y) {
+    var _n356 = performance.now();
+    if (_n356 - (this._sp356 || 0) < 24) return; /*356 指尖光节流,不随 pointermove 事件数涨*/
+    this._sp356 = _n356;
     for (var i = 0; i < 2; i++) {
       this.trail.push({
         x: x + (Math.random() * 16 - 8), y: y + (Math.random() * 16 - 8),
@@ -56416,11 +56430,18 @@ var PALETTES = [
     ctx.clearRect(0, 0, this.w, this.h);
 
     /* fine, restrained starlight */
+    var _sb356 = {};
     for (var i = 0; i < this.stars.length; i++) {
       var st = this.stars[i];
-      ctx.globalAlpha = 0.18 + 0.5 * (0.5 + 0.5 * Math.sin(now * 0.001 * st.s + st.p));
-      ctx.fillStyle = st.c;
-      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.283); ctx.fill();
+      var _sa356 = Math.round((0.18 + 0.5 * (0.5 + 0.5 * Math.sin(now * 0.001 * st.s + st.p))) * 6) / 6;
+      var _sk356 = st.c + '|' + _sa356;
+      (_sb356[_sk356] = _sb356[_sk356] || { c: st.c, a: _sa356, pts: [] }).pts.push(st);
+    }
+    for (var _sk2 in _sb356) { /*356 星星合并填充,不逐颗 beginPath/fill*/
+      var _sg356 = _sb356[_sk2];
+      ctx.globalAlpha = _sg356.a; ctx.fillStyle = _sg356.c; ctx.beginPath();
+      for (var _si = 0; _si < _sg356.pts.length; _si++) { var _sp2 = _sg356.pts[_si]; ctx.moveTo(_sp2.x + _sp2.r, _sp2.y); ctx.arc(_sp2.x, _sp2.y, _sp2.r, 0, 6.283); }
+      ctx.fill();
     }
     ctx.globalAlpha = 1;
 
@@ -56429,7 +56450,8 @@ var PALETTES = [
       this.auto = now + this.autoGap[0] + Math.random() * (this.autoGap[1] - this.autoGap[0]);
     }
     /* a slow rain of gold dust while the scene is alive */
-    if (this.auto && !this.everyday && Math.random() < 0.3) {
+    if (this.auto && !this.everyday && now - (this._dust356 || 0) > 90) {
+      this._dust356 = now;
       this.dustAt(Math.random() * this.w, -6, 1, 0.4);
     }
 
@@ -56474,6 +56496,7 @@ var PALETTES = [
     /* sparks with fine trails */
     ctx.lineCap = "round";
     var drag355 = Math.pow(0.985, dt); /*355 衰减因子每帧算一次,不逐粒子 Math.pow*/
+    var _pb356 = {};
     for (var s = this.sparks.length - 1; s >= 0; s--) {
       var p = this.sparks[s];
       p.px = p.x; p.py = p.y;
@@ -56483,55 +56506,61 @@ var PALETTES = [
       p.life -= p.decay * dt;
       if (p.life <= 0) { this.sparks[s] = this.sparks[this.sparks.length - 1]; this.sparks.pop(); continue; }
       var tw = p.life < 0.45 ? (0.4 + 0.6 * Math.abs(Math.sin(now * 0.02 + p.tw))) : 1;
-      ctx.globalAlpha = Math.min(Math.max(p.life, 0) * tw * 1.15, 0.95) * (p.a == null ? 1 : p.a);
-      ctx.strokeStyle = p.color;
-      ctx.lineWidth = p.w || 1.7;
-      ctx.beginPath();
-      ctx.moveTo(p.x - p.vx * 2.6, p.y - p.vy * 2.6);
-      ctx.lineTo(p.x, p.y);
+      var _pa356 = Math.round(Math.min(Math.max(p.life, 0) * tw * 1.15, 0.95) * (p.a == null ? 1 : p.a) * 8) / 8;
+      var _pw356 = Math.round((p.w || 1.7) * 2) / 2;
+      var _pk356 = p.color + '|' + _pa356 + '|' + _pw356;
+      (_pb356[_pk356] = _pb356[_pk356] || { c: p.color, a: _pa356, w: _pw356, pts: [] }).pts.push(p);
+    }
+    for (var _pk2 in _pb356) { /*356 火花合并描边:几百次 stroke 变十几次,样子不变*/
+      var _pg356 = _pb356[_pk2];
+      ctx.globalAlpha = _pg356.a; ctx.strokeStyle = _pg356.c; ctx.lineWidth = _pg356.w; ctx.beginPath();
+      for (var _pi = 0; _pi < _pg356.pts.length; _pi++) { var _pp = _pg356.pts[_pi]; ctx.moveTo(_pp.x - _pp.vx * 2.6, _pp.y - _pp.vy * 2.6); ctx.lineTo(_pp.x, _pp.y); }
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
 
     /* finger starlight */
+    var _tb356 = {};
     for (var t = this.trail.length - 1; t >= 0; t--) {
       var q = this.trail[t];
       q.x += q.vx * dt; q.y += q.vy * dt;
       q.life -= q.decay * dt;
       if (q.life <= 0) { this.trail[t] = this.trail[this.trail.length - 1]; this.trail.pop(); continue; }
-      var a3 = q.life * (0.45 + 0.55 * Math.abs(Math.sin(now * 0.012 + q.tw)));
-      ctx.globalAlpha = a3;
-      ctx.fillStyle = q.color;
-      ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.283); ctx.fill();
-      if (q.r > 1.7) { /* tiny four-point glint */
-        ctx.strokeStyle = q.color; ctx.lineWidth = 0.8;
-        var L = q.r * 3.2;
-        ctx.beginPath();
-        ctx.moveTo(q.x - L, q.y); ctx.lineTo(q.x + L, q.y);
-        ctx.moveTo(q.x, q.y - L); ctx.lineTo(q.x, q.y + L);
-        ctx.stroke();
-      }
+      var a3 = Math.round(q.life * (0.45 + 0.55 * Math.abs(Math.sin(now * 0.012 + q.tw))) * 8) / 8;
+      var _tk356 = q.color + '|' + a3;
+      (_tb356[_tk356] = _tb356[_tk356] || { c: q.color, a: a3, pts: [] }).pts.push(q);
+    }
+    for (var _tk2 in _tb356) { /*356 指尖光合并填充+十字光合并描边*/
+      var _tg356 = _tb356[_tk2];
+      ctx.globalAlpha = _tg356.a; ctx.fillStyle = _tg356.c; ctx.beginPath();
+      for (var _ti = 0; _ti < _tg356.pts.length; _ti++) { var _tp = _tg356.pts[_ti]; ctx.moveTo(_tp.x + _tp.r, _tp.y); ctx.arc(_tp.x, _tp.y, _tp.r, 0, 6.283); }
+      ctx.fill();
+      ctx.strokeStyle = _tg356.c; ctx.lineWidth = 0.8; ctx.beginPath();
+      for (var _ti2 = 0; _ti2 < _tg356.pts.length; _ti2++) { var _tp2 = _tg356.pts[_ti2]; if (_tp2.r > 1.7) { var L = _tp2.r * 3.2; ctx.moveTo(_tp2.x - L, _tp2.y); ctx.lineTo(_tp2.x + L, _tp2.y); ctx.moveTo(_tp2.x, _tp2.y - L); ctx.lineTo(_tp2.x, _tp2.y + L); } }
+      ctx.stroke();
     }
     ctx.globalAlpha = 1;
 
     /* falling gold dust */
+    var _db356 = {};
     for (var d = this.dust.length - 1; d >= 0; d--) {
       var q2 = this.dust[d];
       q2.x += (q2.vx + Math.sin(now * 0.0011 + q2.tw) * 0.18) * dt;
       q2.y += q2.vy * dt;
       q2.life -= q2.decay * dt;
       if (q2.life <= 0 || q2.y > this.h * 0.92) { this.dust[d] = this.dust[this.dust.length - 1]; this.dust.pop(); continue; }
-      ctx.globalAlpha = Math.min(q2.life, 1) * (0.35 + 0.65 * Math.abs(Math.sin(now * 0.004 + q2.tw)));
-      ctx.fillStyle = q2.color;
-      ctx.beginPath(); ctx.arc(q2.x, q2.y, q2.r, 0, 6.283); ctx.fill();
-      if (q2.r > 1.65) {
-        ctx.strokeStyle = q2.color; ctx.lineWidth = 0.7;
-        var L2 = q2.r * 3;
-        ctx.beginPath();
-        ctx.moveTo(q2.x - L2, q2.y); ctx.lineTo(q2.x + L2, q2.y);
-        ctx.moveTo(q2.x, q2.y - L2); ctx.lineTo(q2.x, q2.y + L2);
-        ctx.stroke();
-      }
+      var _da356 = Math.round(Math.min(q2.life, 1) * (0.35 + 0.65 * Math.abs(Math.sin(now * 0.004 + q2.tw))) * 8) / 8;
+      var _dk356 = q2.color + '|' + _da356;
+      (_db356[_dk356] = _db356[_dk356] || { c: q2.color, a: _da356, pts: [] }).pts.push(q2);
+    }
+    for (var _dk2 in _db356) { /*356 金尘合并填充+十字光合并描边*/
+      var _dg356 = _db356[_dk2];
+      ctx.globalAlpha = _dg356.a; ctx.fillStyle = _dg356.c; ctx.beginPath();
+      for (var _di = 0; _di < _dg356.pts.length; _di++) { var _dp = _dg356.pts[_di]; ctx.moveTo(_dp.x + _dp.r, _dp.y); ctx.arc(_dp.x, _dp.y, _dp.r, 0, 6.283); }
+      ctx.fill();
+      ctx.strokeStyle = _dg356.c; ctx.lineWidth = 0.7; ctx.beginPath();
+      for (var _di2 = 0; _di2 < _dg356.pts.length; _di2++) { var _dp2 = _dg356.pts[_di2]; if (_dp2.r > 1.65) { var L2 = _dp2.r * 3; ctx.moveTo(_dp2.x - L2, _dp2.y); ctx.lineTo(_dp2.x + L2, _dp2.y); ctx.moveTo(_dp2.x, _dp2.y - L2); ctx.lineTo(_dp2.x, _dp2.y + L2); } }
+      ctx.stroke();
     }
     ctx.globalAlpha = 1;
 
@@ -56550,7 +56579,8 @@ var PALETTES = [
 var CFG={"brand": "私屿", "sub": "SIISLAND", "subEn": "SIISLAND", "slogan": "一座只属于你的岛屿。", "finale": "一座只属于你的岛屿。"};
 function isJan1(){var d=new Date();return d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()===1}
 function isDec31(){var d=new Date();return d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===31}
-function scene(extra){var d=document.createElement('div');d.className='ny343';
+function scene(extra){try{document.documentElement.classList.add('ny356-open')}catch(e){} /*356 开屏期间底层桌面不绘制,不跟开屏抢帧*/
+ var d=document.createElement('div');d.className='ny343';
  d.innerHTML='<div class="ny-sky"></div><div class="ny-sun"></div><canvas class="ny-fx"></canvas>'
  +'<svg class="ny-island" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="nyGlass343" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6ecfa" stop-opacity=".92"/><stop offset="1" stop-color="#c9d4f0" stop-opacity=".88"/></linearGradient></defs>'
  +'<path d="M0,90 L0,74 Q60,58 118,66 Q160,50 205,58 Q232,38 258,52 Q320,60 400,70 L400,90 Z" fill="url(#nyGlass343)" stroke="rgba(255,255,255,.9)" stroke-width="1.2"/>'
@@ -56575,7 +56605,7 @@ function countdown(){if(document.getElementById('ny343Page'))return;
  +'<div class="ny-finale" id="ny343Finale"><div class="yr ny-gold">2027</div><div class="ny">新年快乐</div><div class="sub">新的一年，也请多多指教</div><div class="fline ny-hairline"></div><div class="slogan">'+CFG.finale+'</div></div>'
  +'<div class="ny-hint">点一点天空，放一朵烟花</div>');
  d.id='ny343Page';var fx=makeFx(d);fx.setAuto(true,[2600,5200]);bindSky(d,fx);
- d.querySelector('.ny-close').onclick=function(){fx.stop();d.remove()};
+ d.querySelector('.ny-close').onclick=function(){fx.stop();try{document.documentElement.classList.remove('ny356-open')}catch(e){}d.remove()};
  var end=new Date(2027,0,1,0,0,0).getTime(),lastSec=-1,done=false;
  (function tick(){if(!d.isConnected||done)return;var ms=end-Date.now();
   if(ms<=0){done=true;d.querySelector('.ny-cdwrap').style.display='none';d.querySelector('#ny343Big').classList.remove('show');
@@ -56609,8 +56639,8 @@ function jan1Splash(){if(!isJan1()||document.getElementById('ny343Splash'))retur
  setTimeout(function(){d.classList.add('play')},30);
  [[500,.55],[1200,.7],[1900,.9],[2600,1.1],[3400,1.25],[4300,1.1]].forEach(function(p,i){
   setTimeout(function(){fx.launch(innerWidth*(.22+.13*i),innerHeight*(.2+.04*(i%3)),p[1])},p[0])});
- setTimeout(function(){fx.setAuto(true,[1500,2800])},420); /*355 首帧后再起自动烟花*/
- setTimeout(function(){d.classList.add('fade');fx.stop();
+ setTimeout(function(){fx.setAuto(true,[1900,3200])},3900); /*356 脚本烟花放完再起自动,不叠双倍粒子*/
+ setTimeout(function(){try{document.documentElement.classList.remove('ny356-open')}catch(e){}d.classList.add('fade');fx.stop();
   var btn=document.getElementById('syEnterBtn');if(btn)btn.click();
   setTimeout(function(){d.remove()},700)},5600)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',jan1Splash);else jan1Splash();
