@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-365">
+<meta name="sy-version" content="20261226-366">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -13390,7 +13390,7 @@ let __charRaw=null,__charCache=[];function loadCharacters(){try{const raw=ls(CHA
  try{/*367 清假恢复条目:占位名+无头像+(短id/黑名单/空日志且还有别的梦角)*/
   const _logN=id=>{try{const x=JSON.parse(ls('l_chat_log_'+id)||'[]'),y=JSON.parse(ls('l_imsg_log_'+id)||'[]');return (Array.isArray(x)?x.length:0)+(Array.isArray(y)?y.length:0)}catch(_){return 0}};
   const _before=a.length;
-  a=a.filter(c=>!(c.recovered&&c.name==='梦角'&&!c.avatar&&(!/^[A-Za-z0-9]{8,}$/.test(c.id)||['pet','me','ink','nav238','default','self'].indexOf(c.id)>=0||(_before>1&&_logN(c.id)===0))));
+  if(_before>1)a=a.filter(c=>!(c.recovered&&c.name==='梦角'/*366 唯一一位不清,清了名单变空停在没有梦角*/&&!c.avatar&&(!/^[A-Za-z0-9]{8,}$/.test(c.id)||['pet','me','ink','nav238','default','self'].indexOf(c.id)>=0||(_before>1&&_logN(c.id)===0))));
   if(a.length!==_before&&a.length&&!window.__lsxDegraded){lsSet(CHAR_KEY,JSON.stringify(a));try{localStorage.setItem('sy_chars_mirror_v1',JSON.stringify(a))}catch(_){}}
   /*367 单梦孤儿旧日志合并回唯一梦角:旧聊天在pet/假id下,联集去重,孤儿键保留不删*/
   if(a.length===1&&!window.__lsxDegraded&&!window.__orphan367){window.__orphan367=1;
@@ -14011,7 +14011,12 @@ function __scrSaveEl(root,key){if(!root)return;var m={};try{if(root.scrollTop>0)
 function __scrRestoreEl(root,key){var m=__scrMem[key];if(!root||!m)return;var apply=function(){try{if(m.__self&&root.scrollTop===0)root.scrollTop=m.__self;root.querySelectorAll('*').forEach(function(el){var v=m[__scrSig(el)];if(v&&el.scrollTop===0&&!__scrSkip(el))el.scrollTop=v})}catch(e){}};apply();requestAnimationFrame(apply);setTimeout(apply,80)}
 function __scrSaveScreen(id){if(id&&id!=='homeScreen'&&id!=='lockScreen'&&id!=='settingsScreen')__scrSaveEl(document.getElementById(id),'scr:'+id)}
 function __scrRestoreScreen(id){if(id&&id!=='homeScreen'&&id!=='lockScreen'&&id!=='settingsScreen')__scrRestoreEl(document.getElementById(id),'scr:'+id)}
-function setScreen(id){__scrSaveScreen(typeof activeScreen!=='undefined'?activeScreen:null);
+function setScreen(id){/*366 进聊天页必须有梦角:离开时WX_CHAR被清,从设置返回/恢复原页直接进会停在「还没有梦角」空页点不动;按记录/第一位恢复,真没有就去列表*/
+ try{
+  if(id==='chatScreen'&&!WX_CHAR){const _tc=charById(sessionStorage.getItem('sy_screen_char')||'')||firstChar();if(_tc){openWxThread(_tc.id);return}id='wechatScreen'}
+  if(id==='imsgScreen'&&!IM_CHAR){const _ti=charById(sessionStorage.getItem('sy_screen_char')||'')||firstChar();if(_ti){openImThread(_ti.id);return}id='imsgContactsScreen'}
+ }catch(e){}
+ __scrSaveScreen(typeof activeScreen!=='undefined'?activeScreen:null);
 
 try{sessionStorage.setItem('sy_screen',id);
 const __cm={chatScreen:()=>WX_CHAR,imsgScreen:()=>IM_CHAR,moruChatScreen:()=>MORU_CHAR,threadsScreen:()=>TH_CHAR,chuanxunChatScreen:()=>CX_CHAR,igChatScreen:()=>IG_CHAR,weiboScreen:()=>wbDmContact};
@@ -17395,7 +17400,7 @@ return callState==='dialing'?'正在呼叫…':'通话中';
 /* 本脚本块里用的落盘小工具（原 fl 在另一个脚本块里，这里读不到） */
 function lsFlush(){try{if(window.LSX&&LSX.flush)LSX.flush()}catch(e){}}
 function saveActiveCall(){try{if(callState!=='active'||!callStarted)return;lsSet('l_call_active',JSON.stringify({kind:callKind,dir:callDir,started:callStarted,cid:(typeof CALL_CHAR!=='undefined'?CALL_CHAR:null),updatedAt:Date.now()}));try{localStorage.setItem('l_call_active',ls('l_call_active'))}catch(e){}lsFlush()}catch(e){}}
-function persistedActiveCall(){try{let d=null;try{d=JSON.parse(localStorage.getItem('l_call_active')||'null')}catch(e){}if(!d)d=J('l_call_active',null);if(!d||!d.started)return null;var _now=Date.now();if(_now-Number(d.started)>43200000||_now-Number(d.updatedAt||d.started)>1800000){try{clearActiveCall()}catch(e){}return null}return d}catch(e){return null}}
+function persistedActiveCall(){try{let d=null;try{d=JSON.parse(localStorage.getItem('l_call_active')||'null')}catch(e){}if(!d)d=J('l_call_active',null);if(!d||!d.started)return null;var _now=Date.now();if(_now-Number(d.started)>43200000||Number(d.started)-_now>300000/*366 started在未来=坏存档*/||_now-Number(d.updatedAt||d.started)>1800000){try{clearActiveCall()}catch(e){}return null}return d}catch(e){return null}}
 function callBusy(){return !!callState||!!persistedActiveCall()}
 function clearActiveCall(){try{LSX.removeItem('l_call_active');try{localStorage.removeItem('l_call_active')}catch(e){}lsFlush()}catch(e){}}
 function startTimer(resume){
@@ -17403,7 +17408,7 @@ clearInterval(callTimer);
 if(!resume)callStarted=Date.now();
 saveActiveCall();
 let _saveTick=0;const tick=()=>{
-if(callState==='active'&&++_saveTick%15===0)saveActiveCall();
+if(callState==='active'&&callStarted&&Date.now()-callStarted>43200000){endCall();return}/*366 会话内旧通话超12小时自动结束,不再8417小时小窗占着*/ if(callState==='active'&&++_saveTick%15===0)saveActiveCall();
 const t=currentCallClockText();
 if(callKind==='video')$('vcClock').textContent=t;
 else $('callStatus').textContent=t;
@@ -37677,7 +37682,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-365*/
+/*SY_MAIN_END_20270101-366*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37753,7 +37758,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-365',SY_SW_VER=524;
+var SY_VERSION='20261226-366',SY_SW_VER=525;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -42975,7 +42980,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
    var scr=sessionStorage.getItem('sy_screen')||'homeScreen';
    /* 切屏回来保持原页：页面没被系统回收时当前页就是原页，什么都不动（旧版把聊天页映射回消息列表，就是切屏跳列表的来源） */
    var cur=document.querySelector('.screen.active');
-   if(cur&&cur.id===scr){sessionStorage.removeItem('sy_resume_until');return}
+   if(cur&&cur.id===scr){if((scr==='chatScreen'||scr==='imsgScreen')&&typeof window.setScreen==='function'){try{window.setScreen(scr)}catch(e){}}/*366 当前页是无梦角聊天页也要恢复/去列表,不早退*/sessionStorage.removeItem('sy_resume_until');return}
    /* 页面被回收重载后：聊天页回到原来那位梦角的对话，不跳消息列表 */
    var chats={chatScreen:1,imsgScreen:1,moruChatScreen:1,threadsScreen:1,chuanxunChatScreen:1,igChatScreen:1};
    if(chats[scr]&&typeof window.__syRestoreChat==='function'&&window.__syRestoreChat(scr,sessionStorage.getItem('sy_screen_char')||'')){sessionStorage.removeItem('sy_resume_until');return}
