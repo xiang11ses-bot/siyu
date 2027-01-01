@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-353">
+<meta name="sy-version" content="20261226-354">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -5265,6 +5265,12 @@ window.syTomb300=(function(){var K='l_tomb300';
         if (report) report.unioned.push({ key: key });
         return JSON.stringify(cout);
       }
+    }
+    if (key.indexOf('l_zhenyu_wall354_') === 0) {
+      /*354 枕语壁纸独立键:rev 新的一边赢,清除(空 wall+新 rev)不被旧副本盖回*/
+      var wa = parse(primary), wb = parse(incoming);
+      if (wa && wb && typeof wa === 'object' && typeof wb === 'object')
+        return JSON.stringify((wb.rev || 0) >= (wa.rev || 0) ? wb : wa);
     }
     if (key === 'l_zhenyu_v1') {
       var za = parse(primary), zb = parse(incoming);
@@ -37561,7 +37567,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-353*/
+/*SY_MAIN_END_20270101-354*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37637,7 +37643,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-353',SY_SW_VER=512;
+var SY_VERSION='20261226-354',SY_SW_VER=513;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -42048,6 +42054,8 @@ function syMergeChatStorage(oldSt,newSt){
   else if(k==='l_free_layout_v1'){try{var _lo352=JSON.parse(oldSt[k]||'null'),_ln352=JSON.parse(out[k]||'null');
     /*352 布局取 ts 新的一份:刪頁後本機較新,舊雲端8頁不准蓋回;新設備本機預設ts舊,雲端贏*/
     if(_lo352&&_ln352&&(_lo352.ts||0)>=(_ln352.ts||0))out[k]=oldSt[k]}catch(e){}}
+  else if(k.indexOf('l_zhenyu_wall354_')===0){try{var _wo354=JSON.parse(oldSt[k]||'null'),_wn354=JSON.parse(out[k]||'null');
+    if(_wo354&&_wn354&&(_wo354.rev||0)>=( _wn354.rev||0))out[k]=oldSt[k]}catch(e){}} /*354 枕语壁纸取 rev 新*/
   else if(/layout|wall|dock|widget|standee|avatar|bubble|theme|font/i.test(k)
     &&String(oldSt[k]).length>Math.max(200,String(out[k]).length*2))out[k]=oldSt[k]; /*235 佈局美化取較完整一份*/
   else if(k==='l_del278')out[k]=JSON.stringify(syDelUnion297(oldSt[k],out[k])); /*297 墓碑聯集*/
@@ -45017,6 +45025,16 @@ function zyMerge269(a,b){
  });
  return out;
 }
+function zyWallKey354(cid){return 'l_zhenyu_wall354_'+cid}
+function zyWallRead354(cid){
+ try{
+  var v=null;try{v=ls(zyWallKey354(cid))}catch(e){}
+  if(v==null)try{v=localStorage.getItem(zyWallKey354(cid))}catch(e){}
+  var o=JSON.parse(v||'null');
+  if(o&&typeof o==='object')return{wall:o.wall||'',rev:o.rev||0};
+ }catch(e){}
+ return null;
+}
 function zyState(){
  /*333 合并顺序:旧 localStorage 副本先、ls()(LSX/IDB 主副本)后。
    zyMerge269 让后者 unread/字段胜出;旧顺序让陈旧副本把已清的未读
@@ -45025,7 +45043,18 @@ function zyState(){
  try{merged=zyMerge269(merged,zyParse269(localStorage.getItem(ZY_KEY)))}catch(e){}
  try{merged=zyMerge269(merged,zyParse269(ls(ZY_KEY)))}catch(e){}
  try{if(!merged||!Object.keys(merged.chars||{}).length)merged=zyMerge269(merged,zyParse269(localStorage.getItem('sy_store_mirror:'+ZY_KEY)))}catch(e){}
- return merged||{selWall:'',chars:{}};
+ merged=merged||{selWall:'',chars:{}};
+ /*354 壁纸独立键优先:rev 不旧于包内就用独立键(含清除的空值);
+   旧包壁纸还没迁移时包内那份照常显示,首次保存自动拆出去。*/
+ try{
+  var sw354=zyWallRead354('sel');
+  if(sw354&&sw354.rev>=(merged.selWallRev352||0)){merged.selWall=sw354.wall;merged.selWallRev352=sw354.rev}
+  Object.keys(merged.chars||{}).forEach(function(cid){
+   var w354=zyWallRead354(cid),c354=merged.chars[cid];
+   if(w354&&w354.rev>=(c354.wallRev352||0)){c354.wall=w354.wall;c354.wallRev352=w354.rev}
+  });
+ }catch(e){}
+ return merged;
 }
 function zyViewing333(cid){
  return cid===zyCid&&!document.hidden&&document.querySelector('#zyScreen263.active')&&!$('zyChatView').classList.contains('hidden');
@@ -45086,10 +45115,37 @@ if(!window.__syOpenNotice){
   return job;
  }
  function zySaveWrite275(merged){
-  var val=JSON.stringify(merged);
+  /*354 壁纸拆出聊天包:先把每份壁纸写独立键,再把包内壁纸数据剥掉只留 rev。
+    包只剩消息,体积小一个量级,整包落盘不再被壁纸/贴图体积拖垮;
+    壁纸键写失败也只影响壁纸,不再连聊天一起回退。*/
+  var pack354=JSON.parse(JSON.stringify(merged));
+  var wallJobs354=[];
+  function wallOut354(cid,wall,rev){
+   if(!wall&&!rev)return;
+   var wk354=zyWallKey354(cid),wv354=JSON.stringify({wall:wall||'',rev:rev||0});
+   try{window.__ls253=window.__ls253||{};window.__ls253[wk354]=wv354}catch(e){}
+   try{lsSet(wk354,wv354)}catch(e){}
+   try{window.__ls253[wk354]=wv354}catch(e){}
+   try{if(window.__store253&&window.__store253.idbMergePut334)
+    wallJobs354.push(window.__store253.idbMergePut334(wk354,wv354,true))}catch(e){}
+  }
+  wallOut354('sel',pack354.selWall,pack354.selWallRev352);
+  pack354.selWall='';
+  Object.keys(pack354.chars||{}).forEach(function(cid){
+   var c354=pack354.chars[cid]||{};
+   wallOut354(cid,c354.wall,c354.wallRev352);
+   c354.wall='';
+  });
+  var val=JSON.stringify(pack354);
  try{window.__ls253=window.__ls253||{};window.__ls253[ZY_KEY]=val}catch(e){}
  function directIdb(){
+  /*354 原子合并直写:与 IDB 现有包联集后落盘,残缺/旧快照盖不掉完整包,
+    也不受分片 flush 里其他大键失败连累。*/
   try{
+   if(window.__store253&&window.__store253.idbMergePut334)
+    return window.__store253.idbMergePut334(ZY_KEY,val,true).then(function(ok){
+     if(!ok)try{toast('存储空间不足，枕语未能保存')}catch(_){}
+     return ok});
    if(window.__store253&&window.__store253.idbPut)
     return window.__store253.idbPut(ZY_KEY,val).then(function(ok){
      if(!ok)try{toast('存储空间不足，枕语未能保存')}catch(_){}
@@ -45100,15 +45156,16 @@ if(!window.__syOpenNotice){
  }
  var ok=false;
  try{ok=lsSet(ZY_KEY,val)!==false}catch(e){ok=false}
- if(!ok)return directIdb();
- /* 降級 localStorage 時本機那份隨時擠爆/被清,另外直寫一份 IndexedDB 才算存住 */
- try{if(window.LSX&&window.LSX===localStorage)return directIdb()}catch(e){}
- try{
-  if(window.LSX&&LSX.flush)
-   return Promise.resolve(LSX.flush()).then(function(f){
-    return f===false?directIdb():true},function(){return directIdb()});
- }catch(e){return directIdb()}
- return Promise.resolve(true);
+ /*354 lsSet 会删本次会话副本,落盘确认前先放回去,读路径不出现空窗*/
+ try{window.__ls253[ZY_KEY]=val}catch(e){}
+ var flush354;
+ if(!ok)flush354=Promise.resolve(false);
+ else try{
+  flush354=(window.LSX&&LSX.flush)?Promise.resolve(LSX.flush()):Promise.resolve(true);
+ }catch(e){flush354=Promise.resolve(false)}
+ return Promise.all([flush354.catch(function(){return false}),
+  directIdb(),Promise.all(wallJobs354).catch(function(){return[]})])
+  .then(function(r354){return r354[1]!==false});
 }
 window.zy269Merge=zyMerge269;window.zy269Save=zySave;window.zy269State=zyState;
 function zyCharState(st,cid){if(!st.chars[cid])st.chars[cid]={msgs:[],wall:'',preset:'cream'};var c=st.chars[cid];if(!Array.isArray(c.msgs))c.msgs=[];return c}
