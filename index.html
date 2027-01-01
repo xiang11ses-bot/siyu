@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-362">
+<meta name="sy-version" content="20261226-363">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -5702,16 +5702,20 @@ window.syTomb300=(function(){var K='l_tomb300';
         function putChunk(chunk) {
           stats.transactions++;
           return backend.putMany(chunk).catch(function () {
-            store.evictCaches(true); pruneMirror();
-            try { if (typeof indexedDB !== 'undefined') indexedDB.deleteDatabase('l_music_audio'); } catch (e) {}
-            var chain = Promise.resolve();
-            chunk.forEach(function (e) {
-              chain = chain.then(function () {
-                stats.transactions++;
-                return backend.putMany([e]).catch(function () { failed.push(e); });
+            /*368 等可再生缓存真删完(旧外壳/runtime)再重试,不然腾出的配额用不上*/
+            return Promise.resolve(store.evictCaches(true)).catch(function () { return 0; })
+              .then(function () {
+                pruneMirror();
+                try { if (typeof indexedDB !== 'undefined') indexedDB.deleteDatabase('l_music_audio'); } catch (e) {}
+                var chain = Promise.resolve();
+                chunk.forEach(function (e) {
+                  chain = chain.then(function () {
+                    stats.transactions++;
+                    return backend.putMany([e]).catch(function () { failed.push(e); });
+                  });
+                });
+                return chain;
               });
-            });
-            return chain;
           });
         }
         var seq = Promise.resolve();
@@ -5730,6 +5734,12 @@ window.syTomb300=(function(){var K='l_tomb300';
           try { global.__lsxFail = (global.__lsxFail || 0) + 1;
             if (global.dispatchEvent && typeof Event !== 'undefined')
               global.dispatchEvent(new Event('lsx-fail')); } catch (e) {}
+          /*368 落盘最终失败要明说:以前只发事件,lsSet已回true,记录静默丢;
+            放在lsx-fail派发后,不被诊断提示盖掉*/
+          try { var _now368 = Date.now();
+            if (global.toast && _now368 - (global.__lsxFailToast368 || 0) > 30000) {
+              global.__lsxFailToast368 = _now368;
+              global.toast('存储空间不足，未能保存'); } } catch (e) {}
           if (!retryTimer) {
             retryTimer = setTimeout(function () { retryTimer = null; store.flush(); }, 5000);
             if (retryTimer && retryTimer.unref) retryTimer.unref();
@@ -5747,14 +5757,26 @@ window.syTomb300=(function(){var K='l_tomb300';
         });
         stats.evicted += n;
         n += pruneMirror();
-        try { /*313 SW runtime快取也是可再生,配額滿時清掉給聊天騰地方*/
+        var jobs368 = [];
+        try { /*368 旧外壳:每版一份约4-6MB,只留最高版一份,其余与runtime一起删;
+                 以前只删runtime,旧壳越积越多把配额吃满,聊天写不进IDB*/
           if (typeof caches !== 'undefined' && caches.keys)
-            caches.keys().then(function (ks) {
-              ks.forEach(function (k) { if (/-runtime$/.test(k)) caches.delete(k); });
-            }).catch(function () {});
+            jobs368.push(caches.keys().then(function (ks) {
+              var shells = ks.filter(function (k) {
+                return /^(pocket-companion|l-companion)-v\d+$/.test(k); });
+              var keep = null, keepV = -1;
+              shells.forEach(function (k) {
+                var v = parseInt(k.slice(k.lastIndexOf('-v') + 2), 10) || 0;
+                if (v > keepV) { keepV = v; keep = k; } });
+              var dels = ks.filter(function (k) {
+                return /-runtime$/.test(k) || (shells.indexOf(k) >= 0 && k !== keep); });
+              n += dels.length;
+              return Promise.all(dels.map(function (k) {
+                return caches.delete(k).catch(function () {}); }));
+            }).catch(function () {}));
         } catch (e) {}
         if (n && !silent) scheduleFlush();
-        return n;
+        return Promise.all(jobs368).then(function () { return n; });
       },
 
       /* 備份/還原：快照原樣；還原走合併，空快照不蓋數據 */
@@ -5978,14 +6000,16 @@ window.__store253=(function(){
   if(window.__lsxDegraded){
    return idbMergePut334(k,v,true).then(function(ok){
     if(ok)return true;
-    try{evict()}catch(e){}
-    return evictIdb275().then(function(){return idbMergePut334(k,v,true)});
+    return Promise.resolve(evict()).catch(function(){return 0})
+     .then(function(){return evictIdb275()})
+     .then(function(){return idbMergePut334(k,v,true)});
    });
   }
   return idbPutOnce275(k,v).then(function(ok){
    if(ok)return true;
-   try{evict()}catch(e){}
-   return evictIdb275().then(function(){return idbPutOnce275(k,v)});
+   return Promise.resolve(evict()).catch(function(){return 0})
+    .then(function(){return evictIdb275()})
+    .then(function(){return idbPutOnce275(k,v)});
   });
  }
  function evict(){var n=0;try{var rm=[];
@@ -5996,11 +6020,22 @@ window.__store253=(function(){
       k==='sy_chars_mirror_v1')rm.push(k)}
   rm.forEach(function(k){try{localStorage.removeItem(k);n++}catch(e){}});
  }catch(e){}
-  try{if(window.caches&&caches.keys)caches.keys().then(function(ks){
-   ks.forEach(function(k){if(/tarot|font|music|cinema|img/i.test(k))caches.delete(k)})})}catch(e){}
+  var jobs=[];
+  try{if(window.caches&&caches.keys)jobs.push(caches.keys().then(function(ks){
+   /*368 旧外壳一起删(留最高版一份),以前只删tarot/font等,旧壳吃满配额*/
+   var shells=ks.filter(function(k){return /^(pocket-companion|l-companion)-v\d+$/.test(k)});
+   var keep=null,keepV=-1;
+   shells.forEach(function(k){var v=parseInt(k.slice(k.lastIndexOf('-v')+2),10)||0;
+    if(v>keepV){keepV=v;keep=k}});
+   var dels=ks.filter(function(k){return /tarot|font|music|cinema|img/i.test(k)||
+    (shells.indexOf(k)>=0&&k!==keep)});
+   n+=dels.length;
+   return Promise.all(dels.map(function(k){return caches.delete(k).catch(function(){})}));
+  }).catch(function(){}))}catch(e){}
   try{if(window.indexedDB)indexedDB.deleteDatabase('l_music_audio')}catch(e){}
-  try{if(window.__syStore&&window.__syStore.evictCaches)n+=window.__syStore.evictCaches()}catch(e){}
-  return n}
+  try{if(window.__syStore&&window.__syStore.evictCaches)
+   jobs.push(Promise.resolve(window.__syStore.evictCaches()).catch(function(){return 0}))}catch(e){}
+  return Promise.all(jobs).then(function(){return n})}
  function shrink(src,max){return window.SyStore.shrinkImage(src,{max:max||240})}
  function shrinkVal(v){
   try{var a=JSON.parse(v);
@@ -6020,24 +6055,26 @@ window.__store253=(function(){
    if(window.LSX===window.localStorage){
     return idbPut(k,val).then(function(ok){
      if(ok)return true;
-     try{evict();window.LSX.setItem(k,val);return true}catch(_){}
-     if(window.toast)try{toast('存储空间不足，未能保存')}catch(e){}
-     return false});
+     return Promise.resolve(evict()).catch(function(){return 0}).then(function(){
+      try{window.LSX.setItem(k,val);return true}catch(_){}
+      if(window.toast)try{toast('存储空间不足，未能保存')}catch(e){}
+      return false});});
    }
    try{window.LSX.setItem(k,val);
     var f=window.LSX.flush?window.LSX.flush():Promise.resolve(true);
     return Promise.resolve(f).then(function(ok){
      if(ok!==false)return true;
-     try{evict()}catch(e){}
-     return idbPut(k,val).then(function(ok2){
+     return Promise.resolve(evict()).catch(function(){return 0})
+      .then(function(){return idbPut(k,val)}).then(function(ok2){
       if(!ok2&&window.toast)try{toast('存储空间不足，未能保存')}catch(e){}
       return ok2})});
    }catch(e){
     /* 降級 localStorage 滿:清可再生緩存再試,還不行直寫 IndexedDB */
-    try{evict();window.LSX.setItem(k,val);return true}catch(_){}
-    return idbPut(k,val).then(function(ok){
+    return Promise.resolve(evict()).catch(function(){return 0}).then(function(){
+     try{window.LSX.setItem(k,val);return true}catch(_){}
+     return idbPut(k,val).then(function(ok){
      if(!ok&&window.toast)try{toast('存储空间不足，未能保存')}catch(e){}
-     return ok});
+     return ok});});
    }})}
  /* 舊貼圖背景壓縮一次:png原圖塞爆配額是主因之一(253 行為保留,key 不改名) */
  var tries=0,iv=setInterval(function(){tries++;
@@ -13655,7 +13692,7 @@ window.__s=15;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 window.__s=16;const J=(k,d)=>{try{const v=JSON.parse(ls(k));return v??d}catch{return d}};
 window.__s=17;const __s252q={},__s252t={};const __s252re=/^(l_chat_log|l_imsg_log|l_moru|l_cx|l_ig$|l_threads_posts|l_wb_dms|l_groups_v1)/;
 function __s252flush(k){const ks=k?[k]:Object.keys(__s252q);ks.forEach(key=>{if(!(key in __s252q))return;const v=__s252q[key];delete __s252q[key];clearTimeout(__s252t[key]);try{if(!lsSet(key,JSON.stringify(v)))toast('存储空间不足，未能保存')}catch(e){}})}
-window.__flushSaves252=()=>{__s252flush();try{window.__saveLogFlush252&&__saveLogFlush252()}catch(e){}try{window.__na157flushSave&&__na157flushSave()}catch(e){}};
+window.__flushSaves252=()=>{__s252flush();try{window.__saveLogFlush252&&__saveLogFlush252()}catch(e){}try{window.__na157flushSave&&__na157flushSave()}catch(e){}try{if(window.LSX&&LSX.flush)LSX.flush()}catch(e){}};/*368 退出时队列进dirty后立刻落盘,不等150ms定时器(页面死了定时器也死)*/
 try{window.addEventListener('pagehide',()=>window.__flushSaves252());document.addEventListener('visibilitychange',()=>{if(document.hidden)window.__flushSaves252()})}catch(e){}
 const S=(k,v)=>{if(__s252re.test(k)){__s252q[k]=v;clearTimeout(__s252t[k]);__s252t[k]=setTimeout(()=>__s252flush(k),150);return}if(!lsSet(k,JSON.stringify(v)))toast('存储空间不足，未能保存')}; /*252 聊天落盤延後150ms合併,切後台/關頁補flush,發送不阻塞*/
 window.__s=18;const mel=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
@@ -37618,7 +37655,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-362*/
+/*SY_MAIN_END_20270101-363*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37694,7 +37731,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-362',SY_SW_VER=521;
+var SY_VERSION='20261226-363',SY_SW_VER=522;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}

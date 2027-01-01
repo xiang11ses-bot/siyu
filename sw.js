@@ -2,7 +2,7 @@
  * 原則:有快取殼立刻進站(絕不等網路),新版背景下好下次換;
  * 殼完整性驗證後才寫快取,截斷殼永不餵頁面;資產快取優先,
  * assets/(塔羅拆檔)進 runtime 快取跨版保留,離線照用。 */
-const VERSION='v521';
+const VERSION='v522';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
@@ -107,10 +107,24 @@ async function cleanupOld(){
       &&!KEEP.includes(k)).map(k=>race(caches.delete(k),3000,null)));
   }catch(_){}
 }
+async function cleanupExceptBest368(){
+  /*368 旧外壳只留最高版一份:以前等新壳写好才清,配额满时新壳写不进,
+    旧壳永不清,IDB写入一直失败。activate 先瘦身,数据缓存一律不碰。*/
+  try{
+    const keys=await race(caches.keys(),3000,[]);
+    const shells=keys.filter(k=>/^(pocket-companion|l-companion)-v\d+$/.test(k));
+    let keep=null,keepV=-1;
+    shells.forEach(k=>{const v=parseInt(k.slice(k.lastIndexOf('-v')+2),10)||0;
+      if(v>keepV){keepV=v;keep=k}});
+    await Promise.all(shells.filter(k=>k!==keep&&!KEEP.includes(k))
+      .map(k=>race(caches.delete(k),3000,null)));
+  }catch(_){}
+}
 async function cacheShell(got){
   try{
     const cache=await caches.open(CACHE);
-    await cache.put('./index.html',got.res.clone());
+    try{await cache.put('./index.html',got.res.clone())}
+    catch(_){await cleanupOld();await cache.put('./index.html',got.res.clone())}
     const back=await cache.match('./index.html');
     const t=back&&await race(back.clone().text(),9000,'');
     if(!shellComplete(t)){
@@ -133,6 +147,7 @@ self.addEventListener('activate',e=>{
       const cache=await race(caches.open(CACHE),3000,null);
       if(cache&&await race(cache.match('./index.html'),2000,null)
         &&await metaVer(cache)>0)await cleanupOld();
+      else await cleanupExceptBest368();
     }catch(_){}
     try{
       const cs=await self.clients.matchAll({type:'window'});
