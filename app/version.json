@@ -1,14 +1,14 @@
 {
- "versionCode": 468,
- "versionName": "20261226-362",
+ "versionCode": 469,
+ "versionName": "20261226-363",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了更新后多出一个梦角、聊天记录不见的问题：假恢复条目清掉，旧聊天合并回来。修复了报备从相册选图上传不上去、返回没反应的问题。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-362。",
- "webVersion": "20261226-362",
- "swVer": 521,
+ "notes": "修复了存储空间不足又出现、退出后记录不见的问题：旧版本外壳缓存占满空间却清不掉，现在更新时自动清掉旧外壳，只留最新一份，保存失败会先腾出空间再重试。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-363。",
+ "webVersion": "20261226-363",
+ "swVer": 522,
  "size": 3069129,
- "sha256": "43d187c16fde0f7a258fc8c39251de8576f2c61ef024cbc250ca0af769fa5f16"
+ "sha256": "d0e13b5562f07ea584480301f2357f1cdf597e18e3912e8eccc0f8620d641ba1"
 }
