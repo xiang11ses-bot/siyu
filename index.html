@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-361">
+<meta name="sy-version" content="20261226-362">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -13336,15 +13336,29 @@ const PLACEHOLDER_STAND=PLACEHOLDER_STAND_EARLY;
 const PLACEHOLDER_CALL=PLACEHOLDER_AV;
 let __charRaw=null,__charCache=[];function loadCharacters(){try{const raw=ls(CHAR_KEY)||'[]';if(raw===__charRaw)return __charCache;let a=JSON.parse(raw);a=Array.isArray(a)?a.filter(c=>c&&c.id&&c.name):[];
  try{const mir=JSON.parse(localStorage.getItem('sy_chars_mirror_v1')||'[]');if(Array.isArray(mir)&&mir.length){if(!a.length){a=mir.filter(c=>c&&c.id&&c.name);if(a.length)lsSet(CHAR_KEY,JSON.stringify(a))}else{let _chg=false;a.forEach(c=>{const m=mir.find(x=>x&&x.id===c.id);if(m){['name','avatar','standing','callImg','wxName','imName','imRemark','imNick'].forEach(k=>{if((!c[k]||c[k]==='梦角')&&m[k]&&m[k]!=='梦角'){c[k]=m[k];_chg=true}});if(c.recovered&&c.avatar&&c.name&&c.name!=='梦角'){delete c.recovered;_chg=true}}});if(_chg)lsSet(CHAR_KEY,JSON.stringify(a))}}}catch(_){}
- if(!a.length){try{const rec=syRecoverCharsFromOrphans();if(rec.length){a=rec;lsSet(CHAR_KEY,JSON.stringify(a));try{localStorage.setItem('sy_chars_mirror_v1',JSON.stringify(a))}catch(_){}}}catch(_){}}
+ if(!a.length){try{const rec=syRecoverCharsFromOrphans();if(rec.length){a=rec;if(!window.__lsxDegraded){lsSet(CHAR_KEY,JSON.stringify(a));try{localStorage.setItem('sy_chars_mirror_v1',JSON.stringify(a))}catch(_){}}}/*367 降级恢复不落盘,不盖真名单*/}catch(_){}}
+ try{/*367 清假恢复条目:占位名+无头像+(短id/黑名单/空日志且还有别的梦角)*/
+  const _logN=id=>{try{const x=JSON.parse(ls('l_chat_log_'+id)||'[]'),y=JSON.parse(ls('l_imsg_log_'+id)||'[]');return (Array.isArray(x)?x.length:0)+(Array.isArray(y)?y.length:0)}catch(_){return 0}};
+  const _before=a.length;
+  a=a.filter(c=>!(c.recovered&&c.name==='梦角'&&!c.avatar&&(!/^[A-Za-z0-9]{8,}$/.test(c.id)||['pet','me','ink','nav238','default','self'].indexOf(c.id)>=0||(_before>1&&_logN(c.id)===0))));
+  if(a.length!==_before&&a.length&&!window.__lsxDegraded){lsSet(CHAR_KEY,JSON.stringify(a));try{localStorage.setItem('sy_chars_mirror_v1',JSON.stringify(a))}catch(_){}}
+  /*367 单梦孤儿旧日志合并回唯一梦角:旧聊天在pet/假id下,联集去重,孤儿键保留不删*/
+  if(a.length===1&&!window.__lsxDegraded&&!window.__orphan367){window.__orphan367=1;
+   ['l_chat_log_','l_imsg_log_'].forEach(pf=>{try{for(let i=0;i<LSX.length;i++){const k=LSX.key(i);if(!k||k.indexOf(pf)!==0)continue;const oid=k.slice(pf.length);
+    if(oid===a[0].id||/^[A-Za-z0-9]{8,}$/.test(oid))continue;
+    const orph=JSON.parse(ls(k)||'[]');if(!Array.isArray(orph)||!orph.length)continue;
+    const cur=JSON.parse(ls(pf+a[0].id)||'[]');const seen=new Set((Array.isArray(cur)?cur:[]).map(m=>JSON.stringify([m&&m.ts,m&&m.t,m&&m.m])));
+    let add=0;orph.forEach(m=>{const key=JSON.stringify([m&&m.ts,m&&m.t,m&&m.m]);if(!seen.has(key)){seen.add(key);cur.push(m);add++}});
+    if(add){cur.sort((x,y)=>((x&&x.ts)||0)-((y&&y.ts)||0));lsSet(pf+a[0].id,JSON.stringify(cur))}}}catch(_){}})}
+ }catch(_){}
  try{a=syTomb300.filterChars(a)}catch(_){} __charRaw=ls(CHAR_KEY)||raw;__charCache=a;return __charCache}catch{return[]}}
 function saveCharacters(list){const v=JSON.stringify(list||[]);lsSet(CHAR_KEY,v);try{localStorage.setItem('sy_chars_mirror_v1',v)}catch(_){}}
 /* 梦角名单丢失恢复：聊天/设置等 l_ 数据还在时，按孤儿键里的梦角 id 重建名单，
    名字优先取一起听/通话等已存名字，取不到先用「梦角」占位，用户可在梦角管理改名。
    只在名单为空时跑，绝不覆盖已有名单。 */
-function syRecoverCharsFromOrphans(){const ids=new Map();const pref=['l_chat_log_','l_imsg_log_','l_moru_','l_cx_','l_threads_posts_','l_cfg_','l_duo_name_char_'];
- try{for(let i=0;i<LSX.length;i++){const k=LSX.key(i);if(!k)continue;for(const pf of pref){if(k.indexOf(pf)===0){let id=k.slice(pf.length);if(id&&id!=='pet'&&id.indexOf('_')<0&&!/unread|wall|cfg|posts/.test(id)){if(!ids.has(id))ids.set(id,0);ids.set(id,ids.get(id)+1)}break}}}}catch(_){}
- const out=[];ids.forEach((n,id)=>{let name='',avatar='';try{name=ls('l_duo_name_char_'+id)||ls('l_call_name_'+id)||'';const cfg=JSON.parse(ls('l_cfg_'+id)||'{}');if(cfg){name=name||cfg.name||cfg.charName||'';avatar=cfg.avatar||cfg.avatarUrl||''}const ig=JSON.parse(ls('l_ig')||'{}');const ip=ig&&ig.prof&&(ig.prof['c:'+id]||ig.prof[id]);if(ip){name=name||ip.name||ip.nick||'';avatar=avatar||ip.avatar||ip.img||''}const wb=JSON.parse(ls('l_wb_prof')||'{}');const wp=wb&&(wb['c:'+id]||wb[id]);if(wp){name=name||wp.name||wp.nick||'';avatar=avatar||wp.avatar||wp.img||''}}catch(_){}
+function syRecoverCharsFromOrphans(){const ids=new Map();const pref=['l_chat_log_','l_imsg_log_','l_duo_name_char_'];/*367 假梦角:l_moru_me/ink、l_cx_nav238不是梦角*/
+ try{for(let i=0;i<LSX.length;i++){const k=LSX.key(i);if(!k)continue;for(const pf of pref){if(k.indexOf(pf)===0){let id=k.slice(pf.length);if(id&&/^[A-Za-z0-9]{8,}$/.test(id)&&['pet','me','ink','default','self'].indexOf(id)<0){if(!ids.has(id))ids.set(id,0);ids.set(id,ids.get(id)+1)}break}}}}catch(_){}
+ const out=[];ids.forEach((n,id)=>{try{const _lg=JSON.parse(ls('l_chat_log_'+id)||'[]'),_im=JSON.parse(ls('l_imsg_log_'+id)||'[]');if(!(Array.isArray(_lg)&&_lg.length)&&!(Array.isArray(_im)&&_im.length)&&!ls('l_duo_name_char_'+id))return}catch(_){return}let name='',avatar='';try{name=ls('l_duo_name_char_'+id)||ls('l_call_name_'+id)||'';const cfg=JSON.parse(ls('l_cfg_'+id)||'{}');if(cfg){name=name||cfg.name||cfg.charName||'';avatar=cfg.avatar||cfg.avatarUrl||''}const ig=JSON.parse(ls('l_ig')||'{}');const ip=ig&&ig.prof&&(ig.prof['c:'+id]||ig.prof[id]);if(ip){name=name||ip.name||ip.nick||'';avatar=avatar||ip.avatar||ip.img||''}const wb=JSON.parse(ls('l_wb_prof')||'{}');const wp=wb&&(wb['c:'+id]||wb[id]);if(wp){name=name||wp.name||wp.nick||'';avatar=avatar||wp.avatar||wp.img||''}}catch(_){}
   const o={id:id,name:name||'梦角',recovered:true};if(avatar)o.avatar=avatar;out.push(o)});
  return out}
 function charById(id){if(!id)return null;return loadCharacters().find(c=>c.id===id)||null}
@@ -29783,7 +29797,7 @@ return null;
 }
 function cgAskCam(){
 return new Promise(res=>{
-const ov=mel('div','cg-modal');ov.style.zIndex=230;
+const ov=mel('div','cg-modal');ov.style.zIndex=9999;/*367 选镜头弹窗在相机层上*/
 const card=mel('div','cg-card');
 const row=mel('div','cg-btns');
 const f=mel('button','cg-ok','前置自拍'),k=mel('button','cg-no','后置');
@@ -29807,25 +29821,29 @@ const ov=mel('div','cg-cam cg-sys');cgGuard(ov);
 const tip=mel('div','cg-sys-tip','请现场拍一张照片传给对方');
 const sub=mel('div','cg-sys-sub','点下方按钮，打开系统相机拍照');
 const fb=mel('button','cg-fb','打开相机拍照');
+const ab=mel('button','cg-fb','从相册选择');/*367 相册:不带capture,安卓选图才回得来*/
+const bk=mel('button','cg-fb','返回');bk.style.cssText='background:transparent;color:#ffffffa8;box-shadow:none';
 const done=src=>{ov.remove();cgFinish(src,pend)};
-const open=()=>{
-const i=document.createElement('input');i.type='file';i.accept='image/*';i.setAttribute('capture','user');
+let busy367=false;
+const open=album=>{
+const i=document.createElement('input');i.type='file';i.accept='image/*';if(!album)i.setAttribute('capture','user');
 i.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
 document.body.append(i);
 const cleanup=()=>setTimeout(()=>{try{i.remove()}catch(e){}},1000);
 i.onchange=async()=>{
 const f=i.files&&i.files[0];cleanup();
-if(!f){sub.textContent='没有拍到照片，请再点一次按钮拍照';return}
-sub.textContent='正在处理照片…';fb.disabled=true;
-try{let src=await readImage(f,1080);let kind=await cgCamKind(f);if(!kind)kind=await cgAskCam();if(kind==='front'&&cgCfg(pend.cid).mirror!=='0')src=await cgMirror(src);done(src)}catch(e){fb.disabled=false;sub.textContent='照片读取失败，请重新拍';toast('照片读取失败，请重新拍')}
+if(!f){sub.textContent='没有选到照片，请再点一次按钮';return}
+if(busy367)return;busy367=true;
+sub.textContent='正在处理照片…';fb.disabled=ab.disabled=true;
+try{const work=(async()=>{let src=await readImage(f,1080);let kind=await cgCamKind(f);if(!kind)kind=await cgAskCam();if(kind==='front'&&cgCfg(pend.cid).mirror!=='0')src=await cgMirror(src);return src})();
+const src=await Promise.race([work,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout367')),25000))]);done(src)}catch(e){busy367=false;fb.disabled=ab.disabled=false;sub.textContent='照片读取失败，请重新拍或从相册选择';toast('照片读取失败，请重试')}
 };
-i.addEventListener('cancel',()=>{sub.textContent='需要拍一张照片才能继续，请再点一次按钮';cleanup()});
+i.addEventListener('cancel',()=>{if(!busy367)sub.textContent='需要一张照片才能继续，拍照或从相册选择都可以';cleanup()});
 i.click();
 };
-fb.onclick=open;
-ov.append(tip,sub,fb);document.body.append(ov);
-/* 若系统允许（无需手势）则直接弹出系统相机；被拦截时点按钮即可 */
-try{open()}catch(e){}
+fb.onclick=()=>open(false);ab.onclick=()=>open(true);
+bk.onclick=()=>{ov.remove();window.__cgLock=0;window.__cgSnooze367=Date.now()+120000};/*367 返回:待处理保留,2分钟后再提醒,不卡死*/
+ov.append(tip,sub,fb,ab,bk);document.body.append(ov);
 }
 
 function cgShow(pend){
@@ -29856,6 +29874,7 @@ card.append(av,mel('div','cg-nm',pend.nm||'查岗'),mel('div','cg-ph',pend.ph),m
 ov.append(card);document.body.append(ov);
 }
 function cgLoop(){
+if(window.__cgSnooze367&&Date.now()<window.__cgSnooze367)return;/*367 返回后暂缓*/
 if(!$('lockScreen').classList.contains('hidden'))return;
 if($('cgModal')||document.querySelector('.cg-cam'))return;
 const now=Date.now();
@@ -37599,7 +37618,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-361*/
+/*SY_MAIN_END_20270101-362*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37675,7 +37694,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-361',SY_SW_VER=520;
+var SY_VERSION='20261226-362',SY_SW_VER=521;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
