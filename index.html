@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-358">
+<meta name="sy-version" content="20261226-359">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -37593,7 +37593,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-358*/
+/*SY_MAIN_END_20270101-359*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37669,7 +37669,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-358',SY_SW_VER=517;
+var SY_VERSION='20261226-359',SY_SW_VER=518;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -56677,6 +56677,24 @@ function jan1Splash(){if(!isJan1()||document.getElementById('ny343Splash'))retur
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',jan1Splash);else jan1Splash();
 window.__ny343api={countdown:countdown,isJan1:isJan1,isDec31:isDec31};
 })();
+</script>
+<style>.pager .page .app-grid.free>.clip232{visibility:hidden!important;pointer-events:none!important}</style>
+<script>/*359 底下半排不闪:没完整露出来一律藏,临界保持原状态,观察只盯pager*/
+(function(){function clip(){try{document.querySelectorAll('.pager .page .app-grid.free').forEach(function(g){
+ var gb=g.getBoundingClientRect().bottom;if(!gb)return;
+ [].forEach.call(g.children,function(el){var r=el.getBoundingClientRect();
+  var fits=r.bottom<=gb+2,cut=r.bottom>gb+14||r.top>=gb-4;
+  if(!el.__clip359){el.__clip359=1;el.classList.toggle('clip232',!fits)}
+  else if(cut)el.classList.add('clip232');
+  else if(fits)el.classList.remove('clip232')})})}catch(e){}}
+ var t=0;function sched(){if(t)return;t=requestAnimationFrame(function(){t=0;clip()})}
+ window.__clip232=clip;document.addEventListener('DOMContentLoaded',sched);
+ window.addEventListener('resize',sched);window.addEventListener('orientationchange',sched);
+ try{var clipT=0,pg=document.getElementById('pager');
+  if(pg)new MutationObserver(function(){var hs=document.getElementById('homeScreen');
+   if(!hs||!hs.classList.contains('active')||clipT)return;
+   clipT=setTimeout(function(){clipT=0;sched()},300)}).observe(pg,{childList:true,subtree:true})}catch(e){}
+ sched();setTimeout(sched,600);setTimeout(sched,2000)})();
 </script>
 </body>
 </html>
