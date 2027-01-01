@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-359">
+<meta name="sy-version" content="20261226-360">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -10929,10 +10929,10 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 #incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:58px;font-size:13px;color:inherit!important;font-weight:400}
 #incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b button,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b button{width:62px;height:62px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .12s ease,background .15s ease,color .15s ease;backdrop-filter:none;box-shadow:none}
 #incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b button:active,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b button:active{transform:scale(.93)}
-#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small button,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small button{width:52px;height:52px}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small button,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b button{width:52px;height:52px}/*365 挂断等大*/
 #incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small{font-size:12px}
 #incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b svg,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b svg{width:30px;height:30px;fill:currentColor;stroke:none}
-#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small svg,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small svg{width:24px;height:24px}
+#incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b.c347-small svg,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b svg{width:24px;height:24px}
 #incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b button.green{background:#2fbf4f!important;color:#fff!important}
 #incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b button.red,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b button.red{background:#f03a37!important;color:#fff!important}
 #incomingCall[data-callapp]:not([data-callapp="original"]) .ic-b button.red svg,#fullCall[data-callapp]:not([data-callapp="original"]) .ic-b button.red svg{transform:rotate(135deg)}
@@ -10958,7 +10958,7 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 [data-callapp="facetime"] .ic-status{font-size:17px!important;color:rgba(255,255,255,.72)!important;margin-top:6px!important;opacity:1!important}
 #fullCall[data-callapp="facetime"] .ic-grid{display:grid!important;grid-template-columns:repeat(3,1fr);gap:30px 20px;align-items:start}
 #fullCall[data-callapp="facetime"] .ic-b{min-width:0}
-#fullCall[data-callapp="facetime"] .ic-b.c347-util button{width:62px;height:62px;background:rgba(255,255,255,.2)!important}
+#fullCall[data-callapp="facetime"] .ic-b.c347-util button{width:52px;height:52px;background:rgba(255,255,255,.2)!important}
 #fullCall[data-callapp="facetime"] .ic-b.c347-hangup{grid-column:1/-1;justify-self:center;margin-top:6px}
 #incomingCall[data-callapp="instagram"],#fullCall[data-callapp="instagram"]{background:radial-gradient(110% 60% at 50% 0%,#2c2c30 0%,#000 65%)!important}
 .c347-avatarwrap{order:1;border-radius:50%;padding:3.5px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);margin-top:calc(env(safe-area-inset-top,0px) + 82px);position:relative;z-index:2;flex:none}
@@ -14211,8 +14211,9 @@ function measureDeskRows(){
  if(typeof editing!=='undefined'&&editing)return __deskRows;
  try{
   const hs=$('homeScreen'),dock=hs&&hs.querySelector('.dock'),dots=$('dots'),top=hs&&hs.querySelector('.home-top');
-  if(hs&&dock&&hs.clientHeight>300){
-   const avail=dock.getBoundingClientRect().top-(top?top.getBoundingClientRect().bottom:hs.getBoundingClientRect().top)-(dots?dots.offsetHeight+8:24);
+  if(hs&&dock&&hs.clientHeight>300&&hs.classList.contains('active')&&!document.documentElement.classList.contains('sy-kb-open')){
+   /*365 删半排:按 pager顶到 dots顶真实可见高只算整排,半排不算一行*/
+   const pg365=$('pager'),avail=(dots?dots.getBoundingClientRect().top:dock.getBoundingClientRect().top-24)-(pg365?pg365.getBoundingClientRect().top:hs.getBoundingClientRect().top+75);
    if(avail>300)__deskRows=Math.max(4,Math.min(7,Math.floor((avail-22+10)/90)));
   }
  }catch(e){}
@@ -14512,6 +14513,12 @@ function addWidgetDelButtons(){
 const NA_HIDDEN243=new Set([]); /*243 暫下架11大APP*/
 function renderPager(){
 freeLoad();measureDeskRows();
+ /*365 删半排:落在被删半排(y+h>整排数)的图标/小组件移到下一页空位,落盘;其他位置不动*/
+ try{let __moved365=false;for(let __pg365=0;__pg365<__free.pages.length;__pg365++){
+  const __over365=__free.pages[__pg365].filter(it=>it.y+it.h>deskRows()&&!(__pg365===0&&standeeOn()&&(it.k.startsWith('wg:')||it.k.startsWith('home:')||(typeof wgIsHbK==='function'&&wgIsHbK(it.k)))));
+  if(__over365.length){__free.pages[__pg365]=__free.pages[__pg365].filter(it=>__over365.indexOf(it)<0);
+   __over365.sort((a,b)=>a.y-b.y||a.x-b.x).forEach(it=>freeInsert(__pg365+1,it));__moved365=true}}
+  if(__moved365)freePersist()}catch(e){}
 /*352 渲染不改布局:舊版每渲染按當下行數 normalizeOverflow 擠頁建頁存檔,
   刪到6頁重登首渲染行數量小就擠回8頁、小組件亂跑。同自用-76原樣保留。*/
 applyStandeeClass();
@@ -37593,7 +37600,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-359*/
+/*SY_MAIN_END_20270101-360*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37669,7 +37676,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-359',SY_SW_VER=518;
+var SY_VERSION='20261226-360',SY_SW_VER=519;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -43503,7 +43510,7 @@ body{position:fixed;inset:0;width:100%}
    - 打字只忽略 <10px 抖動,不再用時間鎖凍住高度;鍵盤收起立刻還原全高。
    - observer 繪製前把別的 fitter 改的高度改回,不閃不跳。 */
 (function(){try{
-var maxFull=0,lastW=0,lastH=0,lastKb=null,pendH357=0,pendT357=0,kbGrace358=0,applying=false,obs=null,obsPhone=null,probe=null,insetProbe=null; /*236 Honor導覽列遮輸入框*/
+var maxFull=0,lastW=0,lastH=0,lastKb=null,kbLock365=0,kbGrace358=0,applying=false,obs=null,obsPhone=null,probe=null,insetProbe=null; /*236 Honor導覽列遮輸入框*/
 function editable(){var a=document.activeElement;
  return (a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName||'')||a.isContentEditable))?a:null}
 function overlayCtx(ed){
@@ -43575,12 +43582,13 @@ function measure(){
  target=Math.round(target);
  /* 同鍵盤態小抖動忽略防閃;大變化(鍵盤開/收)立刻跟,不凍結 */
  if(lastH&&kb===lastKb&&Math.abs(target-lastH)<10)target=lastH;
- /*357 候选栏高度跳:同键盘态10~64px先等稳定350ms,输入栏不上下跳;多软件共用.phone一并稳*/
- else if(lastH&&kb===lastKb&&Math.abs(target-lastH)<=64){
-  var now357=Date.now();
-  if(pendH357!==target){pendH357=target;pendT357=now357;setTimeout(function(){try{enforce()}catch(e){}},370)}
-  if(now357-pendT357<350)target=lastH;else pendH357=0;
- }else pendH357=0;
+ /*365 候选栏来回切高度跳:键盘开着时±64内锁最小高度,不再延迟后照样跳;
+   换键盘面板等大变化(>64)才重新跟,键盘收起解锁*/
+ if(kb&&!overlayCtx(ed)){
+  if(!kbLock365||Math.abs(target-kbLock365)>64)kbLock365=target;
+  else if(target<kbLock365)kbLock365=target;
+  target=kbLock365;
+ }else kbLock365=0;
  return {target:target,kb:kb,full:full,overlay:overlayCtx(ed)};
 }
 function zoomOf(phone){
@@ -45105,7 +45113,7 @@ function zyViewing333(cid){
 function zyClearUnread333(cid){
  try{
   var st=zyState(),cs=zyCharState(st,cid);
-  if(cs.unread){cs.unread=0;zySave(st)}
+  if(cs.unread){cs.unread=0;var _zc365=zySave(st);try{if(_zc365&&_zc365.then)_zc365.then(function(){try{if(typeof badges==='function')badges()}catch(e){}})}catch(e){}}
   try{if(typeof badges==='function')badges()}catch(e){}
  }catch(e){}
 }
@@ -45297,19 +45305,20 @@ function zyRenderSel(){
 }
 function zyOpenChat(cid){
  var c=zyChar(cid);if(!c)return;
+ window.__zyEntry365=Date.now();/*365 枕语入口:通知/选角卡直达聊天标记*/
  zyCid=c.id;window.__zyCid=c.id;zyQuote=null;zyQuoteChip();
  zyTitle266();
  $('zySelView').classList.add('hidden');
  $('zyChatView').classList.remove('hidden');
  var st=zyState(),cs=zyCharState(st,c.id);
- if(cs.unread){cs.unread=0;zySave(st);try{if(typeof badges==='function')badges()}catch(e){}}
+ if(cs.unread){cs.unread=0;var _zp365=zySave(st);try{if(typeof badges==='function')badges()}catch(e){}try{if(_zp365&&_zp365.then)_zp365.then(function(){try{if(typeof badges==='function')badges()}catch(e){}})}catch(e){}}
  zyApplyWall265();
  var dm=$('zyDotsMenu265');if(dm)dm.classList.remove('on');
  zyApplyPreset();
  zyRenderMsgs(true);
 }
 window.zy263OpenChat=zyOpenChat;
-window.zyUnreadTotal=function(){try{var st=zyState();return Object.keys(st.chars||{}).reduce(function(n,k){return n+((st.chars[k].unread)|0)},0)}catch(e){return 0}};
+window.zyUnreadTotal=function(){try{var st=zyState();return zyChars().reduce(function(n,c){return n+(((st.chars[c.id]||{}).unread)|0)},0)}catch(e){return 0}};/*365 只算现存梦角*/
 function zyBackSel(){
  zyCid=null;window.__zyCid=null;zyQuote=null;zyQuoteChip();zyClosePanel();zyHideMenu();var dm2=$('zyDotsMenu265');if(dm2)dm2.classList.remove('on');var cm=$('zyCssMask265');if(cm)cm.classList.remove('on');
  $('zyChatView').classList.add('hidden');
@@ -45946,9 +45955,17 @@ function zyBind(){
   var a=document.querySelector('.screen.active');
   var id=a?a.id:'';
   if(id==='zyScreen263'&&last!=='zyScreen263'){
-   if(!zyCid)zyRenderSel();else zyRenderMsgs(true);
+   /*365 枕语入口:退出后重进先到选角页,不直进聊天室;
+     只有通知刚点开(zyOpenChat 2秒内)才直达聊天*/
+   var _ze365=window.__zyEntry365;window.__zyEntry365=0;
+   if(zyCid&&_ze365&&Date.now()-_ze365<2000)zyRenderMsgs(true)
+   else zyBackSel();
   }
-  if(id!=='zyScreen263'&&last==='zyScreen263'){zyClosePanel();zyHideMenu()}
+  if(id!=='zyScreen263'&&last==='zyScreen263'){
+   /*365 正在看聊天时离开=已读,清未读;离开后新到的照常+1*/
+   window.__zyEntry365=0;
+   try{if(zyCid&&!$('zyChatView').classList.contains('hidden'))zyClearUnread333(zyCid)}catch(e){}
+   zyClosePanel();zyHideMenu()}
   last=id;
  }
  try{new MutationObserver(function(){if(window.__chk288_zy_t)return;window.__chk288_zy_t=setTimeout(function(){window.__chk288_zy_t=0;chk()},300)}) /*287 進頁要重繪,刪 home-active 守衛*/.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']})}catch(e){}
