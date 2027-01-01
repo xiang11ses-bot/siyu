@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-367">
+<meta name="sy-version" content="20261226-368">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -14996,28 +14996,59 @@ setImg($('miniAvatar'),callImg(callChar()),DEF_CALL);
 if(activeScreen==='wechatScreen')renderWechatSuite();
 if(activeScreen==='imsgContactsScreen')renderImContacts();
 }
-function readImage(file,max,png){
-return new Promise((resolve,reject)=>{
-if(file&&(/gif/i.test(file.type||'')||/\.gif$/i.test(file.name||'')||/webp/i.test(file.type||'')||/\.webp$/i.test(file.name||''))&&file.size<=3*1024*1024){
-const rr=new FileReader();rr.onerror=reject;rr.onload=()=>resolve(rr.result);rr.readAsDataURL(file);return}
-const r=new FileReader();
-r.onerror=reject;
-r.onload=()=>{
-const im=new Image();
-im.onerror=reject;
-im.onload=()=>{
-const s=Math.min(1,max/Math.max(im.width,im.height));
-const c=document.createElement('canvas');
-c.width=Math.round(im.width*s);
-c.height=Math.round(im.height*s);
-const x=c.getContext('2d');
-if(!png){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
-x.drawImage(im,0,0,c.width,c.height);
-resolve(png?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.85));
+function readImage(file,max,png){/*368 照自用多路解码+魔数重定型:单路FileReader大图/空错MIME就读取失败,查岗相机相册全中*/
+max=max||1080;
+if(!file)return Promise.reject(new Error('no file'));
+const raw368=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error||new Error('raw'));r.readAsDataURL(f)});
+if((/gif|webp/i.test(file.type||'')||/\.(gif|webp)$/i.test(file.name||''))&&file.size<=3*1024*1024)return raw368(file);
+const to368=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+const out368=(src,w,h,m)=>{const s=Math.min(1,(m||1080)/Math.max(w,h,1));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));const x=c.getContext('2d');if(!png){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(src,0,0,c.width,c.height);return c.toDataURL(png?'image/png':'image/jpeg',.85)};
+const viaBitmap368=(f,m)=>{
+if(typeof createImageBitmap!=='function')return Promise.reject(new Error('no bitmap'));
+return to368(createImageBitmap(f,{resizeWidth:m||1080,resizeQuality:'high'}),7000).then(bm=>{try{const o=out368(bm,bm.width,bm.height,Math.max(m||1080,bm.width));if(bm.close)bm.close();return o}catch(e){if(bm.close)bm.close();throw e}})
+.catch(()=>to368(createImageBitmap(f),7000).then(bm=>{try{const o=out368(bm,bm.width,bm.height,m);if(bm.close)bm.close();return o}catch(e){if(bm.close)bm.close();throw e}}));
 };
-im.src=r.result;
-};
-r.readAsDataURL(file);
+const viaUrl368=(f,m)=>new Promise((res,rej)=>{
+let url;try{url=URL.createObjectURL(f)}catch(e){rej(e);return}
+const im=new Image();let done=false;
+const fin=(fn,v)=>{if(done)return;done=true;try{URL.revokeObjectURL(url)}catch(e){}fn(v)};
+const t=setTimeout(()=>fin(rej,new Error('img timeout')),9000);
+im.onload=()=>{clearTimeout(t);try{fin(res,out368(im,im.naturalWidth||im.width,im.naturalHeight||im.height,m))}catch(e){fin(rej,e)}};
+im.onerror=()=>{clearTimeout(t);fin(rej,new Error('img error'))};
+im.src=url;
+});
+const viaReader368=(f,m)=>new Promise((res,rej)=>{
+const r=new FileReader();r.onerror=()=>rej(r.error||new Error('reader'));
+r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('decode'));
+im.onload=()=>{try{res(out368(im,im.naturalWidth||im.width,im.naturalHeight||im.height,m))}catch(e){rej(e)}};
+im.src=r.result};
+r.readAsDataURL(f);
+});
+const decode368=(f,m)=>viaBitmap368(f,m).catch(()=>viaUrl368(f,m)).catch(()=>viaReader368(f,m)).catch(()=>viaUrl368(f,Math.min(720,m)));
+const sniff368=f=>f.slice(0,16).arrayBuffer().then(buf=>{
+const b=new Uint8Array(buf);
+if(b[0]===0xFF&&b[1]===0xD8)return'image/jpeg';
+if(b[0]===0x89&&b[1]===0x50)return'image/png';
+if(b[0]===0x47&&b[1]===0x49)return'image/gif';
+if(b[0]===0x52&&b[1]===0x49&&b[8]===0x57)return'image/webp';
+let brand='';for(let i=4;i<12&&i<b.length;i++)brand+=String.fromCharCode(b[i]);
+if(/ftyp(heic|heix|hevc|mif1|msf1|heim)/.test(brand))return'image/heic';
+return f.type||'';
+}).catch(()=>file.type||'');
+return sniff368(file).then(mime=>{
+let f=file;
+if(mime&&mime!==(file.type||'')){
+try{f=new File([file],file.name||('photo.'+mime.split('/')[1]),{type:mime})}catch(e){
+try{f=new Blob([file],{type:mime});f.name=file.name}catch(e2){}}
+}
+return decode368(f,max)
+.catch(()=>decode368(f,Math.min(720,max)))
+.catch(()=>decode368(f,Math.min(480,max)))
+.catch(()=>{
+/*可解类型才回原图;HEIC回原图只会破图*/
+if(mime!=='image/heic'&&(!f.size||f.size<=12*1024*1024))return raw368(f);
+throw new Error('图片读取失败，请再点一次重新选择照片');
+});
 });
 }
 function pickImg(max,cb){/*348 选图框入DOM:iOS里没入DOM的file input点不开/不回呼,APP内换背景失败*/
@@ -29908,10 +29939,10 @@ const f=i.files&&i.files[0];cleanup();
 if(!f){sub.textContent='没有选到照片，请再点一次按钮';return}
 if(busy367)return;busy367=true;
 sub.textContent='正在处理照片…';fb.disabled=ab.disabled=true;
-try{const work=(async()=>{let src=await readImage(f,1080);let kind=await cgCamKind(f);if(!kind)kind=await cgAskCam();if(kind==='front'&&cgCfg(pend.cid).mirror!=='0')src=await cgMirror(src);return src})();
-const src=await Promise.race([work,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout367')),25000))]);done(src)}catch(e){busy367=false;fb.disabled=ab.disabled=false;sub.textContent='照片读取失败，请重新拍或从相册选择';toast('照片读取失败，请重试')}
+try{const work=(async()=>{let src=await readImage(f,1080);let kind=await Promise.race([cgCamKind(f),new Promise(r=>setTimeout(()=>r(null),2500))]).catch(()=>null);if(!kind)kind=await cgAskCam();if(kind==='front'&&cgCfg(pend.cid).mirror!=='0')src=await Promise.race([cgMirror(src),new Promise(r=>setTimeout(()=>r(src),4000))]).catch(()=>src)/*368 镜像失败回原图,不整张读取失败*/;return src})();
+const src=await Promise.race([work,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout368')),40000))]);done(src)}catch(e){busy367=false;fb.disabled=ab.disabled=false;sub.textContent='照片读取失败，请重新拍或从相册选择';toast('照片读取失败，请重试')}
 };
-i.addEventListener('cancel',()=>{if(!busy367)sub.textContent='需要一张照片才能继续，拍照或从相册选择都可以';cleanup()});
+i.addEventListener('cancel',()=>{const f=i.files&&i.files[0];if(f&&!busy367){i.onchange();return}/*368 cancel带照片照样处理*/if(!busy367)sub.textContent='需要一张照片才能继续，拍照或从相册选择都可以';cleanup()});
 i.click();
 };
 fb.onclick=()=>open(false);ab.onclick=()=>open(true);
@@ -37691,7 +37722,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-367*/
+/*SY_MAIN_END_20270101-368*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37767,7 +37798,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-367',SY_SW_VER=526;
+var SY_VERSION='20261226-368',SY_SW_VER=527;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
