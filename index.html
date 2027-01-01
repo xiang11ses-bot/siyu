@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-357">
+<meta name="sy-version" content="20261226-358">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -5072,6 +5072,9 @@ setInterval(sweep,1500);
 #videoCall #vcInput{pointer-events:auto;touch-action:manipulation;font-size:16px}
 #incBanner{position:fixed!important;z-index:2147483401!important}
 #incBanner.hidden{display:none!important}
+/*358 小窗抬过私信层(#naDM 2147483000),缩小后看得见、点得回、挂得了*/
+#miniCall{position:fixed!important;z-index:2147483399!important}
+#miniCall.hidden{display:none!important}
 </style>
 <script>/*251 把來電層搬到 body 最外層,脫離 .phone 隔離層,誰都蓋不住*/
 (function(){function lift(){try{['incBanner','incomingCall','fullCall','videoCall','miniCall'].forEach(function(id){
@@ -11049,6 +11052,9 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 #fullCall[data-calltheme="light"][data-callapp="instagram"] .ic-grid{background:rgba(244,244,246,.94);box-shadow:0 8px 28px rgba(0,0,0,.10)}
 #fullCall[data-calltheme="light"][data-callapp="instagram"] .ic-b.c347-util button{background:#e9e9ee!important;color:#1c1c1e!important}
 #fullCall[data-calltheme="light"]:not([data-callapp="original"]) .ic-b.c347-util button.on{background:#1c1c1e!important;color:#fff!important}
+/*358 浅色抖音/微信 util钮补底色:不再白底白钮看不见,按前就看得清*/
+#fullCall[data-calltheme="light"][data-callapp="douyin"] .ic-b.c347-util button,#fullCall[data-calltheme="light"][data-callapp="wechat"] .ic-b.c347-util button,#incomingCall[data-calltheme="light"][data-callapp="douyin"] .ic-b.c347-util button,#incomingCall[data-calltheme="light"][data-callapp="wechat"] .ic-b.c347-util button{background:#f0f0f3!important;color:#1c1c1e!important;backdrop-filter:none}
+#fullCall[data-calltheme="light"][data-callapp="douyin"] .ic-b.c347-util button.on,#fullCall[data-calltheme="light"][data-callapp="wechat"] .ic-b.c347-util button.on{background:#1c1c1e!important;color:#fff!important}
 #fullCall[data-calltheme="light"]:not([data-callapp="original"]) #minimizeCall{background:#f0f0f3!important;color:#33343a!important;backdrop-filter:none;box-shadow:none;border:0}
 #incomingCall[data-calltheme="dark"][data-callapp="xiaohongshu"],#fullCall[data-calltheme="dark"][data-callapp="xiaohongshu"]{background:linear-gradient(180deg,#2a1418 0%,#171114 58%)!important;color:#fff!important}
 [data-calltheme="dark"][data-callapp="xiaohongshu"] .ic-status{color:rgba(255,255,255,.6)!important}
@@ -11148,6 +11154,9 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 #videoCall[data-callapp="zhenyu"]:not([data-callapp="original"]) .c347-vb.c347-end button{background:#26262a!important;color:#f3e9d2!important}
 #videoCall[data-callapp="instagram"]:not([data-callapp="original"]) .c347-vb button{width:46px!important;height:46px!important;background:rgba(255,255,255,.14)!important;color:#fff!important}
 #videoCall[data-callapp="instagram"]:not([data-callapp="original"]) .c347-vb.c347-end button{width:46px!important;height:46px!important;background:#f03a37!important;color:#fff!important}
+/*358 浅色视频栏钮补底色(Instagram不再被刷白),挂断保持红*/
+#videoCall[data-calltheme="light"][data-callapp="douyin"] .c347-vb button,#videoCall[data-calltheme="light"][data-callapp="wechat"] .c347-vb button,#videoCall[data-calltheme="light"][data-callapp="facetime"] .c347-vb button,#videoCall[data-calltheme="light"][data-callapp="instagram"] .c347-vb button{background:#f1f1f4!important;color:#33343a!important}
+#videoCall[data-calltheme="light"][data-callapp="douyin"] .c347-vb.c347-end button,#videoCall[data-calltheme="light"][data-callapp="wechat"] .c347-vb.c347-end button,#videoCall[data-calltheme="light"][data-callapp="facetime"] .c347-vb.c347-end button,#videoCall[data-calltheme="light"][data-callapp="instagram"] .c347-vb.c347-end button{background:#f03a37!important;color:#fff!important}
 #videoCall[data-calltheme="dark"][data-callapp="xiaohongshu"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-calltheme="dark"][data-callapp="threads"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-calltheme="dark"][data-callapp="weibo"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-calltheme="dark"][data-callapp="moru"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-calltheme="dark"][data-callapp="chuanxun"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-calltheme="dark"][data-callapp="zhenyu"]:not([data-callapp="original"]) .c347-vb button{background:rgba(255,255,255,.16)!important;color:#fff!important}
 #videoCall[data-calltheme="dark"][data-callapp="threads"]:not([data-callapp="original"]) .c347-vb.c347-end button{background:#fff!important;color:#000!important}
 #videoCall[data-calltheme="dark"][data-callapp="zhenyu"]:not([data-callapp="original"]) .c347-vb.c347-end button{background:#f3e9d2!important;color:#26262a!important}
@@ -14598,7 +14607,10 @@ try{let __pgRaf=0,__pgSettle=0,__pgAlignAt=0,__pgTouch=false;
 let __pgLast357=-1;const __pgDone=()=>{if(__pgTouch){clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260);return}if(Math.abs(pager.scrollLeft-__pgLast357)>1){__pgLast357=pager.scrollLeft;clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,180);return}__pgLast357=-1;__pgScrolling=false;try{$('homeScreen').classList.remove('paging')}catch(_){}clearTimeout(__pgSettle);__pgSettle=0;applyDeskPageClass(true)};/*357 停稳才恢复吸附,不硬写旧页弹回*/
 const __pgScroll=()=>{if(Date.now()-__pgAlignAt<120)return;__pgScrolling=true;if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;const hs=$('homeScreen');try{hs.classList.add('paging')}catch(_){}if(pager.scrollLeft>0&&!hs.classList.contains('paging-full')){__syCaptureStandee();hs.classList.add('paging-full')}__syP1Sync();paintDots(curPage())});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260)};
 pager.addEventListener('scroll',__pgScroll,{passive:true});
-pager.addEventListener('touchstart',()=>{__pgTouch=true;clearTimeout(__pgSettle);__syCaptureStandee();__syP1Sync()},{passive:true});const __pgTouchEnd=()=>{__pgTouch=false;clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260)};pager.addEventListener('touchend',__pgTouchEnd,{passive:true});pager.addEventListener('touchcancel',__pgTouchEnd,{passive:true});
+let __pgIos=null;/*358 iOS一页翻页:跟手拖,松手只翻一页*/
+pager.addEventListener('touchstart',e=>{__pgTouch=true;clearTimeout(__pgSettle);__syCaptureStandee();__syP1Sync();__pgIos=null;try{if(e.touches.length!==1)return;if($('homeScreen').classList.contains('editing'))return;if(typeof drag!=='undefined'&&drag)return;const t=e.touches[0];__pgIos={x:t.clientX,y:t.clientY,dx:0,left:pager.scrollLeft,page:curPage(),lock:0,w:Math.max(1,pager.clientWidth),lx:t.clientX,lt:Date.now(),vel:0}}catch(_){}},{passive:true});
+pager.addEventListener('touchmove',e=>{if(!__pgIos||e.touches.length!==1)return;try{if($('homeScreen').classList.contains('editing')||(typeof drag!=='undefined'&&drag)){__pgIos=null;pager.style.transform='';return}}catch(_){}const t=e.touches[0],dx=t.clientX-__pgIos.x,dy=t.clientY-__pgIos.y,now=Date.now();if(now>__pgIos.lt){__pgIos.vel=(t.clientX-__pgIos.lx)/(now-__pgIos.lt);__pgIos.lx=t.clientX;__pgIos.lt=now}__pgIos.dx=dx;if(!__pgIos.lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;__pgIos.lock=Math.abs(dx)>Math.abs(dy)*1.2?1:-1}if(__pgIos.lock!==1)return;e.preventDefault();const max=__pgIos.w*(deskPageCount()-1);let target=__pgIos.left-dx;if(target<0){pager.scrollLeft=0;pager.style.transform='translateX('+(-target*0.35)+'px)'}else if(target>max){pager.scrollLeft=max;pager.style.transform='translateX('+(-(target-max)*0.35)+'px)'}else{pager.style.transform='';pager.scrollLeft=target}},{passive:false});
+const __pgTouchEnd=()=>{const sw=__pgIos;__pgIos=null;pager.style.transform='';__pgTouch=false;clearTimeout(__pgSettle);if(sw&&sw.lock===1){const proj=sw.dx+sw.vel*160;goPage(sw.page+(proj<-50?1:proj>50?-1:0))}/*358 只翻一页或回原页*/__pgSettle=setTimeout(__pgDone,260)};pager.addEventListener('touchend',__pgTouchEnd,{passive:true});pager.addEventListener('touchcancel',__pgTouchEnd,{passive:true});
 requestAnimationFrame(__syCaptureStandee);
 pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,80)},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
@@ -37458,14 +37470,14 @@ function full347(app){
   setBtn347(hang,'phone','结束',7,false,false);
  }else if(app==='instagram'){
   setBtn347(mic,'mic','静音',1,true,true);
-  if(video)setBtn347(sw,'video','摄像头',2,true,true);else hide347(sw);
+  setBtn347(sw,'video',video?'摄像头':'切换视频',2,true,true);/*358 语音也有切换视频钮,不再藏起来*/
   setBtn347(speaker,'speaker','扬声器',3,true,true);
   injectBtn347(grid,'sparkle','sparkle','特效',4);
   setBtn347(hang,'phone','挂断',5,true,false);
   hide347(more);hide347(key);
  }else{
   setBtn347(mic,'mic','静音',1,true,true);
-  if(video)setBtn347(sw,'video','摄像头',2,true,true);else hide347(sw);
+  setBtn347(sw,'video',video?'摄像头':'切换视频',2,true,true);/*358 语音也有切换视频钮,不再藏起来*/
   setBtn347(hang,'phone','挂断',3,false,false);
   setBtn347(speaker,'speaker','扬声器',4,true,true);
   hide347(more);hide347(key);
@@ -37581,7 +37593,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-357*/
+/*SY_MAIN_END_20270101-358*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37657,7 +37669,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-357',SY_SW_VER=516;
+var SY_VERSION='20261226-358',SY_SW_VER=517;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -43491,7 +43503,7 @@ body{position:fixed;inset:0;width:100%}
    - 打字只忽略 <10px 抖動,不再用時間鎖凍住高度;鍵盤收起立刻還原全高。
    - observer 繪製前把別的 fitter 改的高度改回,不閃不跳。 */
 (function(){try{
-var maxFull=0,lastW=0,lastH=0,lastKb=null,pendH357=0,pendT357=0,applying=false,obs=null,obsPhone=null,probe=null,insetProbe=null; /*236 Honor導覽列遮輸入框*/
+var maxFull=0,lastW=0,lastH=0,lastKb=null,pendH357=0,pendT357=0,kbGrace358=0,applying=false,obs=null,obsPhone=null,probe=null,insetProbe=null; /*236 Honor導覽列遮輸入框*/
 function editable(){var a=document.activeElement;
  return (a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName||'')||a.isContentEditable))?a:null}
 function overlayCtx(ed){
@@ -43552,7 +43564,10 @@ function measure(){
  var full=Math.max(cand,maxFull);
  if(!kbGuess&&cap&&full>cap)full=cap;
  var kbTop156=0;try{if(ed&&!kbClosed353&&window.__na156)kbTop156=window.__na156.kbTop(ed,full,vv)||0}catch(e){}
- var kb=!!(ed&&!kbClosed353&&full&&((vv&&(full-vv.height)>Math.max(140,full*0.18))||kbTop156)); /*283*/ /*259 offsetTop不當鍵盤*/
+ var kb=!!(ed&&!kbClosed353&&full&&((vv&&(full-vv.height)>Math.max(140,full*0.18))||kbTop156));
+ /*358 键盘宽限:失焦瞬间 vv 还矮=键盘还盖着,不撑全高让输入栏掉下去*/
+ if(kb)kbGrace358=Date.now()+1800;
+ else if(lastKb&&vv&&full&&(full-vv.height)>Math.max(140,full*0.18)&&Date.now()<kbGrace358)kb=true; /*283*/ /*259 offsetTop不當鍵盤*/
  var target;
  if(kb&&overlayCtx(ed))target=full;
  else if(kb){target=vvb||full;if(kbTop156&&kbTop156<target)target=kbTop156}
@@ -43627,6 +43642,11 @@ if(window.visualViewport){
  });
 }
 document.addEventListener('focusin',function(){setTimeout(enforce,40);setTimeout(enforce,300)});
+/*358 输入栏按钮不抢焦点:点发送/表情键盘不收、输入栏不掉;点击照常*/
+document.addEventListener('pointerdown',function(e){
+ try{if(!editable())return;var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;
+ if(b.closest('.chat-compose,.im-compose,.moru-compose,.cx-compose,.th-compose,.wb-compose,.dm-bar,.igc-bottom,.sp-bar,.sp-cbar,.grp-compose,.na-dm-bar,.zy-bar'))e.preventDefault();
+ }catch(_){}},true);
 document.addEventListener('click',function(){setTimeout(enforce,60);setTimeout(enforce,380)},true); /*283 切屏后校高*/
 document.addEventListener('focusout',function(){setTimeout(enforce,40);setTimeout(enforce,300);setTimeout(enforce,700)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(enforce,60)});
