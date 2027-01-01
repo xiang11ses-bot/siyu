@@ -1,14 +1,14 @@
 {
- "versionCode": 462,
- "versionName": "20261226-356",
+ "versionCode": 463,
+ "versionName": "20261226-357",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了开屏超级卡的问题：大字和烟花的画法换成不抢主线程的画法，开屏期间底层桌面不绘制，画面样子不变。修复了图标全部变成未安装的问题：默认全部已安装，只有自己在 App Store 真卸载的才消失。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-356。",
- "webVersion": "20261226-356",
- "swVer": 515,
+ "notes": "修复了微信发消息时聊天一闪一闪的问题：发送后高度变化同步贴底，不再先跳到旧消息再拉回来。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-357。",
+ "webVersion": "20261226-357",
+ "swVer": 516,
  "size": 3065033,
- "sha256": "dd797367b336eb4ab2abfdc0fe7310f78045ca8514aa8d1899d696530d4fc9ed"
+ "sha256": "d4e7e7f85925d3e10a52625391c925437db5da89773803a1e7ca99b1937a9b67"
 }
