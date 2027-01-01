@@ -1,14 +1,14 @@
 {
- "versionCode": 472,
- "versionName": "20261226-366",
+ "versionCode": 473,
+ "versionName": "20261226-367",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了一打开停在「还没有梦角」聊天页、点不动也更新不了的问题：进聊天页会自动恢复原来的梦角，唯一一位梦角不会被清掉，几千小时的旧通话小窗会自动结束。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-366。",
- "webVersion": "20261226-366",
- "swVer": 525,
+ "notes": "修复了通话时长被自动挂断的问题：故意挂着的通话不会再按时长自动结束，关掉重开也继续计时，只有自己挂断才结束；已被上一版自动挂断的长通话，更新后会接回来继续挂。修复了停在没有梦角的聊天页回不了桌面的问题：点返回或右滑就能回桌面。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-367。",
+ "webVersion": "20261226-367",
+ "swVer": 526,
  "size": 3069129,
- "sha256": "98344a4e5c32c96b24965ed01ac3f3f37bfbbe29a4a7654759db47fcb7da67f0"
+ "sha256": "789553bd82b6074218beb3c69202d520402ab516645929f390454f0778d16d38"
 }
