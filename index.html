@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-354">
+<meta name="sy-version" content="20261226-355">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -11125,17 +11125,20 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 #videoCall[data-callapp="zhenyu"]:not([data-callapp="original"]) #vcPortrait{width:92px!important;height:92px!important;border-radius:14px!important;box-shadow:inset 0 0 0 1px #e6dbc2!important}
 #videoCall[data-callapp]:not([data-callapp="original"]) .vc-top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:16px;right:16px;z-index:6;padding:0!important;background:none!important;color:inherit!important;display:flex;justify-content:space-between;align-items:center}
 #videoCall[data-callapp]:not([data-callapp="original"]) .vc-min-btn{background:rgba(127,127,140,.18)!important;color:inherit!important;border:0;border-radius:999px;padding:8px 14px;font-size:13px;backdrop-filter:blur(8px)}
-.c347-vcmeta{position:relative;z-index:2;text-align:center;margin-top:20px;color:inherit}
-.c347-vcmeta .cname{display:block;font-size:20px;font-weight:700;word-break:break-word}
+.c347-vcmeta{position:relative;z-index:2;text-align:center;margin-top:20px;color:inherit;width:100%;max-width:100%;padding:0 24px;box-sizing:border-box;flex:none}
+.c347-vcmeta .cname{display:block;font-size:20px;font-weight:700;word-break:break-word;overflow-wrap:anywhere;line-height:1.3;max-width:100%}
 #videoCall[data-callapp="facetime"]:not([data-callapp="original"]) .c347-vcmeta .cname{font-size:24px}
 #videoCall[data-callapp="wechat"]:not([data-callapp="original"]) .c347-vcmeta .cname{font-size:21px;font-weight:600}
 .c347-vcmeta .vc-clock{font-size:13px;opacity:.65;margin-top:6px;font-variant-numeric:tabular-nums}
 #videoCall[data-callapp]:not([data-callapp="original"]) .vc-box,#videoCall[data-callapp]:not([data-callapp="original"]) .vc-input{display:none!important}
 #videoCall[data-callapp]:not([data-callapp="original"]) .vc-self{top:calc(env(safe-area-inset-top,0px) + 56px)!important}
-#videoCall[data-callapp]:not([data-callapp="original"]) .call341-bar{bottom:calc(36px + env(safe-area-inset-bottom,0px))!important;align-items:flex-start!important}
+#videoCall[data-callapp]:not([data-callapp="original"]) .call341-bar{bottom:calc(36px + env(safe-area-inset-bottom,0px))!important;align-items:flex-start!important;padding:0 12px!important;gap:6px;box-sizing:border-box}
+#videoCall[data-callapp]:not([data-callapp="original"]) .c347-vb{flex:1 1 0;min-width:0}
+#videoCall[data-callapp]:not([data-callapp="original"]) .c347-vb span{white-space:nowrap;font-size:11px}
 #videoCall[data-callapp]:not([data-callapp="original"]) .c347-vb{color:inherit!important}
-#videoCall[data-callapp]:not([data-callapp="original"]) .c347-vb button{width:62px!important;height:62px!important;background:rgba(255,255,255,.18)!important;color:#fff!important}
-#videoCall[data-callapp]:not([data-callapp="original"]) .c347-vb.c347-end button{width:62px!important;height:62px!important;background:#f03a37!important;color:#fff!important}
+#videoCall[data-callapp]:not([data-callapp="original"]) .c347-vb button{width:52px!important;height:52px!important;background:rgba(255,255,255,.18)!important;color:#fff!important}
+#videoCall[data-callapp]:not([data-callapp="original"]) .c347-vb.c347-end button{width:52px!important;height:52px!important;background:#f03a37!important;color:#fff!important}
+#videoCall[data-callapp="instagram"]:not([data-callapp="original"]) .c347-vb button{width:46px!important;height:46px!important}
 #videoCall[data-callapp]:not([data-callapp="original"]) .c347-vb button svg{width:28px;height:28px}
 #videoCall[data-callapp="xiaohongshu"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-callapp="threads"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-callapp="weibo"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-callapp="moru"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-callapp="chuanxun"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-callapp="zhenyu"]:not([data-callapp="original"]) .c347-vb button,#videoCall[data-calltheme="light"]:not([data-callapp="original"]) .c347-vb button{background:#f1f1f4!important;color:#33343a!important}
 #videoCall[data-callapp="xiaohongshu"]:not([data-callapp="original"]) .c347-vb.c347-end button{background:#ff2442!important;color:#fff!important}
@@ -37190,7 +37193,7 @@ function theme341(app){
 function hisAv341(){
  try{var ch=(typeof callChar==='function')?callChar():null;
   if(ch&&typeof av259Get==='function'){var lab={wechat:'微信',facetime:'iMessage',instagram:'Instagram',douyin:'抖音',xiaohongshu:'小红书',threads:'Threads',weibo:'微博',moru:'moru',chuanxun:'传讯',zhenyu:'枕语'}[cur341];
-   if(lab){var v=av259Get(lab,ch.id,null);if(v)return v}}
+   if(lab){var v=av259Get(lab,ch.id,ch.avatar||'');if(v&&v!==(typeof DEF_AV!=='undefined'?DEF_AV:null))return v}} /*355 默认占位图不算他的头像*/
   if(ch&&ch.avatar)return ch.avatar;
  }catch(e){}
  try{return cAvatar(callChar())}catch(e){return ''}
@@ -37355,6 +37358,9 @@ function unwrap347(root,cls){
  w.remove();
 }
 function head347(root,app){
+ var sig355=app+'|'+kind347();
+ if(root.dataset.c347head355===sig355)return; /*355 同APP同类型不重复拆包,防闪烁*/
+ root.dataset.c347head355=sig355;
  unwrap347(root,'c347-avatarwrap');unwrap347(root,'c347-glasscard');
  var top=root.querySelector('.c347-topbar');if(top)top.remove();
  if(app==='original')return;
@@ -37375,8 +37381,9 @@ function setBtn347(wrap,icon,label,order,small,util){
  if(!wrap)return;wrap.classList.remove('c347-hide');
  wrap.classList.toggle('c347-small',!!small);wrap.classList.toggle('c347-util',!!util);
  wrap.style.order=order;
- var b=wrap.querySelector('button');saveOrig(b);b.innerHTML=ICON347[icon];
- var s=wrap.querySelector('span');if(s){saveOrig(s);s.textContent=label}
+ var b=wrap.querySelector('button');saveOrig(b);
+ if(b.innerHTML!==ICON347[icon])b.innerHTML=ICON347[icon]; /*355 图标没变不重写,防按钮闪烁*/
+ var s=wrap.querySelector('span');if(s){saveOrig(s);if(s.textContent!==label)s.textContent=label}
 }
 function hide347(wrap){if(wrap){wrap.classList.add('c347-hide');wrap.style.order=''}}
 function injectBtn347(grid,id,icon,label,order){
@@ -37420,7 +37427,7 @@ function full347(app){
   if(min){restoreOrig(min);min.removeAttribute('aria-label')}
   return;
  }
- if(min){saveOrig(min);min.innerHTML=ICON347.chev;min.setAttribute('aria-label','缩小')}
+ if(min){saveOrig(min);if(min.innerHTML!==ICON347.chev)min.innerHTML=ICON347.chev;min.setAttribute('aria-label','缩小')}
  grid.querySelectorAll('[data-c347inj]').forEach(hide347);
  if(pill)pill.classList.add('c347-hide');
  var video=kind347()==='video';
@@ -37429,7 +37436,9 @@ function full347(app){
    pill.onclick=function(){var b=$('switchVideoCall');if(b)b.click()};
    root.insertBefore(pill,grid)}
   pill.classList.remove('c347-hide');
-  pill.innerHTML=video?ICON347.phone:ICON347.video;pill.setAttribute('aria-label',video?'切换到语音通话':'切换到视频通话');pill.title=video?'切换到语音通话':'切换到视频通话';
+  var pillIco355=video?ICON347.phone:ICON347.video;
+  if(pill.innerHTML!==pillIco355)pill.innerHTML=pillIco355;
+  pill.setAttribute('aria-label',video?'切换到语音通话':'切换到视频通话');pill.title=video?'切换到语音通话':'切换到视频通话';
   setBtn347(speaker,'speaker','免提',1,true,true);
   setBtn347(hang,'phone','挂断',2,false,false);
   setBtn347(mic,'mic','静音',3,true,true);
@@ -37567,7 +37576,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-354*/
+/*SY_MAIN_END_20270101-355*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37643,7 +37652,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-354',SY_SW_VER=513;
+var SY_VERSION='20261226-355',SY_SW_VER=514;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -45025,6 +45034,7 @@ function zyMerge269(a,b){
  });
  return out;
 }
+var __zyPend355={st:null,timer:0};
 function zyWallKey354(cid){return 'l_zhenyu_wall354_'+cid}
 function zyWallRead354(cid){
  try{
@@ -45044,6 +45054,8 @@ function zyState(){
  try{merged=zyMerge269(merged,zyParse269(ls(ZY_KEY)))}catch(e){}
  try{if(!merged||!Object.keys(merged.chars||{}).length)merged=zyMerge269(merged,zyParse269(localStorage.getItem('sy_store_mirror:'+ZY_KEY)))}catch(e){}
  merged=merged||{selWall:'',chars:{}};
+ /*355 落盘推迟到绘制后期间,读路径把待存那份联集合并进来,不出现空窗*/
+ try{if(__zyPend355.st)merged=zyMerge269(merged,__zyPend355.st)}catch(e){}
  /*354 壁纸独立键优先:rev 不旧于包内就用独立键(含清除的空值);
    旧包壁纸还没迁移时包内那份照常显示,首次保存自动拆出去。*/
  try{
@@ -45083,8 +45095,14 @@ if(!window.__syOpenNotice){
    var jobs=[];
    var shrink=function(get,set,max){
      var v=get();
-     if(typeof v==='string'&&v.length>250000&&/^data:image\//.test(v)&&window.__store253)
+     if(typeof v==='string'&&v.length>250000&&/^data:image\//.test(v)&&window.__store253){
+      /*355 同一张大图压过一次就记下指纹,之后每次保存不再反复解码压图*/
+      var fp355=v.length+':'+v.slice(0,48)+':'+v.slice(-48);
+      window.__zyShrunk355=window.__zyShrunk355||{};
+      if(window.__zyShrunk355[fp355])return;
+      window.__zyShrunk355[fp355]=1;
       jobs.push(window.__store253.shrink(v,max).then(function(s){if(s&&s.length<v.length)set(s)}));
+     }
    };
    shrink(function(){return st.selWall},function(s){st.selWall=s},1080);
    Object.keys(st.chars||{}).forEach(function(cid){
@@ -45122,7 +45140,13 @@ if(!window.__syOpenNotice){
   var wallJobs354=[];
   function wallOut354(cid,wall,rev){
    if(!wall&&!rev)return;
-   var wk354=zyWallKey354(cid),wv354=JSON.stringify({wall:wall||'',rev:rev||0});
+   var wk354=zyWallKey354(cid);
+   /*355 壁纸没变就不重写:以前每发一条消息都把整份壁纸 stringify+lsSet+IDB 合并一遍*/
+   var fp355=(rev||0)+':'+(wall||'').length+':'+(wall||'').slice(0,32)+':'+(wall||'').slice(-32);
+   window.__zyWallWritten355=window.__zyWallWritten355||{};
+   if(window.__zyWallWritten355[wk354]===fp355)return;
+   window.__zyWallWritten355[wk354]=fp355;
+   var wv354=JSON.stringify({wall:wall||'',rev:rev||0});
    try{window.__ls253=window.__ls253||{};window.__ls253[wk354]=wv354}catch(e){}
    try{lsSet(wk354,wv354)}catch(e){}
    try{window.__ls253[wk354]=wv354}catch(e){}
@@ -45277,21 +45301,9 @@ function zyMsgText(m){
  if(m.kind==='voice')return '[语音]';
  return m.text||'';
 }
-function zyRenderMsgs(scroll){
- var box=$('zyMsgs');if(!box||!zyCid)return;
- var st=zyState(),cs=zyCharState(st,zyCid);
- var c=zyChar(zyCid),meAvSrc=zyMeAvatar();
- box.innerHTML='';
- var lastDay='';
- cs.msgs.forEach(function(m){
-  var day=zyDayLabel(m.ts||Date.now());
-  if(day!==lastDay){
-   lastDay=day;
-   var dp=document.createElement('div');dp.className='zy-date';
-   var ds=document.createElement('span');ds.textContent=day;dp.append(ds);box.append(dp);
-  }
+function zyMsgRow355(m,c,meAvSrc){
   if(m.kind==='sys'){
-   var sy=document.createElement('div');sy.className='zy-sys';sy.textContent=m.text||'';box.append(sy);return;
+   var sy=document.createElement('div');sy.className='zy-sys';sy.textContent=m.text||'';return sy;
   }
   var mine=m.who==='me';
   var row=document.createElement('div');row.className='zy-row'+(mine?' mine':'');row.setAttribute('data-zy-msg',m.id);
@@ -45321,21 +45333,72 @@ function zyRenderMsgs(scroll){
    var tr=document.createElement('div');tr.className='zy-trans';
    tr.textContent=m.transcript||'这条语音没有转写文字。';col.append(tr);
   }
-  row.append(av,col);box.append(row);
+  row.append(av,col);
   zyBindLongPress(bub,m);
+  return row;
+}
+function zyRenderMsgs(scroll){
+ var box=$('zyMsgs');if(!box||!zyCid)return;
+ var st=zyState(),cs=zyCharState(st,zyCid);
+ var c=zyChar(zyCid),meAvSrc=zyMeAvatar();
+ box.innerHTML='';
+ var lastDay='';
+ cs.msgs.forEach(function(m){
+  var day=zyDayLabel(m.ts||Date.now());
+  if(day!==lastDay){
+   lastDay=day;
+   var dp=document.createElement('div');dp.className='zy-date';
+   var ds=document.createElement('span');ds.textContent=day;dp.append(ds);box.append(dp);
+  }
+  box.append(zyMsgRow355(m,c,meAvSrc));
  });
  if(scroll!==false)box.scrollTop=box.scrollHeight;
 }
+function zyAppendMsg355(m,cs){
+ /*355 发送增量追加:只加这一条,不整表重建(历史贴图逐张重新解码是慢半拍主因之一)*/
+ var box=$('zyMsgs');if(!box||!zyCid)return false;
+ if(!box.children.length)return false;
+ var prev=cs&&cs.msgs.length>1?cs.msgs[cs.msgs.length-2]:null;
+ var day=zyDayLabel(m.ts||Date.now());
+ if(!prev||zyDayLabel(prev.ts||Date.now())!==day){
+  var dp=document.createElement('div');dp.className='zy-date';
+  var ds=document.createElement('span');ds.textContent=day;dp.append(ds);box.append(dp);
+ }
+ box.append(zyMsgRow355(m,zyChar(zyCid),zyMeAvatar()));
+ box.scrollTop=box.scrollHeight;
+ return true;
+}
+function zyFlushPend355(){
+ if(__zyPend355.timer){clearTimeout(__zyPend355.timer);__zyPend355.timer=0}
+ var st=__zyPend355.st;__zyPend355.st=null;
+ if(!st)return;
+ zySave(st);
+ try{if(typeof badges==='function')badges()}catch(e){}
+ try{var sv=$('zySelView');if(sv&&!sv.classList.contains('hidden'))zyRenderSel()}catch(e){}
+}
+function zyScheduleSave355(st){
+ __zyPend355.st=st;
+ if(document.hidden){zyFlushPend355();return}
+ if(__zyPend355.timer)return;
+ /*355 气泡先画上屏,落盘排到绘制之后;400ms 兜底防 rAF 被节流*/
+ __zyPend355.timer=setTimeout(zyFlushPend355,400);
+ var raf=window.requestAnimationFrame||function(f){setTimeout(f,16)};
+ raf(function(){raf(zyFlushPend355)});
+}
+try{
+ document.addEventListener('visibilitychange',function(){if(document.hidden)zyFlushPend355()});
+ window.addEventListener('pagehide',zyFlushPend355);
+}catch(e){}
 function zyPush(cid,msg){
  var st=zyState(),cs=zyCharState(st,cid);
  var __viewing333=zyViewing333(cid);
  if(msg&&msg.who==='him'&&!__viewing333)cs.unread=(cs.unread|0)+1;
  msg.id=msg.id||('zy'+Date.now().toString(36)+Math.random().toString(36).slice(2,7));
  msg.ts=msg.ts||Date.now();
- cs.msgs.push(msg);zySave(st);
- if(cid===zyCid)zyRenderMsgs(true);
- try{if(typeof badges==='function')badges()}catch(e){}
- try{if(!$('zySelView').classList.contains('hidden'))zyRenderSel()}catch(e){}
+ cs.msgs.push(msg);
+ /*355 先上屏后落盘:增量追加这一条,保存/红点/选角页刷新推到绘制后*/
+ if(cid===zyCid&&!zyAppendMsg355(msg,cs))zyRenderMsgs(true);
+ zyScheduleSave355(st);
  /*333 他的消息没在看就立刻通知:普通回复/主动消息同一条路,
    以前只有主动消息 zyProFire 通知,离开聊天后回复到了一声不响。*/
  if(msg&&msg.who==='him'&&!__viewing333&&window.__notify278){
@@ -56122,11 +56185,11 @@ window.st328Open=st328Open;
 .ny343{position:fixed;inset:0;z-index:99990;overflow:hidden;background:#fdfcfe;color:#454052;font-family:"Noto Serif SC","Songti SC",serif;container-type:inline-size}
 .ny343 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 .ny343 .ny-sky{position:absolute;inset:0;background:radial-gradient(120% 52% at 50% 106%,rgba(252,214,196,.85) 0%,rgba(252,214,196,0) 55%),radial-gradient(85% 42% at 80% 6%,rgba(255,240,205,.9) 0%,rgba(255,240,205,0) 58%),radial-gradient(70% 38% at 12% 20%,rgba(205,220,250,.65) 0%,rgba(205,220,250,0) 60%),linear-gradient(180deg,#eef3fd 0%,#f4f1fb 32%,#f9eef4 58%,#fdeee7 82%,#fff3e4 100%)}
-.ny343 canvas.ny-fx{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+.ny343 canvas.ny-fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;transform:translateZ(0)}
 .ny343 .ny-sun{position:absolute;top:6.4%;right:8%;width:44px;height:44px;border-radius:50%;z-index:2;background:radial-gradient(circle at 40% 38%,#fffef8,#fdf0cd 58%,#f3ddab);border:1px solid rgba(222,192,130,.55);box-shadow:0 0 30px 10px rgba(250,228,175,.75),0 0 80px 34px rgba(250,228,175,.35)}
 .ny343 .ny-sea{position:absolute;left:0;right:0;bottom:0;height:21%;z-index:4;background:linear-gradient(180deg,rgba(240,222,232,.75),#dfe7f8 34%,#cfdcf4 72%,#c3d2ef);overflow:hidden}
 .ny343 .ny-sea::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(255,255,255,.55) 9px 10px,transparent 10px 19px);animation:nyShimmer 5s linear infinite}
-.ny343 .ny-sea::after{content:"";position:absolute;top:0;bottom:0;right:9.5%;width:58px;background:linear-gradient(180deg,rgba(250,226,170,.85),rgba(250,226,170,0) 85%);filter:blur(9px);animation:nySunpath 3.6s ease-in-out infinite alternate}
+.ny343 .ny-sea::after{content:"";position:absolute;top:0;bottom:0;right:9.5%;width:58px;background:linear-gradient(180deg,rgba(250,226,170,.85),rgba(250,226,170,0) 85%);filter:blur(9px);will-change:transform,opacity;animation:nySunpath 3.6s ease-in-out infinite alternate}
 @keyframes nyShimmer{from{transform:translateY(0)}to{transform:translateY(19px)}}
 @keyframes nySunpath{from{opacity:.55;transform:translateX(-3px)}to{opacity:.95;transform:translateX(3px)}}
 .ny343 .ny-island{position:absolute;left:0;right:0;bottom:15.5%;z-index:5;width:100%;display:block;-webkit-box-reflect:below -4px linear-gradient(rgba(255,255,255,.34),transparent 74%)}
@@ -56134,8 +56197,8 @@ window.st328Open=st328Open;
 .ny343 .ny-frame{position:absolute;inset:13px;z-index:7;pointer-events:none;border:1px solid rgba(185,144,78,.30);border-radius:36px}
 .ny343 .ny-frame::before,.ny343 .ny-frame::after{content:"";position:absolute;left:50%;width:5px;height:5px;transform:translate(-50%,-50%) rotate(45deg);background:#c9a45c;box-shadow:0 0 7px rgba(201,164,92,.75)}
 .ny343 .ny-frame::before{top:0}.ny343 .ny-frame::after{top:100%}
-.ny343 .ny-glints{position:absolute;inset:0;opacity:.7;background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.9px),radial-gradient(circle,rgba(233,210,154,.95) 0 1px,transparent 1.9px),radial-gradient(circle,rgba(255,255,255,.75) 0 .8px,transparent 1.6px);background-size:54px 30px,83px 41px,37px 23px;background-position:0 0,22px 12px,9px 17px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 26%,#000 78%,transparent);animation:nyGlints 4.6s ease-in-out infinite alternate}
-@keyframes nyGlints{from{opacity:.42;background-position:0 0,22px 12px,9px 17px}to{opacity:.92;background-position:16px 3px,6px 18px,24px 11px}}
+.ny343 .ny-glints{position:absolute;inset:-24px;will-change:transform,opacity;opacity:.7;background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.9px),radial-gradient(circle,rgba(233,210,154,.95) 0 1px,transparent 1.9px),radial-gradient(circle,rgba(255,255,255,.75) 0 .8px,transparent 1.6px);background-size:54px 30px,83px 41px,37px 23px;background-position:0 0,22px 12px,9px 17px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 26%,#000 78%,transparent);animation:nyGlints 4.6s ease-in-out infinite alternate}
+@keyframes nyGlints{from{opacity:.42;transform:translate(0,0)}to{opacity:.92;transform:translate(14px,4px)}}
 .ny343 .ny-sealight{position:absolute;left:50%;bottom:18.4%;z-index:7;pointer-events:none;width:10px;height:10px;margin-left:-5px;border-radius:50%;opacity:0;background:radial-gradient(circle,#fff8e1 0%,#e9d29a 52%,rgba(233,210,154,0) 74%);box-shadow:0 0 26px 11px rgba(233,210,154,.55),0 0 70px 30px rgba(233,210,154,.25)}
 .ny343 .ny-sealight i{position:absolute;left:50%;top:50%;width:26px;height:8px;border:1px solid rgba(201,164,92,.7);border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.35)}
 .ny343.play .ny-sealight{animation:nySeaLight 3.4s .15s cubic-bezier(.16,1,.3,1) both}
@@ -56177,7 +56240,7 @@ window.st328Open=st328Open;
 .ny343 .ny-finale .sub{margin-top:18px;font-size:13.5px;letter-spacing:.32em;text-indent:.32em;color:#6d6484;animation:nyRise 1.4s .7s cubic-bezier(.16,1,.3,1) both}
 .ny343 .ny-finale .fline{width:0;margin:28px 0 18px;animation:nyLine 1.2s 1.2s cubic-bezier(.16,1,.3,1) both}
 .ny343 .ny-finale .slogan{font-size:15px;letter-spacing:.36em;text-indent:.36em;color:#8a6d34;animation:nyRise 1.7s 1.55s cubic-bezier(.16,1,.3,1) both}
-@keyframes nyRise{from{opacity:0;transform:translateY(26px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes nyRise{from{opacity:0;transform:translateY(26px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes nyShine{from{background-position:130% 0}to{background-position:-90% 0}}
 .ny343 .ny-spcenter{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;padding-top:26%;pointer-events:none;text-align:center}
 .ny343 .ny-eyebrow{font-family:"Cormorant Garamond",Georgia,serif;font-size:3.6cqw;letter-spacing:.42em;text-indent:.42em;white-space:nowrap;color:#8b7a52;opacity:0}
@@ -56202,8 +56265,8 @@ window.st328Open=st328Open;
 .ny343.play .ny-spbrand{animation:nyFadeUp 1.1s 3.4s both}
 .ny343.play .ny-progress{animation:nyProg 5.6s linear both}
 @keyframes nyFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes nyYearIn{from{opacity:0;transform:scale(1.2);filter:blur(10px);letter-spacing:.22em}to{opacity:1;transform:scale(1);filter:blur(0);letter-spacing:.04em}}
-@keyframes nyCharIn{from{opacity:0;transform:translateY(-34px) scale(.82);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes nyYearIn{from{opacity:0;transform:scale(1.2);filter:blur(5px);letter-spacing:.22em}to{opacity:1;transform:scale(1);filter:blur(0);letter-spacing:.04em}}
+@keyframes nyCharIn{from{opacity:0;transform:translateY(-34px) scale(.82);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes nyLine{from{width:0;opacity:0}to{width:168px;opacity:1}}
 @keyframes nyProg{from{width:0}to{width:100%}}
 .ny343 .ny-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:30;background:rgba(255,255,255,.72);border:1px solid rgba(185,165,205,.5);color:#554e6a;border-radius:999px;width:34px;height:34px;font-size:15px;backdrop-filter:blur(6px)}
@@ -56270,6 +56333,7 @@ var PALETTES = [
   Fireworks.prototype.burst = function (x, y, pal, big, scale, alpha) {
     var sc = scale || 1, al = alpha == null ? 0.95 : alpha;
     var n = Math.round((big ? 140 : 80) * Math.min(sc, 1.3));
+    if (this.sparks.length > 560) n = Math.max(24, Math.round(n * 0.4)); /*355 粒子封顶防叠爆卡帧*/
     for (var i = 0; i < n; i++) {
       var a = (i / n) * Math.PI * 2 + Math.random() * 0.08;
       var sp = (big ? 3.3 : 2.45) * (0.35 + Math.random() * 0.85) * (this.w / 380) * sc;
@@ -56373,13 +56437,18 @@ var PALETTES = [
     for (var f = this.flashes.length - 1; f >= 0; f--) {
       var fl = this.flashes[f];
       fl.r += 2.6 * dt; fl.life -= 0.045 * dt;
-      if (fl.life <= 0) { this.flashes.splice(f, 1); continue; }
-      var g = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, fl.r);
-      g.addColorStop(0, fl.color);
-      g.addColorStop(1, "rgba(255,255,255,0)");
+      if (fl.life <= 0) { this.flashes[f] = this.flashes[this.flashes.length - 1]; this.flashes.pop(); continue; }
       ctx.globalAlpha = 0.22 * fl.life * (fl.a == null ? 1 : fl.a);
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(fl.x, fl.y, fl.r, 0, 6.283); ctx.fill();
+      var spr355 = this._flashSpr355 && this._flashSpr355[fl.color];
+      if (!spr355) { /*355 光晕精灵每色只画一次,之后 drawImage 缩放*/
+        spr355 = document.createElement("canvas"); spr355.width = spr355.height = 64;
+        var sg = spr355.getContext("2d").createRadialGradient(32, 32, 0, 32, 32, 32);
+        sg.addColorStop(0, fl.color); sg.addColorStop(1, "rgba(255,255,255,0)");
+        spr355.getContext("2d").fillStyle = sg;
+        spr355.getContext("2d").fillRect(0, 0, 64, 64);
+        (this._flashSpr355 = this._flashSpr355 || {})[fl.color] = spr355;
+      }
+      ctx.drawImage(spr355, fl.x - fl.r, fl.y - fl.r, fl.r * 2, fl.r * 2);
     }
     ctx.globalAlpha = 1;
 
@@ -56398,20 +56467,21 @@ var PALETTES = [
       ctx.globalAlpha = 1;
       if (rk.y <= rk.ty || rk.vy >= -0.6) {
         this.burst(rk.tx, rk.y, rk.pal, (rk.scale || 1) > 1.18, rk.scale, rk.alpha);
-        this.rockets.splice(r, 1);
+        this.rockets[r] = this.rockets[this.rockets.length - 1]; this.rockets.pop();
       }
     }
 
     /* sparks with fine trails */
     ctx.lineCap = "round";
+    var drag355 = Math.pow(0.985, dt); /*355 衰减因子每帧算一次,不逐粒子 Math.pow*/
     for (var s = this.sparks.length - 1; s >= 0; s--) {
       var p = this.sparks[s];
       p.px = p.x; p.py = p.y;
-      p.vx *= Math.pow(0.985, dt);
-      p.vy = p.vy * Math.pow(0.985, dt) + 0.028 * dt;
+      p.vx *= drag355;
+      p.vy = p.vy * drag355 + 0.028 * dt;
       p.x += p.vx * dt; p.y += p.vy * dt;
       p.life -= p.decay * dt;
-      if (p.life <= 0) { this.sparks.splice(s, 1); continue; }
+      if (p.life <= 0) { this.sparks[s] = this.sparks[this.sparks.length - 1]; this.sparks.pop(); continue; }
       var tw = p.life < 0.45 ? (0.4 + 0.6 * Math.abs(Math.sin(now * 0.02 + p.tw))) : 1;
       ctx.globalAlpha = Math.min(Math.max(p.life, 0) * tw * 1.15, 0.95) * (p.a == null ? 1 : p.a);
       ctx.strokeStyle = p.color;
@@ -56428,7 +56498,7 @@ var PALETTES = [
       var q = this.trail[t];
       q.x += q.vx * dt; q.y += q.vy * dt;
       q.life -= q.decay * dt;
-      if (q.life <= 0) { this.trail.splice(t, 1); continue; }
+      if (q.life <= 0) { this.trail[t] = this.trail[this.trail.length - 1]; this.trail.pop(); continue; }
       var a3 = q.life * (0.45 + 0.55 * Math.abs(Math.sin(now * 0.012 + q.tw)));
       ctx.globalAlpha = a3;
       ctx.fillStyle = q.color;
@@ -56450,7 +56520,7 @@ var PALETTES = [
       q2.x += (q2.vx + Math.sin(now * 0.0011 + q2.tw) * 0.18) * dt;
       q2.y += q2.vy * dt;
       q2.life -= q2.decay * dt;
-      if (q2.life <= 0 || q2.y > this.h * 0.92) { this.dust.splice(d, 1); continue; }
+      if (q2.life <= 0 || q2.y > this.h * 0.92) { this.dust[d] = this.dust[this.dust.length - 1]; this.dust.pop(); continue; }
       ctx.globalAlpha = Math.min(q2.life, 1) * (0.35 + 0.65 * Math.abs(Math.sin(now * 0.004 + q2.tw)));
       ctx.fillStyle = q2.color;
       ctx.beginPath(); ctx.arc(q2.x, q2.y, q2.r, 0, 6.283); ctx.fill();
@@ -56539,7 +56609,7 @@ function jan1Splash(){if(!isJan1()||document.getElementById('ny343Splash'))retur
  setTimeout(function(){d.classList.add('play')},30);
  [[500,.55],[1200,.7],[1900,.9],[2600,1.1],[3400,1.25],[4300,1.1]].forEach(function(p,i){
   setTimeout(function(){fx.launch(innerWidth*(.22+.13*i),innerHeight*(.2+.04*(i%3)),p[1])},p[0])});
- fx.setAuto(true,[1500,2800]);
+ setTimeout(function(){fx.setAuto(true,[1500,2800])},420); /*355 首帧后再起自动烟花*/
  setTimeout(function(){d.classList.add('fade');fx.stop();
   var btn=document.getElementById('syEnterBtn');if(btn)btn.click();
   setTimeout(function(){d.remove()},700)},5600)}
