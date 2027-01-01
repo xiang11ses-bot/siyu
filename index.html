@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-356">
+<meta name="sy-version" content="20261226-357">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -13818,13 +13818,18 @@ if(IG&&IG.chats)Object.keys(IG.chats).forEach(k=>rdAll(()=>IG.chats[k],v=>v.m,sa
 function scrollElToBottom(el){
 if(!el)return;
 const tok=(el.__pinTok=(el.__pinTok||0)+1);
+el.__pinUntil357=Date.now()+1500; /*357 贴底窗口:期间高度变化同步贴底,不等定时器拉回造成闪烁*/
 const pin=()=>{if(el.__pinTok===tok)el.scrollTop=el.scrollHeight};
 pin();requestAnimationFrame(pin);
 [120,450].forEach(t=>setTimeout(pin,t));
 if(!el.__pinCancelBound){el.__pinCancelBound=1;
-const cancel=()=>{el.__pinTok=(el.__pinTok||0)+1};
+const cancel=()=>{el.__pinTok=(el.__pinTok||0)+1;el.__pinUntil357=0};
 el.addEventListener('touchstart',cancel,{passive:true});
-el.addEventListener('wheel',cancel,{passive:true});}
+el.addEventListener('wheel',cancel,{passive:true});
+const repin357=()=>{if(Date.now()<(el.__pinUntil357||0))el.scrollTop=el.scrollHeight};
+try{if(window.ResizeObserver)new ResizeObserver(repin357).observe(el)}catch(e){}
+try{if(window.visualViewport)window.visualViewport.addEventListener('resize',repin357)}catch(e){}
+try{window.addEventListener('resize',repin357)}catch(e){}}
 }
 
 function winSlice(arr,key,container,rerender){
@@ -14590,7 +14595,7 @@ let __pgScrolling=false;
 function applyDeskPageClass(force){const p=curPage(),hs=$('homeScreen');paintDots(p);__syP1Sync();if(!hs)return;hs.dataset.page=p;const __db=$('delPageBtn');if(__db){__db.disabled=deskPageCount()<=3||p<=0;__db.style.display=p<=0?'none':''}if(__pgScrolling&&!force)return;__deskClsPage=p;__deskIntent=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());if(p>0)hs.classList.add('paging-full');else if(pager.scrollLeft<4){hs.classList.remove('paging-full');requestAnimationFrame(__syCaptureStandee)}}
 function updateDots(){applyDeskPageClass(true)}
 try{let __pgRaf=0,__pgSettle=0,__pgAlignAt=0,__pgTouch=false;
-const __pgDone=()=>{if(__pgTouch){clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260);return}__pgScrolling=false;try{$('homeScreen').classList.remove('paging')}catch(_){}clearTimeout(__pgSettle);__pgSettle=0;const w=Math.max(1,pager.clientWidth),target=curPage()*w;if(Math.abs(pager.scrollLeft-target)>8&&Date.now()-__pgAlignAt>600){__pgAlignAt=Date.now();pager.scrollLeft=target}applyDeskPageClass(true)};
+let __pgLast357=-1;const __pgDone=()=>{if(__pgTouch){clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260);return}if(Math.abs(pager.scrollLeft-__pgLast357)>1){__pgLast357=pager.scrollLeft;clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,180);return}__pgLast357=-1;__pgScrolling=false;try{$('homeScreen').classList.remove('paging')}catch(_){}clearTimeout(__pgSettle);__pgSettle=0;applyDeskPageClass(true)};/*357 停稳才恢复吸附,不硬写旧页弹回*/
 const __pgScroll=()=>{if(Date.now()-__pgAlignAt<120)return;__pgScrolling=true;if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;const hs=$('homeScreen');try{hs.classList.add('paging')}catch(_){}if(pager.scrollLeft>0&&!hs.classList.contains('paging-full')){__syCaptureStandee();hs.classList.add('paging-full')}__syP1Sync();paintDots(curPage())});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260)};
 pager.addEventListener('scroll',__pgScroll,{passive:true});
 pager.addEventListener('touchstart',()=>{__pgTouch=true;clearTimeout(__pgSettle);__syCaptureStandee();__syP1Sync()},{passive:true});const __pgTouchEnd=()=>{__pgTouch=false;clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260)};pager.addEventListener('touchend',__pgTouchEnd,{passive:true});pager.addEventListener('touchcancel',__pgTouchEnd,{passive:true});
@@ -37576,7 +37581,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-356*/
+/*SY_MAIN_END_20270101-357*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37652,7 +37657,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-356',SY_SW_VER=515;
+var SY_VERSION='20261226-357',SY_SW_VER=516;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -43486,7 +43491,7 @@ body{position:fixed;inset:0;width:100%}
    - 打字只忽略 <10px 抖動,不再用時間鎖凍住高度;鍵盤收起立刻還原全高。
    - observer 繪製前把別的 fitter 改的高度改回,不閃不跳。 */
 (function(){try{
-var maxFull=0,lastW=0,lastH=0,lastKb=null,applying=false,obs=null,obsPhone=null,probe=null,insetProbe=null; /*236 Honor導覽列遮輸入框*/
+var maxFull=0,lastW=0,lastH=0,lastKb=null,pendH357=0,pendT357=0,applying=false,obs=null,obsPhone=null,probe=null,insetProbe=null; /*236 Honor導覽列遮輸入框*/
 function editable(){var a=document.activeElement;
  return (a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName||'')||a.isContentEditable))?a:null}
 function overlayCtx(ed){
@@ -43555,6 +43560,12 @@ function measure(){
  target=Math.round(target);
  /* 同鍵盤態小抖動忽略防閃;大變化(鍵盤開/收)立刻跟,不凍結 */
  if(lastH&&kb===lastKb&&Math.abs(target-lastH)<10)target=lastH;
+ /*357 候选栏高度跳:同键盘态10~64px先等稳定350ms,输入栏不上下跳;多软件共用.phone一并稳*/
+ else if(lastH&&kb===lastKb&&Math.abs(target-lastH)<=64){
+  var now357=Date.now();
+  if(pendH357!==target){pendH357=target;pendT357=now357;setTimeout(function(){try{enforce()}catch(e){}},370)}
+  if(now357-pendT357<350)target=lastH;else pendH357=0;
+ }else pendH357=0;
  return {target:target,kb:kb,full:full,overlay:overlayCtx(ed)};
 }
 function zoomOf(phone){
