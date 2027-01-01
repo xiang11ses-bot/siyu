@@ -1,14 +1,14 @@
 {
- "versionCode": 473,
- "versionName": "20261226-367",
+ "versionCode": 474,
+ "versionName": "20261226-368",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了通话时长被自动挂断的问题：故意挂着的通话不会再按时长自动结束，关掉重开也继续计时，只有自己挂断才结束；已被上一版自动挂断的长通话，更新后会接回来继续挂。修复了停在没有梦角的聊天页回不了桌面的问题：点返回或右滑就能回桌面。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-367。",
- "webVersion": "20261226-367",
- "swVer": 526,
- "size": 3069129,
- "sha256": "789553bd82b6074218beb3c69202d520402ab516645929f390454f0778d16d38"
+ "notes": "修复了查岗拍照不管选相机还是相册都显示图片读取失败的问题：照片读取改成多路解码，相机回来的照片格式不对、大图也能读；前置镜像失败会发原图，不再整张失败。聊天、字卡、梦角、桌面布局和美化都不动。覆盖安装，不要卸载，不要清除网站数据。网页版和安卓版同步 20261226-368。",
+ "webVersion": "20261226-368",
+ "swVer": 527,
+ "size": 3073225,
+ "sha256": "fb8d53fcd5f63134bd1288da123df15b3d927a3a8efc1c4247d0708b9631b1a2"
 }
