@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-351">
+<meta name="sy-version" content="20261226-352">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -5269,14 +5269,14 @@ window.syTomb300=(function(){var K='l_tomb300';
     if (key === 'l_zhenyu_v1') {
       var za = parse(primary), zb = parse(incoming);
       if (za && zb && typeof za === 'object' && typeof zb === 'object') {
-        var zout = { selWall: zb.selWall || za.selWall || '', chars: {} };
+        var zout = { selWall: ((zb.selWallRev352||0)>=(za.selWallRev352||0)?zb.selWall:za.selWall) || ((zb.selWallRev352||0)||(za.selWallRev352||0)?'':(zb.selWall||za.selWall||'')), selWallRev352: Math.max(za.selWallRev352||0,zb.selWallRev352||0), chars: {} };
         [za, zb].forEach(function (src) {
           Object.keys(src.chars || {}).forEach(function (cid) {
             var sc = src.chars[cid] || {}, c = zout.chars[cid];
             if (!c) c = zout.chars[cid] = { msgs: [], wall: '', preset: 'cream', del: [] };
             ['preset','timeOn','typingOn','proactiveOn','wallIdx','css'].forEach(function (f) {
               if (sc[f] !== undefined) c[f] = sc[f]; });
-            if (sc.wall) c.wall = sc.wall;
+            if ((sc.wallRev352||0)>(c.wallRev352||0)) { c.wall = sc.wall||''; c.wallRev352 = sc.wallRev352||0; } else if (!(c.wallRev352||0)&&sc.wall) c.wall = sc.wall;
             (Array.isArray(sc.del) ? sc.del : []).forEach(function (id) {
               if (c.del.indexOf(id) < 0) c.del.push(id); });
             var byId = {}; c.msgs.forEach(function (m) { if (m && m.id) byId[m.id] = m; });
@@ -13305,7 +13305,7 @@ window.__errs=window.__errs||[];function __rep(e,l){try{window.__errs.push({l:l,
 
 window.__s=2;const $=id=>document.getElementById(id);
 window.__s=3;const ls=k=>{try{if(window.__ls253&&k in window.__ls253)return window.__ls253[k]}catch(_){}try{return LSX.getItem(k)}catch{return null}};
-window.__s=4;const lsSet=(k,v)=>{try{if(window.LSX===window.localStorage&&window.__store253&&/^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads|l_wb_dms|l_groups|l_cardlib|l_stickers|pc_characters|l_ig$|l_zhenyu_v1|l_newapps_v1|l_na_dm_v1)/.test(k)){window.__store253.rescue(k,v);return true}}catch(_){}try{LSX.setItem(k,v);try{if(window.__ls253)delete window.__ls253[k]}catch(_){}try{if(/^(l_chat_log_|l_imsg_log_|l_moru_|l_threads_posts_|l_cx_|l_wb_dms|l_groups_v1|l_zhenyu_v1)/.test(k)||k==='l_ig'){if(window.__syMarkDirty)window.__syMarkDirty()}}catch(_){}return true}catch(e){
+window.__s=4;const lsSet=(k,v)=>{try{if(window.LSX===window.localStorage&&window.__store253&&/^(l_chat_log|l_imsg_log|l_moru_|l_cx_|l_threads|l_wb_dms|l_groups|l_cardlib|l_stickers|pc_characters|l_ig$|l_zhenyu_v1|l_newapps_v1|l_na_dm_v1)/.test(k)){window.__store253.rescue(k,v);return true}}catch(_){}try{LSX.setItem(k,v);try{if(window.__ls253)delete window.__ls253[k]}catch(_){}try{if(/^(l_chat_log_|l_imsg_log_|l_moru_|l_threads_posts_|l_cx_|l_wb_dms|l_groups_v1|l_zhenyu_v1|l_free_layout_v1$|l_wgt$|l_hb$)/.test(k)||k==='l_ig'){if(window.__syMarkDirty)window.__syMarkDirty()}}catch(_){}return true}catch(e){
  try{window.__store253&&window.__store253.evict();LSX.setItem(k,v);return true}catch(_){}
  try{if(window.__store253){window.__store253.rescue(k,v);return true}}catch(_){}
  return false}}; /*253 滿了先清緩存重試,再直寫IDB,不直接報存儲不足*/
@@ -14302,7 +14302,7 @@ function freeLoad(){
   if(bak&&Array.isArray(bak.pages)&&bak.pages.length>=3)saved=bak;
  }
  if(saved&&Array.isArray(saved.pages)&&saved.pages.length>=3){
-  __free={standee:saved.standee===0?0:1,v12:1,pages:saved.pages.map(pg=>Array.isArray(pg)?pg.filter(it=>it&&typeof it.k==='string'&&!WG_REMOVED.includes(it.k)).map(it=>{const[w,h]=freeSize(it.k);return{k:it.k,x:Math.max(0,Math.min(4-w,it.x|0)),y:Math.max(0,it.y|0),w,h}}):[])};
+  __free={standee:saved.standee===0?0:1,v12:1,ts:saved.ts||0,pages:saved.pages.map(pg=>Array.isArray(pg)?pg.filter(it=>it&&typeof it.k==='string'&&!WG_REMOVED.includes(it.k)).map(it=>{const[w,h]=freeSize(it.k);return{k:it.k,x:Math.max(0,Math.min(4-w,it.x|0)),y:Math.max(0,it.y|0),w,h}}):[])};
   const seen=new Set();__free.pages.forEach(pg=>pg.forEach(it=>seen.add(it.k)));
   let added=false;
   Object.keys(APPS).forEach(id=>{let __un328=[];try{__un328=(JSON.parse(ls('l_store328_v1')||'{}')||{}).un||[]}catch(e){} if(!seen.has('app:'+id)&&__un328.indexOf(id)<0){freeInsert(1,{k:'app:'+id,x:0,y:99,w:1,h:1});added=true}});
@@ -14369,7 +14369,7 @@ function addDeskPage(){
 }
 let __deskDangerLock=0;
 function deleteDeskPage(pg,opts){
- const __now=Date.now();if(__now-__deskDangerLock<900)return false;__deskDangerLock=__now;
+ /*352 去掉900ms危险锁:连删两页第二下被静默吞掉=有时候删不掉最后一页。确认框已防手滑。*/
  freeLoad();opts=opts||{};
  if(__free.pages.length<=3){toast('桌面最少保留 3 页');return false}
  if(pg<=0){toast('第一页不能删除');return false}
@@ -14378,16 +14378,28 @@ function deleteDeskPage(pg,opts){
  const items0=__free.pages[pg];
  if(!opts.skipConfirm&&!confirm('确定删除第'+deskPageName(pg+1)+'页吗？\n\n主页（第一页）不能删除。删除后这一页会消失，图标和小组件会移到其他页面。手滑点错请点「取消」。'+''+(items0.length?(isLast?'这一页的图标和小组件会移到前面的页面。':'这一页的图标和小组件会移到后面的页面。'):'')))return false;
  const items=__free.pages[pg];
+ /*352 先模擬:只准放進刪後既有頁的空位。舊版放不下就 freeInsert 新建頁,
+   刪最後一頁當場把頁建回來(刪不掉/重登回8頁)。放不下明說、不刪、不建頁。*/
+ const __remain352=__free.pages.filter((_,i)=>i!==pg);
+ const __maxPg352=__remain352.length-1;
+ const __order352=isLast?Array.from({length:__maxPg352+1},(_,i)=>__maxPg352-i):[...Array.from({length:__maxPg352-pg+1},(_,i)=>pg+i),...Array.from({length:pg},(_,i)=>pg-1-i)];
+ const __occ352=__remain352.map(p=>p.map(it=>({x:it.x,y:it.y,w:it.w,h:it.h})));
+ const __plan352=[];
+ for(const it of items){
+  let __done352=null;
+  for(const tp of __order352){
+   for(let y=0;y<=deskRows()-it.h&&!__done352;y++)for(let x=0;x<=4-it.w;x++){
+    if(!__occ352[tp].some(o=>x<o.x+o.w&&o.x<x+it.w&&y<o.y+o.h&&o.y<y+it.h)){__done352={it,tp,x,y};break}
+   }
+   if(__done352)break;
+  }
+  if(!__done352){toast('其他页面已经放满了，先移走一些图标或小组件再删这一页');return false}
+  __occ352[__done352.tp].push({x:__done352.x,y:__done352.y,w:it.w,h:it.h});
+  __plan352.push(__done352);
+ }
  try{lsSet('l_free_layout_bak_v1',JSON.stringify(__free))}catch(e){}
  __free.pages.splice(pg,1);
- const maxPg=__free.pages.length-1;
- /* 最後一頁往前移、其他頁往後移；先找既有頁面的空位，真的全滿才溢到新頁，絕不因放不下擋刪除 */
- const order=isLast?Array.from({length:maxPg+1},(_,i)=>maxPg-i):[...Array.from({length:maxPg-pg+1},(_,i)=>pg+i),...Array.from({length:pg},(_,i)=>pg-1-i)];
- for(const it of items){
-  let placed=-1;
-  for(const tp of order){const sp=freeSpot(tp,it,null);if(sp){it.x=sp.x;it.y=sp.y;__free.pages[tp].push(it);placed=tp;break}}
-  if(placed<0)freeInsert(isLast?maxPg:pg,it);
- }
+ __plan352.forEach(p=>{p.it.x=p.x;p.it.y=p.y;__free.pages[p.tp].push(p.it)});
  syncAllWidgetCfg();freePersist();renderPager();goPage(Math.min(pg,__free.pages.length-1),false);
  toast('已删除这一页');updateDeskPageInfo();return true;
 }
@@ -14426,6 +14438,7 @@ function freePlace(pg,it,x,y,origin){
  });
 }
 function freePersist(){
+ __free.ts=Math.max(Date.now(),(__free.ts||0)+1);
  lsSet(FREE_KEY,JSON.stringify(__free));
  try{lsSet('l_free_layout_bak_v1',JSON.stringify(__free))}catch(e){}
  try{lsSet('l_home_standee',__free.standee===0?'0':'1')}catch(e){}
@@ -14476,8 +14489,8 @@ function addWidgetDelButtons(){
 const NA_HIDDEN243=new Set([]); /*243 暫下架11大APP*/
 function renderPager(){
 freeLoad();measureDeskRows();
-const __before=JSON.stringify(__free.pages);normalizeOverflow();
-if(JSON.stringify(__free.pages)!==__before)freePersist();
+/*352 渲染不改布局:舊版每渲染按當下行數 normalizeOverflow 擠頁建頁存檔,
+  刪到6頁重登首渲染行數量小就擠回8頁、小組件亂跑。同自用-76原樣保留。*/
 applyStandeeClass();
 $('homeScreen').style.setProperty('--desk-rows',deskRows());
 updateDeskPageInfo();
@@ -28986,7 +28999,7 @@ els.forEach(e=>{const t1=e.querySelector('.hb-t1');if(t1&&t1.textContent!==hbMms
 function renderHbWidget(){
 freeLoad();
 let need=false;
-hbInstKeys().forEach(ik=>{const c=hbCfgFor(ik),lk=hbLayoutK(ik);if(c.on&&!freeFind(lk)){freeInsert(c.page-1,{k:lk,x:0,y:99,w:4,h:2});need=true}});
+hbInstKeys().forEach(ik=>{const c=hbCfgFor(ik),lk=hbLayoutK(ik);if(c.on&&!freeFind(lk)){/*352 布局是權威:舊 cfg.page 不准把已刪頁建回來,只補進既有頁*/const __t352=Math.max(0,Math.min((c.page||1)-1,__free.pages.length-1));let __p352=freeInsertBounded(__t352,{k:lk,x:0,y:99,w:4,h:2},__free.pages.length-1);if(__p352<0)__p352=freeInsertBounded(0,{k:lk,x:0,y:99,w:4,h:2},__free.pages.length-1);if(__p352>=0){need=true;try{freeCfgFromDrag(lk,__p352)}catch(e){}}}});
 if(need){freePersist();renderPager();return}
 const box=$('hbWidget');
 __free.pages.forEach((items,pg)=>items.forEach(it=>{
@@ -29390,7 +29403,7 @@ freeLoad();
 const c=wgCfg();
 let needRender=false;
 Object.keys(c).forEach(k=>{
- if(c[k].page&&!freeFind('wg:'+k)){const[w,h]=freeSize('wg:'+k);freeInsert(c[k].page-1,{k:'wg:'+k,x:0,y:99,w,h});needRender=true}
+ if(c[k].page&&!freeFind('wg:'+k)){const[w,h]=freeSize('wg:'+k);/*352 同上:不建回已刪頁*/const __t352=Math.max(0,Math.min(c[k].page-1,__free.pages.length-1));let __p352=freeInsertBounded(__t352,{k:'wg:'+k,x:0,y:99,w,h},__free.pages.length-1);if(__p352<0)__p352=freeInsertBounded(0,{k:'wg:'+k,x:0,y:99,w,h},__free.pages.length-1);if(__p352>=0){needRender=true;try{freeCfgFromDrag('wg:'+k,__p352)}catch(e){}}}
 });
 if(needRender){freePersist();renderPager();return}
 __free.pages.forEach((items,pg)=>items.forEach(it=>{
@@ -37547,7 +37560,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-351*/
+/*SY_MAIN_END_20270101-352*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37623,7 +37636,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-351',SY_SW_VER=510;
+var SY_VERSION='20261226-352',SY_SW_VER=511;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -42031,6 +42044,9 @@ function syMergeChatStorage(oldSt,newSt){
  Object.keys(oldSt).forEach(function(k){
   if(syEmptyVal(out[k])&&!syEmptyVal(oldSt[k]))out[k]=oldSt[k];
   else if(!(k in out))out[k]=oldSt[k];
+  else if(k==='l_free_layout_v1'){try{var _lo352=JSON.parse(oldSt[k]||'null'),_ln352=JSON.parse(out[k]||'null');
+    /*352 布局取 ts 新的一份:刪頁後本機較新,舊雲端8頁不准蓋回;新設備本機預設ts舊,雲端贏*/
+    if(_lo352&&_ln352&&(_lo352.ts||0)>=(_ln352.ts||0))out[k]=oldSt[k]}catch(e){}}
   else if(/layout|wall|dock|widget|standee|avatar|bubble|theme|font/i.test(k)
     &&String(oldSt[k]).length>Math.max(200,String(out[k]).length*2))out[k]=oldSt[k]; /*235 佈局美化取較完整一份*/
   else if(k==='l_del278')out[k]=JSON.stringify(syDelUnion297(oldSt[k],out[k])); /*297 墓碑聯集*/
@@ -42138,14 +42154,14 @@ function syMergeChatStorage(oldSt,newSt){
    }else if(k==='l_zhenyu_v1'){
     var zo=JSON.parse(oldSt[k]||'null'),zn=JSON.parse(out[k]||'null');
     if(zo&&zn&&typeof zo==='object'&&typeof zn==='object'){
-     var zm={selWall:zn.selWall||zo.selWall||'',chars:{}};
+     var zm={selWall:((zn.selWallRev352||0)>=(zo.selWallRev352||0)?zn.selWall:zo.selWall)||(((zn.selWallRev352||0)||(zo.selWallRev352||0))?'':(zn.selWall||zo.selWall||'')),selWallRev352:Math.max(zo.selWallRev352||0,zn.selWallRev352||0),chars:{}};
      [zo,zn].forEach(function(src){
       Object.keys(src.chars||{}).forEach(function(cid){
        var sc=src.chars[cid]||{},c=zm.chars[cid];
        if(!c)c=zm.chars[cid]={msgs:[],wall:'',preset:'cream',del:[]};
        ['preset','timeOn','typingOn','proactiveOn','wallIdx','css'].forEach(function(f){
         if(sc[f]!==undefined)c[f]=sc[f]});
-       if(sc.wall)c.wall=sc.wall;
+       if((sc.wallRev352||0)>(c.wallRev352||0)){c.wall=sc.wall||'';c.wallRev352=sc.wallRev352||0}else if(!(c.wallRev352||0)&&sc.wall)c.wall=sc.wall;
        (Array.isArray(sc.del)?sc.del:[]).forEach(function(id){
         if(c.del.indexOf(id)<0)c.del.push(id)});
        var byId={};c.msgs.forEach(function(m){if(m&&m.id)byId[m.id]=m});
@@ -44922,17 +44938,21 @@ function isMulti(){try{return typeof loadCharacters==='function'}catch(e){return
   真的都失敗才提示。*/
 function zyParse269(v){try{var o=JSON.parse(v||'null');if(o&&typeof o==='object'){if(!o.chars||typeof o.chars!=='object')o.chars={};return o}}catch(e){}return null}
 function zyMerge269(a,b){
- var out={selWall:'',chars:{}};
+ var out={selWall:'',selWallRev352:0,chars:{}};
  [a,b].forEach(function(src){
   if(!src||typeof src!=='object')return;
-  if(src.selWall)out.selWall=src.selWall;
+  /*352 選角壁紙取版本新的一邊,清除(空值)也算新版本,不被舊副本蓋回/清掉*/
+  if((src.selWallRev352||0)>(out.selWallRev352||0)){out.selWall=src.selWall||'';out.selWallRev352=src.selWallRev352||0}
+  else if(!(out.selWallRev352||0)&&src.selWall)out.selWall=src.selWall;
   Object.keys(src.chars||{}).forEach(function(cid){
    var s=src.chars[cid]||{},c=out.chars[cid];
    if(!c)c=out.chars[cid]={msgs:[],wall:'',preset:'cream',del:[]};
    ['preset','timeOn','typingOn','proactiveOn','wallIdx','css','proJudgedFor','proSince'].forEach(function(f){
     if(s[f]!==undefined)c[f]=s[f]});
    if(src===b&&s.unread!==undefined)c.unread=s.unread|0;else if(s.unread)c.unread=Math.max(c.unread||0,s.unread|0);
-   if(s.wall)c.wall=s.wall;
+   /*352 聊天壁紙取 wallRev352 新的一邊(含清除);無版本舊數據維持舊規則*/
+   if((s.wallRev352||0)>(c.wallRev352||0)){c.wall=s.wall||'';c.wallRev352=s.wallRev352||0}
+   else if(!(c.wallRev352||0)&&s.wall)c.wall=s.wall;
    (Array.isArray(s.del)?s.del:[]).forEach(function(id){
     if(c.del.indexOf(id)<0)c.del.push(id)});
    var byId={};c.msgs.forEach(function(m){if(m&&m.id)byId[m.id]=m});
@@ -45006,11 +45026,22 @@ if(!window.__syOpenNotice){
    return jobs.length?Promise.all(jobs).then(function(){return st}):Promise.resolve(st);
   }catch(e){return Promise.resolve(st)}
  }
+ var __zySaveQ352=Promise.resolve();
  function zySave(st){
-  var merged;
-  try{merged=zyMerge269(zyState(),st)}catch(e){merged=st}
-  try{window.__ls253=window.__ls253||{};window.__ls253[ZY_KEY]=JSON.stringify(merged)}catch(e){}
-  return zyShrink275(merged).then(function(merged2){return zySaveWrite275(merged2)});
+  /*352 串行保存:壓圖是非同步的,舊快照後落盤會把期間的新聊天/新壁紙蓋掉
+    (週期性清的根源)。排隊逐份寫,落盤前再與當下狀態聯集合併。*/
+  var job=__zySaveQ352.then(function(){
+   var merged;
+   try{merged=zyMerge269(zyState(),st)}catch(e){merged=st}
+   try{window.__ls253=window.__ls253||{};window.__ls253[ZY_KEY]=JSON.stringify(merged)}catch(e){}
+   return zyShrink275(merged).then(function(merged2){
+    var final352=merged2;
+    try{final352=zyMerge269(zyState(),merged2)}catch(e){}
+    return zySaveWrite275(final352);
+   });
+  });
+  __zySaveQ352=job.then(function(){},function(){});
+  return job;
  }
  function zySaveWrite275(merged){
   var val=JSON.stringify(merged);
@@ -45496,8 +45527,8 @@ function zyWallMenu(anchor,target){
  var items=[['更换壁纸',function(){var f=$('zyWallFile');if(f)f.click()}]];
  if(has)items.push(['清除壁纸',function(){
   var s2=zyState();
-  if(zyWallTarget==='sel')s2.selWall='';
-  else if(zyCid)zyCharState(s2,zyCid).wall='';
+  if(zyWallTarget==='sel'){s2.selWall='';s2.selWallRev352=Date.now()}
+  else if(zyCid){var __zc352=zyCharState(s2,zyCid);__zc352.wall='';__zc352.wallRev352=Date.now()}
   zySave(s2);zyRenderSel();
   if(zyCid)$('zyChatView').style.backgroundImage='';
  }]);
@@ -45524,9 +45555,9 @@ function zyWallFileChanged(file){
   cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
   var data=cv.toDataURL('image/jpeg',0.82);
   var st=zyState();
-  if(zyWallTarget==='sel'){st.selWall=data;zySave(st);zyRenderSel()}
+  if(zyWallTarget==='sel'){st.selWall=data;st.selWallRev352=Date.now();zySave(st);zyRenderSel()}
   else if(zyCid){
-   zyCharState(st,zyCid).wall=data;zySave(st);zyApplyWall265();
+   var __zc352=zyCharState(st,zyCid);__zc352.wall=data;__zc352.wallRev352=Date.now();zySave(st);zyApplyWall265();
   }
   try{toast(zyWallTarget==='chat'?'已换上你的壁纸':'壁纸已更换')}catch(e){}
  };
@@ -45561,13 +45592,13 @@ function zyDotsRender(){
   b.onclick=fn;mn.append(b);return b;
  }
  row('换一张壁纸',cs.wall?'自订':ZY_WALLS[(cs.wallIdx||0)%4],function(){
-  var s2=zyState(),c2=zyCharState(s2,zyCid);c2.wall='';c2.wallIdx=((c2.wallIdx||0)+1)%4;zySave(s2);zyApplyWall265();zyDotsRender();
+  var s2=zyState(),c2=zyCharState(s2,zyCid);c2.wall='';c2.wallRev352=Date.now();c2.wallIdx=((c2.wallIdx||0)+1)%4;zySave(s2);zyApplyWall265();zyDotsRender();
  });
  row(cs.wall?'换一张我的壁纸':'上传我的壁纸','自订',function(){
   mn.classList.remove('on');zyWallTarget='chat';var f=$('zyWallFile');if(f)f.click();
  });
  if(cs.wall)row('移除自订壁纸','恢复默认',function(){
-  var s2=zyState();zyCharState(s2,zyCid).wall='';zySave(s2);zyApplyWall265();mn.classList.remove('on');
+  var s2=zyState();var __zc352=zyCharState(s2,zyCid);__zc352.wall='';__zc352.wallRev352=Date.now();zySave(s2);zyApplyWall265();mn.classList.remove('on');
   try{toast('已恢复默认壁纸')}catch(e){}
  });
  var lab=document.createElement('div');lab.className='sec-lab';lab.textContent='气泡配色';mn.append(lab);
