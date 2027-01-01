@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-360">
+<meta name="sy-version" content="20261226-361">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -11117,21 +11117,11 @@ textarea.gz318-in{height:74px;resize:none;line-height:1.6}
 #videoCall[data-calltheme="dark"][data-callapp="moru"]:not([data-callapp="original"]){color:#f2f2f6!important;background:radial-gradient(90% 55% at 15% 8%,rgba(120,80,110,.9) 0%,rgba(120,80,110,0) 60%),radial-gradient(90% 60% at 88% 30%,rgba(70,90,140,.9) 0%,rgba(70,90,140,0) 62%),linear-gradient(165deg,#2c2a3c 0%,#232a3a 55%,#332733 100%)!important}
 #videoCall[data-calltheme="dark"][data-callapp="chuanxun"]:not([data-callapp="original"]){background:#141a20!important;color:#eef3f7!important}
 #videoCall[data-calltheme="dark"][data-callapp="zhenyu"]:not([data-callapp="original"]){background:#232326!important;color:#f3e9d2!important}
-#videoCall[data-callapp]:not([data-callapp="original"]) .vc-stage{position:absolute!important;inset:0!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;padding-top:calc(env(safe-area-inset-top,0px) + 92px)!important}
-#videoCall[data-callapp]:not([data-callapp="original"]) #vcPortrait{object-fit:cover!important;flex:none!important;position:relative;z-index:2}
-#videoCall[data-callapp="wechat"]:not([data-callapp="original"]) #vcPortrait{width:76px!important;height:76px!important;border-radius:10px!important}
-#videoCall[data-callapp="facetime"]:not([data-callapp="original"]) #vcPortrait{width:96px!important;height:96px!important;border-radius:50%!important}
-#videoCall[data-callapp="instagram"]:not([data-callapp="original"]) #vcPortrait{width:104px!important;height:104px!important;border-radius:50%!important;box-shadow:0 0 0 3px #000,0 0 0 6px #d62976!important}
-#videoCall[data-callapp="douyin"]:not([data-callapp="original"]) #vcPortrait{width:100px!important;height:100px!important;border-radius:50%!important;box-shadow:-3px 0 0 rgba(37,244,238,.55),3px 0 0 rgba(254,44,85,.55)!important}
-#videoCall[data-callapp="xiaohongshu"]:not([data-callapp="original"]) #vcPortrait{width:100px!important;height:100px!important;border-radius:50%!important;box-shadow:0 0 0 3px #fff,0 0 0 5px #ffb9c6!important}
-#videoCall[data-callapp="threads"]:not([data-callapp="original"]) #vcPortrait{width:92px!important;height:92px!important;border-radius:50%!important}
-#videoCall[data-callapp="weibo"]:not([data-callapp="original"]) #vcPortrait{width:100px!important;height:100px!important;border-radius:50%!important;box-shadow:0 0 0 3px #fff,0 0 0 5px #ffc98a!important}
-#videoCall[data-callapp="moru"]:not([data-callapp="original"]) #vcPortrait{width:92px!important;height:92px!important;border-radius:50%!important;box-shadow:0 0 0 3px rgba(255,255,255,.8)!important}
-#videoCall[data-callapp="chuanxun"]:not([data-callapp="original"]) #vcPortrait{width:96px!important;height:96px!important;border-radius:50%!important}
-#videoCall[data-callapp="zhenyu"]:not([data-callapp="original"]) #vcPortrait{width:92px!important;height:92px!important;border-radius:14px!important;box-shadow:inset 0 0 0 1px #e6dbc2!important}
+#videoCall[data-callapp]:not([data-callapp="original"]) .vc-stage{position:absolute!important;inset:0!important;margin:0!important}/*366 头像正中间*/
+#videoCall[data-callapp]:not([data-callapp="original"]) #vcPortrait{object-fit:cover!important;position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(62vw,260px)!important;height:min(62vw,260px)!important;border-radius:22px!important;box-shadow:none!important;z-index:2}/*366 放大正方形*/
 #videoCall[data-callapp]:not([data-callapp="original"]) .vc-top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:16px;right:16px;z-index:6;padding:0!important;background:none!important;color:inherit!important;display:flex;justify-content:space-between;align-items:center}
 #videoCall[data-callapp]:not([data-callapp="original"]) .vc-min-btn{background:rgba(127,127,140,.18)!important;color:inherit!important;border:0;border-radius:999px;padding:8px 14px;font-size:13px;backdrop-filter:blur(8px)}
-.c347-vcmeta{position:relative;z-index:2;text-align:center;margin-top:20px;color:inherit;width:100%;max-width:100%;padding:0 24px;box-sizing:border-box;flex:none}
+.c347-vcmeta{position:absolute;z-index:3;text-align:center;left:0;right:0;bottom:calc(50% + min(31vw,130px) + 20px);color:inherit;width:100%;max-width:100%;padding:0 24px;box-sizing:border-box}/*366 名字时长在头像上面居中*/
 .c347-vcmeta .cname{display:block;font-size:20px;font-weight:700;word-break:break-word;overflow-wrap:anywhere;line-height:1.3;max-width:100%}
 #videoCall[data-callapp="facetime"]:not([data-callapp="original"]) .c347-vcmeta .cname{font-size:24px}
 #videoCall[data-callapp="wechat"]:not([data-callapp="original"]) .c347-vcmeta .cname{font-size:21px;font-weight:600}
@@ -37215,12 +37205,21 @@ function theme341(app){
  return LIGHT341[app]?'light':'dark';
 }
 function hisAv341(){
- try{var ch=(typeof callChar==='function')?callChar():null;
-  if(ch&&typeof av259Get==='function'){var lab={wechat:'微信',facetime:'iMessage',instagram:'Instagram',douyin:'抖音',xiaohongshu:'小红书',threads:'Threads',weibo:'微博',moru:'moru',chuanxun:'传讯',zhenyu:'枕语'}[cur341];
-   if(lab){var v=av259Get(lab,ch.id,ch.avatar||'');if(v&&v!==(typeof DEF_AV!=='undefined'?DEF_AV:null))return v}} /*355 默认占位图不算他的头像*/
-  if(ch&&ch.avatar)return ch.avatar;
+ /*366 视频头像读他设的,不读预设立绘:自用没有callChar/cAvatar,
+   旧版在这里返回空,视频就留着立绘。两站通用链,预设图跳过*/
+ function ok366(v){return v&&!/avatar\.png|cute\.png/.test(String(v))&&!/^data:image\/svg/.test(String(v))?v:''}
+ try{
+  var ch=null;try{ch=(typeof callChar==='function')?callChar():null}catch(e){}
+  var who=ch&&ch.id?ch.id:'pet';
+  var lab={wechat:'微信',facetime:'iMessage',instagram:'Instagram',douyin:'抖音',xiaohongshu:'小红书',threads:'Threads',weibo:'微博',moru:'moru',chuanxun:'传讯',zhenyu:'枕语'}[cur341];
+  if(lab&&typeof av259Get==='function'){var v=ok366(av259Get(lab,who,''));if(v)return v}
+  if(ch&&ok366(ch.avatar))return ch.avatar;
+  try{var pv=(typeof petAv==='function')?ok366(petAv(ch||undefined)):'';if(pv)return pv}catch(e){}
+  try{var cv=(typeof callImg==='function')?ok366(callImg(ch||undefined)):'';if(cv)return cv}catch(e){}
+  try{var lv=ok366(ls('l_custom_avatar_pet'));if(lv)return lv}catch(e){}
+  if(ch&&typeof cAvatar==='function'){var av=ok366(cAvatar(ch));if(av)return av}
  }catch(e){}
- try{return cAvatar(callChar())}catch(e){return ''}
+ return '';
 }
 function meAv341(){try{return meAv()}catch(e){}try{return ls('l_chat_me')||''}catch(e){return ''}}
 function apply341(app){
@@ -37243,7 +37242,7 @@ function apply341(app){
 function video341(){
  var vc=$('videoCall');if(!vc||vc.classList.contains('hidden'))return;
  if(cur341==='original')return; /*原本立绘+自己镜头原样*/
- var p=$('vcPortrait');if(p){var av=hisAv341();if(av&&p.getAttribute('src')!==av)p.src=av}
+ var p=$('vcPortrait');if(p){var av=hisAv341();if(av){p.onerror=null;if(p.getAttribute('src')!==av)p.src=av}if(!p.__av366){p.__av366=1;try{new MutationObserver(function(){if(cur341==='original')return;var vc2=$('videoCall');if(!vc2||vc2.classList.contains('hidden'))return;var a2=hisAv341();if(a2&&p.getAttribute('src')!==a2){p.onerror=null;p.src=a2}}).observe(p,{attributes:true,attributeFilter:['src']})}catch(e){}}}
  var self=$('vcSelf');
  if(self){self.classList.remove('hidden');
   var v=$('vcSelfVideo');if(v)v.style.display='none';
@@ -37496,7 +37495,7 @@ function videoBar347(app){
  var mid=vc.querySelector('.vc-top-mid'),stage=vc.querySelector('.vc-stage'),top=vc.querySelector('.vc-top');
  if(mid&&stage&&top){
   if(app==='original'){mid.classList.remove('c347-vcmeta');if(mid.parentNode!==top)top.insertBefore(mid,$('minimizeVideoCall'))}
-  else{mid.classList.add('c347-vcmeta');if(mid.parentNode!==stage)stage.appendChild(mid)}
+  else{mid.classList.add('c347-vcmeta');if(mid.parentNode!==stage||stage.firstChild!==mid)stage.insertBefore(mid,stage.firstChild)}/*366 名字时长在头像上面*/
  }
  var bar=vc.querySelector('.call341-bar');if(!bar||app==='original')return;
  var sig=app+'|'+kind347();
@@ -37600,7 +37599,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-360*/
+/*SY_MAIN_END_20270101-361*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37676,7 +37675,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-360',SY_SW_VER=519;
+var SY_VERSION='20261226-361',SY_SW_VER=520;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
