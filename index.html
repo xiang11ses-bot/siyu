@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-364">
+<meta name="sy-version" content="20261226-365">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -5706,7 +5706,7 @@ window.syTomb300=(function(){var K='l_tomb300';
             return Promise.resolve(store.evictCaches(true)).catch(function () { return 0; })
               .then(function () {
                 pruneMirror();
-                try { if (typeof indexedDB !== 'undefined') indexedDB.deleteDatabase('l_music_audio'); } catch (e) {}
+                try { if (typeof indexedDB !== 'undefined') indexedDB.deleteDatabase('l_music_audio');try{indexedDB.deleteDatabase('l_mc')}catch(e){}/*365 音乐缓存库一起清*/; } catch (e) {}
                 var chain = Promise.resolve();
                 chunk.forEach(function (e) {
                   chain = chain.then(function () {
@@ -6032,7 +6032,7 @@ window.__store253=(function(){
    n+=dels.length;
    return Promise.all(dels.map(function(k){return caches.delete(k).catch(function(){})}));
   }).catch(function(){}))}catch(e){}
-  try{if(window.indexedDB)indexedDB.deleteDatabase('l_music_audio')}catch(e){}
+  try{if(window.indexedDB)indexedDB.deleteDatabase('l_music_audio');try{indexedDB.deleteDatabase('l_mc')}catch(e){}/*365 音乐缓存库一起清*/}catch(e){}
   try{if(window.__syStore&&window.__syStore.evictCaches)
    jobs.push(Promise.resolve(window.__syStore.evictCaches()).catch(function(){return 0}))}catch(e){}
   return Promise.all(jobs).then(function(){return n})}
@@ -6076,6 +6076,19 @@ window.__store253=(function(){
      if(!ok&&window.toast)try{toast('存储空间不足，未能保存')}catch(e){}
      return ok});});
    }})}
+ /*365 开机瘦身:配额满了才清已经晚了(第一次保存就撞墙,记录只剩内存)。
+   闲置时看 estimate,吃紧就先清可再生缓存(旧外壳/runtime/音乐缓存),
+   聊天字卡贴图语音库字体一律不碰;申请持久存储拿更大配额。*/
+ setTimeout(function(){try{
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
+  if(!navigator.storage||!navigator.storage.estimate)return;
+  navigator.storage.estimate().then(function(e){
+   var q=e.quota||0,u=e.usage||0;
+   if(!q||(u/q<0.75&&q-u>30*1024*1024))return;
+   Promise.resolve(evict()).catch(function(){return 0})
+    .then(function(){return evictIdb275()}).catch(function(){});
+  }).catch(function(){});
+ }catch(e){}},4000);
  /* 舊貼圖背景壓縮一次:png原圖塞爆配額是主因之一(253 行為保留,key 不改名) */
  var tries=0,iv=setInterval(function(){tries++;
   if(!window.__appReady||!window.LSX){if(tries>40)clearInterval(iv);return}
@@ -17049,7 +17062,12 @@ else if(a==='photo'||a==='camera'){
 const i=document.createElement('input');i.type='file';i.accept='image/*';
 if(a==='camera')i.setAttribute('capture','environment');
 if(a==='photo')i.accept='image/*,video/*';
-i.onchange=async()=>{const f=i.files[0];if(!f)return;const qr=quoteRef;
+/*365 选图框入DOM:没入DOM的file input在iOS选完不回呼,拍照发图都没反应(pickImg348同修,微信漏了)*/
+i.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+document.body.appendChild(i);
+const done365=()=>setTimeout(()=>{try{i.remove()}catch(e){}},300);
+i.oncancel=done365;
+i.onchange=async()=>{const f=i.files[0];done365();if(!f)return;const qr=quoteRef;
 if(f.type.indexOf('video/')===0){
 if(f.size>150*1024*1024)return toast('视频太大了（上限 150MB）');
 try{const id='v'+uid();toast('正在处理视频…');const poster=await vidPoster(f);await vidPut(id,f);addMsg({m:1,k:'vid',vid:id,poster,q:qr});if(qr&&quoteRef===qr)clearQuote();scheduleReply()}catch(e){toast('视频保存失败')}
@@ -20716,7 +20734,11 @@ document.body.append(wrap);
 
 function momFileInput(accept,multiple,capture,cb){
 const i=document.createElement('input');i.type='file';i.accept=accept;if(multiple)i.multiple=true;if(capture)i.setAttribute('capture','environment');
-i.onchange=()=>{const fs=Array.from(i.files||[]);if(fs.length)cb(fs)};
+i.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';/*365 入DOM,iOS才回呼*/
+ document.body.appendChild(i);
+ const done365=()=>setTimeout(()=>{try{i.remove()}catch(e){}},300);
+ i.oncancel=done365;
+ i.onchange=()=>{const fs=Array.from(i.files||[]);done365();if(fs.length)cb(fs)};
 i.click();
 }
 
@@ -37655,7 +37677,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-364*/
+/*SY_MAIN_END_20270101-365*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37731,7 +37753,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-364',SY_SW_VER=523;
+var SY_VERSION='20261226-365',SY_SW_VER=524;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}

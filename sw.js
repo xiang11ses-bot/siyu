@@ -2,11 +2,11 @@
  * 原則:有快取殼立刻進站(絕不等網路),新版背景下好下次換;
  * 殼完整性驗證後才寫快取,截斷殼永不餵頁面;資產快取優先,
  * assets/(塔羅拆檔)進 runtime 快取跨版保留,離線照用。 */
-const VERSION='v523';
+const VERSION='v524';
 const CACHE='pocket-companion-'+VERSION;
 const RUNTIME='pocket-companion-runtime';
 const KEEP=[CACHE,RUNTIME];
-const RUNTIME_MAX=150;
+const RUNTIME_MAX=60/*365 runtime上限降:150条把配额吃满,聊天写不进*/;
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 const NO_CACHE=/^\/(api|v1|ai|chat|completions?)(\/|$)/i;
 
@@ -226,7 +226,7 @@ async function handleNavigate(event){
 async function handleAsset(event,req){
   const cached=await race(caches.match(req),2500,null);
   const fetching=fetch(req,{cache:'no-cache'}).then(async res=>{
-    if(res&&(res.status===200||res.type==='opaque')){
+    if(res&&(res.status===200/*365 opaque不缓存:Chrome按数MB虚占配额,是存储不足主因之一*/)){
       try{
         const cache=await caches.open(RUNTIME);
         await race(cache.put(req,res.clone()),5000,null);
