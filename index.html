@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-363">
+<meta name="sy-version" content="20261226-364">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -37655,7 +37655,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-363*/
+/*SY_MAIN_END_20270101-364*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37731,7 +37731,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-363',SY_SW_VER=522;
+var SY_VERSION='20261226-364',SY_SW_VER=523;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -48899,7 +48899,7 @@ function xh277_bindHeat(){
    xh277_feedback('这个火刚好，稳住… '+Math.min(100,Math.round(holdMs/7))+'%');
    if(holdMs>=700){
     clearInterval(iv);
-    xh277_G.scores.heat=Math.max(78,100-Math.abs(v-xh277_G.heatTarget)*1.1-(smoked?10:0));
+    xh277_G.scores.heat=Math.max(78,100-Math.abs(xh277_v-xh277_G.heatTarget)*1.1-(smoked?10:0));
     xh277_say(smoked?'火调回来了。烟我扇，你别怕。':'火候刚好。你学得挺快。');
     xh277_completeStage(800);
    }
@@ -52143,7 +52143,7 @@ function ck301_bindHeat(){
    ck301_feedback('这个火刚好，稳住… '+Math.min(100,Math.round(holdMs/7))+'%');
    if(holdMs>=700){
     clearInterval(iv);
-    ck301G.scores.heat=Math.max(78,100-Math.abs(v-ck301G.heatTarget)*1.1-(smoked?10:0));
+    ck301G.scores.heat=Math.max(78,100-Math.abs(ck301_v-ck301G.heatTarget)*1.1-(smoked?10:0));
     ck301_say(smoked?'火调回来了。烟我扇，你别怕。':'火候刚好。你学得挺快。');
     ck301_completeStage(800);
    }
