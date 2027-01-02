@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-369">
+<meta name="sy-version" content="20261226-370">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -37722,7 +37722,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-369*/
+/*SY_MAIN_END_20270101-370*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37798,7 +37798,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-369',SY_SW_VER=528;
+var SY_VERSION='20261226-370',SY_SW_VER=529;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -43675,7 +43675,8 @@ function measure(){
  /*353 键盘已收(vv 残留矮值)不判键盘开着,否则输入栏下留键盘高空白*/
  var kbClosed353=false;try{if(ed&&window.__na156&&__na156.kbClosed353)kbClosed353=__na156.kbClosed353(ed)}catch(e){}
  /* 鍵盤疑似開著時不學矮值:有聚焦且 vv 明顯比候選全高矮 */
- var kbGuess=!!(ed&&!kbClosed353&&vv&&cand&&(cand-vv.height)>Math.max(140,cand*0.18)); /*283 工具栏≠键盘*/
+ var kbBase370=Math.max(cand,maxFull); /*370 键盘开着点第二框:cand 已是矮值,要比记住的真全高*/
+ var kbGuess=!!(ed&&!kbClosed353&&vv&&kbBase370&&(kbBase370-vv.height)>Math.max(140,kbBase370*0.18)); /*283 工具栏≠键盘*/
  /* 236 Honor導覽列遮輸入框:100dvh探針/記住的最大全高會把系統導覽列
     那一截算進去,.phone 比可視底邊高一截,所有聊天輸入欄沉到導覽列下
     按不動。可視上限=vv底邊+safe-area底(輸入欄本身有 safe padding,
@@ -43741,6 +43742,7 @@ function enforce(){
   if(root.style.getPropertyValue('--sy-app-height')!==m.target+'px')
    root.style.setProperty('--sy-app-height',m.target+'px');
   root.classList.toggle('sy-kb-open',!!m.kb);
+  if(!m.kb&&window.scrollY>2)window.scrollTo(0,0); /*370 收键盘残留滚动归零,不留白边*/
  }catch(e){}
  applying=false;
  watch(phone);
@@ -43862,7 +43864,9 @@ document.addEventListener('focusin',function(e){
  focusInfo={el:ed,t0:Date.now(),ih0:window.innerHeight||0,
   vvH0:vv?vv.height:0,overlay:false,shrinkSeen:kbOpen369,
   ihShrink353:false,vkSeen353:false,closed353:false,
-  full0369:full0369,kbOpen369:kbOpen369,closedVv369:0};
+  full0369:full0369,kbOpen369:kbOpen369,closedVv369:0,
+  minVv370:vv?vv.height:0,minIh370:window.innerHeight||0, /*370 聚焦期间几何最低值*/
+  imeSeen370:!!(window.__syIme370&&window.__syIme370.visible)}; /*370 原生IME已开着点框也算见过键盘*/
  [450,900].forEach(function(t){setTimeout(function(){
   if(!focusInfo||focusInfo.el!==ed||document.activeElement!==ed)return;
   if(overlayCtx(ed)||focusInfo.overlay||focusInfo.shrinkSeen)return;
@@ -43895,11 +43899,27 @@ function kbClosed353(ed){
  try{
   if(!ed||!focusInfo||focusInfo.el!==ed)return false;
   var vv369=window.visualViewport,ih369=window.innerHeight||0;
+  /*370 原生IME信号(APK):见过键盘开、现已收=确定收起,真覆蓋式也回全高*/
+  var ime370=window.__syIme370;
+  if(ime370&&ime370.visible)focusInfo.imeSeen370=true;
+  if(ime370&&!ime370.visible&&focusInfo.imeSeen370&&!focusInfo.closed353){
+   focusInfo.closed353=true;focusInfo.overlay=false;
+   focusInfo.closedVv369=vv369?vv369.height:0;return true}
+  /*370 几何从聚焦期间最低值长回>80=键盘已收;overlay误判也清(369排除overlay正是白空白根源)*/
+  if(!focusInfo.closed353&&(focusInfo.overlay||focusInfo.shrinkSeen||focusInfo.kbOpen369||focusInfo.ihShrink353)&&
+     ((vv369&&focusInfo.minVv370&&vv369.height>focusInfo.minVv370+80)||
+      (ih369&&focusInfo.minIh370&&ih369>focusInfo.minIh370+80))){
+   focusInfo.closed353=true;focusInfo.overlay=false;
+   focusInfo.closedVv369=vv369?vv369.height:0;return true}
+  if(vv369&&vv369.height&&( !focusInfo.minVv370||vv369.height<focusInfo.minVv370))focusInfo.minVv370=vv369.height;
+  if(ih369&&(!focusInfo.minIh370||ih369<focusInfo.minIh370))focusInfo.minIh370=ih369;
   if(focusInfo.closed353){
    if(vv369&&focusInfo.closedVv369&&vv369.height<focusInfo.closedVv369-80){
     /*369 收起后 vv 又明显缩下=键盘重开,清已收标记照常贴键盘顶*/
     focusInfo.closed353=false;focusInfo.closedVv369=0;focusInfo.overlay=false;
-    focusInfo.ih0=ih369;focusInfo.vvH0=vv369.height;return false}
+    focusInfo.ih0=ih369;focusInfo.vvH0=vv369.height;
+    focusInfo.minVv370=vv369.height;focusInfo.minIh370=ih369;focusInfo.imeSeen370=false; /*370*/
+    return false}
    return true}
   /*369 键盘已收几何信号:曾缩/曾覆蓋/聚焦时已开,现 vv 回到真全高附近,
     或比聚焦时矮基线长高>80(键盘开着点框,收起后 vv/ih 长回来)。
@@ -43946,6 +43966,7 @@ document.addEventListener('pointerdown',function(e){
    var vv353=window.visualViewport;
    focusInfo.closed353=false;focusInfo.ihShrink353=false;focusInfo.vkSeen353=false;
    focusInfo.overlay=false;focusInfo.shrinkSeen=false;focusInfo.kbOpen369=false;focusInfo.closedVv369=0; /*369*/
+   focusInfo.minVv370=vv353?vv353.height:0;focusInfo.minIh370=window.innerHeight||0;focusInfo.imeSeen370=false; /*370*/
    focusInfo.ih0=window.innerHeight||0;focusInfo.vvH0=vv353?vv353.height:0;
    try{if(window.__na155)focusInfo.full0369=window.__na155.measure().full||focusInfo.full0369}catch(e){}
   }
@@ -44115,7 +44136,13 @@ try{
 readMirror();refreshTrueHash();
 /*278 PIN 鏡像事件驅動同步,不輪詢*/
 
-window.__na156={kbTop:kbTop,userScrolling:userScrolling,unlock:unlock156,
+function ime370(visible,h){ /*370 APK原生IME可见性直达:收起当场清overlay回全高,焦点还在也算*/
+ window.__syIme370={visible:!!visible,h:h||0};
+ if(focusInfo){if(visible)focusInfo.imeSeen370=true;
+  else if(focusInfo.imeSeen370){focusInfo.closed353=true;focusInfo.overlay=false;
+   var vv370=window.visualViewport;focusInfo.closedVv369=vv370?vv370.height:0}}
+ enforce155();setTimeout(enforce155,60);setTimeout(enforce155,320)}
+window.__na156={ime370:ime370,kbTop:kbTop,userScrolling:userScrolling,unlock:unlock156,
  syncMirror:syncMirror,refreshTrueHash:refreshTrueHash,readMirror:readMirror,
  state:function(){return{overlay:!!(focusInfo&&focusInfo.overlay),
   trueHash:trueHash,mirrorCorrupt:mirrorCorrupt,lsxFailed:lsxFailed}},kbClosed353:kbClosed353};
