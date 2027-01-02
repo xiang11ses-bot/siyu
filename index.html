@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-384">
+<meta name="sy-version" content="20261226-385">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -39172,6 +39172,7 @@ function paintMy(){
  bindTop();
  var direct=document.getElementById('qq382Direct'),qq=document.getElementById('qq382Qq');
  if(direct)direct.onclick=function(){qrDirect383()};if(qq)qq.onclick=function(){qr382('qq')};
+ if(!s){try{var pend=JSON.parse(LSX.getItem('l_qqmusic_pending')||'null');if(pend&&pend.key&&pend.exp>Date.now())qrDirect383(pend);else if(pend)LSX.removeItem('l_qqmusic_pending')}catch(e){}}
  var out=document.getElementById('qq382Out');if(out)out.onclick=function(){try{LSX.removeItem('l_qqmusic_cookie')}catch(e){}playlists=null;toast('QQ音乐已退出');paintMy()};
  var chk=document.getElementById('qq382Check');if(chk)chk.onclick=async function(){
   try{var d=await api('/me',{});toast('QQ音乐登录有效'+(d.nick?'：'+d.nick:''))}catch(e){toast('QQ音乐登录可能过期了，重新扫码一次')}};
@@ -39235,50 +39236,65 @@ async function qr382(channel){
 
 /*384 QQ音乐直扫:MQTT 会话由后端 Worker 持有,前端轮询状态。
   浏览器直连在 iOS 切去QQ音乐扫码时会被挂起断开,所以不再直连。*/
-async function qrDirect383(){
- var box=document.getElementById('qq382QrBox');
- box.innerHTML='<div class="qq382-qr"><p>正在生成二维码…</p></div>';
+async function qrDirect383(pending){
+ var box=document.getElementById('qq382QrBox');if(!box)return;
  clearInterval(qrTimer382);
- try{
-  var d=await api('/qr',{channel:'qqmusic'});
-  if(d.channel!=='qqmusic'||!d.key)throw Error('后端还没更新到直扫版，把新的 Worker 代码贴上再试');
-  var qid=String(d.key);qrImg382=d.img;
-  box.innerHTML='<div class="qq382-qr"><img src="'+esc382(d.img)+'" alt="">'
-   +'<p id="qq382QrMsg">请用 QQ音乐扫一扫扫这个码并确认<br>'
-   +'同一台手机：先保存二维码，再打开 QQ音乐扫一扫从相册选；也可以长按图片保存</p>'
-   +'<button id="qq382SaveQr" style="padding:9px 18px;border-radius:999px;border:1px solid #bfe9d2;color:#1db954;background:#fff">保存二维码</button> '
-   +'<button id="qq382OpenQqm" style="padding:9px 18px;border-radius:999px;border:0;background:#31c27c;color:#fff;font-weight:700">打开QQ音乐</button></div>';
-  var msg=function(t){var el=document.getElementById('qq382QrMsg');if(el)el.textContent=t};
-  document.getElementById('qq382SaveQr').onclick=async function(){
-   try{var r=await fetch(qrImg382),b=await r.blob(),a=document.createElement('a');
-    a.href=URL.createObjectURL(b);a.download='qqmusic-qr.png';a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-    toast('二维码已保存，打开QQ音乐扫一扫从相册选')}
-   catch(e){toast('长按二维码图片保存，再去QQ音乐扫一扫从相册选')}};
-  document.getElementById('qq382OpenQqm').onclick=function(){
-   try{window.location.href='qqmusic://'}catch(e){}};
-  var done=false,busy=false,scanned=false,tries=0;
-  var stop=function(){done=true;clearInterval(qrTimer382);
-   document.removeEventListener('visibilitychange',onVis)};
-  var poll=async function(){
-   if(done||busy)return;busy=true;tries++;
-   if(tries>180){stop();msg('二维码过期了，重新点「QQ音乐扫码登录」');busy=false;return}
-   try{var s=await api('/qr/check',{channel:'qqmusic',key:qid});
-    if(s.status==='scanned'){scanned=true;msg('已扫码，请在 QQ音乐里确认登录')}
-    else if(s.status==='expired'){stop();msg('二维码过期了，重新点「QQ音乐扫码登录」')}
-    else if(s.status==='canceled'){stop();msg('已在 QQ音乐里取消，重新点扫码')}
-    else if(s.status==='error'){stop();msg(s.msg||'直扫通道没连上，重新点一次；还不行先用手机QQ扫码')}
-    else if(s.status==='ok'&&s.session){stop();
-     try{LSX.setItem('l_qqmusic_cookie',JSON.stringify(s.session))}catch(e){}
-     playlists=null;toast('QQ音乐登录成功');paintMy()}
-    else if(s.resubscribed&&scanned)
-     msg('通道重连了，请再扫一次这个码并确认；还不行重新点扫码');
-   }catch(e){}
-   busy=false};
-  var onVis=function(){if(!document.hidden)poll()};
-  document.addEventListener('visibilitychange',onVis);
-  qrTimer382=setInterval(poll,2000);poll();
- }catch(e){box.innerHTML='<div class="qq382-qr"><p>生成二维码失败：'+esc382(e.message)+'</p></div>'}
+ var secret,guid,qid,img,deadline;
+ if(pending&&pending.key&&pending.secret&&pending.exp>Date.now()){
+  secret=pending.secret;guid=pending.guid||'';qid=pending.key;img=pending.img||'';deadline=pending.exp;
+ }else{
+  box.innerHTML='<div class="qq382-qr"><p>正在生成二维码…</p></div>';
+  secret='';guid='';
+  try{var rb=new Uint8Array(16);crypto.getRandomValues(rb);
+   secret=Array.from(rb,function(b){return b.toString(16).padStart(2,'0')}).join('');
+   var gb=new Uint8Array(16);crypto.getRandomValues(gb);
+   guid=Array.from(gb,function(b){return b.toString(16).padStart(2,'0')}).join('')}catch(e){}
+  try{
+   var d=await api('/qr',{channel:'qqmusic',secret:secret,guid:guid});
+   if(d.channel!=='qqmusic'||!d.key)throw Error('后端还没更新，把新的 Worker 代码贴上再试');
+   qid=String(d.key);img=d.img;if(d.guid)guid=d.guid;deadline=Date.now()+5*60*1000;
+   try{LSX.setItem('l_qqmusic_pending',JSON.stringify({key:qid,secret:secret,guid:guid,img:img,exp:deadline}))}catch(e){}
+  }catch(e){box.innerHTML='<div class="qq382-qr"><p>生成二维码失败：'+esc382(e.message)+'</p></div>';return}
+ }
+ qrImg382=img;
+ box.innerHTML='<div class="qq382-qr">'+(img?'<img src="'+esc382(img)+'" alt="">':'')
+  +'<p id="qq382QrMsg">请用 QQ音乐扫一扫扫这个码并确认<br>'
+  +'同一台手机：先保存二维码，再打开 QQ音乐扫一扫从相册选；也可以长按图片保存<br>'
+  +'确认后回来这里会自动登录，不用再点</p>'
+  +'<button id="qq382SaveQr" style="padding:9px 18px;border-radius:999px;border:1px solid #bfe9d2;color:#1db954;background:#fff">保存二维码</button> '
+  +'<button id="qq382OpenQqm" style="padding:9px 18px;border-radius:999px;border:0;background:#31c27c;color:#fff;font-weight:700">打开QQ音乐</button></div>';
+ var msg=function(t){var el=document.getElementById('qq382QrMsg');if(el)el.textContent=t};
+ var saveBtn=document.getElementById('qq382SaveQr');
+ if(saveBtn)saveBtn.onclick=async function(){
+  try{var r=await fetch(qrImg382),b=await r.blob(),a=document.createElement('a');
+   a.href=URL.createObjectURL(b);a.download='qqmusic-qr.png';a.click();
+   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+   toast('二维码已保存，打开QQ音乐扫一扫从相册选')}
+  catch(e){toast('长按二维码图片保存，再去QQ音乐扫一扫从相册选')}};
+ var openBtn=document.getElementById('qq382OpenQqm');
+ if(openBtn)openBtn.onclick=function(){try{window.location.href='qqmusic://'}catch(e){}};
+ var done=false,scanned=false;
+ var stop=function(){done=true;document.removeEventListener('visibilitychange',onVis)};
+ var clearPending=function(){try{LSX.removeItem('l_qqmusic_pending')}catch(e){}};
+ var onVis=function(){if(!document.hidden&&!done)msg(scanned?'已扫码，确认后回来会自动登录':'正在等 QQ音乐确认，确认后回来会自动登录')};
+ document.addEventListener('visibilitychange',onVis);
+ /*385 跟网易云一样长轮询等确认:每轮后端等25秒,切去QQ音乐确认回来自动登录*/
+ while(!done&&Date.now()<deadline){
+  try{
+   var s=await api('/qr/check',{channel:'qqmusic',key:qid,secret:secret,guid:guid,wait:25000});
+   if(s.status==='scanned'){scanned=true;msg('已扫码，请在 QQ音乐里确认登录，确认后回来会自动登录')}
+   else if(s.status==='expired'){stop();clearPending();msg('二维码过期了，重新点「QQ音乐扫码登录」')}
+   else if(s.status==='canceled'){stop();clearPending();msg('已在 QQ音乐里取消，重新点扫码')}
+   else if(s.status==='error'){stop();clearPending();msg(s.msg||'直扫通道没连上，重新点一次；还不行先用手机QQ扫码')}
+   else if(s.status==='ok'&&s.session){stop();clearPending();
+    try{LSX.setItem('l_qqmusic_cookie',JSON.stringify(s.session))}catch(e){}
+    if(sess()){playlists=null;toast('QQ音乐登录成功');paintMy()}
+    else msg('登录凭据没存进这台手机，重新点扫码再试')}
+   else if(s.resubscribed&&scanned)
+    msg('正在等 QQ音乐确认，确认后回来会自动登录；一直没反应就重新点扫码');
+  }catch(e){await new Promise(function(r){setTimeout(r,1500)})}
+ }
+ if(!done){stop();clearPending();msg('二维码过期了，重新点「QQ音乐扫码登录」')}
 }
 function paintNav(){var seenFind=false;
  scr.querySelectorAll('#qq382Nav button').forEach(function(b){
@@ -39351,7 +39367,7 @@ new MutationObserver(function(){if(scr.classList.contains('active')){paint();syn
 window.__qq382={paint:paint,openPlayer:openPlayer};
 })();
 
-/*SY_MAIN_END_20270101-384*/
+/*SY_MAIN_END_20270101-385*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -39427,7 +39443,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-384',SY_SW_VER=543;
+var SY_VERSION='20261226-385',SY_SW_VER=544;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
