@@ -1,14 +1,14 @@
 {
- "versionCode": 484,
- "versionName": "20261226-378",
+ "versionCode": 485,
+ "versionName": "20261226-379",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了聊天输入栏被键盘挡住、不跟着键盘往上的问题：早上修键盘收起空白时加的收起判定会把键盘还开着误判成已收起，这次把误判拆掉了，键盘打开时输入栏贴着键盘上方，收起后恢复全高。安卓版请覆盖安装新版；不要卸载，不要清除网站数据，聊天和字卡都在。聊天、字卡、梦角、桌面布局和美化都不动。网页版和安卓版同步 20261226-378。",
- "webVersion": "20261226-378",
- "swVer": 537,
+ "notes": "修复了桌面多出一个点开显示暂未开放的一起看图标的问题：那是旧布局里留下的重复假图标，更新后会自动清掉，真正的一起看影厅保留。安卓版请覆盖安装新版；不要卸载，不要清除网站数据，聊天和字卡都在。聊天、字卡、梦角、其他桌面布局和美化都不动。网页版和安卓版同步 20261226-379。",
+ "webVersion": "20261226-379",
+ "swVer": 538,
  "size": 3241161,
- "sha256": "6198ed7bfc69aa349f1cff8cae9248f9c3ec4b388bf714af23826e4056b8d8fa"
+ "sha256": "fc7b2bebd70079ecde67d1ce79113a2c2bc68ecae44bd8e93b42893c9413b063"
 }
