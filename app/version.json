@@ -1,14 +1,14 @@
 {
- "versionCode": 477,
- "versionName": "20261226-371",
+ "versionCode": 478,
+ "versionName": "20261226-372",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "修复了键盘收起后下面还是卡出一块空白、露出桌面背景的问题：这次把会把整页高度压矮的键盘高度估计整个拿掉了，高度只认真实的键盘信号，收起后立刻恢复全高，iMessage、设置和其他输入框都一样。只更新网页版也能修；安卓版请覆盖安装新版，不要卸载，不要清除网站数据，聊天和字卡都在。聊天、字卡、梦角、桌面布局和美化都不动。网页版和安卓版同步 20261226-371。",
- "webVersion": "20261226-371",
- "swVer": 530,
- "size": 3073225,
- "sha256": "d73f83a833776019ee539e4bc3931f6c063c5676ebc28ad46aa43e3071ebc41b"
+ "notes": "修复了桌面有时候划不动、滑不到下一页的问题：桌面滑动手势改成完全由站内接管，起手稍微斜一点也不会被判成上下滑而丢掉，左右滑跟手翻页、松手落到整页。只更新网页版也能修；安卓版请覆盖安装新版，不要卸载，不要清除网站数据，聊天和字卡都在。聊天、字卡、梦角、桌面布局和美化都不动。网页版和安卓版同步 20261226-372。",
+ "webVersion": "20261226-372",
+ "swVer": 531,
+ "size": 3077321,
+ "sha256": "12f4fb47c47864ecae03b2a208f8e18217a269f89e2768a3a6dc4933b743c964"
 }
