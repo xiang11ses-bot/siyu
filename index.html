@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-371">
+<meta name="sy-version" content="20261226-372">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -14678,8 +14678,8 @@ let __pgLast357=-1;const __pgDone=()=>{if(__pgTouch){clearTimeout(__pgSettle);__
 const __pgScroll=()=>{if(Date.now()-__pgAlignAt<120)return;__pgScrolling=true;if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;const hs=$('homeScreen');try{hs.classList.add('paging')}catch(_){}if(pager.scrollLeft>0&&!hs.classList.contains('paging-full')){__syCaptureStandee();hs.classList.add('paging-full')}__syP1Sync();paintDots(curPage())});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260)};
 pager.addEventListener('scroll',__pgScroll,{passive:true});
 let __pgIos=null;/*358 iOS一页翻页:跟手拖,松手只翻一页*/
-pager.addEventListener('touchstart',e=>{__pgTouch=true;clearTimeout(__pgSettle);__syCaptureStandee();__syP1Sync();__pgIos=null;try{if(e.touches.length!==1)return;if($('homeScreen').classList.contains('editing'))return;if(typeof drag!=='undefined'&&drag)return;const t=e.touches[0];__pgIos={x:t.clientX,y:t.clientY,dx:0,left:pager.scrollLeft,page:curPage(),lock:0,w:Math.max(1,pager.clientWidth),lx:t.clientX,lt:Date.now(),vel:0}}catch(_){}},{passive:true});
-pager.addEventListener('touchmove',e=>{if(!__pgIos||e.touches.length!==1)return;try{if($('homeScreen').classList.contains('editing')||(typeof drag!=='undefined'&&drag)){__pgIos=null;pager.style.transform='';return}}catch(_){}const t=e.touches[0],dx=t.clientX-__pgIos.x,dy=t.clientY-__pgIos.y,now=Date.now();if(now>__pgIos.lt){__pgIos.vel=__pgIos.vel*0.6+((t.clientX-__pgIos.lx)/(now-__pgIos.lt))*0.4;__pgIos.lx=t.clientX;__pgIos.lt=now} /*369 速度平滑,最后一小段回抖不抵消位移*/__pgIos.dx=dx;if(!__pgIos.lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;__pgIos.lock=Math.abs(dx)>Math.abs(dy)*1.2?1:-1;if(__pgIos.lock===1){try{const __hs369=$('homeScreen');__hs369.classList.add('paging');if(!__hs369.classList.contains('paging-full')){__syCaptureStandee();__hs369.classList.add('paging-full')}}catch(_){}}}if(__pgIos.lock!==1)return;e.preventDefault(); /*369 锁定当下关吸附+切满高,不等scroll事件中途重排*/const max=__pgIos.w*(deskPageCount()-1);let target=__pgIos.left-dx;if(target<0){pager.scrollLeft=0;pager.style.transform='translateX('+(-target*0.35)+'px)'}else if(target>max){pager.scrollLeft=max;pager.style.transform='translateX('+(-(target-max)*0.35)+'px)'}else{pager.style.transform='';pager.scrollLeft=target}},{passive:false});
+pager.addEventListener('touchstart',e=>{__pgTouch=true;if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')){__pgIos=null;return} /*372 小组件输入框不翻页*/clearTimeout(__pgSettle);__syCaptureStandee();__syP1Sync();__pgIos=null;try{if(e.touches.length!==1)return;if($('homeScreen').classList.contains('editing'))return;if(typeof drag!=='undefined'&&drag)return;const t=e.touches[0];__pgIos={x:t.clientX,y:t.clientY,dx:0,left:pager.scrollLeft,page:curPage(),lock:0,w:Math.max(1,pager.clientWidth),lx:t.clientX,lt:Date.now(),vel:0}}catch(_){}},{passive:true});
+pager.addEventListener('touchmove',e=>{if(!__pgIos||e.touches.length!==1)return;try{if($('homeScreen').classList.contains('editing')||(typeof drag!=='undefined'&&drag)){__pgIos=null;pager.style.transform='';return}}catch(_){}const t=e.touches[0],dx=t.clientX-__pgIos.x,dy=t.clientY-__pgIos.y,now=Date.now();if(now>__pgIos.lt){__pgIos.vel=__pgIos.vel*0.6+((t.clientX-__pgIos.lx)/(now-__pgIos.lt))*0.4;__pgIos.lx=t.clientX;__pgIos.lt=now} /*369 速度平滑,最后一小段回抖不抵消位移*/__pgIos.dx=dx;if(!__pgIos.lock){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;if(Math.abs(dx)>=Math.abs(dy))__pgIos.lock=1;else if(Math.abs(dy)>18&&Math.abs(dy)>Math.abs(dx)*1.6)__pgIos.lock=-1;else return; /*372 起手稍斜不锁死竖向,横向占优随时翻页*/if(__pgIos.lock===1){try{const __hs369=$('homeScreen');__hs369.classList.add('paging');if(!__hs369.classList.contains('paging-full')){__syCaptureStandee();__hs369.classList.add('paging-full')}}catch(_){}}}if(__pgIos.lock!==1)return;e.preventDefault(); /*369 锁定当下关吸附+切满高,不等scroll事件中途重排*/const max=__pgIos.w*(deskPageCount()-1);let target=__pgIos.left-dx;if(target<0){pager.scrollLeft=0;pager.style.transform='translateX('+(-target*0.35)+'px)'}else if(target>max){pager.scrollLeft=max;pager.style.transform='translateX('+(-(target-max)*0.35)+'px)'}else{pager.style.transform='';pager.scrollLeft=target}},{passive:false});
 const __pgTouchEnd=cancel369=>{const sw=__pgIos;__pgIos=null;pager.style.transform='';__pgTouch=false;clearTimeout(__pgSettle);if(sw&&sw.lock===1){if(cancel369)goPage(curPage());else{const proj=sw.dx+(Date.now()-sw.lt>90?0:sw.vel*160);const flip=Math.abs(sw.dx)>sw.w*0.22?(sw.dx<0?1:-1):(proj<-50?1:proj>50?-1:0);goPage(sw.page+flip)}}/*369 只翻一页或回原页;拖过22%必翻,cancel落最近页不停半页*/__pgSettle=setTimeout(__pgDone,260)};pager.addEventListener('touchend',()=>__pgTouchEnd(false),{passive:true});pager.addEventListener('touchcancel',()=>__pgTouchEnd(true),{passive:true});
 requestAnimationFrame(__syCaptureStandee);
 pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,80)},{passive:true});
@@ -14687,7 +14687,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()}
 /* 小组件/立绘区不在 pager 里：在整页任意空白处左右滑都跟手换页，纵向仍交给小组件滚动 */
 let __sw=null;const __hs=$('homeScreen');
 __hs.addEventListener('touchstart',e=>{__sw=null;if((typeof drag!=='undefined'&&drag)||(typeof editing!=='undefined'&&editing)||e.touches.length!==1)return;if(e.target.closest('#pager,#editBar,input,textarea,select'))return;const t=e.touches[0];__sw={x:t.clientX,y:t.clientY,dx:0,left:pager.scrollLeft,page:curPage(),lock:0,w:Math.max(1,pager.clientWidth)}},{passive:true});
-__hs.addEventListener('touchmove',e=>{if(!__sw||e.touches.length!==1)return;const t=e.touches[0],dx=t.clientX-__sw.x,dy=t.clientY-__sw.y;__sw.dx=dx;if(!__sw.lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;__sw.lock=Math.abs(dx)>Math.abs(dy)*1.2?1:-1;if(__sw.lock===1){pager.classList.add('dragging');try{$('homeScreen').classList.add('paging')}catch(_){}window.__sySwipeAt=Date.now()}}if(__sw.lock!==1)return;e.preventDefault();pager.scrollLeft=Math.max(0,Math.min(__sw.w*(deskPageCount()-1),__sw.left-dx))},{passive:false});
+__hs.addEventListener('touchmove',e=>{if(!__sw||e.touches.length!==1)return;const t=e.touches[0],dx=t.clientX-__sw.x,dy=t.clientY-__sw.y;__sw.dx=dx;if(!__sw.lock){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;if(Math.abs(dx)>=Math.abs(dy))__sw.lock=1;else if(Math.abs(dy)>18&&Math.abs(dy)>Math.abs(dx)*1.6)__sw.lock=-1;else return; /*372 同pager:斜起手不锁死*/if(__sw.lock===1){pager.classList.add('dragging');try{$('homeScreen').classList.add('paging')}catch(_){}window.__sySwipeAt=Date.now()}}if(__sw.lock!==1)return;e.preventDefault();pager.scrollLeft=Math.max(0,Math.min(__sw.w*(deskPageCount()-1),__sw.left-dx))},{passive:false});
 const __swEnd=cancel369=>{if(!__sw)return;const sw=__sw;__sw=null;pager.classList.remove('dragging');if(sw.lock===1){window.__sySwipeAt=Date.now();goPage(cancel369?curPage():(Math.abs(sw.dx)>40?sw.page+(sw.dx<0?1:-1):curPage()))}else{try{$('homeScreen').classList.remove('paging')}catch(_){}}}; /*369 cancel落最近页*/
 __hs.addEventListener('touchend',()=>__swEnd(false),{passive:true});__hs.addEventListener('touchcancel',()=>__swEnd(true),{passive:true});
 __hs.addEventListener('click',e=>{if(window.__sySwipeAt&&Date.now()-window.__sySwipeAt<350){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()}},true);
@@ -37722,7 +37722,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-371*/
+/*SY_MAIN_END_20270101-372*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37798,7 +37798,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-371',SY_SW_VER=530;
+var SY_VERSION='20261226-372',SY_SW_VER=531;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -44961,6 +44961,9 @@ function na_useGPS(){if(!navigator.geolocation)return;navigator.geolocation.getC
 #pager{scroll-snap-type:x mandatory!important;overflow-x:auto!important;overflow-y:hidden!important}
 #pager>.page{flex:0 0 100%!important;width:100%!important;min-width:100%!important;max-width:100%!important;box-sizing:border-box!important;scroll-snap-align:start!important;scroll-snap-stop:always!important}
 #pager.dragging{scroll-snap-type:none!important} #homeScreen.paging #pager{scroll-snap-type:none!important}/*349*/
+/*372 桌面手势全归JS:pan-y时安卓横滑会被浏览器取消(touchcancel),JS收不到move=划不动;桌面页不纵滚,整棵none,输入框除外*/
+#homeScreen #pager,#homeScreen #pager *{touch-action:none!important}
+#homeScreen #pager input,#homeScreen #pager textarea,#homeScreen #pager select{touch-action:auto!important}
 
 /*280 引用贴合内容:引用条与被引用消息的主气泡只占内容宽,长文本在上限内换行,不拉满整行*/
 html body .chat-quote.chat-quote,html body .im-quote.im-quote,html body .cx-quote.cx-quote,
