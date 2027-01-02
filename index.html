@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-380">
+<meta name="sy-version" content="20261226-381">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -38648,7 +38648,248 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-380*/
+
+/*381 QQ音乐一起听:音源切换(网易云/QQ音乐各登各的,不串台);QQ凭据只存本机
+  l_qqmusic_cookie(含cookie字样,云同步/备份/镜像自动排除);后端走她自己的
+  Cloudflare Worker /qq/* 无状态转发,不存不记凭据。网易云原路不动。*/
+(function(){
+var QQ_BASE='https://siyu-proxy.xiang11ses.workers.dev/qq';
+function qqSrc(){try{return ls('l_music_source')==='qq'?'qq':'ne'}catch(e){return 'ne'}}
+function qqSess(){try{var s=JSON.parse(LSX.getItem('l_qqmusic_cookie')||'null');return s&&s.key?s:null}catch(e){return null}}
+function qqStatus(t){try{$('musicStatus').textContent=t}catch(e){}}
+function qqInfo(t){var el=document.getElementById('qqInfo381');if(el)el.textContent=t}
+async function qqApi(path,body){
+ var r=await fetch(QQ_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify(Object.assign({session:qqSess()},body||{}))});
+ var j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok||!j||j.ok===false)throw Error((j&&j.msg)||('QQ接口 HTTP '+r.status));
+ return j;
+}
+function qqSongNorm(s){return s}
+/* ---- 音源切换 UI:插进一起听设置卡最上面 ---- */
+function qqPaintSrc(){
+ var src=qqSrc();
+ ['ne','qq'].forEach(function(k){var b=document.getElementById('qqSrc381_'+k);
+  if(b){b.style.background=src===k?'#222':'#f2f2f5';b.style.color=src===k?'#fff':'#333'}});
+ var row=document.getElementById('qqRow381');if(row)row.style.display=src==='qq'?'flex':'none';
+ if(src==='qq'){var s=qqSess();
+  qqInfo(s?('QQ音乐已登录'+(s.nick?'：'+s.nick:'')+'（凭据只存这台手机）'):'QQ音乐未登录：点微信扫码或 QQ 扫码；同一台手机可先保存二维码，再去微信/QQ 从相册扫');
+  qqStatus(s?'QQ音乐：搜索或点「我的歌单」':'QQ音乐：未登录也能搜索，播放请先扫码登录');
+ }else{try{checkAccount(true)}catch(e){}}
+}
+function qqInject(){
+ var panel=document.getElementById('musicSetPanel');if(!panel||document.getElementById('qqSrc381_ne'))return;
+ var card=panel.querySelector('.settings-card')||panel;
+ var wrap=document.createElement('div');
+ wrap.innerHTML='<div class="row" style="margin-bottom:7px"><span style="font-size:13px;color:#666;align-self:center">音源</span>'
+  +'<button type="button" id="qqSrc381_ne">网易云</button><button type="button" id="qqSrc381_qq">QQ音乐</button></div>'
+  +'<div class="row" id="qqRow381" style="margin-bottom:7px;display:none">'
+  +'<button type="button" id="qqWx381">微信扫码</button><button type="button" id="qqQq381">QQ扫码</button>'
+  +'<button type="button" id="qqSave381">保存二维码</button><button type="button" id="qqOut381">退出QQ</button></div>'
+  +'<div class="subnote" id="qqInfo381"></div>';
+ card.insertBefore(wrap,card.firstChild);
+ document.getElementById('qqSrc381_ne').onclick=function(){try{lsSet('l_music_source','ne')}catch(e){}clearInterval(qrTimer);qqPaintSrc();toast('已切到网易云')};
+ document.getElementById('qqSrc381_qq').onclick=function(){try{lsSet('l_music_source','qq')}catch(e){}qqPaintSrc();toast('已切到 QQ音乐')};
+ document.getElementById('qqWx381').onclick=function(){qqQr('wx')};
+ document.getElementById('qqQq381').onclick=function(){qqQr('qq')};
+ document.getElementById('qqSave381').onclick=qqSaveQr;
+ document.getElementById('qqOut381').onclick=function(){try{LSX.removeItem('l_qqmusic_cookie')}catch(e){}clearInterval(qrTimer);qqPaintSrc();toast('QQ音乐已退出')};
+ qqPaintSrc();
+}
+/* ---- 扫码登录 ---- */
+async function qqQr(channel){
+ try{
+  $('qrArea').classList.remove('hidden');
+  $('qrMessage').textContent='正在生成二维码…';
+  var d=await qqApi('/qr',{channel:channel});
+  $('qrImage').src=d.img;
+  $('qrMessage').textContent=channel==='wx'?'请用微信扫码并确认（同一台手机先点「保存二维码」，再去微信从相册扫）':'请用手机 QQ 扫码并确认（同一台手机先点「保存二维码」，再去 QQ 从相册扫）';
+  clearInterval(qrTimer);
+  var tries=0;
+  qrTimer=setInterval(async function(){
+   tries++;if(tries>120){clearInterval(qrTimer);$('qrMessage').textContent='二维码过期了，重新点扫码';return}
+   try{
+    var s=await qqApi('/qr/check',{channel:channel,key:d.key});
+    if(s.status==='scanned')$('qrMessage').textContent='已扫码，请在手机上确认';
+    else if(s.status==='expired'){clearInterval(qrTimer);$('qrMessage').textContent='二维码过期了，重新点扫码'}
+    else if(s.status==='ok'&&s.session){
+     clearInterval(qrTimer);
+     try{LSX.setItem('l_qqmusic_cookie',JSON.stringify(s.session))}catch(e){}
+     $('qrMessage').textContent='QQ音乐登录成功！已保存在这台手机，下次不用再扫码';
+     toast('QQ音乐登录成功');qqPaintSrc();
+    }
+   }catch(e){/*单次轮询失败不中断,等下一轮*/}
+  },2500);
+ }catch(e){$('qrMessage').textContent='生成二维码失败：'+e.message+'（后端还没更新时会出现这个，把新的 Worker 代码贴上再试）'}
+}
+async function qqSaveQr(){
+ var img=$('qrImage');if(!img||!img.src){toast('先点扫码生成二维码');return}
+ try{
+  var r=await fetch(img.src);var b=await r.blob();
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qqmusic-qr.png';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  toast('二维码已保存，去微信/QQ 从相册扫');
+ }catch(e){window.open(img.src,'_blank');toast('长按图片保存，再去微信/QQ 从相册扫')}
+}
+/* ---- 搜索 / 歌单 ---- */
+var _searchMusic381=null;
+async function qqSearch381(){
+ try{
+  var q=$('searchInput').value.trim();if(!q)return;
+  qqStatus('QQ音乐搜索中…');
+  var d=await qqApi('/search',{kw:q,page:1});
+  renderTracks(d.songs||[]);
+  qqStatus(d.songs&&d.songs.length?('QQ音乐找到 '+d.songs.length+' 首'):'QQ音乐没找到，换个关键词试试');
+ }catch(e){qqStatus('QQ音乐搜索失败：'+e.message)}
+};
+async function qqMyLists(){
+ if(!qqSess()){toast('请先扫码登录 QQ音乐');qqStatus('QQ音乐未登录：先扫码，再看我的歌单');return}
+ try{
+  qqStatus('正在载入 QQ 歌单…');
+  var d=await qqApi('/playlists',{});
+  var pls=d.playlists||[];
+  $('trackList').replaceChildren();
+  pls.forEach(function(pl){
+   var b=document.createElement('button');b.className='track-item';
+   b.textContent='📁 '+pl.name+'（'+pl.count+' 首）';
+   b.onclick=function(){qqLoadList(pl)};
+   $('trackList').append(b);
+  });
+  qqStatus(pls.length?('QQ歌单共 '+pls.length+' 个，点一个载入'):'QQ账号里没有歌单（微信登录若没公开歌单也会这样，去 QQ音乐设置里公开歌单）');
+ }catch(e){qqStatus('获取 QQ 歌单失败：'+e.message)}
+}
+async function qqLoadList(pl){
+ try{
+  qqStatus('正在载入歌单…');
+  var d=await qqApi('/playlist',{id:pl.id});
+  try{curListName=pl.name}catch(e){}
+  renderTracks(d.songs||[]);
+  qqStatus('已载入「'+pl.name+'」，共 '+(d.songs||[]).length+' 首');
+  try{showView('player')}catch(e){}
+ }catch(e){qqStatus('载入歌单失败：'+e.message);toast('载入失败：'+e.message)}
+}
+/* ---- 播放 ---- */
+var qqSkip381=0;
+async function qqPlay(i,auto){
+ var s=musicTracks[i];if(!s)return;
+ trackIndex=i;window.__curSong=s;
+ try{$('songTitle').textContent=s.name;$('songArtist').textContent=(s.ar||[]).map(function(a){return a.name}).join(' / ');
+  var cover=s.al&&s.al.picUrl;if(cover)$('albumArt').src=cover;}catch(e){}
+ qqStatus('正在获取 QQ 播放地址…');
+ try{lyricSongId=s.id;lyricLines=[];renderLyric()}catch(e){}
+ try{
+  var lv='exhigh';try{lv=$('qualitySel').value||lv}catch(e){}
+  var d=await qqApi('/url',{mid:s.mid,mediaMid:s.mediaMid||'',quality:lv});
+  if(!d.url)throw Error(d.msg||'这首歌没有返回播放地址（版权/地区限制，或需要会员）');
+  audio.src=d.url;audio.load();
+  var p=audio.play();if(p&&p.catch)p.catch(function(){});
+  qqStatus('QQ音乐播放中'+(d.quality?' · '+d.quality:''));
+  qqSkip381=0;
+  qqLyric(s);
+  try{updateMini()}catch(e){}
+ }catch(e){
+  qqStatus('QQ播放失败：'+e.message+(qqSess()?'':'（还没登录 QQ，先扫码）'));
+  if(auto&&musicTracks.length>1&&qqSkip381<musicTracks.length){qqSkip381++;setTimeout(function(){playTrack((i+1)%musicTracks.length,true)},600)}
+ }
+}
+async function qqLyric(s){
+ try{
+  var d=await qqApi('/lyric',{mid:s.mid});
+  if(lyricSongId!==s.id)return;
+  lyricLines=parseLrc(d.lyric||'');
+  if(!lyricLines.length)lyricLines=[{t:0,x:'暂无歌词'}];
+ }catch(e){if(lyricSongId===s.id)lyricLines=[{t:0,x:'歌词获取失败'}]}
+ try{renderLyric()}catch(e){}
+}
+var _playTrack381=null,_fetchLyric381=null;
+/* ---- 设置区按钮按音源分流 ---- */
+function qqWrapBtn(id,qqFn){
+ var el=document.getElementById(id);if(!el)return;
+ var orig=el.onclick;
+ el.onclick=function(ev){
+  if(qqSrc()==='qq')return qqFn(ev);
+  if(orig)return orig.call(el,ev);
+ };
+}
+function qqInit(){
+ qqInject();
+ qqWrapBtn('myPlaylists',function(){try{setScreen('musicScreen')}catch(e){}qqMyLists()});
+ qqWrapBtn('qrLogin',function(){qqQr('wx')});
+ qqWrapBtn('checkAccount',async function(){
+  if(!qqSess()){qqInfo('QQ音乐未登录');toast('QQ音乐未登录');return}
+  try{var d=await qqApi('/me',{});qqInfo('QQ音乐已登录'+(d.nick?'：'+d.nick:''));toast('QQ音乐登录有效')}
+  catch(e){qqInfo('QQ登录可能过期了：'+e.message+'，重新扫码一次');toast('QQ登录过期，重新扫码')}
+ });
+ qqWrapBtn('logoutBtn',function(){try{LSX.removeItem('l_qqmusic_cookie')}catch(e){}qqPaintSrc();toast('QQ音乐已退出')});
+ var imp=document.getElementById('importBtn');
+ if(imp){var impOrig=imp.onclick;imp.onclick=async function(ev){
+  if(qqSrc()!=='qq')return impOrig&&impOrig.call(imp,ev);
+  var v=($('importInput').value||'').trim();
+  var m=v.match(/playlist\/(\d+)/)||v.match(/[?&]id=(\d+)/)||v.match(/^(\d{5,})$/);
+  if(m)return qqLoadList({id:m[1],name:'导入的歌单'});
+  toast('QQ模式粘贴 QQ音乐歌单链接（带 playlist/数字）');
+ }}
+ /* 队列「我的歌单」在 QQ 模式显示 QQ 歌单 */
+ openQueue=function(view){
+  if(qqSrc()==='qq'&&view==='lists'){
+   queueView='lists';$('queueOv').classList.remove('hidden');
+   $('queueTitle').textContent='QQ歌单';
+   var box=$('queueList');box.replaceChildren(mel('div','q-empty','加载中…'));
+   if(!qqSess()){box.replaceChildren(mel('div','q-empty','请先在设置里扫码登录 QQ音乐'));return}
+   qqApi('/playlists',{}).then(function(d){
+    box.replaceChildren();
+    (d.playlists||[]).forEach(function(pl){
+     var b=mel('button','q-item','📁 '+pl.name+'（'+pl.count+' 首）');
+     b.onclick=async function(){box.replaceChildren(mel('div','q-empty','正在载入歌单…'));
+      try{var dd=await qqApi('/playlist',{id:pl.id});try{curListName=pl.name}catch(e){}
+       renderTracks(dd.songs||[]);queueView='tracks';drawQueue()}
+      catch(e){toast('载入失败：'+e.message);openQueue('lists')}};
+     box.append(b);
+    });
+    if(!(d.playlists||[]).length)box.append(mel('div','q-empty','没有歌单（微信登录未公开歌单也会这样）'));
+   }).catch(function(e){box.replaceChildren(mel('div','q-empty','载入失败：'+e.message))});
+   return;
+  }
+  return window.__qqOpenQueue381(view);
+ };
+}
+/* mh首页搜索页在QQ模式改走QQ搜索(捕获阶段拦,不动网易云原逻辑) */
+ document.addEventListener('click',function(ev){
+  if(qqSrc()!=='qq')return;
+  var row=ev.target.closest&&ev.target.closest('.mh-searchrow');if(!row)return;
+  if(ev.target.tagName!=='BUTTON')return;
+  ev.preventDefault();ev.stopPropagation();
+  var inp=row.querySelector('input');var q=inp?inp.value.trim():'';if(!q)return;
+  var si=document.getElementById('searchInput');if(si)si.value=q;
+  qqSearch381().then(function(){if(musicTracks.length){try{curListName='QQ搜索结果'}catch(e){}openQueue('tracks')}});
+ },true);
+ document.addEventListener('keydown',function(ev){
+  if(qqSrc()!=='qq'||ev.key!=='Enter')return;
+  if(ev.target&&ev.target.id==='mhSearchInput'){ev.preventDefault();ev.stopPropagation();
+   var si=document.getElementById('searchInput');if(si)si.value=ev.target.value;
+   qqSearch381().then(function(){if(musicTracks.length)openQueue('tracks')});}
+ },true);
+function qqBoot381(){
+ /*自用mainApp分段执行,音乐函数可能晚到:等齐了再包装,不抢跑*/
+ if(typeof searchMusic!=='function'||typeof playTrack!=='function'||typeof openQueue!=='function'||typeof fetchLyric!=='function'){
+  if((qqBoot381.n=(qqBoot381.n||0)+1)<100)setTimeout(qqBoot381,300);return}
+ if(window.__qq381Booted)return;window.__qq381Booted=1;
+ _searchMusic381=searchMusic;
+ searchMusic=function(){if(qqSrc()==='qq')return qqSearch381();return _searchMusic381()};
+ _playTrack381=playTrack;
+ playTrack=function(i,a){var s=musicTracks[i];if(s&&s.qq)return qqPlay(i,a);return _playTrack381(i,a)};
+ _fetchLyric381=fetchLyric;
+ fetchLyric=function(id){var s=musicTracks[trackIndex]||window.__curSong;
+  if(s&&s.qq&&String(id)===String(s.id)){try{lyricSongId=id;lyricLines=[];renderLyric()}catch(e){}return qqLyric(s)}
+  return _fetchLyric381(id)};
+ window.__qqOpenQueue381=openQueue;
+ try{qqInit()}catch(e){try{console.warn('qq381',e)}catch(_){}}
+}
+try{qqBoot381()}catch(e){setTimeout(qqBoot381,300)}
+window.__qq381={src:qqSrc,init:qqInit,boot:qqBoot381};
+})();
+
+/*SY_MAIN_END_20270101-381*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -38724,7 +38965,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-380',SY_SW_VER=539;
+var SY_VERSION='20261226-381',SY_SW_VER=540;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
