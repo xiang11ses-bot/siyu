@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-372">
+<meta name="sy-version" content="20261226-373">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -11282,6 +11282,75 @@ window.__syIdb235={get:idbGet235,set:idbSet235};/*235 iOS網頁重登:登入鏡�
 function lsSet(v){try{if(v)window.localStorage.setItem(LS_KEY,JSON.stringify(v));else window.localStorage.removeItem(LS_KEY)}catch(e){}idbSet235(LS_KEY,v||null);if(v&&navigator.storage&&navigator.storage.persist)try{navigator.storage.persist()}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var __entered=false;function enter(){if(__entered)return;__entered=true;gate.classList.add('sy-gate-hide');window.__syGatePassed=true;mountAccountRow()}
+
+/*373 批准入口:只认站长账号,后台函数 admin_list_pending/admin_decide 再验一次邮箱*/
+var ADMIN_EMAIL373='lisa0823lisa@gmail.com';
+function isAdmin373(){var s=lsGet();return !!(s&&s.email&&String(s.email).toLowerCase()===ADMIN_EMAIL373)}
+function adminRpc373(name,body){
+  var s=lsGet();
+  if(!s||!s.access_token)return Promise.resolve({ok:false,reason:'not_logged_in'});
+  return req('/rest/v1/rpc/'+name,{method:'POST',token:s.access_token,body:body||{}})
+    .then(function(r){
+      if(r.status===200&&r.json)return r.json;
+      return{ok:false,reason:'server',detail:(r.json&&(r.json.message||r.json.hint))||('HTTP '+r.status)};
+    });
+}
+function adminMsg373(t){var m=document.getElementById('syGateAdminMsg');if(m)m.textContent=t||''}
+function loadAdmin373(){
+  var list=document.getElementById('syGateAdminList');
+  if(!list)return;
+  list.innerHTML='<div style="color:#9a93ad;font-size:13px;padding:14px 2px">加载中…</div>';
+  adminMsg373('');
+  adminRpc373('admin_list_pending').then(function(res){
+    if(!res.ok){
+      list.innerHTML='';
+      adminMsg373(res.reason==='not_admin'?'这个账号不是管理员，批不了。':'读不到待批准列表，先确认后台 SQL 已经贴好'+(res.detail?'（'+res.detail+'）':''));
+      return;
+    }
+    var rows=res.rows||[];
+    var btn=document.getElementById('syGateAdminBtn');
+    if(btn)btn.textContent='待批准（'+rows.filter(function(x){return !x.rejected}).length+'）';
+    if(!rows.length){list.innerHTML='<div style="color:#9a93ad;font-size:13px;padding:14px 2px">没有待批准的申请。</div>';return}
+    list.innerHTML=rows.map(function(x){
+      var when=String(x.created_at||'').slice(0,16).replace('T',' ');
+      return '<div style="display:flex;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid #f0ebf6">'+
+        '<div style="flex:1;min-width:0;text-align:left"><div style="font-size:14px;color:#3a3548;word-break:break-all">'+esc(x.email||'')+'</div>'+
+        '<div style="font-size:12px;color:#aaa2bc;margin-top:2px">'+esc(when)+(x.rejected?' · 已拒绝':'')+'</div></div>'+
+        '<button type="button" data-act="approve" data-id="'+esc(x.id)+'" style="border:0;border-radius:10px;padding:8px 14px;background:linear-gradient(135deg,#9a8ab5,#7d6ba3);color:#fff;font-size:13px">批准</button>'+
+        (x.rejected?'':'<button type="button" data-act="reject" data-id="'+esc(x.id)+'" style="border:0;border-radius:10px;padding:8px 12px;background:#f1edf6;color:#8a81a3;font-size:13px">拒绝</button>')+
+        '</div>';
+    }).join('');
+    Array.prototype.forEach.call(list.querySelectorAll('button[data-act]'),function(b){
+      b.onclick=function(){
+        b.disabled=true;
+        adminRpc373('admin_decide',{p_id:b.getAttribute('data-id'),p_approve:b.getAttribute('data-act')==='approve'})
+          .then(function(r){
+            if(r.ok)loadAdmin373();
+            else{b.disabled=false;adminMsg373(r.reason==='not_admin'?'这个账号不是管理员，批不了。':'操作失败'+(r.detail?'（'+r.detail+'）':''))}
+          })
+          .catch(function(){b.disabled=false;adminMsg373('连不上服务器，检查一下网络再重试')});
+      };
+    });
+  }).catch(function(){list.innerHTML='';adminMsg373('连不上服务器，检查一下网络再重试')});
+}
+function openAdmin373(){
+  var old=document.getElementById('syGateAdminPanel');
+  if(old)old.remove();
+  var panel=document.createElement('div');
+  panel.id='syGateAdminPanel';
+  panel.style.cssText='position:fixed;inset:0;z-index:100001;background:rgba(58,53,72,.35);display:flex;align-items:center;justify-content:center;padding:20px';
+  panel.innerHTML='<div style="width:min(100%,380px);max-height:82vh;overflow-y:auto;background:#fff;border-radius:22px;box-shadow:0 18px 44px rgba(90,76,120,.22);padding:22px 20px 16px;font-family:-apple-system,BlinkMacSystemFont,\'PingFang SC\',sans-serif">'+
+    '<div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:16px;font-weight:600;color:#4a4066">待批准申请</div>'+
+    '<button type="button" id="syGateAdminClose" style="border:0;background:#f1edf6;color:#6a5f8c;border-radius:10px;padding:7px 13px;font-size:13px">关闭</button></div>'+
+    '<div id="syGateAdminList"></div>'+
+    '<div id="syGateAdminMsg" style="min-height:18px;font-size:13px;color:#b0566e;margin-top:10px;word-break:break-word"></div>'+
+    '<button type="button" id="syGateAdminRefresh" style="width:100%;border:0;border-radius:12px;padding:11px 0;background:#f1edf6;color:#6a5f8c;font-size:14px;margin-top:4px">刷新列表</button></div>';
+  document.body.appendChild(panel);
+  document.getElementById('syGateAdminClose').onclick=function(){panel.remove()};
+  panel.addEventListener('click',function(e){if(e.target===panel)panel.remove()});
+  document.getElementById('syGateAdminRefresh').onclick=loadAdmin373;
+  loadAdmin373();
+}
 function mountAccountRow(){
   function tryMount(){
     var menu=document.getElementById('setMenu');
@@ -11297,9 +11366,11 @@ function mountAccountRow(){
     row=document.createElement('div');
     row.id='syGateAccountRow';
     row.className='settings-card';
-    row.innerHTML='<h3>登录账号</h3><p id="syGateAccountEmail" style="font-size:14px;color:#333;margin:0 0 10px;word-break:break-all"></p><button type="button" id="syGateLogoutBtn" style="width:100%;padding:12px;border:0;border-radius:12px;background:#f3eef8;color:#6b5b8e;font-size:15px">退出登录</button>';
+    row.innerHTML='<h3>登录账号</h3><p id="syGateAccountEmail" style="font-size:14px;color:#333;margin:0 0 10px;word-break:break-all"></p>'+(isAdmin373()?'<button type="button" id="syGateAdminBtn" style="width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#9a8ab5,#7d6ba3);color:#fff;font-size:15px;margin-bottom:10px">待批准</button>':'')+'<button type="button" id="syGateLogoutBtn" style="width:100%;padding:12px;border:0;border-radius:12px;background:#f3eef8;color:#6b5b8e;font-size:15px">退出登录</button>';
     menu.appendChild(row);
     document.getElementById('syGateAccountEmail').textContent=email;
+    var ab=document.getElementById('syGateAdminBtn');
+    if(ab){ab.onclick=openAdmin373;adminRpc373('admin_list_pending').then(function(res){if(res.ok&&res.rows)ab.textContent='待批准（'+res.rows.filter(function(x){return !x.rejected}).length+'）'}).catch(function(){})}
     document.getElementById('syGateLogoutBtn').onclick=function(){
       if(!confirm('确定要退出登录吗？退出后需要重新登录才能进入。'))return;
       lsSet(null);
@@ -11350,9 +11421,21 @@ function refresh(s){
 }
 window.__syRefresh234=refresh;
 function fetchApproved(s){
-  return req('/rest/v1/profiles?select=approved&id=eq.'+encodeURIComponent(s.user_id),{token:s.access_token})
+  return req('/rest/v1/profiles?select=approved,rejected&id=eq.'+encodeURIComponent(s.user_id),{token:s.access_token})
     .then(function(r){
-      if(r.status===200&&Array.isArray(r.json))return r.json.length?!!r.json[0].approved:false;
+      if(r.status===200&&Array.isArray(r.json)){
+        if(!r.json.length)return false;
+        if(r.json[0].approved)return true;
+        return r.json[0].rejected?'rejected':false;
+      }
+      if(r.status===400){/*373 后台SQL未贴,rejected列还不存在:退回只查approved,已开通照常进*/
+        return req('/rest/v1/profiles?select=approved&id=eq.'+encodeURIComponent(s.user_id),{token:s.access_token})
+          .then(function(r2){
+            if(r2.status===200&&Array.isArray(r2.json))return r2.json.length?!!r2.json[0].approved:false;
+            if(r2.status===401||r2.status===403)return 'unauthorized';
+            return 'error';
+          });
+      }
       if(r.status===401||r.status===403)return 'unauthorized';
       return 'error';
     });
@@ -11362,6 +11445,7 @@ function checkStatus(s,retried){
   return fetchApproved(s).then(function(v){
     if(v===true){s.approved_cached=true;lsSet(s);return'approved'}
     if(v===false){s.approved_cached=false;lsSet(s);return'pending'}
+    if(v==='rejected'){s.approved_cached=false;lsSet(s);return'rejected'}
     if(v==='unauthorized'&&!retried){
       return refresh(s).then(function(ns){
         if(!ns)return s.approved_cached?'offline':'unauthorized';
@@ -11390,10 +11474,9 @@ function showForm(mode,msg,msgOk){
     '<button type="button" id="syGateTabReg" class="'+(isReg?'on':'')+'">注册</button></div>'+
     '<div class="sy-gate-field"><label>邮箱</label><input id="syGateEmail" type="email" autocomplete="email" placeholder="your@email.com"></div>'+
     '<div class="sy-gate-field"><label>密码</label><input id="syGatePass" type="password" autocomplete="'+(isReg?'new-password':'current-password')+'" placeholder="'+(isReg?'至少 6 位':'输入密码')+'"></div>'+
-    (isReg?'<div class="sy-gate-field"><label>邀请码（一人一码，用过作废）</label><input id="syGateCode" type="text" autocomplete="off" autocapitalize="characters" placeholder="SIYU-XXXX-XXXX"></div>':'')+
-    '<button type="button" class="sy-gate-btn" id="syGateSubmit">'+(isReg?'注册并进入岛屿':'进入岛屿')+'</button>'+
+    '<button type="button" class="sy-gate-btn" id="syGateSubmit">'+(isReg?'注册并提交申请':'进入岛屿')+'</button>'+
     '<div class="sy-gate-msg'+(msgOk?' ok':'')+'" id="syGateMsg">'+esc(msg||'')+'</div>'+
-    '<div class="sy-gate-note">'+(isReg?'邀请码由站长发放，没有邀请码无法注册。':'还没有账号？点上面「注册」，需要站长给的邀请码。')+'</div>'+
+    '<div class="sy-gate-note">'+(isReg?'注册后等站长批准，批准后就能进入，不用邀请码。':'还没有账号？点上面「注册」，注册后等站长批准。')+'</div>'+
     '<div class="sy-gate-note" style="margin-top:6px">找站长：<span style="color:#6b5b8e;cursor:pointer;-webkit-user-select:all;user-select:all" onclick="syCopy(&quot;18162845302&quot;,&quot;小红书号已复制&quot;)">小红书号 18162845302</span>（点击复制）</div>';
   document.getElementById('syGateTabLogin').onclick=function(){showForm('login')};
   document.getElementById('syGateTabReg').onclick=function(){showForm('register')};
@@ -11413,7 +11496,7 @@ function redeem(s,code){
 function afterAuth(s){
   return checkStatus(s).then(function(st){
     if(st==='approved'||st==='offline'){enter();return}
-    if(st==='pending'){showPending(s);return}
+    if(st==='pending'||st==='rejected'){showPending(s,null,st==='rejected');return}
     if(st==='unauthorized'){lsSet(null);showForm('login','登录已过期，请重新登录');return}
     showForm('login','网络好像不太稳，稍后再试一次');
   });
@@ -11433,38 +11516,32 @@ function submit(mode){
       .catch(function(){setBusy(false,'进入岛屿');setMsg('连不上服务器，检查一下网络再重试')});
     return;
   }
-  var code=(document.getElementById('syGateCode').value||'').trim().toUpperCase();
-  if(!code){setMsg('注册需要邀请码，找站长要一枚');return}
   setBusy(true,'注册中…');setMsg('');
   req('/auth/v1/signup',{method:'POST',body:{email:email,password:pass}})
     .then(function(r){
-      if(!(r.status===200||r.status===201)||!r.json){setBusy(false,'注册并进入岛屿');setMsg(authErrText(r,'注册失败'));return}
+      if(!(r.status===200||r.status===201)||!r.json){setBusy(false,'注册并提交申请');setMsg(authErrText(r,'注册失败'));return}
       if(!r.json.access_token){
-        setBusy(false,'注册并进入岛屿');
-        setMsg('注册成功，但需要先去邮箱点验证链接，验证后再回来登录并在页面里补填邀请码',true);
+        setBusy(false,'注册并提交申请');
+        setMsg('注册成功，但需要先去邮箱点验证链接，验证后再回来登录，登录后等站长批准',true);
         return;
       }
       var s=saveSession(r.json,email,false);
-      return redeem(s,code).then(function(res){
-        if(res.ok){s.approved_cached=true;lsSet(s);enter();return}
-        setBusy(false,'注册并进入岛屿');
-        if(res.reason==='used')setMsg('这枚邀请码已经被用过了（一人一码），找站长换一枚新的');
-        else if(res.reason==='invalid')setMsg('邀请码不对，再核对一下有没有打错');
-        else setMsg('账号建好了，但邀请码核销失败'+(res.detail?'（'+res.detail+'）':'')+'，可以登录后在页面里补填');
-      });
+      showPending(s,'申请已提交，等站长批准后点「刷新状态」就能进');
     })
-    .catch(function(){setBusy(false,'注册并进入岛屿');setMsg('连不上服务器，检查一下网络再重试')});
+    .catch(function(){setBusy(false,'注册并提交申请');setMsg('连不上服务器，检查一下网络再重试')});
 }
-function showPending(s,msg){
+function showPending(s,msg,rejected){
   gate.classList.remove('sy-gate-hide');
   body.innerHTML=
     '<div class="sy-gate-pending-icon">☾</div>'+
-    '<div class="sy-gate-note" style="font-size:14px;color:#6a5f8c;margin-top:8px">账号 '+esc(s.email||'')+' 还没有开通</div>'+
-    '<div class="sy-gate-note">如果你有邀请码，在下面填好就能开通；<br>已经联系过站长的话，等站长批准后点「刷新状态」。</div>'+
+    '<div class="sy-gate-note" style="font-size:14px;color:#6a5f8c;margin-top:8px">'+
+      (rejected?('账号 '+esc(s.email||'')+' 的申请没有通过'):('账号 '+esc(s.email||'')+' 已提交，等站长批准'))+'</div>'+
+    '<div class="sy-gate-note">'+
+      (rejected?'如果觉得是误会，联系站长说明一下。':'站长批准后，点下面「刷新状态」就能进入，不用邀请码。')+'</div>'+
     '<div class="sy-gate-note" style="margin-top:6px">找站长：<span style="color:#6b5b8e;cursor:pointer;-webkit-user-select:all;user-select:all" onclick="syCopy(&quot;18162845302&quot;,&quot;小红书号已复制&quot;)">小红书号 18162845302</span>（点击复制）</div>'+
-    '<div class="sy-gate-field" style="margin-top:16px"><label>邀请码</label><input id="syGateCode2" type="text" autocomplete="off" autocapitalize="characters" placeholder="SIYU-XXXX-XXXX"></div>'+
-    '<button type="button" class="sy-gate-btn" id="syGateRedeem">用邀请码开通</button>'+
-    '<button type="button" class="sy-gate-btn plain" id="syGateRefresh" style="margin-top:10px">刷新状态</button>'+
+    '<button type="button" class="sy-gate-btn" id="syGateRefresh" style="margin-top:16px">刷新状态</button>'+
+    '<div class="sy-gate-field" style="margin-top:18px"><label>已有邀请码？也可以直接开通（没有就不用填）</label><input id="syGateCode2" type="text" autocomplete="off" autocapitalize="characters" placeholder="SIYU-XXXX-XXXX"></div>'+
+    '<button type="button" class="sy-gate-btn plain" id="syGateRedeem">用邀请码开通</button>'+
     '<button type="button" class="sy-gate-btn plain" id="syGateLogout" style="margin-top:10px">退出登录</button>'+
     '<div class="sy-gate-msg" id="syGateMsg">'+esc(msg||'')+'</div>';
   document.getElementById('syGateRedeem').onclick=function(){
@@ -11473,7 +11550,7 @@ function showPending(s,msg){
     setMsg('开通中…',true);
     redeem(s,code).then(function(res){
       if(res.ok){s.approved_cached=true;lsSet(s);enter();return}
-      if(res.reason==='used')setMsg('这枚邀请码已经被用过了（一人一码），找站长换一枚新的');
+      if(res.reason==='used')setMsg('这枚邀请码已经被用过了（一人一码），等站长批准也能进');
       else if(res.reason==='invalid')setMsg('邀请码不对，再核对一下有没有打错');
       else setMsg('开通失败'+(res.detail?'（'+res.detail+'）':'')+'，稍后再试');
     }).catch(function(){setMsg('连不上服务器，检查一下网络再重试')});
@@ -11482,7 +11559,8 @@ function showPending(s,msg){
     setMsg('查询中…',true);
     checkStatus(s).then(function(st){
       if(st==='approved'||st==='offline')enter();
-      else if(st==='pending')setMsg('还是未开通状态，站长批准后就能进了');
+      else if(st==='pending')setMsg('还在等站长批准，批准后就能进了');
+      else if(st==='rejected')showPending(s,'申请没有通过，如果觉得是误会，联系站长说明一下',true);
       else if(st==='unauthorized'){lsSet(null);showForm('login','登录已过期，请重新登录')}
       else setMsg('网络好像不太稳，稍后再试一次');
     });
@@ -11500,7 +11578,7 @@ function bootWith(s){
     if(sess.approved_cached)enter(); /* 已批准过先进入，复核在后台跑，不卡在开屏/黑屏等网络 */
     checkStatus(sess).then(function(st){
       if(st==='approved'||st==='offline')enter();
-      else if(st==='pending'&&!__entered)showPending(sess);
+      else if((st==='pending'||st==='rejected')&&!__entered)showPending(sess,null,st==='rejected');
       else if(st==='unauthorized'&&!sess.approved_cached&&!__entered){lsSet(null);showForm('login','登录已过期，请重新登录')}
       else if(sess.approved_cached||__entered)enter(); /*234 已批准進站後復核失敗不踢不刪登入*/
       else showForm('login','网络好像不太稳，稍后再试一次');
@@ -37722,7 +37800,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-372*/
+/*SY_MAIN_END_20270101-373*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37798,7 +37876,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-372',SY_SW_VER=531;
+var SY_VERSION='20261226-373',SY_SW_VER=532;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
