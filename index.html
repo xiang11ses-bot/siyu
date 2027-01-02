@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-370">
+<meta name="sy-version" content="20261226-371">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -37722,7 +37722,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-370*/
+/*SY_MAIN_END_20270101-371*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37798,7 +37798,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-370',SY_SW_VER=529;
+var SY_VERSION='20261226-371',SY_SW_VER=530;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -43797,9 +43797,9 @@ window.__na155={enforce:enforce,measure:measure,target:function(){return lastH}}
    滑不下去根因:na137 錨點守衛 restore() 每 300ms+每次 scroll 強制拉回
    anchor;使用者手勢只豁免 900ms,錨點卻 950ms 才更新,動量捲動/停頓時
    豁免先過期、錨點還是舊的 → 直接跳回,怎麼滑都滑不下去。
-   修法:156 給 155 多訊號鍵盤判定(kbTop:innerHeight 自聚焦後縮小 /
-   virtualKeyboard 幾何 / 觸控裝置聚焦 450ms 無任何縮小訊號=覆蓋式鍵盤,
-   用學到的鍵盤高估算貼鍵盤頂);使用者主動捲動期間 restore 全程讓路,
+   修法:156 給 155 多訊號鍵盤判定(kbTop 只認實測:innerHeight 自聚焦後
+   真縮小 / virtualKeyboard 幾何;371 刪掉聚焦無縮小就估算鍵盤高的
+   overlay 估計——估計值收起時無訊號可清,會把整頁永久壓矮露桌面);使用者主動捲動期間 restore 全程讓路,
    錨點跟著使用者位置即時更新,鬆手動量結束才守位;原本在底部才貼底。
    解鎖根因:早密碼盤讀 IndexedDB 無 timeout/onblocked,IDB 卡住就永遠
    「正在进入」無出路;私屿鏡像 l_lock_pin_first 從不刷新,改過密碼後
@@ -43823,37 +43823,31 @@ function enforce155(){try{if(window.__na155)window.__na155.enforce()}catch(e){}}
 
 /* ---------- 鍵盤多訊號 ---------- */
 var focusInfo=null,userScrollUntil156=0;
-var learnedKbH=0;
-try{learnedKbH=Number(localStorage.getItem('na156_kbh')||0)||0}catch(e){}
-function estKbH(full){
- var h=learnedKbH||Math.round(full*0.36);
- return Math.max(220,Math.min(460,h,Math.round(full*0.62)));
-}
-function learnKbH(h){
- if(h>120&&h<700&&Math.abs(h-learnedKbH)>8){learnedKbH=Math.round(h);
-  try{localStorage.setItem('na156_kbh',String(learnedKbH))}catch(e){}}
-}
+/*371 vk几何信任窗:geometrychange/打字/点输入框刷新;过期不再压高,
+  关键盘事件万一丢失、矩形残留旧高,空白最多卡信任窗时长后自愈*/
+var vkTrustUntil371=0,vkH371=0;
+function vkTrust371(h){vkH371=Math.round(h);vkTrustUntil371=Date.now()+120000}
 function kbTop(ed,full,vv){
  try{
   if(!ed||overlayCtx(ed))return 0;
-  /* virtualKeyboard 幾何(Chrome 安卓覆蓋式鍵盤的正式訊號) */
+  /*371 只返回实测信号,绝不估计键盘高:估计值在收起时没有任何信号能清,
+    聚焦全程几何没缩过的情形会把 .phone 永久压矮(输入栏停~64%高、
+    下面露桌面),370 的几何增长清除也救不了。无实测信号=全高。*/
   var vk=navigator.virtualKeyboard;
   if(vk&&vk.boundingRect&&vk.boundingRect.height>80){
    if(focusInfo&&focusInfo.el===ed)focusInfo.vkSeen353=true;
-   return Math.max(0,full-Math.round(vk.boundingRect.height));}
-  /* innerHeight 自聚焦後明顯縮小(adjustResize 但 vv 沒跟著縮的 WebView) */
+   var vkH371n=Math.round(vk.boundingRect.height);
+   /*371 vk 只认信任窗内且与最近 geometrychange 高度吻合的几何;
+     残留旧高过期/对不上就落到下面 ih/vv,不单独把整页压矮卡死*/
+   if(Date.now()<=vkTrustUntil371&&Math.abs(vkH371n-vkH371)<=24)
+    return Math.max(0,full-vkH371n);}
+  /* innerHeight 自聚焦後明顯縮小(adjustResize 但 vv 沒跟著縮的 WebView);
+     371 要聚焦期间真观察到缩小佐证,孤立矮值不单独压高 */
   var ih=window.innerHeight||0;
-  if(focusInfo&&focusInfo.el===ed&&focusInfo.ih0&&ih&&focusInfo.ih0-ih>80)return ih;
-  /* vv 真縮小時學鍵盤高,供覆蓋式估算 */
-  if(vv&&full-vv.height>80)learnKbH(full-((vv.offsetTop||0)+vv.height));
-  /* 覆蓋式鍵盤:聚焦後無任何縮小訊號,已判定覆蓋 → 貼估算鍵盤頂 */
-  if(focusInfo&&focusInfo.el===ed&&focusInfo.overlay)return Math.max(0,full-estKbH(full));
+  if(focusInfo&&focusInfo.el===ed&&focusInfo.ih0&&ih&&focusInfo.ih0-ih>80&&
+     (focusInfo.ihShrink353||(focusInfo.minIh370&&focusInfo.minIh370<focusInfo.ih0-80)))return ih;
  }catch(e){}
  return 0;
-}
-function coarseTouch(){
- try{if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)return true}catch(e){}
- return (navigator.maxTouchPoints||0)>0&&!window.matchMedia;
 }
 document.addEventListener('focusin',function(e){
  var ed=editableOf(e.target);if(!ed)return;
@@ -43867,24 +43861,10 @@ document.addEventListener('focusin',function(e){
   full0369:full0369,kbOpen369:kbOpen369,closedVv369:0,
   minVv370:vv?vv.height:0,minIh370:window.innerHeight||0, /*370 聚焦期间几何最低值*/
   imeSeen370:!!(window.__syIme370&&window.__syIme370.visible)}; /*370 原生IME已开着点框也算见过键盘*/
- [450,900].forEach(function(t){setTimeout(function(){
-  if(!focusInfo||focusInfo.el!==ed||document.activeElement!==ed)return;
-  if(overlayCtx(ed)||focusInfo.overlay||focusInfo.shrinkSeen)return;
-  var vv2=window.visualViewport,ih=window.innerHeight||0;
-  var shrunk=(vv2&&focusInfo.full0369&&(focusInfo.full0369-vv2.height)>80)|| /*369*/
-             (vv2&&focusInfo.vvH0&&focusInfo.vvH0-vv2.height>40)||
-             (focusInfo.ih0&&ih&&focusInfo.ih0-ih>40)||
-             (vv2&&focusInfo.ih0&&(focusInfo.ih0-vv2.height)>80);
-  if(shrunk){focusInfo.shrinkSeen=true;return}
-  if(/iPhone|iPad|iPod/.test(navigator.userAgent||''))return; /*259 iOS不估算鍵盤高*/
-  if(!coarseTouch())return;
-  /* 輸入欄在下半屏才會被覆蓋;在上半屏不縮,避免誤縮留白 */
-  var r=null;try{r=ed.getBoundingClientRect()}catch(_){}
-  var full=Math.max(window.innerHeight||0,document.documentElement.clientHeight||0);
-  if(r&&full&&r.bottom<full*0.55)return;
-  if(window.__na157lastSend&&Date.now()-window.__na157lastSend<1500)return;
-  focusInfo.overlay=true;enforce155();
- },t)});
+ /*371 不再有聚焦无缩小就判覆蓋键盘的估计定时器:无实测信号保持全高。
+   vk 键盘已开着点这个框(第二框)时刷新 vk 信任窗,照常贴键盘顶*/
+ try{var vk371=navigator.virtualKeyboard;
+  if(vk371&&vk371.boundingRect&&vk371.boundingRect.height>80)vkTrust371(vk371.boundingRect.height)}catch(e){}
 },true);
 document.addEventListener('focusout',function(e){
  if(focusInfo&&e.target===focusInfo.el){
@@ -43905,8 +43885,12 @@ function kbClosed353(ed){
   if(ime370&&!ime370.visible&&focusInfo.imeSeen370&&!focusInfo.closed353){
    focusInfo.closed353=true;focusInfo.overlay=false;
    focusInfo.closedVv369=vv369?vv369.height:0;return true}
+  /*371 实测还开着就不判收起:ih 仍缩>80 或 vk 信任窗内几何>80*/
+  var vk371c=navigator.virtualKeyboard;
+  var kbStillOpen371=!!((focusInfo.ih0&&ih369&&focusInfo.ih0-ih369>80)||
+   (vk371c&&vk371c.boundingRect&&vk371c.boundingRect.height>80&&Date.now()<=vkTrustUntil371));
   /*370 几何从聚焦期间最低值长回>80=键盘已收;overlay误判也清(369排除overlay正是白空白根源)*/
-  if(!focusInfo.closed353&&(focusInfo.overlay||focusInfo.shrinkSeen||focusInfo.kbOpen369||focusInfo.ihShrink353)&&
+  if(!focusInfo.closed353&&!kbStillOpen371&&(focusInfo.overlay||focusInfo.shrinkSeen||focusInfo.kbOpen369||focusInfo.ihShrink353)&&
      ((vv369&&focusInfo.minVv370&&vv369.height>focusInfo.minVv370+80)||
       (ih369&&focusInfo.minIh370&&ih369>focusInfo.minIh370+80))){
    focusInfo.closed353=true;focusInfo.overlay=false;
@@ -43918,13 +43902,15 @@ function kbClosed353(ed){
     /*369 收起后 vv 又明显缩下=键盘重开,清已收标记照常贴键盘顶*/
     focusInfo.closed353=false;focusInfo.closedVv369=0;focusInfo.overlay=false;
     focusInfo.ih0=ih369;focusInfo.vvH0=vv369.height;
-    focusInfo.minVv370=vv369.height;focusInfo.minIh370=ih369;focusInfo.imeSeen370=false; /*370*/
+    focusInfo.minVv370=vv369.height;focusInfo.minIh370=ih369;
+    focusInfo.ihShrink353=false;focusInfo.vkSeen353=false; /*371 重开清旧缩小标记:ih0已重置为矮值,不清则ih>=ih0-40恒真、永远判已收*/
+    focusInfo.imeSeen370=!!(window.__syIme370&&window.__syIme370.visible); /*371 重开保留原生已开标记,收信号不被吞*/
     return false}
    return true}
   /*369 键盘已收几何信号:曾缩/曾覆蓋/聚焦时已开,现 vv 回到真全高附近,
     或比聚焦时矮基线长高>80(键盘开着点框,收起后 vv/ih 长回来)。
     焦点还留在输入框也判收起,清 overlay,不再把整机压在矮高度露桌面/紫底*/
-  if((focusInfo.shrinkSeen||focusInfo.kbOpen369||focusInfo.ihShrink353)&& /*369 overlay估计时vv本就没缩,不拿vv全高当收起信号*/
+  if(!kbStillOpen371&&(focusInfo.shrinkSeen||focusInfo.kbOpen369||focusInfo.ihShrink353)&& /*369 overlay估计时vv本就没缩,不拿vv全高当收起信号;371 ih/vk实测开着时vv全高也不算收起*/
      ((vv369&&focusInfo.full0369&&vv369.height>=focusInfo.full0369-60)||
       (vv369&&focusInfo.vvH0&&vv369.height>focusInfo.vvH0+80)||
       (focusInfo.ih0&&ih369>focusInfo.ih0+80))){
@@ -43955,7 +43941,17 @@ function onViewportChange(){
 window.addEventListener('resize',onViewportChange);
 if(window.visualViewport)window.visualViewport.addEventListener('resize',onViewportChange);
 if(navigator.virtualKeyboard&&navigator.virtualKeyboard.addEventListener)
- navigator.virtualKeyboard.addEventListener('geometrychange',enforce155);
+ navigator.virtualKeyboard.addEventListener('geometrychange',function(){
+  /*371 vk 开/关都触发:开刷新信任窗,关(矩形归零)清信任回全高*/
+  try{var vk=navigator.virtualKeyboard,r=vk&&vk.boundingRect;
+   if(r&&r.height>80)vkTrust371(r.height);else vkTrustUntil371=0}catch(e){}
+  enforce155()});
+/*371 真打字=键盘真开着:刷新 vk 信任窗并撤销误判收起,长打字不中途掉高*/
+['keydown','input'].forEach(function(ev){document.addEventListener(ev,function(){
+ try{var vk=navigator.virtualKeyboard;
+  if(vk&&vk.boundingRect&&vk.boundingRect.height>80){
+   vkTrust371(vk.boundingRect.height);
+   if(focusInfo)focusInfo.closed353=false}}catch(e){}},true)});
 /* 覆蓋模式下點到鍵盤估算區以下(鍵盤若還開著點不到頁面;點得到=鍵盤已收) → 還原全高 */
 document.addEventListener('pointerdown',function(e){
  if(!focusInfo)return;
@@ -43973,7 +43969,13 @@ document.addEventListener('pointerdown',function(e){
   return;
  }
  var full=Math.max(window.innerHeight||0,document.documentElement.clientHeight||0);
- if(focusInfo.overlay&&e.clientY>full-estKbH(full)+10){focusInfo.overlay=false;setTimeout(enforce155,30);return}
+ /*371 点到 vk 键盘顶边以下页面=键盘已收(开着点不到),清信任回全高*/
+ var vk371b=navigator.virtualKeyboard;
+ if(vk371b&&vk371b.boundingRect&&vk371b.boundingRect.height>80&&
+    e.clientY>full-Math.round(vk371b.boundingRect.height)+10){
+  vkTrustUntil371=0;focusInfo.closed353=true;focusInfo.overlay=false;
+  var vv371=window.visualViewport;focusInfo.closedVv369=vv371?vv371.height:0;
+  setTimeout(enforce155,30);return}
  /*353 点到 vv 底边以下空白=键盘已收(开着点不到),回全高不留空白*/
  var vv353b=window.visualViewport;
  if(vv353b&&document.activeElement===focusInfo.el){
@@ -44145,6 +44147,7 @@ function ime370(visible,h){ /*370 APK原生IME可见性直达:收起当场清ove
 window.__na156={ime370:ime370,kbTop:kbTop,userScrolling:userScrolling,unlock:unlock156,
  syncMirror:syncMirror,refreshTrueHash:refreshTrueHash,readMirror:readMirror,
  state:function(){return{overlay:!!(focusInfo&&focusInfo.overlay),
+  vkTrustUntil371:vkTrustUntil371, /*371*/
   trueHash:trueHash,mirrorCorrupt:mirrorCorrupt,lsxFailed:lsxFailed}},kbClosed353:kbClosed353};
 }catch(e){try{console.error('na156',e)}catch(_){}}})();
 </script>
