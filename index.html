@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-382">
+<meta name="sy-version" content="20261226-383">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -38673,7 +38673,7 @@ function qqPaintSrc(){
   if(b){b.style.background=src===k?'#222':'#f2f2f5';b.style.color=src===k?'#fff':'#333'}});
  var row=document.getElementById('qqRow381');if(row)row.style.display=src==='qq'?'flex':'none';
  if(src==='qq'){var s=qqSess();
-  qqInfo(s?('QQ音乐已登录'+(s.nick?'：'+s.nick:'')+'（凭据只存这台手机）'):'QQ音乐未登录：点微信扫码或手机QQ扫码；同一台手机可先保存二维码，再去微信/QQ 从相册扫');
+  qqInfo(s?('QQ音乐已登录'+(s.nick?'：'+s.nick:'')+'（凭据只存这台手机）'):'QQ音乐未登录：点「QQ音乐扫码登录」直接用 QQ音乐扫');
   qqStatus(s?'QQ音乐：搜索或点「我的歌单」':'QQ音乐：未登录也能搜索，播放请先扫码登录');
  }else{try{checkAccount(true)}catch(e){}}
 }
@@ -38710,8 +38710,8 @@ async function qqSaveQr(){
   var r=await fetch(img.src);var b=await r.blob();
   var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qqmusic-qr.png';a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-  toast('二维码已保存，去微信/QQ 从相册扫');
- }catch(e){window.open(img.src,'_blank');toast('长按图片保存，再去微信/QQ 从相册扫')}
+  toast('二维码已保存，去 QQ 从相册扫');
+ }catch(e){window.open(img.src,'_blank');toast('长按图片保存，再去 QQ 从相册扫')}
 }
 /* ---- 搜索 / 歌单 ---- */
 var _searchMusic381=null;
@@ -38737,7 +38737,7 @@ async function qqMyLists(){
    b.onclick=function(){qqLoadList(pl)};
    $('trackList').append(b);
   });
-  qqStatus(pls.length?('QQ音乐歌单共 '+pls.length+' 个，点一个载入'):'QQ音乐账号里没有歌单（微信登录若没公开歌单也会这样，去 QQ音乐设置里公开歌单）');
+  qqStatus(pls.length?('QQ音乐歌单共 '+pls.length+' 个，点一个载入'):'QQ音乐账号里没有歌单（去 QQ音乐设置里公开歌单）');
  }catch(e){qqStatus('获取 QQ音乐歌单失败：'+e.message)}
 }
 async function qqLoadList(pl){
@@ -38946,19 +38946,90 @@ var css=document.createElement('style');css.textContent=
 +'.qq382-ctrl button{color:#fff;font-size:26px}.qq382-ctrl .pp{width:66px;height:66px;border-radius:50%;background:#31c27c;font-size:26px;display:grid;place-items:center}'
 +'.qq382-together{margin:20px auto 0;padding:10px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.55);color:#fff;font-size:14px}';
 document.head.append(css);
+/*383 页面照真QQ音乐现版*/
+var css383=document.createElement('style');css383.textContent=
+'#qq382Screen{background:#f4f5f7}'
++'.qq383-tabs{display:flex;gap:24px;padding:calc(14px + env(safe-area-inset-top)) 18px 12px;overflow-x:auto;scrollbar-width:none;align-items:baseline}'
++'.qq383-tabs button{font-size:17px;color:#333;white-space:nowrap;padding:0}'
++'.qq383-tabs button.on{font-size:23px;font-weight:800;color:#111}'
++'.qq383-big{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 6px;scrollbar-width:none}'
++'.qq383-bigcard{flex:none;width:min(62vw,300px);height:min(62vw,300px);border-radius:18px;position:relative;overflow:hidden;text-align:left;color:#fff;background:linear-gradient(150deg,#3d5a4c,#16211b);background-size:cover;background-position:center;padding:20px}'
++'.qq383-bigcard.daily{background:linear-gradient(150deg,#cfd4d1,#8f9791);background-size:cover;background-position:center}'
++'.qq383-bigcard:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 45%,rgba(0,0,0,.35))}'
++'.qq383-bigcard b{position:relative;display:block;font-size:30px;font-weight:800;letter-spacing:.5px}'
++'.qq383-bigcard span{position:relative;display:block;font-size:16px;margin-top:4px}'
++'.qq383-bigcard .song{position:absolute;left:20px;bottom:24px;font-size:14px;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'.qq383-bigcard .play{position:absolute;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:20px}'
++'.qq383-sec{display:flex;align-items:center;justify-content:space-between;padding:22px 18px 12px}'
++'.qq383-sec b{font-size:22px;font-weight:800}.qq383-sec span{color:#9aa0a6;font-size:18px}'
++'.qq383-cards{display:flex;gap:14px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}'
++'.qq383-card{flex:none;width:min(44vw,210px);text-align:left;padding:0}'
++'.qq383-card img,.qq383-card .ph{width:100%;aspect-ratio:1;border-radius:16px;object-fit:cover;background:linear-gradient(140deg,#31c27c,#b8e986);display:grid;place-items:center;color:#fff;font-size:44px}'
++'.qq383-card p{margin:9px 0 0;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
++'.qq383-card small{color:#9aa0a6;font-size:12px}'
++'.qq382-nav{padding:6px 0 calc(6px + env(safe-area-inset-bottom))}'
++'.qq382-nav button{font-size:11px;gap:2px}.qq382-nav button i{font-size:23px}'
++'.qq382-nav button.on{color:#111}'
++'.qq382-mini{left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));border-radius:0;box-shadow:0 -1px 0 #eee;padding:8px 16px}'
++'.qq382-mini img{width:52px;height:52px;border-radius:10px;animation:none}'
++'.qq382-mini .pp{border:0;color:#111;font-size:22px;width:40px}'
++'.qq383-searchbar{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 6px}'
++'.qq383-pill{flex:1;display:flex;align-items:center;gap:8px;background:#e9ebee;border-radius:999px;padding:10px 16px;color:#8a8f98;font-size:14px;min-width:0}'
++'.qq383-pill input{flex:1;border:0;outline:0;background:none;font-size:15px;min-width:0;color:#111}'
++'.qq383-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 16px}'
++'.qq383-chart{border-radius:16px;aspect-ratio:1.15;position:relative;overflow:hidden;color:#fff;text-align:left;padding:16px;background:linear-gradient(150deg,#4a3b2a,#171310)}'
++'.qq383-chart:nth-child(2){background:linear-gradient(150deg,#c9b8c9,#7d6a86)}'
++'.qq383-chart:nth-child(3){background:linear-gradient(150deg,#7a1f1f,#2a0d0d)}'
++'.qq383-chart:nth-child(4){background:linear-gradient(150deg,#274b4f,#0f2022)}'
++'.qq383-chart b{font-size:24px;font-weight:800;writing-mode:vertical-rl;letter-spacing:4px}'
++'.qq383-chart span{position:absolute;left:16px;bottom:14px;font-size:14px}'
++'.qq383-mycard{margin:14px 16px 0;background:#fff;border-radius:20px;padding:20px}'
++'.qq383-myrow{display:flex;align-items:center;gap:14px}.qq383-myrow img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#dff3e7}'
++'.qq383-myrow b{font-size:21px}.qq383-myrow p{margin:4px 0 0;color:#8a8f98;font-size:13px}'
++'.qq383-member{display:flex;align-items:center;gap:8px;margin-top:18px;color:#12b76a;font-weight:700;font-size:17px}'
++'.qq383-member span{color:#555;font-weight:400;font-size:13px}'
++'.qq383-short{display:flex;justify-content:space-around;padding:22px 8px 4px}'
++'.qq383-short button{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:14px;color:#222}'
++'.qq383-short i{font-style:normal;font-size:27px;line-height:1}'
++'.qq383-short small{color:#9aa0a6;font-size:12px}'
++'.qq382-player{background:#0d0f0e}.qq382-pbg{inset:0;filter:none;opacity:1}'
++'.qq382-pbg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.32),transparent 34%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.92))}'
++'.qq382-cover{display:none}'
++'.qq382-pinner{padding:calc(14px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom))}'
++'.qq382-ptop .t{display:none}'
++'.qq383-ptitle{margin-top:auto;font-size:27px;font-weight:800;line-height:1.25}'
++'.qq383-partist{font-size:16px;opacity:.92;margin-top:8px}'
++'.qq382-lyric{text-align:left;font-size:16px;min-height:26px;padding:0;margin-top:16px;opacity:.95}'
++'.qq382-prog{margin-top:26px}.qq382-bar{height:3px;background:rgba(255,255,255,.35)}'
++'.qq382-fill{background:#fff}'
++'.qq382-ctrl{gap:0;justify-content:space-between;margin-top:14px;padding:0 2px}'
++'.qq382-ctrl button{font-size:24px;opacity:.95}'
++'.qq382-ctrl .pp{width:auto;height:auto;background:none;font-size:44px;color:#fff}'
++'.qq382-together{margin:14px auto 0;padding:8px 20px;font-size:13px}'
++'.qq383-swipe{text-align:center;font-size:12px;opacity:.55;margin-top:12px}';
+document.head.append(css383);
+
 var scr=document.createElement('section');scr.className='screen app-screen';scr.id='qq382Screen';
 scr.innerHTML='<div class="qq382-scroll" id="qq382Scroll"></div>'
  +'<div class="qq382-mini" id="qq382Mini"><img id="qq382MiniImg" alt=""><div class="t"><b id="qq382MiniT"></b><span id="qq382MiniA"></span></div>'
- +'<button class="pp" id="qq382MiniPp">▶</button><button id="qq382MiniNext" style="font-size:19px">⏭</button></div>'
+ +'<button id="qq383MiniHeart" style="font-size:21px">♡</button>'
+ +'<button class="pp" id="qq382MiniPp">▶</button><button id="qq382MiniNext" style="font-size:19px">☰</button></div>'
  +'<nav class="qq382-nav" id="qq382Nav">'
- +'<button data-v="home" class="on"><i>♫</i>音乐馆</button><button data-v="find"><i>◎</i>发现</button><button data-v="my"><i>◉</i>我的</button></nav>'
+ +'<button data-v="home" class="on"><i>⌂</i>首页</button><button data-v="find"><i>▷</i>视频</button>'
+ +'<button data-v="brush"><i>((•))</i>刷歌</button><button data-v="find"><i>☆</i>星光</button>'
+ +'<button data-v="my"><i>◉</i>我的</button></nav>'
  +'<div class="qq382-player" id="qq382Player"><div class="qq382-pbg" id="qq382Pbg"></div><div class="qq382-pinner">'
  +'<div class="qq382-ptop"><button id="qq382Pback" style="font-size:24px;color:#fff">⌄</button><div class="t"><b id="qq382Pt"></b><span id="qq382Pa"></span></div><span style="width:28px"></span></div>'
- +'<img class="qq382-cover" id="qq382Cover" alt=""><div class="qq382-lyric" id="qq382Lyric"></div>'
+ +'<img class="qq382-cover" id="qq382Cover" alt="">'
+ +'<div class="qq383-ptitle" id="qq383Pt"></div><div class="qq383-partist" id="qq383Pa"></div>'
+ +'<div class="qq382-lyric" id="qq382Lyric"></div>'
  +'<div class="qq382-prog"><div class="qq382-bar" id="qq382Bar"><div class="qq382-fill" id="qq382Fill"></div></div>'
  +'<div class="qq382-times"><span id="qq382Cur">0:00</span><span id="qq382Dur">0:00</span></div></div>'
- +'<div class="qq382-ctrl"><button id="qq382Prev">⏮</button><button class="pp" id="qq382Pp">▶</button><button id="qq382Next">⏭</button></div>'
+ +'<div class="qq382-ctrl"><button id="qq383Loop">⟳</button><button id="qq382Prev">⏮</button>'
+ +'<button class="pp" id="qq382Pp">▶</button><button id="qq382Next">⏭</button>'
+ +'<button id="qq383Queue">☰</button></div>'
  +'<button class="qq382-together" id="qq382Together">一起听</button>'
+ +'<div class="qq383-swipe">试试上下滑，发现更多好歌</div>'
  +'</div></div>';
 document.body.append(scr);
 var view='home',songs=[],playlists=null,qrTimer382=null,qrImg382='';
@@ -38981,46 +39052,74 @@ async function loadPlaylists(){if(!sess()){playlists=[];return playlists}
  try{var d=await api('/playlists',{});playlists=d.playlists||[]}catch(e){playlists=[]}return playlists}
 async function paintHome(){
  var box=document.getElementById('qq382Scroll');
- box.innerHTML=topHtml()
- +'<div class="qq382-tabs"><button class="on">推荐</button><button data-q="排行榜">排行</button><button data-q="歌单">歌单</button><button data-q="新歌">新歌</button><button data-q="专辑">专辑</button></div>'
- +'<div class="qq382-banner"><b>QQ音乐</b><p>让生活充满音乐</p></div>'
- +'<div class="qq382-short">'
- +'<button data-q="每日推荐"><i>▦</i>每日30首</button><button data-q="私人FM"><i>∿</i>私人FM</button>'
- +'<button data-q="排行榜"><i>♛</i>排行榜</button><button data-q="新歌"><i>♪</i>新歌推荐</button></div>'
- +'<div class="qq382-sec"><b>为你推荐歌单</b><span id="qq382PlHint"></span></div><div class="qq382-cards" id="qq382Cards"><div class="qq382-empty">加载中…</div></div>'
- +'<div class="qq382-sec"><b>热门歌曲</b><span>QQ音乐</span></div><div id="qq382Hot"><div class="qq382-empty">加载中…</div></div>';
- bindTop();
+ box.innerHTML='<div class="qq383-tabs">'
+  +'<button class="on">推荐</button><button data-q="热门">刷歌</button><button data-q="排行榜">乐馆</button>'
+  +'<button data-q="有声书">听书</button><button data-q="AI歌曲">AI作歌</button><button id="qq383Coins">金币</button></div>'
+  +'<div class="qq383-big">'
+  +'<button class="qq383-bigcard" id="qq383ForYou"><b>For You</b><span>猜你喜欢-沉浸刷歌</span>'
+  +'<span class="song" id="qq383ForYouSong"></span><span class="play">▶</span></button>'
+  +'<button class="qq383-bigcard daily" id="qq383Daily"><b>Daily 30</b><span>每日30首</span>'
+  +'<span class="song" id="qq383DailySong"></span><span class="play">▶</span></button></div>'
+  +'<div class="qq383-sec"><b>你的歌单补给站</b><span id="qq383Refresh">↻</span></div>'
+  +'<div class="qq383-cards" id="qq382Cards"><div class="qq382-empty">加载中…</div></div>'
+  +'<div class="qq383-sec"><b>热门歌曲</b><span>›</span></div>'
+  +'<div id="qq382Hot"><div class="qq382-empty">加载中…</div></div>';
  box.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){search382(b.dataset.q)}});
+ document.getElementById('qq383Coins').onclick=function(){view='my';paint()};
+ document.getElementById('qq383Refresh').onclick=function(){playlists=null;paintHome()};
  var pls=await loadPlaylists();if(view!=='home')return;
- var cards=document.getElementById('qq382Cards'),hint=document.getElementById('qq382PlHint');
- if(pls.length){hint.textContent=pls.length+' 个歌单';
-  cards.innerHTML=pls.map(function(pl,i){return '<button class="qq382-card" data-pl="'+i+'">'
+ var cards=document.getElementById('qq382Cards');
+ if(pls.length){
+  cards.innerHTML=pls.map(function(pl,i){return '<button class="qq383-card" data-pl="'+i+'">'
    +(pl.cover?'<img src="'+esc382(pl.cover)+'" alt="">':'<span class="ph">♫</span>')
    +'<p>'+esc382(pl.name)+'</p><small>'+(pl.count||0)+' 首</small></button>'}).join('');
   cards.querySelectorAll('[data-pl]').forEach(function(b){b.onclick=function(){openList(pls[+b.dataset.pl])}});
- }else{hint.textContent=sess()?'暂无歌单':'登录后显示你的歌单';
-  cards.innerHTML='<button class="qq382-card" id="qq382GoMy"><span class="ph">♫</span><p>'+(sess()?'去我的看看':'登录 QQ音乐')+'</p><small>我的歌单</small></button>';
-  var gm=document.getElementById('qq382GoMy');if(gm)gm.onclick=function(){view='my';paint()}}
+ }else{
+  cards.innerHTML='<button class="qq383-card" id="qq382GoMy"><span class="ph">♫</span><p>'
+   +(sess()?'去我的看看':'登录后显示你的歌单')+'</p><small>我的歌单</small></button>';
+  var gm=document.getElementById('qq382GoMy');if(gm)gm.onclick=function(){view='my';paint()};
+ }
  try{var d=await api('/search',{kw:'热门',page:1});if(view!=='home')return;
   songs=d.songs||[];var hot=document.getElementById('qq382Hot');
-  hot.innerHTML=songs.length?songs.map(songRow).join(''):'<div class="qq382-empty">暂时没拿到歌曲，下拉或稍后再试</div>';
+  hot.innerHTML=songs.length?songs.map(songRow).join(''):'<div class="qq382-empty">暂时没拿到歌曲，稍后再试</div>';
   bindSongs(songs);
- }catch(e){var hot2=document.getElementById('qq382Hot');if(hot2)hot2.innerHTML='<div class="qq382-empty">歌曲加载失败：'+esc382(e.message)+'</div>'}
+  var playFrom=function(i){if(!songs.length)return;
+   try{musicTracks=songs.slice();curListName='QQ音乐'}catch(e){}
+   try{playTrack(i)}catch(e){}openPlayer()};
+  var fy=document.getElementById('qq383ForYou'),dy=document.getElementById('qq383Daily');
+  if(songs[0]){fy.style.backgroundImage='url("'+(songs[0].al&&songs[0].al.picUrl||'')+'")';
+   document.getElementById('qq383ForYouSong').textContent=songs[0].name+' - '+(songs[0].ar||[]).map(function(a){return a.name}).join('/')}
+  if(songs[1]){dy.style.backgroundImage='url("'+(songs[1].al&&songs[1].al.picUrl||'')+'")';
+   document.getElementById('qq383DailySong').textContent=songs[1].name+' - '+(songs[1].ar||[]).map(function(a){return a.name}).join('/')}
+  fy.onclick=function(){playFrom(0)};
+  dy.onclick=function(){playFrom(Math.min(1,songs.length-1))};
+ }catch(e){var hot2=document.getElementById('qq382Hot');
+  if(hot2)hot2.innerHTML='<div class="qq382-empty">歌曲加载失败：'+esc382(e.message)+'</div>'}
 }
+
 function paintFind(){
  var box=document.getElementById('qq382Scroll');
- box.innerHTML='<div class="qq382-top"><button class="qq382-back" id="qq382Home">‹</button>'
- +'<div class="qq382-search" style="padding:4px 6px 4px 14px"><span>⌕</span><input id="qq382Kw" placeholder="搜索歌曲、歌手、歌单" style="flex:1;border:0;outline:0;background:none;font-size:15px;min-width:0"></div>'
- +'<button id="qq382DoSearch" style="color:#31c27c;font-weight:700">搜索</button></div>'
- +'<div class="qq382-sec"><b>热门搜索</b></div><div class="qq382-chips">'
- +['华语','流行','古风','欧美','日韩','纯音乐','粤语','民谣'].map(function(k){return '<button data-k="'+k+'">'+k+'</button>'}).join('')
- +'</div><div id="qq382Result"></div>';
+ box.innerHTML='<div class="qq383-searchbar"><button class="qq382-back" id="qq382Home">‹</button>'
+  +'<div class="qq383-pill"><span style="color:#31c27c">♫</span>'
+  +'<input id="qq382Kw" placeholder="搜索歌曲、歌手、歌单"></div>'
+  +'<button id="qq382DoSearch" style="font-weight:700">搜索</button></div>'
+  +'<div class="qq383-sec"><b>大家都爱听</b><span>↻</span></div>'
+  +'<div class="qq383-grid">'
+  +'<button class="qq383-chart" data-k="飙升榜"><b>飙升榜</b><span>飙升榜</span></button>'
+  +'<button class="qq383-chart" data-k="新歌榜"><b>新歌榜</b><span>新歌榜</span></button>'
+  +'<button class="qq383-chart" data-k="热歌榜"><b>热歌榜</b><span>热歌榜</span></button>'
+  +'<button class="qq383-chart" data-k="热播榜"><b>热播榜</b><span>热播榜</span></button></div>'
+  +'<div class="qq383-sec"><b>热门搜索</b></div><div class="qq382-chips">'
+  +['华语','流行','古风','欧美','日韩','纯音乐','粤语','民谣'].map(function(k){return '<button data-k="'+k+'">'+k+'</button>'}).join('')
+  +'</div><div id="qq382Result"></div>';
  bindTop();
  var go=function(){var q=document.getElementById('qq382Kw').value.trim();if(q)search382(q,true)};
  document.getElementById('qq382DoSearch').onclick=go;
  document.getElementById('qq382Kw').addEventListener('keydown',function(e){if(e.key==='Enter')go()});
- box.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){document.getElementById('qq382Kw').value=b.dataset.k;search382(b.dataset.k,true)}});
+ box.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){
+  document.getElementById('qq382Kw').value=b.dataset.k;search382(b.dataset.k,true)}});
 }
+
 async function search382(q,inFind){
  if(!inFind){view='find';paintFind();var kw=document.getElementById('qq382Kw');if(kw)kw.value=q}
  var res=document.getElementById('qq382Result');if(res)res.innerHTML='<div class="qq382-empty">搜索中…</div>';
@@ -39048,37 +39147,66 @@ async function openList(pl){
 }
 function paintMy(){
  var s=sess(),box=document.getElementById('qq382Scroll');
- box.innerHTML='<div class="qq382-myhead"><div class="qq382-myrow"><img src="'+esc382(myAva())+'" alt="">'
- +'<div><b>'+esc382(s?(s.nick||'QQ音乐用户'):'未登录')+'</b><p>'+(s?'QQ音乐 · 已登录':'登录后同步你的歌单')+'</p></div></div>'
- +'<div class="qq382-login">'
- +(s?'<button class="ghost" id="qq382Check">检查账号</button><button class="ghost" id="qq382Out">退出QQ音乐</button>'
-    :'<button id="qq382Wx">微信扫码登录</button><button id="qq382Qq">手机QQ扫码登录</button>')
- +'</div><div id="qq382QrBox"></div></div>'
- +'<div class="qq382-sec"><b>我的歌单</b><span id="qq382MyHint"></span></div><div id="qq382MyLists"><div class="qq382-empty">加载中…</div></div>'
- +'<div class="qq382-sec"><b>导入歌单</b></div>'
- +'<div style="display:flex;gap:9px;padding:0 16px 20px"><input id="qq382Import" placeholder="粘贴 QQ音乐歌单链接" style="flex:1;border:1px solid #e6e6e6;border-radius:999px;padding:10px 14px;outline:0;min-width:0">'
- +'<button id="qq382ImportBtn" style="color:#31c27c;font-weight:700">导入</button></div>';
- var wx=document.getElementById('qq382Wx'),qq=document.getElementById('qq382Qq');
- if(wx)wx.onclick=function(){qr382('wx')};if(qq)qq.onclick=function(){qr382('qq')};
+ box.innerHTML='<div class="qq383-searchbar"><button class="qq382-back" id="qq382Home">‹</button>'
+  +'<div class="qq383-pill"><span style="color:#31c27c">♫</span><span>搜索歌曲、歌手、歌单</span></div>'
+  +'<span style="font-size:20px">☰</span></div>'
+  +'<div class="qq383-mycard"><div class="qq383-myrow"><img src="'+esc382(myAva())+'" alt="">'
+  +'<div><b>'+esc382(s?(s.nick||'QQ音乐用户'):'未登录')+'</b><p>'+(s?'QQ音乐 · 已登录':'登录后同步你的歌单')+'</p></div></div>'
+  +'<div class="qq383-member">会员中心 ›<span>'+(s?'账号已登录':'扫码登录你的QQ音乐账号')+'</span></div>'
+  +'<div class="qq382-login">'
+  +(s?'<button class="ghost" id="qq382Check">检查账号</button><button class="ghost" id="qq382Out">退出QQ音乐</button>'
+     :'<button id="qq382Direct">QQ音乐扫码登录</button><button class="ghost" id="qq382Qq">手机QQ扫码登录</button>')
+  +'</div><div id="qq382QrBox"></div></div>'
+  +'<div class="qq383-short">'
+  +'<button id="qq383Fav"><i>♥</i>收藏<small id="qq383FavN"></small></button>'
+  +'<button id="qq383Local"><i>⬇</i>本地<small></small></button>'
+  +'<button id="qq383Audio"><i>☰</i>有声<small></small></button>'
+  +'<button id="qq383Bought"><i>👜</i>已购<small></small></button></div>'
+  +'<div class="qq383-sec"><b>最近播放</b><span>›</span></div>'
+  +'<div class="qq383-cards" id="qq383Recent"><div class="qq382-empty">加载中…</div></div>'
+  +'<div class="qq383-sec"><b>我的歌单</b><span id="qq382MyHint" style="font-size:13px"></span></div>'
+  +'<div id="qq382MyLists"><div class="qq382-empty">加载中…</div></div>'
+  +'<div class="qq383-sec"><b>导入歌单</b></div>'
+  +'<div style="display:flex;gap:9px;padding:0 16px 20px"><input id="qq382Import" placeholder="粘贴 QQ音乐歌单链接" style="flex:1;border:1px solid #e6e6e6;border-radius:999px;padding:10px 14px;outline:0;min-width:0;background:#fff">'
+  +'<button id="qq382ImportBtn" style="color:#31c27c;font-weight:700">导入</button></div>';
+ bindTop();
+ var direct=document.getElementById('qq382Direct'),qq=document.getElementById('qq382Qq');
+ if(direct)direct.onclick=function(){qrDirect383()};if(qq)qq.onclick=function(){qr382('qq')};
  var out=document.getElementById('qq382Out');if(out)out.onclick=function(){try{LSX.removeItem('l_qqmusic_cookie')}catch(e){}playlists=null;toast('QQ音乐已退出');paintMy()};
  var chk=document.getElementById('qq382Check');if(chk)chk.onclick=async function(){
   try{var d=await api('/me',{});toast('QQ音乐登录有效'+(d.nick?'：'+d.nick:''))}catch(e){toast('QQ音乐登录可能过期了，重新扫码一次')}};
+ document.getElementById('qq383Fav').onclick=function(){
+  var el=document.getElementById('qq382MyLists');if(el)el.scrollIntoView({behavior:'smooth'})};
+ document.getElementById('qq383Local').onclick=function(){
+  var el=document.getElementById('qq382Import');if(el){el.scrollIntoView({behavior:'smooth'});el.focus()}};
+ document.getElementById('qq383Audio').onclick=function(){search382('有声书')};
+ document.getElementById('qq383Bought').onclick=function(){
+  if(sess()){var c=document.getElementById('qq382Check');if(c)c.click()}
+  else toast('先扫码登录 QQ音乐')};
  document.getElementById('qq382ImportBtn').onclick=function(){
   var v=document.getElementById('qq382Import').value.trim();
   var m=v.match(/playlist\/(\d+)/)||v.match(/[?&]id=(\d+)/)||v.match(/^(\d{5,})$/);
   if(m)openList({id:m[1],name:'导入的歌单',count:0});else toast('粘贴 QQ音乐歌单链接（带 playlist/数字）')};
  loadPlaylists().then(function(pls){if(view!=='my')return;
   var el=document.getElementById('qq382MyLists'),hint=document.getElementById('qq382MyHint');
-  if(!sess()){el.innerHTML='<div class="qq382-empty">登录后这里显示你的歌单</div>';return}
-  hint.textContent=pls.length+' 个';
+  var rec=document.getElementById('qq383Recent'),favN=document.getElementById('qq383FavN');
+  if(!sess()){el.innerHTML='<div class="qq382-empty">登录后这里显示你的歌单</div>';
+   rec.innerHTML='<div class="qq382-empty">登录后显示</div>';return}
+  hint.textContent=pls.length+' 个';if(favN)favN.textContent=pls.length||'';
+  rec.innerHTML=pls.length?pls.map(function(pl,i){return '<button class="qq383-card" data-pl="'+i+'">'
+   +(pl.cover?'<img src="'+esc382(pl.cover)+'" alt="">':'<span class="ph">♫</span>')
+   +'<p>歌单</p><small>'+esc382(pl.name)+'</small></button>'}).join('')
+   :'<div class="qq382-empty">还没有歌单</div>';
   el.innerHTML=pls.length?pls.map(function(pl,i){return '<button class="qq382-song" data-pl="'+i+'">'
    +(pl.cover?'<img src="'+esc382(pl.cover)+'" alt="">':'<img alt="">')
    +'<span class="t"><b>'+esc382(pl.name)+'</b><span>'+(pl.count||0)+' 首</span></span><span style="color:#c3c7cc">›</span></button>'}).join('')
-   :'<div class="qq382-empty">没有歌单（微信登录若没公开歌单也会这样，去 QQ音乐设置里公开歌单）</div>';
-  el.querySelectorAll('[data-pl]').forEach(function(b){b.onclick=function(){openList(pls[+b.dataset.pl])}});
+   :'<div class="qq382-empty">没有歌单（去 QQ音乐设置里公开歌单）</div>';
+  box.querySelectorAll('[data-pl]').forEach(function(b){b.onclick=function(){openList(pls[+b.dataset.pl])}});
  });
 }
+
 async function qr382(channel){
+ m383Close();
  var box=document.getElementById('qq382QrBox');box.innerHTML='<div class="qq382-qr"><p>正在生成二维码…</p></div>';
  try{var d=await api('/qr',{channel:channel});qrImg382=d.img;
   box.innerHTML='<div class="qq382-qr"><img src="'+esc382(d.img)+'" alt=""><p id="qq382QrMsg">'
@@ -39088,8 +39216,8 @@ async function qr382(channel){
   document.getElementById('qq382SaveQr').onclick=async function(){
    try{var r=await fetch(qrImg382),b=await r.blob(),a=document.createElement('a');
     a.href=URL.createObjectURL(b);a.download='qqmusic-qr.png';a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);toast('二维码已保存，去微信/QQ 从相册扫')}
-   catch(e){window.open(qrImg382,'_blank');toast('长按图片保存，再去微信/QQ 从相册扫')}};
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);toast('二维码已保存，去 QQ 从相册扫')}
+   catch(e){window.open(qrImg382,'_blank');toast('长按图片保存，再去 QQ 从相册扫')}};
   clearInterval(qrTimer382);var tries=0;
   qrTimer382=setInterval(async function(){tries++;
    var msg=document.getElementById('qq382QrMsg');
@@ -39104,10 +39232,170 @@ async function qr382(channel){
   },2500);
  }catch(e){box.innerHTML='<div class="qq382-qr"><p>生成二维码失败：'+esc382(e.message)+'<br>后端还没更新时会出现这个，把新的 Worker 代码贴上再试</p></div>'}
 }
-function paintNav(){scr.querySelectorAll('#qq382Nav button').forEach(function(b){
- b.classList.toggle('on',b.dataset.v===view||(view==='list'&&b.dataset.v==='home'))})}
+
+/*383 QQ音乐直扫:浏览器直连 wss://mu.y.qq.com MQTT5 订阅 management.qrcode_login/{id},
+  状态推送 scanned/canceled/timeout/cookies;cookies 里是一次性 token,经后端换正式凭据。
+  后端只建码(CreateQRCode)与换票(Login),不存凭据。*/
+var mqtt383=null;
+function m383Var(n){var a=[];do{var b=n%128;n=Math.floor(n/128);if(n)b|=128;a.push(b)}while(n);return a}
+function m383Str(s){var e=new TextEncoder().encode(String(s));return[e.length>>8,e.length&255].concat(Array.from(e))}
+function m383Props(pairs,auth){var b=[];if(auth)b=b.concat([21],m383Str(auth));
+ (pairs||[]).forEach(function(p){b=b.concat([38],m383Str(p[0]),m383Str(p[1]))});
+ return m383Var(b.length).concat(b)}
+function m383Pkt(head,body){return new Uint8Array([head].concat(m383Var(body.length),body))}
+function m383Connect(qid){var cid=String(Date.now())+Math.floor(Math.random()*9000+1000);
+ var body=m383Str('MQTT').concat([5,2,0,45],
+  m383Props([['tmeAppID','qqmusic'],['business','management'],['hashTag',qid],
+   ['clientTag','management.user'],['userID',qid]],'pass'),m383Str(cid));
+ return m383Pkt(0x10,body)}
+function m383Subscribe(qid){var body=[0,1].concat(
+  m383Props([['authorization','tmelogin'],['pubsub','unicast']]),
+  m383Str('management.qrcode_login/'+qid),[1]);
+ return m383Pkt(0x82,body)}
+function m383ReadVar(buf,pos){var v=0,mult=1;while(pos<buf.length){var b=buf[pos++];v+=(b&127)*mult;
+ if(!(b&128))return[v,pos];mult*=128;if(mult>268435456)break}return[null,pos]}
+function m383ReadStr(buf,pos){if(pos+2>buf.length)return['',buf.length];
+ var len=(buf[pos]<<8)|buf[pos+1];pos+=2;
+ return[new TextDecoder().decode(buf.slice(pos,pos+len)),pos+len]}
+function m383SkipProp(buf,pos,id){
+ var byteIds={1:1,23:1,25:1,36:1,37:1,40:1,41:1,42:1};
+ var twoIds={19:1,33:1,34:1,35:1};
+ var fourIds={2:1,17:1,24:1,39:1};
+ var strIds={3:1,8:1,18:1,21:1,26:1,28:1,31:1};
+ var binIds={9:1,22:1};
+ if(byteIds[id])return pos+1;
+ if(twoIds[id])return pos+2;
+ if(fourIds[id])return pos+4;
+ if(id===11){var r=m383ReadVar(buf,pos);return r[1]}
+ if(strIds[id]||binIds[id]){var s=m383ReadStr(buf,pos);return s[1]}
+ return buf.length}
+function m383PropsParse(buf,pos){
+ var out={user:{}};var r=m383ReadVar(buf,pos);if(r[0]==null)return[out,buf.length];
+ var end=Math.min(buf.length,r[1]+r[0]);pos=r[1];
+ while(pos<end){var ir=m383ReadVar(buf,pos);if(ir[0]==null)break;var id=ir[0];pos=ir[1];
+  if(id===38){var k=m383ReadStr(buf,pos);var v=m383ReadStr(buf,k[1]);out.user[k[0]]=v[0];pos=v[1]}
+  else if(id===28){var s=m383ReadStr(buf,pos);out.serverReference=s[0];pos=s[1]}
+  else pos=m383SkipProp(buf,pos,id)}
+ return[out,end]}
+function m383Decode(buf){
+ var packets=[],pos=0;
+ while(pos<buf.length){
+  var head=buf[pos];var lr=m383ReadVar(buf,pos+1);
+  if(lr[0]==null)break;
+  var start=lr[1],end=start+lr[0];
+  if(end>buf.length)break;
+  var body=buf.slice(start,end),type=head>>4;
+  if(type===2){var pr=m383PropsParse(body,2);
+   packets.push({type:'connack',reason:body[1],serverReference:pr[0].serverReference||''})}
+  else if(type===9){var pr2=m383PropsParse(body,2);
+   packets.push({type:'suback',reasons:Array.from(body.slice(pr2[1]))})}
+  else if(type===3){var qos=(head>>1)&3;var tr=m383ReadStr(body,0);var p=tr[1],pid=0;
+   if(qos>0){pid=(body[p]<<8)|body[p+1];p+=2}
+   var pr3=m383PropsParse(body,p);
+   packets.push({type:'publish',topic:tr[0],qos:qos,packetId:pid,
+    user:pr3[0].user,payload:body.slice(pr3[1])})}
+  else if(type===14)packets.push({type:'disconnect',reason:body[0]||0});
+  else if(type===13)packets.push({type:'pingresp'});
+  pos=end}
+ return{packets:packets,rest:buf.slice(pos)}}
+function m383Close(){if(mqtt383){try{mqtt383.close()}catch(e){}mqtt383=null}}
+async function qrDirect383(){
+ var box=document.getElementById('qq382QrBox');
+ box.innerHTML='<div class="qq382-qr"><p>正在生成二维码…</p></div>';
+ m383Close();clearInterval(qrTimer382);
+ try{
+  var d=await api('/qr',{channel:'qqmusic'});
+  if(d.channel!=='qqmusic'||!d.key)throw Error('后端还没更新到直扫版，把新的 Worker 代码贴上再试');
+  var qid=String(d.key);qrImg382=d.img;
+  box.innerHTML='<div class="qq382-qr"><img src="'+esc382(d.img)+'" alt="">'
+   +'<p id="qq382QrMsg">请用 QQ音乐扫一扫扫这个码并确认<br>'
+   +'同一台手机：先保存二维码，再打开 QQ音乐扫一扫从相册选；也可以长按图片保存</p>'
+   +'<button id="qq382SaveQr" style="padding:9px 18px;border-radius:999px;border:1px solid #bfe9d2;color:#1db954;background:#fff">保存二维码</button> '
+   +'<button id="qq382OpenQqm" style="padding:9px 18px;border-radius:999px;border:0;background:#31c27c;color:#fff;font-weight:700">打开QQ音乐</button></div>';
+  var msg=function(t){var el=document.getElementById('qq382QrMsg');if(el)el.textContent=t};
+  document.getElementById('qq382SaveQr').onclick=async function(){
+   try{var r=await fetch(qrImg382),b=await r.blob(),a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='qqmusic-qr.png';a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+    toast('二维码已保存，打开QQ音乐扫一扫从相册选')}
+   catch(e){toast('长按二维码图片保存，再去QQ音乐扫一扫从相册选')}};
+  document.getElementById('qq382OpenQqm').onclick=function(){
+   try{window.location.href='qqmusic://'}catch(e){}};
+  var done=false,exchanging=false,redirects=0,ping=null,ws=null;
+  var finish=function(){done=true;if(ping)clearInterval(ping);m383Close()};
+  var fail=function(t){if(done)return;finish();msg(t)};
+  var expiry=setTimeout(function(){fail('二维码过期了，重新点「QQ音乐扫码登录」')},5*60*1000);
+  var connect=function(path){
+   if(done)return;
+   var buf=new Uint8Array(0);
+   try{ws=new WebSocket('wss://mu.y.qq.com'+path,['mqtt'])}catch(e){
+    fail('直扫通道没连上，重新点一次；还不行先用手机QQ扫码');return}
+   mqtt383={close:function(){try{ws.send(new Uint8Array([0xe0,0]))}catch(e){}
+     try{ws.close()}catch(e){}}};
+   ws.binaryType='arraybuffer';
+   ws.onopen=function(){try{ws.send(m383Connect(qid))}catch(e){}};
+   ws.onmessage=function(ev){
+    var chunk=new Uint8Array(ev.data);
+    var merged=new Uint8Array(buf.length+chunk.length);
+    merged.set(buf);merged.set(chunk,buf.length);
+    var dec;try{dec=m383Decode(merged)}catch(e){return}
+    buf=dec.rest;
+    dec.packets.forEach(function(pk){
+     if(done)return;
+     if(pk.type==='connack'){
+      if(pk.reason===0){try{ws.send(m383Subscribe(qid))}catch(e){}
+       if(ping)clearInterval(ping);
+       ping=setInterval(function(){try{ws.send(new Uint8Array([0xc0,0]))}catch(e){}},22000)}
+      else if((pk.reason===156||pk.reason===157)&&pk.serverReference&&redirects<3){
+       redirects++;if(ping)clearInterval(ping);
+       try{ws.onclose=null;ws.close()}catch(e){}
+       connect('/ws/handshake/'+pk.serverReference)}
+      else fail('直扫通道被拒绝（'+pk.reason+'），重新点一次；还不行先用手机QQ扫码');
+     }else if(pk.type==='suback'){
+      if(pk.reasons.some(function(c){return c>=128}))
+       fail('直扫通道订阅失败，重新点一次；还不行先用手机QQ扫码');
+     }else if(pk.type==='publish'){
+      if(pk.qos===1&&pk.packetId)
+       try{ws.send(new Uint8Array([0x40,2,pk.packetId>>8,pk.packetId&255]))}catch(e){}
+      var type=pk.user&&pk.user.type;
+      if(type==='scanned')msg('已扫码，请在 QQ音乐里确认登录');
+      else if(type==='canceled'){clearTimeout(expiry);fail('已在 QQ音乐里取消，重新点扫码')}
+      else if(type==='timeout'){clearTimeout(expiry);fail('二维码过期了，重新点「QQ音乐扫码登录」')}
+      else if(type==='cookies'&&!exchanging){
+       exchanging=true;msg('已确认，正在登录…');
+       var payload={};try{payload=JSON.parse(new TextDecoder().decode(pk.payload))}catch(e){}
+       var ck=payload.cookies||{};
+       var val=function(x){return x&&typeof x==='object'?x.value:x};
+       var uin=val(ck.qqmusic_uin)||val(ck.uin)||payload.uin||'';
+       var token=val(ck.qqmusic_key)||val(ck.qm_keyst)||payload.musickey||'';
+       api('/qr/exchange',{key:qid,uin:String(uin),token:String(token)}).then(function(s){
+        clearTimeout(expiry);finish();
+        if(s.session){try{LSX.setItem('l_qqmusic_cookie',JSON.stringify(s.session))}catch(e){}
+         playlists=null;toast('QQ音乐登录成功');paintMy()}
+        else msg('登录换票失败，重新点扫码');
+       }).catch(function(e){clearTimeout(expiry);
+        fail('登录换票失败：'+e.message+'，重新点扫码')});
+      }
+     }else if(pk.type==='disconnect'){
+      fail('直扫通道被断开，重新点一次；还不行先用手机QQ扫码');
+     }
+    })};
+   ws.onerror=function(){};
+   ws.onclose=function(){if(!done&&!exchanging)
+    fail('直扫通道没连上，重新点一次；还不行先用手机QQ扫码')};
+  };
+  connect('/ws/handshake');
+ }catch(e){box.innerHTML='<div class="qq382-qr"><p>生成二维码失败：'+esc382(e.message)+'</p></div>'}
+}
+function paintNav(){var seenFind=false;
+ scr.querySelectorAll('#qq382Nav button').forEach(function(b){
+  var on=b.dataset.v===view||(view==='list'&&b.dataset.v==='home');
+  if(view==='find'&&b.dataset.v==='find'){on=!seenFind;seenFind=true}
+  b.classList.toggle('on',on)})}
 function paint(){paintNav();if(view==='home')paintHome();else if(view==='find')paintFind();else if(view==='my')paintMy()}
-scr.querySelectorAll('#qq382Nav button').forEach(function(b){b.onclick=function(){view=b.dataset.v;paint()}});
+scr.querySelectorAll('#qq382Nav button').forEach(function(b){b.onclick=function(){
+ if(b.dataset.v==='brush'){if(curSong()&&curSong().qq)openPlayer();else search382('热门');return}
+ view=b.dataset.v;paint()}});
 function curSong(){try{return window.__curSong||musicTracks[trackIndex]||null}catch(e){return window.__curSong||null}}
 function fmt382(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 function openPlayer(){document.getElementById('qq382Player').classList.add('on');sync382()}
@@ -39115,7 +39403,7 @@ function sync382(){
  var s=curSong(),mini=document.getElementById('qq382Mini');
  if(s&&s.qq){mini.classList.add('on');
   document.getElementById('qq382MiniImg').src=(s.al&&s.al.picUrl)||'';
-  document.getElementById('qq382MiniT').textContent=s.name||'';
+  document.getElementById('qq382MiniT').textContent=(s.name||'')+' - '+(s.ar||[]).map(function(a){return a.name}).join('/');
   document.getElementById('qq382MiniA').textContent=(s.ar||[]).map(function(a){return a.name}).join(' / ');
  }else mini.classList.remove('on');
  var playing=false;try{playing=!audio.paused&&!audio.ended}catch(e){}
@@ -39124,6 +39412,8 @@ function sync382(){
  document.getElementById('qq382Pp').textContent=playing?'❚❚':'▶';
  if(s){document.getElementById('qq382Pt').textContent=s.name||'';
   document.getElementById('qq382Pa').textContent=(s.ar||[]).map(function(a){return a.name}).join(' / ');
+  var pt=document.getElementById('qq383Pt');if(pt)pt.textContent=s.name||'';
+  var pa=document.getElementById('qq383Pa');if(pa)pa.textContent=(s.ar||[]).map(function(a){return a.name}).join('/');
   var cover=(s.al&&s.al.picUrl)||'';
   document.getElementById('qq382Cover').src=cover;
   document.getElementById('qq382Pbg').style.backgroundImage=cover?'url("'+cover+'")':'none'}
@@ -39149,6 +39439,16 @@ document.getElementById('qq382MiniNext').onclick=function(e){e.stopPropagation()
 document.getElementById('qq382Prev').onclick=function(){step382(-1)};
 document.getElementById('qq382Bar').onclick=function(e){try{var r=e.currentTarget.getBoundingClientRect();
  if(audio.duration)audio.currentTime=(e.clientX-r.left)/r.width*audio.duration}catch(_){}sync382()};
+var loopBtn=document.getElementById('qq383Loop');
+if(loopBtn)loopBtn.onclick=function(){try{audio.loop=!audio.loop;
+ loopBtn.style.color=audio.loop?'#31c27c':'#fff';toast(audio.loop?'单曲循环开':'单曲循环关')}catch(e){}};
+var queueBtn=document.getElementById('qq383Queue');
+if(queueBtn)queueBtn.onclick=function(){document.getElementById('qq382Player').classList.remove('on');
+ view='home';paint()};
+var heartBtn=document.getElementById('qq383MiniHeart');
+if(heartBtn)heartBtn.onclick=function(e){e.stopPropagation();
+ try{if(typeof openMusicInvitePick==='function'){openMusicInvitePick();return}}catch(_){}
+ try{setScreen('musicScreen')}catch(_){}};
 document.getElementById('qq382Together').onclick=function(){
  try{if(typeof openMusicInvitePick==='function'){openMusicInvitePick();return}}catch(e){}
  try{setScreen('musicScreen')}catch(e){}};
@@ -39158,7 +39458,7 @@ new MutationObserver(function(){if(scr.classList.contains('active')){paint();syn
 window.__qq382={paint:paint,openPlayer:openPlayer};
 })();
 
-/*SY_MAIN_END_20270101-382*/
+/*SY_MAIN_END_20270101-383*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -39234,7 +39534,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-382',SY_SW_VER=541;
+var SY_VERSION='20261226-383',SY_SW_VER=542;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
