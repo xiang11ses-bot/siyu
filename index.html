@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-377">
+<meta name="sy-version" content="20261226-378">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -38648,7 +38648,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-377*/
+/*SY_MAIN_END_20270101-378*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -38724,7 +38724,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-377',SY_SW_VER=536;
+var SY_VERSION='20261226-378',SY_SW_VER=537;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -44817,10 +44817,21 @@ function kbClosed353(ed){
   var vk371c=navigator.virtualKeyboard;
   var kbStillOpen371=!!((focusInfo.ih0&&ih369&&focusInfo.ih0-ih369>80)||
    (vk371c&&vk371c.boundingRect&&vk371c.boundingRect.height>80&&Date.now()<=vkTrustUntil371));
+  /*378 早上369/370收起判定挡键盘:vv还比真全高矮键盘级=键盘实测还开着,
+    长高误判/点空白误判留下的closed353一律作废,不许顶回全高让输入栏沉到键盘后;
+    残留工具栏级矮值(<200)不触发,收起回全高照常*/
+  if(vv369&&focusInfo.full0369&&(focusInfo.full0369-vv369.height)>Math.max(200,focusInfo.full0369*0.24)&&!(vv369.scale>1.05)){
+   if(focusInfo.closed353){focusInfo.closed353=false;focusInfo.closedVv369=0;focusInfo.overlay=false;focusInfo.shrinkSeen=true}
+   if(!focusInfo.minVv370||vv369.height<focusInfo.minVv370)focusInfo.minVv370=vv369.height;
+   return false}
   /*370 几何从聚焦期间最低值长回>80=键盘已收;overlay误判也清(369排除overlay正是白空白根源)*/
+  /*378 长高>80 alone不算收起:切表情/键盘面板、动画回稳时键盘还开着vv也会长高>80,
+    误判closed353把输入栏锁在键盘后;长高且距真全高已不矮键盘级才算收起*/
   if(!focusInfo.closed353&&!kbStillOpen371&&(focusInfo.overlay||focusInfo.shrinkSeen||focusInfo.kbOpen369||focusInfo.ihShrink353)&&
-     ((vv369&&focusInfo.minVv370&&vv369.height>focusInfo.minVv370+80)||
-      (ih369&&focusInfo.minIh370&&ih369>focusInfo.minIh370+80))){
+     ((vv369&&focusInfo.minVv370&&vv369.height>focusInfo.minVv370+80&&
+       (!focusInfo.full0369||(focusInfo.full0369-vv369.height)<=Math.max(180,focusInfo.full0369*0.22)))||
+      (ih369&&focusInfo.minIh370&&ih369>focusInfo.minIh370+80&&
+       (!focusInfo.full0369||(focusInfo.full0369-ih369)<=Math.max(180,focusInfo.full0369*0.22))))){
    focusInfo.closed353=true;focusInfo.overlay=false;
    focusInfo.closedVv369=vv369?vv369.height:0;return true}
   if(vv369&&vv369.height&&( !focusInfo.minVv370||vv369.height<focusInfo.minVv370))focusInfo.minVv370=vv369.height;
@@ -44840,8 +44851,12 @@ function kbClosed353(ed){
     焦点还留在输入框也判收起,清 overlay,不再把整机压在矮高度露桌面/紫底*/
   if(!kbStillOpen371&&(focusInfo.shrinkSeen||focusInfo.kbOpen369||focusInfo.ihShrink353)&& /*369 overlay估计时vv本就没缩,不拿vv全高当收起信号;371 ih/vk实测开着时vv全高也不算收起*/
      ((vv369&&focusInfo.full0369&&vv369.height>=focusInfo.full0369-60)||
-      (vv369&&focusInfo.vvH0&&vv369.height>focusInfo.vvH0+80)||
-      (focusInfo.ih0&&ih369>focusInfo.ih0+80))){
+      /*378 比聚焦时基线长高>80也要距真全高不矮键盘级,否则键盘开着点第二框后
+        面板/候选栏变矮的长高会误判收起,输入栏沉到键盘后*/
+      (vv369&&focusInfo.vvH0&&vv369.height>focusInfo.vvH0+80&&
+       (!focusInfo.full0369||(focusInfo.full0369-vv369.height)<=Math.max(180,focusInfo.full0369*0.22)))||
+      (focusInfo.ih0&&ih369>focusInfo.ih0+80&&
+       (!focusInfo.full0369||(focusInfo.full0369-ih369)<=Math.max(180,focusInfo.full0369*0.22))))){
    focusInfo.closed353=true;focusInfo.overlay=false;
    focusInfo.closedVv369=vv369?vv369.height:0;return true}
   var vk=navigator.virtualKeyboard;
