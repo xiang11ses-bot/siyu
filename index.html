@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-378">
+<meta name="sy-version" content="20261226-379">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -15171,7 +15171,7 @@ const STALE_DEF=[
 ];
 const isStale=Array.isArray(saved)&&STALE_DEF.some(d=>JSON.stringify(d)===JSON.stringify(saved));
 if(!isStale&&Array.isArray(saved)&&(saved.length===2||saved.length===3)&&saved.every(Array.isArray)){
-saved.forEach((p,i)=>p.forEach(id=>{if(APPS[id]&&!seen.has(id)){seen.add(id);pages[i].push(id)}}));
+saved.forEach((p,i)=>p.forEach(id=>{if(id!=='cnm'&&APPS[id]&&!seen.has(id)){seen.add(id);pages[i].push(id)}}));
 }
 /* 每页最多两排（8 个）：超出的图标移到还有空位的页，避免第三排被 pager 裁掉看不见 */
 const room=prefer=>{const order=[prefer,2,1,0].filter((v,i,a)=>a.indexOf(v)===i);return order.find(i=>pages[i].length<8)};
@@ -15223,7 +15223,7 @@ function wgIsHbK(k){return k==='hb'||String(k||'').startsWith('hb#')}
 function wgLayoutBase(k){return wgIsHbK(k)?'hb':wgBaseK(k)}
 function wgNewInstId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 const freeSize=k=>{const b=wgLayoutBase(k);return b==='hb'||['wg:couple','wg:quote','wg:lovely','wg:loadscript','wg:heartavs','wg:cinema','wg:moru','wg:threads'].includes(b)?[4,2]:b.startsWith('wg:')?[2,2]:b.startsWith('home:')?[2,1]:[1,1]};
-const WG_REMOVED=[]; /* 私屿保留塔罗/字卡/心情小组件 */
+const WG_REMOVED=['app:cnm']; /*379 cnm只是气泡配置不是桌面App,真一起看是cinema;旧布局app:cnm假图标清掉。私屿保留塔罗/字卡/心情小组件*/
 function freeDefault(){
  const pages=[[],[],[]];const legacy=loadLayout();
  const put=(pg,k,x,y)=>{const[w,h]=freeSize(k);pages[pg].push({k,x,y,w,h})};
@@ -38648,7 +38648,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-378*/
+/*SY_MAIN_END_20270101-379*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -38724,7 +38724,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-378',SY_SW_VER=537;
+var SY_VERSION='20261226-379',SY_SW_VER=538;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
