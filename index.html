@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-379">
+<meta name="sy-version" content="20261226-380">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -38648,7 +38648,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-379*/
+/*SY_MAIN_END_20270101-380*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -38724,7 +38724,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-379',SY_SW_VER=538;
+var SY_VERSION='20261226-380',SY_SW_VER=539;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -52269,14 +52269,59 @@ function guide278(){
   }
  }catch(e){}}
 window.__notifyGuide278=guide278;
+/*380 通知标名/头像/路由按实际App:以前banner278写死App名且不传头像(inNotice用预设图)*/
+var LB380={wx:'微信',im:'iMessage',moru:'moru',cx:'传讯',th:'Threads',ig:'Instagram',wb:'微博私信',grp:'群聊',zhenyu:'枕语',dy:'抖音',xhs:'小红书'};
+var IC380={wx:'💬',im:'💬',moru:'🫧',cx:'✉',th:'🧵',ig:'📷',wb:'🔴',grp:'💬',zhenyu:'💬',dy:'🎵',xhs:'📕'};
+function av380(app,key){
+ try{
+  var cid=String(key||'').replace(/^c:/,'');
+  if(app==='zhenyu'&&typeof zyChar==='function'){var zc=zyChar(cid);if(zc&&zc.avatar)return zc.avatar}
+  var fb='';
+  try{
+   if(typeof charById==='function'&&typeof cAvatar==='function'){var ch=charById(cid);if(ch)fb=cAvatar(ch)}
+  }catch(e){}
+  if(!fb){try{
+   if(app==='moru'&&typeof moruPetAv==='function')fb=moruPetAv();
+   else if(app==='cx'&&typeof cxPetAv==='function')fb=cxPetAv();
+   else if(app==='th'&&typeof thPetAv==='function')fb=thPetAv();
+   else if(app==='ig'&&typeof igAv==='function')fb=igAv('pet');
+   else if(app==='wb'&&typeof wbAv==='function')fb=wbAv('pet');
+   else if(app==='im'&&typeof imPetAv==='function')fb=imPetAv();
+   else if(typeof petAv==='function')fb=petAv();
+  }catch(e){}}
+  var avName=LB380[app]||app;if(app==='wb')avName='微博';
+  if(typeof av259Get==='function'){
+   var who=(typeof charById==='function'&&charById(cid))?cid:'pet';
+   var v=av259Get(avName,who,fb);if(v)return v;
+  }
+  return fb||'';
+ }catch(e){return ''}
+}
+function open380(app,key){
+ try{
+  if(app==='zhenyu'){if(typeof setScreen==='function')setScreen('zyScreen263');if(window.zy263OpenChat)zy263OpenChat(key||'pet');return}
+  if(typeof openWxThread==='function'&&window.__syOpenNotice&&window.__syOpenNotice!==open380){window.__syOpenNotice(app,key);return}
+  /*自用:以前__syOpenNotice只有枕语分支,其他App点横幅没反应*/
+  if(app==='wx'&&typeof setScreen==='function')setScreen('chatScreen');
+  else if(app==='im'&&typeof setScreen==='function')setScreen('imsgScreen');
+  else if(app==='moru'&&typeof setScreen==='function')setScreen('moruChatScreen');
+  else if(app==='cx'){if(typeof openCxThread==='function')openCxThread();else if(typeof setScreen==='function')setScreen('chuanxunChatScreen')}
+  else if(app==='th'&&typeof setScreen==='function')setScreen('threadsScreen');
+  else if(app==='ig'&&typeof setScreen==='function')setScreen('igChatScreen');
+  else if(app==='wb'){try{wbTab='dm';wbDmContact='pet';wbDetailId=null}catch(e){}if(typeof setScreen==='function')setScreen('weiboScreen');try{if(typeof renderWeibo==='function')renderWeibo()}catch(e){}}
+ }catch(e){}
+}
+window.__syOpenNotice=open380; /*私屿mainApp后跑会以全路由版覆盖;自用无全路由版,留这份*/
 function banner278(title,body,app,key){
  try{if(typeof inNotice==='function'&&!document.hidden){
-  inNotice({app:'私屿',ic:'💬',name:title,text:body,
-   go:function(){try{if(window.__syOpenNotice&&app)__syOpenNotice(app,key)}catch(e){}}});
+  var label=LB380[app]||'';
+  var name=String(title||'').replace(/^【[^】]+】\s*/,'').replace(/\s*发来一条消息$/,'')||label||String(title||'');
+  inNotice({app:label||String(title||''),ic:IC380[app]||'💬',name:name,av:av380(app,key),text:body,
+   go:function(){open380(app,key)}});
   return true}}catch(e){}
  return false}
 function notify278(title,body,app,key){
- title=String(title||'私屿');body=String(body||'');
+ title=String(title||LB380[app]||'消息');body=String(body||'');
  try{
   /* APK:原生強制彈(前台也彈,不等切回來) */
   if(window.SiyuNative&&SiyuNative.showMessage3){
@@ -52286,7 +52331,7 @@ function notify278(title,body,app,key){
  }catch(e){}
  try{
   if('Notification' in window&&Notification.permission==='granted'&&window.syShowNotif){
-   syShowNotif(title,{body:body,data:{app:app,key:key,proactive:1},
+   syShowNotif(title,{body:body,icon:av380(app,key)||undefined,data:{app:app,key:key,proactive:1},
     tag:'sy278-'+(app||'')+'-'+(key||''),renotify:true});
    if(!document.hidden)banner278(title,body,app,key);
    return 'web'}
