@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-375">
+<meta name="sy-version" content="20261226-376">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -3484,6 +3484,12 @@ body{background:#eceef2}
   }
 
 #sySplash.sy-fade{opacity:0;pointer-events:none}
+/*376 开屏全屏:舞台铺满整屏,不再是居中小卡;内容留安全区*/
+#sySplash{max-width:none!important;padding:0!important}
+#tk375Stage{width:100%!important;height:100%!important;min-height:0!important;border-radius:0!important;border:0!important;box-shadow:none!important}
+#tk375Frame{inset:calc(env(safe-area-inset-top,0px) + 10px) 10px calc(env(safe-area-inset-bottom,0px) + 10px);border-radius:26px}
+.tk375-wrap{padding-top:calc(env(safe-area-inset-top,0px) + 40px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 30px)}
+
 
 </style>
 <style id="nb-announce-style">
@@ -38642,7 +38648,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-375*/
+/*SY_MAIN_END_20270101-376*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -38718,7 +38724,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-375',SY_SW_VER=534;
+var SY_VERSION='20261226-376',SY_SW_VER=535;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
