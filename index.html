@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-368">
+<meta name="sy-version" content="20261226-369">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -2468,9 +2468,9 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 .chat-money{max-width:100%}
 .modal-big,.pl-conf-amt{word-break:break-all;overflow-wrap:anywhere}
 /* ===== 主屏幕第二页：小组件页 ===== */
-.widget-page{display:none;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-x pan-y;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:12px;align-content:start;padding:12px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain}
+.widget-page{display:none;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:12px;align-content:start;padding:12px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain}
 .widget-page>*{min-height:max-content}
-.pager{touch-action:pan-x}
+.pager{touch-action:pan-y} /*369 横向归JS翻页,pan-x会让原生横滑抢手势滑一半停*/
 .pager .page .app-grid{gap:16px 10px;padding:12px 0 8px}
 /* 图标靠下对齐：pager 高度由排数最多的页决定，排数少的页图标贴着圆点/dock，不悬在上面 */
 .pager .page{display:flex;flex-direction:column}
@@ -2507,7 +2507,7 @@ body.app-active[data-screen="icityScreen"]:has(#icityScreen.ic-dark) .statusbar{
 #homePet{-webkit-user-drag:none}
 
 /* 桌面滑页性能 v2：滑页中暂停桌面全部动画、图标阴影降级，避免每帧重绘 */
-.pager{touch-action:pan-x}
+.pager{touch-action:pan-y} /*369 横向归JS翻页,pan-x会让原生横滑抢手势滑一半停*/
 /*349*/
 
 
@@ -14668,19 +14668,19 @@ __dotsPage=-1;updateDots();
 }
 let __dotsPage=-1;function paintDots(p){if(p===__dotsPage)return;__dotsPage=p;[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===p))}
 let __deskClsPage=-1;
-let __syP1Last=-1;function __syP1Sync(){const hs=$('homeScreen');if(!hs)return;const w=Math.max(1,pager.clientWidth),x=Math.max(0,Math.min(w,pager.scrollLeft));if(Math.abs(x-__syP1Last)<0.5)return;__syP1Last=x;var __o=String(Math.round((1-x/w)*100)/100),__t=Math.round(-x)+'px';hs.querySelectorAll('.pet-stage,.home-widgets').forEach(function(el){el.style.setProperty('--sy-p1',__o);el.style.setProperty('--sy-p1x',__t)})/*345*/}
+let __syP1Last=-1,__syP1Els369=null;function __syP1Sync(){const hs=$('homeScreen');if(!hs)return;const w=Math.max(1,pager.clientWidth),x=Math.max(0,Math.min(w,pager.scrollLeft));if(Math.abs(x-__syP1Last)<0.5)return;__syP1Last=x;var __o=String(Math.round((1-x/w)*100)/100),__t=Math.round(-x)+'px';(__syP1Els369&&__syP1Els369.length&&__syP1Els369[0].isConnected?__syP1Els369:(__syP1Els369=[...hs.querySelectorAll('.pet-stage,.home-widgets')])).forEach(function(el){el.style.setProperty('--sy-p1',__o);el.style.setProperty('--sy-p1x',__t)})/*345*/ /*369 缓存节点减滑页重排*/}
 function __syCaptureStandee(){const hs=$('homeScreen');if(!hs||hs.classList.contains('paging-full'))return;const pet=hs.querySelector('.pet-stage'),hw=hs.querySelector('.home-widgets');if(pet&&pet.offsetHeight>0){hs.style.setProperty('--sy-pet-top',pet.offsetTop+'px');hs.style.setProperty('--sy-pet-h',pet.offsetHeight+'px')}if(hw&&hw.offsetHeight>0){hs.style.setProperty('--sy-hw-top',hw.offsetTop+'px');hs.style.setProperty('--sy-hw-h',hw.offsetHeight+'px')}}
 let __pgScrolling=false;
 function applyDeskPageClass(force){const p=curPage(),hs=$('homeScreen');paintDots(p);__syP1Sync();if(!hs)return;hs.dataset.page=p;const __db=$('delPageBtn');if(__db){__db.disabled=deskPageCount()<=3||p<=0;__db.style.display=p<=0?'none':''}if(__pgScrolling&&!force)return;__deskClsPage=p;__deskIntent=p;hs.classList.toggle('p2',p===1);hs.classList.toggle('p3',p>=2);hs.classList.toggle('desk-full',p>0||!standeeOn());if(p>0)hs.classList.add('paging-full');else if(pager.scrollLeft<4){hs.classList.remove('paging-full');requestAnimationFrame(__syCaptureStandee)}}
 function updateDots(){applyDeskPageClass(true)}
-try{let __pgRaf=0,__pgSettle=0,__pgAlignAt=0,__pgTouch=false;
-let __pgLast357=-1;const __pgDone=()=>{if(__pgTouch){clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260);return}if(Math.abs(pager.scrollLeft-__pgLast357)>1){__pgLast357=pager.scrollLeft;clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,180);return}__pgLast357=-1;__pgScrolling=false;try{$('homeScreen').classList.remove('paging')}catch(_){}clearTimeout(__pgSettle);__pgSettle=0;applyDeskPageClass(true)};/*357 停稳才恢复吸附,不硬写旧页弹回*/
+try{let __pgRaf=0,__pgSettle=0,__pgAlignAt=0,__pgTouch=false,__pgAlign369=0;
+let __pgLast357=-1;const __pgDone=()=>{if(__pgTouch){clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260);return}if(Math.abs(pager.scrollLeft-__pgLast357)>1){__pgLast357=pager.scrollLeft;clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,180);return}const __w369=Math.max(1,pager.clientWidth),__off369=((pager.scrollLeft%__w369)+__w369)%__w369;if(__off369>2&&__w369-__off369>2&&++__pgAlign369<=3){goPage(curPage());clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260);return} /*369 停稳未对齐补齐最近页,不停半页*/__pgAlign369=0;__pgLast357=-1;__pgScrolling=false;try{$('homeScreen').classList.remove('paging')}catch(_){}clearTimeout(__pgSettle);__pgSettle=0;applyDeskPageClass(true)};/*357 停稳才恢复吸附,不硬写旧页弹回*/
 const __pgScroll=()=>{if(Date.now()-__pgAlignAt<120)return;__pgScrolling=true;if(!__pgRaf)__pgRaf=requestAnimationFrame(()=>{__pgRaf=0;const hs=$('homeScreen');try{hs.classList.add('paging')}catch(_){}if(pager.scrollLeft>0&&!hs.classList.contains('paging-full')){__syCaptureStandee();hs.classList.add('paging-full')}__syP1Sync();paintDots(curPage())});clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,260)};
 pager.addEventListener('scroll',__pgScroll,{passive:true});
 let __pgIos=null;/*358 iOS一页翻页:跟手拖,松手只翻一页*/
 pager.addEventListener('touchstart',e=>{__pgTouch=true;clearTimeout(__pgSettle);__syCaptureStandee();__syP1Sync();__pgIos=null;try{if(e.touches.length!==1)return;if($('homeScreen').classList.contains('editing'))return;if(typeof drag!=='undefined'&&drag)return;const t=e.touches[0];__pgIos={x:t.clientX,y:t.clientY,dx:0,left:pager.scrollLeft,page:curPage(),lock:0,w:Math.max(1,pager.clientWidth),lx:t.clientX,lt:Date.now(),vel:0}}catch(_){}},{passive:true});
-pager.addEventListener('touchmove',e=>{if(!__pgIos||e.touches.length!==1)return;try{if($('homeScreen').classList.contains('editing')||(typeof drag!=='undefined'&&drag)){__pgIos=null;pager.style.transform='';return}}catch(_){}const t=e.touches[0],dx=t.clientX-__pgIos.x,dy=t.clientY-__pgIos.y,now=Date.now();if(now>__pgIos.lt){__pgIos.vel=(t.clientX-__pgIos.lx)/(now-__pgIos.lt);__pgIos.lx=t.clientX;__pgIos.lt=now}__pgIos.dx=dx;if(!__pgIos.lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;__pgIos.lock=Math.abs(dx)>Math.abs(dy)*1.2?1:-1}if(__pgIos.lock!==1)return;e.preventDefault();const max=__pgIos.w*(deskPageCount()-1);let target=__pgIos.left-dx;if(target<0){pager.scrollLeft=0;pager.style.transform='translateX('+(-target*0.35)+'px)'}else if(target>max){pager.scrollLeft=max;pager.style.transform='translateX('+(-(target-max)*0.35)+'px)'}else{pager.style.transform='';pager.scrollLeft=target}},{passive:false});
-const __pgTouchEnd=()=>{const sw=__pgIos;__pgIos=null;pager.style.transform='';__pgTouch=false;clearTimeout(__pgSettle);if(sw&&sw.lock===1){const proj=sw.dx+sw.vel*160;goPage(sw.page+(proj<-50?1:proj>50?-1:0))}/*358 只翻一页或回原页*/__pgSettle=setTimeout(__pgDone,260)};pager.addEventListener('touchend',__pgTouchEnd,{passive:true});pager.addEventListener('touchcancel',__pgTouchEnd,{passive:true});
+pager.addEventListener('touchmove',e=>{if(!__pgIos||e.touches.length!==1)return;try{if($('homeScreen').classList.contains('editing')||(typeof drag!=='undefined'&&drag)){__pgIos=null;pager.style.transform='';return}}catch(_){}const t=e.touches[0],dx=t.clientX-__pgIos.x,dy=t.clientY-__pgIos.y,now=Date.now();if(now>__pgIos.lt){__pgIos.vel=__pgIos.vel*0.6+((t.clientX-__pgIos.lx)/(now-__pgIos.lt))*0.4;__pgIos.lx=t.clientX;__pgIos.lt=now} /*369 速度平滑,最后一小段回抖不抵消位移*/__pgIos.dx=dx;if(!__pgIos.lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;__pgIos.lock=Math.abs(dx)>Math.abs(dy)*1.2?1:-1;if(__pgIos.lock===1){try{const __hs369=$('homeScreen');__hs369.classList.add('paging');if(!__hs369.classList.contains('paging-full')){__syCaptureStandee();__hs369.classList.add('paging-full')}}catch(_){}}}if(__pgIos.lock!==1)return;e.preventDefault(); /*369 锁定当下关吸附+切满高,不等scroll事件中途重排*/const max=__pgIos.w*(deskPageCount()-1);let target=__pgIos.left-dx;if(target<0){pager.scrollLeft=0;pager.style.transform='translateX('+(-target*0.35)+'px)'}else if(target>max){pager.scrollLeft=max;pager.style.transform='translateX('+(-(target-max)*0.35)+'px)'}else{pager.style.transform='';pager.scrollLeft=target}},{passive:false});
+const __pgTouchEnd=cancel369=>{const sw=__pgIos;__pgIos=null;pager.style.transform='';__pgTouch=false;clearTimeout(__pgSettle);if(sw&&sw.lock===1){if(cancel369)goPage(curPage());else{const proj=sw.dx+(Date.now()-sw.lt>90?0:sw.vel*160);const flip=Math.abs(sw.dx)>sw.w*0.22?(sw.dx<0?1:-1):(proj<-50?1:proj>50?-1:0);goPage(sw.page+flip)}}/*369 只翻一页或回原页;拖过22%必翻,cancel落最近页不停半页*/__pgSettle=setTimeout(__pgDone,260)};pager.addEventListener('touchend',()=>__pgTouchEnd(false),{passive:true});pager.addEventListener('touchcancel',()=>__pgTouchEnd(true),{passive:true});
 requestAnimationFrame(__syCaptureStandee);
 pager.addEventListener('scrollend',()=>{clearTimeout(__pgSettle);__pgSettle=setTimeout(__pgDone,80)},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()});
@@ -14688,8 +14688,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)__pgDone()}
 let __sw=null;const __hs=$('homeScreen');
 __hs.addEventListener('touchstart',e=>{__sw=null;if((typeof drag!=='undefined'&&drag)||(typeof editing!=='undefined'&&editing)||e.touches.length!==1)return;if(e.target.closest('#pager,#editBar,input,textarea,select'))return;const t=e.touches[0];__sw={x:t.clientX,y:t.clientY,dx:0,left:pager.scrollLeft,page:curPage(),lock:0,w:Math.max(1,pager.clientWidth)}},{passive:true});
 __hs.addEventListener('touchmove',e=>{if(!__sw||e.touches.length!==1)return;const t=e.touches[0],dx=t.clientX-__sw.x,dy=t.clientY-__sw.y;__sw.dx=dx;if(!__sw.lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;__sw.lock=Math.abs(dx)>Math.abs(dy)*1.2?1:-1;if(__sw.lock===1){pager.classList.add('dragging');try{$('homeScreen').classList.add('paging')}catch(_){}window.__sySwipeAt=Date.now()}}if(__sw.lock!==1)return;e.preventDefault();pager.scrollLeft=Math.max(0,Math.min(__sw.w*(deskPageCount()-1),__sw.left-dx))},{passive:false});
-const __swEnd=()=>{if(!__sw)return;const sw=__sw;__sw=null;pager.classList.remove('dragging');if(sw.lock===1){window.__sySwipeAt=Date.now();goPage(Math.abs(sw.dx)>40?sw.page+(sw.dx<0?1:-1):curPage())}else{try{$('homeScreen').classList.remove('paging')}catch(_){}}};
-__hs.addEventListener('touchend',__swEnd,{passive:true});__hs.addEventListener('touchcancel',__swEnd,{passive:true});
+const __swEnd=cancel369=>{if(!__sw)return;const sw=__sw;__sw=null;pager.classList.remove('dragging');if(sw.lock===1){window.__sySwipeAt=Date.now();goPage(cancel369?curPage():(Math.abs(sw.dx)>40?sw.page+(sw.dx<0?1:-1):curPage()))}else{try{$('homeScreen').classList.remove('paging')}catch(_){}}}; /*369 cancel落最近页*/
+__hs.addEventListener('touchend',()=>__swEnd(false),{passive:true});__hs.addEventListener('touchcancel',()=>__swEnd(true),{passive:true});
 __hs.addEventListener('click',e=>{if(window.__sySwipeAt&&Date.now()-window.__sySwipeAt<350){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()}},true);
 }catch(__e){__rep(__e,391)}
 try{let __rzT=0,__rzW=pager.clientWidth;window.addEventListener('resize',()=>{clampMiniCall();clearTimeout(__rzT);__rzT=setTimeout(()=>{const w=pager.clientWidth;if(Math.abs(w-__rzW)<8||__pgScrolling)return;__rzW=w;pager.scrollLeft=curPage()*w;applyDeskPageClass(true)},300)});
@@ -37722,7 +37722,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-368*/
+/*SY_MAIN_END_20270101-369*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -37798,7 +37798,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-368',SY_SW_VER=527;
+var SY_VERSION='20261226-369',SY_SW_VER=528;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -42943,7 +42943,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 .home-screen .widget-page{display:none!important}
 /* 自由格子：touch-action 同時允許橫滑翻頁與縱向捲動，瀏覽器依方向判定，
    不可只寫 pan-y（會擋住橫滑、滑不到第三頁）；編輯模式才 none 給拖放 */
-.pager .page .app-grid.free{height:100%;min-height:0;grid-auto-rows:82px;gap:10px;align-content:start;overflow-y:auto;overflow-x:hidden;padding:12px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.pager .page .app-grid.free{height:100%;min-height:0;grid-auto-rows:82px;gap:10px;align-content:start;overflow-y:auto;overflow-x:hidden;padding:12px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
 .pager .page .app-grid.free::-webkit-scrollbar{display:none}
 .pager .page .app-grid:not(.free){height:100%;align-content:end}
 #homeScreen,#homeScreen *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -42964,7 +42964,7 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 /* 20261221-13 桌面固定空間：每頁列數固定、不縱向捲動，放不下自動到下一頁 */
 .home-screen.desk-full .pager{flex:1;height:auto;min-height:0}
 .pager .page{min-height:0;overflow:hidden}
-.pager .page .app-grid.free{overflow:hidden;touch-action:pan-x;grid-template-rows:repeat(var(--desk-rows,7),80px);grid-auto-rows:80px;padding:10px 0 18px} /* 小组件照自用站行高80px，拖动落位不拉伸 */
+.pager .page .app-grid.free{overflow:hidden;touch-action:pan-y;grid-template-rows:repeat(var(--desk-rows,7),80px);grid-auto-rows:80px;padding:10px 0 18px} /* 小组件照自用站行高80px，拖动落位不拉伸 */
 .standee-switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border:1.5px solid #d9dce6;border-radius:16px;background:linear-gradient(135deg,#fff,#f4f5fa);cursor:pointer;margin:6px 0 12px}
 .standee-switch strong{display:block;font-size:16px;color:#2c2e38}
 .standee-switch small{display:block;margin-top:4px;font-size:12px;line-height:1.5;color:#777b8a}
@@ -43002,9 +43002,9 @@ button img,button svg,a img,a svg{-webkit-user-drag:none;pointer-events:none}
 #homeScreen .pager .page:first-child .app-grid:not(.free){grid-auto-rows:78px;row-gap:10px;align-content:end;padding-top:8px}
 #homeScreen .app-icon{overflow:visible}
 #homeScreen .bdg{top:2px}
-#homeScreen .pager{touch-action:pan-x pan-y}
+#homeScreen .pager{touch-action:pan-y}
 #homeScreen .pager .page{scroll-snap-stop:always!important;contain:layout}
-#homeScreen:not(.editing) .pager .app-icon,#homeScreen:not(.editing) .pager .free-item{touch-action:pan-x pan-y}
+#homeScreen:not(.editing) .pager .app-icon,#homeScreen:not(.editing) .pager .free-item{touch-action:pan-y}
 .cx-list-title{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .free-item>.wg{position:relative}
 </style>
@@ -43687,7 +43687,7 @@ function measure(){
  if(!kbGuess){
   cand=Math.max(cand,probeH());
   if(cap&&cand>cap)cand=cap;
-  if(cap&&maxFull>cap+8)maxFull=0;
+  if(cap&&!ed&&maxFull>cap+8)maxFull=0; /*369 键盘动画中间帧不清记忆全高*/
   if(cand>maxFull)maxFull=cand;
  }
  var full=Math.max(cand,maxFull);
@@ -43696,7 +43696,7 @@ function measure(){
  var kb=!!(ed&&!kbClosed353&&full&&((vv&&(full-vv.height)>Math.max(140,full*0.18))||kbTop156));
  /*358 键盘宽限:失焦瞬间 vv 还矮=键盘还盖着,不撑全高让输入栏掉下去*/
  if(kb)kbGrace358=Date.now()+1800;
- else if(lastKb&&vv&&full&&(full-vv.height)>Math.max(140,full*0.18)&&Date.now()<kbGrace358)kb=true; /*283*/ /*259 offsetTop不當鍵盤*/
+ else if(!ed&&lastKb&&vv&&full&&(full-vv.height)>Math.max(140,full*0.18)&&Date.now()<kbGrace358)kb=true; /*369 宽限只限失焦,已判收起不顶回矮高度*/ /*283*/ /*259 offsetTop不當鍵盤*/
  var target;
  if(kb&&overlayCtx(ed))target=full;
  else if(kb){target=vvb||full;if(kbTop156&&kbTop156<target)target=kbTop156}
@@ -43856,14 +43856,19 @@ function coarseTouch(){
 document.addEventListener('focusin',function(e){
  var ed=editableOf(e.target);if(!ed)return;
  var vv=window.visualViewport;
+ var full0369=0;try{if(window.__na155)full0369=window.__na155.measure().full||0}catch(e){}
+ if(!full0369)full0369=Math.max(window.innerHeight||0,document.documentElement.clientHeight||0);
+ var kbOpen369=!!(vv&&full0369&&(full0369-vv.height)>Math.max(140,full0369*0.18)); /*369 键盘已开着点下一个框:基线是矮值,不能误判覆蓋式键盘*/
  focusInfo={el:ed,t0:Date.now(),ih0:window.innerHeight||0,
-  vvH0:vv?vv.height:0,overlay:false,shrinkSeen:false,
-  ihShrink353:false,vkSeen353:false,closed353:false};
+  vvH0:vv?vv.height:0,overlay:false,shrinkSeen:kbOpen369,
+  ihShrink353:false,vkSeen353:false,closed353:false,
+  full0369:full0369,kbOpen369:kbOpen369,closedVv369:0};
  [450,900].forEach(function(t){setTimeout(function(){
   if(!focusInfo||focusInfo.el!==ed||document.activeElement!==ed)return;
   if(overlayCtx(ed)||focusInfo.overlay||focusInfo.shrinkSeen)return;
   var vv2=window.visualViewport,ih=window.innerHeight||0;
-  var shrunk=(vv2&&focusInfo.vvH0&&focusInfo.vvH0-vv2.height>40)||
+  var shrunk=(vv2&&focusInfo.full0369&&(focusInfo.full0369-vv2.height)>80)|| /*369*/
+             (vv2&&focusInfo.vvH0&&focusInfo.vvH0-vv2.height>40)||
              (focusInfo.ih0&&ih&&focusInfo.ih0-ih>40)||
              (vv2&&focusInfo.ih0&&(focusInfo.ih0-vv2.height)>80);
   if(shrunk){focusInfo.shrinkSeen=true;return}
@@ -43889,7 +43894,22 @@ function kbClosed353(ed){
    现还原到聚焦前;点到 vv 底边以下(键盘开着物理上点不到)。*/
  try{
   if(!ed||!focusInfo||focusInfo.el!==ed)return false;
-  if(focusInfo.closed353)return true;
+  var vv369=window.visualViewport,ih369=window.innerHeight||0;
+  if(focusInfo.closed353){
+   if(vv369&&focusInfo.closedVv369&&vv369.height<focusInfo.closedVv369-80){
+    /*369 收起后 vv 又明显缩下=键盘重开,清已收标记照常贴键盘顶*/
+    focusInfo.closed353=false;focusInfo.closedVv369=0;focusInfo.overlay=false;
+    focusInfo.ih0=ih369;focusInfo.vvH0=vv369.height;return false}
+   return true}
+  /*369 键盘已收几何信号:曾缩/曾覆蓋/聚焦时已开,现 vv 回到真全高附近,
+    或比聚焦时矮基线长高>80(键盘开着点框,收起后 vv/ih 长回来)。
+    焦点还留在输入框也判收起,清 overlay,不再把整机压在矮高度露桌面/紫底*/
+  if((focusInfo.shrinkSeen||focusInfo.kbOpen369||focusInfo.ihShrink353)&& /*369 overlay估计时vv本就没缩,不拿vv全高当收起信号*/
+     ((vv369&&focusInfo.full0369&&vv369.height>=focusInfo.full0369-60)||
+      (vv369&&focusInfo.vvH0&&vv369.height>focusInfo.vvH0+80)||
+      (focusInfo.ih0&&ih369>focusInfo.ih0+80))){
+   focusInfo.closed353=true;focusInfo.overlay=false;
+   focusInfo.closedVv369=vv369?vv369.height:0;return true}
   var vk=navigator.virtualKeyboard;
   if(focusInfo.vkSeen353&&vk&&vk.boundingRect&&vk.boundingRect.height<=80)return true;
   var ih=window.innerHeight||0;
@@ -43898,6 +43918,7 @@ function kbClosed353(ed){
  return false;
 }
 function onViewportChange(){
+ if(focusInfo)kbClosed353(focusInfo.el); /*369 几何恢复当场清 overlay*/
  if(focusInfo){
   var ih353=window.innerHeight||0;
   if(focusInfo.ih0&&ih353&&focusInfo.ih0-ih353>80)focusInfo.ihShrink353=true;
@@ -43924,7 +43945,9 @@ document.addEventListener('pointerdown',function(e){
   if(focusInfo.el===ed353&&focusInfo.closed353){
    var vv353=window.visualViewport;
    focusInfo.closed353=false;focusInfo.ihShrink353=false;focusInfo.vkSeen353=false;
+   focusInfo.overlay=false;focusInfo.shrinkSeen=false;focusInfo.kbOpen369=false;focusInfo.closedVv369=0; /*369*/
    focusInfo.ih0=window.innerHeight||0;focusInfo.vvH0=vv353?vv353.height:0;
+   try{if(window.__na155)focusInfo.full0369=window.__na155.measure().full||focusInfo.full0369}catch(e){}
   }
   return;
  }
@@ -43935,7 +43958,7 @@ document.addEventListener('pointerdown',function(e){
  if(vv353b&&document.activeElement===focusInfo.el){
   var vvb353=Math.round((vv353b.offsetTop||0)+vv353b.height);
   if(full-vvb353>Math.max(140,full*0.18)&&e.clientY>vvb353+10){
-   focusInfo.closed353=true;setTimeout(enforce155,30);
+   focusInfo.closed353=true;focusInfo.overlay=false;focusInfo.closedVv369=vv353b.height;setTimeout(enforce155,30); /*369*/
   }
  }
 },true);
