@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="sy-version" content="20261226-376">
+<meta name="sy-version" content="20261226-377">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f6f7f9">
 <style id="sy-first-paint">/* 网页版全面白屏根治（20261225-26）：首帧就有底色，
@@ -38648,7 +38648,7 @@ setInterval(function(){settings347();syncSettings347();
 },1200);
 })();
 
-/*SY_MAIN_END_20270101-376*/
+/*SY_MAIN_END_20270101-377*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -38724,7 +38724,7 @@ var iv=setInterval(function(){
  *    本次打开不再自动刷；检查请求8秒超时，不会占着检查位让手动检查没反应。
  * 每次发版 bump sw VERSION、SY_SW_VER、SY_VERSION 与 mainApp 尾部 SY_MAIN_END。 */
 (function(){
-var SY_VERSION='20261226-376',SY_SW_VER=535;
+var SY_VERSION='20261226-377',SY_SW_VER=536;
 var checking=false,pendingVer=null,pendingSince=0,updTimer=null,regRef=null,lastCheck=0,reloading=false;
 var bootAt=Date.now(),hiddenAt=0,returnUntil=0,suppressed=false;
 function inBoot(){return Date.now()-bootAt<25000}
@@ -44626,7 +44626,9 @@ function measure(){
  else if(!ed&&lastKb&&vv&&full&&(full-vv.height)>Math.max(140,full*0.18)&&Date.now()<kbGrace358)kb=true; /*369 宽限只限失焦,已判收起不顶回矮高度*/ /*283*/ /*259 offsetTop不當鍵盤*/
  var target;
  if(kb&&overlayCtx(ed))target=full;
- else if(kb){target=vvb||full;if(kbTop156&&kbTop156<target)target=kbTop156}
+ else if(kb){/*377 iOS键盘开时vv.height缩、offsetTop上移,target=offsetTop+height=全高,输入栏留在键盘底下不跟上;认vv可见高,不加offsetTop*/
+  target=(vv&&vv.height&&(full-vv.height)>Math.max(140,full*0.18)&&!(vv.scale>1.05))?Math.round(vv.height):(vvb||full);
+  if(kbTop156&&kbTop156<target)target=kbTop156}
  else target=full; /* 無鍵盤永遠全高:底部不留空白 */
  target=Math.round(target);
  /* 同鍵盤態小抖動忽略防閃;大變化(鍵盤開/收)立刻跟,不凍結 */
@@ -44699,7 +44701,7 @@ if(window.visualViewport){
   enforce();
  });
 }
-document.addEventListener('focusin',function(){setTimeout(enforce,40);setTimeout(enforce,300)});
+document.addEventListener('focusin',function(){setTimeout(enforce,40);setTimeout(enforce,300);setTimeout(enforce,650);setTimeout(enforce,1100)}); /*377 iOS vv resize迟到也跟键盘*/
 /*358 输入栏按钮不抢焦点:点发送/表情键盘不收、输入栏不掉;点击照常*/
 document.addEventListener('pointerdown',function(e){
  try{if(!editable())return;var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;
@@ -44854,6 +44856,10 @@ function onViewportChange(){
  if(focusInfo){
   var ih353=window.innerHeight||0;
   if(focusInfo.ih0&&ih353&&focusInfo.ih0-ih353>80)focusInfo.ihShrink353=true;
+  /*377 iOS只有vv缩:真缩就置shrinkSeen,否则收起判定永远没门、误判也清不掉*/
+  var vv377=window.visualViewport;
+  if(vv377&&focusInfo.full0369&&(focusInfo.full0369-vv377.height)>80)focusInfo.shrinkSeen=true;
+  if(vv377&&focusInfo.vvH0&&(focusInfo.vvH0-vv377.height)>80)focusInfo.shrinkSeen=true;
  }
  if(focusInfo&&focusInfo.overlay){
   var vv=window.visualViewport,ih=window.innerHeight||0;
@@ -44877,7 +44883,14 @@ if(navigator.virtualKeyboard&&navigator.virtualKeyboard.addEventListener)
  try{var vk=navigator.virtualKeyboard;
   if(vk&&vk.boundingRect&&vk.boundingRect.height>80){
    vkTrust371(vk.boundingRect.height);
-   if(focusInfo)focusInfo.closed353=false}}catch(e){}},true)});
+   if(focusInfo)focusInfo.closed353=false}
+  /*377 打字=键盘真开着:iOS无vk,vv/ih任一实测缩就撤销误判收起并校高,输入栏跟上键盘*/
+  if(focusInfo&&focusInfo.closed353){
+   var vv377b=window.visualViewport,ih377=window.innerHeight||0;
+   if((vv377b&&focusInfo.full0369&&(focusInfo.full0369-vv377b.height)>80)||
+      (focusInfo.ih0&&ih377&&focusInfo.ih0-ih377>80)){
+    focusInfo.closed353=false;focusInfo.shrinkSeen=true;enforce155()}}
+ }catch(e){}},true)});
 /* 覆蓋模式下點到鍵盤估算區以下(鍵盤若還開著點不到頁面;點得到=鍵盤已收) → 還原全高 */
 document.addEventListener('pointerdown',function(e){
  if(!focusInfo)return;
@@ -44904,8 +44917,10 @@ document.addEventListener('pointerdown',function(e){
   setTimeout(enforce155,30);return}
  /*353 点到 vv 底边以下空白=键盘已收(开着点不到),回全高不留空白*/
  var vv353b=window.visualViewport;
- if(vv353b&&document.activeElement===focusInfo.el){
-  var vvb353=Math.round((vv353b.offsetTop||0)+vv353b.height);
+ /*377 点发送/表情等输入栏内按钮不判收起:输入栏被盖时按钮在vv底边以下,一点锁死closed输入栏再也上不来*/
+ var inCompose377=false;try{inCompose377=!!(e.target&&e.target.closest&&e.target.closest('.chat-compose,.im-compose,.moru-compose,.cx-compose,.th-compose,.wb-compose,.dm-bar,.igc-bottom,.sp-bar,.sp-cbar,.grp-compose,.na-dm-bar,.zy-bar'))}catch(_){}
+ if(vv353b&&!inCompose377&&document.activeElement===focusInfo.el){
+  var vvb353=Math.round(vv353b.height); /*377 可见底边认vv.height,offsetTop上移时offsetTop+height=全高,点空白判收起永远不触发*/
   if(full-vvb353>Math.max(140,full*0.18)&&e.clientY>vvb353+10){
    focusInfo.closed353=true;focusInfo.overlay=false;focusInfo.closedVv369=vv353b.height;setTimeout(enforce155,30); /*369*/
   }
