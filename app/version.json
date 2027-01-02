@@ -1,14 +1,14 @@
 {
- "versionCode": 479,
- "versionName": "20261226-373",
+ "versionCode": 480,
+ "versionName": "20261226-374",
  "apkUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "browserUrl": "https://xiang11ses-bot.github.io/siyu/app/siyu.apk",
  "apkMirrors": [
   "https://xiang11ses-bot.github.io/siyu/app/siyu.apk"
  ],
- "notes": "注册改成批准制：不用邀请码，注册后等站长批准就能进入；已经发出的邀请码仍可直接开通。已经开通的账号不受影响，照常登录进入。聊天、字卡、梦角、桌面布局和美化都不动。网页版和安卓版同步 20261226-373。",
- "webVersion": "20261226-373",
- "swVer": 532,
+ "notes": "修复了桌面滑回第一页每次只动一点的问题：右滑回上一页时左边缘返回手势把滑动吃掉了一截，现在桌面上的右滑完全归翻页，松手按手指最终位置落到整页，来回滑都跟手。修复了待批准列表混入家人等旧账号的问题：只显示批准制上线后注册的新申请，旧账号不显示、不受影响。安卓版请覆盖安装新版，不要卸载，不要清除网站数据，聊天和字卡都在。聊天、字卡、梦角、桌面布局和美化都不动。网页版和安卓版同步 20261226-374。",
+ "webVersion": "20261226-374",
+ "swVer": 533,
  "size": 3077321,
- "sha256": "7988949d3e5a0d1e8712bd1121bb57221dcbe72acb952c75839cb6052dd22193"
+ "sha256": "2239b6e080acf31b01d79c159ccca75c9afe823c27c652ce3ed262c99451949b"
 }
